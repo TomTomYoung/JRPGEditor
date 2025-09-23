@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>DQ1 Map Editor – HTML+JS (Cells & Map Schemas)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#0f1115; --panel:#161a22; --ink:#e8eaf1; --muted:#a6accd; --acc:#6aa9ff; --grid:#2a2f3a; --ok:#20bf6b; --bad:#eb4d4b; }
+  body { margin:0; color:var(--ink); background:var(--bg); font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans JP", sans-serif; }
+  header { padding:10px 14px; border-bottom:1px solid #202534; display:flex; gap:12px; align-items:center; }
+  header h1 { font-size:16px; margin:0; color:#c1c8ee; }
+  header .status { margin-left:auto; font-weight:600; }
+  header .status.ok { color:var(--ok); }
+  header .status.bad { color:var(--bad); }
+  main { display:grid; grid-template-columns: 320px 1fr 360px; gap:12px; padding:12px; height: calc(100vh - 56px); box-sizing:border-box; }
+  section { background:var(--panel); border:1px solid #1d2230; border-radius:10px; min-height:0; display:flex; flex-direction:column; }
+  h2 { margin:10px; font-size:13px; color:#b4bbdf; letter-spacing: .3px; }
+  .panel { padding:10px; overflow:auto; }
+  label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
+  input[type="text"], input[type="number"], select, textarea { width:100%; padding:6px 8px; background:#0d1016; color:var(--ink); border:1px solid #2a3350; border-radius:8px; box-sizing:border-box; }
+  input[type="checkbox"]{ transform: scale(1.2); }
+  textarea { min-height:100px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", monospace; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:8px 10px; background:#0d1016; border:1px solid #2a3350; color:var(--ink); border-radius:8px; cursor:pointer; text-decoration:none; }
+  .btn:hover { border-color:#3b4b7a; }
+  .btn.primary { background:#12223e; border-color:#2b5dd7; }
+  .btn.danger { background:#2a0f12; border-color:#7a2d33; }
+  .toolrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  #mapCanvas, #tilesetCanvas { background:#0b0e13; border:1px dashed #2a2f3a; border-radius:8px; image-rendering: pixelated; }
+  .gridNote{ color:#8590bf; font-size:12px; }
+  .flex { display:flex; gap:8px; align-items:center; }
+  .spacer { flex:1; }
+  .muted { color:#8da0c9; }
+  .small { font-size:12px; }
+  .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .dangerText { color:#ff6b6b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DQ1 マップエディタ</h1>
+  <div class="toolrow">
+    <label class="btn">
+      タイルセット画像読み込み <input type="file" id="tilesetInput" accept="image/*" hidden>
+    </label>
+    <label class="btn">
+      マップ読み込み (YAML/JSON) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
+    </label>
+    <button class="btn primary" id="exportYamlBtn">YAML書き出し</button>
+    <button class="btn" id="exportJsonBtn">JSON書き出し</button>
+    <button class="btn danger" id="newMapBtn">新規マップ</button>
+  </div>
+  <div id="validateStatus" class="status">未検証</div>
+</header>
+
+<main>
+  <!-- 左：タイル/ツール -->
+  <section>
+    <h2>タイル & ツール</h2>
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label>タイルサイズ（px）</label>
+          <input type="number" id="tileSize" min="8" step="1" value="16">
+        </div>
+        <div>
+          <label>タイル列数（自動計算）</label>
+          <input type="number" id="tilesPerRow" min="1" step="1" value="1" disabled>
+        </div>
+      </div>
+
+      <label>タイルセットプレビュー（クリックで選択）</label>
+      <canvas id="tilesetCanvas" width="288" height="288"></canvas>
+      <div class="gridNote small">選択タイルID: <span id="currentTileId">-</span></div>
+
+      <hr />
+
+      <div class="toolrow">
+        <button class="btn" id="toolPaint">ペイント</button>
+        <button class="btn" id="toolRect">矩形塗り</button>
+        <button class="btn" id="toolStartPos">開始位置</button>
+        <button class="btn" id="toolPicker">スポイト</button>
+      </div>
+      <div class="muted small">ショートカット: 1=ペイント, 2=矩形, 3=開始位置, 4=スポイト</div>
+    </div>
+  </section>
+
+  <!-- 中央：マップキャンバス -->
+  <section>
+    <h2>マップ</h2>
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label>幅（セル）</label>
+          <input type="number" id="mapWidth" min="1" value="16">
+        </div>
+        <div>
+          <label>高さ（セル）</label>
+          <input type="number" id="mapHeight" min="1" value="12">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>ズーム</label>
+          <input type="number" id="zoom" min="1" value="2">
+        </div>
+        <div class="flex">
+          <span class="muted small">グリッド描画</span>
+          <input type="checkbox" id="showGrid" checked />
+          <span class="spacer"></span>
+          <span class="gridNote">クリックで編集、ドラッグで塗り</span>
+        </div>
+      </div>
+      <canvas id="mapCanvas" width="512" height="384"></canvas>
+      <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
+    </div>
+  </section>
+
+  <!-- 右：プロパティ -->
+  <section>
+    <h2>プロパティ</h2>
+    <div class="panel">
+      <details open>
+        <summary><strong>マップ情報</strong></summary>
+        <label>map_id</label>
+        <input type="text" id="map_id" value="new_map">
+        <label>name</label>
+        <input type="text" id="map_name" value="新しいマップ">
+        <label>type</label>
+        <select id="map_type">
+          <option>overworld</option>
+          <option>town</option>
+          <option>castle</option>
+          <option>dungeon</option>
+          <option>interior</option>
+        </select>
+        <label>tileset（保存時はデータURLを埋め込み）</label>
+        <input type="text" id="tilesetPath" placeholder="tiles/overworld.png">
+        <label>bgm_id</label>
+        <input type="text" id="bgm_id" placeholder="bgm/field.ogg">
+
+        <div class="row">
+          <div>
+            <label>encounter_enabled</label>
+            <select id="encounter_enabled"><option>true</option><option>false</option></select>
+          </div>
+          <div>
+            <label>default_encounter_rate</label>
+            <input type="number" id="default_encounter_rate" min="0" max="255" value="24">
+          </div>
+        </div>
+
+        <label>encounter_tables（JSON編集）</label>
+        <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
+
+        <label>start_position</label>
+        <div class="row">
+          <input type="number" id="start_x" placeholder="x" min="0">
+          <input type="number" id="start_y" placeholder="y" min="0">
+        </div>
+        <select id="start_facing">
+          <option>N</option><option>S</option><option>E</option><option>W</option>
+        </select>
+      </details>
+
+      <hr />
+
+      <details open>
+        <summary><strong>セル情報（選択中）</strong></summary>
+        <div class="row">
+          <div>
+            <label>x</label>
+            <input type="number" id="cell_x" disabled>
+          </div>
+          <div>
+            <label>y</label>
+            <input type="number" id="cell_y" disabled>
+          </div>
+        </div>
+
+        <label>tile_id</label>
+        <input type="number" id="cell_tile_id" min="0">
+
+        <label>terrain</label>
+        <select id="cell_terrain">
+          <option>grass</option><option>forest</option><option>desert</option>
+          <option>mountain</option><option>water</option><option>swamp</option>
+          <option>bridge</option><option>town</option><option>castle</option>
+          <option>cave</option><option>barrier</option><option>stairs</option>
+          <option>floor</option><option>wall</option>
+        </select>
+
+        <label>passable</label>
+        <select id="cell_passable"><option>true</option><option>false</option></select>
+
+        <label>encounter_zone</label>
+        <input type="text" id="cell_encounter_zone" placeholder="plains / forest ...">
+        <div class="row">
+          <div>
+            <label>encounter_rate</label>
+            <input type="number" id="cell_encounter_rate" min="0" max="255" value="0">
+          </div>
+          <div>
+            <label>damage_per_step</label>
+            <input type="number" id="cell_damage_per_step" min="0" value="0">
+          </div>
+        </div>
+
+        <label>event.type</label>
+        <select id="cell_event_type">
+          <option value="">(なし)</option>
+          <option>npc</option>
+          <option>chest</option>
+          <option>sign</option>
+          <option>door</option>
+          <option>stairs</option>
+          <option>warp</option>
+          <option>boss</option>
+          <option>inn</option>
+          <option>shop</option>
+          <option>healer</option>
+          <option>quest_flag</option>
+        </select>
+
+        <div id="eventFields" class="event-grid"></div>
+
+        <div class="toolrow" style="margin-top:8px;">
+          <button class="btn" id="applyCellBtn">セルへ反映</button>
+          <button class="btn" id="clearCellEventBtn">eventクリア</button>
+        </div>
+      </details>
+
+      <hr />
+
+      <div class="toolrow">
+        <button class="btn primary" id="validateBtn">スキーマ検証</button>
+        <span class="muted small">保存前に検証推奨</span>
+      </div>
+      <div id="errors" class="small dangerText"></div>
+    </div>
+  </section>
+</main>
+
+<!-- libs -->
+<script src="https://cdn.jsdelivr.net/npm/ajv@8/dist/ajv.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+
+<script>
+/* =======================
+   内蔵スキーマ (セル/マップ)
+   ======================= */
+const CELL_SCHEMA = {
+  $id: "schema_map_cell_dq1.json",
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  title: "DQ1 Map Cell",
+  type: "object",
+  required: ["x", "y", "tile_id", "terrain", "passable"],
+  properties: {
+    x: { type:"integer", minimum:0 },
+    y: { type:"integer", minimum:0 },
+    tile_id: { type:"integer", minimum:0 },
+    terrain: {
+      type:"string",
+      enum:["grass","forest","desert","mountain","water","swamp","bridge","town","castle","cave","barrier","stairs","floor","wall"]
+    },
+    passable: { type:"boolean" },
+    encounter_zone: { type:"string" },
+    encounter_rate: { type:"integer", minimum:0, maximum:255, default:0 },
+    damage_per_step: { type:"integer", minimum:0, default:0 },
+    event: { $ref:"#/$defs/Event" }
+  },
+  additionalProperties:false,
+  $defs:{
+    Event:{
+      oneOf:[
+        { title:"npc", type:"object", required:["type","npc_id"], properties:{
+            type:{ const:"npc" }, npc_id:{ type:"string" }, dialog_id:{ type:"string" },
+            facing:{ type:"string", enum:["N","S","E","W"], default:"S" },
+            move_type:{ type:"string", enum:["static","random","patrol"], default:"static" }
+          }, additionalProperties:false },
+        { title:"chest", type:"object", required:["type"], properties:{
+            type:{ const:"chest" }, item_id:{ type:"string" }, gold:{ type:"integer", minimum:0, default:0 }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"sign", type:"object", required:["type","text_id"], properties:{
+            type:{ const:"sign" }, text_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"door", type:"object", required:["type","requires_item"], properties:{
+            type:{ const:"door" }, requires_item:{ type:"string", enum:["magic_key"] }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"stairs", type:"object", required:["type","to_map","to_x","to_y"], properties:{
+            type:{ const:"stairs" }, to_map:{ type:"string" }, to_x:{ type:"integer", minimum:0 }, to_y:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"warp", type:"object", required:["type","to_map","to_x","to_y"], properties:{
+            type:{ const:"warp" }, to_map:{ type:"string" }, to_x:{ type:"integer", minimum:0 }, to_y:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"boss", type:"object", required:["type","battle_id"], properties:{
+            type:{ const:"boss" }, battle_id:{ type:"string" }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"inn", type:"object", required:["type","price"], properties:{
+            type:{ const:"inn" }, price:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"shop", type:"object", required:["type","shop_id"], properties:{
+            type:{ const:"shop" }, shop_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"healer", type:"object", required:["type","price"], properties:{
+            type:{ const:"healer" }, price:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"quest_flag", type:"object", required:["type","flag_id","value"], properties:{
+            type:{ const:"quest_flag" }, flag_id:{ type:"string" }, value:{ type:"boolean" }
+          }, additionalProperties:false }
+      ]
+    }
+  }
+};
+
+const MAP_SCHEMA = {
+  $id: "schema_map_dq1.json",
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  title: "DQ1 Map",
+  type: "object",
+  required: ["map_id","name","width","height","tileset","type","cells"],
+  properties: {
+    map_id:{ type:"string" },
+    name:{ type:"string" },
+    type:{ type:"string", enum:["overworld","town","castle","dungeon","interior"] },
+    width:{ type:"integer", minimum:1 },
+    height:{ type:"integer", minimum:1 },
+    tileset:{ type:"string" },
+    bgm_id:{ type:"string" },
+    encounter_enabled:{ type:"boolean", default:true },
+    default_encounter_rate:{ type:"integer", minimum:0, maximum:255, default:24 },
+    encounter_tables:{
+      type:"object",
+      additionalProperties:{
+        type:"object",
+        required:["entries"],
+        properties:{ entries:{
+          type:"array", minItems:1,
+          items:{ type:"object", required:["monster_id","weight"],
+            properties:{
+              monster_id:{ type:"string" },
+              weight:{ type:"integer", minimum:1 }
+            }, additionalProperties:false
+          }
+        }},
+        additionalProperties:false
+      }
+    },
+    start_position:{
+      type:"object",
+      required:["x","y","facing"],
+      properties:{
+        x:{ type:"integer", minimum:0 },
+        y:{ type:"integer", minimum:0 },
+        facing:{ type:"string", enum:["N","S","E","W"] }
+      },
+      additionalProperties:false
+    },
+    cells:{ type:"array", items:{ $ref:"#/$defs/Cell" } }
+  },
+  additionalProperties:false,
+  $defs:{ Cell:{ $ref:"schema_map_cell_dq1.json#" } }
+};
+
+/* =======================
+   エディタ状態
+   ======================= */
+const state = {
+  map:{
+    map_id:"new_map",
+    name:"新しいマップ",
+    type:"overworld",
+    width:16, height:12,
+    tileset:"",
+    bgm_id:"",
+    encounter_enabled:true,
+    default_encounter_rate:24,
+    encounter_tables:{},
+    start_position: { x:0, y:0, facing:"S" },
+    cells:[]
+  },
+  tileset:{
+    image:null, url:"", tileSize:16, tilesPerRow:1
+  },
+  ui:{
+    tool:"paint",
+    zoom:2,
+    showGrid:true,
+    currentTileId:-1,
+    rectStart:null,
+    selectedCell:null
+  },
+  validators:{
+    ajv:null, mapValidate:null, cellValidate:null
+  }
+};
+
+/* =======================
+   初期設定・UI取得
+   ======================= */
+const D = id => document.getElementById(id);
+const mapCanvas = D("mapCanvas");
+const mapCtx = mapCanvas.getContext("2d");
+const tilesetCanvas = D("tilesetCanvas");
+const tilesetCtx = tilesetCanvas.getContext("2d");
+let mouseDown = false;
+
+function initAjv(){
+  const ajv = new Ajv({allErrors:true, strict:false});
+  ajv.addSchema(CELL_SCHEMA);
+  const mapValidate = ajv.compile(MAP_SCHEMA);
+  const cellValidate = ajv.getSchema("schema_map_cell_dq1.json");
+  state.validators = { ajv, mapValidate, cellValidate };
+}
+initAjv();
+
+/* =======================
+   タイルセットハンドリング
+   ======================= */
+D("tilesetInput").addEventListener("change", e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = ()=>{
+    state.tileset.image = img;
+    state.tileset.url = url;
+    const ts = parseInt(D("tileSize").value,10) || 16;
+    state.tileset.tileSize = ts;
+    state.tileset.tilesPerRow = Math.max(1, Math.floor(img.width / ts));
+    D("tilesPerRow").value = state.tileset.tilesPerRow;
+    drawTileset();
+    drawMap();
+  };
+  img.src = url;
+});
+
+D("tileSize").addEventListener("change", ()=>{
+  if(state.tileset.image){
+    const ts = parseInt(D("tileSize").value,10) || 16;
+    state.tileset.tileSize = ts;
+    state.tileset.tilesPerRow = Math.max(1, Math.floor(state.tileset.image.width / ts));
+    D("tilesPerRow").value = state.tileset.tilesPerRow;
+    drawTileset();
+    drawMap();
+  }
+});
+
+function drawTileset(){
+  tilesetCtx.clearRect(0,0,tilesetCanvas.width, tilesetCanvas.height);
+  const { image, tileSize } = state.tileset;
+  if(!image) return;
+  // scale-to-fit vertically
+  const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
+  const w = image.width * scale, h = image.height * scale;
+  tilesetCtx.drawImage(image, 0,0, w,h);
+  // grid
+  tilesetCtx.strokeStyle = "#2a2f3a";
+  tilesetCtx.lineWidth = 1;
+  for(let x=0; x<=w; x+= tileSize*scale){
+    tilesetCtx.beginPath(); tilesetCtx.moveTo(0.5+x,0); tilesetCtx.lineTo(0.5+x,h); tilesetCtx.stroke();
+  }
+  for(let y=0; y<=h; y+= tileSize*scale){
+    tilesetCtx.beginPath(); tilesetCtx.moveTo(0,0.5+y); tilesetCtx.lineTo(w,0.5+y); tilesetCtx.stroke();
+  }
+}
+
+tilesetCanvas.addEventListener("click", e=>{
+  const { image, tileSize, tilesPerRow } = state.tileset;
+  if(!image) return;
+  const rect = tilesetCanvas.getBoundingClientRect();
+  const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
+  const x = Math.floor((e.clientX - rect.left)/scale / tileSize);
+  const y = Math.floor((e.clientY - rect.top)/scale / tileSize);
+  const id = y * tilesPerRow + x;
+  state.ui.currentTileId = id;
+  D("currentTileId").textContent = id;
+});
+
+/* =======================
+   マップ初期化
+   ======================= */
+function resetCells(){
+  const { width, height } = state.map;
+  state.map.cells = [];
+  for(let y=0;y<height;y++){
+    for(let x=0;x<width;x++){
+      state.map.cells.push({
+        x,y, tile_id:0, terrain:"grass", passable:true,
+        encounter_rate:0, damage_per_step:0
+      });
+    }
+  }
+}
+resetCells();
+
+/* =======================
+   マップ描画
+   ======================= */
+function drawMap(){
+  const { width, height, cells, start_position } = state.map;
+  const { image, tileSize, tilesPerRow } = state.tileset;
+  const { zoom, showGrid } = state.ui;
+
+  mapCanvas.width = width * tileSize * zoom;
+  mapCanvas.height = height * tileSize * zoom;
+  mapCtx.imageSmoothingEnabled = false;
+  mapCtx.clearRect(0,0,mapCanvas.width, mapCanvas.height);
+
+  // tiles
+  for(const cell of cells){
+    const dx = cell.x * tileSize * zoom;
+    const dy = cell.y * tileSize * zoom;
+    if(image){
+      const id = cell.tile_id|0;
+      const sx = (id % tilesPerRow) * tileSize;
+      const sy = Math.floor(id / tilesPerRow) * tileSize;
+      mapCtx.drawImage(image, sx, sy, tileSize, tileSize, dx, dy, tileSize*zoom, tileSize*zoom);
+    } else {
+      // placeholder color
+      mapCtx.fillStyle = "#11151f";
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileSize*zoom);
+    }
+    // barrier/swamp hint overlay
+    if(cell.terrain === "barrier" || cell.damage_per_step>0){
+      mapCtx.fillStyle = "rgba(255,64,64,0.2)";
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileSize*zoom);
+    }
+    if(!cell.passable){
+      mapCtx.strokeStyle = "rgba(255,80,80,0.8)";
+      mapCtx.beginPath();
+      mapCtx.moveTo(dx,dy); mapCtx.lineTo(dx+tileSize*zoom, dy+tileSize*zoom);
+      mapCtx.moveTo(dx+tileSize*zoom,dy); mapCtx.lineTo(dx,dy+tileSize*zoom);
+      mapCtx.stroke();
+    }
+  }
+
+  // start position
+  if(start_position){
+    const { x,y } = start_position;
+    mapCtx.strokeStyle = "#6aa9ff";
+    mapCtx.lineWidth = 2;
+    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileSize*zoom+2,tileSize*zoom-4,tileSize*zoom-4);
+    D("startPosLabel").textContent = `x=${x}, y=${y}, facing=${start_position.facing}`;
+  }
+
+  // grid
+  if(showGrid){
+    mapCtx.strokeStyle = "#202636";
+    mapCtx.lineWidth = 1;
+    for(let gx=0; gx<=width; gx++){
+      const x = gx*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(x,0); mapCtx.lineTo(x,mapCanvas.height); mapCtx.stroke();
+    }
+    for(let gy=0; gy<=height; gy++){
+      const y = gy*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(0,y); mapCtx.lineTo(mapCanvas.width,y); mapCtx.stroke();
+    }
+  }
+}
+
+["mapWidth","mapHeight","zoom","showGrid"].forEach(id=>{
+  D(id).addEventListener("change", ()=>{
+    state.map.width = parseInt(D("mapWidth").value,10)||state.map.width;
+    state.map.height = parseInt(D("mapHeight").value,10)||state.map.height;
+    state.ui.zoom = parseInt(D("zoom").value,10)||state.ui.zoom;
+    state.ui.showGrid = D("showGrid").checked;
+    drawMap();
+  });
+});
+
+/* =======================
+   マップ編集（塗り・選択）
+   ======================= */
+function cellAtCanvasPoint(clientX, clientY){
+  const { tileSize } = state.tileset;
+  const { zoom } = state.ui;
+  const rect = mapCanvas.getBoundingClientRect();
+  const mx = Math.floor((clientX - rect.left) / (tileSize * zoom));
+  const my = Math.floor((clientY - rect.top)  / (tileSize * zoom));
+  if(mx<0||my<0||mx>=state.map.width||my>=state.map.height) return null;
+  return state.map.cells.find(c=>c.x===mx && c.y===my);
+}
+
+function paintCell(cell, tileId){
+  if(tileId < 0) return;
+  cell.tile_id = tileId|0;
+}
+
+mapCanvas.addEventListener("mousedown", e=>{
+  mouseDown = true;
+  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(!cell) return;
+  if(state.ui.tool==="paint"){
+    paintCell(cell, state.ui.currentTileId);
+  } else if(state.ui.tool==="rect"){
+    state.ui.rectStart = { x:cell.x, y:cell.y };
+  } else if(state.ui.tool==="start"){
+    state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
+  } else if(state.ui.tool==="picker"){
+    state.ui.currentTileId = cell.tile_id|0;
+    D("currentTileId").textContent = state.ui.currentTileId;
+  }
+  selectCell(cell);
+  drawMap();
+});
+mapCanvas.addEventListener("mousemove", e=>{
+  if(!mouseDown) return;
+  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(!cell) return;
+  if(state.ui.tool==="paint"){
+    paintCell(cell, state.ui.currentTileId);
+    drawMap();
+  }
+});
+window.addEventListener("mouseup", ()=>{
+  if(mouseDown && state.ui.tool==="rect" && state.ui.rectStart){
+    // fill rectangle
+    const endCell = state.ui.selectedCell;
+    const { x:sx, y:sy } = state.ui.rectStart;
+    const ex = endCell ? endCell.x : sx, ey = endCell ? endCell.y : sy;
+    const minx = Math.min(sx,ex), maxx = Math.max(sx,ex);
+    const miny = Math.min(sy,ey), maxy = Math.max(sy,ey);
+    for(let y=miny;y<=maxy;y++){
+      for(let x=minx;x<=maxx;x++){
+        const c = state.map.cells.find(cc=>cc.x===x && cc.y===y);
+        paintCell(c, state.ui.currentTileId);
+      }
+    }
+    state.ui.rectStart = null;
+    drawMap();
+  }
+  mouseDown = false;
+});
+mapCanvas.addEventListener("mousemove", e=>{
+  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(cell){ selectCell(cell, false); }
+});
+
+/* =======================
+   選択セル → プロパティパネル
+   ======================= */
+function selectCell(cell, focus=true){
+  state.ui.selectedCell = cell;
+  D("cell_x").value = cell.x;
+  D("cell_y").value = cell.y;
+  D("cell_tile_id").value = cell.tile_id|0;
+  D("cell_terrain").value = cell.terrain || "grass";
+  D("cell_passable").value = String(!!cell.passable);
+  D("cell_encounter_zone").value = cell.encounter_zone || "";
+  D("cell_encounter_rate").value = cell.encounter_rate || 0;
+  D("cell_damage_per_step").value = cell.damage_per_step || 0;
+  // event
+  D("cell_event_type").value = (cell.event && cell.event.type) ? cell.event.type : "";
+  renderEventFields(D("cell_event_type").value, cell.event || {});
+  if(focus) drawMap();
+}
+
+D("applyCellBtn").addEventListener("click", ()=>{
+  const c = state.ui.selectedCell; if(!c) return;
+  c.tile_id = parseInt(D("cell_tile_id").value,10)||0;
+  c.terrain = D("cell_terrain").value;
+  c.passable = (D("cell_passable").value === "true");
+  c.encounter_zone = D("cell_encounter_zone").value || undefined;
+  c.encounter_rate = parseInt(D("cell_encounter_rate").value,10)||0;
+  c.damage_per_step = parseInt(D("cell_damage_per_step").value,10)||0;
+
+  const et = D("cell_event_type").value;
+  if(et){
+    c.event = gatherEvent(et);
+  } else {
+    delete c.event;
+  }
+  drawMap();
+  // 単セル検証
+  const valid = state.validators.cellValidate(c);
+  showValidation(valid, state.validators.cellValidate.errors);
+});
+
+D("clearCellEventBtn").addEventListener("click", ()=>{
+  if(!state.ui.selectedCell) return;
+  delete state.ui.selectedCell.event;
+  D("cell_event_type").value = "";
+  renderEventFields("",{});
+});
+
+D("cell_event_type").addEventListener("change", e=>{
+  renderEventFields(e.target.value, {});
+});
+
+function renderEventFields(type, current){
+  const wrap = D("eventFields"); wrap.innerHTML = "";
+  const add = (label, id, type="text", attrs={})=>{
+    const l = document.createElement("label"); l.textContent = label;
+    const i = document.createElement("input"); i.type = type; i.id = id; i.value = current[id]??"";
+    if(type==="number") i.min = attrs.min ?? 0;
+    wrap.appendChild(l); wrap.appendChild(i);
+  };
+  const addSel = (label, id, opts)=>{
+    const l = document.createElement("label"); l.textContent = label;
+    const s = document.createElement("select"); s.id = id;
+    for(const o of opts){ const op = document.createElement("option"); op.textContent=o; s.appendChild(op); }
+    if(current[id]) s.value = String(current[id]);
+    wrap.appendChild(l); wrap.appendChild(s);
+  };
+
+  const mapFields = {
+    "npc": ()=>{ add("npc_id","npc_id"); add("dialog_id","dialog_id"); addSel("facing","facing",["N","S","E","W"]); addSel("move_type","move_type",["static","random","patrol"]); },
+    "chest": ()=>{ add("item_id","item_id"); add("gold","gold","number"); add("flag_id","flag_id"); },
+    "sign": ()=>{ add("text_id","text_id"); },
+    "door": ()=>{ addSel("requires_item","requires_item",["magic_key"]); add("flag_id","flag_id"); },
+    "stairs": ()=>{ add("to_map","to_map"); add("to_x","to_x","number"); add("to_y","to_y","number"); },
+    "warp": ()=>{ add("to_map","to_map"); add("to_x","to_x","number"); add("to_y","to_y","number"); },
+    "boss": ()=>{ add("battle_id","battle_id"); add("flag_id","flag_id"); },
+    "inn": ()=>{ add("price","price","number"); },
+    "shop": ()=>{ add("shop_id","shop_id"); },
+    "healer": ()=>{ add("price","price","number"); },
+    "quest_flag": ()=>{ add("flag_id","flag_id"); addSel("value","value",["true","false"]); }
+  };
+  if(type && mapFields[type]) mapFields[type]();
+}
+
+function gatherEvent(type){
+  const get = id => {
+    const el = D(id); if(!el) return undefined;
+    if(el.tagName==="SELECT"){
+      const v = el.value;
+      if(v==="true") return true;
+      if(v==="false") return false;
+      return v;
+    }
+    if(el.type==="number") return parseInt(el.value,10)||0;
+    return el.value||undefined;
+  };
+  const base = { type };
+  const shape = {
+    npc:["npc_id","dialog_id","facing","move_type"],
+    chest:["item_id","gold","flag_id"],
+    sign:["text_id"],
+    door:["requires_item","flag_id"],
+    stairs:["to_map","to_x","to_y"],
+    warp:["to_map","to_x","to_y"],
+    boss:["battle_id","flag_id"],
+    inn:["price"],
+    shop:["shop_id"],
+    healer:["price"],
+    quest_flag:["flag_id","value"]
+  }[type] || [];
+  for(const k of shape){ const v=get(k); if(v!==undefined && v!=="") base[k]=v; }
+  return base;
+}
+
+/* =======================
+   ツール切替
+   ======================= */
+function setTool(t){
+  state.ui.tool = t;
+  D("toolPaint").classList.toggle("primary", t==="paint");
+  D("toolRect").classList.toggle("primary", t==="rect");
+  D("toolStartPos").classList.toggle("primary", t==="start");
+  D("toolPicker").classList.toggle("primary", t==="picker");
+}
+D("toolPaint").onclick=()=>setTool("paint");
+D("toolRect").onclick=()=>setTool("rect");
+D("toolStartPos").onclick=()=>setTool("start");
+D("toolPicker").onclick=()=>setTool("picker");
+setTool("paint");
+
+window.addEventListener("keydown", e=>{
+  if(e.key==="1") setTool("paint");
+  if(e.key==="2") setTool("rect");
+  if(e.key==="3") setTool("start");
+  if(e.key==="4") setTool("picker");
+});
+
+/* =======================
+   マップ情報フォームと同期
+   ======================= */
+["map_id","map_name","map_type","tilesetPath","bgm_id","encounter_enabled","default_encounter_rate","start_x","start_y","start_facing","encounter_tables"].forEach(id=>{
+  D(id).addEventListener("change", syncMapFormToState);
+});
+
+function syncMapFormToState(){
+  state.map.map_id = D("map_id").value || "new_map";
+  state.map.name = D("map_name").value || "";
+  state.map.type = D("map_type").value;
+  state.map.tileset = D("tilesetPath").value || state.tileset.url || "";
+  state.map.bgm_id = D("bgm_id").value || "";
+  state.map.encounter_enabled = (D("encounter_enabled").value === "true");
+  state.map.default_encounter_rate = parseInt(D("default_encounter_rate").value,10)||0;
+  const sx = parseInt(D("start_x").value,10); const sy = parseInt(D("start_y").value,10);
+  if(Number.isInteger(sx) && Number.isInteger(sy)){
+    state.map.start_position = { x:sx, y:sy, facing:D("start_facing").value || "S" };
+  }
+  try{
+    const tbl = D("encounter_tables").value.trim();
+    state.map.encounter_tables = tbl ? JSON.parse(tbl) : {};
+  }catch(e){
+    // 無効なJSONは無視（検証時にエラー表示）
+  }
+  drawMap();
+}
+
+/* =======================
+   新規マップ
+   ======================= */
+D("newMapBtn").addEventListener("click", ()=>{
+  state.map = {
+    map_id:"new_map", name:"新しいマップ", type:"overworld",
+    width: parseInt(D("mapWidth").value,10)||16,
+    height: parseInt(D("mapHeight").value,10)||12,
+    tileset: state.tileset.url || "",
+    bgm_id:"",
+    encounter_enabled:true,
+    default_encounter_rate:24,
+    encounter_tables:{},
+    start_position: { x:0, y:0, facing:"S" },
+    cells:[]
+  };
+  resetCells();
+  syncStateToForm();
+  drawMap();
+});
+
+function syncStateToForm(){
+  D("map_id").value = state.map.map_id;
+  D("map_name").value = state.map.name;
+  D("map_type").value = state.map.type;
+  D("tilesetPath").value = state.map.tileset;
+  D("bgm_id").value = state.map.bgm_id;
+  D("encounter_enabled").value = String(state.map.encounter_enabled);
+  D("default_encounter_rate").value = state.map.default_encounter_rate;
+  D("start_x").value = state.map.start_position?.x ?? 0;
+  D("start_y").value = state.map.start_position?.y ?? 0;
+  D("start_facing").value = state.map.start_position?.facing ?? "S";
+  D("mapWidth").value = state.map.width;
+  D("mapHeight").value = state.map.height;
+  try{ D("encounter_tables").value = JSON.stringify(state.map.encounter_tables, null, 2); }catch{ }
+}
+
+/* =======================
+   読み込み（YAML/JSON）
+   ======================= */
+D("mapInput").addEventListener("change", async (e)=>{
+  const file = e.target.files[0]; if(!file) return;
+  const text = await file.text();
+  let obj = null;
+  try{
+    if(file.name.endsWith(".json")) obj = JSON.parse(text);
+    else obj = jsyaml.load(text);
+  }catch(err){
+    alert("ファイルのパースに失敗:\n"+err.message);
+    return;
+  }
+  // バリデーション
+  const valid = state.validators.mapValidate(obj);
+  if(!valid){
+    showValidation(false, state.validators.mapValidate.errors);
+    return;
+  }
+  state.map = obj;
+  // サイズとセルの整合（簡易チェック）
+  D("mapWidth").value = state.map.width;
+  D("mapHeight").value = state.map.height;
+  syncStateToForm();
+  drawMap();
+  showValidation(true, null);
+});
+
+/* =======================
+   検証 / エラー表示
+   ======================= */
+D("validateBtn").addEventListener("click", ()=>{
+  syncMapFormToState();
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+});
+
+function showValidation(ok, errors){
+  const s = D("validateStatus");
+  const box = D("errors");
+  if(ok){
+    s.textContent = "検証OK";
+    s.className = "status ok";
+    box.textContent = "";
+  }else{
+    s.textContent = "検証エラー";
+    s.className = "status bad";
+    box.innerHTML = (errors||[]).map(e=>`• ${e.instancePath || "/"} ${e.message}`).join("<br>");
+  }
+}
+
+/* =======================
+   エクスポート（YAML/JSON）
+   ======================= */
+function download(filename, text, mime="text/plain"){
+  const blob = new Blob([text], {type:mime});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+D("exportYamlBtn").addEventListener("click", ()=>{
+  syncMapFormToState();
+  // tileset をデータURLに（画像読み込み済みのとき）
+  if(state.tileset.image){
+    state.map.tileset = state.tileset.url;
+  }
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+  if(!valid){ alert("スキーマ検証に失敗。エクスポートを中止します。"); return; }
+  const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
+  download(`${state.map.map_id||"map"}.yaml`, yaml, "text/yaml");
+});
+
+D("exportJsonBtn").addEventListener("click", ()=>{
+  syncMapFormToState();
+  if(state.tileset.image){
+    state.map.tileset = state.tileset.url;
+  }
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+  if(!valid){ alert("スキーマ検証に失敗。エクスポートを中止します。"); return; }
+  const json = JSON.stringify(state.map, null, 2);
+  download(`${state.map.map_id||"map"}.json`, json, "application/json");
+});
+
+/* =======================
+   初期描画
+   ======================= */
+syncStateToForm();
+drawTileset();
+drawMap();
+</script>
+</body>
+</html>
