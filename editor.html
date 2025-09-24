@@ -1,1259 +1,1708 @@
 <!DOCTYPE html>
 <html lang="ja">
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>セル／マップ常時統合レンダラ（レイヤー保持・破壊的操作まで非破壊）</title>
+    <title>
+      セル／マップ常時統合レンダラ（レイヤー保持・破壊的操作まで非破壊）
+    </title>
     <style>
-        :root {
-            --bg: #0f1117;
-            --fg: #e8ecf4;
-            --panel: #151a24;
-            --line: #222a38;
-            --accent: #7aa2ff;
-            --muted: #97a3be;
-        }
+      :root {
+        --bg: #0f1117;
+        --fg: #e8ecf4;
+        --panel: #151a24;
+        --line: #222a38;
+        --accent: #7aa2ff;
+        --muted: #97a3be;
+      }
 
-        html,
-        body {
-            height: 100%
-        }
+      html,
+      body {
+        height: 100%;
+      }
 
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-            display: grid;
-            grid-template-columns: 340px 1fr;
-            grid-template-rows: auto 1fr auto;
-            grid-template-areas: "head head" "left main" "foot foot";
-        }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas: "head head" "left main" "foot foot";
+      }
 
-        header {
-            grid-area: head;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-bottom: 1px solid var(--line)
-        }
+      header {
+        grid-area: head;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+      }
 
-        header h1 {
-            font-size: 15px;
-            margin: 0;
-            font-weight: 600
-        }
+      header h1 {
+        font-size: 15px;
+        margin: 0;
+        font-weight: 600;
+      }
 
-        #left {
-            grid-area: left;
-            border-right: 1px solid var(--line);
-            overflow: auto
-        }
+      #left {
+        grid-area: left;
+        border-right: 1px solid var(--line);
+        overflow: auto;
+      }
 
-        #main {
-            grid-area: main;
-            display: grid;
-            grid-template-rows: 1fr auto
-        }
+      #main {
+        grid-area: main;
+        display: grid;
+        grid-template-rows: 1fr auto;
+      }
 
-        #foot {
-            grid-area: foot;
-            border-top: 1px solid var(--line);
-            padding: 6px 10px;
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            font-size: 12px;
-            color: var(--muted)
-        }
+      #foot {
+        grid-area: foot;
+        border-top: 1px solid var(--line);
+        padding: 6px 10px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
 
-        .section {
-            padding: 12px;
-            border-bottom: 1px solid var(--line)
-        }
+      .section {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
 
-        .row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap
-        }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
 
-        label {
-            font-size: 12px;
-            color: var(--muted)
-        }
+      label {
+        font-size: 12px;
+        color: var(--muted);
+      }
 
-        input,
-        select,
-        button {
-            background: #0f1320;
-            color: var(--fg);
-            border: 1px solid #243048;
-            border-radius: 8px;
-            padding: 6px 8px;
-            font-size: 13px
-        }
+      input,
+      select,
+      button {
+        background: #0f1320;
+        color: var(--fg);
+        border: 1px solid #243048;
+        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 13px;
+      }
 
-        input[type="number"] {
-            width: 90px
-        }
+      input[type="number"] {
+        width: 90px;
+      }
 
-        input[type="color"] {
-            padding: 0;
-            width: 44px;
-            height: 28px
-        }
+      input[type="color"] {
+        padding: 0;
+        width: 44px;
+        height: 28px;
+      }
 
-        button {
-            cursor: pointer
-        }
+      button {
+        cursor: pointer;
+      }
 
-        button.primary {
-            border-color: var(--accent)
-        }
+      button.primary {
+        border-color: var(--accent);
+      }
 
-        .pill {
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: #1a2230;
-            font-size: 11px;
-            color: #a7b6db
-        }
+      .pill {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #1a2230;
+        font-size: 11px;
+        color: #a7b6db;
+      }
 
-        .hr {
-            height: 1px;
-            background: var(--line);
-            margin: 8px 0
-        }
+      .hr {
+        height: 1px;
+        background: var(--line);
+        margin: 8px 0;
+      }
 
-        .list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-height: 240px;
-            overflow: auto;
-            padding-right: 4px
-        }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 240px;
+        overflow: auto;
+        padding-right: 4px;
+      }
 
-        .item {
-            display: grid;
-            grid-template-columns: 18px 1fr auto auto;
-            gap: 8px;
-            align-items: center;
-            padding: 6px;
-            border: 1px solid #233049;
-            border-radius: 8px;
-            background: #0f1626
-        }
+      .item {
+        display: grid;
+        grid-template-columns: 18px 1fr auto auto;
+        gap: 8px;
+        align-items: center;
+        padding: 6px;
+        border: 1px solid #233049;
+        border-radius: 8px;
+        background: #0f1626;
+      }
 
-        .mono {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 12px
-        }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
 
-        #canvasWrap {
-            position: relative;
-            overflow: auto;
-            background: #0b0f18
-        }
+      #canvasWrap {
+        position: relative;
+        overflow: auto;
+        background: #0b0f18;
+      }
 
-        #view {
-            display: block;
-            margin: auto;
-            image-rendering: pixelated;
-            background: #0a0e16
-        }
+      #view {
+        display: block;
+        margin: auto;
+        image-rendering: pixelated;
+        background: #0a0e16;
+      }
 
-        .hint {
-            color: #9fb1d9
-        }
+      .hint {
+        color: #9fb1d9;
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
     <header>
-        <h1>常時統合表示：マップ基礎キャンバス ← 全レイヤー合成（非破壊保持）</h1>
-        <span class="pill" id="selInfo">選択セル:(-,-)</span>
+      <h1>常時統合表示：マップ基礎キャンバス ← 全レイヤー合成（非破壊保持）</h1>
+      <span class="pill" id="selInfo">選択セル:(-,-)</span>
     </header>
 
     <aside id="left">
-        <div class="section">
-            <div class="row">
-                <label>セル解像度 n×n</label><input id="nPx" type="number" min="4" max="128" step="1" value="16">
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label>マップ l×m（列×行）</label><input id="cols" type="number" min="1" max="64" value="8">
-                <input id="rows" type="number" min="1" max="64" value="6">
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label>表示倍率</label><input id="scale" type="number" min="2" max="40" value="20">
-                <button id="rebuild" class="primary">作成/再生成</button>
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label><input type="checkbox" id="bilinear">双一次補間（アフィン時）</label>
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label>背景色</label><input id="backgroundColor" type="color" value="#ffffff">
-                <label><input type="checkbox" id="showGrid" checked>グリッド線を表示</label>
-                <label><input type="checkbox" id="showCellGrid">セル内グリッド線</label>
-            </div>
+      <div class="section">
+        <div class="row">
+          <label>セル解像度 n×n</label
+          ><input
+            id="nPx"
+            type="number"
+            min="4"
+            max="128"
+            step="1"
+            value="16"
+          />
         </div>
+        <div class="row" style="margin-top: 6px">
+          <label>マップ l×m（列×行）</label
+          ><input id="cols" type="number" min="1" max="64" value="8" />
+          <input id="rows" type="number" min="1" max="64" value="6" />
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <label>表示倍率</label
+          ><input id="scale" type="number" min="2" max="40" value="20" />
+          <button id="rebuild" class="primary">作成/再生成</button>
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <label
+            ><input
+              type="checkbox"
+              id="bilinear"
+            />双一次補間（アフィン時）</label
+          >
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <label>背景色</label
+          ><input id="backgroundColor" type="color" value="#ffffff" />
+          <label
+            ><input
+              type="checkbox"
+              id="showGrid"
+              checked
+            />グリッド線を表示</label
+          >
+          <label
+            ><input type="checkbox" id="showCellGrid" />セル内グリッド線</label
+          >
+        </div>
+      </div>
 
-        <div class="section">
-            <div class="row">
-                <label>ツール</label>
-                <select id="tool">
-                    <option value="rasterPen">ラスターペン</option>
-                    <option value="gridPen">グリッドペン</option>
-                    <option value="picker">スポイト</option>
-                    <option value="affineGizmo">アフィン（ドラッグ操作）</option>
-                </select>
-                <label>ブラシ</label><input id="brush" type="number" min="1" max="64" value="1">
-                <label>色</label><input id="color" type="color" value="#ffffff">
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label><input type="checkbox" id="snap">グリッドペン：整数スナップ</label>
-            </div>
+      <div class="section">
+        <div class="row">
+          <label>ツール</label>
+          <select id="tool">
+            <option value="rasterPen">ラスターペン</option>
+            <option value="gridPen">グリッドペン</option>
+            <option value="picker">スポイト</option>
+            <option value="affineGizmo">アフィン（ドラッグ操作）</option>
+          </select>
+          <label>ブラシ</label
+          ><input id="brush" type="number" min="1" max="64" value="1" />
+          <label>色</label><input id="color" type="color" value="#ffffff" />
         </div>
+        <div class="row" style="margin-top: 6px">
+          <label
+            ><input
+              type="checkbox"
+              id="snap"
+            />グリッドペン：整数スナップ</label
+          >
+        </div>
+      </div>
 
-        <div class="section">
-            <div class="row">
-                <button id="addRaster">レイヤー追加：ラスタ</button>
-                <button id="addGrid">レイヤー追加：グリッド</button>
-                <button id="addText">レイヤー追加：文字</button>
-            </div>
-            <div class="hr"></div>
-            <div class="list" id="layerList"></div>
-            <div class="row" style="margin-top:6px">
-                <button id="layerUp">↑</button>
-                <button id="layerDown">↓</button>
-                <button id="removeLayer">削除</button>
-                <button id="clearLayer">消去</button>
-            </div>
-            <div class="row" style="margin-top:6px">
-                <!-- [CHG] 非破壊 / 破壊を分離 -->
-                <button id="bakeLayerNonDestructive" class="primary">選択レイヤー→セルに非破壊焼き付け</button>
-                <button id="bakeLayerAndRemove">選択レイヤー→セルに焼き付け後レイヤー削除（破壊）</button>
-            </div>
-            <div class="row" style="margin-top:6px">
-                <button id="bakeAllVisible" class="primary">可視レイヤーを全て非破壊焼き付け</button>
-                <button id="clearMap">マップ全消去（破壊）</button>
-            </div>
+      <div class="section">
+        <div class="row">
+          <button id="addRaster">レイヤー追加：ラスタ</button>
+          <button id="addGrid">レイヤー追加：グリッド</button>
+          <button id="addText">レイヤー追加：文字</button>
         </div>
+        <div class="hr"></div>
+        <div class="list" id="layerList"></div>
+        <div class="row" style="margin-top: 6px">
+          <button id="layerUp">↑</button>
+          <button id="layerDown">↓</button>
+          <button id="removeLayer">削除</button>
+          <button id="clearLayer">消去</button>
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <!-- [CHG] 非破壊 / 破壊を分離 -->
+          <button id="bakeLayerNonDestructive" class="primary">
+            選択レイヤー→セルに非破壊焼き付け
+          </button>
+          <button id="bakeLayerAndRemove">
+            選択レイヤー→セルに焼き付け後レイヤー削除（破壊）
+          </button>
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="bakeAllVisible" class="primary">
+            可視レイヤーを全て非破壊焼き付け
+          </button>
+          <button id="clearMap">マップ全消去（破壊）</button>
+        </div>
+      </div>
 
-        <div class="section" id="textPanel" style="display:none">
-            <div class="row">
-                <label>文字</label><input id="charText" value="A" maxlength="2" style="width:80px">
-                <label>フォント</label><input id="charFont" value="bold 14px monospace" style="width:160px">
-                <label>色</label><input id="charColor" type="color" value="#00ffff">
-            </div>
+      <div class="section" id="textPanel" style="display: none">
+        <div class="row">
+          <label>文字</label
+          ><input id="charText" value="A" maxlength="2" style="width: 80px" />
+          <label>フォント</label
+          ><input
+            id="charFont"
+            value="bold 14px monospace"
+            style="width: 160px"
+          />
+          <label>色</label><input id="charColor" type="color" value="#00ffff" />
         </div>
+      </div>
 
-        <div class="section" id="affinePanel" style="display:none">
-            <div class="row"><span class="pill">アフィン（選択レイヤーへ適用・非破壊）</span></div>
-            <div class="row" style="margin-top:6px">
-                <label>tx</label><input id="tx" type="number" step="0.1" value="0">
-                <label>ty</label><input id="ty" type="number" step="0.1" value="0">
-                <label>sx</label><input id="sx" type="number" step="0.05" value="1">
-                <label>sy</label><input id="sy" type="number" step="0.05" value="1">
-            </div>
-            <div class="row" style="margin-top:6px">
-                <label>rot(deg)</label><input id="rot" type="number" step="1" value="0">
-                <label>kx</label><input id="kx" type="number" step="0.05" value="0">
-                <label>ky</label><input id="ky" type="number" step="0.05" value="0">
-                <label><input type="checkbox" id="mirrorX">鏡像X</label>
-                <label><input type="checkbox" id="mirrorY">鏡像Y</label>
-                <button id="applyAffine" class="primary">適用</button>
-            </div>
-            <div class="row" id="filterPanel" style="margin-top:6px">
-                <span class="pill">フィルター（非破壊）</span>
-                <label><input type="checkbox" id="filterGrayscale">グレースケール</label>
-                <label><input type="checkbox" id="filterBinarize">２値化</label>
-                <label><input type="checkbox" id="filterErosion">Erosion</label>
-                <label><input type="checkbox" id="filterDilation">Dilation</label>
-                <label><input type="checkbox" id="filterGaussian">ガウス</label>
-            </div>
-            <div class="row" id="filterSettings" style="margin-top:6px">
-                <label>２値閾値</label><input id="filterThreshold" type="number" min="0" max="255" value="128">
-                <label>ガウス半径</label>
-                <select id="filterGaussianRadius">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select>
-            </div>
+      <div class="section" id="affinePanel" style="display: none">
+        <div class="row">
+          <span class="pill">アフィン（選択レイヤーへ適用・非破壊）</span>
         </div>
+        <div class="row" style="margin-top: 6px">
+          <label>tx</label><input id="tx" type="number" step="0.1" value="0" />
+          <label>ty</label><input id="ty" type="number" step="0.1" value="0" />
+          <label>sx</label
+          ><input id="sx" type="number" step="0.05" value="1" />
+          <label>sy</label><input id="sy" type="number" step="0.05" value="1" />
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <label>rot(deg)</label
+          ><input id="rot" type="number" step="1" value="0" /> <label>kx</label
+          ><input id="kx" type="number" step="0.05" value="0" />
+          <label>ky</label><input id="ky" type="number" step="0.05" value="0" />
+          <label><input type="checkbox" id="mirrorX" />鏡像X</label>
+          <label><input type="checkbox" id="mirrorY" />鏡像Y</label>
+          <button id="applyAffine" class="primary">適用</button>
+        </div>
+        <div class="row" id="filterPanel" style="margin-top: 6px">
+          <span class="pill">フィルター（非破壊）</span>
+          <label
+            ><input type="checkbox" id="filterGrayscale" />グレースケール</label
+          >
+          <label><input type="checkbox" id="filterBinarize" />２値化</label>
+          <label><input type="checkbox" id="filterErosion" />Erosion</label>
+          <label><input type="checkbox" id="filterDilation" />Dilation</label>
+          <label><input type="checkbox" id="filterGaussian" />ガウス</label>
+        </div>
+        <div class="row" id="filterSettings" style="margin-top: 6px">
+          <label>２値閾値</label
+          ><input
+            id="filterThreshold"
+            type="number"
+            min="0"
+            max="255"
+            value="128"
+          />
+          <label>ガウス半径</label>
+          <select id="filterGaussianRadius">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
     </aside>
 
     <main id="main">
-        <div id="canvasWrap"><canvas id="view" width="800" height="600"></canvas></div>
-        <div
-            style="padding:6px 10px; border-top:1px solid var(--line); display:flex; justify-content:space-between; font-size:12px; color:var(--muted)">
-            <div>座標 <span class="mono" id="pos">(-,-)</span></div>
-            <div>セル内px <span class="mono" id="cellpx">(-,-)</span></div>
-            <div>アクティブ色 <span class="mono" id="acolor">#ffffff</span></div>
-        </div>
+      <div id="canvasWrap">
+        <canvas id="view" width="800" height="600"></canvas>
+      </div>
+      <div
+        style="
+          padding: 6px 10px;
+          border-top: 1px solid var(--line);
+          display: flex;
+          justify-content: space-between;
+          font-size: 12px;
+          color: var(--muted);
+        "
+      >
+        <div>座標 <span class="mono" id="pos">(-,-)</span></div>
+        <div>セル内px <span class="mono" id="cellpx">(-,-)</span></div>
+        <div>アクティブ色 <span class="mono" id="acolor">#ffffff</span></div>
+      </div>
     </main>
 
     <div id="foot">
-        <span class="hint">常時統合：基礎マップキャンバス = 「焼き付け済みセル」＋「可視レイヤー全合成」。データ（セル／レイヤー）は破壊命令まで保持。</span>
+      <span class="hint"
+        >常時統合：基礎マップキャンバス =
+        「焼き付け済みセル」＋「可視レイヤー全合成」。データ（セル／レイヤー）は破壊命令まで保持。</span
+      >
     </div>
 
     <script>
-        (() => {
-            // ===== 基本状態 =====
-            let n = 16, cols = 8, rows = 6, scale = 20;
-            let backgroundColor = '#ffffff';
-            let showGrid = true;
-            let showCellGrid = false;
-            const $ = s => document.querySelector(s);
-            const view = $('#view'); const vctx = view.getContext('2d');
-            const posEl = $('#pos'), cellpxEl = $('#cellpx'), selInfo = $('#selInfo'), acolor = $('#acolor');
-            const backgroundInput = $('#backgroundColor');
-            const showGridInput = $('#showGrid');
-            const showCellGridInput = $('#showCellGrid');
-            const filterUI = {
-                panel: $('#filterPanel'),
-                settings: $('#filterSettings'),
-                grayscale: $('#filterGrayscale'),
-                binarize: $('#filterBinarize'),
-                erosion: $('#filterErosion'),
-                dilation: $('#filterDilation'),
-                gaussian: $('#filterGaussian'),
-                threshold: $('#filterThreshold'),
-                radius: $('#filterGaussianRadius'),
-            };
-
-            if (backgroundInput) backgroundColor = backgroundInput.value || backgroundColor;
-            if (showGridInput) showGrid = showGridInput.checked;
-            if (showCellGridInput) showCellGrid = showCellGridInput.checked;
-
-            // マップ：セルごとの「焼き付け済み」キャンバス（編集保持用：非破壊）
-            let mapCells = []; // [{canvas,ctx}]
-            // マップ全体の基礎キャンバス（常時統合結果をここに描く）
-            let baseCan, baseCtx;
-
-            // レイヤー（編集保持用：非破壊）
-            // 各レイヤーは「対象セル座標 (cx,cy)」と「内部キャンバス n×n」を持つ
-            // type: 'raster'|'grid'|'text'
-            // affine: {a,b,c,d,e,f}
-            // text?: {str,font,color}
-            let layers = []; let activeLayerId = null;
-
-            const idgen = (() => { let i = 0; return () => 'L' + (++i) })();
-
-            function newOffscreen(w, h) {
-                const c = document.createElement('canvas'); c.width = w; c.height = h;
-                const x = c.getContext('2d', { willReadFrequently: true });
-                x.imageSmoothingEnabled = false;
-                return { canvas: c, ctx: x };
-            }
-            function clearCanvas(ctx, w, h) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.restore(); }
-            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-            const deg2rad = d => d * Math.PI / 180;
-
-            let selected = { cx: -1, cy: -1 };
-
-            // ===== 構築 =====
-            function buildMap() {
-                mapCells = [];
-                for (let i = 0; i < cols * rows; i++) {
-                    const { canvas, ctx } = newOffscreen(n, n);
-                    mapCells.push({ canvas, ctx });
-                }
-                baseCan = document.createElement('canvas');
-                baseCan.width = cols * n; baseCan.height = rows * n;
-                baseCtx = baseCan.getContext('2d', { willReadFrequently: false });
-                baseCtx.imageSmoothingEnabled = false;
-
-                view.width = cols * n * scale;
-                view.height = rows * n * scale;
-            }
-
-            // ===== レイヤー =====
-            function addLayer(type) {
-                const { canvas, ctx } = newOffscreen(n, n);
-                const L = {
-                    id: idgen(), type, cx: (selected.cx < 0 ? 0 : selected.cx), cy: (selected.cy < 0 ? 0 : selected.cy),
-                    visible: true, opacity: 1, name: (type === 'raster' ? 'Raster' : type === 'grid' ? 'Grid' : 'Text'),
-                    canvas, ctx,
-                    affine: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
-                    filters: {
-                        grayscale: false,
-                        binarize: false,
-                        erosion: false,
-                        dilation: false,
-                        gaussian: false,
-                        threshold: 128,
-                        gaussianRadius: 1,
-                    },
-                    filterCache: null,
-                    text: (type === 'text' ? { str: $('#charText').value || 'A', font: $('#charFont').value || `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`, color: $('#charColor').value || '#00ffff' } : null)
-                };
-                if (type === 'text') paintText(L);
-                layers.push(L); activeLayerId = L.id;
-                refreshLayerList(); refreshPanels(); render();
-            }
-            function removeActiveLayer() {
-                if (!activeLayerId) return;
-                layers = layers.filter(l => l.id !== activeLayerId);
-                activeLayerId = layers.length ? layers[layers.length - 1].id : null;
-                refreshLayerList(); refreshPanels(); render();
-            }
-            function clearActiveLayer() {
-                const L = layers.find(l => l.id === activeLayerId); if (!L) return;
-                clearCanvas(L.ctx, n, n);
-                if (L.type === 'text') paintText(L);
-                markLayerFilterDirty(L);
-                render();
-            }
-            function layerIndex(id) { return layers.findIndex(l => l.id === id); }
-            function moveLayer(dir) {
-                if (!activeLayerId) return;
-                const i = layerIndex(activeLayerId); if (i < 0) return;
-                const j = i + dir; if (j < 0 || j >= layers.length) return;
-                [layers[i], layers[j]] = [layers[j], layers[i]];
-                refreshLayerList(); render();
-            }
-
-            function paintText(L) {
-                const ctx = L.ctx;
-                clearCanvas(ctx, n, n);
-                ctx.save();
-                ctx.imageSmoothingEnabled = true;
-                ctx.fillStyle = L.text.color;
-                ctx.font = L.text.font;
-                ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-                ctx.translate(n / 2, n / 2);
-                ctx.fillText(L.text.str, 0, 0, n * 1.2);
-                ctx.restore();
-                markLayerFilterDirty(L);
-            }
-
-            // ===== アフィン =====
-            function readAffineUI() {
-                const tx = parseFloat($('#tx').value || 0), ty = parseFloat($('#ty').value || 0);
-                let sx = parseFloat($('#sx').value || 1), sy = parseFloat($('#sy').value || 1);
-                const rot = deg2rad(parseFloat($('#rot').value || 0));
-                const kx = parseFloat($('#kx').value || 0), ky = parseFloat($('#ky').value || 0);
-                const mx = $('#mirrorX').checked ? -1 : 1, my = $('#mirrorY').checked ? -1 : 1;
-                sx *= mx; sy *= my;
-                // S -> Skew -> R -> T
-                let a = sx, b = 0, c = 0, d = sy, e = 0, f = 0;
-                // skew
-                let a1 = 1 * a + kx * b, b1 = ky * a + 1 * b;
-                let c1 = 1 * c + kx * d, d1 = ky * c + 1 * d;
-                a = a1; b = b1; c = c1; d = d1;
-                // rot
-                const co = Math.cos(rot), si = Math.sin(rot);
-                a1 = co * a + (-si) * b; b1 = si * a + co * b;
-                c1 = co * c + (-si) * d; d1 = si * c + co * d;
-                a = a1; b = b1; c = c1; d = d1;
-                // trans
-                e = tx; f = ty;
-                return { a, b, c, d, e, f };
-            }
-            // [ADD] アフィンUI ←→ レイヤー間の同期
-            function setAffineUI({ tx = 0, ty = 0, sx = 1, sy = 1, rot = 0, kx = 0, ky = 0, mx = false, my = false }) {
-                $('#tx').value = tx; $('#ty').value = ty; $('#sx').value = sx; $('#sy').value = sy;
-                $('#rot').value = rot; $('#kx').value = kx; $('#ky').value = ky;
-                $('#mirrorX').checked = !!mx; $('#mirrorY').checked = !!my;
-            }
-            function paramsToAffine(p) {
-                // UIパラメータから 2x3 行列へ（readAffineUI と同等だが明示的に使用）
-                const tx = p.tx || 0, ty = p.ty || 0;
-                let sx = (p.sx == null ? 1 : p.sx), sy = (p.sy == null ? 1 : p.sy);
-                const rot = deg2rad(p.rot || 0);
-                const kx = p.kx || 0, ky = p.ky || 0;
-                if (p.mx) sx *= -1; if (p.my) sy *= -1;
-                let a = sx, b = 0, c = 0, d = sy, e = 0, f = 0;
-                let a1 = 1 * a + kx * b, b1 = ky * a + 1 * b;
-                let c1 = 1 * c + kx * d, d1 = ky * c + 1 * d;
-                a = a1; b = b1; c = c1; d = d1;
-                const co = Math.cos(rot), si = Math.sin(rot);
-                a1 = co * a + (-si) * b; b1 = si * a + co * b;
-                c1 = co * c + (-si) * d; d1 = si * c + co * d;
-                a = a1; b = b1; c = c1; d = d1;
-                e = tx; f = ty;
-                return { a, b, c, d, e, f };
-            }
-            // [ADD] 2x3アフィン行列の逆（レイヤー空間ヒットテスト用）
-            function invertAffine(m) {
-                const det = m.a * m.d - m.b * m.c;
-                if (Math.abs(det) < 1e-8) return null;
-                const id = 1 / det;
-                const a = m.d * id, b = -m.b * id;
-                const c = -m.c * id, d = m.a * id;
-                const e = -(a * m.e + c * m.f), f = -(b * m.e + d * m.f);
-                return { a, b, c, d, e, f };
-            }
-            // [ADD] (x,y) をアフィンで変換
-            function applyAffine(m, x, y) { return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; }
-
-            function ensureFilterConfig(L) {
-                if (!L) return;
-                if (!L.filters) {
-                    L.filters = {
-                        grayscale: false,
-                        binarize: false,
-                        erosion: false,
-                        dilation: false,
-                        gaussian: false,
-                        threshold: 128,
-                        gaussianRadius: 1,
-                    };
-                } else {
-                    L.filters.grayscale = !!L.filters.grayscale;
-                    L.filters.binarize = !!L.filters.binarize;
-                    L.filters.erosion = !!L.filters.erosion;
-                    L.filters.dilation = !!L.filters.dilation;
-                    L.filters.gaussian = !!L.filters.gaussian;
-                    const th = parseInt(L.filters.threshold, 10);
-                    L.filters.threshold = Number.isFinite(th) ? clamp(th, 0, 255) : 128;
-                    const gr = parseInt(L.filters.gaussianRadius, 10);
-                    L.filters.gaussianRadius = Number.isFinite(gr) ? clamp(gr, 1, 4) : 1;
-                }
-            }
-
-            function hasActiveFilters(L) {
-                if (!L) return false;
-                ensureFilterConfig(L);
-                const f = L.filters;
-                return !!(f.grayscale || f.binarize || f.erosion || f.dilation || f.gaussian);
-            }
-
-            function ensureFilterCache(L) {
-                if (!L) return;
-                if (!L.filterCache || L.filterCache.canvas.width !== L.canvas.width || L.filterCache.canvas.height !== L.canvas.height) {
-                    const { canvas, ctx } = newOffscreen(L.canvas.width, L.canvas.height);
-                    L.filterCache = { canvas, ctx, dirty: true };
-                }
-            }
-
-            function markLayerFilterDirty(L) {
-                if (L && L.filterCache) {
-                    L.filterCache.dirty = true;
-                }
-            }
-
-            function getLayerRenderCanvas(L) {
-                if (!hasActiveFilters(L)) return L.canvas;
-                ensureFilterCache(L);
-                if (L.filterCache.dirty) {
-                    applyFiltersToLayer(L);
-                }
-                return L.filterCache.canvas;
-            }
-
-            function applyFiltersToLayer(L) {
-                ensureFilterConfig(L);
-                ensureFilterCache(L);
-                const w = L.canvas.width;
-                const h = L.canvas.height;
-                const src = L.ctx.getImageData(0, 0, w, h);
-                let data = new Uint8ClampedArray(src.data);
-                let grayscale = false;
-                const f = L.filters;
-                if (f.grayscale) {
-                    data = filterToGrayscale(data);
-                    grayscale = true;
-                }
-                if (f.binarize) {
-                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
-                    data = filterBinarize(data, f.threshold);
-                }
-                if (f.erosion) {
-                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
-                    data = filterMorphology(data, w, h, 'erode');
-                }
-                if (f.dilation) {
-                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
-                    data = filterMorphology(data, w, h, 'dilate');
-                }
-                if (f.gaussian && f.gaussianRadius > 0) {
-                    data = filterGaussianBlur(data, w, h, f.gaussianRadius);
-                }
-                const out = new ImageData(w, h);
-                out.data.set(data);
-                L.filterCache.ctx.putImageData(out, 0, 0);
-                L.filterCache.dirty = false;
-            }
-
-            function filterToGrayscale(data) {
-                const out = new Uint8ClampedArray(data.length);
-                for (let i = 0; i < data.length; i += 4) {
-                    const a = data[i + 3];
-                    if (a === 0) {
-                        out[i] = out[i + 1] = out[i + 2] = 0;
-                        out[i + 3] = 0;
-                        continue;
-                    }
-                    const y = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-                    out[i] = out[i + 1] = out[i + 2] = y;
-                    out[i + 3] = a;
-                }
-                return out;
-            }
-
-            function filterBinarize(data, threshold) {
-                const out = new Uint8ClampedArray(data.length);
-                const th = clamp(threshold == null ? 128 : threshold, 0, 255);
-                for (let i = 0; i < data.length; i += 4) {
-                    const a = data[i + 3];
-                    if (a === 0) {
-                        out[i] = out[i + 1] = out[i + 2] = 0;
-                        out[i + 3] = 0;
-                        continue;
-                    }
-                    const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-                    const v = (y >= th) ? 255 : 0;
-                    out[i] = out[i + 1] = out[i + 2] = v;
-                    out[i + 3] = v ? 255 : 0;
-                }
-                return out;
-            }
-
-            function filterMorphology(data, w, h, mode) {
-                const src = new Uint8Array(w * h);
-                const alpha = new Uint8Array(w * h);
-                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-                    src[j] = data[i];
-                    alpha[j] = data[i + 3];
-                }
-                const out = new Uint8Array(w * h);
-                const useMin = (mode === 'erode');
-                for (let y = 0; y < h; y++) {
-                    for (let x = 0; x < w; x++) {
-                        let best = useMin ? 255 : 0;
-                        for (let ky = -1; ky <= 1; ky++) {
-                            const yy = clamp(y + ky, 0, h - 1);
-                            for (let kx = -1; kx <= 1; kx++) {
-                                const xx = clamp(x + kx, 0, w - 1);
-                                const idx = yy * w + xx;
-                                const val = alpha[idx] === 0 ? (useMin ? 255 : 0) : src[idx];
-                                best = useMin ? Math.min(best, val) : Math.max(best, val);
-                            }
-                        }
-                        out[y * w + x] = best;
-                    }
-                }
-                const rgba = new Uint8ClampedArray(data.length);
-                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-                    const v = out[j];
-                    rgba[i] = rgba[i + 1] = rgba[i + 2] = v;
-                    rgba[i + 3] = v;
-                }
-                return rgba;
-            }
-
-            function gaussianWeights(radius) {
-                const r = Math.max(1, radius | 0);
-                const size = r * 2 + 1;
-                const sigma = r / 1.5 + 0.5;
-                const weights = new Array(size);
-                let sum = 0;
-                for (let i = 0; i < size; i++) {
-                    const x = i - r;
-                    const w = Math.exp(-(x * x) / (2 * sigma * sigma));
-                    weights[i] = w;
-                    sum += w;
-                }
-                for (let i = 0; i < size; i++) weights[i] /= sum;
-                return weights;
-            }
-
-            function filterGaussianBlur(data, w, h, radius) {
-                if (radius <= 0) return data;
-                const r = Math.max(1, radius | 0);
-                const weights = gaussianWeights(r);
-                const tmp = new Float32Array(data.length);
-                const out = new Uint8ClampedArray(data.length);
-
-                for (let y = 0; y < h; y++) {
-                    for (let x = 0; x < w; x++) {
-                        const base = (y * w + x) * 4;
-                        for (let c = 0; c < 4; c++) {
-                            let acc = 0;
-                            for (let k = -r; k <= r; k++) {
-                                const xx = clamp(x + k, 0, w - 1);
-                                const idx = (y * w + xx) * 4 + c;
-                                acc += data[idx] * weights[k + r];
-                            }
-                            tmp[base + c] = acc;
-                        }
-                    }
-                }
-
-                for (let y = 0; y < h; y++) {
-                    for (let x = 0; x < w; x++) {
-                        const base = (y * w + x) * 4;
-                        for (let c = 0; c < 4; c++) {
-                            let acc = 0;
-                            for (let k = -r; k <= r; k++) {
-                                const yy = clamp(y + k, 0, h - 1);
-                                const idx = (yy * w + x) * 4 + c;
-                                acc += tmp[idx] * weights[k + r];
-                            }
-                            out[base + c] = Math.max(0, Math.min(255, Math.round(acc)));
-                        }
-                    }
-                }
-                return out;
-            }
-
-            // ===== 常時統合レンダリング =====
-            function composeBase() {
-                // 基礎キャンバスを「焼き付け済みセル」でタイル
-                baseCtx.save();
-                baseCtx.setTransform(1, 0, 0, 1, 0, 0);
-                clearCanvas(baseCtx, baseCan.width, baseCan.height);
-                baseCtx.imageSmoothingEnabled = false;
-                baseCtx.fillStyle = backgroundColor || '#ffffff';
-                baseCtx.fillRect(0, 0, baseCan.width, baseCan.height);
-
-                for (let r = 0; r < rows; r++) {
-                    for (let c = 0; c < cols; c++) {
-                        const cell = mapCells[r * cols + c];
-                        baseCtx.drawImage(cell.canvas, c * n, r * n);
-                    }
-                }
-                // 可視レイヤーを順に合成（非破壊・常時）
-                const bilinear = $('#bilinear').checked;
-                layers.forEach(L => {
-                    if (!L.visible) return;
-                    baseCtx.save();
-                    baseCtx.imageSmoothingEnabled = bilinear;
-                    baseCtx.globalAlpha = L.opacity;
-                    // レイヤーはセル座標起点（cx,cy）のセル領域に対して n×n をアフィン配置
-                    baseCtx.translate(L.cx * n, L.cy * n);
-                    baseCtx.transform(L.affine.a, L.affine.b, L.affine.c, L.affine.d, L.affine.e, L.affine.f);
-                    const source = getLayerRenderCanvas(L);
-                    baseCtx.drawImage(source, 0, 0);
-                    baseCtx.restore();
-                });
-
-                baseCtx.restore();
-            }
-
-            function render() {
-                composeBase();
-                // 表示キャンバスへ拡大転送
-                vctx.save();
-                vctx.setTransform(1, 0, 0, 1, 0, 0);
-                clearCanvas(vctx, view.width, view.height);
-                vctx.imageSmoothingEnabled = false;
-                vctx.drawImage(baseCan, 0, 0, baseCan.width, baseCan.height, 0, 0, view.width, view.height);
-
-                // グリッド線
-                view.style.backgroundColor = backgroundColor || '#ffffff';
-                if (showCellGrid) {
-                    vctx.strokeStyle = "rgba(120,140,170,0.12)";
-                    vctx.lineWidth = 1;
-                    for (let x = 0; x <= cols * n; x++) {
-                        if (x % n === 0) continue;
-                        const px = x * scale + 0.5;
-                        vctx.beginPath();
-                        vctx.moveTo(px, 0.5);
-                        vctx.lineTo(px, view.height + 0.5);
-                        vctx.stroke();
-                    }
-                    for (let y = 0; y <= rows * n; y++) {
-                        if (y % n === 0) continue;
-                        const py = y * scale + 0.5;
-                        vctx.beginPath();
-                        vctx.moveTo(0.5, py);
-                        vctx.lineTo(view.width + 0.5, py);
-                        vctx.stroke();
-                    }
-                }
-
-                if (showGrid) {
-                    vctx.strokeStyle = "rgba(120,140,170,0.28)";
-                    vctx.lineWidth = 1;
-                    for (let x = 0; x <= cols * n; x += n) {
-                        vctx.beginPath();
-                        vctx.moveTo(x * scale + 0.5, 0.5);
-                        vctx.lineTo(x * scale + 0.5, view.height + 0.5);
-                        vctx.stroke();
-                    }
-                    for (let y = 0; y <= rows * n; y += n) {
-                        vctx.beginPath();
-                        vctx.moveTo(0.5, y * scale + 0.5);
-                        vctx.lineTo(view.width + 0.5, y * scale + 0.5);
-                        vctx.stroke();
-                    }
-                }
-
-                // 選択セル枠
-                if (selected.cx >= 0) {
-                    vctx.strokeStyle = "#7aa2ff";
-                    vctx.lineWidth = 2;
-                    vctx.strokeRect(selected.cx * n * scale + 1, selected.cy * n * scale + 1, n * scale - 2, n * scale - 2);
-                }
-                // [ADD] アフィンギズモ（アフィンツール時のみ表示）
-                if ($('#tool').value === 'affineGizmo' && activeLayer()) {
-                    drawAffineGizmo();
-                }
-                vctx.restore();
-            }
-
-            // ===== 入力座標変換 =====
-            function viewToMap(e) {
-                const r = view.getBoundingClientRect();
-                const x = e.clientX - r.left, y = e.clientY - r.top;
-                const mx = x / scale, my = y / scale;
-                const cx = Math.floor(mx / n), cy = Math.floor(my / n);
-                const px = Math.floor(mx - cx * n), py = Math.floor(my - cy * n);
-                return { mx, my, cx, cy, px, py };
-            }
-            function setSelected(cx, cy) {
-                selected.cx = clamp(cx, 0, cols - 1);
-                selected.cy = clamp(cy, 0, rows - 1);
-                selInfo.textContent = `選択セル:(${selected.cx},${selected.cy})`;
-            }
-
-            // [ADD] アフィン用ギズモ状態
-            let gizmoActive = false, gizmoMode = null; // 'move' | 'scale' | 'rotate'
-            let gizmoStart = { x: 0, y: 0 };
-            let affineParams = { tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, kx: 0, ky: 0, mx: false, my: false }; // UIミラー
-            let filterUIUpdating = false;
-
-            function readUIToParams() {
-                affineParams = {
-                    tx: parseFloat($('#tx').value || 0),
-                    ty: parseFloat($('#ty').value || 0),
-                    sx: parseFloat($('#sx').value || 1),
-                    sy: parseFloat($('#sy').value || 1),
-                    rot: parseFloat($('#rot').value || 0),
-                    kx: parseFloat($('#kx').value || 0),
-                    ky: parseFloat($('#ky').value || 0),
-                    mx: $('#mirrorX').checked,
-                    my: $('#mirrorY').checked,
-                };
-            }
-            function writeParamsToUI() {
-                setAffineUI(affineParams);
-            }
-            function commitParamsToLayer(L) {
-                L.affine = paramsToAffine(affineParams);
-            }
-
-            // [ADD] ギズモ描画（選択セル内に n×n の枠＋ハンドル／回転リング）
-            // view座標で描画（スケール済み）
-            function drawAffineGizmo() {
-                const L = activeLayer(); if (!L) return;
-                if (selected.cx < 0) return;
-                const cellX = selected.cx * n * scale;
-                const cellY = selected.cy * n * scale;
-
-                // 現アフィンをセルpx座標→view座標に拡張
-                const A = L.affine;
-                // 4隅（レイヤー空間の 0,0 / n,0 / n,n / 0,n）
-                const p = [
-                    applyAffine(A, 0, 0),
-                    applyAffine(A, n, 0),
-                    applyAffine(A, n, n),
-                    applyAffine(A, 0, n)
-                ];
-                // viewスケール＆セルオフセット反映
-                const pv = p.map(q => ({ x: cellX + q.x * scale, y: cellY + q.y * scale }));
-
-                // 枠
-                vctx.save();
-                vctx.strokeStyle = "#ffd86a";
-                vctx.lineWidth = 2;
-                vctx.beginPath();
-                vctx.moveTo(pv[0].x, pv[0].y);
-                for (let i = 1; i < 4; i++) vctx.lineTo(pv[i].x, pv[i].y);
-                vctx.closePath(); vctx.stroke();
-
-                // 角ハンドル
-                const r = 5;
-                vctx.fillStyle = "#ffd86a";
-                pv.forEach(h => {
-                    vctx.beginPath(); vctx.arc(h.x, h.y, r, 0, Math.PI * 2); vctx.fill();
-                });
-
-                // 回転リング（外側）
-                // 中点4か所に小さな回転ハンドル
-                const mids = [
-                    { x: (pv[0].x + pv[1].x) / 2, y: (pv[0].y + pv[1].y) / 2 },
-                    { x: (pv[1].x + pv[2].x) / 2, y: (pv[1].y + pv[2].y) / 2 },
-                    { x: (pv[2].x + pv[3].x) / 2, y: (pv[2].y + pv[3].y) / 2 },
-                    { x: (pv[3].x + pv[0].x) / 2, y: (pv[3].y + pv[0].y) / 2 },
-                ];
-                vctx.fillStyle = "#7aa2ff";
-                mids.forEach(h => {
-                    vctx.beginPath(); vctx.arc(h.x, h.y, 4, 0, Math.PI * 2); vctx.fill();
-                });
-                vctx.restore();
-            }
-
-            // [ADD] ギズモ用ヒットテスト（view座標→レイヤー空間）
-            function hitTestAffineGizmo(e) {
-                const L = activeLayer(); if (!L) return null;
-                const p = viewToMap(e); // mx,my はセルpx単位
-                if (p.cx !== selected.cx || p.cy !== selected.cy) return null;
-
-                // レイヤー空間への変換：セル内px → アフィン逆写像
-                const inv = invertAffine(L.affine);
-                if (!inv) return null;
-                const lx = (p.px); const ly = (p.py);
-                const q = applyAffine(inv, lx, ly); // レイヤー空間（n×n基準）
-
-                // 角ハンドル近傍（±3px）
-                const near = (x, y) => (Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3);
-                if (near(0, 0) || near(n, 0) || near(n, n) || near(0, n)) return { mode: 'scale', corner: true };
-                // 内側 → move
-                if (q.x >= 0 && q.x <= n && q.y >= 0 && q.y <= n) return { mode: 'move' };
-                // 枠の外縁中点近傍 → rotate
-                const edgeNear = (x, y) => (Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3);
-                if (edgeNear(n / 2, 0) || edgeNear(n, n / 2) || edgeNear(n / 2, n) || edgeNear(0, n / 2)) return { mode: 'rotate' };
-                return null;
-            }
-
-            // ===== ペン描画は「レイヤー」へ（合成は常時） =====
-            let drawing = false; let lastPoint = null;
-            function activeLayer() { return layers.find(l => l.id === activeLayerId) || null; }
-
-            function drawDot(ctx, x, y, size, color, isRaster) {
-                ctx.save();
-                ctx.imageSmoothingEnabled = false;
-                ctx.fillStyle = color;
-                if (isRaster) {
-                    const r = size / 2;
-                    ctx.beginPath(); ctx.arc(x + 0.5, y + 0.5, r, 0, Math.PI * 2); ctx.fill();
-                } else {
-                    ctx.fillRect(x, y, size, size);
-                }
-                ctx.restore();
-            }
-            function drawLine(ctx, x0, y0, x1, y1, size, color, isRaster) {
-                const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
-                const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let err = dx - dy; let x = x0, y = y0;
-                while (true) {
-                    drawDot(ctx, x, y, size, color, isRaster);
-                    if (x === x1 && y === y1) break;
-                    const e2 = 2 * err;
-                    if (e2 > -dy) { err -= dy; x += sx; }
-                    if (e2 < dx) { err += dx; y += sy; }
-                }
-            }
-
-            view.addEventListener('mousedown', (e) => {
-                const p = viewToMap(e);
-                if (p.cx < 0 || p.cy < 0 || p.cx >= cols || p.cy >= rows) return;
-                setSelected(p.cx, p.cy);
-
-                const tool = $('#tool').value;
-
-                if (tool === 'picker') {
-                    const ix = Math.floor(p.mx), iy = Math.floor(p.my);
-                    const img = baseCtx.getImageData(ix, iy, 1, 1).data;
-                    const hex = '#' + [img[0], img[1], img[2]].map(v => v.toString(16).padStart(2, '0')).join('');
-                    $('#color').value = hex; acolor.textContent = hex;
-                    return;
-                }
-
-                if (tool === 'affineGizmo') {
-                    const L = activeLayer(); if (!L) return;
-                    // UI→params 同期
-                    readUIToParams();
-                    // 現レイヤーのアフィンを UI に反映（初回整合）
-                    // ※すでに別所で設定済みの場合もあるのでこの行は任意
-                    // writeParamsToUI();
-
-                    const hit = hitTestAffineGizmo(e);
-                    if (hit) {
-                        gizmoActive = true; gizmoMode = hit.mode;
-                        gizmoStart = { x: p.px, y: p.py };
-                    }
-                    render();
-                    return;
-                }
-
-                // --- 既存：ペン系 ---
-                const L = activeLayer(); if (!L) return;
-                L.cx = selected.cx; L.cy = selected.cy;
-
-                const size = clamp(parseInt($('#brush').value || 1, 10), 1, Math.max(1, Math.floor(n / 2)));
-                const color = $('#color').value; acolor.textContent = color;
-                const isRaster = (tool === 'rasterPen');
-                const x = clamp(p.px, 0, n - 1), y = clamp(p.py, 0, n - 1);
-                drawDot(L.ctx, x, y, size, color, isRaster);
-                markLayerFilterDirty(L);
-                drawing = true; lastPoint = { x, y };
-                render();
-            });
-
-            window.addEventListener('mouseup', () => {
-                drawing = false; lastPoint = null;
-                if (gizmoActive) {
-                    // ギズモ終了 → レイヤーへ確定
-                    const L = activeLayer(); if (L) { L.affine = paramsToAffine(affineParams); }
-                    gizmoActive = false; gizmoMode = null;
-                    render();
-                }
-            });
-
-            view.addEventListener('mousemove', (e) => {
-                const p = viewToMap(e);
-                posEl.textContent = `(${p.mx.toFixed(1)},${p.my.toFixed(1)})`;
-                cellpxEl.textContent = `(${p.px},${p.py})`;
-
-                const tool = $('#tool').value;
-
-                // アフィンギズモ操作中
-                if (tool === 'affineGizmo' && gizmoActive) {
-                    const L = activeLayer(); if (!L) return;
-                    const dx = p.px - gizmoStart.x;
-                    const dy = p.py - gizmoStart.y;
-
-                    // UI→params を土台とする
-                    readUIToParams();
-
-                    if (gizmoMode === 'move') {
-                        affineParams.tx += dx;
-                        affineParams.ty += dy;
-                    } else if (gizmoMode === 'scale') {
-                        // 単純スケール：ドラッグ量を n に正規化して sx,sy に加算
-                        affineParams.sx += dx / n;
-                        affineParams.sy += dy / n;
-                    } else if (gizmoMode === 'rotate') {
-                        // 中心(n/2,n/2) からの角度差
-                        const cx = n / 2, cy = n / 2;
-                        const a0 = Math.atan2(gizmoStart.y - cy, gizmoStart.x - cx);
-                        const a1 = Math.atan2(p.py - cy, p.px - cx);
-                        let diff = a1 - a0;
-                        if (!Number.isFinite(diff)) diff = 0;
-                        if (diff > Math.PI) diff -= Math.PI * 2;
-                        if (diff < -Math.PI) diff += Math.PI * 2;
-                        const ddeg = diff * 180 / Math.PI;
-                        affineParams.rot += ddeg;
-                    }
-                    gizmoStart = { x: p.px, y: p.py };
-
-                    // レイヤーへ反映 & UIへ反映
-                    commitParamsToLayer(L);
-                    writeParamsToUI();
-                    render();
-                    return;
-                }
-
-                // 既存：ペンドラッグ
-                if (!drawing) return;
-                const L = activeLayer(); if (!L) return;
-                const isRaster = (tool === 'rasterPen');
-                const size = clamp(parseInt($('#brush').value || 1, 10), 1, Math.max(1, Math.floor(n / 2)));
-                let x = clamp(p.px, 0, n - 1), y = clamp(p.py, 0, n - 1);
-                if (tool === 'gridPen' && $('#snap').checked) { x = Math.round(x); y = Math.round(y); }
-                const prev = lastPoint || { x, y };
-                drawLine(L.ctx, prev.x, prev.y, x, y, size, $('#color').value, isRaster);
-                markLayerFilterDirty(L);
-                lastPoint = { x, y };
-                render();
-            });
-
-            // ===== 破壊的操作 =====
-            function bakeLayerToCellNonDestructive(L) {
-                if (!L) return;
-                const cell = mapCells[L.cy * cols + L.cx];
-                const dst = cell.ctx;
-                const bilinear = $('#bilinear').checked;
-                dst.save();
-                dst.imageSmoothingEnabled = bilinear;
-                dst.transform(L.affine.a, L.affine.b, L.affine.c, L.affine.d, L.affine.e, L.affine.f);
-                const source = getLayerRenderCanvas(L);
-                dst.drawImage(source, 0, 0);
-                dst.restore();
-            }
-            // [ADD] 焼き付け後に当該レイヤーを削除（破壊）
-            function bakeLayerToCellAndRemove(L) {
-                bakeLayerToCellNonDestructive(L);
-                layers = layers.filter(x => x.id !== L.id);
-                activeLayerId = layers.length ? layers[layers.length - 1].id : null;
-                refreshLayerList(); refreshPanels();
-            }
-
-            // [CHG] 非破壊焼き付け
-            $('#bakeLayerNonDestructive').addEventListener('click', () => {
-                const L = activeLayer(); if (!L) return;
-                bakeLayerToCellNonDestructive(L);
-                render();
-            });
-            // [ADD] 破壊焼き付け（レイヤー削除）
-            $('#bakeLayerAndRemove').addEventListener('click', () => {
-                const L = activeLayer(); if (!L) return;
-                bakeLayerToCellAndRemove(L);
-                render();
-            });
-            $('#bakeAllVisible').addEventListener('click', () => {
-                layers.forEach(L => { if (L.visible) bakeLayerToCellNonDestructive(L); });
-                render();
-            });
-
-            $('#clearMap').addEventListener('click', () => {
-                mapCells.forEach(c => clearCanvas(c.ctx, n, n));
-                render();
-            });
-
-            // ===== UI =====
-            function refreshLayerList() {
-                const list = $('#layerList'); list.innerHTML = '';
-                layers.forEach(L => {
-                    const row = document.createElement('div'); row.className = 'item';
-                    const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'layerSel';
-                    radio.checked = (L.id === activeLayerId);
-                    radio.addEventListener('change', () => { activeLayerId = L.id; refreshPanels(); render(); });
-                    const name = document.createElement('input'); name.className = 'mono'; name.value = L.name;
-                    name.addEventListener('change', () => L.name = name.value);
-                    const vis = document.createElement('input'); vis.type = 'checkbox'; vis.checked = L.visible;
-                    vis.addEventListener('change', () => { L.visible = vis.checked; render(); });
-                    const meta = document.createElement('span'); meta.className = 'pill';
-                    meta.textContent = (L.type.toUpperCase()) + ` @(${L.cx},${L.cy})`;
-                    row.append(radio, name, vis, meta);
-                    list.appendChild(row);
-                });
-            }
-            function updateFilterUIAvailability() {
-                if (!filterUI) return;
-                if (filterUI.threshold) filterUI.threshold.disabled = !(filterUI.binarize && filterUI.binarize.checked);
-                if (filterUI.radius) filterUI.radius.disabled = !(filterUI.gaussian && filterUI.gaussian.checked);
-            }
-            function syncFilterUIFromLayer(L) {
-                if (!filterUI) return;
-                filterUIUpdating = true;
-                if (L) {
-                    ensureFilterConfig(L);
-                    if (filterUI.panel) filterUI.panel.style.display = '';
-                    if (filterUI.settings) filterUI.settings.style.display = '';
-                    if (filterUI.grayscale) filterUI.grayscale.checked = !!L.filters.grayscale;
-                    if (filterUI.binarize) filterUI.binarize.checked = !!L.filters.binarize;
-                    if (filterUI.erosion) filterUI.erosion.checked = !!L.filters.erosion;
-                    if (filterUI.dilation) filterUI.dilation.checked = !!L.filters.dilation;
-                    if (filterUI.gaussian) filterUI.gaussian.checked = !!L.filters.gaussian;
-                    if (filterUI.threshold) filterUI.threshold.value = L.filters.threshold;
-                    if (filterUI.radius) filterUI.radius.value = L.filters.gaussianRadius;
-                } else {
-                    if (filterUI.panel) filterUI.panel.style.display = 'none';
-                    if (filterUI.settings) filterUI.settings.style.display = 'none';
-                }
-                updateFilterUIAvailability();
-                filterUIUpdating = false;
-            }
-            function refreshPanels() {
-                const L = activeLayer();
-                // 文字パネル
-                $('#textPanel').style.display = (L && L.type === 'text') ? '' : 'none';
-                // アフィンパネル（全レイヤー共通）
-                $('#affinePanel').style.display = (L) ? '' : 'none';
-                syncFilterUIFromLayer(L);
-                if (L && L.type === 'text') {
-                    $('#charText').value = L.text.str; $('#charFont').value = L.text.font; $('#charColor').value = L.text.color;
-                }
-            }
-
-            function updateLayerFiltersFromUI() {
-                if (filterUIUpdating) return;
-                const L = activeLayer(); if (!L) return;
-                ensureFilterConfig(L);
-                if (filterUI.grayscale) L.filters.grayscale = filterUI.grayscale.checked;
-                if (filterUI.binarize) L.filters.binarize = filterUI.binarize.checked;
-                if (filterUI.erosion) L.filters.erosion = filterUI.erosion.checked;
-                if (filterUI.dilation) L.filters.dilation = filterUI.dilation.checked;
-                if (filterUI.gaussian) L.filters.gaussian = filterUI.gaussian.checked;
-                if (filterUI.threshold) {
-                    const th = clamp(parseInt(filterUI.threshold.value || '128', 10), 0, 255);
-                    L.filters.threshold = th;
-                    filterUI.threshold.value = th;
-                }
-                if (filterUI.radius) {
-                    const radius = clamp(parseInt(filterUI.radius.value || '1', 10), 1, 4);
-                    L.filters.gaussianRadius = radius;
-                    filterUI.radius.value = radius;
-                }
-                markLayerFilterDirty(L);
-                updateFilterUIAvailability();
-                render();
-            }
-
-            // 作成/再生成
-            $('#rebuild').addEventListener('click', () => {
-                n = clamp(parseInt($('#nPx').value || 16, 10), 4, 128);
-                cols = clamp(parseInt($('#cols').value || 8, 10), 1, 64);
-                rows = clamp(parseInt($('#rows').value || 6, 10), 1, 64);
-                scale = clamp(parseInt($('#scale').value || 20, 10), 2, 40);
-                buildMap();
-                selected = { cx: -1, cy: -1 }; selInfo.textContent = '選択セル:(-,-)';
-                render();
-            });
-
-            // レイヤー追加
-            $('#addRaster').addEventListener('click', () => addLayer('raster'));
-            $('#addGrid').addEventListener('click', () => addLayer('grid'));
-            $('#addText').addEventListener('click', () => addLayer('text'));
-            // レイヤー操作
-            $('#removeLayer').addEventListener('click', removeActiveLayer);
-            $('#clearLayer').addEventListener('click', clearActiveLayer);
-            $('#layerUp').addEventListener('click', () => moveLayer(-1));
-            $('#layerDown').addEventListener('click', () => moveLayer(1));
-
-            // 文字更新
-            $('#charText').addEventListener('change', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.str = $('#charText').value || 'A'; paintText(L); render(); });
-            $('#charFont').addEventListener('change', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.font = $('#charFont').value || `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`; paintText(L); render(); });
-            $('#charColor').addEventListener('input', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.color = $('#charColor').value || '#00ffff'; paintText(L); render(); });
-
-            ['grayscale', 'binarize', 'erosion', 'dilation', 'gaussian'].forEach(key => {
-                if (filterUI[key]) filterUI[key].addEventListener('change', updateLayerFiltersFromUI);
-            });
-            if (filterUI.threshold) filterUI.threshold.addEventListener('input', updateLayerFiltersFromUI);
-            if (filterUI.radius) filterUI.radius.addEventListener('change', updateLayerFiltersFromUI);
-
-            // アフィン適用
-            $('#applyAffine').addEventListener('click', () => {
-                const L = activeLayer(); if (!L) return;
-                // [CHG] UI->params->layer かつ UIも正規化して同期
-                readUIToParams();
-                commitParamsToLayer(L);
-                writeParamsToUI();
-                render();
-            });
-
-            // 表示設定
-            $('#bilinear').addEventListener('change', render);
-            if (backgroundInput) {
-                backgroundInput.addEventListener('input', () => {
-                    backgroundColor = backgroundInput.value || '#ffffff';
-                    render();
-                });
-            }
-            if (showGridInput) {
-                showGridInput.addEventListener('change', () => {
-                    showGrid = showGridInput.checked;
-                    render();
-                });
-            }
-            if (showCellGridInput) {
-                showCellGridInput.addEventListener('change', () => {
-                    showCellGrid = showCellGridInput.checked;
-                    render();
-                });
-            }
-
-            // 初期化
-            buildMap();
-            // サンプル：ラスタ1、文字1
-            addLayer('raster');
-            addLayer('text');
-            render();
-            // [ADD] 初期同期
-            readUIToParams();
-            writeParamsToUI();
+      (() => {
+        // ===== 基本状態 =====
+        let n = 16,
+          cols = 8,
+          rows = 6,
+          scale = 20;
+        let backgroundColor = "#ffffff";
+        let showGrid = true;
+        let showCellGrid = false;
+        const $ = (s) => document.querySelector(s);
+        const view = $("#view");
+        const vctx = view.getContext("2d");
+        const posEl = $("#pos"),
+          cellpxEl = $("#cellpx"),
+          selInfo = $("#selInfo"),
+          acolor = $("#acolor");
+        const backgroundInput = $("#backgroundColor");
+        const showGridInput = $("#showGrid");
+        const showCellGridInput = $("#showCellGrid");
+        const filterUI = {
+          panel: $("#filterPanel"),
+          settings: $("#filterSettings"),
+          grayscale: $("#filterGrayscale"),
+          binarize: $("#filterBinarize"),
+          erosion: $("#filterErosion"),
+          dilation: $("#filterDilation"),
+          gaussian: $("#filterGaussian"),
+          threshold: $("#filterThreshold"),
+          radius: $("#filterGaussianRadius"),
+        };
+
+        if (backgroundInput)
+          backgroundColor = backgroundInput.value || backgroundColor;
+        if (showGridInput) showGrid = showGridInput.checked;
+        if (showCellGridInput) showCellGrid = showCellGridInput.checked;
+
+        // マップ：セルごとの「焼き付け済み」キャンバス（編集保持用：非破壊）
+        let mapCells = []; // [{canvas,ctx}]
+        // マップ全体の基礎キャンバス（常時統合結果をここに描く）
+        let baseCan, baseCtx;
+
+        // レイヤー（編集保持用：非破壊）
+        // 各レイヤーは「対象セル座標 (cx,cy)」と「内部キャンバス n×n」を持つ
+        // type: 'raster'|'grid'|'text'
+        // affine: {a,b,c,d,e,f}
+        // text?: {str,font,color}
+        let layers = [];
+        let activeLayerId = null;
+
+        const idgen = (() => {
+          let i = 0;
+          return () => "L" + ++i;
         })();
-    </script>
-</body>
 
+        function newOffscreen(w, h) {
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const x = c.getContext("2d", { willReadFrequently: true });
+          x.imageSmoothingEnabled = false;
+          return { canvas: c, ctx: x };
+        }
+        function clearCanvas(ctx, w, h) {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          ctx.restore();
+        }
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const deg2rad = (d) => (d * Math.PI) / 180;
+
+        let selected = { cx: -1, cy: -1 };
+
+        // ===== 構築 =====
+        function buildMap() {
+          mapCells = [];
+          for (let i = 0; i < cols * rows; i++) {
+            const { canvas, ctx } = newOffscreen(n, n);
+            mapCells.push({ canvas, ctx });
+          }
+          baseCan = document.createElement("canvas");
+          baseCan.width = cols * n;
+          baseCan.height = rows * n;
+          baseCtx = baseCan.getContext("2d", { willReadFrequently: false });
+          baseCtx.imageSmoothingEnabled = false;
+
+          view.width = cols * n * scale;
+          view.height = rows * n * scale;
+        }
+
+        // ===== レイヤー =====
+        function addLayer(type) {
+          const { canvas, ctx } = newOffscreen(n, n);
+          const L = {
+            id: idgen(),
+            type,
+            cx: selected.cx < 0 ? 0 : selected.cx,
+            cy: selected.cy < 0 ? 0 : selected.cy,
+            visible: true,
+            opacity: 1,
+            name:
+              type === "raster" ? "Raster" : type === "grid" ? "Grid" : "Text",
+            canvas,
+            ctx,
+            affine: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
+            filters: {
+              grayscale: false,
+              binarize: false,
+              erosion: false,
+              dilation: false,
+              gaussian: false,
+              threshold: 128,
+              gaussianRadius: 1,
+            },
+            filterCache: null,
+            text:
+              type === "text"
+                ? {
+                    str: $("#charText").value || "A",
+                    font:
+                      $("#charFont").value ||
+                      `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`,
+                    color: $("#charColor").value || "#00ffff",
+                  }
+                : null,
+          };
+          if (type === "text") paintText(L);
+          layers.push(L);
+          activeLayerId = L.id;
+          refreshLayerList();
+          refreshPanels();
+          render();
+        }
+        function removeActiveLayer() {
+          if (!activeLayerId) return;
+          layers = layers.filter((l) => l.id !== activeLayerId);
+          activeLayerId = layers.length ? layers[layers.length - 1].id : null;
+          refreshLayerList();
+          refreshPanels();
+          render();
+        }
+        function clearActiveLayer() {
+          const L = layers.find((l) => l.id === activeLayerId);
+          if (!L) return;
+          clearCanvas(L.ctx, n, n);
+          if (L.type === "text") paintText(L);
+          markLayerFilterDirty(L);
+          render();
+        }
+        function layerIndex(id) {
+          return layers.findIndex((l) => l.id === id);
+        }
+        function moveLayer(dir) {
+          if (!activeLayerId) return;
+          const i = layerIndex(activeLayerId);
+          if (i < 0) return;
+          const j = i + dir;
+          if (j < 0 || j >= layers.length) return;
+          [layers[i], layers[j]] = [layers[j], layers[i]];
+          refreshLayerList();
+          render();
+        }
+
+        function paintText(L) {
+          const ctx = L.ctx;
+          clearCanvas(ctx, n, n);
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.fillStyle = L.text.color;
+          ctx.font = L.text.font;
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.translate(n / 2, n / 2);
+          ctx.fillText(L.text.str, 0, 0, n * 1.2);
+          ctx.restore();
+          markLayerFilterDirty(L);
+        }
+
+        // ===== アフィン =====
+        function readAffineUI() {
+          const tx = parseFloat($("#tx").value || 0),
+            ty = parseFloat($("#ty").value || 0);
+          let sx = parseFloat($("#sx").value || 1),
+            sy = parseFloat($("#sy").value || 1);
+          const rot = deg2rad(parseFloat($("#rot").value || 0));
+          const kx = parseFloat($("#kx").value || 0),
+            ky = parseFloat($("#ky").value || 0);
+          const mx = $("#mirrorX").checked ? -1 : 1,
+            my = $("#mirrorY").checked ? -1 : 1;
+          sx *= mx;
+          sy *= my;
+          // S -> Skew -> R -> T
+          let a = sx,
+            b = 0,
+            c = 0,
+            d = sy,
+            e = 0,
+            f = 0;
+          // skew
+          let a1 = 1 * a + kx * b,
+            b1 = ky * a + 1 * b;
+          let c1 = 1 * c + kx * d,
+            d1 = ky * c + 1 * d;
+          a = a1;
+          b = b1;
+          c = c1;
+          d = d1;
+          // rot
+          const co = Math.cos(rot),
+            si = Math.sin(rot);
+          a1 = co * a + -si * b;
+          b1 = si * a + co * b;
+          c1 = co * c + -si * d;
+          d1 = si * c + co * d;
+          a = a1;
+          b = b1;
+          c = c1;
+          d = d1;
+          // trans
+          e = tx;
+          f = ty;
+          return { a, b, c, d, e, f };
+        }
+        // [ADD] アフィンUI ←→ レイヤー間の同期
+        function setAffineUI({
+          tx = 0,
+          ty = 0,
+          sx = 1,
+          sy = 1,
+          rot = 0,
+          kx = 0,
+          ky = 0,
+          mx = false,
+          my = false,
+        }) {
+          $("#tx").value = tx;
+          $("#ty").value = ty;
+          $("#sx").value = sx;
+          $("#sy").value = sy;
+          $("#rot").value = rot;
+          $("#kx").value = kx;
+          $("#ky").value = ky;
+          $("#mirrorX").checked = !!mx;
+          $("#mirrorY").checked = !!my;
+        }
+        function paramsToAffine(p) {
+          // UIパラメータから 2x3 行列へ（readAffineUI と同等だが明示的に使用）
+          const tx = p.tx || 0,
+            ty = p.ty || 0;
+          let sx = p.sx == null ? 1 : p.sx,
+            sy = p.sy == null ? 1 : p.sy;
+          const rot = deg2rad(p.rot || 0);
+          const kx = p.kx || 0,
+            ky = p.ky || 0;
+          if (p.mx) sx *= -1;
+          if (p.my) sy *= -1;
+          let a = sx,
+            b = 0,
+            c = 0,
+            d = sy,
+            e = 0,
+            f = 0;
+          let a1 = 1 * a + kx * b,
+            b1 = ky * a + 1 * b;
+          let c1 = 1 * c + kx * d,
+            d1 = ky * c + 1 * d;
+          a = a1;
+          b = b1;
+          c = c1;
+          d = d1;
+          const co = Math.cos(rot),
+            si = Math.sin(rot);
+          a1 = co * a + -si * b;
+          b1 = si * a + co * b;
+          c1 = co * c + -si * d;
+          d1 = si * c + co * d;
+          a = a1;
+          b = b1;
+          c = c1;
+          d = d1;
+          e = tx;
+          f = ty;
+          return { a, b, c, d, e, f };
+        }
+        // [ADD] 2x3アフィン行列の逆（レイヤー空間ヒットテスト用）
+        function invertAffine(m) {
+          const det = m.a * m.d - m.b * m.c;
+          if (Math.abs(det) < 1e-8) return null;
+          const id = 1 / det;
+          const a = m.d * id,
+            b = -m.b * id;
+          const c = -m.c * id,
+            d = m.a * id;
+          const e = -(a * m.e + c * m.f),
+            f = -(b * m.e + d * m.f);
+          return { a, b, c, d, e, f };
+        }
+        // [ADD] (x,y) をアフィンで変換
+        function applyAffine(m, x, y) {
+          return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f };
+        }
+
+        function ensureFilterConfig(L) {
+          if (!L) return;
+          if (!L.filters) {
+            L.filters = {
+              grayscale: false,
+              binarize: false,
+              erosion: false,
+              dilation: false,
+              gaussian: false,
+              threshold: 128,
+              gaussianRadius: 1,
+            };
+          } else {
+            L.filters.grayscale = !!L.filters.grayscale;
+            L.filters.binarize = !!L.filters.binarize;
+            L.filters.erosion = !!L.filters.erosion;
+            L.filters.dilation = !!L.filters.dilation;
+            L.filters.gaussian = !!L.filters.gaussian;
+            const th = parseInt(L.filters.threshold, 10);
+            L.filters.threshold = Number.isFinite(th) ? clamp(th, 0, 255) : 128;
+            const gr = parseInt(L.filters.gaussianRadius, 10);
+            L.filters.gaussianRadius = Number.isFinite(gr)
+              ? clamp(gr, 1, 4)
+              : 1;
+          }
+        }
+
+        function hasActiveFilters(L) {
+          if (!L) return false;
+          ensureFilterConfig(L);
+          const f = L.filters;
+          return !!(
+            f.grayscale ||
+            f.binarize ||
+            f.erosion ||
+            f.dilation ||
+            f.gaussian
+          );
+        }
+
+        function ensureFilterCache(L) {
+          if (!L) return;
+          if (
+            !L.filterCache ||
+            L.filterCache.canvas.width !== L.canvas.width ||
+            L.filterCache.canvas.height !== L.canvas.height
+          ) {
+            const { canvas, ctx } = newOffscreen(
+              L.canvas.width,
+              L.canvas.height
+            );
+            L.filterCache = { canvas, ctx, dirty: true };
+          }
+        }
+
+        function markLayerFilterDirty(L) {
+          if (L && L.filterCache) {
+            L.filterCache.dirty = true;
+          }
+        }
+
+        function getLayerRenderCanvas(L) {
+          if (!hasActiveFilters(L)) return L.canvas;
+          ensureFilterCache(L);
+          if (L.filterCache.dirty) {
+            applyFiltersToLayer(L);
+          }
+          return L.filterCache.canvas;
+        }
+
+        function applyFiltersToLayer(L) {
+          ensureFilterConfig(L);
+          ensureFilterCache(L);
+          const w = L.canvas.width;
+          const h = L.canvas.height;
+          const src = L.ctx.getImageData(0, 0, w, h);
+          let data = new Uint8ClampedArray(src.data);
+          let grayscale = false;
+          const f = L.filters;
+          if (f.grayscale) {
+            data = filterToGrayscale(data);
+            grayscale = true;
+          }
+          if (f.binarize) {
+            if (!grayscale) {
+              data = filterToGrayscale(data);
+              grayscale = true;
+            }
+            data = filterBinarize(data, f.threshold);
+          }
+          if (f.erosion) {
+            if (!grayscale) {
+              data = filterToGrayscale(data);
+              grayscale = true;
+            }
+            data = filterMorphology(data, w, h, "erode");
+          }
+          if (f.dilation) {
+            if (!grayscale) {
+              data = filterToGrayscale(data);
+              grayscale = true;
+            }
+            data = filterMorphology(data, w, h, "dilate");
+          }
+          if (f.gaussian && f.gaussianRadius > 0) {
+            data = filterGaussianBlur(data, w, h, f.gaussianRadius);
+          }
+          const out = new ImageData(w, h);
+          out.data.set(data);
+          L.filterCache.ctx.putImageData(out, 0, 0);
+          L.filterCache.dirty = false;
+        }
+
+        function filterToGrayscale(data) {
+          const out = new Uint8ClampedArray(data.length);
+          for (let i = 0; i < data.length; i += 4) {
+            const a = data[i + 3];
+            if (a === 0) {
+              out[i] = out[i + 1] = out[i + 2] = 0;
+              out[i + 3] = 0;
+              continue;
+            }
+            const y = Math.round(
+              0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
+            );
+            out[i] = out[i + 1] = out[i + 2] = y;
+            out[i + 3] = a;
+          }
+          return out;
+        }
+
+        function filterBinarize(data, threshold) {
+          const out = new Uint8ClampedArray(data.length);
+          const th = clamp(threshold == null ? 128 : threshold, 0, 255);
+          for (let i = 0; i < data.length; i += 4) {
+            const a = data[i + 3];
+            if (a === 0) {
+              out[i] = out[i + 1] = out[i + 2] = 0;
+              out[i + 3] = 0;
+              continue;
+            }
+            const y =
+              0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            const v = y >= th ? 255 : 0;
+            out[i] = out[i + 1] = out[i + 2] = v;
+            out[i + 3] = v ? 255 : 0;
+          }
+          return out;
+        }
+
+        function filterMorphology(data, w, h, mode) {
+          const src = new Uint8Array(w * h);
+          const alpha = new Uint8Array(w * h);
+          for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+            src[j] = data[i];
+            alpha[j] = data[i + 3];
+          }
+          const out = new Uint8Array(w * h);
+          const useMin = mode === "erode";
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              let best = useMin ? 255 : 0;
+              for (let ky = -1; ky <= 1; ky++) {
+                const yy = clamp(y + ky, 0, h - 1);
+                for (let kx = -1; kx <= 1; kx++) {
+                  const xx = clamp(x + kx, 0, w - 1);
+                  const idx = yy * w + xx;
+                  const val = alpha[idx] === 0 ? (useMin ? 255 : 0) : src[idx];
+                  best = useMin ? Math.min(best, val) : Math.max(best, val);
+                }
+              }
+              out[y * w + x] = best;
+            }
+          }
+          const rgba = new Uint8ClampedArray(data.length);
+          for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+            const v = out[j];
+            rgba[i] = rgba[i + 1] = rgba[i + 2] = v;
+            rgba[i + 3] = v;
+          }
+          return rgba;
+        }
+
+        function gaussianWeights(radius) {
+          const r = Math.max(1, radius | 0);
+          const size = r * 2 + 1;
+          const sigma = r / 1.5 + 0.5;
+          const weights = new Array(size);
+          let sum = 0;
+          for (let i = 0; i < size; i++) {
+            const x = i - r;
+            const w = Math.exp(-(x * x) / (2 * sigma * sigma));
+            weights[i] = w;
+            sum += w;
+          }
+          for (let i = 0; i < size; i++) weights[i] /= sum;
+          return weights;
+        }
+
+        function filterGaussianBlur(data, w, h, radius) {
+          if (radius <= 0) return data;
+          const r = Math.max(1, radius | 0);
+          const weights = gaussianWeights(r);
+          const tmp = new Float32Array(data.length);
+          const out = new Uint8ClampedArray(data.length);
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const base = (y * w + x) * 4;
+              for (let c = 0; c < 4; c++) {
+                let acc = 0;
+                for (let k = -r; k <= r; k++) {
+                  const xx = clamp(x + k, 0, w - 1);
+                  const idx = (y * w + xx) * 4 + c;
+                  acc += data[idx] * weights[k + r];
+                }
+                tmp[base + c] = acc;
+              }
+            }
+          }
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const base = (y * w + x) * 4;
+              for (let c = 0; c < 4; c++) {
+                let acc = 0;
+                for (let k = -r; k <= r; k++) {
+                  const yy = clamp(y + k, 0, h - 1);
+                  const idx = (yy * w + x) * 4 + c;
+                  acc += tmp[idx] * weights[k + r];
+                }
+                out[base + c] = Math.max(0, Math.min(255, Math.round(acc)));
+              }
+            }
+          }
+          return out;
+        }
+
+        // ===== 常時統合レンダリング =====
+        function composeBase() {
+          // 基礎キャンバスを「焼き付け済みセル」でタイル
+          baseCtx.save();
+          baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+          clearCanvas(baseCtx, baseCan.width, baseCan.height);
+          baseCtx.imageSmoothingEnabled = false;
+          baseCtx.fillStyle = backgroundColor || "#ffffff";
+          baseCtx.fillRect(0, 0, baseCan.width, baseCan.height);
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const cell = mapCells[r * cols + c];
+              baseCtx.drawImage(cell.canvas, c * n, r * n);
+            }
+          }
+          // 可視レイヤーを順に合成（非破壊・常時）
+          const bilinear = $("#bilinear").checked;
+          layers.forEach((L) => {
+            if (!L.visible) return;
+            baseCtx.save();
+            baseCtx.imageSmoothingEnabled = bilinear;
+            baseCtx.globalAlpha = L.opacity;
+            // レイヤーはセル座標起点（cx,cy）のセル領域に対して n×n をアフィン配置
+            baseCtx.translate(L.cx * n, L.cy * n);
+            baseCtx.transform(
+              L.affine.a,
+              L.affine.b,
+              L.affine.c,
+              L.affine.d,
+              L.affine.e,
+              L.affine.f
+            );
+            const source = getLayerRenderCanvas(L);
+            baseCtx.drawImage(source, 0, 0);
+            baseCtx.restore();
+          });
+
+          baseCtx.restore();
+        }
+
+        function render() {
+          composeBase();
+          // 表示キャンバスへ拡大転送
+          vctx.save();
+          vctx.setTransform(1, 0, 0, 1, 0, 0);
+          clearCanvas(vctx, view.width, view.height);
+          vctx.imageSmoothingEnabled = false;
+          vctx.drawImage(
+            baseCan,
+            0,
+            0,
+            baseCan.width,
+            baseCan.height,
+            0,
+            0,
+            view.width,
+            view.height
+          );
+
+          // グリッド線
+          view.style.backgroundColor = backgroundColor || "#ffffff";
+          if (showCellGrid) {
+            vctx.strokeStyle = "rgba(120,140,170,0.12)";
+            vctx.lineWidth = 1;
+            for (let x = 0; x <= cols * n; x++) {
+              if (x % n === 0) continue;
+              const px = x * scale + 0.5;
+              vctx.beginPath();
+              vctx.moveTo(px, 0.5);
+              vctx.lineTo(px, view.height + 0.5);
+              vctx.stroke();
+            }
+            for (let y = 0; y <= rows * n; y++) {
+              if (y % n === 0) continue;
+              const py = y * scale + 0.5;
+              vctx.beginPath();
+              vctx.moveTo(0.5, py);
+              vctx.lineTo(view.width + 0.5, py);
+              vctx.stroke();
+            }
+          }
+
+          if (showGrid) {
+            vctx.strokeStyle = "rgba(120,140,170,0.28)";
+            vctx.lineWidth = 1;
+            for (let x = 0; x <= cols * n; x += n) {
+              vctx.beginPath();
+              vctx.moveTo(x * scale + 0.5, 0.5);
+              vctx.lineTo(x * scale + 0.5, view.height + 0.5);
+              vctx.stroke();
+            }
+            for (let y = 0; y <= rows * n; y += n) {
+              vctx.beginPath();
+              vctx.moveTo(0.5, y * scale + 0.5);
+              vctx.lineTo(view.width + 0.5, y * scale + 0.5);
+              vctx.stroke();
+            }
+          }
+
+          // 選択セル枠
+          if (selected.cx >= 0) {
+            vctx.strokeStyle = "#7aa2ff";
+            vctx.lineWidth = 2;
+            vctx.strokeRect(
+              selected.cx * n * scale + 1,
+              selected.cy * n * scale + 1,
+              n * scale - 2,
+              n * scale - 2
+            );
+          }
+          // [ADD] アフィンギズモ（アフィンツール時のみ表示）
+          if ($("#tool").value === "affineGizmo" && activeLayer()) {
+            drawAffineGizmo();
+          }
+          vctx.restore();
+        }
+
+        // ===== 入力座標変換 =====
+        function viewToMap(e) {
+          const r = view.getBoundingClientRect();
+          const x = e.clientX - r.left,
+            y = e.clientY - r.top;
+          const mx = x / scale,
+            my = y / scale;
+          const cx = Math.floor(mx / n),
+            cy = Math.floor(my / n);
+          const px = Math.floor(mx - cx * n),
+            py = Math.floor(my - cy * n);
+          return { mx, my, cx, cy, px, py };
+        }
+        function setSelected(cx, cy) {
+          selected.cx = clamp(cx, 0, cols - 1);
+          selected.cy = clamp(cy, 0, rows - 1);
+          selInfo.textContent = `選択セル:(${selected.cx},${selected.cy})`;
+        }
+
+        // [ADD] アフィン用ギズモ状態
+        let gizmoActive = false,
+          gizmoMode = null; // 'move' | 'scale' | 'rotate'
+        let gizmoStart = { x: 0, y: 0 };
+        let affineParams = {
+          tx: 0,
+          ty: 0,
+          sx: 1,
+          sy: 1,
+          rot: 0,
+          kx: 0,
+          ky: 0,
+          mx: false,
+          my: false,
+        }; // UIミラー
+        let filterUIUpdating = false;
+
+        function readUIToParams() {
+          affineParams = {
+            tx: parseFloat($("#tx").value || 0),
+            ty: parseFloat($("#ty").value || 0),
+            sx: parseFloat($("#sx").value || 1),
+            sy: parseFloat($("#sy").value || 1),
+            rot: parseFloat($("#rot").value || 0),
+            kx: parseFloat($("#kx").value || 0),
+            ky: parseFloat($("#ky").value || 0),
+            mx: $("#mirrorX").checked,
+            my: $("#mirrorY").checked,
+          };
+        }
+        function writeParamsToUI() {
+          setAffineUI(affineParams);
+        }
+        function commitParamsToLayer(L) {
+          L.affine = paramsToAffine(affineParams);
+        }
+
+        // [ADD] ギズモ描画（選択セル内に n×n の枠＋ハンドル／回転リング）
+        // view座標で描画（スケール済み）
+        function drawAffineGizmo() {
+          const L = activeLayer();
+          if (!L) return;
+          if (selected.cx < 0) return;
+          const cellX = selected.cx * n * scale;
+          const cellY = selected.cy * n * scale;
+
+          // 現アフィンをセルpx座標→view座標に拡張
+          const A = L.affine;
+          // 4隅（レイヤー空間の 0,0 / n,0 / n,n / 0,n）
+          const p = [
+            applyAffine(A, 0, 0),
+            applyAffine(A, n, 0),
+            applyAffine(A, n, n),
+            applyAffine(A, 0, n),
+          ];
+          // viewスケール＆セルオフセット反映
+          const pv = p.map((q) => ({
+            x: cellX + q.x * scale,
+            y: cellY + q.y * scale,
+          }));
+
+          // 枠
+          vctx.save();
+          vctx.strokeStyle = "#ffd86a";
+          vctx.lineWidth = 2;
+          vctx.beginPath();
+          vctx.moveTo(pv[0].x, pv[0].y);
+          for (let i = 1; i < 4; i++) vctx.lineTo(pv[i].x, pv[i].y);
+          vctx.closePath();
+          vctx.stroke();
+
+          // 角ハンドル
+          const r = 5;
+          vctx.fillStyle = "#ffd86a";
+          pv.forEach((h) => {
+            vctx.beginPath();
+            vctx.arc(h.x, h.y, r, 0, Math.PI * 2);
+            vctx.fill();
+          });
+
+          // 回転リング（外側）
+          // 中点4か所に小さな回転ハンドル
+          const mids = [
+            { x: (pv[0].x + pv[1].x) / 2, y: (pv[0].y + pv[1].y) / 2 },
+            { x: (pv[1].x + pv[2].x) / 2, y: (pv[1].y + pv[2].y) / 2 },
+            { x: (pv[2].x + pv[3].x) / 2, y: (pv[2].y + pv[3].y) / 2 },
+            { x: (pv[3].x + pv[0].x) / 2, y: (pv[3].y + pv[0].y) / 2 },
+          ];
+          vctx.fillStyle = "#7aa2ff";
+          mids.forEach((h) => {
+            vctx.beginPath();
+            vctx.arc(h.x, h.y, 4, 0, Math.PI * 2);
+            vctx.fill();
+          });
+          vctx.restore();
+        }
+
+        // [ADD] ギズモ用ヒットテスト（view座標→レイヤー空間）
+        function hitTestAffineGizmo(e) {
+          const L = activeLayer();
+          if (!L) return null;
+          const p = viewToMap(e); // mx,my はセルpx単位
+          if (p.cx !== selected.cx || p.cy !== selected.cy) return null;
+
+          // レイヤー空間への変換：セル内px → アフィン逆写像
+          const inv = invertAffine(L.affine);
+          if (!inv) return null;
+          const lx = p.px;
+          const ly = p.py;
+          const q = applyAffine(inv, lx, ly); // レイヤー空間（n×n基準）
+
+          // 角ハンドル近傍（±3px）
+          const near = (x, y) =>
+            Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
+          if (near(0, 0) || near(n, 0) || near(n, n) || near(0, n))
+            return { mode: "scale", corner: true };
+          // 内側 → move
+          if (q.x >= 0 && q.x <= n && q.y >= 0 && q.y <= n)
+            return { mode: "move" };
+          // 枠の外縁中点近傍 → rotate
+          const edgeNear = (x, y) =>
+            Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
+          if (
+            edgeNear(n / 2, 0) ||
+            edgeNear(n, n / 2) ||
+            edgeNear(n / 2, n) ||
+            edgeNear(0, n / 2)
+          )
+            return { mode: "rotate" };
+          return null;
+        }
+
+        // ===== ペン描画は「レイヤー」へ（合成は常時） =====
+        let drawing = false;
+        let lastPoint = null;
+        function activeLayer() {
+          return layers.find((l) => l.id === activeLayerId) || null;
+        }
+
+        function drawDot(ctx, x, y, size, color, isRaster) {
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = color;
+          if (isRaster) {
+            const r = size / 2;
+            ctx.beginPath();
+            ctx.arc(x + 0.5, y + 0.5, r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(x, y, size, size);
+          }
+          ctx.restore();
+        }
+        function drawLine(ctx, x0, y0, x1, y1, size, color, isRaster) {
+          const dx = Math.abs(x1 - x0),
+            dy = Math.abs(y1 - y0);
+          const sx = x0 < x1 ? 1 : -1,
+            sy = y0 < y1 ? 1 : -1;
+          let err = dx - dy;
+          let x = x0,
+            y = y0;
+          while (true) {
+            drawDot(ctx, x, y, size, color, isRaster);
+            if (x === x1 && y === y1) break;
+            const e2 = 2 * err;
+            if (e2 > -dy) {
+              err -= dy;
+              x += sx;
+            }
+            if (e2 < dx) {
+              err += dx;
+              y += sy;
+            }
+          }
+        }
+
+        view.addEventListener("mousedown", (e) => {
+          const p = viewToMap(e);
+          if (p.cx < 0 || p.cy < 0 || p.cx >= cols || p.cy >= rows) return;
+          setSelected(p.cx, p.cy);
+
+          const tool = $("#tool").value;
+
+          if (tool === "picker") {
+            const ix = Math.floor(p.mx),
+              iy = Math.floor(p.my);
+            const img = baseCtx.getImageData(ix, iy, 1, 1).data;
+            const hex =
+              "#" +
+              [img[0], img[1], img[2]]
+                .map((v) => v.toString(16).padStart(2, "0"))
+                .join("");
+            $("#color").value = hex;
+            acolor.textContent = hex;
+            return;
+          }
+
+          if (tool === "affineGizmo") {
+            const L = activeLayer();
+            if (!L) return;
+            // UI→params 同期
+            readUIToParams();
+            // 現レイヤーのアフィンを UI に反映（初回整合）
+            // ※すでに別所で設定済みの場合もあるのでこの行は任意
+            // writeParamsToUI();
+
+            const hit = hitTestAffineGizmo(e);
+            if (hit) {
+              gizmoActive = true;
+              gizmoMode = hit.mode;
+              gizmoStart = { x: p.px, y: p.py };
+            }
+            render();
+            return;
+          }
+
+          // --- 既存：ペン系 ---
+          const L = activeLayer();
+          if (!L) return;
+          L.cx = selected.cx;
+          L.cy = selected.cy;
+
+          const size = clamp(
+            parseInt($("#brush").value || 1, 10),
+            1,
+            Math.max(1, Math.floor(n / 2))
+          );
+          const color = $("#color").value;
+          acolor.textContent = color;
+          const isRaster = tool === "rasterPen";
+          const x = clamp(p.px, 0, n - 1),
+            y = clamp(p.py, 0, n - 1);
+          drawDot(L.ctx, x, y, size, color, isRaster);
+          markLayerFilterDirty(L);
+          drawing = true;
+          lastPoint = { x, y };
+          render();
+        });
+
+        window.addEventListener("mouseup", () => {
+          drawing = false;
+          lastPoint = null;
+          if (gizmoActive) {
+            // ギズモ終了 → レイヤーへ確定
+            const L = activeLayer();
+            if (L) {
+              L.affine = paramsToAffine(affineParams);
+            }
+            gizmoActive = false;
+            gizmoMode = null;
+            render();
+          }
+        });
+
+        view.addEventListener("mousemove", (e) => {
+          const p = viewToMap(e);
+          posEl.textContent = `(${p.mx.toFixed(1)},${p.my.toFixed(1)})`;
+          cellpxEl.textContent = `(${p.px},${p.py})`;
+
+          const tool = $("#tool").value;
+
+          // アフィンギズモ操作中
+          if (tool === "affineGizmo" && gizmoActive) {
+            const L = activeLayer();
+            if (!L) return;
+            const dx = p.px - gizmoStart.x;
+            const dy = p.py - gizmoStart.y;
+
+            // UI→params を土台とする
+            readUIToParams();
+
+            if (gizmoMode === "move") {
+              affineParams.tx += dx;
+              affineParams.ty += dy;
+            } else if (gizmoMode === "scale") {
+              // 単純スケール：ドラッグ量を n に正規化して sx,sy に加算
+              affineParams.sx += dx / n;
+              affineParams.sy += dy / n;
+            } else if (gizmoMode === "rotate") {
+              // 中心(n/2,n/2) からの角度差
+              const cx = n / 2,
+                cy = n / 2;
+              const a0 = Math.atan2(gizmoStart.y - cy, gizmoStart.x - cx);
+              const a1 = Math.atan2(p.py - cy, p.px - cx);
+              let diff = a1 - a0;
+              if (!Number.isFinite(diff)) diff = 0;
+              if (diff > Math.PI) diff -= Math.PI * 2;
+              if (diff < -Math.PI) diff += Math.PI * 2;
+              const ddeg = (diff * 180) / Math.PI;
+              affineParams.rot += ddeg;
+            }
+            gizmoStart = { x: p.px, y: p.py };
+
+            // レイヤーへ反映 & UIへ反映
+            commitParamsToLayer(L);
+            writeParamsToUI();
+            render();
+            return;
+          }
+
+          // 既存：ペンドラッグ
+          if (!drawing) return;
+          const L = activeLayer();
+          if (!L) return;
+          const isRaster = tool === "rasterPen";
+          const size = clamp(
+            parseInt($("#brush").value || 1, 10),
+            1,
+            Math.max(1, Math.floor(n / 2))
+          );
+          let x = clamp(p.px, 0, n - 1),
+            y = clamp(p.py, 0, n - 1);
+          if (tool === "gridPen" && $("#snap").checked) {
+            x = Math.round(x);
+            y = Math.round(y);
+          }
+          const prev = lastPoint || { x, y };
+          drawLine(
+            L.ctx,
+            prev.x,
+            prev.y,
+            x,
+            y,
+            size,
+            $("#color").value,
+            isRaster
+          );
+          markLayerFilterDirty(L);
+          lastPoint = { x, y };
+          render();
+        });
+
+        // ===== 破壊的操作 =====
+        function bakeLayerToCellNonDestructive(L) {
+          if (!L) return;
+          const cell = mapCells[L.cy * cols + L.cx];
+          const dst = cell.ctx;
+          const bilinear = $("#bilinear").checked;
+          dst.save();
+          dst.imageSmoothingEnabled = bilinear;
+          dst.transform(
+            L.affine.a,
+            L.affine.b,
+            L.affine.c,
+            L.affine.d,
+            L.affine.e,
+            L.affine.f
+          );
+          const source = getLayerRenderCanvas(L);
+          dst.drawImage(source, 0, 0);
+          dst.restore();
+        }
+        // [ADD] 焼き付け後に当該レイヤーを削除（破壊）
+        function bakeLayerToCellAndRemove(L) {
+          bakeLayerToCellNonDestructive(L);
+          layers = layers.filter((x) => x.id !== L.id);
+          activeLayerId = layers.length ? layers[layers.length - 1].id : null;
+          refreshLayerList();
+          refreshPanels();
+        }
+
+        // [CHG] 非破壊焼き付け
+        $("#bakeLayerNonDestructive").addEventListener("click", () => {
+          const L = activeLayer();
+          if (!L) return;
+          bakeLayerToCellNonDestructive(L);
+          render();
+        });
+        // [ADD] 破壊焼き付け（レイヤー削除）
+        $("#bakeLayerAndRemove").addEventListener("click", () => {
+          const L = activeLayer();
+          if (!L) return;
+          bakeLayerToCellAndRemove(L);
+          render();
+        });
+        $("#bakeAllVisible").addEventListener("click", () => {
+          layers.forEach((L) => {
+            if (L.visible) bakeLayerToCellNonDestructive(L);
+          });
+          render();
+        });
+
+        $("#clearMap").addEventListener("click", () => {
+          mapCells.forEach((c) => clearCanvas(c.ctx, n, n));
+          render();
+        });
+
+        // ===== UI =====
+        function refreshLayerList() {
+          const list = $("#layerList");
+          list.innerHTML = "";
+          layers.forEach((L) => {
+            const row = document.createElement("div");
+            row.className = "item";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "layerSel";
+            radio.checked = L.id === activeLayerId;
+            radio.addEventListener("change", () => {
+              activeLayerId = L.id;
+              refreshPanels();
+              render();
+            });
+            const name = document.createElement("input");
+            name.className = "mono";
+            name.value = L.name;
+            name.addEventListener("change", () => (L.name = name.value));
+            const vis = document.createElement("input");
+            vis.type = "checkbox";
+            vis.checked = L.visible;
+            vis.addEventListener("change", () => {
+              L.visible = vis.checked;
+              render();
+            });
+            const meta = document.createElement("span");
+            meta.className = "pill";
+            meta.textContent = L.type.toUpperCase() + ` @(${L.cx},${L.cy})`;
+            row.append(radio, name, vis, meta);
+            list.appendChild(row);
+          });
+        }
+        function updateFilterUIAvailability() {
+          if (!filterUI) return;
+          if (filterUI.threshold)
+            filterUI.threshold.disabled = !(
+              filterUI.binarize && filterUI.binarize.checked
+            );
+          if (filterUI.radius)
+            filterUI.radius.disabled = !(
+              filterUI.gaussian && filterUI.gaussian.checked
+            );
+        }
+        function syncFilterUIFromLayer(L) {
+          if (!filterUI) return;
+          filterUIUpdating = true;
+          if (L) {
+            ensureFilterConfig(L);
+            if (filterUI.panel) filterUI.panel.style.display = "";
+            if (filterUI.settings) filterUI.settings.style.display = "";
+            if (filterUI.grayscale)
+              filterUI.grayscale.checked = !!L.filters.grayscale;
+            if (filterUI.binarize)
+              filterUI.binarize.checked = !!L.filters.binarize;
+            if (filterUI.erosion)
+              filterUI.erosion.checked = !!L.filters.erosion;
+            if (filterUI.dilation)
+              filterUI.dilation.checked = !!L.filters.dilation;
+            if (filterUI.gaussian)
+              filterUI.gaussian.checked = !!L.filters.gaussian;
+            if (filterUI.threshold)
+              filterUI.threshold.value = L.filters.threshold;
+            if (filterUI.radius)
+              filterUI.radius.value = L.filters.gaussianRadius;
+          } else {
+            if (filterUI.panel) filterUI.panel.style.display = "none";
+            if (filterUI.settings) filterUI.settings.style.display = "none";
+          }
+          updateFilterUIAvailability();
+          filterUIUpdating = false;
+        }
+        function refreshPanels() {
+          const L = activeLayer();
+          // 文字パネル
+          $("#textPanel").style.display = L && L.type === "text" ? "" : "none";
+          // アフィンパネル（全レイヤー共通）
+          $("#affinePanel").style.display = L ? "" : "none";
+          syncFilterUIFromLayer(L);
+          if (L && L.type === "text") {
+            $("#charText").value = L.text.str;
+            $("#charFont").value = L.text.font;
+            $("#charColor").value = L.text.color;
+          }
+
+          if (L) {
+            affineParams = {
+              tx: L.affine.e,
+              ty: L.affine.f,
+              sx: Math.hypot(L.affine.a, L.affine.b),
+              sy: Math.hypot(L.affine.c, L.affine.d),
+              rot: Math.round(
+                (Math.atan2(L.affine.b, L.affine.a) * 180) / Math.PI
+              ),
+              kx: 0,
+              ky: 0,
+              mx: false,
+              my: false,
+            };
+            writeParamsToUI(); // ← GUIに反映
+          }
+        }
+
+        function updateLayerFiltersFromUI() {
+          if (filterUIUpdating) return;
+          const L = activeLayer();
+          if (!L) return;
+          ensureFilterConfig(L);
+          if (filterUI.grayscale)
+            L.filters.grayscale = filterUI.grayscale.checked;
+          if (filterUI.binarize) L.filters.binarize = filterUI.binarize.checked;
+          if (filterUI.erosion) L.filters.erosion = filterUI.erosion.checked;
+          if (filterUI.dilation) L.filters.dilation = filterUI.dilation.checked;
+          if (filterUI.gaussian) L.filters.gaussian = filterUI.gaussian.checked;
+          if (filterUI.threshold) {
+            const th = clamp(
+              parseInt(filterUI.threshold.value || "128", 10),
+              0,
+              255
+            );
+            L.filters.threshold = th;
+            filterUI.threshold.value = th;
+          }
+          if (filterUI.radius) {
+            const radius = clamp(
+              parseInt(filterUI.radius.value || "1", 10),
+              1,
+              4
+            );
+            L.filters.gaussianRadius = radius;
+            filterUI.radius.value = radius;
+          }
+          markLayerFilterDirty(L);
+          updateFilterUIAvailability();
+          render();
+        }
+
+        // 作成/再生成
+        $("#rebuild").addEventListener("click", () => {
+          n = clamp(parseInt($("#nPx").value || 16, 10), 4, 128);
+          cols = clamp(parseInt($("#cols").value || 8, 10), 1, 64);
+          rows = clamp(parseInt($("#rows").value || 6, 10), 1, 64);
+          scale = clamp(parseInt($("#scale").value || 20, 10), 2, 40);
+          buildMap();
+          selected = { cx: -1, cy: -1 };
+          selInfo.textContent = "選択セル:(-,-)";
+          render();
+        });
+
+        // レイヤー追加
+        $("#addRaster").addEventListener("click", () => addLayer("raster"));
+        $("#addGrid").addEventListener("click", () => addLayer("grid"));
+        $("#addText").addEventListener("click", () => addLayer("text"));
+        // レイヤー操作
+        $("#removeLayer").addEventListener("click", removeActiveLayer);
+        $("#clearLayer").addEventListener("click", clearActiveLayer);
+        $("#layerUp").addEventListener("click", () => moveLayer(-1));
+        $("#layerDown").addEventListener("click", () => moveLayer(1));
+
+        // 文字更新
+        $("#charText").addEventListener("change", () => {
+          const L = activeLayer();
+          if (!L || L.type !== "text") return;
+          L.text.str = $("#charText").value || "A";
+          paintText(L);
+          render();
+        });
+        $("#charFont").addEventListener("change", () => {
+          const L = activeLayer();
+          if (!L || L.type !== "text") return;
+          L.text.font =
+            $("#charFont").value ||
+            `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`;
+          paintText(L);
+          render();
+        });
+        $("#charColor").addEventListener("input", () => {
+          const L = activeLayer();
+          if (!L || L.type !== "text") return;
+          L.text.color = $("#charColor").value || "#00ffff";
+          paintText(L);
+          render();
+        });
+
+        ["grayscale", "binarize", "erosion", "dilation", "gaussian"].forEach(
+          (key) => {
+            if (filterUI[key])
+              filterUI[key].addEventListener(
+                "change",
+                updateLayerFiltersFromUI
+              );
+          }
+        );
+        if (filterUI.threshold)
+          filterUI.threshold.addEventListener(
+            "input",
+            updateLayerFiltersFromUI
+          );
+        if (filterUI.radius)
+          filterUI.radius.addEventListener("change", updateLayerFiltersFromUI);
+
+        // アフィン適用
+        $("#applyAffine").addEventListener("click", () => {
+          const L = activeLayer();
+          if (!L) return;
+          // [CHG] UI->params->layer かつ UIも正規化して同期
+          readUIToParams();
+          commitParamsToLayer(L);
+          writeParamsToUI();
+          render();
+        });
+
+        [
+          "#tx",
+          "#ty",
+          "#sx",
+          "#sy",
+          "#rot",
+          "#kx",
+          "#ky",
+          "#mirrorX",
+          "#mirrorY",
+        ].forEach((sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          el.addEventListener("input", () => {
+            const L = activeLayer();
+            if (!L) return;
+            readUIToParams();
+            commitParamsToLayer(L);
+            render();
+          });
+        });
+
+        // 表示設定
+        $("#bilinear").addEventListener("change", render);
+        if (backgroundInput) {
+          backgroundInput.addEventListener("input", () => {
+            backgroundColor = backgroundInput.value || "#ffffff";
+            render();
+          });
+        }
+        if (showGridInput) {
+          showGridInput.addEventListener("change", () => {
+            showGrid = showGridInput.checked;
+            render();
+          });
+        }
+        if (showCellGridInput) {
+          showCellGridInput.addEventListener("change", () => {
+            showCellGrid = showCellGridInput.checked;
+            render();
+          });
+        }
+
+        // 初期化
+        buildMap();
+        // サンプル：ラスタ1、文字1
+        addLayer("raster");
+        addLayer("text");
+        render();
+        // [ADD] 初期同期
+        readUIToParams();
+        writeParamsToUI();
+      })();
+    </script>
+  </body>
 </html>
