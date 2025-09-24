@@ -198,6 +198,7 @@
             <div class="row" style="margin-top:6px">
                 <label>背景色</label><input id="backgroundColor" type="color" value="#ffffff">
                 <label><input type="checkbox" id="showGrid" checked>グリッド線を表示</label>
+                <label><input type="checkbox" id="showCellGrid">セル内グリッド線</label>
             </div>
         </div>
 
@@ -290,14 +291,17 @@
             let n = 16, cols = 8, rows = 6, scale = 20;
             let backgroundColor = '#ffffff';
             let showGrid = true;
+            let showCellGrid = false;
             const $ = s => document.querySelector(s);
             const view = $('#view'); const vctx = view.getContext('2d');
             const posEl = $('#pos'), cellpxEl = $('#cellpx'), selInfo = $('#selInfo'), acolor = $('#acolor');
             const backgroundInput = $('#backgroundColor');
             const showGridInput = $('#showGrid');
+            const showCellGridInput = $('#showCellGrid');
 
             if (backgroundInput) backgroundColor = backgroundInput.value || backgroundColor;
             if (showGridInput) showGrid = showGridInput.checked;
+            if (showCellGridInput) showCellGrid = showCellGridInput.checked;
 
             // マップ：セルごとの「焼き付け済み」キャンバス（編集保持用：非破壊）
             let mapCells = []; // [{canvas,ctx}]
@@ -493,6 +497,27 @@
 
                 // グリッド線
                 view.style.backgroundColor = backgroundColor || '#ffffff';
+                if (showCellGrid) {
+                    vctx.strokeStyle = "rgba(120,140,170,0.12)";
+                    vctx.lineWidth = 1;
+                    for (let x = 0; x <= cols * n; x++) {
+                        if (x % n === 0) continue;
+                        const px = x * scale + 0.5;
+                        vctx.beginPath();
+                        vctx.moveTo(px, 0.5);
+                        vctx.lineTo(px, view.height + 0.5);
+                        vctx.stroke();
+                    }
+                    for (let y = 0; y <= rows * n; y++) {
+                        if (y % n === 0) continue;
+                        const py = y * scale + 0.5;
+                        vctx.beginPath();
+                        vctx.moveTo(0.5, py);
+                        vctx.lineTo(view.width + 0.5, py);
+                        vctx.stroke();
+                    }
+                }
+
                 if (showGrid) {
                     vctx.strokeStyle = "rgba(120,140,170,0.28)";
                     vctx.lineWidth = 1;
@@ -891,6 +916,12 @@
             if (showGridInput) {
                 showGridInput.addEventListener('change', () => {
                     showGrid = showGridInput.checked;
+                    render();
+                });
+            }
+            if (showCellGridInput) {
+                showCellGridInput.addEventListener('change', () => {
+                    showCellGrid = showCellGridInput.checked;
                     render();
                 });
             }
