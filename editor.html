@@ -268,6 +268,23 @@
                 <label><input type="checkbox" id="mirrorY">鏡像Y</label>
                 <button id="applyAffine" class="primary">適用</button>
             </div>
+            <div class="row" id="filterPanel" style="margin-top:6px">
+                <span class="pill">フィルター（非破壊）</span>
+                <label><input type="checkbox" id="filterGrayscale">グレースケール</label>
+                <label><input type="checkbox" id="filterBinarize">２値化</label>
+                <label><input type="checkbox" id="filterErosion">Erosion</label>
+                <label><input type="checkbox" id="filterDilation">Dilation</label>
+                <label><input type="checkbox" id="filterGaussian">ガウス</label>
+            </div>
+            <div class="row" id="filterSettings" style="margin-top:6px">
+                <label>２値閾値</label><input id="filterThreshold" type="number" min="0" max="255" value="128">
+                <label>ガウス半径</label>
+                <select id="filterGaussianRadius">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
         </div>
     </aside>
 
@@ -298,6 +315,17 @@
             const backgroundInput = $('#backgroundColor');
             const showGridInput = $('#showGrid');
             const showCellGridInput = $('#showCellGrid');
+            const filterUI = {
+                panel: $('#filterPanel'),
+                settings: $('#filterSettings'),
+                grayscale: $('#filterGrayscale'),
+                binarize: $('#filterBinarize'),
+                erosion: $('#filterErosion'),
+                dilation: $('#filterDilation'),
+                gaussian: $('#filterGaussian'),
+                threshold: $('#filterThreshold'),
+                radius: $('#filterGaussianRadius'),
+            };
 
             if (backgroundInput) backgroundColor = backgroundInput.value || backgroundColor;
             if (showGridInput) showGrid = showGridInput.checked;
@@ -353,6 +381,16 @@
                     visible: true, opacity: 1, name: (type === 'raster' ? 'Raster' : type === 'grid' ? 'Grid' : 'Text'),
                     canvas, ctx,
                     affine: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
+                    filters: {
+                        grayscale: false,
+                        binarize: false,
+                        erosion: false,
+                        dilation: false,
+                        gaussian: false,
+                        threshold: 128,
+                        gaussianRadius: 1,
+                    },
+                    filterCache: null,
                     text: (type === 'text' ? { str: $('#charText').value || 'A', font: $('#charFont').value || `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`, color: $('#charColor').value || '#00ffff' } : null)
                 };
                 if (type === 'text') paintText(L);
@@ -369,6 +407,7 @@
                 const L = layers.find(l => l.id === activeLayerId); if (!L) return;
                 clearCanvas(L.ctx, n, n);
                 if (L.type === 'text') paintText(L);
+                markLayerFilterDirty(L);
                 render();
             }
             function layerIndex(id) { return layers.findIndex(l => l.id === id); }
@@ -391,6 +430,7 @@
                 ctx.translate(n / 2, n / 2);
                 ctx.fillText(L.text.str, 0, 0, n * 1.2);
                 ctx.restore();
+                markLayerFilterDirty(L);
             }
 
             // ===== アフィン =====
@@ -453,6 +493,217 @@
             // [ADD] (x,y) をアフィンで変換
             function applyAffine(m, x, y) { return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; }
 
+            function ensureFilterConfig(L) {
+                if (!L) return;
+                if (!L.filters) {
+                    L.filters = {
+                        grayscale: false,
+                        binarize: false,
+                        erosion: false,
+                        dilation: false,
+                        gaussian: false,
+                        threshold: 128,
+                        gaussianRadius: 1,
+                    };
+                } else {
+                    L.filters.grayscale = !!L.filters.grayscale;
+                    L.filters.binarize = !!L.filters.binarize;
+                    L.filters.erosion = !!L.filters.erosion;
+                    L.filters.dilation = !!L.filters.dilation;
+                    L.filters.gaussian = !!L.filters.gaussian;
+                    const th = parseInt(L.filters.threshold, 10);
+                    L.filters.threshold = Number.isFinite(th) ? clamp(th, 0, 255) : 128;
+                    const gr = parseInt(L.filters.gaussianRadius, 10);
+                    L.filters.gaussianRadius = Number.isFinite(gr) ? clamp(gr, 1, 4) : 1;
+                }
+            }
+
+            function hasActiveFilters(L) {
+                if (!L) return false;
+                ensureFilterConfig(L);
+                const f = L.filters;
+                return !!(f.grayscale || f.binarize || f.erosion || f.dilation || f.gaussian);
+            }
+
+            function ensureFilterCache(L) {
+                if (!L) return;
+                if (!L.filterCache || L.filterCache.canvas.width !== L.canvas.width || L.filterCache.canvas.height !== L.canvas.height) {
+                    const { canvas, ctx } = newOffscreen(L.canvas.width, L.canvas.height);
+                    L.filterCache = { canvas, ctx, dirty: true };
+                }
+            }
+
+            function markLayerFilterDirty(L) {
+                if (L && L.filterCache) {
+                    L.filterCache.dirty = true;
+                }
+            }
+
+            function getLayerRenderCanvas(L) {
+                if (!hasActiveFilters(L)) return L.canvas;
+                ensureFilterCache(L);
+                if (L.filterCache.dirty) {
+                    applyFiltersToLayer(L);
+                }
+                return L.filterCache.canvas;
+            }
+
+            function applyFiltersToLayer(L) {
+                ensureFilterConfig(L);
+                ensureFilterCache(L);
+                const w = L.canvas.width;
+                const h = L.canvas.height;
+                const src = L.ctx.getImageData(0, 0, w, h);
+                let data = new Uint8ClampedArray(src.data);
+                let grayscale = false;
+                const f = L.filters;
+                if (f.grayscale) {
+                    data = filterToGrayscale(data);
+                    grayscale = true;
+                }
+                if (f.binarize) {
+                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
+                    data = filterBinarize(data, f.threshold);
+                }
+                if (f.erosion) {
+                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
+                    data = filterMorphology(data, w, h, 'erode');
+                }
+                if (f.dilation) {
+                    if (!grayscale) { data = filterToGrayscale(data); grayscale = true; }
+                    data = filterMorphology(data, w, h, 'dilate');
+                }
+                if (f.gaussian && f.gaussianRadius > 0) {
+                    data = filterGaussianBlur(data, w, h, f.gaussianRadius);
+                }
+                const out = new ImageData(w, h);
+                out.data.set(data);
+                L.filterCache.ctx.putImageData(out, 0, 0);
+                L.filterCache.dirty = false;
+            }
+
+            function filterToGrayscale(data) {
+                const out = new Uint8ClampedArray(data.length);
+                for (let i = 0; i < data.length; i += 4) {
+                    const a = data[i + 3];
+                    if (a === 0) {
+                        out[i] = out[i + 1] = out[i + 2] = 0;
+                        out[i + 3] = 0;
+                        continue;
+                    }
+                    const y = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+                    out[i] = out[i + 1] = out[i + 2] = y;
+                    out[i + 3] = a;
+                }
+                return out;
+            }
+
+            function filterBinarize(data, threshold) {
+                const out = new Uint8ClampedArray(data.length);
+                const th = clamp(threshold == null ? 128 : threshold, 0, 255);
+                for (let i = 0; i < data.length; i += 4) {
+                    const a = data[i + 3];
+                    if (a === 0) {
+                        out[i] = out[i + 1] = out[i + 2] = 0;
+                        out[i + 3] = 0;
+                        continue;
+                    }
+                    const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                    const v = (y >= th) ? 255 : 0;
+                    out[i] = out[i + 1] = out[i + 2] = v;
+                    out[i + 3] = v ? 255 : 0;
+                }
+                return out;
+            }
+
+            function filterMorphology(data, w, h, mode) {
+                const src = new Uint8Array(w * h);
+                const alpha = new Uint8Array(w * h);
+                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+                    src[j] = data[i];
+                    alpha[j] = data[i + 3];
+                }
+                const out = new Uint8Array(w * h);
+                const useMin = (mode === 'erode');
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        let best = useMin ? 255 : 0;
+                        for (let ky = -1; ky <= 1; ky++) {
+                            const yy = clamp(y + ky, 0, h - 1);
+                            for (let kx = -1; kx <= 1; kx++) {
+                                const xx = clamp(x + kx, 0, w - 1);
+                                const idx = yy * w + xx;
+                                const val = alpha[idx] === 0 ? (useMin ? 255 : 0) : src[idx];
+                                best = useMin ? Math.min(best, val) : Math.max(best, val);
+                            }
+                        }
+                        out[y * w + x] = best;
+                    }
+                }
+                const rgba = new Uint8ClampedArray(data.length);
+                for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+                    const v = out[j];
+                    rgba[i] = rgba[i + 1] = rgba[i + 2] = v;
+                    rgba[i + 3] = v;
+                }
+                return rgba;
+            }
+
+            function gaussianWeights(radius) {
+                const r = Math.max(1, radius | 0);
+                const size = r * 2 + 1;
+                const sigma = r / 1.5 + 0.5;
+                const weights = new Array(size);
+                let sum = 0;
+                for (let i = 0; i < size; i++) {
+                    const x = i - r;
+                    const w = Math.exp(-(x * x) / (2 * sigma * sigma));
+                    weights[i] = w;
+                    sum += w;
+                }
+                for (let i = 0; i < size; i++) weights[i] /= sum;
+                return weights;
+            }
+
+            function filterGaussianBlur(data, w, h, radius) {
+                if (radius <= 0) return data;
+                const r = Math.max(1, radius | 0);
+                const weights = gaussianWeights(r);
+                const tmp = new Float32Array(data.length);
+                const out = new Uint8ClampedArray(data.length);
+
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const base = (y * w + x) * 4;
+                        for (let c = 0; c < 4; c++) {
+                            let acc = 0;
+                            for (let k = -r; k <= r; k++) {
+                                const xx = clamp(x + k, 0, w - 1);
+                                const idx = (y * w + xx) * 4 + c;
+                                acc += data[idx] * weights[k + r];
+                            }
+                            tmp[base + c] = acc;
+                        }
+                    }
+                }
+
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const base = (y * w + x) * 4;
+                        for (let c = 0; c < 4; c++) {
+                            let acc = 0;
+                            for (let k = -r; k <= r; k++) {
+                                const yy = clamp(y + k, 0, h - 1);
+                                const idx = (yy * w + x) * 4 + c;
+                                acc += tmp[idx] * weights[k + r];
+                            }
+                            out[base + c] = Math.max(0, Math.min(255, Math.round(acc)));
+                        }
+                    }
+                }
+                return out;
+            }
+
             // ===== 常時統合レンダリング =====
             function composeBase() {
                 // 基礎キャンバスを「焼き付け済みセル」でタイル
@@ -479,7 +730,8 @@
                     // レイヤーはセル座標起点（cx,cy）のセル領域に対して n×n をアフィン配置
                     baseCtx.translate(L.cx * n, L.cy * n);
                     baseCtx.transform(L.affine.a, L.affine.b, L.affine.c, L.affine.d, L.affine.e, L.affine.f);
-                    baseCtx.drawImage(L.canvas, 0, 0);
+                    const source = getLayerRenderCanvas(L);
+                    baseCtx.drawImage(source, 0, 0);
                     baseCtx.restore();
                 });
 
@@ -567,6 +819,7 @@
             let gizmoActive = false, gizmoMode = null; // 'move' | 'scale' | 'rotate'
             let gizmoStart = { x: 0, y: 0 };
             let affineParams = { tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, kx: 0, ky: 0, mx: false, my: false }; // UIミラー
+            let filterUIUpdating = false;
 
             function readUIToParams() {
                 affineParams = {
@@ -731,6 +984,7 @@
                 const isRaster = (tool === 'rasterPen');
                 const x = clamp(p.px, 0, n - 1), y = clamp(p.py, 0, n - 1);
                 drawDot(L.ctx, x, y, size, color, isRaster);
+                markLayerFilterDirty(L);
                 drawing = true; lastPoint = { x, y };
                 render();
             });
@@ -772,8 +1026,12 @@
                         // 中心(n/2,n/2) からの角度差
                         const cx = n / 2, cy = n / 2;
                         const a0 = Math.atan2(gizmoStart.y - cy, gizmoStart.x - cx);
-                        const a1 = Math.atan2(p.px - cx, p.py - cy); // 注意: 簡易（近似）
-                        const ddeg = (a1 - a0) * 180 / Math.PI;
+                        const a1 = Math.atan2(p.py - cy, p.px - cx);
+                        let diff = a1 - a0;
+                        if (!Number.isFinite(diff)) diff = 0;
+                        if (diff > Math.PI) diff -= Math.PI * 2;
+                        if (diff < -Math.PI) diff += Math.PI * 2;
+                        const ddeg = diff * 180 / Math.PI;
                         affineParams.rot += ddeg;
                     }
                     gizmoStart = { x: p.px, y: p.py };
@@ -794,6 +1052,7 @@
                 if (tool === 'gridPen' && $('#snap').checked) { x = Math.round(x); y = Math.round(y); }
                 const prev = lastPoint || { x, y };
                 drawLine(L.ctx, prev.x, prev.y, x, y, size, $('#color').value, isRaster);
+                markLayerFilterDirty(L);
                 lastPoint = { x, y };
                 render();
             });
@@ -807,7 +1066,8 @@
                 dst.save();
                 dst.imageSmoothingEnabled = bilinear;
                 dst.transform(L.affine.a, L.affine.b, L.affine.c, L.affine.d, L.affine.e, L.affine.f);
-                dst.drawImage(L.canvas, 0, 0);
+                const source = getLayerRenderCanvas(L);
+                dst.drawImage(source, 0, 0);
                 dst.restore();
             }
             // [ADD] 焼き付け後に当該レイヤーを削除（破壊）
@@ -858,15 +1118,66 @@
                     list.appendChild(row);
                 });
             }
+            function updateFilterUIAvailability() {
+                if (!filterUI) return;
+                if (filterUI.threshold) filterUI.threshold.disabled = !(filterUI.binarize && filterUI.binarize.checked);
+                if (filterUI.radius) filterUI.radius.disabled = !(filterUI.gaussian && filterUI.gaussian.checked);
+            }
+            function syncFilterUIFromLayer(L) {
+                if (!filterUI) return;
+                filterUIUpdating = true;
+                if (L) {
+                    ensureFilterConfig(L);
+                    if (filterUI.panel) filterUI.panel.style.display = '';
+                    if (filterUI.settings) filterUI.settings.style.display = '';
+                    if (filterUI.grayscale) filterUI.grayscale.checked = !!L.filters.grayscale;
+                    if (filterUI.binarize) filterUI.binarize.checked = !!L.filters.binarize;
+                    if (filterUI.erosion) filterUI.erosion.checked = !!L.filters.erosion;
+                    if (filterUI.dilation) filterUI.dilation.checked = !!L.filters.dilation;
+                    if (filterUI.gaussian) filterUI.gaussian.checked = !!L.filters.gaussian;
+                    if (filterUI.threshold) filterUI.threshold.value = L.filters.threshold;
+                    if (filterUI.radius) filterUI.radius.value = L.filters.gaussianRadius;
+                } else {
+                    if (filterUI.panel) filterUI.panel.style.display = 'none';
+                    if (filterUI.settings) filterUI.settings.style.display = 'none';
+                }
+                updateFilterUIAvailability();
+                filterUIUpdating = false;
+            }
             function refreshPanels() {
                 const L = activeLayer();
                 // 文字パネル
                 $('#textPanel').style.display = (L && L.type === 'text') ? '' : 'none';
                 // アフィンパネル（全レイヤー共通）
                 $('#affinePanel').style.display = (L) ? '' : 'none';
+                syncFilterUIFromLayer(L);
                 if (L && L.type === 'text') {
                     $('#charText').value = L.text.str; $('#charFont').value = L.text.font; $('#charColor').value = L.text.color;
                 }
+            }
+
+            function updateLayerFiltersFromUI() {
+                if (filterUIUpdating) return;
+                const L = activeLayer(); if (!L) return;
+                ensureFilterConfig(L);
+                if (filterUI.grayscale) L.filters.grayscale = filterUI.grayscale.checked;
+                if (filterUI.binarize) L.filters.binarize = filterUI.binarize.checked;
+                if (filterUI.erosion) L.filters.erosion = filterUI.erosion.checked;
+                if (filterUI.dilation) L.filters.dilation = filterUI.dilation.checked;
+                if (filterUI.gaussian) L.filters.gaussian = filterUI.gaussian.checked;
+                if (filterUI.threshold) {
+                    const th = clamp(parseInt(filterUI.threshold.value || '128', 10), 0, 255);
+                    L.filters.threshold = th;
+                    filterUI.threshold.value = th;
+                }
+                if (filterUI.radius) {
+                    const radius = clamp(parseInt(filterUI.radius.value || '1', 10), 1, 4);
+                    L.filters.gaussianRadius = radius;
+                    filterUI.radius.value = radius;
+                }
+                markLayerFilterDirty(L);
+                updateFilterUIAvailability();
+                render();
             }
 
             // 作成/再生成
@@ -894,6 +1205,12 @@
             $('#charText').addEventListener('change', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.str = $('#charText').value || 'A'; paintText(L); render(); });
             $('#charFont').addEventListener('change', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.font = $('#charFont').value || `bold ${Math.max(12, Math.floor(n * 0.8))}px monospace`; paintText(L); render(); });
             $('#charColor').addEventListener('input', () => { const L = activeLayer(); if (!L || L.type !== 'text') return; L.text.color = $('#charColor').value || '#00ffff'; paintText(L); render(); });
+
+            ['grayscale', 'binarize', 'erosion', 'dilation', 'gaussian'].forEach(key => {
+                if (filterUI[key]) filterUI[key].addEventListener('change', updateLayerFiltersFromUI);
+            });
+            if (filterUI.threshold) filterUI.threshold.addEventListener('input', updateLayerFiltersFromUI);
+            if (filterUI.radius) filterUI.radius.addEventListener('change', updateLayerFiltersFromUI);
 
             // アフィン適用
             $('#applyAffine').addEventListener('click', () => {
