@@ -810,20 +810,12 @@
           const out = new Uint8ClampedArray(data.length);
           const th = clamp(threshold == null ? 128 : threshold, 0, 255);
           for (let i = 0; i < data.length; i += 4) {
-            const a = data[i + 3];
-            if (a === 0) {
-              out[i] = out[i + 1] = out[i + 2] = 0;
-              out[i + 3] = 0;
-              continue;
-            }
             const y =
               0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
             const v = y >= th ? 255 : 0;
             out[i] = out[i + 1] = out[i + 2] = v;
-            out[i + 3] = a;
+            out[i + 3] = v ? 255 : 0;
           }
-
-          console.log(out);
 
           return out;
         }
