@@ -151,6 +151,28 @@
         background: #0f1626;
       }
 
+      .filter-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        border: 1px solid #233049;
+        border-radius: 8px;
+        background: #0f1626;
+      }
+
+      .filter-item select {
+        flex: 1 1 150px;
+      }
+
+      .filter-item input[type="number"] {
+        width: 90px;
+      }
+
+      .filter-item button {
+        padding: 4px 6px;
+      }
+
       .mono {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
@@ -318,30 +340,16 @@
         </div>
         <div class="row" id="filterPanel" style="margin-top: 6px">
           <span class="pill">フィルター（非破壊）</span>
-          <label
-            ><input type="checkbox" id="filterGrayscale" />グレースケール</label
-          >
-          <label><input type="checkbox" id="filterBinarize" />２値化</label>
-          <label><input type="checkbox" id="filterErosion" />Erosion</label>
-          <label><input type="checkbox" id="filterDilation" />Dilation</label>
-          <label><input type="checkbox" id="filterGaussian" />ガウス</label>
-        </div>
-        <div class="row" id="filterSettings" style="margin-top: 6px">
-          <label>２値閾値</label
-          ><input
-            id="filterThreshold"
-            type="number"
-            min="0"
-            max="255"
-            value="128"
-          />
-          <label>ガウス半径</label>
-          <select id="filterGaussianRadius">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
+          <select id="filterAddType">
+            <option value="grayscale">グレースケール</option>
+            <option value="binarize">２値化</option>
+            <option value="erosion">Erosion</option>
+            <option value="dilation">Dilation</option>
+            <option value="gaussian">ガウス</option>
           </select>
+          <button id="filterAdd">追加</button>
         </div>
+        <div class="list" id="filterList" style="margin-top: 6px"></div>
       </div>
     </aside>
 
@@ -394,15 +402,34 @@
         const showCellGridInput = $("#showCellGrid");
         const filterUI = {
           panel: $("#filterPanel"),
-          settings: $("#filterSettings"),
-          grayscale: $("#filterGrayscale"),
-          binarize: $("#filterBinarize"),
-          erosion: $("#filterErosion"),
-          dilation: $("#filterDilation"),
-          gaussian: $("#filterGaussian"),
-          threshold: $("#filterThreshold"),
-          radius: $("#filterGaussianRadius"),
+          list: $("#filterList"),
+          addType: $("#filterAddType"),
+          addButton: $("#filterAdd"),
         };
+        const filterTypeDefs = {
+          grayscale: { label: "グレースケール" },
+          binarize: {
+            label: "２値化",
+            param: { key: "threshold", min: 0, max: 255, step: 1, default: 128 },
+          },
+          erosion: { label: "Erosion" },
+          dilation: { label: "Dilation" },
+          gaussian: {
+            label: "ガウス",
+            param: { key: "radius", min: 1, max: 4, step: 1, default: 1 },
+          },
+        };
+        const filterTypeOrder = [
+          "grayscale",
+          "binarize",
+          "erosion",
+          "dilation",
+          "gaussian",
+        ];
+        const filterIdGen = (() => {
+          let i = 0;
+          return () => "F" + ++i;
+        })();
 
         if (backgroundInput)
           backgroundColor = backgroundInput.value || backgroundColor;
@@ -478,15 +505,7 @@
             canvas,
             ctx,
             affine: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
-            filters: {
-              grayscale: false,
-              binarize: false,
-              erosion: false,
-              dilation: false,
-              gaussian: false,
-              threshold: 128,
-              gaussianRadius: 1,
-            },
+            filters: { stack: [] },
             filterCache: null,
             text:
               type === "text"
@@ -675,44 +694,66 @@
           return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f };
         }
 
+        function normalizeFilterItem(item) {
+          let target = item;
+          if (!target || typeof target !== "object") target = { type: "grayscale" };
+          if (!filterTypeDefs[target.type]) target.type = "grayscale";
+          if (!target.id) target.id = filterIdGen();
+          const def = filterTypeDefs[target.type];
+          if (def && def.param) {
+            const key = def.param.key;
+            let value = parseInt(target[key], 10);
+            if (!Number.isFinite(value)) value = def.param.default;
+            value = clamp(value, def.param.min, def.param.max);
+            target[key] = value;
+          }
+          Object.keys(target).forEach((key) => {
+            if (key === "id" || key === "type") return;
+            if (def && def.param && key === def.param.key) return;
+            delete target[key];
+          });
+          return target;
+        }
+
+        function createFilterItem(type) {
+          return normalizeFilterItem({ id: filterIdGen(), type });
+        }
+
         function ensureFilterConfig(L) {
           if (!L) return;
-          if (!L.filters) {
-            L.filters = {
-              grayscale: false,
-              binarize: false,
-              erosion: false,
-              dilation: false,
-              gaussian: false,
-              threshold: 128,
-              gaussianRadius: 1,
-            };
-          } else {
-            L.filters.grayscale = !!L.filters.grayscale;
-            L.filters.binarize = !!L.filters.binarize;
-            L.filters.erosion = !!L.filters.erosion;
-            L.filters.dilation = !!L.filters.dilation;
-            L.filters.gaussian = !!L.filters.gaussian;
-            const th = parseInt(L.filters.threshold, 10);
-            L.filters.threshold = Number.isFinite(th) ? clamp(th, 0, 255) : 128;
-            const gr = parseInt(L.filters.gaussianRadius, 10);
-            L.filters.gaussianRadius = Number.isFinite(gr)
-              ? clamp(gr, 1, 4)
-              : 1;
+          if (!L.filters || !Array.isArray(L.filters.stack)) {
+            const legacy = L.filters || {};
+            const stack = [];
+            if (legacy && Array.isArray(legacy.stack)) {
+              legacy.stack.forEach((item) => {
+                stack.push(normalizeFilterItem({ ...item }));
+              });
+            } else {
+              if (legacy.grayscale) stack.push(createFilterItem("grayscale"));
+              if (legacy.binarize) {
+                const item = createFilterItem("binarize");
+                if (legacy.threshold != null) item.threshold = legacy.threshold;
+                stack.push(normalizeFilterItem(item));
+              }
+              if (legacy.erosion) stack.push(createFilterItem("erosion"));
+              if (legacy.dilation) stack.push(createFilterItem("dilation"));
+              if (legacy.gaussian) {
+                const item = createFilterItem("gaussian");
+                if (legacy.gaussianRadius != null)
+                  item.radius = legacy.gaussianRadius;
+                stack.push(normalizeFilterItem(item));
+              }
+            }
+            L.filters = { stack };
           }
+          if (!Array.isArray(L.filters.stack)) L.filters.stack = [];
+          L.filters.stack = L.filters.stack.map((item) => normalizeFilterItem(item));
         }
 
         function hasActiveFilters(L) {
           if (!L) return false;
           ensureFilterConfig(L);
-          const f = L.filters;
-          return !!(
-            f.grayscale ||
-            f.binarize ||
-            f.erosion ||
-            f.dilation ||
-            f.gaussian
-          );
+          return L.filters.stack.length > 0;
         }
 
         function ensureFilterCache(L) {
@@ -753,35 +794,40 @@
           const src = L.ctx.getImageData(0, 0, w, h);
           let data = new Uint8ClampedArray(src.data);
           let grayscale = false;
-          const f = L.filters;
-          if (f.grayscale) {
-            data = filterToGrayscale(data);
-            grayscale = true;
-          }
-          if (f.binarize) {
-            if (!grayscale) {
-              data = filterToGrayscale(data);
-              grayscale = true;
+          L.filters.stack.forEach((item) => {
+            switch (item.type) {
+              case "grayscale":
+                data = filterToGrayscale(data);
+                grayscale = true;
+                break;
+              case "binarize":
+                if (!grayscale) {
+                  data = filterToGrayscale(data);
+                  grayscale = true;
+                }
+                data = filterBinarize(data, item.threshold);
+                break;
+              case "erosion":
+                if (!grayscale) {
+                  data = filterToGrayscale(data);
+                  grayscale = true;
+                }
+                data = filterMorphology(data, w, h, "erode");
+                break;
+              case "dilation":
+                if (!grayscale) {
+                  data = filterToGrayscale(data);
+                  grayscale = true;
+                }
+                data = filterMorphology(data, w, h, "dilate");
+                break;
+              case "gaussian":
+                data = filterGaussianBlur(data, w, h, item.radius);
+                break;
+              default:
+                break;
             }
-            data = filterBinarize(data, f.threshold);
-          }
-          if (f.erosion) {
-            if (!grayscale) {
-              data = filterToGrayscale(data);
-              grayscale = true;
-            }
-            data = filterMorphology(data, w, h, "erode");
-          }
-          if (f.dilation) {
-            if (!grayscale) {
-              data = filterToGrayscale(data);
-              grayscale = true;
-            }
-            data = filterMorphology(data, w, h, "dilate");
-          }
-          if (f.gaussian && f.gaussianRadius > 0) {
-            data = filterGaussianBlur(data, w, h, f.gaussianRadius);
-          }
+          });
           const out = new ImageData(w, h);
           out.data.set(data);
           L.filterCache.ctx.putImageData(out, 0, 0);
@@ -1484,14 +1530,105 @@
         }
         function updateFilterUIAvailability() {
           if (!filterUI) return;
-          if (filterUI.threshold)
-            filterUI.threshold.disabled = !(
-              filterUI.binarize && filterUI.binarize.checked
-            );
-          if (filterUI.radius)
-            filterUI.radius.disabled = !(
-              filterUI.gaussian && filterUI.gaussian.checked
-            );
+          const hasLayer = !!activeLayer();
+          if (filterUI.addType) filterUI.addType.disabled = !hasLayer;
+          if (filterUI.addButton) filterUI.addButton.disabled = !hasLayer;
+          if (filterUI.list)
+            filterUI.list.style.display = hasLayer ? "" : "none";
+        }
+        function renderFilterList(L) {
+          if (!filterUI || !filterUI.list) return;
+          filterUI.list.innerHTML = "";
+          if (!L) return;
+          ensureFilterConfig(L);
+          if (!L.filters.stack.length) {
+            const empty = document.createElement("div");
+            empty.className = "hint";
+            empty.textContent = "フィルターなし";
+            filterUI.list.appendChild(empty);
+            return;
+          }
+          L.filters.stack.forEach((item, index) => {
+            const row = document.createElement("div");
+            row.className = "filter-item";
+            const select = document.createElement("select");
+            filterTypeOrder.forEach((type) => {
+              const opt = document.createElement("option");
+              opt.value = type;
+              opt.textContent = filterTypeDefs[type].label;
+              select.appendChild(opt);
+            });
+            select.value = item.type;
+            select.addEventListener("change", () => {
+              item.type = select.value;
+              normalizeFilterItem(item);
+              markLayerFilterDirty(L);
+              renderFilterList(L);
+              render();
+            });
+            row.appendChild(select);
+
+            const def = filterTypeDefs[item.type];
+            if (def && def.param) {
+              const input = document.createElement("input");
+              input.type = "number";
+              input.min = def.param.min;
+              input.max = def.param.max;
+              input.step = def.param.step || 1;
+              input.value = item[def.param.key];
+              input.addEventListener("input", () => {
+                let value = parseInt(input.value, 10);
+                if (!Number.isFinite(value)) value = def.param.default;
+                value = clamp(value, def.param.min, def.param.max);
+                item[def.param.key] = value;
+                input.value = value;
+                markLayerFilterDirty(L);
+                render();
+              });
+              row.appendChild(input);
+            }
+
+            const up = document.createElement("button");
+            up.type = "button";
+            up.textContent = "↑";
+            up.disabled = index === 0;
+            up.addEventListener("click", () => {
+              if (index <= 0) return;
+              const stack = L.filters.stack;
+              [stack[index - 1], stack[index]] = [stack[index], stack[index - 1]];
+              markLayerFilterDirty(L);
+              renderFilterList(L);
+              render();
+            });
+            row.appendChild(up);
+
+            const down = document.createElement("button");
+            down.type = "button";
+            down.textContent = "↓";
+            down.disabled = index === L.filters.stack.length - 1;
+            down.addEventListener("click", () => {
+              const stack = L.filters.stack;
+              if (index >= stack.length - 1) return;
+              [stack[index], stack[index + 1]] = [stack[index + 1], stack[index]];
+              markLayerFilterDirty(L);
+              renderFilterList(L);
+              render();
+            });
+            row.appendChild(down);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "✕";
+            remove.addEventListener("click", () => {
+              L.filters.stack.splice(index, 1);
+              markLayerFilterDirty(L);
+              renderFilterList(L);
+              render();
+            });
+            row.appendChild(remove);
+
+            filterUI.list.appendChild(row);
+          });
         }
         function syncFilterUIFromLayer(L) {
           if (!filterUI) return;
@@ -1499,24 +1636,14 @@
           if (L) {
             ensureFilterConfig(L);
             if (filterUI.panel) filterUI.panel.style.display = "";
-            if (filterUI.settings) filterUI.settings.style.display = "";
-            if (filterUI.grayscale)
-              filterUI.grayscale.checked = !!L.filters.grayscale;
-            if (filterUI.binarize)
-              filterUI.binarize.checked = !!L.filters.binarize;
-            if (filterUI.erosion)
-              filterUI.erosion.checked = !!L.filters.erosion;
-            if (filterUI.dilation)
-              filterUI.dilation.checked = !!L.filters.dilation;
-            if (filterUI.gaussian)
-              filterUI.gaussian.checked = !!L.filters.gaussian;
-            if (filterUI.threshold)
-              filterUI.threshold.value = L.filters.threshold;
-            if (filterUI.radius)
-              filterUI.radius.value = L.filters.gaussianRadius;
+            if (filterUI.list) filterUI.list.style.display = "";
+            renderFilterList(L);
           } else {
             if (filterUI.panel) filterUI.panel.style.display = "none";
-            if (filterUI.settings) filterUI.settings.style.display = "none";
+            if (filterUI.list) {
+              filterUI.list.style.display = "none";
+              filterUI.list.innerHTML = "";
+            }
           }
           updateFilterUIAvailability();
           filterUIUpdating = false;
@@ -1550,40 +1677,6 @@
             };
             writeParamsToUI(); // ← GUIに反映
           }
-        }
-
-        function updateLayerFiltersFromUI() {
-          if (filterUIUpdating) return;
-          const L = activeLayer();
-          if (!L) return;
-          ensureFilterConfig(L);
-          if (filterUI.grayscale)
-            L.filters.grayscale = filterUI.grayscale.checked;
-          if (filterUI.binarize) L.filters.binarize = filterUI.binarize.checked;
-          if (filterUI.erosion) L.filters.erosion = filterUI.erosion.checked;
-          if (filterUI.dilation) L.filters.dilation = filterUI.dilation.checked;
-          if (filterUI.gaussian) L.filters.gaussian = filterUI.gaussian.checked;
-          if (filterUI.threshold) {
-            const th = clamp(
-              parseInt(filterUI.threshold.value || "128", 10),
-              0,
-              255
-            );
-            L.filters.threshold = th;
-            filterUI.threshold.value = th;
-          }
-          if (filterUI.radius) {
-            const radius = clamp(
-              parseInt(filterUI.radius.value || "1", 10),
-              1,
-              4
-            );
-            L.filters.gaussianRadius = radius;
-            filterUI.radius.value = radius;
-          }
-          markLayerFilterDirty(L);
-          updateFilterUIAvailability();
-          render();
         }
 
         // 作成/再生成
@@ -1633,22 +1726,20 @@
           render();
         });
 
-        ["grayscale", "binarize", "erosion", "dilation", "gaussian"].forEach(
-          (key) => {
-            if (filterUI[key])
-              filterUI[key].addEventListener(
-                "change",
-                updateLayerFiltersFromUI
-              );
-          }
-        );
-        if (filterUI.threshold)
-          filterUI.threshold.addEventListener(
-            "input",
-            updateLayerFiltersFromUI
-          );
-        if (filterUI.radius)
-          filterUI.radius.addEventListener("change", updateLayerFiltersFromUI);
+        if (filterUI.addButton)
+          filterUI.addButton.addEventListener("click", () => {
+            if (filterUIUpdating) return;
+            const L = activeLayer();
+            if (!L) return;
+            ensureFilterConfig(L);
+            const type =
+              (filterUI.addType && filterUI.addType.value) || filterTypeOrder[0];
+            const item = createFilterItem(type);
+            L.filters.stack.push(item);
+            markLayerFilterDirty(L);
+            renderFilterList(L);
+            render();
+          });
 
         // アフィン適用
         $("#applyAffine").addEventListener("click", () => {
