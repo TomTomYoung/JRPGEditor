@@ -57,7 +57,7 @@
       #main {
         grid-area: main;
         display: grid;
-        grid-template-rows: 1fr auto;
+        grid-template-rows: auto auto 1fr auto;
       }
 
       #foot {
@@ -193,6 +193,60 @@
 
       .hint {
         color: #9fb1d9;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .small {
+        font-size: 12px;
+      }
+
+      .canvas-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+        background: #101522;
+      }
+
+      .canvas-toolbar .group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .canvas-toolbar button.icon {
+        width: 30px;
+        padding: 4px 0;
+      }
+
+      .canvas-toolbar button.toggle {
+        background: #0e1420;
+        border-color: #2b3548;
+        color: var(--muted);
+      }
+
+      .canvas-toolbar button.toggle.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0b0f18;
+      }
+
+      .canvas-toolbar input[type="range"] {
+        accent-color: var(--accent);
+        width: 160px;
+      }
+
+      .toolbar-hint {
+        padding: 0 10px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
       }
     </style>
   </head>
@@ -362,6 +416,44 @@
     </aside>
 
     <main id="main">
+      <div class="canvas-toolbar">
+        <div class="group">
+          <span class="muted small">ズーム</span>
+          <button class="icon" type="button" id="zoomOut">-</button>
+          <input
+            type="range"
+            id="zoomSlider"
+            min="2"
+            max="40"
+            step="1"
+            value="20"
+          />
+          <button class="icon" type="button" id="zoomIn">+</button>
+          <span class="muted small mono" id="zoomDisplay">20×</span>
+        </div>
+        <div class="group">
+          <span class="muted small">編集モード</span>
+          <button
+            class="toggle active"
+            type="button"
+            id="modeMapBtn"
+            data-mode="map"
+          >
+            マップ
+          </button>
+          <button
+            class="toggle"
+            type="button"
+            id="modeCellBtn"
+            data-mode="cell"
+          >
+            セル
+          </button>
+        </div>
+      </div>
+      <div class="toolbar-hint" id="modeHint">
+        マップモード: クリックしたセルを選択しながら編集できます
+      </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
       </div>
@@ -408,11 +500,26 @@
         const backgroundInput = $("#backgroundColor");
         const showGridInput = $("#showGrid");
         const showCellGridInput = $("#showCellGrid");
+        const scaleInput = $("#scale");
+        const zoomSlider = $("#zoomSlider");
+        const zoomOutBtn = $("#zoomOut");
+        const zoomInBtn = $("#zoomIn");
+        const zoomDisplay = $("#zoomDisplay");
+        const modeMapBtn = $("#modeMapBtn");
+        const modeCellBtn = $("#modeCellBtn");
+        const modeHint = $("#modeHint");
         const filterUI = {
           panel: $("#filterPanel"),
           list: $("#filterList"),
           addType: $("#filterAddType"),
           addButton: $("#filterAdd"),
+        };
+        const ZOOM_MIN = 2;
+        const ZOOM_MAX = 40;
+        let editMode = "map";
+        const modeHintText = {
+          map: "マップモード: クリックしたセルを選択しながら編集できます",
+          cell: "セルモード: 選択セル内のみ編集します",
         };
         const filterTypeDefs = {
           grayscale: { label: "グレースケール" },
@@ -481,6 +588,49 @@
 
         let selected = { cx: -1, cy: -1 };
 
+        function resizeView() {
+          view.width = cols * n * scale;
+          view.height = rows * n * scale;
+        }
+
+        function updateZoomUI() {
+          if (zoomSlider) zoomSlider.value = String(scale);
+          if (zoomDisplay) zoomDisplay.textContent = `${scale}×`;
+          if (scaleInput) scaleInput.value = String(scale);
+        }
+
+        function applyZoom(next) {
+          const parsed = Number.isFinite(next) ? next : scale;
+          const clamped = clamp(Math.round(parsed), ZOOM_MIN, ZOOM_MAX);
+          if (clamped === scale) {
+            updateZoomUI();
+            return;
+          }
+          scale = clamped;
+          resizeView();
+          updateZoomUI();
+          render();
+        }
+
+        function updateEditModeUI() {
+          if (modeMapBtn)
+            modeMapBtn.classList.toggle("active", editMode === "map");
+          if (modeCellBtn)
+            modeCellBtn.classList.toggle("active", editMode === "cell");
+          if (modeHint) modeHint.textContent = modeHintText[editMode];
+        }
+
+        function setEditMode(mode) {
+          if (mode !== "map" && mode !== "cell") return;
+          if (editMode === mode) {
+            updateEditModeUI();
+            return;
+          }
+          editMode = mode;
+          updateEditModeUI();
+          render();
+        }
+
         // ===== 構築 =====
         function buildMap() {
           mapCells = [];
@@ -494,8 +644,7 @@
           baseCtx = baseCan.getContext("2d", { willReadFrequently: false });
           baseCtx.imageSmoothingEnabled = false;
 
-          view.width = cols * n * scale;
-          view.height = rows * n * scale;
+          resizeView();
         }
 
         // ===== レイヤー =====
@@ -1100,7 +1249,7 @@
 
           // 選択セル枠
           if (selected.cx >= 0) {
-            vctx.strokeStyle = "#7aa2ff";
+            vctx.strokeStyle = editMode === "cell" ? "#ffd166" : "#7aa2ff";
             vctx.lineWidth = 2;
             vctx.strokeRect(
               selected.cx * n * scale + 1,
@@ -1333,6 +1482,7 @@
                 .join("");
             $("#color").value = hex;
             acolor.textContent = hex;
+            render();
             return;
           }
 
@@ -1398,6 +1548,19 @@
           posEl.textContent = `(${p.mx.toFixed(1)},${p.my.toFixed(1)})`;
           cellpxEl.textContent = `(${p.px},${p.py})`;
 
+          if (!drawing && editMode === "map") {
+            if (
+              p.cx >= 0 &&
+              p.cy >= 0 &&
+              p.cx < cols &&
+              p.cy < rows &&
+              (p.cx !== selected.cx || p.cy !== selected.cy)
+            ) {
+              setSelected(p.cx, p.cy);
+              render();
+            }
+          }
+
           const tool = $("#tool").value;
 
           // アフィンギズモ操作中
@@ -1437,6 +1600,12 @@
             writeParamsToUI();
             render();
             return;
+          }
+
+          if (drawing && editMode === "cell") {
+            if (p.cx !== selected.cx || p.cy !== selected.cy) {
+              return;
+            }
           }
 
           // 既存：ペンドラッグ
@@ -1715,13 +1884,44 @@
           }
         }
 
+        if (zoomSlider) {
+          zoomSlider.addEventListener("input", () => {
+            const value = parseInt(zoomSlider.value, 10);
+            applyZoom(Number.isFinite(value) ? value : scale);
+          });
+        }
+        if (zoomOutBtn) {
+          zoomOutBtn.addEventListener("click", () => applyZoom(scale - 1));
+        }
+        if (zoomInBtn) {
+          zoomInBtn.addEventListener("click", () => applyZoom(scale + 1));
+        }
+        if (scaleInput) {
+          scaleInput.addEventListener("change", () => {
+            const value = parseInt(scaleInput.value, 10);
+            applyZoom(Number.isFinite(value) ? value : scale);
+          });
+        }
+        if (modeMapBtn) {
+          modeMapBtn.addEventListener("click", () => setEditMode("map"));
+        }
+        if (modeCellBtn) {
+          modeCellBtn.addEventListener("click", () => setEditMode("cell"));
+        }
+
         // 作成/再生成
         $("#rebuild").addEventListener("click", () => {
           n = clamp(parseInt($("#nPx").value || 16, 10), 4, 128);
           cols = clamp(parseInt($("#cols").value || 8, 10), 1, 64);
           rows = clamp(parseInt($("#rows").value || 6, 10), 1, 64);
-          scale = clamp(parseInt($("#scale").value || 20, 10), 2, 40);
+          let nextScale = scale;
+          if (scaleInput) {
+            const parsed = parseInt(scaleInput.value || scale, 10);
+            if (Number.isFinite(parsed)) nextScale = parsed;
+          }
+          scale = clamp(nextScale, ZOOM_MIN, ZOOM_MAX);
           buildMap();
+          updateZoomUI();
           selected = { cx: -1, cy: -1 };
           selInfo.textContent = "選択セル:(-,-)";
           render();
@@ -1842,6 +2042,8 @@
         // [ADD] 初期同期
         readUIToParams();
         writeParamsToUI();
+        updateZoomUI();
+        updateEditModeUI();
       })();
     </script>
   </body>
