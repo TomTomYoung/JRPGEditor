@@ -338,6 +338,14 @@
           <label><input type="checkbox" id="mirrorY" />鏡像Y</label>
           <button id="applyAffine" class="primary">適用</button>
         </div>
+        <div class="row" style="margin-top: 6px">
+          <label
+            ><input type="checkbox" id="scaleCenterPivot" />セル中央を中心に拡大縮小</label
+          >
+          <label
+            ><input type="checkbox" id="rotateCenterPivot" />セル中央を中心に回転</label
+          >
+        </div>
         <div class="row" id="filterPanel" style="margin-top: 6px">
           <span class="pill">フィルター（非破壊）</span>
           <select id="filterAddType">
@@ -626,6 +634,8 @@
           ky = 0,
           mx = false,
           my = false,
+          scaleCenter = false,
+          rotateCenter = false,
         }) {
           $("#tx").value = tx;
           $("#ty").value = ty;
@@ -636,9 +646,11 @@
           $("#ky").value = ky;
           $("#mirrorX").checked = !!mx;
           $("#mirrorY").checked = !!my;
+          $("#scaleCenterPivot").checked = !!scaleCenter;
+          $("#rotateCenterPivot").checked = !!rotateCenter;
         }
         function paramsToAffine(p) {
-          // UIパラメータから 2x3 行列へ（readAffineUI と同等だが明示的に使用）
+          // UIパラメータから 2x3 行列へ
           const tx = p.tx || 0,
             ty = p.ty || 0;
           let sx = p.sx == null ? 1 : p.sx,
@@ -648,33 +660,49 @@
             ky = p.ky || 0;
           if (p.mx) sx *= -1;
           if (p.my) sy *= -1;
-          let a = sx,
-            b = 0,
-            c = 0,
-            d = sy,
-            e = 0,
-            f = 0;
-          let a1 = 1 * a + kx * b,
-            b1 = ky * a + 1 * b;
-          let c1 = 1 * c + kx * d,
-            d1 = ky * c + 1 * d;
-          a = a1;
-          b = b1;
-          c = c1;
-          d = d1;
+
+          const mul = (A, B) => ({
+            a: A.a * B.a + A.c * B.b,
+            b: A.b * B.a + A.d * B.b,
+            c: A.a * B.c + A.c * B.d,
+            d: A.b * B.c + A.d * B.d,
+            e: A.a * B.e + A.c * B.f + A.e,
+            f: A.b * B.e + A.d * B.f + A.f,
+          });
+          const ident = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+          const translate = (dx, dy) => ({
+            a: 1,
+            b: 0,
+            c: 0,
+            d: 1,
+            e: dx,
+            f: dy,
+          });
+          const scaleM = { a: sx, b: 0, c: 0, d: sy, e: 0, f: 0 };
+          const shearM = { a: 1, b: ky, c: kx, d: 1, e: 0, f: 0 };
           const co = Math.cos(rot),
             si = Math.sin(rot);
-          a1 = co * a + -si * b;
-          b1 = si * a + co * b;
-          c1 = co * c + -si * d;
-          d1 = si * c + co * d;
-          a = a1;
-          b = b1;
-          c = c1;
-          d = d1;
-          e = tx;
-          f = ty;
-          return { a, b, c, d, e, f };
+          const rotM = { a: co, b: si, c: -si, d: co, e: 0, f: 0 };
+
+          let M = ident;
+          const pivot = n / 2;
+          if (p.scaleCenter) {
+            M = mul(translate(-pivot, -pivot), M);
+          }
+          M = mul(scaleM, M);
+          if (p.scaleCenter) {
+            M = mul(translate(pivot, pivot), M);
+          }
+          M = mul(shearM, M);
+          if (p.rotateCenter) {
+            M = mul(translate(-pivot, -pivot), M);
+          }
+          M = mul(rotM, M);
+          if (p.rotateCenter) {
+            M = mul(translate(pivot, pivot), M);
+          }
+          M = mul(translate(tx, ty), M);
+          return M;
         }
         // [ADD] 2x3アフィン行列の逆（レイヤー空間ヒットテスト用）
         function invertAffine(m) {
@@ -1121,6 +1149,8 @@
           ky: 0,
           mx: false,
           my: false,
+          scaleCenter: false,
+          rotateCenter: false,
         }; // UIミラー
         let filterUIUpdating = false;
 
@@ -1135,6 +1165,8 @@
             ky: parseFloat($("#ky").value || 0),
             mx: $("#mirrorX").checked,
             my: $("#mirrorY").checked,
+            scaleCenter: $("#scaleCenterPivot").checked,
+            rotateCenter: $("#rotateCenterPivot").checked,
           };
         }
         function writeParamsToUI() {
@@ -1662,6 +1694,8 @@
           }
 
           if (L) {
+            const scaleCenterChecked = $("#scaleCenterPivot").checked;
+            const rotateCenterChecked = $("#rotateCenterPivot").checked;
             affineParams = {
               tx: L.affine.e,
               ty: L.affine.f,
@@ -1674,6 +1708,8 @@
               ky: 0,
               mx: false,
               my: false,
+              scaleCenter: scaleCenterChecked,
+              rotateCenter: rotateCenterChecked,
             };
             writeParamsToUI(); // ← GUIに反映
           }
@@ -1762,6 +1798,8 @@
           "#ky",
           "#mirrorX",
           "#mirrorY",
+          "#scaleCenterPivot",
+          "#rotateCenterPivot",
         ].forEach((sel) => {
           const el = document.querySelector(sel);
           if (!el) return;
