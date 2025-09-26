@@ -516,7 +516,10 @@
         };
         const ZOOM_MIN = 2;
         const ZOOM_MAX = 40;
+        const CELL_MODE_BASE_SIZE = 512;
         let editMode = "map";
+        let mapScale = scale;
+        let cellScale = null;
         const modeHintText = {
           map: "マップモード: クリックしたセルを選択しながら編集できます",
           cell: "セルモード: 選択セル内のみ編集します",
@@ -587,22 +590,100 @@
         const deg2rad = (d) => (d * Math.PI) / 180;
 
         let selected = { cx: -1, cy: -1 };
+        let currentCell = null;
 
-        function hasSelectedCell() {
-          return selected.cx >= 0 && selected.cy >= 0;
+        const hasSelectedCell = () => selected.cx >= 0 && selected.cy >= 0;
+        const hasCurrentCell = () =>
+          currentCell && currentCell.cx >= 0 && currentCell.cy >= 0;
+        const sameCell = (a, b) =>
+          a && b && a.cx === b.cx && a.cy === b.cy;
+
+        function updateSelectionInfo() {
+          if (!selInfo) return;
+          const selText = hasSelectedCell()
+            ? `(${selected.cx},${selected.cy})`
+            : "(-,-)";
+          const curText = hasCurrentCell()
+            ? `(${currentCell.cx},${currentCell.cy})`
+            : "(-,-)";
+          selInfo.textContent = `選択セル:${selText} / カレント:${curText}`;
+        }
+
+        function setSelected(cx, cy) {
+          if (
+            Number.isFinite(cx) &&
+            Number.isFinite(cy) &&
+            cx >= 0 &&
+            cy >= 0 &&
+            cx < cols &&
+            cy < rows
+          ) {
+            selected.cx = cx;
+            selected.cy = cy;
+          } else {
+            selected.cx = -1;
+            selected.cy = -1;
+          }
+          updateSelectionInfo();
+        }
+
+        function setCurrentCell(cx, cy) {
+          if (
+            Number.isFinite(cx) &&
+            Number.isFinite(cy) &&
+            cx >= 0 &&
+            cy >= 0 &&
+            cx < cols &&
+            cy < rows
+          ) {
+            currentCell = { cx, cy };
+          } else {
+            currentCell = null;
+          }
+          const shouldLeaveCellMode = !hasCurrentCell() && editMode === "cell";
+          if (!hasCurrentCell()) {
+            cellScale = null;
+          }
+          updateSelectionInfo();
+          if (shouldLeaveCellMode) {
+            setEditMode("map");
+          } else if (editMode === "cell" && hasCurrentCell()) {
+            ensureCellScaleInitialized();
+            scale = clamp(cellScale ?? computeCellModeBaseScale(), ZOOM_MIN, ZOOM_MAX);
+            cellScale = scale;
+            resizeView();
+            updateZoomUI();
+            render();
+          }
+        }
+
+        function computeCellModeBaseScale() {
+          if (n <= 0) return ZOOM_MIN;
+          const base = Math.max(1, Math.round(CELL_MODE_BASE_SIZE / n));
+          return clamp(base, ZOOM_MIN, ZOOM_MAX);
+        }
+
+        function ensureCellScaleInitialized(forceBase = false) {
+          if (!hasCurrentCell()) return;
+          const base = computeCellModeBaseScale();
+          if (cellScale == null || forceBase) {
+            cellScale = base;
+          }
         }
 
         function getViewWindow() {
-          if (editMode === "cell" && hasSelectedCell()) {
+          if (editMode === "cell" && hasCurrentCell()) {
             return {
-              sx: selected.cx * n,
-              sy: selected.cy * n,
+              sx: currentCell.cx * n,
+              sy: currentCell.cy * n,
               sw: n,
               sh: n,
             };
           }
           return { sx: 0, sy: 0, sw: cols * n, sh: rows * n };
         }
+
+        updateSelectionInfo();
 
         function resizeView() {
           const { sw, sh } = getViewWindow();
@@ -624,6 +705,11 @@
             return;
           }
           scale = clamped;
+          if (editMode === "cell") {
+            cellScale = clamped;
+          } else {
+            mapScale = clamped;
+          }
           resizeView();
           updateZoomUI();
           render();
@@ -639,12 +725,38 @@
 
         function setEditMode(mode) {
           if (mode !== "map" && mode !== "cell") return;
+          if (editMode === "cell") {
+            cellScale = scale;
+          } else {
+            mapScale = scale;
+          }
           if (editMode === mode) {
             updateEditModeUI();
             return;
           }
+          if (mode === "cell") {
+            if (!hasCurrentCell()) {
+              if (hasSelectedCell()) {
+                setCurrentCell(selected.cx, selected.cy);
+              } else {
+                updateEditModeUI();
+                return;
+              }
+            }
+            ensureCellScaleInitialized();
+            if (cellScale == null) {
+              cellScale = computeCellModeBaseScale();
+            }
+            scale = clamp(cellScale, ZOOM_MIN, ZOOM_MAX);
+          } else {
+            if (mapScale == null) {
+              mapScale = clamp(scale, ZOOM_MIN, ZOOM_MAX);
+            }
+            scale = clamp(mapScale, ZOOM_MIN, ZOOM_MAX);
+          }
           editMode = mode;
           resizeView();
+          updateZoomUI();
           updateEditModeUI();
           render();
         }
@@ -668,11 +780,16 @@
         // ===== レイヤー =====
         function addLayer(type) {
           const { canvas, ctx } = newOffscreen(n, n);
+          const anchorCell = hasCurrentCell()
+            ? currentCell
+            : hasSelectedCell()
+            ? selected
+            : { cx: 0, cy: 0 };
           const L = {
             id: idgen(),
             type,
-            cx: selected.cx < 0 ? 0 : selected.cx,
-            cy: selected.cy < 0 ? 0 : selected.cy,
+            cx: anchorCell.cx < 0 ? 0 : anchorCell.cx,
+            cy: anchorCell.cy < 0 ? 0 : anchorCell.cy,
             visible: true,
             opacity: 1,
             name:
@@ -1273,15 +1390,26 @@
           }
 
           // 選択セル枠
-          if (selected.cx >= 0) {
-            vctx.strokeStyle = editMode === "cell" ? "#ffd166" : "#7aa2ff";
+          const drawCellOutline = (cell, color) => {
+            if (!cell) return;
+            const { cx, cy } = cell;
+            if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) return;
+            vctx.strokeStyle = color;
             vctx.lineWidth = 2;
             vctx.strokeRect(
-              (selected.cx * n - viewWindow.sx) * scale + 1,
-              (selected.cy * n - viewWindow.sy) * scale + 1,
+              (cx * n - viewWindow.sx) * scale + 1,
+              (cy * n - viewWindow.sy) * scale + 1,
               n * scale - 2,
               n * scale - 2
             );
+          };
+
+          if (hasSelectedCell() && !sameCell(selected, currentCell)) {
+            const color = "#7aa2ff";
+            drawCellOutline(selected, color);
+          }
+          if (hasCurrentCell()) {
+            drawCellOutline(currentCell, "#ffd166");
           }
           // [ADD] アフィンギズモ（アフィンツール時のみ表示）
           if ($("#tool").value === "affineGizmo" && activeLayer()) {
@@ -1303,14 +1431,6 @@
           const px = Math.floor(mx - cx * n),
             py = Math.floor(my - cy * n);
           return { mx, my, cx, cy, px, py };
-        }
-        function setSelected(cx, cy) {
-          selected.cx = clamp(cx, 0, cols - 1);
-          selected.cy = clamp(cy, 0, rows - 1);
-          selInfo.textContent = `選択セル:(${selected.cx},${selected.cy})`;
-          if (editMode === "cell") {
-            resizeView();
-          }
         }
 
         // [ADD] アフィン用ギズモ状態
@@ -1359,10 +1479,10 @@
         function drawAffineGizmo() {
           const L = activeLayer();
           if (!L) return;
-          if (selected.cx < 0) return;
+          if (!hasCurrentCell()) return;
           const viewWindow = getViewWindow();
-          const cellX = (selected.cx * n - viewWindow.sx) * scale;
-          const cellY = (selected.cy * n - viewWindow.sy) * scale;
+          const cellX = (currentCell.cx * n - viewWindow.sx) * scale;
+          const cellY = (currentCell.cy * n - viewWindow.sy) * scale;
 
           // 現アフィンをセルpx座標→view座標に拡張
           const A = L.affine;
@@ -1420,7 +1540,8 @@
           const L = activeLayer();
           if (!L) return null;
           const p = viewToMap(e); // mx,my はセルpx単位
-          if (p.cx !== selected.cx || p.cy !== selected.cy) return null;
+          if (!hasCurrentCell() || p.cx !== currentCell.cx || p.cy !== currentCell.cy)
+            return null;
 
           // レイヤー空間への変換：セル内px → アフィン逆写像
           const inv = invertAffine(L.affine);
@@ -1499,6 +1620,22 @@
           if (p.cx < 0 || p.cy < 0 || p.cx >= cols || p.cy >= rows) return;
           setSelected(p.cx, p.cy);
 
+          const clickedCell = { cx: p.cx, cy: p.cy };
+          if (editMode === "map") {
+            if (!hasCurrentCell()) {
+              setCurrentCell(clickedCell.cx, clickedCell.cy);
+              render();
+              return;
+            }
+            if (!sameCell(currentCell, clickedCell)) {
+              setCurrentCell(null);
+              render();
+              return;
+            }
+          } else if (!hasCurrentCell()) {
+            setCurrentCell(clickedCell.cx, clickedCell.cy);
+          }
+
           const tool = $("#tool").value;
 
           if (tool === "picker") {
@@ -1538,8 +1675,14 @@
           // --- 既存：ペン系 ---
           const L = activeLayer();
           if (!L) return;
-          L.cx = selected.cx;
-          L.cy = selected.cy;
+          const targetCell = hasCurrentCell()
+            ? currentCell
+            : hasSelectedCell()
+            ? selected
+            : null;
+          if (!targetCell) return;
+          L.cx = targetCell.cx;
+          L.cy = targetCell.cy;
 
           const size = clamp(
             parseInt($("#brush").value || 1, 10),
@@ -1633,7 +1776,7 @@
           }
 
           if (drawing && editMode === "cell") {
-            if (p.cx !== selected.cx || p.cy !== selected.cy) {
+            if (!hasCurrentCell() || p.cx !== currentCell.cx || p.cy !== currentCell.cy) {
               return;
             }
           }
@@ -1950,10 +2093,12 @@
             if (Number.isFinite(parsed)) nextScale = parsed;
           }
           scale = clamp(nextScale, ZOOM_MIN, ZOOM_MAX);
+          mapScale = scale;
+          cellScale = null;
           buildMap();
           updateZoomUI();
-          selected = { cx: -1, cy: -1 };
-          selInfo.textContent = "選択セル:(-,-)";
+          setCurrentCell(null);
+          setSelected(null, null);
           resizeView();
           render();
         });
