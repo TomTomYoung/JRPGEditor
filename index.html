@@ -34,12 +34,6 @@
   .small { font-size:12px; }
   .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
   .dangerText { color:#ff6b6b; }
-  .mapToolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px; }
-  .mapToolbar .group { display:flex; align-items:center; gap:8px; }
-  .mapToolbar input[type="range"] { width:140px; }
-  .btn.icon { width:32px; justify-content:center; padding:6px 0; }
-  .btn.toggle { background:#0d1016; border-color:#2a3350; }
-  .btn.toggle.active { background:#1d3a6a; border-color:#3b5dab; }
 </style>
 </head>
 <body>
@@ -95,20 +89,6 @@
   <section>
     <h2>マップ</h2>
     <div class="panel">
-      <div class="mapToolbar">
-        <div class="group">
-          <span class="muted small">ズーム</span>
-          <button class="btn icon" type="button" id="zoomOutBtn" aria-label="ズームアウト">-</button>
-          <input type="range" id="zoom" min="1" max="8" step="1" value="2">
-          <button class="btn icon" type="button" id="zoomInBtn" aria-label="ズームイン">+</button>
-          <span class="muted small" id="zoomDisplay">200%</span>
-        </div>
-        <div class="group">
-          <span class="muted small">編集モード</span>
-          <button class="btn toggle active" type="button" id="editModeMap" data-mode="map">マップ</button>
-          <button class="btn toggle" type="button" id="editModeCell" data-mode="cell">セル</button>
-        </div>
-      </div>
       <div class="row">
         <div>
           <label>幅（セル）</label>
@@ -119,11 +99,17 @@
           <input type="number" id="mapHeight" min="1" value="12">
         </div>
       </div>
-      <div class="flex" style="margin-bottom:8px;">
-        <span class="muted small">グリッド描画</span>
-        <input type="checkbox" id="showGrid" checked />
-        <span class="spacer"></span>
-        <span class="gridNote" id="canvasHint">マップモード: クリックで編集、ドラッグで塗り</span>
+      <div class="row">
+        <div>
+          <label>ズーム</label>
+          <input type="number" id="zoom" min="1" value="2">
+        </div>
+        <div class="flex">
+          <span class="muted small">グリッド描画</span>
+          <input type="checkbox" id="showGrid" checked />
+          <span class="spacer"></span>
+          <span class="gridNote">クリックで編集、ドラッグで塗り</span>
+        </div>
       </div>
       <canvas id="mapCanvas" width="512" height="384"></canvas>
       <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
@@ -402,8 +388,7 @@ const state = {
     showGrid:true,
     currentTileId:-1,
     rectStart:null,
-    selectedCell:null,
-    editMode:"map"
+    selectedCell:null
   },
   validators:{
     ajv:null, mapValidate:null, cellValidate:null
@@ -418,13 +403,6 @@ const mapCanvas = D("mapCanvas");
 const mapCtx = mapCanvas.getContext("2d");
 const tilesetCanvas = D("tilesetCanvas");
 const tilesetCtx = tilesetCanvas.getContext("2d");
-const zoomSlider = D("zoom");
-const zoomDisplay = D("zoomDisplay");
-const zoomOutBtn = D("zoomOutBtn");
-const zoomInBtn = D("zoomInBtn");
-const editModeMapBtn = D("editModeMap");
-const editModeCellBtn = D("editModeCell");
-const canvasHint = D("canvasHint");
 let mouseDown = false;
 
 function initAjv(){
@@ -435,52 +413,6 @@ function initAjv(){
   state.validators = { ajv, mapValidate, cellValidate };
 }
 initAjv();
-
-const ZOOM_MIN = parseInt(zoomSlider.min,10) || 1;
-const ZOOM_MAX = parseInt(zoomSlider.max,10) || 8;
-
-function updateZoomControls(){
-  zoomSlider.value = state.ui.zoom;
-  zoomDisplay.textContent = `${Math.round(state.ui.zoom * 100)}%`;
-}
-
-function applyZoom(value){
-  const parsed = parseInt(value, 10);
-  if(Number.isNaN(parsed)) return;
-  state.ui.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, parsed));
-  updateZoomControls();
-  drawMap();
-}
-
-zoomSlider.addEventListener("input", e=>{
-  applyZoom(e.target.value);
-});
-
-zoomOutBtn.addEventListener("click", ()=>{
-  applyZoom(state.ui.zoom - 1);
-});
-
-zoomInBtn.addEventListener("click", ()=>{
-  applyZoom(state.ui.zoom + 1);
-});
-
-function setEditMode(mode){
-  if(mode !== "map" && mode !== "cell") return;
-  state.ui.editMode = mode;
-  state.ui.rectStart = null;
-  mouseDown = false;
-  editModeMapBtn.classList.toggle("active", mode === "map");
-  editModeCellBtn.classList.toggle("active", mode === "cell");
-  if(canvasHint){
-    canvasHint.textContent = mode === "map"
-      ? "マップモード: クリックで編集、ドラッグで塗り"
-      : "セルモード: クリックでセル選択、プロパティで編集";
-  }
-  drawMap();
-}
-
-editModeMapBtn.addEventListener("click", ()=>setEditMode("map"));
-editModeCellBtn.addEventListener("click", ()=>setEditMode("cell"));
 
 /* =======================
    タイルセットハンドリング
@@ -569,8 +501,6 @@ function drawMap(){
   const { image, tileSize, tilesPerRow } = state.tileset;
   const { zoom, showGrid } = state.ui;
 
-  updateZoomControls();
-
   mapCanvas.width = width * tileSize * zoom;
   mapCanvas.height = height * tileSize * zoom;
   mapCtx.imageSmoothingEnabled = false;
@@ -604,6 +534,15 @@ function drawMap(){
     }
   }
 
+  // start position
+  if(start_position){
+    const { x,y } = start_position;
+    mapCtx.strokeStyle = "#6aa9ff";
+    mapCtx.lineWidth = 2;
+    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileSize*zoom+2,tileSize*zoom-4,tileSize*zoom-4);
+    D("startPosLabel").textContent = `x=${x}, y=${y}, facing=${start_position.facing}`;
+  }
+
   // grid
   if(showGrid){
     mapCtx.strokeStyle = "#202636";
@@ -615,38 +554,16 @@ function drawMap(){
       const y = gy*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(0,y); mapCtx.lineTo(mapCanvas.width,y); mapCtx.stroke();
     }
   }
-
-  // start position
-  if(start_position){
-    const { x,y } = start_position;
-    mapCtx.strokeStyle = "#6aa9ff";
-    mapCtx.lineWidth = 2;
-    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileSize*zoom+2,tileSize*zoom-4,tileSize*zoom-4);
-    D("startPosLabel").textContent = `x=${x}, y=${y}, facing=${start_position.facing}`;
-  } else {
-    D("startPosLabel").textContent = "未設定";
-  }
-
-  const selected = state.ui.selectedCell;
-  if(selected){
-    const { x, y } = selected;
-    mapCtx.strokeStyle = state.ui.editMode === "cell" ? "#ffd166" : "rgba(255,255,255,0.7)";
-    mapCtx.lineWidth = 2;
-    mapCtx.strokeRect(x*tileSize*zoom+1.5,y*tileSize*zoom+1.5,tileSize*zoom-3,tileSize*zoom-3);
-  }
 }
 
-["mapWidth","mapHeight"].forEach(id=>{
+["mapWidth","mapHeight","zoom","showGrid"].forEach(id=>{
   D(id).addEventListener("change", ()=>{
     state.map.width = parseInt(D("mapWidth").value,10)||state.map.width;
     state.map.height = parseInt(D("mapHeight").value,10)||state.map.height;
+    state.ui.zoom = parseInt(D("zoom").value,10)||state.ui.zoom;
+    state.ui.showGrid = D("showGrid").checked;
     drawMap();
   });
-});
-
-D("showGrid").addEventListener("change", ()=>{
-  state.ui.showGrid = D("showGrid").checked;
-  drawMap();
 });
 
 /* =======================
@@ -671,21 +588,6 @@ mapCanvas.addEventListener("mousedown", e=>{
   mouseDown = true;
   const cell = cellAtCanvasPoint(e.clientX, e.clientY);
   if(!cell) return;
-  if(state.ui.editMode === "cell"){
-    selectCell(cell);
-    state.ui.rectStart = null;
-    if(state.ui.tool === "paint"){
-      paintCell(cell, state.ui.currentTileId);
-    } else if(state.ui.tool === "start"){
-      state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
-    } else if(state.ui.tool === "picker"){
-      state.ui.currentTileId = cell.tile_id|0;
-      D("currentTileId").textContent = state.ui.currentTileId;
-    }
-    drawMap();
-    return;
-  }
-
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
   } else if(state.ui.tool==="rect"){
@@ -700,7 +602,7 @@ mapCanvas.addEventListener("mousedown", e=>{
   drawMap();
 });
 mapCanvas.addEventListener("mousemove", e=>{
-  if(!mouseDown || state.ui.editMode === "cell") return;
+  if(!mouseDown) return;
   const cell = cellAtCanvasPoint(e.clientX, e.clientY);
   if(!cell) return;
   if(state.ui.tool==="paint"){
@@ -709,7 +611,7 @@ mapCanvas.addEventListener("mousemove", e=>{
   }
 });
 window.addEventListener("mouseup", ()=>{
-  if(mouseDown && state.ui.tool==="rect" && state.ui.rectStart && state.ui.editMode === "map"){
+  if(mouseDown && state.ui.tool==="rect" && state.ui.rectStart){
     // fill rectangle
     const endCell = state.ui.selectedCell;
     const { x:sx, y:sy } = state.ui.rectStart;
@@ -729,7 +631,7 @@ window.addEventListener("mouseup", ()=>{
 });
 mapCanvas.addEventListener("mousemove", e=>{
   const cell = cellAtCanvasPoint(e.clientX, e.clientY);
-  if(cell && state.ui.editMode === "map"){ selectCell(cell, false); }
+  if(cell){ selectCell(cell, false); }
 });
 
 /* =======================
@@ -930,9 +832,7 @@ function syncStateToForm(){
   D("start_facing").value = state.map.start_position?.facing ?? "S";
   D("mapWidth").value = state.map.width;
   D("mapHeight").value = state.map.height;
-  D("showGrid").checked = state.ui.showGrid;
   try{ D("encounter_tables").value = JSON.stringify(state.map.encounter_tables, null, 2); }catch{ }
-  updateZoomControls();
 }
 
 /* =======================
