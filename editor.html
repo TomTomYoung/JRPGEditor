@@ -1621,22 +1621,27 @@
           setSelected(p.cx, p.cy);
 
           const clickedCell = { cx: p.cx, cy: p.cy };
+          const tool = $("#tool").value;
+          const prioritizeEdit = tool === "affineGizmo";
+
           if (editMode === "map") {
             if (!hasCurrentCell()) {
               setCurrentCell(clickedCell.cx, clickedCell.cy);
               render();
-              return;
-            }
-            if (!sameCell(currentCell, clickedCell)) {
-              setCurrentCell(null);
-              render();
-              return;
+              if (!prioritizeEdit) return;
+            } else if (!sameCell(currentCell, clickedCell)) {
+              if (prioritizeEdit) {
+                setCurrentCell(clickedCell.cx, clickedCell.cy);
+                render();
+              } else {
+                setCurrentCell(null);
+                render();
+                return;
+              }
             }
           } else if (!hasCurrentCell()) {
             setCurrentCell(clickedCell.cx, clickedCell.cy);
           }
-
-          const tool = $("#tool").value;
 
           if (tool === "picker") {
             const ix = Math.floor(p.mx),
