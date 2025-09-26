@@ -588,9 +588,26 @@
 
         let selected = { cx: -1, cy: -1 };
 
+        function hasSelectedCell() {
+          return selected.cx >= 0 && selected.cy >= 0;
+        }
+
+        function getViewWindow() {
+          if (editMode === "cell" && hasSelectedCell()) {
+            return {
+              sx: selected.cx * n,
+              sy: selected.cy * n,
+              sw: n,
+              sh: n,
+            };
+          }
+          return { sx: 0, sy: 0, sw: cols * n, sh: rows * n };
+        }
+
         function resizeView() {
-          view.width = cols * n * scale;
-          view.height = rows * n * scale;
+          const { sw, sh } = getViewWindow();
+          view.width = sw * scale;
+          view.height = sh * scale;
         }
 
         function updateZoomUI() {
@@ -627,6 +644,7 @@
             return;
           }
           editMode = mode;
+          resizeView();
           updateEditModeUI();
           render();
         }
@@ -1191,20 +1209,23 @@
         function render() {
           composeBase();
           // 表示キャンバスへ拡大転送
+          const viewWindow = getViewWindow();
+          const viewEndX = viewWindow.sx + viewWindow.sw;
+          const viewEndY = viewWindow.sy + viewWindow.sh;
           vctx.save();
           vctx.setTransform(1, 0, 0, 1, 0, 0);
           clearCanvas(vctx, view.width, view.height);
           vctx.imageSmoothingEnabled = false;
           vctx.drawImage(
             baseCan,
+            viewWindow.sx,
+            viewWindow.sy,
+            viewWindow.sw,
+            viewWindow.sh,
             0,
             0,
-            baseCan.width,
-            baseCan.height,
-            0,
-            0,
-            view.width,
-            view.height
+            viewWindow.sw * scale,
+            viewWindow.sh * scale
           );
 
           // グリッド線
@@ -1212,20 +1233,20 @@
           if (showCellGrid) {
             vctx.strokeStyle = "rgba(120,140,170,0.12)";
             vctx.lineWidth = 1;
-            for (let x = 0; x <= cols * n; x++) {
+            for (let x = viewWindow.sx; x <= viewEndX; x++) {
               if (x % n === 0) continue;
-              const px = x * scale + 0.5;
+              const px = (x - viewWindow.sx) * scale + 0.5;
               vctx.beginPath();
               vctx.moveTo(px, 0.5);
-              vctx.lineTo(px, view.height + 0.5);
+              vctx.lineTo(px, viewWindow.sh * scale + 0.5);
               vctx.stroke();
             }
-            for (let y = 0; y <= rows * n; y++) {
+            for (let y = viewWindow.sy; y <= viewEndY; y++) {
               if (y % n === 0) continue;
-              const py = y * scale + 0.5;
+              const py = (y - viewWindow.sy) * scale + 0.5;
               vctx.beginPath();
               vctx.moveTo(0.5, py);
-              vctx.lineTo(view.width + 0.5, py);
+              vctx.lineTo(viewWindow.sw * scale + 0.5, py);
               vctx.stroke();
             }
           }
@@ -1233,16 +1254,20 @@
           if (showGrid) {
             vctx.strokeStyle = "rgba(120,140,170,0.28)";
             vctx.lineWidth = 1;
-            for (let x = 0; x <= cols * n; x += n) {
+            let gridStartX = Math.ceil(viewWindow.sx / n) * n;
+            for (let x = gridStartX; x <= viewEndX; x += n) {
+              const px = (x - viewWindow.sx) * scale + 0.5;
               vctx.beginPath();
-              vctx.moveTo(x * scale + 0.5, 0.5);
-              vctx.lineTo(x * scale + 0.5, view.height + 0.5);
+              vctx.moveTo(px, 0.5);
+              vctx.lineTo(px, viewWindow.sh * scale + 0.5);
               vctx.stroke();
             }
-            for (let y = 0; y <= rows * n; y += n) {
+            let gridStartY = Math.ceil(viewWindow.sy / n) * n;
+            for (let y = gridStartY; y <= viewEndY; y += n) {
+              const py = (y - viewWindow.sy) * scale + 0.5;
               vctx.beginPath();
-              vctx.moveTo(0.5, y * scale + 0.5);
-              vctx.lineTo(view.width + 0.5, y * scale + 0.5);
+              vctx.moveTo(0.5, py);
+              vctx.lineTo(viewWindow.sw * scale + 0.5, py);
               vctx.stroke();
             }
           }
@@ -1252,8 +1277,8 @@
             vctx.strokeStyle = editMode === "cell" ? "#ffd166" : "#7aa2ff";
             vctx.lineWidth = 2;
             vctx.strokeRect(
-              selected.cx * n * scale + 1,
-              selected.cy * n * scale + 1,
+              (selected.cx * n - viewWindow.sx) * scale + 1,
+              (selected.cy * n - viewWindow.sy) * scale + 1,
               n * scale - 2,
               n * scale - 2
             );
@@ -1267,11 +1292,12 @@
 
         // ===== 入力座標変換 =====
         function viewToMap(e) {
+          const viewWindow = getViewWindow();
           const r = view.getBoundingClientRect();
           const x = e.clientX - r.left,
             y = e.clientY - r.top;
-          const mx = x / scale,
-            my = y / scale;
+          const mx = x / scale + viewWindow.sx,
+            my = y / scale + viewWindow.sy;
           const cx = Math.floor(mx / n),
             cy = Math.floor(my / n);
           const px = Math.floor(mx - cx * n),
@@ -1282,6 +1308,9 @@
           selected.cx = clamp(cx, 0, cols - 1);
           selected.cy = clamp(cy, 0, rows - 1);
           selInfo.textContent = `選択セル:(${selected.cx},${selected.cy})`;
+          if (editMode === "cell") {
+            resizeView();
+          }
         }
 
         // [ADD] アフィン用ギズモ状態
@@ -1331,8 +1360,9 @@
           const L = activeLayer();
           if (!L) return;
           if (selected.cx < 0) return;
-          const cellX = selected.cx * n * scale;
-          const cellY = selected.cy * n * scale;
+          const viewWindow = getViewWindow();
+          const cellX = (selected.cx * n - viewWindow.sx) * scale;
+          const cellY = (selected.cy * n - viewWindow.sy) * scale;
 
           // 現アフィンをセルpx座標→view座標に拡張
           const A = L.affine;
@@ -1924,6 +1954,7 @@
           updateZoomUI();
           selected = { cx: -1, cy: -1 };
           selInfo.textContent = "選択セル:(-,-)";
+          resizeView();
           render();
         });
 
