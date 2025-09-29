@@ -1439,6 +1439,16 @@
         }
 
         // ===== 入力座標変換 =====
+        function viewToLayer(e) {
+          const p = viewToMap(e);
+          if (!hasCurrentCell()) return null;
+          return {
+            lx: p.mx - currentCell.cx * n, // 連続（非折返し）セル内座標
+            ly: p.my - currentCell.cy * n,
+            p,
+          };
+        }
+
         function viewToMap(e) {
           const viewWindow = getViewWindow();
           const r = view.getBoundingClientRect();
@@ -1573,32 +1583,77 @@
         }
 
         // [ADD] ギズモ用ヒットテスト（view座標→レイヤー空間）
+        // function hitTestAffineGizmo(e) {
+        //   const L = activeLayer();
+        //   if (!L) return null;
+        //   const p = viewToMap(e); // mx,my はセルpx単位
+        //   if (
+        //     !hasCurrentCell() ||
+        //     p.cx !== currentCell.cx ||
+        //     p.cy !== currentCell.cy
+        //   )
+        //     return null;
+
+        //   // レイヤー空間への変換：セル内px → アフィン逆写像
+        //   const inv = invertAffine(L.affine);
+        //   if (!inv) return null;
+        //   const lx = p.px;
+        //   const ly = p.py;
+        //   const q = applyAffine(inv, lx, ly); // レイヤー空間（n×n基準）
+
+        //   // 角ハンドル近傍（±3px）
+        //   const near = (x, y) =>
+        //     Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
+        //   if (near(0, 0) || near(n, 0) || near(n, n) || near(0, n))
+        //     return { mode: "scale", corner: true };
+        //   // 内側 → move
+        //   if (q.x >= 0 && q.x <= n && q.y >= 0 && q.y <= n)
+        //     return { mode: "move" };
+        //   // 枠の外縁中点近傍 → rotate
+        //   const edgeNear = (x, y) =>
+        //     Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
+        //   if (
+        //     edgeNear(n / 2, 0) ||
+        //     edgeNear(n, n / 2) ||
+        //     edgeNear(n / 2, n) ||
+        //     edgeNear(0, n / 2)
+        //   )
+        //     return { mode: "rotate" };
+        //   return null;
+        // }
+
         function hitTestAffineGizmo(e) {
           const L = activeLayer();
           if (!L) return null;
-          const p = viewToMap(e); // mx,my はセルpx単位
-          if (
-            !hasCurrentCell() ||
-            p.cx !== currentCell.cx ||
-            p.cy !== currentCell.cy
-          )
-            return null;
 
-          // レイヤー空間への変換：セル内px → アフィン逆写像
+          // [FIX-20250929] gizmo操作中はセル境界を跨いでもヒットを切らない
+          if (!gizmoActive) {
+            if (!hasCurrentCell()) return null;
+          }
+
+          // [FIX-20250929] レイヤー空間（連続座標）でヒットテスト
+          const LAYER = viewToLayer(e);
+          if (!LAYER) return null;
+          const { lx, ly } = LAYER;
+
           const inv = invertAffine(L.affine);
           if (!inv) return null;
-          const lx = p.px;
-          const ly = p.py;
-          const q = applyAffine(inv, lx, ly); // レイヤー空間（n×n基準）
+
+          // レイヤー空間（n×n基準）に逆写像してから判定
+          const q = applyAffine(inv, lx, ly);
 
           // 角ハンドル近傍（±3px）
           const near = (x, y) =>
             Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
-          if (near(0, 0) || near(n, 0) || near(n, n) || near(0, n))
+          if (near(0, 0) || near(n, 0) || near(n, n) || near(0, n)) {
             return { mode: "scale", corner: true };
+          }
+
           // 内側 → move
-          if (q.x >= 0 && q.x <= n && q.y >= 0 && q.y <= n)
+          if (q.x >= 0 && q.x <= n && q.y >= 0 && q.y <= n) {
             return { mode: "move" };
+          }
+
           // 枠の外縁中点近傍 → rotate
           const edgeNear = (x, y) =>
             Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3;
@@ -1607,8 +1662,10 @@
             edgeNear(n, n / 2) ||
             edgeNear(n / 2, n) ||
             edgeNear(0, n / 2)
-          )
+          ) {
             return { mode: "rotate" };
+          }
+
           return null;
         }
 
@@ -1735,10 +1792,19 @@
             // writeParamsToUI();
 
             const hit = hitTestAffineGizmo(e);
+            // if (hit) {
+            //   gizmoActive = true;
+            //   gizmoMode = hit.mode;
+            //   gizmoStart = { x: p.px, y: p.py };
+            // }
             if (hit) {
               gizmoActive = true;
               gizmoMode = hit.mode;
-              gizmoStart = { x: p.px, y: p.py };
+
+              // [FIX-20250929] use layer-space start, NOT p.px/p.py
+              const LAYER = viewToLayer(e);
+              if (!LAYER) return;
+              gizmoStart = { x: LAYER.lx, y: LAYER.ly };
             }
             render();
             return;
@@ -1809,36 +1875,81 @@
           const tool = $("#tool").value;
 
           // アフィンギズモ操作中
+          // if (tool === "affineGizmo" && gizmoActive) {
+          //   const L = activeLayer();
+          //   if (!L) return;
+          //   const dx = p.px - gizmoStart.x;
+          //   const dy = p.py - gizmoStart.y;
+
+          //   // UI→params を土台とする
+          //   readUIToParams();
+
+          //   if (gizmoMode === "move") {
+          //     affineParams.tx += dx;
+          //     affineParams.ty += dy;
+          //   } else if (gizmoMode === "scale") {
+          //     // 単純スケール：ドラッグ量を n に正規化して sx,sy に加算
+          //     affineParams.sx += dx / n;
+          //     affineParams.sy += dy / n;
+          //   } else if (gizmoMode === "rotate") {
+          //     // 中心(n/2,n/2) からの角度差
+          //     const cx = n / 2,
+          //       cy = n / 2;
+          //     const a0 = Math.atan2(gizmoStart.y - cy, gizmoStart.x - cx);
+          //     const a1 = Math.atan2(p.py - cy, p.px - cx);
+          //     let diff = a1 - a0;
+          //     if (!Number.isFinite(diff)) diff = 0;
+          //     if (diff > Math.PI) diff -= Math.PI * 2;
+          //     if (diff < -Math.PI) diff += Math.PI * 2;
+          //     const ddeg = (diff * 180) / Math.PI;
+          //     affineParams.rot += ddeg;
+          //   }
+          //   gizmoStart = { x: p.px, y: p.py };
+
+          //   // レイヤーへ反映 & UIへ反映
+          //   commitParamsToLayer(L);
+          //   writeParamsToUI();
+          //   render();
+          //   return;
+          // }
+
           if (tool === "affineGizmo" && gizmoActive) {
             const L = activeLayer();
             if (!L) return;
-            const dx = p.px - gizmoStart.x;
-            const dy = p.py - gizmoStart.y;
 
-            // UI→params を土台とする
+            // [FIX-20250929] use continuous layer-space coords
+            const LAYER = viewToLayer(e);
+            if (!LAYER) return;
+            const { lx, ly } = LAYER;
+
+            // UI→params を土台にする
             readUIToParams();
+
+            const dx = lx - gizmoStart.x;
+            const dy = ly - gizmoStart.y;
 
             if (gizmoMode === "move") {
               affineParams.tx += dx;
               affineParams.ty += dy;
             } else if (gizmoMode === "scale") {
-              // 単純スケール：ドラッグ量を n に正規化して sx,sy に加算
+              // 単純スケール：ドラッグ量を n に正規化
               affineParams.sx += dx / n;
               affineParams.sy += dy / n;
             } else if (gizmoMode === "rotate") {
-              // 中心(n/2,n/2) からの角度差
+              // [FIX-20250929] 回転も layer-space で角度差を取る
               const cx = n / 2,
                 cy = n / 2;
               const a0 = Math.atan2(gizmoStart.y - cy, gizmoStart.x - cx);
-              const a1 = Math.atan2(p.py - cy, p.px - cx);
+              const a1 = Math.atan2(ly - cy, lx - cx);
               let diff = a1 - a0;
               if (!Number.isFinite(diff)) diff = 0;
               if (diff > Math.PI) diff -= Math.PI * 2;
               if (diff < -Math.PI) diff += Math.PI * 2;
-              const ddeg = (diff * 180) / Math.PI;
-              affineParams.rot += ddeg;
+              affineParams.rot += (diff * 180) / Math.PI;
             }
-            gizmoStart = { x: p.px, y: p.py };
+
+            // 次のフレーム用に layer-space の現在値を記録
+            gizmoStart = { x: lx, y: ly };
 
             // レイヤーへ反映 & UIへ反映
             commitParamsToLayer(L);
