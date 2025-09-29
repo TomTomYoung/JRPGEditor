@@ -517,6 +517,7 @@
         const ZOOM_MIN = 2;
         const ZOOM_MAX = 40;
         const CELL_MODE_BASE_SIZE = 512;
+        const AFFINE_GIZMO_BLOCK_MARGIN = 12;
         let editMode = "map";
         let mapScale = scale;
         let cellScale = null;
@@ -1476,28 +1477,45 @@
 
         // [ADD] ギズモ描画（選択セル内に n×n の枠＋ハンドル／回転リング）
         // view座標で描画（スケール済み）
-        function drawAffineGizmo() {
-          const L = activeLayer();
-          if (!L) return;
-          if (!hasCurrentCell()) return;
+        function computeAffineGizmoViewGeometry(L) {
+          if (!L) return null;
+          if (!hasCurrentCell()) return null;
           const viewWindow = getViewWindow();
           const cellX = (currentCell.cx * n - viewWindow.sx) * scale;
           const cellY = (currentCell.cy * n - viewWindow.sy) * scale;
-
-          // 現アフィンをセルpx座標→view座標に拡張
-          const A = L.affine;
-          // 4隅（レイヤー空間の 0,0 / n,0 / n,n / 0,n）
-          const p = [
-            applyAffine(A, 0, 0),
-            applyAffine(A, n, 0),
-            applyAffine(A, n, n),
-            applyAffine(A, 0, n),
+          const corners = [
+            applyAffine(L.affine, 0, 0),
+            applyAffine(L.affine, n, 0),
+            applyAffine(L.affine, n, n),
+            applyAffine(L.affine, 0, n),
           ];
-          // viewスケール＆セルオフセット反映
-          const pv = p.map((q) => ({
+          const polygon = corners.map((q) => ({
             x: cellX + q.x * scale,
             y: cellY + q.y * scale,
           }));
+          const bounds = polygon.reduce(
+            (acc, pt) => ({
+              minX: Math.min(acc.minX, pt.x),
+              maxX: Math.max(acc.maxX, pt.x),
+              minY: Math.min(acc.minY, pt.y),
+              maxY: Math.max(acc.maxY, pt.y),
+            }),
+            {
+              minX: Infinity,
+              maxX: -Infinity,
+              minY: Infinity,
+              maxY: -Infinity,
+            }
+          );
+          return { polygon, bounds };
+        }
+
+        function drawAffineGizmo() {
+          const L = activeLayer();
+          if (!L) return;
+          const geom = computeAffineGizmoViewGeometry(L);
+          if (!geom) return;
+          const pv = geom.polygon;
 
           // 枠
           vctx.save();
@@ -1571,6 +1589,26 @@
           return null;
         }
 
+        function isEventWithinAffineGizmoGuardArea(
+          e,
+          padding = AFFINE_GIZMO_BLOCK_MARGIN
+        ) {
+          const L = activeLayer();
+          if (!L) return false;
+          const geom = computeAffineGizmoViewGeometry(L);
+          if (!geom) return false;
+          const rect = view.getBoundingClientRect();
+          const vx = e.clientX - rect.left;
+          const vy = e.clientY - rect.top;
+          const { bounds } = geom;
+          return (
+            vx >= bounds.minX - padding &&
+            vx <= bounds.maxX + padding &&
+            vy >= bounds.minY - padding &&
+            vy <= bounds.maxY + padding
+          );
+        }
+
         // ===== ペン描画は「レイヤー」へ（合成は常時） =====
         let drawing = false;
         let lastPoint = null;
@@ -1623,8 +1661,14 @@
           const clickedCell = { cx: p.cx, cy: p.cy };
           const tool = $("#tool").value;
           const prioritizeEdit = tool === "affineGizmo";
+          const blockSelectionForAffine =
+            prioritizeEdit && isEventWithinAffineGizmoGuardArea(e);
 
-          if (editMode === "map") {
+          if (!blockSelectionForAffine) {
+            setSelected(p.cx, p.cy);
+          }
+
+          if (!blockSelectionForAffine && editMode === "map") {
             if (!hasCurrentCell()) {
               setCurrentCell(clickedCell.cx, clickedCell.cy);
               render();
@@ -1639,7 +1683,7 @@
                 return;
               }
             }
-          } else if (!hasCurrentCell()) {
+          } else if (!blockSelectionForAffine && !hasCurrentCell()) {
             setCurrentCell(clickedCell.cx, clickedCell.cy);
           }
 
