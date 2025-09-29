@@ -90,13 +90,20 @@
 
       input,
       select,
-      button {
+      button,
+      textarea {
         background: #0f1320;
         color: var(--fg);
         border: 1px solid #243048;
         border-radius: 8px;
         padding: 6px 8px;
         font-size: 13px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 88px;
+        resize: vertical;
       }
 
       input[type="number"] {
@@ -451,6 +458,49 @@
         </div>
         <div class="list" id="filterList" style="margin-top: 6px"></div>
       </div>
+
+      <div class="section">
+        <div class="row">
+          <span class="pill">マップ入出力</span>
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="mapImageExport" type="button">マップ画像を書き出し</button>
+          <input id="mapImageFile" type="file" accept="image/*" />
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="mapJsonExport" type="button">マップJSON書き出し</button>
+          <button id="mapJsonImport" type="button">マップJSON読込</button>
+        </div>
+        <textarea
+          id="mapJsonBox"
+          class="mono"
+          rows="6"
+          placeholder="マップJSONはこちらに出力／貼り付け"
+          spellcheck="false"
+        ></textarea>
+        <div class="hr"></div>
+        <div class="row">
+          <span class="pill">セル入出力</span>
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="cellImageExport" type="button">セル画像を書き出し</button>
+          <input id="cellImageFile" type="file" accept="image/*" />
+        </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="cellJsonExport" type="button">セルJSON書き出し</button>
+          <button id="cellJsonImport" type="button">セルJSON読込</button>
+        </div>
+        <textarea
+          id="cellJsonBox"
+          class="mono"
+          rows="4"
+          placeholder="選択セルのJSONはこちらに出力／貼り付け"
+          spellcheck="false"
+        ></textarea>
+        <p class="muted small" style="margin: 6px 0 0">
+          JSONはこのテキストボックスでコピー＆ペーストできます。
+        </p>
+      </div>
     </aside>
 
     <main id="main">
@@ -552,6 +602,16 @@
           addType: $("#filterAddType"),
           addButton: $("#filterAdd"),
         };
+        const mapImageExportBtn = $("#mapImageExport");
+        const mapImageFileInput = $("#mapImageFile");
+        const mapJsonExportBtn = $("#mapJsonExport");
+        const mapJsonImportBtn = $("#mapJsonImport");
+        const mapJsonBox = $("#mapJsonBox");
+        const cellImageExportBtn = $("#cellImageExport");
+        const cellImageFileInput = $("#cellImageFile");
+        const cellJsonExportBtn = $("#cellJsonExport");
+        const cellJsonImportBtn = $("#cellJsonImport");
+        const cellJsonBox = $("#cellJsonBox");
         const ZOOM_MIN = 2;
         const ZOOM_MAX = 40;
         const CELL_MODE_BASE_SIZE = 512;
@@ -723,6 +783,32 @@
             updateZoomUI();
             render();
           }
+        }
+
+        function getActiveCellCoords() {
+          if (hasCurrentCell()) {
+            return { cx: currentCell.cx, cy: currentCell.cy };
+          }
+          if (hasSelectingCell()) {
+            return { cx: nowSelecting.cx, cy: nowSelecting.cy };
+          }
+          return null;
+        }
+
+        function cellIndexFromCoords(cell) {
+          if (!cell) return -1;
+          const { cx, cy } = cell;
+          if (
+            !Number.isFinite(cx) ||
+            !Number.isFinite(cy) ||
+            cx < 0 ||
+            cy < 0 ||
+            cx >= cols ||
+            cy >= rows
+          ) {
+            return -1;
+          }
+          return cy * cols + cx;
         }
 
         function computeCellModeBaseScale() {
@@ -1371,6 +1457,87 @@
             }
           }
           return out;
+        }
+
+        // ===== 入出力ユーティリティ =====
+        function downloadDataURL(filename, dataURL) {
+          if (typeof dataURL !== "string" || !dataURL) return;
+          const a = document.createElement("a");
+          a.href = dataURL;
+          a.download = filename || "export.png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+
+        function loadImageFromFile(file) {
+          return new Promise((resolve, reject) => {
+            if (!file) {
+              reject(new Error("ファイルが選択されていません"));
+              return;
+            }
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+              URL.revokeObjectURL(url);
+              resolve(img);
+            };
+            img.onerror = () => {
+              URL.revokeObjectURL(url);
+              reject(new Error("画像の読み込みに失敗しました"));
+            };
+            img.src = url;
+          });
+        }
+
+        function loadImageFromDataURL(dataURL) {
+          return new Promise((resolve, reject) => {
+            if (typeof dataURL !== "string" || !dataURL) {
+              reject(new Error("画像データが空です"));
+              return;
+            }
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("画像の読み込みに失敗しました"));
+            img.src = dataURL;
+          });
+        }
+
+        function drawImageOntoCell(index, img) {
+          const cell = mapCells[index];
+          if (!cell || !cell.ctx) return;
+          const ctx = cell.ctx;
+          clearCanvas(ctx, n, n);
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(img, 0, 0, n, n);
+          ctx.restore();
+        }
+
+        function drawImageOntoMap(img) {
+          const totalW = cols * n;
+          const totalH = rows * n;
+          if (totalW <= 0 || totalH <= 0) return;
+          const temp = document.createElement("canvas");
+          temp.width = totalW;
+          temp.height = totalH;
+          const tctx = temp.getContext("2d", { willReadFrequently: false });
+          tctx.imageSmoothingEnabled = false;
+          clearCanvas(tctx, totalW, totalH);
+          tctx.drawImage(img, 0, 0, totalW, totalH);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              const cell = mapCells[idx];
+              if (!cell || !cell.ctx) continue;
+              const ctx = cell.ctx;
+              clearCanvas(ctx, n, n);
+              ctx.save();
+              ctx.imageSmoothingEnabled = false;
+              ctx.drawImage(temp, c * n, r * n, n, n, 0, 0, n, n);
+              ctx.restore();
+            }
+          }
         }
 
         // ===== 常時統合レンダリング =====
@@ -2381,6 +2548,107 @@
           }
         }
 
+        async function applyMapJsonData(data) {
+          if (!data || typeof data !== "object") {
+            throw new Error("JSONの形式が不正です。");
+          }
+          const nextN = Math.round(Number(data.n));
+          const nextCols = Math.round(Number(data.cols));
+          const nextRows = Math.round(Number(data.rows));
+          if (!Number.isFinite(nextN) || !Number.isFinite(nextCols) || !Number.isFinite(nextRows)) {
+            throw new Error("n/cols/rows が存在しません。");
+          }
+          const finalN = clamp(nextN, 1, 512);
+          const finalCols = clamp(nextCols, 1, 256);
+          const finalRows = clamp(nextRows, 1, 256);
+          if (finalN <= 0 || finalCols <= 0 || finalRows <= 0) {
+            throw new Error("マップサイズが不正です。");
+          }
+
+          const expected = finalCols * finalRows;
+          const rawCells = data.cells;
+          if (!Array.isArray(rawCells)) {
+            throw new Error("cells 配列が存在しません。");
+          }
+          let cellsFlat = [];
+          if (rawCells.length === expected && !Array.isArray(rawCells[0])) {
+            cellsFlat = rawCells.slice();
+          } else if (
+            rawCells.length === finalRows &&
+            rawCells.every((row) => Array.isArray(row) && row.length === finalCols)
+          ) {
+            cellsFlat = rawCells.flat();
+          } else {
+            throw new Error("cells の要素数がマップサイズと一致しません。");
+          }
+
+          if (cellsFlat.length !== expected) {
+            throw new Error("cells の要素数が不足しています。");
+          }
+
+          const nInputEl = $("#nPx");
+          const colsInputEl = $("#cols");
+          const rowsInputEl = $("#rows");
+          if (nInputEl) nInputEl.value = String(finalN);
+          if (colsInputEl) colsInputEl.value = String(finalCols);
+          if (rowsInputEl) rowsInputEl.value = String(finalRows);
+
+          n = finalN;
+          cols = finalCols;
+          rows = finalRows;
+          mapScale = null;
+          cellScale = null;
+          editMode = "map";
+          scale = clamp(scale, ZOOM_MIN, ZOOM_MAX);
+          mapScale = scale;
+
+          layers = [];
+          activeLayerId = null;
+          refreshLayerList();
+          refreshPanels();
+
+          buildMap();
+          setSelecting(-1, -1);
+          setCurrentCell(-1, -1);
+
+          if (typeof data.backgroundColor === "string") {
+            backgroundColor = data.backgroundColor;
+            if (backgroundInput) backgroundInput.value = backgroundColor;
+          }
+          if (typeof data.showGrid === "boolean") {
+            showGrid = data.showGrid;
+            if (showGridInput) showGridInput.checked = showGrid;
+          }
+          if (typeof data.showCellGrid === "boolean") {
+            showCellGrid = data.showCellGrid;
+            if (showCellGridInput) showCellGridInput.checked = showCellGrid;
+          }
+
+          const tasks = cellsFlat.map((src, idx) => {
+            const cell = mapCells[idx];
+            if (!cell || !cell.ctx) return Promise.resolve();
+            if (typeof src !== "string" || !src) {
+              clearCanvas(cell.ctx, n, n);
+              return Promise.resolve();
+            }
+            return loadImageFromDataURL(src)
+              .then((img) => {
+                drawImageOntoCell(idx, img);
+              })
+              .catch((err) => {
+                console.error("セル画像の読み込みに失敗しました", err);
+                clearCanvas(cell.ctx, n, n);
+              });
+          });
+
+          await Promise.all(tasks);
+
+          resizeView();
+          updateZoomUI();
+          updateEditModeUI();
+          render();
+        }
+
         if (zoomSlider) {
           zoomSlider.addEventListener("input", () => {
             const value = parseInt(zoomSlider.value, 10);
@@ -2512,6 +2780,197 @@
             render();
           });
         });
+
+        // マップ／セル入出力
+        if (mapImageExportBtn) {
+          mapImageExportBtn.addEventListener("click", () => {
+            try {
+              composeBase();
+              const dataURL = baseCan.toDataURL("image/png");
+              const filename = `map_${cols}x${rows}.png`;
+              downloadDataURL(filename, dataURL);
+            } catch (err) {
+              console.error(err);
+              alert("マップ画像の書き出しに失敗しました。");
+            }
+          });
+        }
+        if (mapImageFileInput) {
+          mapImageFileInput.addEventListener("change", async () => {
+            const file = mapImageFileInput.files && mapImageFileInput.files[0];
+            if (!file) return;
+            try {
+              const img = await loadImageFromFile(file);
+              drawImageOntoMap(img);
+              render();
+            } catch (err) {
+              console.error(err);
+              alert("マップ画像の読み込みに失敗しました。");
+            } finally {
+              mapImageFileInput.value = "";
+            }
+          });
+        }
+        if (mapJsonExportBtn && mapJsonBox) {
+          mapJsonExportBtn.addEventListener("click", () => {
+            const data = {
+              version: 1,
+              n,
+              cols,
+              rows,
+              backgroundColor,
+              showGrid,
+              showCellGrid,
+              cells: mapCells.map((cell) =>
+                cell && cell.canvas ? cell.canvas.toDataURL("image/png") : null
+              ),
+            };
+            mapJsonBox.value = JSON.stringify(data, null, 2);
+          });
+        }
+        if (mapJsonImportBtn && mapJsonBox) {
+          mapJsonImportBtn.addEventListener("click", async () => {
+            const text = mapJsonBox.value.trim();
+            if (!text) {
+              alert("JSONテキストを入力してください。");
+              return;
+            }
+            let json;
+            try {
+              json = JSON.parse(text);
+            } catch (err) {
+              alert("JSONの解析に失敗しました。");
+              return;
+            }
+            try {
+              await applyMapJsonData(json);
+            } catch (err) {
+              console.error(err);
+              alert(err && err.message ? err.message : "マップJSONの読み込みに失敗しました。");
+            }
+          });
+        }
+        if (cellImageExportBtn) {
+          cellImageExportBtn.addEventListener("click", () => {
+            const coords = getActiveCellCoords();
+            if (!coords) {
+              alert("セルを選択してください。");
+              return;
+            }
+            const index = cellIndexFromCoords(coords);
+            if (index < 0 || !mapCells[index]) {
+              alert("セルを特定できません。");
+              return;
+            }
+            try {
+              const dataURL = mapCells[index].canvas.toDataURL("image/png");
+              const filename = `cell_${coords.cx}_${coords.cy}.png`;
+              downloadDataURL(filename, dataURL);
+            } catch (err) {
+              console.error(err);
+              alert("セル画像の書き出しに失敗しました。");
+            }
+          });
+        }
+        if (cellImageFileInput) {
+          cellImageFileInput.addEventListener("change", async () => {
+            const coords = getActiveCellCoords();
+            const file = cellImageFileInput.files && cellImageFileInput.files[0];
+            if (!file) {
+              cellImageFileInput.value = "";
+              return;
+            }
+            if (!coords) {
+              alert("セルを選択してください。");
+              cellImageFileInput.value = "";
+              return;
+            }
+            const index = cellIndexFromCoords(coords);
+            if (index < 0 || !mapCells[index]) {
+              alert("セルを特定できません。");
+              cellImageFileInput.value = "";
+              return;
+            }
+            try {
+              const img = await loadImageFromFile(file);
+              drawImageOntoCell(index, img);
+              render();
+            } catch (err) {
+              console.error(err);
+              alert("セル画像の読み込みに失敗しました。");
+            } finally {
+              cellImageFileInput.value = "";
+            }
+          });
+        }
+        if (cellJsonExportBtn && cellJsonBox) {
+          cellJsonExportBtn.addEventListener("click", () => {
+            const coords = getActiveCellCoords();
+            if (!coords) {
+              alert("セルを選択してください。");
+              return;
+            }
+            const index = cellIndexFromCoords(coords);
+            if (index < 0 || !mapCells[index]) {
+              alert("セルを特定できません。");
+              return;
+            }
+            const data = {
+              version: 1,
+              n,
+              cx: coords.cx,
+              cy: coords.cy,
+              data: mapCells[index].canvas.toDataURL("image/png"),
+            };
+            cellJsonBox.value = JSON.stringify(data, null, 2);
+          });
+        }
+        if (cellJsonImportBtn && cellJsonBox) {
+          cellJsonImportBtn.addEventListener("click", async () => {
+            const coords = getActiveCellCoords();
+            if (!coords) {
+              alert("セルを選択してください。");
+              return;
+            }
+            const index = cellIndexFromCoords(coords);
+            if (index < 0 || !mapCells[index]) {
+              alert("セルを特定できません。");
+              return;
+            }
+            const text = cellJsonBox.value.trim();
+            if (!text) {
+              alert("JSONテキストを入力してください。");
+              return;
+            }
+            let json;
+            try {
+              json = JSON.parse(text);
+            } catch (err) {
+              alert("JSONの解析に失敗しました。");
+              return;
+            }
+            const src =
+              typeof json.data === "string"
+                ? json.data
+                : typeof json.canvas === "string"
+                ? json.canvas
+                : typeof json.image === "string"
+                ? json.image
+                : null;
+            if (!src) {
+              alert("JSONに画像データが含まれていません。");
+              return;
+            }
+            try {
+              const img = await loadImageFromDataURL(src);
+              drawImageOntoCell(index, img);
+              render();
+            } catch (err) {
+              console.error(err);
+              alert("セルJSONの読み込みに失敗しました。");
+            }
+          });
+        }
 
         // 表示設定
         $("#bilinear").addEventListener("change", render);
