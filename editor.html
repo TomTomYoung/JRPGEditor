@@ -143,12 +143,35 @@
       .item {
         display: grid;
         grid-template-columns: 18px 1fr auto auto;
+        grid-auto-rows: minmax(0, auto);
         gap: 8px;
         align-items: center;
         padding: 6px;
         border: 1px solid #233049;
         border-radius: 8px;
         background: #0f1626;
+      }
+
+      .item .layer-sub {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .item .layer-sub select {
+        flex: 0 1 140px;
+      }
+
+      .item .layer-sub input[type="range"] {
+        flex: 1 1 auto;
+      }
+
+      .item .layer-sub span.mono {
+        flex: 0 0 44px;
+        text-align: right;
       }
 
       .filter-item {
@@ -557,6 +580,25 @@
           "dilation",
           "gaussian",
         ];
+        const blendModeOptions = [
+          { value: "source-over", label: "通常" },
+          { value: "lighter", label: "加算" },
+          { value: "multiply", label: "乗算" },
+          { value: "screen", label: "スクリーン" },
+          { value: "overlay", label: "オーバーレイ" },
+          { value: "darken", label: "比較(暗)" },
+          { value: "lighten", label: "比較(明)" },
+          { value: "color-dodge", label: "覆い焼き" },
+          { value: "color-burn", label: "焼き込み" },
+          { value: "hard-light", label: "ハードライト" },
+          { value: "soft-light", label: "ソフトライト" },
+          { value: "difference", label: "差の絶対値" },
+          { value: "exclusion", label: "除外" },
+          { value: "hue", label: "色相" },
+          { value: "saturation", label: "彩度" },
+          { value: "color", label: "カラー" },
+          { value: "luminosity", label: "輝度" },
+        ];
         const filterIdGen = (() => {
           let i = 0;
           return () => "F" + ++i;
@@ -809,6 +851,7 @@
             cy: anchorCell.cy < 0 ? 0 : anchorCell.cy,
             visible: true,
             opacity: 1,
+            blendMode: "source-over",
             name:
               type === "raster" ? "Raster" : type === "grid" ? "Grid" : "Text",
             canvas,
@@ -862,6 +905,25 @@
           [layers[i], layers[j]] = [layers[j], layers[i]];
           refreshLayerList();
           render();
+        }
+
+        function normalizeLayerCompositeProps(L) {
+          const result = { blend: "source-over", opacity: 1 };
+          if (!L) return result;
+          let opacity = typeof L.opacity === "number" ? L.opacity : 1;
+          opacity = clamp(opacity, 0, 1);
+          let blend =
+            typeof L.blendMode === "string" && L.blendMode
+              ? L.blendMode
+              : "source-over";
+          if (!blendModeOptions.some((opt) => opt.value === blend)) {
+            blend = "source-over";
+          }
+          L.opacity = opacity;
+          L.blendMode = blend;
+          result.blend = blend;
+          result.opacity = opacity;
+          return result;
         }
 
         function paintText(L) {
@@ -1322,9 +1384,11 @@
           const bilinear = $("#bilinear").checked;
           layers.forEach((L) => {
             if (!L.visible) return;
+            const { blend, opacity } = normalizeLayerCompositeProps(L);
             baseCtx.save();
             baseCtx.imageSmoothingEnabled = bilinear;
-            baseCtx.globalAlpha = L.opacity;
+            baseCtx.globalAlpha = opacity;
+            baseCtx.globalCompositeOperation = blend;
             // レイヤーはセル座標起点（cx,cy）のセル領域に対して n×n をアフィン配置
             baseCtx.translate(L.cx * n, L.cy * n);
             baseCtx.transform(
@@ -1340,6 +1404,8 @@
             baseCtx.restore();
           });
 
+          baseCtx.globalAlpha = 1;
+          baseCtx.globalCompositeOperation = "source-over";
           baseCtx.restore();
         }
 
@@ -2006,8 +2072,11 @@
           const cell = mapCells[L.cy * cols + L.cx];
           const dst = cell.ctx;
           const bilinear = $("#bilinear").checked;
+          const { blend, opacity } = normalizeLayerCompositeProps(L);
           dst.save();
           dst.imageSmoothingEnabled = bilinear;
+          dst.globalAlpha = opacity;
+          dst.globalCompositeOperation = blend;
           dst.transform(
             L.affine.a,
             L.affine.b,
@@ -2062,6 +2131,7 @@
           layers.forEach((L) => {
             const row = document.createElement("div");
             row.className = "item";
+            const { blend, opacity } = normalizeLayerCompositeProps(L);
             const radio = document.createElement("input");
             radio.type = "radio";
             radio.name = "layerSel";
@@ -2085,7 +2155,58 @@
             const meta = document.createElement("span");
             meta.className = "pill";
             meta.textContent = L.type.toUpperCase() + ` @(${L.cx},${L.cy})`;
-            row.append(radio, name, vis, meta);
+            const controls = document.createElement("div");
+            controls.className = "layer-sub";
+            const blendLabel = document.createElement("span");
+            blendLabel.textContent = "モード";
+            const blendSelect = document.createElement("select");
+            blendModeOptions.forEach((opt) => {
+              const option = document.createElement("option");
+              option.value = opt.value;
+              option.textContent = opt.label;
+              blendSelect.appendChild(option);
+            });
+            if (!blendModeOptions.some((opt) => opt.value === blend)) {
+              const option = document.createElement("option");
+              option.value = blend;
+              option.textContent = blend;
+              blendSelect.appendChild(option);
+            }
+            blendSelect.value = blend;
+            blendSelect.addEventListener("change", () => {
+              L.blendMode = blendSelect.value;
+              render();
+            });
+            const alphaLabel = document.createElement("span");
+            alphaLabel.textContent = "不透明度";
+            const alphaSlider = document.createElement("input");
+            alphaSlider.type = "range";
+            alphaSlider.min = "0";
+            alphaSlider.max = "100";
+            alphaSlider.step = "1";
+            const percent = Math.round(opacity * 100);
+            alphaSlider.value = String(percent);
+            const alphaValue = document.createElement("span");
+            alphaValue.className = "mono";
+            alphaValue.textContent = `${percent}%`;
+            alphaSlider.addEventListener("input", () => {
+              let value = parseInt(alphaSlider.value, 10);
+              if (!Number.isFinite(value)) value = percent;
+              value = clamp(value, 0, 100);
+              const nextOpacity = value / 100;
+              L.opacity = nextOpacity;
+              alphaSlider.value = String(value);
+              alphaValue.textContent = `${value}%`;
+              render();
+            });
+            controls.append(
+              blendLabel,
+              blendSelect,
+              alphaLabel,
+              alphaSlider,
+              alphaValue
+            );
+            row.append(radio, name, vis, meta, controls);
             list.appendChild(row);
           });
         }
