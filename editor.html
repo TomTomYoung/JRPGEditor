@@ -394,10 +394,16 @@
         </div>
         <div class="row" style="margin-top: 6px">
           <label
-            ><input type="checkbox" id="scaleCenterPivot" />セル中央を中心に拡大縮小</label
+            ><input
+              type="checkbox"
+              id="scaleCenterPivot"
+            />セル中央を中心に拡大縮小</label
           >
           <label
-            ><input type="checkbox" id="rotateCenterPivot" />セル中央を中心に回転</label
+            ><input
+              type="checkbox"
+              id="rotateCenterPivot"
+            />セル中央を中心に回転</label
           >
         </div>
         <div class="row" id="filterPanel" style="margin-top: 6px">
@@ -529,7 +535,13 @@
           grayscale: { label: "グレースケール" },
           binarize: {
             label: "２値化",
-            param: { key: "threshold", min: 0, max: 255, step: 1, default: 128 },
+            param: {
+              key: "threshold",
+              min: 0,
+              max: 255,
+              step: 1,
+              default: 128,
+            },
           },
           erosion: { label: "Erosion" },
           dilation: { label: "Dilation" },
@@ -593,11 +605,11 @@
         let nowSelecting = { cx: -1, cy: -1 };
         let currentCell = null;
 
-        const hasSelectingCell = () => nowSelecting.cx >= 0 && nowSelecting.cy >= 0;
+        const hasSelectingCell = () =>
+          nowSelecting.cx >= 0 && nowSelecting.cy >= 0;
         const hasCurrentCell = () =>
           currentCell && currentCell.cx >= 0 && currentCell.cy >= 0;
-        const sameCell = (a, b) =>
-          a && b && a.cx === b.cx && a.cy === b.cy;
+        const sameCell = (a, b) => a && b && a.cx === b.cx && a.cy === b.cy;
 
         function updateSelectionInfo() {
           if (!selInfo) return;
@@ -650,7 +662,11 @@
             setEditMode("map");
           } else if (editMode === "cell" && hasCurrentCell()) {
             ensureCellScaleInitialized();
-            scale = clamp(cellScale ?? computeCellModeBaseScale(), ZOOM_MIN, ZOOM_MAX);
+            scale = clamp(
+              cellScale ?? computeCellModeBaseScale(),
+              ZOOM_MIN,
+              ZOOM_MAX
+            );
             cellScale = scale;
             resizeView();
             updateZoomUI();
@@ -1009,7 +1025,8 @@
 
         function normalizeFilterItem(item) {
           let target = item;
-          if (!target || typeof target !== "object") target = { type: "grayscale" };
+          if (!target || typeof target !== "object")
+            target = { type: "grayscale" };
           if (!filterTypeDefs[target.type]) target.type = "grayscale";
           if (!target.id) target.id = filterIdGen();
           const def = filterTypeDefs[target.type];
@@ -1060,7 +1077,9 @@
             L.filters = { stack };
           }
           if (!Array.isArray(L.filters.stack)) L.filters.stack = [];
-          L.filters.stack = L.filters.stack.map((item) => normalizeFilterItem(item));
+          L.filters.stack = L.filters.stack.map((item) =>
+            normalizeFilterItem(item)
+          );
         }
 
         function hasActiveFilters(L) {
@@ -1558,7 +1577,11 @@
           const L = activeLayer();
           if (!L) return null;
           const p = viewToMap(e); // mx,my はセルpx単位
-          if (!hasCurrentCell() || p.cx !== currentCell.cx || p.cy !== currentCell.cy)
+          if (
+            !hasCurrentCell() ||
+            p.cx !== currentCell.cx ||
+            p.cy !== currentCell.cy
+          )
             return null;
 
           // レイヤー空間への変換：セル内px → アフィン逆写像
@@ -1825,7 +1848,11 @@
           }
 
           if (drawing && editMode === "cell") {
-            if (!hasCurrentCell() || p.cx !== currentCell.cx || p.cy !== currentCell.cy) {
+            if (
+              !hasCurrentCell() ||
+              p.cx !== currentCell.cx ||
+              p.cy !== currentCell.cy
+            ) {
               return;
             }
           }
@@ -2018,7 +2045,10 @@
             up.addEventListener("click", () => {
               if (index <= 0) return;
               const stack = L.filters.stack;
-              [stack[index - 1], stack[index]] = [stack[index], stack[index - 1]];
+              [stack[index - 1], stack[index]] = [
+                stack[index],
+                stack[index - 1],
+              ];
               markLayerFilterDirty(L);
               renderFilterList(L);
               render();
@@ -2032,7 +2062,10 @@
             down.addEventListener("click", () => {
               const stack = L.filters.stack;
               if (index >= stack.length - 1) return;
-              [stack[index], stack[index + 1]] = [stack[index + 1], stack[index]];
+              [stack[index], stack[index + 1]] = [
+                stack[index + 1],
+                stack[index],
+              ];
               markLayerFilterDirty(L);
               renderFilterList(L);
               render();
@@ -2194,7 +2227,8 @@
             if (!L) return;
             ensureFilterConfig(L);
             const type =
-              (filterUI.addType && filterUI.addType.value) || filterTypeOrder[0];
+              (filterUI.addType && filterUI.addType.value) ||
+              filterTypeOrder[0];
             const item = createFilterItem(type);
             L.filters.stack.push(item);
             markLayerFilterDirty(L);
