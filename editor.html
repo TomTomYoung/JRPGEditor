@@ -365,6 +365,15 @@
           <button id="clearLayer">消去</button>
         </div>
         <div class="row" style="margin-top: 6px">
+          <label
+            ><input
+              type="checkbox"
+              id="bakeRespectAlpha"
+              checked
+            />焼き付け時にレイヤー不透明度を反映</label
+          >
+        </div>
+        <div class="row" style="margin-top: 6px">
           <!-- [CHG] 非破壊 / 破壊を分離 -->
           <button id="bakeLayerNonDestructive" class="primary">
             選択レイヤー→セルに非破壊焼き付け
@@ -2073,9 +2082,10 @@
           const dst = cell.ctx;
           const bilinear = $("#bilinear").checked;
           const { blend, opacity } = normalizeLayerCompositeProps(L);
+          const bakeOpacity = $("#bakeRespectAlpha").checked ? opacity : 1;
           dst.save();
           dst.imageSmoothingEnabled = bilinear;
-          dst.globalAlpha = opacity;
+          dst.globalAlpha = bakeOpacity;
           dst.globalCompositeOperation = blend;
           dst.transform(
             L.affine.a,
