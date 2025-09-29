@@ -589,10 +589,10 @@
         const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
         const deg2rad = (d) => (d * Math.PI) / 180;
 
-        let selected = { cx: -1, cy: -1 };
+        let nowSelecting = { cx: -1, cy: -1 };
         let currentCell = null;
 
-        const hasSelectedCell = () => selected.cx >= 0 && selected.cy >= 0;
+        const hasSelectingCell = () => nowSelecting.cx >= 0 && nowSelecting.cy >= 0;
         const hasCurrentCell = () =>
           currentCell && currentCell.cx >= 0 && currentCell.cy >= 0;
         const sameCell = (a, b) =>
@@ -600,8 +600,8 @@
 
         function updateSelectionInfo() {
           if (!selInfo) return;
-          const selText = hasSelectedCell()
-            ? `(${selected.cx},${selected.cy})`
+          const selText = hasSelectingCell()
+            ? `(${nowSelecting.cx},${nowSelecting.cy})`
             : "(-,-)";
           const curText = hasCurrentCell()
             ? `(${currentCell.cx},${currentCell.cy})`
@@ -609,7 +609,7 @@
           selInfo.textContent = `選択セル:${selText} / カレント:${curText}`;
         }
 
-        function setSelected(cx, cy) {
+        function setSelecting(cx, cy) {
           if (
             Number.isFinite(cx) &&
             Number.isFinite(cy) &&
@@ -618,11 +618,11 @@
             cx < cols &&
             cy < rows
           ) {
-            selected.cx = cx;
-            selected.cy = cy;
+            nowSelecting.cx = cx;
+            nowSelecting.cy = cy;
           } else {
-            selected.cx = -1;
-            selected.cy = -1;
+            nowSelecting.cx = -1;
+            nowSelecting.cy = -1;
           }
           updateSelectionInfo();
         }
@@ -736,8 +736,8 @@
           }
           if (mode === "cell") {
             if (!hasCurrentCell()) {
-              if (hasSelectedCell()) {
-                setCurrentCell(selected.cx, selected.cy);
+              if (hasSelectingCell()) {
+                setCurrentCell(nowSelecting.cx, nowSelecting.cy);
               } else {
                 updateEditModeUI();
                 return;
@@ -782,8 +782,8 @@
           const { canvas, ctx } = newOffscreen(n, n);
           const anchorCell = hasCurrentCell()
             ? currentCell
-            : hasSelectedCell()
-            ? selected
+            : hasSelectingCell()
+            ? nowSelecting
             : { cx: 0, cy: 0 };
           const L = {
             id: idgen(),
@@ -1404,9 +1404,9 @@
             );
           };
 
-          if (hasSelectedCell() && !sameCell(selected, currentCell)) {
+          if (hasSelectingCell() && !sameCell(nowSelecting, currentCell)) {
             const color = "#7aa2ff";
-            drawCellOutline(selected, color);
+            drawCellOutline(nowSelecting, color);
           }
           if (hasCurrentCell()) {
             drawCellOutline(currentCell, "#ffd166");
@@ -1618,7 +1618,7 @@
         view.addEventListener("mousedown", (e) => {
           const p = viewToMap(e);
           if (p.cx < 0 || p.cy < 0 || p.cx >= cols || p.cy >= rows) return;
-          setSelected(p.cx, p.cy);
+          setSelecting(p.cx, p.cy);
 
           const clickedCell = { cx: p.cx, cy: p.cy };
           const tool = $("#tool").value;
@@ -1682,8 +1682,8 @@
           if (!L) return;
           const targetCell = hasCurrentCell()
             ? currentCell
-            : hasSelectedCell()
-            ? selected
+            : hasSelectingCell()
+            ? nowSelecting
             : null;
           if (!targetCell) return;
           L.cx = targetCell.cx;
@@ -1732,9 +1732,9 @@
               p.cy >= 0 &&
               p.cx < cols &&
               p.cy < rows &&
-              (p.cx !== selected.cx || p.cy !== selected.cy)
+              (p.cx !== nowSelecting.cx || p.cy !== nowSelecting.cy)
             ) {
-              setSelected(p.cx, p.cy);
+              setSelecting(p.cx, p.cy);
               render();
             }
           }
@@ -2103,7 +2103,7 @@
           buildMap();
           updateZoomUI();
           setCurrentCell(null);
-          setSelected(null, null);
+          setSelecting(null, null);
           resizeView();
           render();
         });
