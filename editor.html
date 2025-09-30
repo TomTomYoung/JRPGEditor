@@ -389,40 +389,47 @@
           <span class="muted small">セルへ焼き付ける移動レイヤー</span>
         </div>
         <div class="row" style="margin-top: 6px">
-          <button id="bakeAddRaster">レイヤー追加：ラスタ</button>
-          <button id="bakeAddGrid">レイヤー追加：グリッド</button>
-          <button id="bakeAddText">レイヤー追加：文字</button>
-        </div>
-        <div class="hr"></div>
-        <div class="list" id="bakeLayerList"></div>
-        <div class="row" style="margin-top: 6px">
-          <button id="bakeLayerUp">↑</button>
-          <button id="bakeLayerDown">↓</button>
-          <button id="bakeRemoveLayer">削除</button>
-          <button id="bakeClearLayer">消去</button>
-        </div>
-        <div class="row" style="margin-top: 6px">
-          <label
-            ><input
-              type="checkbox"
-              id="bakeRespectAlpha"
-              checked
-            />焼き付け時にレイヤー不透明度を反映</label
-          >
-        </div>
-        <div class="row" style="margin-top: 6px">
-          <button id="bakeLayerNonDestructive" class="primary">
-            選択レイヤー→セルに非破壊焼き付け
-          </button>
-          <button id="bakeLayerAndRemove">
-            選択レイヤー→セルに焼き付け後レイヤー削除（破壊）
+          <button id="toolLayerEditButton" type="button">
+            ツールレイヤーを編集
           </button>
         </div>
-        <div class="row" style="margin-top: 6px">
-          <button id="bakeAllVisible" class="primary">
-            可視レイヤーを全て非破壊焼き付け
-          </button>
-          <button id="clearMap">マップ全消去（破壊）</button>
+        <div id="bakeToolPanelBody" style="display: none">
+          <div class="row" style="margin-top: 6px">
+            <button id="bakeAddRaster">レイヤー追加：ラスタ</button>
+            <button id="bakeAddGrid">レイヤー追加：グリッド</button>
+            <button id="bakeAddText">レイヤー追加：文字</button>
+          </div>
+          <div class="hr"></div>
+          <div class="list" id="bakeLayerList"></div>
+          <div class="row" style="margin-top: 6px">
+            <button id="bakeLayerUp">↑</button>
+            <button id="bakeLayerDown">↓</button>
+            <button id="bakeRemoveLayer">削除</button>
+            <button id="bakeClearLayer">消去</button>
+          </div>
+          <div class="row" style="margin-top: 6px">
+            <label
+              ><input
+                type="checkbox"
+                id="bakeRespectAlpha"
+                checked
+              />焼き付け時にレイヤー不透明度を反映</label
+            >
+          </div>
+          <div class="row" style="margin-top: 6px">
+            <button id="bakeLayerNonDestructive" class="primary">
+              選択レイヤー→セルに非破壊焼き付け
+            </button>
+            <button id="bakeLayerAndRemove">
+              選択レイヤー→セルに焼き付け後レイヤー削除（破壊）
+            </button>
+          </div>
+          <div class="row" style="margin-top: 6px">
+            <button id="bakeAllVisible" class="primary">
+              可視レイヤーを全て非破壊焼き付け
+            </button>
+            <button id="clearMap">マップ全消去（破壊）</button>
+          </div>
         </div>
       </div>
 
@@ -665,6 +672,7 @@
         };
         const bakePanel = {
           panel: $("#bakeToolPanel"),
+          body: $("#bakeToolPanelBody"),
           list: $("#bakeLayerList"),
           addRaster: $("#bakeAddRaster"),
           addGrid: $("#bakeAddGrid"),
@@ -674,6 +682,7 @@
           remove: $("#bakeRemoveLayer"),
           clear: $("#bakeClearLayer"),
         };
+
         const ZOOM_MIN = 2;
         const ZOOM_MAX = 40;
         const CELL_MODE_BASE_SIZE = 512;
@@ -752,8 +761,21 @@
         // text?: {str,font,color}
         let toolLayers = [];
         let toolCurrentId = null;
+        let toolLayerExpanded = false;
         const globalCurrent = { scope: null, id: null };
         const LAYER_SCOPE = { CELL: "cell", TOOL: "tool" };
+
+        function applyToolLayerExpansion() {
+          if (bakePanel.body)
+            bakePanel.body.style.display = toolLayerExpanded ? "" : "none";
+          if (toolLayerEditButton)
+            toolLayerEditButton.classList.toggle("primary", !toolLayerExpanded);
+        }
+
+        function setToolLayerExpanded(expanded) {
+          toolLayerExpanded = !!expanded;
+          applyToolLayerExpansion();
+        }
 
         function getActiveTool() {
           return toolSelect ? toolSelect.value : "";
@@ -1121,8 +1143,14 @@
 
         function updateToolPanels() {
           const tool = getActiveTool();
+          const bakeActive = isBakeTool(tool);
           if (bakePanel.panel)
-            bakePanel.panel.style.display = isBakeTool(tool) ? "" : "none";
+            bakePanel.panel.style.display = bakeActive ? "" : "none";
+          if (bakeActive) {
+            applyToolLayerExpansion();
+          } else {
+            setToolLayerExpanded(false);
+          }
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
@@ -3498,6 +3526,7 @@
 
         if (toolLayerEditButton) {
           toolLayerEditButton.addEventListener("click", () => {
+            setToolLayerExpanded(true);
             let invokedChange = false;
             if (toolSelect && toolSelect.value !== "bakeLayer") {
               toolSelect.value = "bakeLayer";
