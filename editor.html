@@ -356,6 +356,11 @@
             />グリッドペン：整数スナップ</label
           >
         </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="toolLayerEditButton" type="button">
+            ツールレイヤーを編集
+          </button>
+        </div>
       </div>
 
       <div class="section" id="cellPropertyPanel">
@@ -644,6 +649,7 @@
         const cellJsonImportBtn = $("#cellJsonImport");
         const cellJsonBox = $("#cellJsonBox");
         const toolSelect = $("#tool");
+        const toolLayerEditButton = $("#toolLayerEditButton");
         const cellPanel = {
           panel: $("#cellPropertyPanel"),
           status: $("#cellPropertyStatus"),
@@ -1120,6 +1126,8 @@
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
+          if (toolLayerEditButton)
+            toolLayerEditButton.classList.toggle("primary", !isBakeTool(tool));
         }
 
         function setEditMode(mode) {
@@ -3485,6 +3493,32 @@
             }
             refreshPanels();
             render();
+          });
+        }
+
+        if (toolLayerEditButton) {
+          toolLayerEditButton.addEventListener("click", () => {
+            let invokedChange = false;
+            if (toolSelect && toolSelect.value !== "bakeLayer") {
+              toolSelect.value = "bakeLayer";
+              toolSelect.dispatchEvent(
+                new Event("change", { bubbles: true })
+              );
+              invokedChange = true;
+            }
+            if (!invokedChange) {
+              const ensured = setGlobalToToolCurrent();
+              if (!ensured) fallbackFromToolScope();
+              updateToolPanels();
+              refreshPanels();
+              render();
+            }
+            if (bakePanel.panel) {
+              bakePanel.panel.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
           });
         }
 
