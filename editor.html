@@ -255,16 +255,21 @@
         padding: 4px 0;
       }
 
-      .canvas-toolbar button.toggle {
+      button.toggle {
         background: #0e1420;
         border-color: #2b3548;
         color: var(--muted);
       }
 
-      .canvas-toolbar button.toggle.active {
+      button.toggle.active {
         background: var(--accent);
         border-color: var(--accent);
         color: #0b0f18;
+      }
+
+      button.toggle:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
       }
 
       .canvas-toolbar input[type="range"] {
@@ -285,6 +290,7 @@
     <header>
       <h1>常時統合表示：マップ基礎キャンバス ← 全レイヤー合成（非破壊保持）</h1>
       <span class="pill" id="selInfo">選択セル:(-,-)</span>
+      <span class="pill" id="routeInfo">描画先:-</span>
     </header>
 
     <aside id="left">
@@ -344,17 +350,32 @@
             <option value="bakeLayer">焼き付けレイヤーツール</option>
             <option value="affineGizmo">アフィン（ドラッグ操作）</option>
           </select>
+        </div>
+        <div class="row tool-props" data-tools="rasterPen gridPen" style="margin-top: 6px">
           <label>ブラシ</label
           ><input id="brush" type="number" min="1" max="64" value="1" />
           <label>色</label><input id="color" type="color" value="#ffffff" />
         </div>
-        <div class="row" style="margin-top: 6px">
+        <div
+          class="row tool-props"
+          data-tools="gridPen"
+          style="margin-top: 6px"
+        >
           <label
             ><input
               type="checkbox"
               id="snap"
             />グリッドペン：整数スナップ</label
           >
+        </div>
+        <div class="row" id="layerScopeControls" style="margin-top: 6px">
+          <span class="pill">描画先</span>
+          <button type="button" class="toggle" id="scopeCellBtn">
+            セルレイヤー
+          </button>
+          <button type="button" class="toggle" id="scopeBakeBtn">
+            焼き付けレイヤー
+          </button>
         </div>
       </div>
 
@@ -608,6 +629,7 @@
         const posEl = $("#pos"),
           cellpxEl = $("#cellpx"),
           selInfo = $("#selInfo"),
+          routeInfo = $("#routeInfo"),
           acolor = $("#acolor");
         const backgroundInput = $("#backgroundColor");
         const showGridInput = $("#showGrid");
@@ -637,6 +659,13 @@
         const cellJsonImportBtn = $("#cellJsonImport");
         const cellJsonBox = $("#cellJsonBox");
         const toolSelect = $("#tool");
+        const toolPropGroups = Array.from(
+          document.querySelectorAll(".tool-props")
+        );
+        const scopeButtons = {
+          cell: $("#scopeCellBtn"),
+          bake: $("#scopeBakeBtn"),
+        };
         const cellPanel = {
           panel: $("#cellPropertyPanel"),
           status: $("#cellPropertyStatus"),
@@ -764,6 +793,64 @@
         const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
         const deg2rad = (d) => (d * Math.PI) / 180;
 
+        function createDefaultAffineParams() {
+          return {
+            tx: 0,
+            ty: 0,
+            sx: 1,
+            sy: 1,
+            rot: 0,
+            kx: 0,
+            ky: 0,
+            mx: false,
+            my: false,
+            scaleCenter: false,
+            rotateCenter: false,
+          };
+        }
+
+        function deriveAffineParamsFromMatrix(matrix) {
+          const base = createDefaultAffineParams();
+          if (!matrix || typeof matrix !== "object") return base;
+          if (Number.isFinite(matrix.e)) base.tx = matrix.e;
+          if (Number.isFinite(matrix.f)) base.ty = matrix.f;
+          const a = Number.isFinite(matrix.a) ? matrix.a : 1;
+          const b = Number.isFinite(matrix.b) ? matrix.b : 0;
+          const c = Number.isFinite(matrix.c) ? matrix.c : 0;
+          const d = Number.isFinite(matrix.d) ? matrix.d : 1;
+          const sx = Math.hypot(a, b);
+          const sy = Math.hypot(c, d);
+          if (Number.isFinite(sx)) base.sx = sx;
+          if (Number.isFinite(sy)) base.sy = sy;
+          const rot = Math.atan2(b, a);
+          if (Number.isFinite(rot)) base.rot = (rot * 180) / Math.PI;
+          return base;
+        }
+
+        function normalizeAffineParams(params, matrix) {
+          const base = deriveAffineParamsFromMatrix(matrix);
+          if (!params || typeof params !== "object") return base;
+          const result = { ...base };
+          const assignNumber = (key) => {
+            const value = parseFloat(params[key]);
+            if (Number.isFinite(value)) result[key] = value;
+          };
+          assignNumber("tx");
+          assignNumber("ty");
+          assignNumber("sx");
+          assignNumber("sy");
+          assignNumber("rot");
+          assignNumber("kx");
+          assignNumber("ky");
+          if ("mx" in params) result.mx = !!params.mx;
+          if ("my" in params) result.my = !!params.my;
+          if ("scaleCenter" in params)
+            result.scaleCenter = !!params.scaleCenter;
+          if ("rotateCenter" in params)
+            result.rotateCenter = !!params.rotateCenter;
+          return result;
+        }
+
         let nowSelecting = { cx: -1, cy: -1 };
         let currentCell = null;
 
@@ -772,6 +859,72 @@
         const hasCurrentCell = () =>
           currentCell && currentCell.cx >= 0 && currentCell.cy >= 0;
         const sameCell = (a, b) => a && b && a.cx === b.cx && a.cy === b.cy;
+
+        function currentTool() {
+          return toolSelect ? toolSelect.value : "";
+        }
+
+        function updateLayerScopeUI() {
+          const cellBtn = scopeButtons.cell;
+          const bakeBtn = scopeButtons.bake;
+          if (cellBtn) {
+            const hasCellLayer = !!activeCellLayer();
+            cellBtn.disabled = !hasCellLayer;
+            cellBtn.classList.toggle(
+              "active",
+              activeLayerScope === LAYER_SCOPE.CELL
+            );
+          }
+          if (bakeBtn) {
+            const hasBakeLayer = layers.length > 0;
+            bakeBtn.disabled = !hasBakeLayer;
+            bakeBtn.classList.toggle(
+              "active",
+              activeLayerScope === LAYER_SCOPE.BAKE
+            );
+          }
+        }
+
+        function updateRouteInfo() {
+          if (!routeInfo) return;
+          const scopeLabel =
+            activeLayerScope === LAYER_SCOPE.BAKE
+              ? "焼き付けレイヤー"
+              : "セルレイヤー";
+          const layer = activeLayer();
+          const layerName = layer
+            ? layer.name || layer.type || "Layer"
+            : "なし";
+          let targetLabel = "-";
+          if (activeLayerScope === LAYER_SCOPE.CELL) {
+            targetLabel = hasCurrentCell()
+              ? `(${currentCell.cx},${currentCell.cy})`
+              : "未選択";
+          } else if (layer) {
+            const cx = Number.isFinite(layer.cx) ? layer.cx : "-";
+            const cy = Number.isFinite(layer.cy) ? layer.cy : "-";
+            targetLabel = `(${cx},${cy})`;
+          }
+          routeInfo.textContent = `描画先:${scopeLabel} / レイヤー:${layerName} / 対象セル:${targetLabel}`;
+        }
+
+        function setActiveLayerScope(scope) {
+          if (scope !== LAYER_SCOPE.CELL && scope !== LAYER_SCOPE.BAKE) return;
+          if (scope === LAYER_SCOPE.BAKE && layers.length === 0) {
+            updateLayerScopeUI();
+            updateRouteInfo();
+            return;
+          }
+          if (scope === activeLayerScope) {
+            updateLayerScopeUI();
+            updateRouteInfo();
+            return;
+          }
+          activeLayerScope = scope;
+          refreshPanels();
+          updateLayerScopeUI();
+          updateRouteInfo();
+        }
 
         function updateSelectionInfo() {
           if (!selInfo) return;
@@ -823,6 +976,12 @@
           refreshCellLayerList();
           refreshPanels();
           updateToolPanels();
+          if (hasCurrentCell() && activeLayerScope !== LAYER_SCOPE.CELL) {
+            setActiveLayerScope(LAYER_SCOPE.CELL);
+          } else {
+            updateLayerScopeUI();
+            updateRouteInfo();
+          }
           if (shouldLeaveCellMode) {
             setEditMode("map");
           } else if (editMode === "cell" && hasCurrentCell()) {
@@ -957,6 +1116,8 @@
           resizeView();
           updateZoomUI();
           render();
+          updateLayerScopeUI();
+          updateRouteInfo();
         }
 
         function updateEditModeUI() {
@@ -968,12 +1129,23 @@
         }
 
         function updateToolPanels() {
-          const tool = toolSelect ? toolSelect.value : "";
+          const tool = currentTool();
           if (bakePanel.panel)
             bakePanel.panel.style.display = tool === "bakeLayer" ? "" : "none";
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
+          toolPropGroups.forEach((panel) => {
+            if (!panel) return;
+            const targets = (panel.dataset.tools || "")
+              .split(/\s+/)
+              .filter(Boolean);
+            const visible =
+              targets.length === 0 || targets.includes(tool || "unknown");
+            panel.style.display = visible ? "" : "none";
+          });
+          updateLayerScopeUI();
+          updateRouteInfo();
         }
 
         function setEditMode(mode) {
@@ -985,6 +1157,8 @@
           }
           if (editMode === mode) {
             updateEditModeUI();
+            updateLayerScopeUI();
+            updateRouteInfo();
             return;
           }
           if (mode === "cell") {
@@ -993,6 +1167,8 @@
                 setCurrentCell(nowSelecting.cx, nowSelecting.cy);
               } else {
                 updateEditModeUI();
+                updateLayerScopeUI();
+                updateRouteInfo();
                 return;
               }
             }
@@ -1002,7 +1178,7 @@
             }
             scale = clamp(cellScale, ZOOM_MIN, ZOOM_MAX);
             if (activeLayerScope === LAYER_SCOPE.BAKE && activeCellLayer()) {
-              activeLayerScope = LAYER_SCOPE.CELL;
+              setActiveLayerScope(LAYER_SCOPE.CELL);
             }
           } else {
             if (mapScale == null) {
@@ -1086,6 +1262,7 @@
               e: Number.isFinite(affineOptions.e) ? affineOptions.e : 0,
               f: Number.isFinite(affineOptions.f) ? affineOptions.f : 0,
             },
+            affineParams: null,
             filters: { stack: [] },
             filterCache: null,
             text:
@@ -1113,6 +1290,10 @@
                 : null,
           };
           if (type === "text") paintText(layer);
+          layer.affineParams = normalizeAffineParams(
+            options.affineParams || null,
+            layer.affine
+          );
           return layer;
         }
 
@@ -1146,22 +1327,25 @@
           });
           layers.push(L);
           activeLayerId = L.id;
-          activeLayerScope = LAYER_SCOPE.BAKE;
           refreshBakeLayerList();
-          refreshPanels();
+          setActiveLayerScope(LAYER_SCOPE.BAKE);
           render();
         }
         function removeActiveBakeLayer() {
           if (!activeLayerId) return;
           layers = layers.filter((l) => l.id !== activeLayerId);
           activeLayerId = layers.length ? layers[layers.length - 1].id : null;
+          refreshBakeLayerList();
           if (!activeLayerId && activeLayerScope === LAYER_SCOPE.BAKE) {
             if (activeCellLayer()) {
-              activeLayerScope = LAYER_SCOPE.CELL;
+              setActiveLayerScope(LAYER_SCOPE.CELL);
+            } else {
+              updateLayerScopeUI();
+              updateRouteInfo();
             }
+          } else {
+            refreshPanels();
           }
-          refreshBakeLayerList();
-          refreshPanels();
           render();
         }
         function clearActiveBakeLayer() {
@@ -1221,10 +1405,9 @@
           });
           list.push(layer);
           cell.activeLayerId = layer.id;
-          activeLayerScope = LAYER_SCOPE.CELL;
           markCellDirtyByIndex(index);
           refreshCellLayerList();
-          refreshPanels();
+          setActiveLayerScope(LAYER_SCOPE.CELL);
           render();
         }
 
@@ -1549,6 +1732,144 @@
           }
         }
 
+        function serializeFilterStack(L) {
+          ensureFilterConfig(L);
+          return L.filters.stack.map((item) => {
+            const copy = { type: item.type };
+            if (item.id) copy.id = item.id;
+            const def = filterTypeDefs[item.type];
+            if (def && def.param) {
+              const key = def.param.key;
+              const value = parseInt(item[key], 10);
+              if (Number.isFinite(value)) copy[key] = value;
+            }
+            return copy;
+          });
+        }
+
+        function serializeLayerRecord(L) {
+          if (!L) return null;
+          const { blend, opacity } = normalizeLayerCompositeProps(L);
+          const payload = {
+            type: L.type,
+            name: L.name,
+            visible: !!L.visible,
+            opacity,
+            blendMode: blend,
+            cx: Number.isFinite(L.cx) ? L.cx : 0,
+            cy: Number.isFinite(L.cy) ? L.cy : 0,
+            scope: L.scope || LAYER_SCOPE.BAKE,
+            cellIndex: Number.isFinite(L.cellIndex) ? L.cellIndex : null,
+            affine: {
+              a: L.affine.a,
+              b: L.affine.b,
+              c: L.affine.c,
+              d: L.affine.d,
+              e: L.affine.e,
+              f: L.affine.f,
+            },
+            affineParams: normalizeAffineParams(L.affineParams || null, L.affine),
+            filters: { stack: serializeFilterStack(L) },
+            text:
+              L.type === "text" && L.text
+                ? {
+                    str: L.text.str,
+                    font: L.text.font,
+                    color: L.text.color,
+                  }
+                : null,
+            image:
+              L.canvas && typeof L.canvas.toDataURL === "function"
+                ? L.canvas.toDataURL("image/png")
+                : null,
+          };
+          return payload;
+        }
+
+        function serializeCellRecord(index) {
+          const cell = mapCells[index];
+          if (!cell) return null;
+          const coords = coordsFromIndex(index) || { cx: 0, cy: 0 };
+          const list = ensureCellLayerArray(cell);
+          const layersPayload = list
+            .map((layer) => {
+              const payload = serializeLayerRecord(layer);
+              if (payload) payload.scope = LAYER_SCOPE.CELL;
+              return payload;
+            })
+            .filter(Boolean);
+          const activeIndex = list.findIndex((layer) => layer.id === cell.activeLayerId);
+          return {
+            cx: coords.cx,
+            cy: coords.cy,
+            layers: layersPayload,
+            activeLayer: activeIndex,
+          };
+        }
+
+        async function hydrateLayerFromPayload(layer, payload) {
+          if (!layer || !payload || typeof payload !== "object") {
+            if (layer && layer.type === "text" && layer.text) paintText(layer);
+            if (layer) markLayerFilterDirty(layer);
+            return;
+          }
+          if (typeof payload.name === "string") layer.name = payload.name;
+          layer.visible = payload.visible !== false;
+          if (Number.isFinite(payload.opacity))
+            layer.opacity = clamp(payload.opacity, 0, 1);
+          if (typeof payload.blendMode === "string" && payload.blendMode)
+            layer.blendMode = payload.blendMode;
+          if (Number.isFinite(payload.cx)) layer.cx = payload.cx;
+          if (Number.isFinite(payload.cy)) layer.cy = payload.cy;
+          if (payload.affine && typeof payload.affine === "object") {
+            ["a", "b", "c", "d", "e", "f"].forEach((key) => {
+              const value = parseFloat(payload.affine[key]);
+              if (Number.isFinite(value)) layer.affine[key] = value;
+            });
+          }
+          layer.affineParams = normalizeAffineParams(
+            payload.affineParams || null,
+            layer.affine
+          );
+          if (layer.type === "text" && layer.text && payload.text) {
+            if (typeof payload.text.str === "string") layer.text.str = payload.text.str;
+            if (typeof payload.text.font === "string") layer.text.font = payload.text.font;
+            if (typeof payload.text.color === "string")
+              layer.text.color = payload.text.color;
+            paintText(layer);
+          }
+
+          if (payload.filters) {
+            const stackSource = Array.isArray(payload.filters.stack)
+              ? payload.filters.stack
+              : Array.isArray(payload.filters)
+              ? payload.filters
+              : [];
+            layer.filters = {
+              stack: stackSource.map((item) => normalizeFilterItem({ ...item })),
+            };
+          }
+          ensureFilterConfig(layer);
+
+          if (typeof payload.image === "string" && payload.image) {
+            try {
+              const img = await loadImageFromDataURL(payload.image);
+              clearCanvas(layer.ctx, n, n);
+              layer.ctx.save();
+              layer.ctx.imageSmoothingEnabled = false;
+              layer.ctx.drawImage(img, 0, 0, n, n);
+              layer.ctx.restore();
+            } catch (err) {
+              console.error("レイヤー画像の復元に失敗しました", err);
+              clearCanvas(layer.ctx, n, n);
+              if (layer.type === "text" && layer.text) paintText(layer);
+            }
+          } else if (layer.type === "text" && layer.text) {
+            paintText(layer);
+          }
+          markLayerFilterDirty(layer);
+        }
+
         function getLayerRenderCanvas(L) {
           if (!hasActiveFilters(L)) return L.canvas;
           ensureFilterCache(L);
@@ -1805,7 +2126,7 @@
           }
           cell.activeLayerId = target.id;
           if (hasCurrentCell() && cellIndexFromCoords(currentCell) === index) {
-            activeLayerScope = LAYER_SCOPE.CELL;
+            setActiveLayerScope(LAYER_SCOPE.CELL);
           }
           const ctx = target.ctx;
           clearCanvas(ctx, n, n);
@@ -1849,7 +2170,7 @@
               }
               cell.activeLayerId = target.id;
               if (hasCurrentCell() && cellIndexFromCoords(currentCell) === idx) {
-                activeLayerScope = LAYER_SCOPE.CELL;
+                setActiveLayerScope(LAYER_SCOPE.CELL);
               }
               const ctx = target.ctx;
               clearCanvas(ctx, n, n);
@@ -2074,19 +2395,7 @@
         let gizmoActive = false,
           gizmoMode = null; // 'move' | 'scale' | 'rotate'
         let gizmoStart = { x: 0, y: 0 };
-        let affineParams = {
-          tx: 0,
-          ty: 0,
-          sx: 1,
-          sy: 1,
-          rot: 0,
-          kx: 0,
-          ky: 0,
-          mx: false,
-          my: false,
-          scaleCenter: false,
-          rotateCenter: false,
-        }; // UIミラー
+        let affineParams = createDefaultAffineParams(); // UIミラー
         let filterUIUpdating = false;
 
         function readUIToParams() {
@@ -2108,7 +2417,9 @@
           setAffineUI(affineParams);
         }
         function commitParamsToLayer(L) {
-          L.affine = paramsToAffine(affineParams);
+          const normalized = normalizeAffineParams(affineParams, L.affine);
+          L.affineParams = normalized;
+          L.affine = paramsToAffine(normalized);
           if (L.scope === LAYER_SCOPE.CELL) {
             const idx = Number.isFinite(L.cellIndex)
               ? L.cellIndex
@@ -2374,22 +2685,17 @@
             setSelecting(p.cx, p.cy);
           }
 
-          if (!blockSelectionForAffine && editMode === "map") {
-            if (!hasCurrentCell()) {
+          if (!blockSelectionForAffine) {
+            const isNewCell =
+              !hasCurrentCell() || !sameCell(currentCell, clickedCell);
+            if (isNewCell) {
               setCurrentCell(clickedCell.cx, clickedCell.cy);
-              render();
-              if (!prioritizeEdit) return;
-            } else if (!sameCell(currentCell, clickedCell)) {
-              if (prioritizeEdit) {
-                setCurrentCell(clickedCell.cx, clickedCell.cy);
-                render();
-              } else {
-                setCurrentCell(null);
-                render();
-                return;
-              }
             }
-          } else if (!blockSelectionForAffine && !hasCurrentCell()) {
+            if (!prioritizeEdit && editMode === "map") {
+              setEditMode("cell");
+              return;
+            }
+          } else if (!hasCurrentCell()) {
             setCurrentCell(clickedCell.cx, clickedCell.cy);
           }
 
@@ -2476,7 +2782,8 @@
             // ギズモ終了 → レイヤーへ確定
             const L = activeLayer();
             if (L) {
-              L.affine = paramsToAffine(affineParams);
+              commitParamsToLayer(L);
+              writeParamsToUI();
             }
             gizmoActive = false;
             gizmoMode = null;
@@ -2668,10 +2975,9 @@
           dst.restore();
           list.push(bakedLayer);
           cell.activeLayerId = bakedLayer.id;
-          activeLayerScope = LAYER_SCOPE.CELL;
           markCellDirtyByIndex(index);
           refreshCellLayerList();
-          refreshPanels();
+          setActiveLayerScope(LAYER_SCOPE.CELL);
           return bakedLayer;
         }
         // [ADD] 焼き付け後に当該レイヤーを削除（破壊）
@@ -2680,7 +2986,16 @@
           layers = layers.filter((x) => x.id !== L.id);
           activeLayerId = layers.length ? layers[layers.length - 1].id : null;
           refreshBakeLayerList();
-          refreshPanels();
+          if (!activeLayerId && activeLayerScope === LAYER_SCOPE.BAKE) {
+            if (activeCellLayer()) {
+              setActiveLayerScope(LAYER_SCOPE.CELL);
+            } else {
+              updateLayerScopeUI();
+              updateRouteInfo();
+            }
+          } else {
+            refreshPanels();
+          }
         }
 
         // [CHG] 非破壊焼き付け
@@ -2728,8 +3043,7 @@
             radio.checked = L.id === activeLayerId;
             radio.addEventListener("change", () => {
               activeLayerId = L.id;
-              activeLayerScope = LAYER_SCOPE.BAKE;
-              refreshPanels();
+              setActiveLayerScope(LAYER_SCOPE.BAKE);
               render();
             });
             const name = document.createElement("input");
@@ -2794,13 +3108,59 @@
             controls.appendChild(alphaLabel);
             controls.appendChild(alphaSlider);
             controls.appendChild(alphaValue);
+            const targetRow = document.createElement("div");
+            targetRow.className = "layer-sub";
+            const targetLabel = document.createElement("span");
+            targetLabel.textContent = "対象セル";
+            const cxInput = document.createElement("input");
+            cxInput.type = "number";
+            cxInput.className = "mono";
+            cxInput.min = "0";
+            cxInput.max = String(Math.max(0, cols - 1));
+            cxInput.value = String(Number.isFinite(L.cx) ? L.cx : 0);
+            cxInput.style.width = "60px";
+            cxInput.addEventListener("change", () => {
+              let value = parseInt(cxInput.value, 10);
+              if (!Number.isFinite(value)) value = L.cx;
+              value = clamp(value, 0, Math.max(0, cols - 1));
+              L.cx = value;
+              cxInput.value = String(value);
+              meta.textContent = L.type.toUpperCase() + ` @(${L.cx},${L.cy})`;
+              updateRouteInfo();
+            });
+            const cyInput = document.createElement("input");
+            cyInput.type = "number";
+            cyInput.className = "mono";
+            cyInput.min = "0";
+            cyInput.max = String(Math.max(0, rows - 1));
+            cyInput.value = String(Number.isFinite(L.cy) ? L.cy : 0);
+            cyInput.style.width = "60px";
+            cyInput.addEventListener("change", () => {
+              let value = parseInt(cyInput.value, 10);
+              if (!Number.isFinite(value)) value = L.cy;
+              value = clamp(value, 0, Math.max(0, rows - 1));
+              L.cy = value;
+              cyInput.value = String(value);
+              meta.textContent = L.type.toUpperCase() + ` @(${L.cx},${L.cy})`;
+              updateRouteInfo();
+            });
+            targetRow.appendChild(targetLabel);
+            targetRow.appendChild(cxInput);
+            const comma = document.createElement("span");
+            comma.textContent = ",";
+            comma.style.margin = "0 4px";
+            targetRow.appendChild(comma);
+            targetRow.appendChild(cyInput);
             row.appendChild(radio);
             row.appendChild(name);
             row.appendChild(vis);
             row.appendChild(meta);
             row.appendChild(controls);
+            row.appendChild(targetRow);
             bakePanel.list.appendChild(row);
           });
+          updateLayerScopeUI();
+          updateRouteInfo();
         }
 
         function refreshCellLayerList() {
@@ -2819,6 +3179,8 @@
             cellPanel.list.innerHTML = "";
             if (cellPanel.status) cellPanel.status.textContent = "セル未選択";
             controls.forEach((btn) => btn && (btn.disabled = true));
+            updateLayerScopeUI();
+            updateRouteInfo();
             return;
           }
           controls.forEach((btn) => btn && (btn.disabled = false));
@@ -2837,8 +3199,7 @@
             radio.checked = L.id === cell.activeLayerId;
             radio.addEventListener("change", () => {
               cell.activeLayerId = L.id;
-              activeLayerScope = LAYER_SCOPE.CELL;
-              refreshPanels();
+              setActiveLayerScope(LAYER_SCOPE.CELL);
               render();
             });
             const name = document.createElement("input");
@@ -2916,6 +3277,8 @@
           if (cellPanel.remove) cellPanel.remove.disabled = list.length <= 1;
           if (cellPanel.moveUp) cellPanel.moveUp.disabled = list.length <= 1;
           if (cellPanel.moveDown) cellPanel.moveDown.disabled = list.length <= 1;
+          updateLayerScopeUI();
+          updateRouteInfo();
         }
         function updateFilterUIAvailability() {
           if (!filterUI) return;
@@ -3045,37 +3408,27 @@
         }
         function refreshPanels() {
           const L = activeLayer();
-          // 文字パネル
-          $("#textPanel").style.display = L && L.type === "text" ? "" : "none";
-          // アフィンパネル（全レイヤー共通）
-          $("#affinePanel").style.display = L ? "" : "none";
-          syncFilterUIFromLayer(L);
+          const textPanel = $("#textPanel");
+          if (textPanel) textPanel.style.display = L && L.type === "text" ? "" : "none";
+          const affinePanel = $("#affinePanel");
+          const showAffine = currentTool() === "affineGizmo" && !!L;
+          if (affinePanel) affinePanel.style.display = showAffine ? "" : "none";
+          syncFilterUIFromLayer(showAffine ? L : null);
           if (L && L.type === "text") {
             $("#charText").value = L.text.str;
             $("#charFont").value = L.text.font;
             $("#charColor").value = L.text.color;
           }
 
-          if (L) {
-            const scaleCenterChecked = $("#scaleCenterPivot").checked;
-            const rotateCenterChecked = $("#rotateCenterPivot").checked;
-            affineParams = {
-              tx: L.affine.e,
-              ty: L.affine.f,
-              sx: Math.hypot(L.affine.a, L.affine.b),
-              sy: Math.hypot(L.affine.c, L.affine.d),
-              rot: Math.round(
-                (Math.atan2(L.affine.b, L.affine.a) * 180) / Math.PI
-              ),
-              kx: 0,
-              ky: 0,
-              mx: false,
-              my: false,
-              scaleCenter: scaleCenterChecked,
-              rotateCenter: rotateCenterChecked,
-            };
-            writeParamsToUI(); // ← GUIに反映
+          if (L && showAffine) {
+            affineParams = normalizeAffineParams(
+              L.affineParams || null,
+              L.affine
+            );
+            writeParamsToUI();
           }
+          updateLayerScopeUI();
+          updateRouteInfo();
         }
 
         async function applyMapJsonData(data) {
@@ -3085,7 +3438,11 @@
           const nextN = Math.round(Number(data.n));
           const nextCols = Math.round(Number(data.cols));
           const nextRows = Math.round(Number(data.rows));
-          if (!Number.isFinite(nextN) || !Number.isFinite(nextCols) || !Number.isFinite(nextRows)) {
+          if (
+            !Number.isFinite(nextN) ||
+            !Number.isFinite(nextCols) ||
+            !Number.isFinite(nextRows)
+          ) {
             throw new Error("n/cols/rows が存在しません。");
           }
           const finalN = clamp(nextN, 1, 512);
@@ -3114,6 +3471,20 @@
 
           if (cellsFlat.length !== expected) {
             throw new Error("cells の要素数が不足しています。");
+          }
+
+          const cellsHaveLayers = cellsFlat.some(
+            (item) =>
+              item &&
+              typeof item === "object" &&
+              !Array.isArray(item) &&
+              Array.isArray(item.layers)
+          );
+          const cellsAreLegacy = cellsFlat.every(
+            (item) => item == null || typeof item === "string"
+          );
+          if (!cellsHaveLayers && !cellsAreLegacy) {
+            throw new Error("cells の形式が認識できません。");
           }
 
           const nInputEl = $("#nPx");
@@ -3154,24 +3525,148 @@
             if (showCellGridInput) showCellGridInput.checked = showCellGrid;
           }
 
-          const tasks = cellsFlat.map((src, idx) => {
-            const cell = mapCells[idx];
-            if (!cell || !cell.ctx) return Promise.resolve();
-            if (typeof src !== "string" || !src) {
-              clearCanvas(cell.ctx, n, n);
-              return Promise.resolve();
-            }
-            return loadImageFromDataURL(src)
-              .then((img) => {
-                drawImageOntoCell(idx, img);
-              })
-              .catch((err) => {
-                console.error("セル画像の読み込みに失敗しました", err);
-                clearCanvas(cell.ctx, n, n);
-              });
-          });
+          if (cellsHaveLayers) {
+            const cellTasks = cellsFlat.map(async (payload, idx) => {
+              const cell = mapCells[idx];
+              if (!cell) return;
+              const coords = coordsFromIndex(idx) || { cx: 0, cy: 0 };
+              const list = [];
+              cell.layers = list;
+              cell.activeLayerId = null;
+              if (payload && typeof payload === "object" && Array.isArray(payload.layers)) {
+                const layerTasks = payload.layers.map(async (layerData) => {
+                  if (!layerData || typeof layerData !== "object") return null;
+                  const type = layerData.type || "raster";
+                  const layer = createLayerRecord(type, {
+                    name: layerData.name,
+                    visible: layerData.visible,
+                    opacity: layerData.opacity,
+                    blendMode: layerData.blendMode,
+                    cx: Number.isFinite(layerData.cx) ? layerData.cx : coords.cx,
+                    cy: Number.isFinite(layerData.cy) ? layerData.cy : coords.cy,
+                    scope: LAYER_SCOPE.CELL,
+                    cellIndex: idx,
+                    affine: layerData.affine,
+                    affineParams: layerData.affineParams,
+                    text: layerData.text,
+                  });
+                  await hydrateLayerFromPayload(layer, layerData);
+                  layer.cellIndex = idx;
+                  list.push(layer);
+                  return null;
+                });
+                await Promise.all(layerTasks);
+              }
+              if (!list.length) {
+                const baseLayer = createLayerRecord("raster", {
+                  name: `セル(${coords.cx},${coords.cy}) Raster`,
+                  cx: coords.cx,
+                  cy: coords.cy,
+                  scope: LAYER_SCOPE.CELL,
+                  cellIndex: idx,
+                });
+                list.push(baseLayer);
+              }
+              let activeIdx = list.length - 1;
+              if (
+                payload &&
+                typeof payload.activeLayer !== "undefined" &&
+                Number.isFinite(payload.activeLayer)
+              ) {
+                activeIdx = clamp(
+                  Math.round(payload.activeLayer),
+                  0,
+                  Math.max(0, list.length - 1)
+                );
+              }
+              cell.layers = list;
+              cell.activeLayerId = list[activeIdx] ? list[activeIdx].id : null;
+              markCellDirtyByIndex(idx);
+            });
 
-          await Promise.all(tasks);
+            const bakePayload = Array.isArray(data.bakeLayers)
+              ? data.bakeLayers
+              : [];
+            const bakeTasks = bakePayload.map(async (layerData) => {
+              if (!layerData || typeof layerData !== "object") return null;
+              const type = layerData.type || "raster";
+              const layer = createLayerRecord(type, {
+                name: layerData.name,
+                visible: layerData.visible,
+                opacity: layerData.opacity,
+                blendMode: layerData.blendMode,
+                cx: Number.isFinite(layerData.cx) ? layerData.cx : 0,
+                cy: Number.isFinite(layerData.cy) ? layerData.cy : 0,
+                scope: LAYER_SCOPE.BAKE,
+                affine: layerData.affine,
+                affineParams: layerData.affineParams,
+                text: layerData.text,
+              });
+              await hydrateLayerFromPayload(layer, layerData);
+              return layer;
+            });
+            const restoredBake = (await Promise.all(bakeTasks)).filter(Boolean);
+            layers = restoredBake;
+            const bakeIndex = Number.isFinite(data.activeBakeLayer)
+              ? clamp(Math.round(data.activeBakeLayer), 0, Math.max(0, layers.length - 1))
+              : layers.length - 1;
+            activeLayerId = layers[bakeIndex] ? layers[bakeIndex].id : null;
+
+            await Promise.all(cellTasks);
+          } else {
+            const tasks = cellsFlat.map((src, idx) => {
+              const cell = mapCells[idx];
+              if (!cell || !cell.ctx) return Promise.resolve();
+              const coords = coordsFromIndex(idx) || { cx: 0, cy: 0 };
+              initializeCellLayers(cell, coords, idx);
+              if (typeof src !== "string" || !src) {
+                clearCanvas(cell.ctx, n, n);
+                markCellDirtyByIndex(idx);
+                return Promise.resolve();
+              }
+              return loadImageFromDataURL(src)
+                .then((img) => {
+                  drawImageOntoCell(idx, img);
+                })
+                .catch((err) => {
+                  console.error("セル画像の読み込みに失敗しました", err);
+                  clearCanvas(cell.ctx, n, n);
+                });
+            });
+            await Promise.all(tasks);
+          }
+
+          refreshBakeLayerList();
+          refreshCellLayerList();
+
+          if (
+            data.selectingCell &&
+            Number.isFinite(data.selectingCell.cx) &&
+            Number.isFinite(data.selectingCell.cy)
+          ) {
+            setSelecting(data.selectingCell.cx, data.selectingCell.cy);
+          } else {
+            setSelecting(-1, -1);
+          }
+
+          if (
+            data.currentCell &&
+            Number.isFinite(data.currentCell.cx) &&
+            Number.isFinite(data.currentCell.cy)
+          ) {
+            setCurrentCell(data.currentCell.cx, data.currentCell.cy);
+          } else {
+            setCurrentCell(-1, -1);
+          }
+
+          if (data.activeLayerScope === LAYER_SCOPE.BAKE && layers.length) {
+            setActiveLayerScope(LAYER_SCOPE.BAKE);
+          } else {
+            setActiveLayerScope(LAYER_SCOPE.CELL);
+          }
+
+          const desiredMode = data.editMode === "cell" ? "cell" : "map";
+          setEditMode(desiredMode);
 
           resizeView();
           updateZoomUI();
@@ -3207,12 +3702,23 @@
           toolSelect.addEventListener("change", () => {
             updateToolPanels();
             if (toolSelect.value === "bakeLayer") {
-              activeLayerScope = LAYER_SCOPE.BAKE;
+              setActiveLayerScope(LAYER_SCOPE.BAKE);
             } else if (activeLayerScope === LAYER_SCOPE.BAKE) {
               const cellL = activeCellLayer();
-              if (cellL) activeLayerScope = LAYER_SCOPE.CELL;
+              if (cellL) setActiveLayerScope(LAYER_SCOPE.CELL);
             }
             refreshPanels();
+          });
+        }
+
+        if (scopeButtons.cell) {
+          scopeButtons.cell.addEventListener("click", () => {
+            if (activeCellLayer()) setActiveLayerScope(LAYER_SCOPE.CELL);
+          });
+        }
+        if (scopeButtons.bake) {
+          scopeButtons.bake.addEventListener("click", () => {
+            if (layers.length > 0) setActiveLayerScope(LAYER_SCOPE.BAKE);
           });
         }
 
@@ -3381,22 +3887,35 @@
         }
         if (mapJsonExportBtn && mapJsonBox) {
           mapJsonExportBtn.addEventListener("click", () => {
-            for (let i = 0; i < mapCells.length; i++) {
-              ensureCellComposite(i);
+            try {
+              const bakePayload = layers.map((layer) => serializeLayerRecord(layer));
+              const cellPayload = mapCells.map((_, index) => serializeCellRecord(index));
+              const activeBakeIndex = layers.findIndex((layer) => layer.id === activeLayerId);
+              const data = {
+                version: 2,
+                n,
+                cols,
+                rows,
+                backgroundColor,
+                showGrid,
+                showCellGrid,
+                activeLayerScope,
+                currentCell: hasCurrentCell()
+                  ? { cx: currentCell.cx, cy: currentCell.cy }
+                  : null,
+                selectingCell: hasSelectingCell()
+                  ? { cx: nowSelecting.cx, cy: nowSelecting.cy }
+                  : null,
+                editMode,
+                bakeLayers: bakePayload,
+                activeBakeLayer: activeBakeIndex,
+                cells: cellPayload,
+              };
+              mapJsonBox.value = JSON.stringify(data, null, 2);
+            } catch (err) {
+              console.error(err);
+              alert("マップJSONの書き出しに失敗しました。");
             }
-            const data = {
-              version: 1,
-              n,
-              cols,
-              rows,
-              backgroundColor,
-              showGrid,
-              showCellGrid,
-              cells: mapCells.map((cell) =>
-                cell && cell.canvas ? cell.canvas.toDataURL("image/png") : null
-              ),
-            };
-            mapJsonBox.value = JSON.stringify(data, null, 2);
           });
         }
         if (mapJsonImportBtn && mapJsonBox) {
@@ -3487,13 +4006,21 @@
               alert("セルを特定できません。");
               return;
             }
+            const payload = serializeCellRecord(index);
             ensureCellComposite(index);
+            const composite = mapCells[index];
+            const imageData =
+              composite && composite.canvas
+                ? composite.canvas.toDataURL("image/png")
+                : null;
             const data = {
-              version: 1,
+              version: 2,
               n,
               cx: coords.cx,
               cy: coords.cy,
-              data: mapCells[index].canvas.toDataURL("image/png"),
+              cell: payload,
+              image: imageData,
+              data: imageData,
             };
             cellJsonBox.value = JSON.stringify(data, null, 2);
           });
@@ -3522,6 +4049,68 @@
               alert("JSONの解析に失敗しました。");
               return;
             }
+            if (
+              json &&
+              typeof json.cell === "object" &&
+              Array.isArray(json.cell.layers)
+            ) {
+              const cell = mapCells[index];
+              if (!cell) {
+                alert("セルデータの復元に失敗しました。");
+                return;
+              }
+              const baseCoords = coordsFromIndex(index) || coords;
+              const list = [];
+              const layerTasks = json.cell.layers.map(async (layerData) => {
+                if (!layerData || typeof layerData !== "object") return null;
+                const type = layerData.type || "raster";
+                const layer = createLayerRecord(type, {
+                  name: layerData.name,
+                  visible: layerData.visible,
+                  opacity: layerData.opacity,
+                  blendMode: layerData.blendMode,
+                  cx: Number.isFinite(layerData.cx) ? layerData.cx : baseCoords.cx,
+                  cy: Number.isFinite(layerData.cy) ? layerData.cy : baseCoords.cy,
+                  scope: LAYER_SCOPE.CELL,
+                  cellIndex: index,
+                  affine: layerData.affine,
+                  affineParams: layerData.affineParams,
+                  text: layerData.text,
+                });
+                await hydrateLayerFromPayload(layer, layerData);
+                layer.cellIndex = index;
+                list.push(layer);
+                return null;
+              });
+              await Promise.all(layerTasks);
+              if (!list.length) {
+                const baseLayer = createLayerRecord("raster", {
+                  name: `セル(${baseCoords.cx},${baseCoords.cy}) Raster`,
+                  cx: baseCoords.cx,
+                  cy: baseCoords.cy,
+                  scope: LAYER_SCOPE.CELL,
+                  cellIndex: index,
+                });
+                list.push(baseLayer);
+              }
+              cell.layers = list;
+              let activeIdx = list.length - 1;
+              if (Number.isFinite(json.cell.activeLayer)) {
+                activeIdx = clamp(
+                  Math.round(json.cell.activeLayer),
+                  0,
+                  Math.max(0, list.length - 1)
+                );
+              }
+              cell.activeLayerId = list[activeIdx] ? list[activeIdx].id : null;
+              markCellDirtyByIndex(index);
+              refreshCellLayerList();
+              refreshPanels();
+              setActiveLayerScope(LAYER_SCOPE.CELL);
+              render();
+              return;
+            }
+
             const src =
               typeof json.data === "string"
                 ? json.data
@@ -3537,6 +4126,9 @@
             try {
               const img = await loadImageFromDataURL(src);
               drawImageOntoCell(index, img);
+              refreshCellLayerList();
+              refreshPanels();
+              setActiveLayerScope(LAYER_SCOPE.CELL);
               render();
             } catch (err) {
               console.error(err);
