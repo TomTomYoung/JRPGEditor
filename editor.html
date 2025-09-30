@@ -356,6 +356,11 @@
             />グリッドペン：整数スナップ</label
           >
         </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="toolLayerEditButton" type="button">
+            ツールレイヤーを編集
+          </button>
+        </div>
       </div>
 
       <div class="section" id="cellPropertyPanel">
@@ -1149,6 +1154,8 @@
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
+          if (toolLayerEditButton)
+            toolLayerEditButton.classList.toggle("primary", !isBakeTool(tool));
         }
 
         function setEditMode(mode) {
