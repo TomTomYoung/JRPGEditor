@@ -342,7 +342,7 @@
             <option value="gridPen">グリッドペン</option>
             <option value="picker">スポイト</option>
             <option value="bakeLayer">焼き付けレイヤーツール</option>
-            <option value="affineGizmo">アフィン（ドラッグ操作）</option>
+            <option value="cellAffine">セルアフィン（ドラッグ操作）</option>
           </select>
           <label>ブラシ</label
           ><input id="brush" type="number" min="1" max="64" value="1" />
@@ -740,6 +740,22 @@
         let layers = [];
         let activeLayerId = null;
         const LAYER_SCOPE = { CELL: "cell", BAKE: "bake" };
+
+        function getActiveTool() {
+          return toolSelect ? toolSelect.value : "";
+        }
+
+        function isBakeTool(tool = getActiveTool()) {
+          return tool === "bakeLayer";
+        }
+
+        function isCellAffineTool(tool = getActiveTool()) {
+          return tool === "cellAffine";
+        }
+
+        function isAffineInteractionTool(tool = getActiveTool()) {
+          return isBakeTool(tool) || isCellAffineTool(tool);
+        }
         let activeLayerScope = LAYER_SCOPE.CELL;
 
         const idgen = (() => {
@@ -968,9 +984,9 @@
         }
 
         function updateToolPanels() {
-          const tool = toolSelect ? toolSelect.value : "";
+          const tool = getActiveTool();
           if (bakePanel.panel)
-            bakePanel.panel.style.display = tool === "bakeLayer" ? "" : "none";
+            bakePanel.panel.style.display = isBakeTool(tool) ? "" : "none";
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
@@ -1923,8 +1939,9 @@
           }
           // 可視レイヤーを順に合成（非破壊・常時）
           const bilinear = $("#bilinear").checked;
+          const showToolLayers = isBakeTool();
           layers.forEach((L) => {
-            if (!L.visible) return;
+            if (!showToolLayers || !L.visible) return;
             const { blend, opacity } = normalizeLayerCompositeProps(L);
             baseCtx.save();
             baseCtx.imageSmoothingEnabled = bilinear;
@@ -2039,7 +2056,7 @@
             drawCellOutline(currentCell, "#ffd166");
           }
           // [ADD] アフィンギズモ（アフィンツール時のみ表示）
-          if ($("#tool").value === "affineGizmo" && activeLayer()) {
+          if (isAffineInteractionTool() && activeLayer()) {
             drawAffineGizmo();
           }
           vctx.restore();
@@ -2309,6 +2326,15 @@
           return layers.find((l) => l.id === activeLayerId) || null;
         }
         function activeLayer() {
+          const tool = getActiveTool();
+          if (isBakeTool(tool)) {
+            const bake = activeBakeLayer();
+            if (bake) return bake;
+          }
+          if (isCellAffineTool(tool)) {
+            const cell = activeCellLayer();
+            if (cell) return cell;
+          }
           if (activeLayerScope === LAYER_SCOPE.BAKE) {
             const bake = activeBakeLayer();
             if (bake) return bake;
@@ -2365,8 +2391,8 @@
           setSelecting(p.cx, p.cy);
 
           const clickedCell = { cx: p.cx, cy: p.cy };
-          const tool = $("#tool").value;
-          const prioritizeEdit = tool === "affineGizmo";
+          const tool = getActiveTool();
+          const prioritizeEdit = isAffineInteractionTool(tool);
           const blockSelectionForAffine =
             prioritizeEdit && isEventWithinAffineGizmoGuardArea(e);
 
@@ -2408,7 +2434,7 @@
             return;
           }
 
-          if (tool === "affineGizmo") {
+          if (isAffineInteractionTool(tool)) {
             const L = activeLayer();
             if (!L) return;
             // UI→params 同期
@@ -2502,7 +2528,7 @@
             }
           }
 
-          const tool = $("#tool").value;
+          const tool = getActiveTool();
 
           // アフィンギズモ操作中
           // if (tool === "affineGizmo" && gizmoActive) {
@@ -2543,7 +2569,7 @@
           //   return;
           // }
 
-          if (tool === "affineGizmo" && gizmoActive) {
+          if (isAffineInteractionTool(tool) && gizmoActive) {
             const L = activeLayer();
             if (!L) return;
 
@@ -3205,14 +3231,23 @@
         }
         if (toolSelect) {
           toolSelect.addEventListener("change", () => {
+            const tool = getActiveTool();
             updateToolPanels();
-            if (toolSelect.value === "bakeLayer") {
+            if (isBakeTool(tool)) {
               activeLayerScope = LAYER_SCOPE.BAKE;
+            } else if (isCellAffineTool(tool)) {
+              const cellL = activeCellLayer();
+              if (cellL) activeLayerScope = LAYER_SCOPE.CELL;
             } else if (activeLayerScope === LAYER_SCOPE.BAKE) {
               const cellL = activeCellLayer();
               if (cellL) activeLayerScope = LAYER_SCOPE.CELL;
             }
+            if (!isAffineInteractionTool(tool) && gizmoActive) {
+              gizmoActive = false;
+              gizmoMode = null;
+            }
             refreshPanels();
+            render();
           });
         }
 
