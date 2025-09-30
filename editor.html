@@ -356,6 +356,11 @@
             />グリッドペン：整数スナップ</label
           >
         </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="toolLayerEditButton" type="button">
+            ツールレイヤーを編集
+          </button>
+        </div>
       </div>
 
       <div class="section" id="cellPropertyPanel">
@@ -598,6 +603,7 @@
          * ツール／レイヤー仕様
          * - ツールレイヤーは current セルの左上をレイヤー基準位置とし、セル変更時に自動で追従する。
          * - セルレイヤーとツールレイヤーを統合して current レイヤーを管理し、常に一意に決定する。
+         * - セル current／ツール current／全体 current を同期させ、操作対象を切り替える。
          * - ペンツールは current レイヤーへ描画し、アフィン変換と焼き付けをこのツール内で完結させる。
          */
         // ===== 基本状態 =====
@@ -643,6 +649,7 @@
         const cellJsonImportBtn = $("#cellJsonImport");
         const cellJsonBox = $("#cellJsonBox");
         const toolSelect = $("#tool");
+        const toolLayerEditButton = $("#toolLayerEditButton");
         const cellPanel = {
           panel: $("#cellPropertyPanel"),
           status: $("#cellPropertyStatus"),
@@ -849,14 +856,9 @@
             toolLayersMoved = alignToolLayersToCurrentCell();
           }
           if (hasCurrentCell()) {
-            const data = getCurrentCellData();
-            if (data) {
-              const ensured = ensureCellCurrent(data.cell);
-              if (ensured) {
-                setGlobalToCell(ensured.id);
-              } else if (globalCurrent.scope === LAYER_SCOPE.CELL) {
-                fallbackFromCellScope();
-              }
+            const ensured = setGlobalToCellCurrent();
+            if (!ensured && globalCurrent.scope === LAYER_SCOPE.CELL) {
+              fallbackFromCellScope();
             }
           } else if (globalCurrent.scope === LAYER_SCOPE.CELL) {
             fallbackFromCellScope();
@@ -983,6 +985,31 @@
           }
         }
 
+        function setGlobalToCellCurrent() {
+          const data = getCurrentCellData();
+          if (!data) {
+            setGlobalToCell(null);
+            return null;
+          }
+          const layer = ensureCellCurrent(data.cell);
+          if (layer) {
+            setGlobalToCell(layer.id);
+            return layer;
+          }
+          setGlobalToCell(null);
+          return null;
+        }
+
+        function setGlobalToToolCurrent() {
+          const layer = ensureToolCurrent();
+          if (layer) {
+            setGlobalToTool(layer.id);
+            return layer;
+          }
+          setGlobalToTool(null);
+          return null;
+        }
+
         function resolveGlobal() {
           if (!globalCurrent.scope || !globalCurrent.id) return null;
           if (globalCurrent.scope === LAYER_SCOPE.CELL) {
@@ -1004,11 +1031,11 @@
           }
           if (layer.scope === LAYER_SCOPE.TOOL) {
             toolCurrentId = layer.id;
-            setGlobalToTool(layer.id);
+            setGlobalToToolCurrent();
           } else if (layer.scope === LAYER_SCOPE.CELL) {
             const data = getCurrentCellData();
             if (data) data.cell.cellCurrentId = layer.id;
-            setGlobalToCell(layer.id);
+            setGlobalToCellCurrent();
           }
         }
 
@@ -1099,6 +1126,8 @@
           const hasCell = hasCurrentCell();
           if (cellPanel.panel)
             cellPanel.panel.style.opacity = hasCell ? "1" : "0.7";
+          if (toolLayerEditButton)
+            toolLayerEditButton.classList.toggle("primary", !isBakeTool(tool));
         }
 
         function setEditMode(mode) {
@@ -1374,37 +1403,19 @@
         }
 
         function fallbackFromCellScope() {
-          const data = getCurrentCellData();
-          if (data) {
-            const ensured = ensureCellCurrent(data.cell);
-            if (ensured) {
-              setGlobalToCell(ensured.id);
-              return ensured;
-            }
-          }
-          const tool = ensureToolCurrent();
-          if (tool) {
-            setGlobalToTool(tool.id);
-            return tool;
-          }
+          const ensuredCell = setGlobalToCellCurrent();
+          if (ensuredCell) return ensuredCell;
+          const ensuredTool = setGlobalToToolCurrent();
+          if (ensuredTool) return ensuredTool;
           setGlobalToCell(null);
           return null;
         }
 
         function fallbackFromToolScope() {
-          const tool = ensureToolCurrent();
-          if (tool) {
-            setGlobalToTool(tool.id);
-            return tool;
-          }
-          const data = getCurrentCellData();
-          if (data) {
-            const ensured = ensureCellCurrent(data.cell);
-            if (ensured) {
-              setGlobalToCell(ensured.id);
-              return ensured;
-            }
-          }
+          const ensuredTool = setGlobalToToolCurrent();
+          if (ensuredTool) return ensuredTool;
+          const ensuredCell = setGlobalToCellCurrent();
+          if (ensuredCell) return ensuredCell;
           setGlobalToCell(null);
           return null;
         }
@@ -2981,7 +2992,7 @@
               globalCurrent.id === L.id;
             radio.addEventListener("change", () => {
               toolCurrentId = L.id;
-              setGlobalToTool(L.id);
+              setGlobalToToolCurrent();
               refreshPanels();
               render();
             });
@@ -3092,7 +3103,7 @@
               globalCurrent.id === L.id;
             radio.addEventListener("change", () => {
               cell.cellCurrentId = L.id;
-              setGlobalToCell(L.id);
+              setGlobalToCellCurrent();
               refreshPanels();
               render();
             });
@@ -3464,6 +3475,17 @@
         if (toolSelect) {
           toolSelect.addEventListener("change", () => {
             const tool = getActiveTool();
+            if (isBakeTool(tool)) {
+              const ensured = setGlobalToToolCurrent();
+              if (!ensured) {
+                setGlobalToCellCurrent();
+              }
+            } else if (globalCurrent.scope === LAYER_SCOPE.TOOL) {
+              const ensured = setGlobalToCellCurrent();
+              if (!ensured) {
+                setGlobalToToolCurrent();
+              }
+            }
             updateToolPanels();
             if (!isAffineInteractionTool(tool) && gizmoActive) {
               gizmoActive = false;
@@ -3471,6 +3493,32 @@
             }
             refreshPanels();
             render();
+          });
+        }
+
+        if (toolLayerEditButton) {
+          toolLayerEditButton.addEventListener("click", () => {
+            let invokedChange = false;
+            if (toolSelect && toolSelect.value !== "bakeLayer") {
+              toolSelect.value = "bakeLayer";
+              toolSelect.dispatchEvent(
+                new Event("change", { bubbles: true })
+              );
+              invokedChange = true;
+            }
+            if (!invokedChange) {
+              const ensured = setGlobalToToolCurrent();
+              if (!ensured) fallbackFromToolScope();
+              updateToolPanels();
+              refreshPanels();
+              render();
+            }
+            if (bakePanel.panel) {
+              bakePanel.panel.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
           });
         }
 
