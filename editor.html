@@ -734,7 +734,7 @@
         if (showCellGridInput) showCellGrid = showCellGridInput.checked;
 
         // マップ：セルごとの「焼き付け済み」キャンバス＋セル固有レイヤー
-        let mapCells = []; // [{canvas,ctx,layers,activeLayerId,dirty}]
+        let mapCells = []; // [{canvas,ctx,layers,cellCurrentId,dirty}]
         // マップ全体の基礎キャンバス（常時統合結果をここに描く）
         let baseCan, baseCtx;
 
@@ -743,10 +743,10 @@
         // type: 'raster'|'grid'|'text'
         // affine: {a,b,c,d,e,f}
         // text?: {str,font,color}
-        let layers = [];
-        let activeLayerId = null;
-        const currentLayerRef = { scope: null, id: null };
-        const LAYER_SCOPE = { CELL: "cell", BAKE: "bake" };
+        let toolLayers = [];
+        let toolCurrentId = null;
+        const globalCurrent = { scope: null, id: null };
+        const LAYER_SCOPE = { CELL: "cell", TOOL: "tool" };
 
         function getActiveTool() {
           return toolSelect ? toolSelect.value : "";
@@ -763,8 +763,6 @@
         function isAffineInteractionTool(tool = getActiveTool()) {
           return isBakeTool(tool) || isCellAffineTool(tool);
         }
-        let activeLayerScope = LAYER_SCOPE.CELL;
-
         const idgen = (() => {
           let i = 0;
           return () => "L" + ++i;
@@ -850,18 +848,18 @@
           if (cellChanged && hasCurrentCell()) {
             toolLayersMoved = alignToolLayersToCurrentCell();
           }
-          if (!hasCurrentCell()) {
-            if (currentLayerRef.scope === LAYER_SCOPE.CELL) {
-              setCurrentLayer(null);
+          if (hasCurrentCell()) {
+            const data = getCurrentCellData();
+            if (data) {
+              const ensured = ensureCellCurrent(data.cell);
+              if (ensured) {
+                setGlobalToCell(ensured.id);
+              } else if (globalCurrent.scope === LAYER_SCOPE.CELL) {
+                fallbackFromCellScope();
+              }
             }
-          } else if (cellChanged) {
-            if (currentLayerRef.scope === LAYER_SCOPE.CELL) {
-              const cellLayer = activeCellLayer();
-              if (cellLayer) setCurrentLayer(cellLayer);
-            } else if (currentLayerRef.scope === LAYER_SCOPE.BAKE) {
-              const bakeLayer = activeBakeLayer();
-              if (bakeLayer) setCurrentLayer(bakeLayer);
-            }
+          } else if (globalCurrent.scope === LAYER_SCOPE.CELL) {
+            fallbackFromCellScope();
           }
           updateSelectionInfo();
           refreshCellLayerList();
@@ -953,8 +951,8 @@
 
         function resolveLayer(scope, id) {
           if (!id) return null;
-          if (scope === LAYER_SCOPE.BAKE) {
-            return layers.find((l) => l.id === id) || null;
+          if (scope === LAYER_SCOPE.TOOL) {
+            return toolLayers.find((l) => l.id === id) || null;
           }
           if (scope === LAYER_SCOPE.CELL) {
             const data = getCurrentCellData();
@@ -965,29 +963,60 @@
           return null;
         }
 
+        function setGlobalToCell(layerId) {
+          if (layerId) {
+            globalCurrent.scope = LAYER_SCOPE.CELL;
+            globalCurrent.id = layerId;
+          } else {
+            globalCurrent.scope = null;
+            globalCurrent.id = null;
+          }
+        }
+
+        function setGlobalToTool(layerId) {
+          if (layerId) {
+            globalCurrent.scope = LAYER_SCOPE.TOOL;
+            globalCurrent.id = layerId;
+          } else {
+            globalCurrent.scope = null;
+            globalCurrent.id = null;
+          }
+        }
+
+        function resolveGlobal() {
+          if (!globalCurrent.scope || !globalCurrent.id) return null;
+          if (globalCurrent.scope === LAYER_SCOPE.CELL) {
+            const data = getCurrentCellData();
+            if (!data) return null;
+            const list = Array.isArray(data.cell.layers) ? data.cell.layers : [];
+            return list.find((l) => l.id === globalCurrent.id) || null;
+          }
+          if (globalCurrent.scope === LAYER_SCOPE.TOOL) {
+            return toolLayers.find((l) => l.id === globalCurrent.id) || null;
+          }
+          return null;
+        }
+
         function setCurrentLayer(layer) {
           if (!layer) {
-            currentLayerRef.scope = null;
-            currentLayerRef.id = null;
-            activeLayerScope = LAYER_SCOPE.CELL;
+            setGlobalToCell(null);
             return;
           }
-          currentLayerRef.scope = layer.scope;
-          currentLayerRef.id = layer.id;
-          activeLayerScope = layer.scope;
-          if (layer.scope === LAYER_SCOPE.BAKE) {
-            activeLayerId = layer.id;
+          if (layer.scope === LAYER_SCOPE.TOOL) {
+            toolCurrentId = layer.id;
+            setGlobalToTool(layer.id);
           } else if (layer.scope === LAYER_SCOPE.CELL) {
             const data = getCurrentCellData();
-            if (data) data.cell.activeLayerId = layer.id;
+            if (data) data.cell.cellCurrentId = layer.id;
+            setGlobalToCell(layer.id);
           }
         }
 
         function alignToolLayersToCurrentCell() {
           if (!hasCurrentCell()) return false;
           let moved = false;
-          layers.forEach((layer) => {
-            if (layer.scope !== LAYER_SCOPE.BAKE) return;
+          toolLayers.forEach((layer) => {
+            if (layer.scope !== LAYER_SCOPE.TOOL) return;
             if (layer.cx !== currentCell.cx || layer.cy !== currentCell.cy) {
               layer.cx = currentCell.cx;
               layer.cy = currentCell.cy;
@@ -1097,7 +1126,7 @@
               cellScale = computeCellModeBaseScale();
             }
             scale = clamp(cellScale, ZOOM_MIN, ZOOM_MAX);
-            if (currentLayerRef.scope === LAYER_SCOPE.BAKE) {
+            if (globalCurrent.scope === LAYER_SCOPE.TOOL) {
               const cellLayer = activeCellLayer();
               if (cellLayer) setCurrentLayer(cellLayer);
             }
@@ -1124,7 +1153,7 @@
               canvas,
               ctx,
               layers: [],
-              activeLayerId: null,
+              cellCurrentId: null,
               dirty: true,
             };
             initializeCellLayers(cell, coords, i);
@@ -1142,7 +1171,7 @@
         // ===== レイヤー =====
         function createLayerRecord(type, options = {}) {
           const { canvas, ctx } = newOffscreen(n, n);
-          const scope = options.scope || LAYER_SCOPE.BAKE;
+          const scope = options.scope || LAYER_SCOPE.TOOL;
           const textOptions = options.text || {};
           const affineOptions = options.affine || {};
           const layer = {
@@ -1217,7 +1246,7 @@
           if (!cell) return;
           cell.layers = cell.layers || [];
           cell.layers.length = 0;
-          cell.activeLayerId = null;
+          cell.cellCurrentId = null;
           cell.dirty = true;
           const baseLayer = createLayerRecord("raster", {
             name: `セル(${coords.cx},${coords.cy}) Raster`,
@@ -1227,12 +1256,12 @@
             cellIndex: index,
           });
           cell.layers.push(baseLayer);
-          cell.activeLayerId = baseLayer.id;
+          cell.cellCurrentId = baseLayer.id;
           if (
             hasCurrentCell() &&
             currentCell.cx === coords.cx &&
             currentCell.cy === coords.cy &&
-            currentLayerRef.scope === LAYER_SCOPE.CELL
+            globalCurrent.scope === LAYER_SCOPE.CELL
           ) {
             setCurrentLayer(baseLayer);
           }
@@ -1247,35 +1276,28 @@
           const L = createLayerRecord(type, {
             cx: anchorCell.cx < 0 ? 0 : anchorCell.cx,
             cy: anchorCell.cy < 0 ? 0 : anchorCell.cy,
-            scope: LAYER_SCOPE.BAKE,
+            scope: LAYER_SCOPE.TOOL,
           });
-          layers.push(L);
+          toolLayers.push(L);
           setCurrentLayer(L);
           refreshBakeLayerList();
           refreshPanels();
           render();
         }
         function removeActiveBakeLayer() {
-          if (!activeLayerId) return;
-          const removedId = activeLayerId;
-          layers = layers.filter((l) => l.id !== removedId);
-          activeLayerId = layers.length ? layers[layers.length - 1].id : null;
-          const nextBake = activeLayerId
-            ? layers.find((l) => l.id === activeLayerId) || null
-            : null;
+          const active = ensureToolCurrent();
+          if (!active) return;
+          const removedId = active.id;
+          toolLayers = toolLayers.filter((l) => l.id !== removedId);
+          const next = ensureToolCurrent();
           if (
-            currentLayerRef.scope === LAYER_SCOPE.BAKE &&
-            currentLayerRef.id === removedId
+            globalCurrent.scope === LAYER_SCOPE.TOOL &&
+            globalCurrent.id === removedId
           ) {
-            if (nextBake) {
-              setCurrentLayer(nextBake);
+            if (next) {
+              setGlobalToTool(next.id);
             } else {
-              const cellLayer = activeCellLayer();
-              if (cellLayer) {
-                setCurrentLayer(cellLayer);
-              } else {
-                setCurrentLayer(null);
-              }
+              fallbackFromToolScope();
             }
           }
           refreshBakeLayerList();
@@ -1283,7 +1305,7 @@
           render();
         }
         function clearActiveBakeLayer() {
-          const L = layers.find((l) => l.id === activeLayerId);
+          const L = ensureToolCurrent();
           if (!L) return;
           clearCanvas(L.ctx, n, n);
           if (L.type === "text") paintText(L);
@@ -1292,15 +1314,16 @@
           render();
         }
         function bakeLayerIndex(id) {
-          return layers.findIndex((l) => l.id === id);
+          return toolLayers.findIndex((l) => l.id === id);
         }
         function moveBakeLayer(dir) {
-          if (!activeLayerId) return;
-          const i = bakeLayerIndex(activeLayerId);
+          const active = ensureToolCurrent();
+          if (!active) return;
+          const i = bakeLayerIndex(active.id);
           if (i < 0) return;
           const j = i + dir;
-          if (j < 0 || j >= layers.length) return;
-          [layers[i], layers[j]] = [layers[j], layers[i]];
+          if (j < 0 || j >= toolLayers.length) return;
+          [toolLayers[i], toolLayers[j]] = [toolLayers[j], toolLayers[i]];
           refreshBakeLayerList();
           render();
         }
@@ -1311,22 +1334,89 @@
           return cell.layers;
         }
 
+        function pickFallbackCellLayerId(list) {
+          if (!Array.isArray(list) || !list.length) return null;
+          const last = list[list.length - 1];
+          return last ? last.id : null;
+        }
+
+        function pickFallbackToolLayerId(list) {
+          if (!Array.isArray(list) || !list.length) return null;
+          const last = list[list.length - 1];
+          return last ? last.id : null;
+        }
+
+        function ensureCellCurrent(cell) {
+          const list = ensureCellLayerArray(cell);
+          if (!list.length) {
+            cell.cellCurrentId = null;
+            return null;
+          }
+          if (cell.cellCurrentId) {
+            const hit = list.find((l) => l.id === cell.cellCurrentId);
+            if (hit) return hit;
+          }
+          const fallbackId = pickFallbackCellLayerId(list);
+          cell.cellCurrentId = fallbackId;
+          if (!fallbackId) return null;
+          return list.find((l) => l.id === fallbackId) || null;
+        }
+
+        function ensureToolCurrent() {
+          if (toolCurrentId) {
+            const hit = toolLayers.find((l) => l.id === toolCurrentId);
+            if (hit) return hit;
+          }
+          const fallbackId = pickFallbackToolLayerId(toolLayers);
+          toolCurrentId = fallbackId;
+          if (!fallbackId) return null;
+          return toolLayers.find((l) => l.id === fallbackId) || null;
+        }
+
+        function fallbackFromCellScope() {
+          const data = getCurrentCellData();
+          if (data) {
+            const ensured = ensureCellCurrent(data.cell);
+            if (ensured) {
+              setGlobalToCell(ensured.id);
+              return ensured;
+            }
+          }
+          const tool = ensureToolCurrent();
+          if (tool) {
+            setGlobalToTool(tool.id);
+            return tool;
+          }
+          setGlobalToCell(null);
+          return null;
+        }
+
+        function fallbackFromToolScope() {
+          const tool = ensureToolCurrent();
+          if (tool) {
+            setGlobalToTool(tool.id);
+            return tool;
+          }
+          const data = getCurrentCellData();
+          if (data) {
+            const ensured = ensureCellCurrent(data.cell);
+            if (ensured) {
+              setGlobalToCell(ensured.id);
+              return ensured;
+            }
+          }
+          setGlobalToCell(null);
+          return null;
+        }
+
         function activeCellLayer() {
           const data = getCurrentCellData();
           if (!data) return null;
-          const { cell } = data;
-          const list = ensureCellLayerArray(cell);
-          if (!list.length) return null;
-          if (cell.activeLayerId) {
-            const hit = list.find((l) => l.id === cell.activeLayerId);
-            if (hit) return hit;
+          const layer = ensureCellCurrent(data.cell);
+          if (layer && globalCurrent.scope === LAYER_SCOPE.CELL) {
+            setGlobalToCell(layer.id);
           }
-          const fallback = list[list.length - 1];
-          cell.activeLayerId = fallback ? fallback.id : null;
-          if (fallback && currentLayerRef.scope === LAYER_SCOPE.CELL) {
-            currentLayerRef.id = fallback.id;
-          }
-          return fallback || null;
+          return layer;
         }
 
         function addCellLayer(type) {
@@ -1341,7 +1431,7 @@
             cellIndex: index,
           });
           list.push(layer);
-          cell.activeLayerId = layer.id;
+          cell.cellCurrentId = layer.id;
           setCurrentLayer(layer);
           markCellDirtyByIndex(index);
           refreshCellLayerList();
@@ -1359,20 +1449,16 @@
             clearActiveCellLayer();
             return;
           }
-          const id = cell.activeLayerId;
+          const id = cell.cellCurrentId;
           const next = list.filter((l) => l.id !== id);
           if (next.length === list.length) return;
           cell.layers = next;
-          cell.activeLayerId = next.length ? next[next.length - 1].id : null;
-          if (
-            currentLayerRef.scope === LAYER_SCOPE.CELL &&
-            currentLayerRef.id === id
-          ) {
-            const nextLayer = activeCellLayer();
-            if (nextLayer) {
-              setCurrentLayer(nextLayer);
+          cell.cellCurrentId = next.length ? next[next.length - 1].id : null;
+          if (globalCurrent.scope === LAYER_SCOPE.CELL && globalCurrent.id === id) {
+            if (cell.cellCurrentId) {
+              setGlobalToCell(cell.cellCurrentId);
             } else {
-              setCurrentLayer(null);
+              fallbackFromCellScope();
             }
           }
           markCellDirtyByIndex(index);
@@ -1401,7 +1487,7 @@
           const { cell, index } = data;
           const list = ensureCellLayerArray(cell);
           if (!list.length) return;
-          const id = cell.activeLayerId;
+          const id = cell.cellCurrentId;
           const i = list.findIndex((l) => l.id === id);
           if (i < 0) return;
           const j = i + dir;
@@ -1933,9 +2019,9 @@
               cellIndex: index,
             });
             list.unshift(target);
-            if (!cell.activeLayerId) cell.activeLayerId = target.id;
+            if (!cell.cellCurrentId) cell.cellCurrentId = target.id;
           }
-          cell.activeLayerId = target.id;
+          cell.cellCurrentId = target.id;
           if (hasCurrentCell() && cellIndexFromCoords(currentCell) === index) {
             setCurrentLayer(target);
           }
@@ -1977,9 +2063,9 @@
                   cellIndex: idx,
                 });
                 list.unshift(target);
-                if (!cell.activeLayerId) cell.activeLayerId = target.id;
+                if (!cell.cellCurrentId) cell.cellCurrentId = target.id;
               }
-              cell.activeLayerId = target.id;
+              cell.cellCurrentId = target.id;
               if (hasCurrentCell() && cellIndexFromCoords(currentCell) === idx) {
                 setCurrentLayer(target);
               }
@@ -2056,7 +2142,7 @@
           // 可視レイヤーを順に合成（非破壊・常時）
           const bilinear = $("#bilinear").checked;
           const showToolLayers = isBakeTool();
-          layers.forEach((L) => {
+          toolLayers.forEach((L) => {
             if (!showToolLayers || !L.visible) return;
             const { blend, opacity } = normalizeLayerCompositeProps(L);
             baseCtx.save();
@@ -2439,37 +2525,40 @@
         let drawing = false;
         let lastPoint = null;
         function activeBakeLayer() {
-          return layers.find((l) => l.id === activeLayerId) || null;
+          const layer = ensureToolCurrent();
+          if (layer && globalCurrent.scope === LAYER_SCOPE.TOOL) {
+            setGlobalToTool(layer.id);
+          }
+          return layer;
         }
         function activeLayer() {
           const tool = getActiveTool();
           if (isBakeTool(tool)) {
             const bake = activeBakeLayer();
             if (bake) {
-              setCurrentLayer(bake);
+              setGlobalToTool(bake.id);
               return bake;
             }
-          }
-          if (isCellAffineTool(tool)) {
+          } else if (isCellAffineTool(tool)) {
             const cell = activeCellLayer();
             if (cell) {
-              setCurrentLayer(cell);
+              setGlobalToCell(cell.id);
               return cell;
             }
           }
-          const stored = resolveLayer(currentLayerRef.scope, currentLayerRef.id);
+          const stored = resolveGlobal();
           if (stored) return stored;
           const cell = activeCellLayer();
           if (cell) {
-            setCurrentLayer(cell);
+            setGlobalToCell(cell.id);
             return cell;
           }
           const bake = activeBakeLayer();
           if (bake) {
-            setCurrentLayer(bake);
+            setGlobalToTool(bake.id);
             return bake;
           }
-          setCurrentLayer(null);
+          setGlobalToCell(null);
           return null;
         }
 
@@ -2818,7 +2907,7 @@
           dst.drawImage(source, 0, 0);
           dst.restore();
           list.push(bakedLayer);
-          cell.activeLayerId = bakedLayer.id;
+          cell.cellCurrentId = bakedLayer.id;
           setCurrentLayer(bakedLayer);
           markCellDirtyByIndex(index);
           refreshCellLayerList();
@@ -2828,8 +2917,19 @@
         // [ADD] 焼き付け後に当該レイヤーを削除（破壊）
         function bakeLayerToCellAndRemove(L) {
           bakeLayerToCellNonDestructive(L);
-          layers = layers.filter((x) => x.id !== L.id);
-          activeLayerId = layers.length ? layers[layers.length - 1].id : null;
+          const removedId = L.id;
+          toolLayers = toolLayers.filter((x) => x.id !== removedId);
+          const next = ensureToolCurrent();
+          if (
+            globalCurrent.scope === LAYER_SCOPE.TOOL &&
+            globalCurrent.id === removedId
+          ) {
+            if (next) {
+              setGlobalToTool(next.id);
+            } else {
+              fallbackFromToolScope();
+            }
+          }
           refreshBakeLayerList();
           refreshPanels();
         }
@@ -2849,7 +2949,7 @@
           render();
         });
         $("#bakeAllVisible").addEventListener("click", () => {
-          layers.forEach((L) => {
+          toolLayers.forEach((L) => {
             if (L.visible) bakeLayerToCellNonDestructive(L);
           });
           render();
@@ -2869,16 +2969,19 @@
         function refreshBakeLayerList() {
           if (!bakePanel.list) return;
           bakePanel.list.innerHTML = "";
-          layers.forEach((L) => {
+          toolLayers.forEach((L) => {
             const row = document.createElement("div");
             row.className = "item";
             const { blend, opacity } = normalizeLayerCompositeProps(L);
             const radio = document.createElement("input");
             radio.type = "radio";
             radio.name = "bakeLayerSel";
-            radio.checked = L.id === activeLayerId;
+            radio.checked =
+              globalCurrent.scope === LAYER_SCOPE.TOOL &&
+              globalCurrent.id === L.id;
             radio.addEventListener("change", () => {
-              setCurrentLayer(L);
+              toolCurrentId = L.id;
+              setGlobalToTool(L.id);
               refreshPanels();
               render();
             });
@@ -2984,10 +3087,12 @@
             const radio = document.createElement("input");
             radio.type = "radio";
             radio.name = "cellLayerSel";
-            radio.checked = L.id === cell.activeLayerId;
+            radio.checked =
+              globalCurrent.scope === LAYER_SCOPE.CELL &&
+              globalCurrent.id === L.id;
             radio.addEventListener("change", () => {
-              cell.activeLayerId = L.id;
-              setCurrentLayer(L);
+              cell.cellCurrentId = L.id;
+              setGlobalToCell(L.id);
               refreshPanels();
               render();
             });
@@ -3282,8 +3387,11 @@
           scale = clamp(scale, ZOOM_MIN, ZOOM_MAX);
           mapScale = scale;
 
-          layers = [];
-          activeLayerId = null;
+          toolLayers = [];
+          toolCurrentId = null;
+          if (globalCurrent.scope === LAYER_SCOPE.TOOL) {
+            fallbackFromToolScope();
+          }
           refreshBakeLayerList();
           refreshPanels();
 
@@ -3357,16 +3465,6 @@
           toolSelect.addEventListener("change", () => {
             const tool = getActiveTool();
             updateToolPanels();
-            if (isBakeTool(tool)) {
-              const bake = activeBakeLayer();
-              if (bake) setCurrentLayer(bake);
-            } else if (isCellAffineTool(tool)) {
-              const cellL = activeCellLayer();
-              if (cellL) setCurrentLayer(cellL);
-            } else if (currentLayerRef.scope === LAYER_SCOPE.BAKE) {
-              const cellL = activeCellLayer();
-              if (cellL) setCurrentLayer(cellL);
-            }
             if (!isAffineInteractionTool(tool) && gizmoActive) {
               gizmoActive = false;
               gizmoMode = null;
