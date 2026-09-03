@@ -251,21 +251,33 @@ AI生成段階で完璧なpixel artである必要はない。**DQ1Editorで縮�
 
 ---
 
-## 11. 今回の実施範囲
+## 11. 初回実施結果
 
-この方針文書作成後、半自動パイプラインの初回実施として:
+`batch-001` は実施済み。
 
-- `assets/monsters/generated/batch-001/`
-- 上記8体の生成PNG
-- `assets/monsters/manifest.json`
+格納先:
 
-を作る。
+```text
+assets/monsters/generated/batch-001/
+```
 
-この段階では:
+格納済み:
 
-- `approved/` への昇格
-- 自動ドット化
+- `moss_blob.png`
+- `ember_moth.png`
+- `thorn_pod.png`
+- `cave_gnawer.png`
+- `rust_squire.png`
+- `bone_crow.png`
+- `mud_lizard.png`
+- `crystal_imp.png`
+
+合わせて `assets/monsters/manifest.json` を作成し、8体を `status: generated` として登録済み。
+
+初回バッチは半自動パイプラインの疎通確認を優先した48×48透明PNGのプロトタイプであり、`approved` 素材ではない。DQ1Editor image modeで目視・修正し、採用判断後に昇格する。
+
+現段階では次は行わない。
+
+- `approved/` への自動昇格
 - editorからの自動commit
 - 外部AI API組込み
-
-は行わない。
