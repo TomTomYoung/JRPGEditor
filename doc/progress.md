@@ -5,374 +5,275 @@
 
 ## 1. 現在地
 
-現行 `master` の確認時点 HEAD は次です。
+確認時点の `master` HEAD:
 
-- `96a7c2ad1fd9c68f0e3f69b169cef1316cf42134`
-- `Merge pull request #30 from TomTomYoung/codex-s1zsri`
-- PR #30: `Image editor: asset browser, quantization/palette, selection/transform, layer transfer, and add static checks`
+- `d6fd9256d1ceaeec3d70c176deff73d6cf219b0f`
+- PR #31 merge
+- `Add unified map v2 + image-mode features and minimal Node static tests`
 
-プロジェクトは現在も2系統です。
+現在のDQ1Editorは大きく3層に分かれています。
 
-- `index.html`: DQ1風マップの論理データ編集
-- `editor.html`: セル／画像レイヤー／画像素材編集
+1. `index.html`
+   - DQ1風マップの gameplay / logical data 編集
+2. `editor.html`
+   - map / cell visual layer 編集
+   - image asset / pixel editing
+3. `src/unified-map.mjs`
+   - gameplay と visual を将来統合するための UI 非依存 v2 data model / migration / validation 基盤
 
-2026-09-03 の作業で `editor.html` の画像編集機能が大きく進み、単なる補助画像エディタではなく、**素材取込 → ドット化 → 手修正 → セル／ツールレイヤーへ転送**まで通る状態になりました。
-
-一方、プロジェクト全体の最大課題は次の2点です。
-
-1. `editor.html` の map/cell JSON がレイヤー構造を保存せず、合成済み PNG へ flatten している
-2. `index.html` のゲームロジックモデルと `editor.html` の visual layer モデルが未統合
-
----
-
-## 2. 実装済みの主な進捗
-
-### 2.1 表示・編集基盤
-
-PR #1〜#2:
-
-- 背景色
-- マップグリッド
-- セル内部グリッド
-
-### 2.2 非破壊フィルタ
-
-PR #3〜#7:
-
-- grayscale
-- binarize
-- erosion
-- dilation
-- gaussian
-- 順序付き filter stack
-- filter cache
-
-### 2.3 アフィン変形
-
-PR #8、#13、#14 など:
-
-- translation
-- scale
-- rotation
-- shear X/Y
-- mirror X/Y
-- center pivot
-- affine gizmo
-- ギズモ操作時のセル誤選択防止
-
-### 2.4 map / cell 編集モード
-
-PR #9〜#12:
-
-- map mode
-- cell mode
-- zoom +/-
-- zoom slider
-- current cell の単独拡大表示
-- selecting cell / current cell の分離
-
-### 2.5 レイヤー合成
-
-PR #15〜#16:
-
-- blend mode
-- opacity
-- bake時のalpha反映切替
-
-### 2.6 map / cell I/O
-
-PR #17:
-
-- map image import/export
-- cell image import/export
-- map JSON import/export
-- cell JSON import/export
-
-ただし **JSONは現行実装では非破壊レイヤー構造を保存していません**。詳細は後述。
-
-### 2.7 CELL layer stack
-
-PR #18:
-
-- セルごとの `layers[]`
-- `cellCurrentId`
-- raster / grid / text
-- add / remove / reorder / clear
-- map合成への参加
-
-### 2.8 TOOL layer / bake
-
-PR #18〜#20:
-
-- raster / grid / text tool layer
-- current cell追従
-- non-destructive bake
-- bake後のsource削除
-- visible tool layers一括bake
-- bake tool非選択時の通常表示除外
-
-### 2.9 current layer 統一
-
-PR #23、#25、#26:
-
-- cell current: `cellCurrentId`
-- tool current: `toolCurrentId`
-- global current: `{ scope, id }`
-- scope間 fallback / synchronization
-
-### 2.10 tool layer UI
-
-PR #27〜#28:
-
-- `ツールレイヤーを編集`
-- bake layer panel の展開制御
-
-`toolLayerEditButton` の重複IDはその後解消済みです。
+画像編集機能はかなり揃いました。現在の主要課題は **live editor state の非破壊 serialization** と、その後の gameplay / visual 統合です。
 
 ---
 
-## 3. 画像編集モードの進捗
+## 2. 既存 visual editor の到達点
 
-### 3.1 PR #29: 初期画像編集モード
+`editor.html` には以下が実装済みです。
 
-PR #29 で `image` mode を追加。
+### map / cell editing
 
-実装:
+- map mode / cell mode
+- cell resolution / map size / zoom
+- selecting cell / current cell 分離
+- CELL layer stack
+- TOOL layer stack
+- raster / grid / text layer
+- unified current layer routing
+- opacity / blend mode / visibility
+- affine transform / gizmo
+- non-destructive filter stack
+- bake workflow
+- map / cell image import/export
 
-- PNG / JPEG / WebP 読込
-- D&D
-- 元画像 preview
-- width / height
-- aspect ratio lock
-- nearest / bilinear
-- simple quantization
-- alpha保持
-- Floyd–Steinberg dithering
-- pixel grid / zoom
-- pen / eraser / picker / fill / line / rect
-- palette表示
-- Undo / Redo
-- PNG export
-- version付き image JSON import/export
+### image mode
 
-PR #29 後、`1df286a8f324f62cf375c4dc0489056223388f5a` で以下を追加修正済み。
+PR #29〜#31 で以下まで実装済みです。
 
-- fill後のpalette更新
-- line / rect の mouseup 終点処理
-- 左クリック限定
-- 同一ファイル再選択
-- aspect ratio双方向同期
-- zoom安全上限
-- image JSON入力検証と設定復元
-
-### 3.2 PR #30: 画像モード実用化
-
-PR #30 で、前回ロードマップの P1〜P4 相当がほぼ一括実装されました。
-
-#### 素材ブラウザ
-
-- `webkitdirectory` によるフォルダ選択
-- PNG / JPEG / WebP 抽出
-- サムネイル一覧
-- 最大500素材
-- 複数画像D&D
-- サムネイルクリック読込
-- object URL の明示解放
-
-#### 量子化 / palette
-
+- PNG / JPEG / WebP load
+- single file / multi-file D&D
+- `webkitdirectory` asset folder
+- thumbnail asset browser
+- nearest / bilinear resampling
 - simple quantization
 - median cut
 - custom palette nearest mapping
-- custom palette追加 / 編集 / 削除
-- 現在画像からpalette抽出
-- quantization方式とcustom paletteのimage JSON round-trip
+- Floyd–Steinberg dithering
+- alpha handling
+- pen / eraser / picker / fill / line / rect
+- rectangular selection
+- selection move
+- internal copy / paste
+- flip horizontal / vertical
+- rotate ±90°
+- exact RGB replace
+- matching color to transparent
+- Undo / Redo
+- PNG export
+- image JSON round-trip
+- image -> current CELL raster layer
+- image -> TOOL raster layer
 
-#### selection / clipboard / transform
-
-- 矩形選択
-- 選択範囲移動
-- 内部clipboard copy / paste
-- selection cancel
-- horizontal flip
-- vertical flip
-- clockwise 90° rotation
-- counter-clockwise 90° rotation
-
-#### image → layer transfer
-
-- image work → current cell の新規 raster layer
-- image work → current cell 位置の新規 raster tool layer
-- nearest neighborで `n×n` へ変換
-- 転送先を current layer に設定
-- image work 自体は非破壊で保持
+画像編集の基本機能追加は一旦完了扱いとします。
 
 ---
 
-## 4. テスト状況
+## 3. PR #31: unified map v2 foundation
 
-### 4.1 静的チェック
+PR #31 で `src/unified-map.mjs` と `doc/unified-editor-design.md` が追加されました。
 
-PR #30 で `test/p0-static-check.mjs` が追加されました。
+### unified format
 
-Node.js標準機能だけで以下を確認します。
+- `format: "dq1editor-map"`
+- `version: 2`
+- `metadata`
+- `size`
+- `gameplay`
+- `cells[]` gameplay cells
+- `visual`
+- `visual.cells[]`
 
-- `index.html` の inline JavaScript syntax
-- `editor.html` の inline JavaScript syntax
+### 実装済み関数
+
+- `validateUnifiedMap`
+- `assertUnifiedMap`
+- `serializeUnifiedMap`
+- `parseUnifiedMap`
+- `migrateGameplayMap`
+- `migrateVisualMap`
+- `mergeLegacyMaps`
+
+### migration
+
+- legacy gameplay JSON -> unified v2
+- legacy `editor.html` visual map JSON v1 -> unified v2
+- gameplay / visual legacy JSON の size 一致時 merge
+
+### tests
+
+`test/unified-map.test.mjs` に Node built-in test runner を使ったテストを追加。
+
+- validation
+- gameplay migration
+- visual migration
+- legacy merge
+- JSON round-trip
+
+`test/p0-static-check.mjs` では引き続き以下を確認します。
+
+- inline JavaScript syntax
 - duplicate HTML id
-- 画像モードの主要control ID存在
+- required controls
 
-PR #30 ではこのチェックが成功しています。
-
-### 4.2 実ブラウザテスト
-
-依然として弱いです。
-
-Codex環境では Chromium / Chrome / Firefox / Playwright が利用できず、Playwright導入も npm registry 403 により実行できませんでした。
-
-そのため以下は実ブラウザE2Eとしては未保証です。
-
-- PNG / JPEG / WebP 実読込
-- folder chooser
-- multi-file D&D
-- simple / median cut / custom palette の表示上の挙動
-- selection / move / copy / paste
-- flip / rotate
-- image → cell/tool transfer
-- Undo / Redo の長い操作列
-- map / cell / image モード往復
-- bake / affine / filter のUI回帰
-
-**Codexに同じPlaywright導入失敗を毎回繰り返させるのは優先しません。** 実ブラウザ確認ができない環境では静的チェックを維持し、ユーザー側で発見された再現可能な不具合を優先して修正します。
+PR #31 ではこれらが成功しています。
 
 ---
 
-## 5. 現在の重要な技術課題
+## 4. 重要: unified v2 と editor serialization はまだ接続されていない
 
-### 5.1 map JSON が layer stack を保存していない
+PR #31 により unified format の**純粋データ層**はできましたが、`editor.html` の既存 map / cell JSON I/O はまだ旧方式です。
 
-現行 `editor.html` の map JSON export は、各cellを `cell.canvas.toDataURL("image/png")` に変換して `cells[]` に保存しています。
+### 現行 map JSON export
 
-したがって保存時に次が失われます。
+現行コードは概ね次です。
 
-- layer type
-- layer順序
-- layer name
-- visibility
+```js
+{
+  version: 1,
+  n,
+  cols,
+  rows,
+  backgroundColor,
+  showGrid,
+  showCellGrid,
+  cells: mapCells.map(cell => cell.canvas.toDataURL("image/png"))
+}
+```
+
+各 cell の composite canvas を PNG 化して保存するため、保存時に layer stack は flatten されます。
+
+### 現行 cell JSON export
+
+同様に cell 単体も:
+
+```js
+{
+  version: 1,
+  n,
+  cx,
+  cy,
+  data: mapCells[index].canvas.toDataURL("image/png")
+}
+```
+
+であり、editable layer structure は保存されません。
+
+### 現時点で失われる情報
+
+- layer id
+- type
+- order
+- name
+- visible
 - opacity
 - blendMode
 - affine
 - filter stack
-- text layer metadata
+- text metadata
 - `cellCurrentId`
+- raster/grid layer の個別内容
 
-現在のリポジトリにはブラウザテストスイート、CI設定、package 構成はなく、単一HTMLをブラウザで動かす開発形態です。
-P0確認で、Node.js 標準機能だけを使う最小限の静的回帰チェックを追加しました。
-
-これは現在の最重要実装課題です。
-
-### 4.1 2026-09-03 P0 回帰確認
-
-依存パッケージを追加しない静的回帰チェック `test/p0-static-check.mjs` を追加し、
-`index.html` と `editor.html` の全インライン JavaScript の構文、および HTML の重複 ID がないことを確認しました。
-
-Chromium / Chrome / Firefox および Playwright が環境に存在せず、Playwright の一時導入も npm registry の
-403 応答により失敗したため、実ブラウザでの P0 操作確認は実施できていません。したがって、画像形式別読込、
-D&D、各量子化設定、描画ツール、Undo / Redo、PNG / JSON I/O、モード往復、および map / cell の操作回帰は未確認です。
-コードの静的確認では、今回修正を必要とする明確な実装不具合は見つかりませんでした。
-
-### 4.2 画像編集結果のレイヤー連携
-
-画像編集モードに「現在セルへ送る」と「ツールレイヤーへ送る」を追加しました。どちらも元の画像編集データを
-変更せず、現在のドット編集結果をセル解像度へ nearest neighbor で変換した新規ラスタレイヤーを作成します。
-セル転送では current cell のレイヤースタックへ追加し、ツール転送では current cell の位置に raster tool layer を
-追加します。作成されたレイヤーはそれぞれ current layer になります。
-
-### 4.3 ドット編集の選択／コピー／変形
-
-矩形選択、選択範囲のドラッグ移動、選択解除、および内部クリップボードへのコピー／貼り付けを追加しました。
-さらに、選択範囲または画像全体へ左右反転、上下反転、時計回り／反時計回り90度回転を適用できます。
-画像全体の90度回転時は出力キャンバスの幅と高さを入れ替えます。画像を変更する貼り付け、移動、変形は
-既存の Undo / Redo 履歴へ記録されます。
-
-完全一致するRGBを対象にした色置換と透過色指定も追加しました。選択範囲がある場合はその範囲内だけに適用し、
-未選択時は画像全体へ適用します。通常の色置換では既存alphaを維持し、透過色指定では一致ピクセルを透明化します。
-変更があった操作だけを Undo / Redo 履歴へ記録します。
-
-### 4.4 量子化とカスタムパレット
-
-従来の単純量子化を残したまま、色頻度を考慮して分割する median cut と、指定パレットへの nearest color mapping を
-選択できるようにしました。カスタムパレットは現在画像から最大256色を抽出でき、色の追加、選択、編集、削除に
-対応します。alpha保持とFloyd–Steinberg ditheringは各量子化方式で利用でき、選択方式とカスタムパレットは画像JSONで
-round-tripします。
-
-### 4.5 素材ブラウザ／フォルダ入力
-
-`webkitdirectory` を利用した素材フォルダ選択と、PNG / JPEG / WebPだけを抽出するサムネイル一覧を追加しました。
-サムネイルのクリックで画像編集元へ読み込めます。複数画像のD&Dでも一覧へまとめて追加し、先頭画像を編集元として
-読み込みます。素材一覧は単一画像の編集stateから分離し、明示的に一覧をクリアした際は生成したobject URLも解放します。
-ブラウザ内の一時一覧のみで、サーバ側フォルダ監視やAI API呼び出しは行いません。
-
-### 4.6 gameplay / visual 統合設計
-
-`doc/unified-editor-design.md` に、共通データモデル、map/cell座標対応、`tile_id`とvisual cellの分離、
-serialization versioning、旧形式のmigration、段階的なUI統合方針を定義しました。現段階では設計だけを追加し、
-`index.html`と`editor.html`の実装は統合していません。最初の実装単位をUI変更ではなく、version 2 serializer / validator、
-migration関数、fixture testとして切り出しました。
-
-### 4.7 version 2 serializer / migration基盤
-
-`src/unified-map.mjs`に、統合形式のvalidator、assertion、JSON serializer / parserを追加しました。座標の欠落・重複・
-範囲外、size、version、画像encoding、layer typeを検証します。また、旧gameplay mapと旧visual mapを入力objectを
-変更せずにversion 2へ移行し、sizeが一致する2形式を結合できます。旧visual mapは保存済みのbaked PNGだけを移行し、
-存在しないlayer情報は生成しません。
-
-小さな旧形式fixtureとNode.js標準test runnerによるテストを追加し、migration、結合、JSON round-trip、size不一致、
-重複座標、未知versionの拒否を確認しました。このmoduleはまだ`index.html` / `editor.html`のUIへ接続していません。
-
-## 5. 現在確認できる技術的な注意点
-
-### 5.1 `toolLayerEditButton` の重複 ID（解消済み）
-
-現行実装では `id="toolLayerEditButton"` は1箇所だけであり、重複は解消済みです。
-静的回帰チェックでも、`editor.html` と `index.html` の全 ID が一意であることを検証します。
-
-ユーザー操作または再現可能なテストで見つかった問題だけを直す。
-
-### P3: `index.html` + `editor.html` 統合設計
-
-まず設計文書のみ。
-
-- common map schema
-- gameplay / visual の境界
-- cell座標対応
-- tile_id と visual layer の関係
-- serialization versioning
-- migration
-- workspace state
-
-### P4: 実装統合
-
-P3の設計合意後に行う。
+したがって、**`src/unified-map.mjs` の存在だけでは editor の非破壊保存問題は解決していません。**
 
 ---
 
-## 8. 進捗要約
+## 5. unified v2 の現在の限界
 
-画像編集側はかなり進みました。
+`src/unified-map.mjs` は統合形式の骨格として有効ですが、まだ runtime editor adapter ではありません。
 
-現在は、
+現在未実装:
 
-1. open PR #19/#21/#22/#24 の整理・close
-2. 実ブラウザ環境で画像編集および map / cell 操作の P0 回帰確認
-3. `editor.html` の JSON round-trip を実データで確認
-4. filter / affine / opacity / blend mode / bake の保存復元テスト
-5. `index.html` と `editor.html` の統合方針決定
-6. 最低限のブラウザ自動テスト導入
-7. `editor.html` のモジュール分割
+- `editor.html` live state -> serializable visual layer model
+- serializable visual layer model -> `editor.html` live state
+- raster/grid/text 各 layer の完全 round-trip
+- affine/filter/opacity/blend/text の round-trip
+- cell current layer の復元
+- imported layer id の collision handling
+- `index.html` live state adapter
+- unified v2 をUIから import/exportする導線
+- read-only unified preview
 
-まで実装済みです。
+また validator は format / coordinates / raster content 等の基礎検証が中心で、layer の全編集属性を厳密に検証する段階にはまだ到達していません。
 
-したがって次に機能を増やすより、**非破壊編集データを正しく保存・復元できるようにすること**が重要です。
+---
 
-その後、`index.html` の gameplay model と `editor.html` の visual model を統一していく段階です。
+## 6. テスト状況
+
+### 自動で確認済み
+
+- Node static check
+- duplicate ID check
+- unified v2 migration unit tests
+- unified v2 JSON semantic round-trip
+
+### 未確認 / 弱い
+
+ブラウザ自動化環境がないため、実UI E2Eは依然弱いです。
+
+- image D&D
+- folder chooser
+- pixel tools の長い操作列
+- image -> CELL / TOOL transfer
+- affine / filter / bake UI 回帰
+- map / cell JSON live round-trip
+- unified format UI integration
+
+Playwright導入が環境要因で失敗する場合、同じ導入試行を繰り返すより純粋関数のNode testsを増やす方を優先します。
+
+---
+
+## 7. open PR
+
+旧PRとして以下が残っています。
+
+- #19 `Improve layer scope routing and serialization fidelity`
+- #21
+- #22
+- #24
+
+#21/#22/#24 は既に master に取り込まれた機能と重複する旧ブランチの可能性が高いです。
+
+#19 は serialization 関連のアイデアを含むため参照価値はありますが、現在の master から大きく乖離しています。**そのまま merge せず、必要な考え方だけを現行コードへ移植する対象**とします。
+
+---
+
+## 8. 現在の優先順位
+
+1. **editor live visual state の非破壊 serialization / deserialization**
+2. raster / grid / text + affine / filter / opacity / blend / text の round-trip tests
+3. legacy visual JSON v1 backward compatibility
+4. visual serializer と `src/unified-map.mjs` の adapter 接続
+5. `index.html` gameplay state adapter
+6. read-only unified preview
+7. unified import/export UI
+8. 最後に入口 / UI 統合
+
+`index.html` と `editor.html` の全面マージはまだ行いません。
+
+---
+
+## 9. 現在の評価
+
+画像素材制作機能は実用域に近づいています。またPR #31で gameplay / visual 統合のデータ設計も始まりました。
+
+ただし現在は、
+
+```text
+editor runtime layer state
+        ↓  未接続
+non-destructive visual serialization
+        ↓
+unified map v2
+```
+
+の中央部分が欠けています。
+
+次の実装では新しい画像機能を増やすより、この保存・復元経路を完成させることが最優先です。
