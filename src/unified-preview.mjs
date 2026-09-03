@@ -1,6 +1,9 @@
 import { mergeLegacyMaps, parseUnifiedMap, serializeUnifiedMap } from "./unified-map.mjs";
 import { createUnifiedPreviewModel } from "./unified-preview-model.mjs";
 import { createCellSelectionChannel } from "./cell-selection-channel.mjs";
+import { consumeUnifiedPreviewHandoff } from "./unified-export-browser.mjs";
+import { analyzeUnifiedImport } from "./unified-import-preview.mjs";
+import { createUnifiedImportPlan } from "./unified-import-plan.mjs";
 
 const $ = selector => document.querySelector(selector);
 let selectedCoordinate = null;
@@ -75,6 +78,42 @@ function parseBox(selector, label) {
   return JSON.parse(text);
 }
 
+function renderImportAnalysis(text) {
+  const analysis = analyzeUnifiedImport(text);
+  const size = analysis.size ? `${analysis.size.width}×${analysis.size.height}` : "不明";
+  const lines = [
+    `形式: ${analysis.kind}`,
+    `format: ${analysis.format}`,
+    `version: ${analysis.version ?? "なし"}`,
+    `size: ${size}`,
+    `取込可能: ${analysis.canImport ? "はい" : "いいえ"}`,
+    ...analysis.changes.map(item => `変更: ${item}`),
+    ...analysis.warnings.map(item => `警告: ${item}`),
+    ...analysis.errors.map(item => `エラー: ${item}`),
+  ];
+  $("#importAnalysis").textContent = lines.join("\n");
+  setStatus(analysis.canImport ? "取込前チェックが完了しました。データはまだ適用されていません。" : "取込前チェックで問題が見つかりました。", !analysis.canImport);
+  return analysis;
+}
+
+$("#analyzeImport").addEventListener("click", () => renderImportAnalysis($("#unifiedJson").value));
+
+$("#buildImportPlan").addEventListener("click", () => {
+  const plan = createUnifiedImportPlan($("#unifiedJson").value, {
+    target: $("#importTarget").value,
+    currentSize: { width: Number($("#importCurrentWidth").value), height: Number($("#importCurrentHeight").value) },
+  });
+  $("#importPlan").textContent = [
+    `取込先: ${plan.target}`,
+    `適用可能: ${plan.applicable ? "はい" : "いいえ"}`,
+    ...plan.operations.map(operation => `操作: ${JSON.stringify(operation)}`),
+    ...plan.preserved.map(path => `保持: ${path}`),
+    ...plan.warnings.map(message => `警告: ${message}`),
+    ...plan.rejectedReasons.map(message => `拒否: ${message}`),
+  ].join("\n");
+  setStatus(plan.applicable ? "適用計画を作成しました。stateは変更されていません。" : "適用できない計画です。", !plan.applicable);
+});
+
 $("#renderUnified").addEventListener("click", () => {
   try {
     renderMap(parseUnifiedMap($("#unifiedJson").value));
@@ -101,4 +140,12 @@ for (const [inputSelector, boxSelector] of [["#gameplayFile", "#gameplayJson"], 
     event.target.value = "";
     setStatus(`${file.name}を読み込みました。`);
   });
+}
+
+const handedOffJson = consumeUnifiedPreviewHandoff();
+if (handedOffJson) {
+  $("#unifiedJson").value = handedOffJson;
+  renderImportAnalysis(handedOffJson);
+  try { renderMap(parseUnifiedMap(handedOffJson)); }
+  catch (error) { setStatus(error.message, true); }
 }

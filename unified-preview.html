@@ -15,6 +15,8 @@
       button { padding: 7px 12px; border: 1px solid #3b82f6; border-radius: 7px; background: #1d4ed8; color: white; cursor: pointer; }
       #previewStatus { color: #93c5fd; }
       #previewStatus.error { color: #fca5a5; }
+      #importAnalysis { white-space: pre-wrap; line-height: 1.5; }
+      #importPlan { white-space: pre-wrap; line-height: 1.5; }
       #previewGrid { display: grid; gap: 6px; overflow: auto; }
       .preview-cell { min-width: 96px; border: 2px solid #22c55e; border-radius: 7px; padding: 5px; background: #172033; }
       .preview-cell.blocked { border-color: #ef4444; }
@@ -30,9 +32,11 @@
     <div class="inputs">
       <section><h2>旧 gameplay JSON</h2><input id="gameplayFile" type="file" accept="application/json,.json" /><textarea id="gameplayJson" spellcheck="false"></textarea></section>
       <section><h2>旧 visual JSON</h2><input id="visualFile" type="file" accept="application/json,.json" /><textarea id="visualJson" spellcheck="false"></textarea><button id="mergeLegacy">旧形式を結合して表示</button></section>
-      <section><h2>version 2 統合JSON</h2><input id="unifiedFile" type="file" accept="application/json,.json" /><textarea id="unifiedJson" spellcheck="false"></textarea><button id="renderUnified">統合JSONを表示</button></section>
+      <section><h2>version 2／移行対象JSON</h2><input id="unifiedFile" type="file" accept="application/json,.json" /><textarea id="unifiedJson" spellcheck="false"></textarea><button id="analyzeImport">取込前チェック</button><button id="renderUnified">統合JSONを表示</button></section>
     </div>
     <p id="previewStatus">JSONを選択または貼り付けてください。</p>
+    <section><h2>取込前チェック</h2><div id="importAnalysis">未確認</div></section>
+    <section><h2>適用計画（読取専用）</h2><label>取込先 <select id="importTarget"><option value="gameplay">gameplay</option><option value="visual">visual</option></select></label> <label>現在幅 <input id="importCurrentWidth" type="number" min="1" value="2" /></label> <label>現在高さ <input id="importCurrentHeight" type="number" min="1" value="1" /></label> <button id="buildImportPlan">適用計画を作成</button><div id="importPlan">未作成</div></section>
     <section><h2 id="previewTitle">プレビュー</h2><p id="previewMeta"></p><div id="previewGrid"></div></section>
     <script type="module" src="./src/unified-preview.mjs"></script>
   </body>

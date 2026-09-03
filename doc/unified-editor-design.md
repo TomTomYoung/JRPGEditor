@@ -180,5 +180,12 @@ fixtureとadapter出力を使った読取専用の統合プレビューは`unifi
 プレビューと既存editor間でcurrent cellの座標だけを同期するmessage境界は`src/cell-selection-channel.mjs`へ実装済みです。
 編集stateへの書戻し、Undo履歴、current layer、選択中ツールは共有しません。
 
-次のPRではversion 2統合JSONのexport導線を各editorへ追加します。Importによるstate書戻しはまだ行わず、adapter出力の
-downloadとpreviewへの受渡しを先に検証します。
+version 2統合JSONのdownloadとpreviewへのone-shot受渡しは、両editorへ実装済みです。Importによるstate書戻しは
+まだ行いません。
+
+Version 2 importのformat、version、size、変更／欠落情報を適用前に表示するmigration previewは実装済みです。
+
+Import先をgameplayまたはvisualに限定し、対象field、保持field、拒否条件を生成する機械可読な適用計画は実装済みです。
+
+次のPRではまずgameplay側に限り、plan確認後の明示操作でversion 2からstateへ適用するadapterを追加します。
+Visual側のPNG decodeとlayer復元は非同期処理を伴うため、gameplay適用とは別PRにします。

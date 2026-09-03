@@ -341,6 +341,34 @@ DOM非依存の`createUnifiedPreviewModel`とunit testも追加し、座標順�
 Map data、layer、tool、Undo履歴は送信しません。protocol validation、peer間送信、自己message除外、close、fallbackは
 fake channelを用いたunit testで確認しました。
 
+### 4.11 version 2 export / preview受渡し
+
+`index.html`と`editor.html`へversion 2統合JSONの書出しボタンと「統合プレビューへ送る」ボタンを追加しました。
+Gameplay editorは`state.map`を、visual editorは現在のbaked cellとcell layerを既存adapterで変換します。
+
+DownloadはBlob URLを使用します。プレビュー受渡しはユーザーの明示操作時だけ同一originの`localStorage`へJSONを保存し、
+新しく開いた`unified-preview.html`が一度だけ取得して削除します。Popup block、storage quota、非PNG Canvas等のエラーは
+既存editor stateを変更せず表示します。Browser境界は依存注入可能なmoduleとして分離し、download、one-shot handoff、
+popup blockをunit testで確認しました。Importによるstate書戻しは未実装です。
+
+### 4.12 migration preview
+
+`src/unified-import-preview.mjs`と統合プレビューの「取込前チェック」を追加しました。入力を変更・適用せず、統合v2、
+旧gameplay、旧visual、未知形式を判定し、format、version、size、取込可否、migrationによる変更、欠落情報、validation
+errorを表示します。旧gameplayでは空visual cell、旧visualでは既定gameplay cellと復元不能なlayer stackを明示します。
+
+Unit testでは有効なv2、両旧形式の変更／情報損失、壊れたJSON、未知形式、未対応versionを確認しました。
+Editor stateへのimport書戻しや自動migration適用はまだ行いません。
+
+### 4.13 取込先別の適用計画
+
+`src/unified-import-plan.mjs`を追加し、gameplayまたはvisualの片側だけを対象とする機械可読な適用計画を生成します。
+Planには置換／decode操作、保持する反対側のデータとworkspace state、警告、拒否理由、検証済みmapを含めます。
+現在sizeとの不一致、旧gameplayからvisualへの適用、旧visualからgameplayへの適用、不正target / size / JSONを拒否します。
+
+`unified-preview.html`にも取込先と現在sizeを指定する読取専用plan表示を追加しました。Unit testでgameplay / visualの
+分離、保持field、PNG decode指定、cross-domain拒否、automatic resize拒否を確認しています。Stateへの適用は未実装です。
+
 ## 5. 現在確認できる技術的な注意点
 
 ### 5.1 `toolLayerEditButton` の重複 ID（解消済み）

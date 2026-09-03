@@ -577,6 +577,10 @@
           <button id="mapJsonExport" type="button">マップJSON書き出し</button>
           <button id="mapJsonImport" type="button">マップJSON読込</button>
         </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
+          <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
+        </div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -723,6 +727,8 @@
         const mapJsonExportBtn = $("#mapJsonExport");
         const mapJsonImportBtn = $("#mapJsonImport");
         const mapJsonBox = $("#mapJsonBox");
+        const visualUnifiedJsonExportBtn = $("#visualUnifiedJsonExport");
+        const visualUnifiedPreviewBtn = $("#visualUnifiedPreview");
         const cellImageExportBtn = $("#cellImageExport");
         const cellImageFileInput = $("#cellImageFile");
         const cellJsonExportBtn = $("#cellJsonExport");
@@ -3845,6 +3851,27 @@
             }
           });
         }
+        async function buildVisualUnifiedJson() {
+          for (let i = 0; i < mapCells.length; i++) ensureCellComposite(i);
+          const [{ adaptVisualEditorState }, { serializeUnifiedMap }] = await Promise.all([
+            import("./src/unified-map-adapters.mjs"),
+            import("./src/unified-map.mjs"),
+          ]);
+          const snapshot = { n, cols, rows, backgroundColor, mapCells };
+          return serializeUnifiedMap(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") }));
+        }
+        if (visualUnifiedJsonExportBtn) visualUnifiedJsonExportBtn.addEventListener("click", async () => {
+          try {
+            const [text, { downloadUnifiedJson }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
+            downloadUnifiedJson(text, `visual_${cols}x${rows}_unified_v2.json`);
+          } catch (error) { console.error(error); alert(error.message); }
+        });
+        if (visualUnifiedPreviewBtn) visualUnifiedPreviewBtn.addEventListener("click", async () => {
+          try {
+            const [text, { openUnifiedPreview }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
+            openUnifiedPreview(text);
+          } catch (error) { console.error(error); alert(error.message); }
+        });
         if (cellImageExportBtn) {
           cellImageExportBtn.addEventListener("click", () => {
             const coords = getActiveCellCoords();

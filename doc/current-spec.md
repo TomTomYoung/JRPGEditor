@@ -27,6 +27,19 @@ layer数を表示します。
 プレビューのセル選択は各editorの該当セルを選択しますが、map内容、current layer、tool、Undo履歴は共有しません。
 `BroadcastChannel`非対応環境では同期だけを無効化し、各画面の単独機能は維持します。
 
+`index.html`と`editor.html`はそれぞれ現在stateをversion 2統合JSONとして書き出せます。Gameplay側は空のvisual、
+visual側は安全な既定gameplayを補完する単独snapshotです。「統合プレビューへ送る」は明示操作時だけJSONを
+同一originの一時storageへ置き、プレビューが一度読み取った後に削除します。統合JSONのimportやeditor stateへの
+書戻しはまだ行いません。
+
+プレビューの「取込前チェック」は入力をstateへ適用せず、統合v2、旧gameplay、旧visual、未知形式を判定します。
+Format、version、size、取込可否に加え、migrationで追加される既定データと、旧形式に存在しないため保持できない
+visual / gameplay / layer情報を変更・警告・エラーとして表示します。
+
+「適用計画を作成」は取込先をgameplayまたはvisualへ限定し、置換対象、保持対象、decode操作、拒否理由を
+機械可読なplanとして生成して表示します。現在mapと入力mapのsize不一致、旧形式を情報のない側へ適用する操作、
+不正な取込先は拒否します。この段階でもplanを表示するだけでstateは変更しません。
+
 ---
 
 # 2. `index.html` 仕様

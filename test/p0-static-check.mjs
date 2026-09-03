@@ -4,6 +4,7 @@ import vm from "node:vm";
 
 const files = ["index.html", "editor.html", "unified-preview.html"];
 const requiredIds = {
+  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn"],
   "editor.html": [
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
     "imageSelectionCancel", "imageFlipH", "imageFlipV",
@@ -14,11 +15,13 @@ const requiredIds = {
     "imagePaletteEdit", "imagePaletteRemove", "imagePaletteExtract",
     "imageCustomPalette",
     "imageAssetDirectory", "imageAssetClear", "imageAssetList",
+    "visualUnifiedJsonExport", "visualUnifiedPreview",
   ],
   "unified-preview.html": [
     "gameplayFile", "gameplayJson", "visualFile", "visualJson",
-    "unifiedFile", "unifiedJson", "mergeLegacy", "renderUnified",
-    "previewStatus", "previewTitle", "previewMeta", "previewGrid",
+    "unifiedFile", "unifiedJson", "mergeLegacy", "analyzeImport", "renderUnified",
+    "previewStatus", "importAnalysis", "previewTitle", "previewMeta", "previewGrid",
+    "importTarget", "importCurrentWidth", "importCurrentHeight", "buildImportPlan", "importPlan",
   ],
 };
 
