@@ -1,6 +1,6 @@
 # DQ1Editor モンスター40体ロスター
 
-最終更新: 2026-09-03
+最終更新: 2026-09-04
 対象: `assets/monsters/roster.json`
 
 ## 1. 目的
@@ -9,11 +9,11 @@
 
 - `batch-001`: generated 8体
 - `batch-002`: generated 8体
-- `batch-003`: planned 8体
+- `batch-003`: generated 8体
 - `batch-004`: planned 8体
 - `batch-005`: planned 8体
 
-現在は **16 / 40体 generated**。
+現在は **24 / 40体 generated**。
 
 機械可読な正本は `assets/monsters/roster.json` とする。
 
@@ -47,7 +47,7 @@ assets/monsters/generated/batch-002/
 
 全8体とも48×48透明PNGとして `manifest.json` に `status: generated` で登録済み。
 
-## 4. batch-003 — planned
+## 4. batch-003 — generated
 
 1. `dusk_bandit` — Dusk Bandit
 2. `horned_mole` — Horned Mole
@@ -57,6 +57,17 @@ assets/monsters/generated/batch-002/
 6. `grave_hound` — Grave Hound
 7. `kiln_golem` — Kiln Golem
 8. `frost_spore` — Frost Spore
+
+格納先:
+
+```text
+assets/monsters/generated/batch-003/
+```
+
+全8体とも48×48透明PNGとして `manifest.json` に `status: generated` で登録済み。
+
+- tier 2組は `recommended_colors: 16`
+- tier 3組は `recommended_colors: 24`
 
 ## 5. batch-004 — planned
 
@@ -108,6 +119,6 @@ approved
 - `generated` / `approved` 個体がmanifestに存在
 - 生成済み個体の name / family / batch / recommended size / colors / tags がmanifestと一致
 
-batch-002登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
+batch-003登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
 
-次の生成対象は `batch-003` の8体とする。
+次の生成対象は `batch-004` の8体とする。
