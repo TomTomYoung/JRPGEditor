@@ -278,6 +278,21 @@
         font-size: 12px;
         color: var(--muted);
       }
+
+      #imageEditorPanel { display: none; }
+      body.image-mode #imageEditorPanel { display: block; }
+      body.image-mode #left > .section:not(#imageEditorPanel) { display: none; }
+      #imageCanvas { display: none; margin: 24px auto; image-rendering: pixelated; cursor: crosshair; }
+      body.image-mode #view { display: none; }
+      body.image-mode #imageCanvas { display: block; }
+      .image-drop {
+        border: 2px dashed #3b4b69; border-radius: 10px; padding: 12px;
+        text-align: center; color: var(--muted); transition: .15s;
+      }
+      .image-drop.dragover { border-color: var(--accent); background: #182238; color: var(--fg); }
+      #imageSourcePreview { max-width: 100%; max-height: 150px; display: none; margin: 8px auto 0; image-rendering: auto; }
+      #imagePalette { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+      #imagePalette button { width: 22px; height: 22px; padding: 0; border-radius: 4px; }
     </style>
   </head>
 
@@ -288,6 +303,48 @@
     </header>
 
     <aside id="left">
+      <div class="section" id="imageEditorPanel">
+        <div class="row"><span class="pill">画像素材</span></div>
+        <div id="imageDropZone" class="image-drop" style="margin-top:8px">
+          画像をここへドロップ<br /><span class="small">PNG / JPEG / WebP</span>
+          <input id="imageSourceFile" type="file" accept="image/png,image/jpeg,image/webp" multiple style="margin-top:8px;max-width:100%" />
+          <img id="imageSourcePreview" alt="元画像プレビュー" />
+        </div>
+        <div class="hr"></div>
+        <div class="row"><span class="pill">ドット化</span></div>
+        <div class="row" style="margin-top:6px">
+          <label>幅</label><input id="imageWidth" type="number" min="1" max="512" value="16" />
+          <label>高さ</label><input id="imageHeight" type="number" min="1" max="512" value="16" />
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label><input id="imageKeepAspect" type="checkbox" checked />比率維持</label>
+          <select id="imageSampling"><option value="nearest">nearest</option><option value="bilinear">bilinear</option></select>
+          <label>色数</label><select id="imageColors"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>256</option></select>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label><input id="imageKeepAlpha" type="checkbox" checked />alpha保持</label>
+          <label><input id="imageDither" type="checkbox" />Floyd–Steinberg</label>
+          <button id="imagePixelate" class="primary">ドット化</button>
+        </div>
+        <div class="hr"></div>
+        <div class="row"><span class="pill">ドット編集</span></div>
+        <div class="row" style="margin-top:6px">
+          <select id="imageTool"><option value="pen">ペン</option><option value="eraser">消しゴム</option><option value="picker">スポイト</option><option value="fill">塗りつぶし</option><option value="line">直線</option><option value="rect">矩形</option></select>
+          <input id="imageColor" type="color" value="#000000" />
+          <button id="imageUndo">Undo</button><button id="imageRedo">Redo</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label>ズーム</label><input id="imageZoom" type="range" min="2" max="40" value="20" />
+          <span id="imageZoomText" class="mono">20×</span>
+          <label><input id="imageGrid" type="checkbox" checked />グリッド</label>
+          <input id="imageGridColor" type="color" value="#53617a" title="グリッド色" />
+        </div>
+        <div id="imagePalette" aria-label="抽出パレット"></div>
+        <div class="hr"></div>
+        <div class="row"><button id="imagePngExport">PNG書き出し</button><button id="imageJsonExport">JSON書き出し</button><button id="imageJsonImport">JSON読込</button></div>
+        <textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
+        <p id="imageStatus" class="muted small">画像を読み込んでください。</p>
+      </div>
       <div class="section">
         <div class="row">
           <label>セル解像度 n×n</label
@@ -355,11 +412,6 @@
               id="snap"
             />グリッドペン：整数スナップ</label
           >
-        </div>
-        <div class="row" style="margin-top: 6px">
-          <button id="toolLayerEditButton" type="button">
-            ツールレイヤーを編集
-          </button>
         </div>
       </div>
 
@@ -573,6 +625,7 @@
           >
             セル
           </button>
+          <button class="toggle" type="button" id="modeImageBtn" data-mode="image">画像編集</button>
         </div>
       </div>
       <div class="toolbar-hint" id="modeHint">
@@ -580,6 +633,7 @@
       </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
+        <canvas id="imageCanvas" width="320" height="320"></canvas>
       </div>
       <div
         style="
@@ -638,6 +692,7 @@
         const zoomDisplay = $("#zoomDisplay");
         const modeMapBtn = $("#modeMapBtn");
         const modeCellBtn = $("#modeCellBtn");
+        const modeImageBtn = $("#modeImageBtn");
         const modeHint = $("#modeHint");
         const filterUI = {
           panel: $("#filterPanel"),
@@ -693,6 +748,7 @@
         const modeHintText = {
           map: "マップモード: クリックしたセルを選択しながら編集できます",
           cell: "セルモード: 選択セル内のみ編集します",
+          image: "画像編集モード: 素材をドット化し、ピクセル単位で修正できます",
         };
         const filterTypeDefs = {
           grayscale: { label: "グレースケール" },
@@ -1138,6 +1194,9 @@
             modeMapBtn.classList.toggle("active", editMode === "map");
           if (modeCellBtn)
             modeCellBtn.classList.toggle("active", editMode === "cell");
+          if (modeImageBtn)
+            modeImageBtn.classList.toggle("active", editMode === "image");
+          document.body.classList.toggle("image-mode", editMode === "image");
           if (modeHint) modeHint.textContent = modeHintText[editMode];
         }
 
@@ -1159,7 +1218,7 @@
         }
 
         function setEditMode(mode) {
-          if (mode !== "map" && mode !== "cell") return;
+          if (mode !== "map" && mode !== "cell" && mode !== "image") return;
           if (editMode === "cell") {
             cellScale = scale;
           } else {
@@ -1169,7 +1228,12 @@
             updateEditModeUI();
             return;
           }
-          if (mode === "cell") {
+          if (mode === "image") {
+            editMode = mode;
+            updateEditModeUI();
+            renderImageEditor();
+            return;
+          } else if (mode === "cell") {
             if (!hasCurrentCell()) {
               if (hasSelectingCell()) {
                 setCurrentCell(nowSelecting.cx, nowSelecting.cy);
@@ -2639,6 +2703,7 @@
         }
 
         view.addEventListener("mousedown", (e) => {
+          if (editMode === "image") return;
           const p = viewToMap(e);
           if (p.cx < 0 || p.cy < 0 || p.cx >= cols || p.cy >= rows) return;
           setSelecting(p.cx, p.cy);
@@ -2764,6 +2829,7 @@
         });
 
         view.addEventListener("mousemove", (e) => {
+          if (editMode === "image") return;
           const p = viewToMap(e);
           posEl.textContent = `(${p.mx.toFixed(1)},${p.my.toFixed(1)})`;
           cellpxEl.textContent = `(${p.px},${p.py})`;
@@ -3500,6 +3566,9 @@
         if (modeCellBtn) {
           modeCellBtn.addEventListener("click", () => setEditMode("cell"));
         }
+        if (modeImageBtn) {
+          modeImageBtn.addEventListener("click", () => setEditMode("image"));
+        }
         if (toolSelect) {
           toolSelect.addEventListener("change", () => {
             const tool = getActiveTool();
@@ -3879,6 +3948,120 @@
             }
           });
         }
+
+        // ===== 軽量画像編集モード（既存レイヤー状態とは独立） =====
+        const imageCanvas = $("#imageCanvas");
+        const imageCtx = imageCanvas.getContext("2d");
+        const imageWork = document.createElement("canvas");
+        const imageWorkCtx = imageWork.getContext("2d", { willReadFrequently: true });
+        imageWork.width = 0;
+        imageWork.height = 0;
+        const imageState = {
+          source: null, sourceName: "", width: 16, height: 16, zoom: 20,
+          history: [], future: [], dragging: false, start: null, last: null,
+        };
+
+        function imageStatus(message) { $("#imageStatus").textContent = message; }
+        function imageSnapshot() {
+          if (!imageWork.width || !imageWork.height) return null;
+          return imageWorkCtx.getImageData(0, 0, imageWork.width, imageWork.height);
+        }
+        function pushImageHistory() {
+          const shot = imageSnapshot();
+          if (!shot) return;
+          imageState.history.push(shot);
+          if (imageState.history.length > 50) imageState.history.shift();
+          imageState.future.length = 0;
+        }
+        function restoreImageSnapshot(shot) {
+          imageWork.width = shot.width; imageWork.height = shot.height;
+          imageState.width = shot.width; imageState.height = shot.height;
+          imageWorkCtx.putImageData(shot, 0, 0);
+          $("#imageWidth").value = shot.width; $("#imageHeight").value = shot.height;
+          renderImageEditor(); updateImagePalette();
+        }
+        function renderImageEditor() {
+          if (!imageCanvas) return;
+          const z = imageState.zoom;
+          imageCanvas.width = Math.max(1, imageState.width * z);
+          imageCanvas.height = Math.max(1, imageState.height * z);
+          imageCtx.imageSmoothingEnabled = false;
+          imageCtx.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
+          if (imageWork.width) imageCtx.drawImage(imageWork, 0, 0, imageCanvas.width, imageCanvas.height);
+          if ($("#imageGrid").checked && z >= 4) {
+            imageCtx.strokeStyle = $("#imageGridColor").value;
+            imageCtx.lineWidth = 1;
+            imageCtx.beginPath();
+            for (let x = 0; x <= imageState.width; x++) { imageCtx.moveTo(x * z + .5, 0); imageCtx.lineTo(x * z + .5, imageCanvas.height); }
+            for (let y = 0; y <= imageState.height; y++) { imageCtx.moveTo(0, y * z + .5); imageCtx.lineTo(imageCanvas.width, y * z + .5); }
+            imageCtx.stroke();
+          }
+        }
+        function imagePoint(e) {
+          const r = imageCanvas.getBoundingClientRect();
+          return { x: clamp(Math.floor((e.clientX-r.left) * imageState.width/r.width), 0, imageState.width-1), y: clamp(Math.floor((e.clientY-r.top) * imageState.height/r.height), 0, imageState.height-1) };
+        }
+        function hexRgba(hex, alpha=255) { return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16), alpha]; }
+        function setImagePixel(x, y, rgba) {
+          if (x < 0 || y < 0 || x >= imageState.width || y >= imageState.height) return;
+          const d = imageWorkCtx.createImageData(1,1); d.data.set(rgba); imageWorkCtx.putImageData(d,x,y);
+        }
+        function getImagePixel(x,y) { return Array.from(imageWorkCtx.getImageData(x,y,1,1).data); }
+        function drawImageLine(a,b,rgba) {
+          let x=a.x,y=a.y, dx=Math.abs(b.x-x), sx=x<b.x?1:-1, dy=-Math.abs(b.y-y), sy=y<b.y?1:-1, err=dx+dy;
+          while(true){ setImagePixel(x,y,rgba); if(x===b.x&&y===b.y)break; const e=2*err; if(e>=dy){err+=dy;x+=sx;} if(e<=dx){err+=dx;y+=sy;} }
+        }
+        function fillImageAt(p, rgba) {
+          const target=getImagePixel(p.x,p.y); if(target.every((v,i)=>v===rgba[i]))return;
+          const data=imageWorkCtx.getImageData(0,0,imageState.width,imageState.height), d=data.data, stack=[p], seen=new Uint8Array(imageState.width*imageState.height);
+          while(stack.length){const q=stack.pop(), idx=q.y*imageState.width+q.x; if(seen[idx])continue; seen[idx]=1; const o=idx*4; if(!target.every((v,i)=>d[o+i]===v))continue; d.set(rgba,o); if(q.x)stack.push({x:q.x-1,y:q.y}); if(q.x+1<imageState.width)stack.push({x:q.x+1,y:q.y}); if(q.y)stack.push({x:q.x,y:q.y-1}); if(q.y+1<imageState.height)stack.push({x:q.x,y:q.y+1});}
+          imageWorkCtx.putImageData(data,0,0);
+        }
+        function updateImagePalette() {
+          const box=$("#imagePalette"); box.textContent=""; if(!imageWork.width)return;
+          const d=imageWorkCtx.getImageData(0,0,imageWork.width,imageWork.height).data, colors=new Set();
+          for(let i=0;i<d.length&&colors.size<64;i+=4) if(d[i+3]) colors.add("#"+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,"0")).join(""));
+          colors.forEach(color=>{const b=document.createElement("button");b.type="button";b.style.background=color;b.title=color;b.addEventListener("click",()=>$("#imageColor").value=color);box.appendChild(b);});
+        }
+        async function loadImageSource(file) {
+          if (!file || !/^image\/(png|jpeg|webp)$/i.test(file.type)) { imageStatus("PNG / JPEG / WebP を選択してください。"); return; }
+          const img=await loadImageFromFile(file); imageState.source=img; imageState.sourceName=file.name;
+          const preview=$("#imageSourcePreview"); preview.src=img.src; preview.style.display="block";
+          if ($("#imageKeepAspect").checked) { $("#imageHeight").value=Math.max(1,Math.round(Number($("#imageWidth").value)*img.height/img.width)); }
+          imageStatus(`${file.name} (${img.width}×${img.height}) を読み込みました。`);
+        }
+        function quantizeImage(data, count, dither, keepAlpha) {
+          const bits=Math.floor(Math.log2(count)), channelBits=[0,0,0];
+          for(let i=0;i<bits;i++)channelBits[i%3]++;
+          const steps=channelBits.map(b=>255/(Math.pow(2,b)-1||1)), w=data.width, h=data.height, p=new Float32Array(data.data);
+          for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4; for(let c=0;c<3;c++){const old=p[i+c], step=steps[c], val=channelBits[c]?Math.round(old/step)*step:0, err=old-val; p[i+c]=val; if(dither){[[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]].forEach(([dx,dy,f])=>{const nx=x+dx,ny=y+dy;if(nx>=0&&nx<w&&ny<h)p[(ny*w+nx)*4+c]+=err*f;});}} if(!keepAlpha)p[i+3]=255;}
+          for(let i=0;i<data.data.length;i++)data.data[i]=clamp(Math.round(p[i]),0,255);
+        }
+        function pixelateImage() {
+          if(!imageState.source){imageStatus("先に画像を読み込んでください。");return;}
+          const w=clamp(parseInt($("#imageWidth").value,10)||16,1,512), h=clamp(parseInt($("#imageHeight").value,10)||16,1,512);
+          imageState.width=w;imageState.height=h;imageWork.width=w;imageWork.height=h;
+          imageWorkCtx.imageSmoothingEnabled=$("#imageSampling").value==="bilinear";
+          imageWorkCtx.clearRect(0,0,w,h);imageWorkCtx.drawImage(imageState.source,0,0,w,h);
+          const data=imageWorkCtx.getImageData(0,0,w,h);quantizeImage(data,Number($("#imageColors").value),$("#imageDither").checked,$("#imageKeepAlpha").checked);imageWorkCtx.putImageData(data,0,0);
+          imageState.history=[];imageState.future=[];renderImageEditor();updateImagePalette();imageStatus(`${w}×${h} / ${$("#imageColors").value}色設定でドット化しました。`);
+        }
+        function bytesToBase64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);}
+        function base64ToBytes(s){const b=atob(s),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+
+        $("#imageSourceFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)loadImageSource(f).catch(()=>imageStatus("画像の読み込みに失敗しました。"));});
+        const drop=$("#imageDropZone"); ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");})); ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");})); drop.addEventListener("drop",e=>{const f=Array.from(e.dataTransfer.files).find(x=>x.type.startsWith("image/"));if(f)loadImageSource(f).catch(()=>imageStatus("画像の読み込みに失敗しました。"));});
+        $("#imageWidth").addEventListener("change",()=>{if(imageState.source&&$("#imageKeepAspect").checked)$("#imageHeight").value=Math.max(1,Math.round(Number($("#imageWidth").value)*imageState.source.height/imageState.source.width));});
+        $("#imagePixelate").addEventListener("click",pixelateImage);
+        $("#imageZoom").addEventListener("input",e=>{imageState.zoom=Number(e.target.value);$("#imageZoomText").textContent=`${imageState.zoom}×`;renderImageEditor();});
+        $("#imageGrid").addEventListener("change",renderImageEditor); $("#imageGridColor").addEventListener("input",renderImageEditor);
+        imageCanvas.addEventListener("mousedown",e=>{if(!imageWork.width)return;const p=imagePoint(e),tool=$("#imageTool").value; if(tool==="picker"){const c=getImagePixel(p.x,p.y);$("#imageColor").value="#"+c.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join("");return;} pushImageHistory();imageState.dragging=true;imageState.start=p;imageState.last=p;const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);if(tool==="fill"){fillImageAt(p,rgba);imageState.dragging=false;}else if(tool==="pen"||tool==="eraser")setImagePixel(p.x,p.y,rgba);renderImageEditor();});
+        imageCanvas.addEventListener("mousemove",e=>{const p=imagePoint(e);cellpxEl.textContent=`(${p.x},${p.y})`;if(!imageState.dragging)return;const tool=$("#imageTool").value;if(tool!=="pen"&&tool!=="eraser"){imageState.last=p;return;}const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);drawImageLine(imageState.last,p,rgba);imageState.last=p;renderImageEditor();});
+        window.addEventListener("mouseup",()=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imageState.last;if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;renderImageEditor();updateImagePalette();});
+        $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
+        $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
+        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked},metadata:{sourceName:imageState.sourceName}},null,2);});
+        $("#imageJsonImport").addEventListener("click",()=>{try{const j=JSON.parse($("#imageJsonBox").value);if(j.version!==1||j.type!=="dq1editor-image"||!Number.isInteger(j.width)||!Number.isInteger(j.height)||j.width<1||j.height<1||typeof j.pixels!=="string")throw new Error();const bytes=base64ToBytes(j.pixels);if(bytes.length!==j.width*j.height*4)throw new Error();imageWork.width=j.width;imageWork.height=j.height;imageState.width=j.width;imageState.height=j.height;imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);imageState.history=[];imageState.future=[];$("#imageWidth").value=j.width;$("#imageHeight").value=j.height;imageState.sourceName=j.metadata&&j.metadata.sourceName||"";renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。");}catch(e){alert("画像JSONの形式が正しくありません。");}});
 
         // 表示設定
         $("#bilinear").addEventListener("change", render);
