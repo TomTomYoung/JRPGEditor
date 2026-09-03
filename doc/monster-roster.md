@@ -7,11 +7,13 @@
 
 モンスター生成を場当たり的に増やさず、40体を5バッチ×8体で管理する。
 
-- `batch-001`: 生成済み8体
-- `batch-002`: planned 8体
+- `batch-001`: generated 8体
+- `batch-002`: generated 8体
 - `batch-003`: planned 8体
 - `batch-004`: planned 8体
 - `batch-005`: planned 8体
+
+現在は **16 / 40体 generated**。
 
 機械可読な正本は `assets/monsters/roster.json` とする。
 
@@ -26,7 +28,7 @@
 7. `mud_lizard` — Mud Lizard
 8. `crystal_imp` — Crystal Imp
 
-## 3. batch-002 — planned
+## 3. batch-002 — generated
 
 1. `lantern_slug` — Lantern Slug
 2. `storm_gnat` — Storm Gnat
@@ -36,6 +38,14 @@
 6. `grave_mushroom` — Grave Mushroom
 7. `reed_serpent` — Reed Serpent
 8. `brass_wisp` — Brass Wisp
+
+格納先:
+
+```text
+assets/monsters/generated/batch-002/
+```
+
+全8体とも48×48透明PNGとして `manifest.json` に `status: generated` で登録済み。
 
 ## 4. batch-003 — planned
 
@@ -98,4 +108,6 @@ approved
 - `generated` / `approved` 個体がmanifestに存在
 - 生成済み個体の name / family / batch / recommended size / colors / tags がmanifestと一致
 
-追加時はこのテストを通してから次バッチを確定する。
+batch-002登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
+
+次の生成対象は `batch-003` の8体とする。
