@@ -226,9 +226,9 @@ moss_blob_elder.png
 
 ### ユーザー側
 
-1. DQ1Editor asset browser / image modeで画像を開く
-2. 48×48等へnearest縮小
-3. 量子化
+1. DQ1Editor image modeの `Monsters` 一覧から素材を選ぶ
+2. manifestの推奨サイズ・推奨色数を初期値として読み込む
+3. 必要に応じてnearest縮小・量子化
 4. pixel edit
 5. 必要に応じてCELL / TOOL layerへ送る
 6. 採用素材は将来 `approved/` へ移す
@@ -276,8 +276,53 @@ assets/monsters/generated/batch-001/
 
 初回バッチは半自動パイプラインの疎通確認を優先した48×48透明PNGのプロトタイプであり、`approved` 素材ではない。DQ1Editor image modeで目視・修正し、採用判断後に昇格する。
 
-現段階では次は行わない。
+---
+
+## 12. manifest連動Monster素材ブラウザ
+
+`editor.html` のimage modeへ、リポジトリ内の `assets/monsters/manifest.json` を直接読む `Monsters` 素材ブラウザを実装済み。
+
+機能:
+
+- image mode開始時にmanifestを自動取得
+- `manifest再読込`
+- 名前 / ID / tagの部分検索
+- `family` 絞り込み
+- `status` (`generated` / `approved`) 絞り込み
+- manifest記載PNGのサムネイル表示
+- クリックした素材を既存 `loadImageSource()` 経由でimage modeへ読込
+- `recommended_size` を幅 / 高さへ反映
+- `recommended_colors` を色数へ反映
+- 将来 `approved_path` が存在する場合はそちらを優先
+
+既存のローカルファイル、drag & drop、`webkitdirectory` 素材一覧とは別stateとして扱い、それらの機能を置き換えない。
+
+manifestとPNGはsame-originの相対URLで取得するため、`editor.html` は `file://` 直開きではなく Live Server や `python -m http.server` 等のHTTPサーバ経由で利用する。
+
+### 12.1 asset validation
+
+`test/monster-assets.test.mjs` を追加済み。
+
+自動確認:
+
+- manifest version
+- monster IDのlower_snake_case / 重複なし
+- path重複なし
+- manifest参照PNGの存在
+- PNG signature
+- PNG実寸と `recommended_size` の一致
+- `status` が `generated` / `approved` のいずれか
+- `family` / `tags` の基本型
+
+実装時の自動確認では既存Node test群を含む24テストとstatic HTML/JavaScript checkが成功した。
+
+---
+
+## 13. 現段階で自動化しないもの
 
 - `approved/` への自動昇格
-- editorからの自動commit
-- 外部AI API組込み
+- editorからGitHubへの自動commit
+- 外部AI APIのeditor内組込み
+- ユーザー確認なしの量子化・ドット修正
+
+このため現在の運用は引き続き**半自動**であり、生成・格納・manifest登録まではAI側、最終編集・採否判断はユーザー側とする。
