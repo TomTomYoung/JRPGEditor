@@ -1,0 +1,42 @@
+name: One-shot monster browser integration
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - tools/patch_monster_browser.py
+      - test/monster-assets.test.mjs
+      - .github/workflows/one-shot-monster-browser.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Patch editor
+        run: python3 tools/patch_monster_browser.py
+      - name: Static regression check
+        run: node test/p0-static-check.mjs
+      - name: Monster asset manifest test
+        run: node --test test/monster-assets.test.mjs
+      - name: Unified Node tests
+        run: node --test test/*.test.mjs
+      - name: Whitespace check
+        run: git diff --check
+      - name: Commit editor integration
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add editor.html
+          if git diff --cached --quiet; then
+            echo 'No editor changes to commit'
+          else
+            git commit -m 'Add manifest-backed monster asset browser'
+            git push origin master
+          fi
