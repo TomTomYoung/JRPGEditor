@@ -11,11 +11,21 @@ DQ1Editor は現在、用途の異なる2つの単一HTMLアプリで構成さ�
 |---|---|
 | `index.html` | DQ1風マップの論理データ編集 |
 | `editor.html` | セル／マップ画像のレイヤー編集 |
+| `unified-preview.html` | gameplay / visual統合データの読取専用表示 |
 
 両者は現時点では直接統合されていません。
 
 統合準備として、`src/unified-map.mjs`にversion 2共通形式のvalidator / serializerと、既存gameplay / visual
-map JSONからのmigration関数があります。現時点では両HTMLのUIからは呼び出していません。
+map JSONからのmigration関数があります。`src/unified-map-adapters.mjs`は両エディタのstate snapshotを共通形式へ
+変換し、visual layerのCanvasは注入されたcallbackでPNG化します。現時点では両HTMLのUIからは呼び出していません。
+
+`unified-preview.html`ではversion 2統合JSONを検証して表示できるほか、旧gameplay JSONと旧visual map JSONを
+size検証付きで結合できます。各座標についてbaked画像、tile ID、terrain、通行可否、event、encounter zone、
+layer数を表示します。
+
+3画面は`BroadcastChannel`上のversion付き座標messageにより、current cellの`x` / `y`だけを同期します。
+プレビューのセル選択は各editorの該当セルを選択しますが、map内容、current layer、tool、Undo履歴は共有しません。
+`BroadcastChannel`非対応環境では同期だけを無効化し、各画面の単独機能は維持します。
 
 ---
 

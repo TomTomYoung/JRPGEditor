@@ -890,6 +890,7 @@
 
         let nowSelecting = { cx: -1, cy: -1 };
         let currentCell = null;
+        let cellSelectionChannel = null;
 
         const hasSelectingCell = () =>
           nowSelecting.cx >= 0 && nowSelecting.cy >= 0;
@@ -926,7 +927,7 @@
           updateSelectionInfo();
         }
 
-        function setCurrentCell(cx, cy) {
+        function setCurrentCell(cx, cy, broadcast = true) {
           const prevCell = hasCurrentCell()
             ? { cx: currentCell.cx, cy: currentCell.cy }
             : null;
@@ -943,6 +944,7 @@
             currentCell = null;
           }
           const cellChanged = !sameCell(prevCell, currentCell);
+          if (cellChanged && hasCurrentCell() && broadcast) cellSelectionChannel?.publish(currentCell.cx, currentCell.cy);
           const shouldLeaveCellMode = !hasCurrentCell() && editMode === "cell";
           if (!hasCurrentCell()) {
             cellScale = null;
@@ -4330,6 +4332,16 @@
         writeParamsToUI();
         updateZoomUI();
         updateEditModeUI();
+        import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
+          cellSelectionChannel = createCellSelectionChannel({
+            source: "visual-editor",
+            onSelection: ({ x, y }) => {
+              if (x >= cols || y >= rows) return;
+              setSelecting(x, y);
+              setCurrentCell(x, y, false);
+            },
+          });
+        }).catch(error => console.warn("Current cell sync is unavailable.", error));
       })();
     </script>
   </body>

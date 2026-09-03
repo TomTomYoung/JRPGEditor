@@ -172,5 +172,13 @@ map resize時は共通sizeを先に更新し、範囲外になったgameplay / v
 version 2のserializer、validator、旧gameplay / visual JSON用migration関数、およびfixture testは
 `src/unified-map.mjs`と`test/unified-map.test.mjs`へ実装済みです。
 
-次のPRでは既存エディタのstateを直接共有せず、それぞれのstateからversion 2形式へ変換するadapterを追加します。
-その後、fixtureを使った読取専用の統合プレビューへ進みます。
+既存エディタのstateを直接共有せずversion 2形式へ変換するadapterは、`src/unified-map-adapters.mjs`へ実装済みです。
+CanvasのPNG化はcallbackとして注入し、共通moduleをDOMへ依存させません。
+
+fixtureとadapter出力を使った読取専用の統合プレビューは`unified-preview.html`へ実装済みです。
+
+プレビューと既存editor間でcurrent cellの座標だけを同期するmessage境界は`src/cell-selection-channel.mjs`へ実装済みです。
+編集stateへの書戻し、Undo履歴、current layer、選択中ツールは共有しません。
+
+次のPRではversion 2統合JSONのexport導線を各editorへ追加します。Importによるstate書戻しはまだ行わず、adapter出力の
+downloadとpreviewへの受渡しを先に検証します。

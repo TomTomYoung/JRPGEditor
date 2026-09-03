@@ -77,7 +77,7 @@ export function validateUnifiedMap(value) {
     if (!Array.isArray(cell.layers)) errors.push(`visual.cells[${cellIndex}].layers must be an array`);
     else cell.layers.forEach((layer, layerIndex) => {
       if (!layer || !["raster", "grid", "text"].includes(layer.type)) errors.push(`visual.cells[${cellIndex}].layers[${layerIndex}] has an unsupported type`);
-      if (layer?.type === "raster") validateImageContent(layer.content, `visual.cells[${cellIndex}].layers[${layerIndex}].content`, errors);
+      if (layer?.type === "raster" || layer?.type === "grid") validateImageContent(layer.content, `visual.cells[${cellIndex}].layers[${layerIndex}].content`, errors);
     });
   });
   return errors;

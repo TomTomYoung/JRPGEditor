@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 
-const files = ["index.html", "editor.html"];
+const files = ["index.html", "editor.html", "unified-preview.html"];
 const requiredIds = {
   "editor.html": [
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
@@ -14,6 +14,11 @@ const requiredIds = {
     "imagePaletteEdit", "imagePaletteRemove", "imagePaletteExtract",
     "imageCustomPalette",
     "imageAssetDirectory", "imageAssetClear", "imageAssetList",
+  ],
+  "unified-preview.html": [
+    "gameplayFile", "gameplayJson", "visualFile", "visualJson",
+    "unifiedFile", "unifiedJson", "mergeLegacy", "renderUnified",
+    "previewStatus", "previewTitle", "previewMeta", "previewGrid",
   ],
 };
 
@@ -29,11 +34,23 @@ for (const file of files) {
     assert.ok(ids.includes(id), `${file} is missing required control #${id}`);
   }
 
-  const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length > 0, `${file} has no JavaScript to check`);
+  for (const [, attributes] of scripts) {
+    const src = attributes.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (src && !/^(?:https?:)?\/\//i.test(src)) {
+      assert.ok(
+        fs.existsSync(new URL(src, new URL(`../${file}`, import.meta.url))),
+        `${file} references missing script ${src}`,
+      );
+    }
+  }
+
+  const inlineScripts = scripts
     .filter((match) => !/\bsrc\s*=/.test(match[1]))
     .map((match) => match[2]);
 
-  assert.ok(inlineScripts.length > 0, `${file} has no inline JavaScript to check`);
+  if (!inlineScripts.length) continue;
   inlineScripts.forEach((source, index) => {
     new vm.Script(source, { filename: `${file}:inline-script-${index + 1}` });
   });
