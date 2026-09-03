@@ -10,10 +10,10 @@
 - `batch-001`: generated 8体
 - `batch-002`: generated 8体
 - `batch-003`: generated 8体
-- `batch-004`: planned 8体
+- `batch-004`: generated 8体
 - `batch-005`: planned 8体
 
-現在は **24 / 40体 generated**。
+現在は **32 / 40体 generated**。
 
 機械可読な正本は `assets/monsters/roster.json` とする。
 
@@ -69,7 +69,7 @@ assets/monsters/generated/batch-003/
 - tier 2組は `recommended_colors: 16`
 - tier 3組は `recommended_colors: 24`
 
-## 5. batch-004 — planned
+## 5. batch-004 — generated
 
 1. `iron_toad` — Iron Toad
 2. `gale_harpy` — Gale Harpy
@@ -79,6 +79,17 @@ assets/monsters/generated/batch-003/
 6. `mirror_ooze` — Mirror Ooze
 7. `ember_knight` — Ember Knight
 8. `thorn_wyrm` — Thorn Wyrm
+
+格納先:
+
+```text
+assets/monsters/generated/batch-004/
+```
+
+全8体とも48×48透明PNGとして `manifest.json` に `status: generated` で登録済み。
+
+- tier 3組は `recommended_colors: 24`
+- tier 4組は `recommended_colors: 32`
 
 ## 6. batch-005 — planned
 
@@ -119,6 +130,6 @@ approved
 - `generated` / `approved` 個体がmanifestに存在
 - 生成済み個体の name / family / batch / recommended size / colors / tags がmanifestと一致
 
-batch-003登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
+batch-004登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
 
-次の生成対象は `batch-004` の8体とする。
+次の生成対象は `batch-005` の8体とする。
