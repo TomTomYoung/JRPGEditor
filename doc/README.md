@@ -11,6 +11,7 @@
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` と共通moduleの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export境界、段階的統合方針
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け作業指示書。現在は画像機能追加ではなく unified import適用を中心に管理
+- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材のロスター設計、画像規格、生成→格納→ドット編集の半自動運用方針
 
 ## 実装基準
 
