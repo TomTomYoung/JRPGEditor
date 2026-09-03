@@ -1,82 +1,58 @@
 # DQ1Editor 現状仕様
 
-最終調査日: 2026-09-03 (JST)
+最終更新: 2026-09-03 (JST)
 対象: `master`
+実装基準: PR #33 merge `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
 
 ## 1. 全体構成
 
-DQ1Editor は現在、用途の異なる2つの単一HTMLアプリで構成されています。
+DQ1Editorは現在、3つのブラウザUIと複数のUI非依存moduleで構成されています。
 
 | ファイル | 主目的 |
 |---|---|
-| `index.html` | DQ1風マップの論理データ編集 |
-| `editor.html` | セル／マップ画像のレイヤー編集 |
-| `unified-preview.html` | gameplay / visual統合データの読取専用表示 |
+| `index.html` | gameplay / logical map編集 |
+| `editor.html` | visual layer / pixel asset編集 |
+| `unified-preview.html` | unified dataのread-only表示、migration確認、import plan確認 |
 
-両者は現時点では直接統合されていません。
+共通処理は `src/*.mjs` へ段階的に分離しています。
 
-統合準備として、`src/unified-map.mjs`にversion 2共通形式のvalidator / serializerと、既存gameplay / visual
-map JSONからのmigration関数があります。`src/unified-map-adapters.mjs`は両エディタのstate snapshotを共通形式へ
-変換し、visual layerのCanvasは注入されたcallbackでPNG化します。現時点では両HTMLのUIからは呼び出していません。
+主要module:
 
-`unified-preview.html`ではversion 2統合JSONを検証して表示できるほか、旧gameplay JSONと旧visual map JSONを
-size検証付きで結合できます。各座標についてbaked画像、tile ID、terrain、通行可否、event、encounter zone、
-layer数を表示します。
+- `src/unified-map.mjs`
+- `src/unified-map-adapters.mjs`
+- `src/unified-preview-model.mjs`
+- `src/unified-preview.mjs`
+- `src/cell-selection-channel.mjs`
+- `src/unified-export-browser.mjs`
+- `src/unified-import-preview.mjs`
+- `src/unified-import-plan.mjs`
 
-3画面は`BroadcastChannel`上のversion付き座標messageにより、current cellの`x` / `y`だけを同期します。
-プレビューのセル選択は各editorの該当セルを選択しますが、map内容、current layer、tool、Undo履歴は共有しません。
-`BroadcastChannel`非対応環境では同期だけを無効化し、各画面の単独機能は維持します。
+`index.html` と `editor.html` はまだ1つの編集UIには統合されていません。
 
-`index.html`と`editor.html`はそれぞれ現在stateをversion 2統合JSONとして書き出せます。Gameplay側は空のvisual、
-visual側は安全な既定gameplayを補完する単独snapshotです。「統合プレビューへ送る」は明示操作時だけJSONを
-同一originの一時storageへ置き、プレビューが一度読み取った後に削除します。統合JSONのimportやeditor stateへの
-書戻しはまだ行いません。
+ただし現在は、
 
-プレビューの「取込前チェック」は入力をstateへ適用せず、統合v2、旧gameplay、旧visual、未知形式を判定します。
-Format、version、size、取込可否に加え、migrationで追加される既定データと、旧形式に存在しないため保持できない
-visual / gameplay / layer情報を変更・警告・エラーとして表示します。
+- unified v2 data model
+- legacy migration
+- editor-state → unified v2 adapter
+- unified JSON export
+- read-only preview
+- migration preview
+- target別application plan
+- current-cell座標同期
 
-「適用計画を作成」は取込先をgameplayまたはvisualへ限定し、置換対象、保持対象、decode操作、拒否理由を
-機械可読なplanとして生成して表示します。現在mapと入力mapのsize不一致、旧形式を情報のない側へ適用する操作、
-不正な取込先は拒否します。この段階でもplanを表示するだけでstateは変更しません。
+まで実装済みです。
+
+統合JSONからeditor stateへの**実書戻し**は未完成です。
 
 ---
 
-# 2. `index.html` 仕様
+# 2. `index.html`
 
 ## 2.1 目的
 
-タイルベースの DQ1風マップを編集し、ゲームロジックに必要なセル属性・イベント・エンカウント情報を YAML / JSON として扱うエディタです。
+DQ1風タイルマップのgameplay情報を編集します。
 
-## 2.2 UI 構成
-
-### タイル／ツール
-
-- タイルセット画像読込
-- タイルサイズ指定
-- タイル列数自動計算
-- タイルセットプレビュー
-- タイル選択
-- ペイント
-- 矩形塗り
-- 開始位置設定
-- スポイト
-
-ショートカット:
-
-- `1`: ペイント
-- `2`: 矩形塗り
-- `3`: 開始位置
-- `4`: スポイト
-
-### マップ表示
-
-- width / height
-- zoom
-- grid 表示切替
-- Canvas 上でクリック／ドラッグ編集
-
-### マップ情報
+## 2.2 map metadata
 
 - `map_id`
 - `name`
@@ -96,28 +72,24 @@ visual / gameplay / layer情報を変更・警告・エラーとして表示し�
 - dungeon
 - interior
 
-## 2.3 セルデータ
+## 2.3 cell gameplay fields
 
-必須:
+基本:
 
-```text
-x
-y
-tile_id
-terrain
-passable
-```
+- `x`
+- `y`
+- `tile_id`
+- `terrain`
+- `passable`
 
 任意:
 
-```text
-encounter_zone
-encounter_rate
-damage_per_step
-event
-```
+- `encounter_zone`
+- `encounter_rate`
+- `damage_per_step`
+- `event`
 
-### terrain
+## 2.4 terrain
 
 - grass
 - forest
@@ -134,360 +106,159 @@ event
 - floor
 - wall
 
-## 2.4 event
+## 2.5 event
 
-対応 event type:
+対応type:
 
-### npc
+- npc
+- chest
+- sign
+- door
+- stairs / warp
+- boss
+- inn
+- shop
+- healer
+- quest_flag
 
-- `npc_id`
-- `dialog_id`
-- `facing`: N/S/E/W
-- `move_type`: static/random/patrol
+## 2.6 editing tools
 
-### chest
+- tile paint
+- rectangle fill
+- start-position tool
+- picker
 
-- `item_id`
-- `gold`
-- `flag_id`
+shortcut:
 
-### sign
+- `1`: paint
+- `2`: rectangle
+- `3`: start position
+- `4`: picker
 
-- `text_id`
-
-### door
-
-- `requires_item`
-- 現状 schema 上は `magic_key`
-- `flag_id`
-
-### stairs / warp
-
-- `to_map`
-- `to_x`
-- `to_y`
-
-### boss
-
-- `battle_id`
-- `flag_id`
-
-### inn
-
-- `price`
-
-### shop
-
-- `shop_id`
-
-### healer
-
-- `price`
-
-### quest_flag
-
-- `flag_id`
-- `value`
-
-## 2.5 encounter_tables
-
-マップ単位で encounter table を保持します。
-
-概念構造:
-
-```json
-{
-  "plains": {
-    "entries": [
-      {
-        "monster_id": "スライム",
-        "weight": 5
-      }
-    ]
-  }
-}
-```
-
-各セルは `encounter_zone` により table を参照する想定です。
-
-## 2.6 start_position
-
-```json
-{
-  "x": 0,
-  "y": 0,
-  "facing": "S"
-}
-```
-
-## 2.7 入出力
-
-- YAML 読込
-- JSON 読込
-- YAML 書出し
-- JSON 書出し
-
-タイルセットは保存時に data URL として埋め込む設計です。
-
-## 2.8 検証
+## 2.7 validation
 
 - Ajv 8
 - JSON Schema draft 2020-12
 - `CELL_SCHEMA`
 - `MAP_SCHEMA`
 
-保存前に schema 検証できる UI を持ちます。
+## 2.8 legacy I/O
+
+- YAML import/export
+- JSON import/export
+
+## 2.9 unified v2 export
+
+PR #33時点で以下があります。
+
+- `統合JSON書き出し`
+- `統合プレビューへ送る`
+
+`adaptGameplayEditorState()` を通して現在のgameplay stateをunified v2へ変換します。
+
+visual側は空のvisualを持つsnapshotとなります。
+
+現時点ではunified JSONを `index.html` のgameplay stateへ実際にapplyするUIは未完成です。
 
 ---
 
-# 3. `editor.html` 仕様
+# 3. `editor.html`
 
 ## 3.1 目的
 
-セルごとの画像レイヤーと、セルへ焼き付ける一時的なツールレイヤーを合成しながら編集する、ピクセル／レイヤー系エディタです。
+セル単位のvisual layer、tool layer、pixel assetを扱うvisual editorです。
 
-基本思想は「破壊命令を出すまで元レイヤーを保持する非破壊編集」です。
+基本方針は、明示的にbake / destructive operationを実行するまで編集可能なlayer stateを保持することです。
 
-## 3.2 マップ基本設定
+## 3.2 modes
 
-- セル解像度 `n × n`
-  - min 4
-  - max 128
-  - default 16
-- map 列数 `cols`
-- map 行数 `rows`
-  - 各 1〜64
-- 表示倍率
-  - 2〜40
-- 双一次補間 ON/OFF
-- 背景色
-- マップグリッド ON/OFF
-- セル内部グリッド ON/OFF
-
-## 3.3 編集ツール
-
-- `rasterPen`
-- `gridPen`
-- `picker`
-- `bakeLayer`
-- `cellAffine`
-
-共通入力:
-
-- brush size
-- color
-
-Grid pen:
-
-- 整数スナップ ON/OFF
-
-## 3.4 編集モード
+- map
+- cell
+- image
 
 ### map mode
 
-マップ全体を表示し、セル選択と編集を行います。
+マップ全体を表示。
 
 ### cell mode
 
-current cell のみを表示し、セルを拡大して編集します。
-
-選択状態は以下を分離して管理しています。
-
-- selecting cell
-- current cell
+current cellを拡大表示。
 
 ### image mode
 
-既存の map / cell レイヤー状態から独立した、軽量なドット画像編集ワークスペースです。
+map/cell layer stateとは分離したpixel asset workspace。
 
-- PNG / JPEG / WebP の単一ファイル選択と複数ファイルのドラッグ＆ドロップ
-- `webkitdirectory` による素材フォルダ選択、画像抽出、サムネイル一覧からの読込
-- 元画像プレビュー
-- 1〜512 px の出力幅・高さとアスペクト比維持
-- nearest neighbor / bilinear リサンプリング
-- 単純量子化または median cut による 4 / 8 / 16 / 32 / 64 / 256 色への量子化
-- alpha 保持と Floyd–Steinberg ディザリング
-- カスタムパレットの画像からの抽出、色の追加／編集／削除、nearest color mapping
-- ペン、消しゴム、スポイト、塗りつぶし、直線、矩形
-- 最大50件の全体スナップショットによる Undo / Redo
-- 2〜40倍ズーム、ピクセルグリッド、抽出パレット
-- PNG 書き出し
-- version 付き JSON の書き出し・再読込（RGBA を base64 で保持）
-- 編集結果を current cell の新規ラスタレイヤーへ nearest neighbor で転送
-- 編集結果を current cell 位置の新規 raster tool layer へ nearest neighbor で転送
-- 矩形範囲の選択／ドラッグ移動と、内部クリップボードによるコピー／貼り付け
-- 選択範囲（未選択時は画像全体）の左右反転、上下反転、時計回り／反時計回り90度回転
-- 選択範囲（未選択時は画像全体）の完全一致RGB色置換、透過色指定
+## 3.3 map settings
 
-画像モードの作業データは既存の `current layer` とは別に管理されます。明示的に「現在セルへ送る」または
-「ツールレイヤーへ送る」を実行した場合だけ、新規レイヤーを作成して current layer にします。
+- cell resolution `n × n`: 4〜128
+- cols / rows: 1〜64
+- zoom
+- bilinear toggle
+- background color
+- map grid
+- cell grid
 
-範囲選択中の変形は選択範囲だけを書き換えます。画像全体の90度回転ではキャンバスの幅と高さも入れ替わります。
-色置換はalphaを維持し、透過色指定は一致したピクセルのRGBAを透明へ変更します。
+## 3.4 layer scopes
 
-量子化方式とカスタムパレットは画像JSONの `settings` に保存され、再読込時に復元されます。
+### CELL
 
-素材一覧は画像編集キャンバスとは別の一時stateで、最大500件を保持します。サーバ監視や外部AI APIとの接続は行いません。
+各cellが独自の `layers[]` と `cellCurrentId` を保持します。
 
-UI上でも両方を表示します。
+### TOOL
 
-## 3.5 レイヤースコープ
+bake用の一時layer群です。
 
-現行実装には2種類のレイヤースコープがあります。
+current cellに追従します。
 
-### CELL scope
-
-各 map cell が独自の layer stack を保持します。
-
-### TOOL scope
-
-焼き付けレイヤーツール用の一時レイヤーです。
-
-current cell が変わるとツールレイヤーもそのセル座標へ追従します。
-
-## 3.6 current layer 管理
-
-current layer は一意に決定する設計です。
-
-保持値:
-
-```text
-cell.cellCurrentId
-toolCurrentId
-globalCurrent.scope
-globalCurrent.id
-```
-
-`globalCurrent.scope` は CELL / TOOL のどちらかです。
-
-セル選択、ツール切替、レイヤー削除時には fallback を行い、可能な範囲で current layer を維持します。
-
-## 3.7 layer type
-
-CELL / TOOL 共通で以下を作成できます。
+## 3.5 layer types
 
 - raster
 - grid
 - text
 
-各レイヤーは独立した offscreen canvas を保持します。
-
-## 3.8 layer record
-
-概念上、各レイヤーは少なくとも以下を保持します。
+概念的なlayer record:
 
 ```text
 id
 type
 scope
-cx
-cy
+cx / cy
+name
 visible
 opacity
 blendMode
-name
-canvas
-ctx
+canvas / ctx
 affine
 filters
 filterCache
 text
 ```
 
-### opacity
+## 3.6 current layer
 
-0〜1。
+管理値:
 
-### blendMode
+- `cell.cellCurrentId`
+- `toolCurrentId`
+- `globalCurrent = { scope, id }`
 
-Canvas 2D の composite operation を利用する設計です。デフォルトは `source-over`。
+CELL / TOOL間でfallbackと同期を行います。
 
-### visible
+## 3.7 affine
 
-合成対象かどうかを制御します。
+- translation
+- scale
+- rotation
+- shear X/Y
+- mirror X/Y
+- center pivot
+- gizmo
 
-## 3.9 CELL layer 操作
+runtimeでは2D affine matrix `a,b,c,d,e,f` を保持します。
 
-current cell に対して:
+## 3.8 filters
 
-- raster layer 追加
-- grid layer 追加
-- text layer 追加
-- 上へ移動
-- 下へ移動
-- 削除
-- layer 内容消去
-
-## 3.10 TOOL layer 操作
-
-bake tool 選択時に管理します。
-
-- raster layer 追加
-- grid layer 追加
-- text layer 追加
-- 上へ移動
-- 下へ移動
-- 削除
-- layer 内容消去
-
-管理UIは `ツールレイヤーを編集` 操作で展開する設計です。
-
-## 3.11 bake
-
-### 選択レイヤー -> セルに非破壊焼き付け
-
-ツールレイヤーを保持したまま current cell へ結果を書き込みます。
-
-### 選択レイヤー -> セルに焼き付け後レイヤー削除
-
-焼き付け後、元ツールレイヤーを削除します。
-
-### 可視レイヤーを全て非破壊焼き付け
-
-visible なツールレイヤーをまとめてセルへ反映します。
-
-### opacity
-
-`bakeRespectAlpha` により、焼き付け時にレイヤー opacity を反映するか切替できます。
-
-## 3.12 affine
-
-選択レイヤーへ非破壊で affine matrix を適用します。
-
-パラメータ:
-
-- tx
-- ty
-- sx
-- sy
-- rot
-- kx
-- ky
-- mirror X
-- mirror Y
-
-追加オプション:
-
-- セル中央を中心に scale
-- セル中央を中心に rotate
-
-レイヤー内部では `a,b,c,d,e,f` の2D affine matrix として保持します。
-
-## 3.13 affine gizmo
-
-`cellAffine` または bake tool 内の affine 操作時に表示されます。
-
-- 四隅ハンドル: scale
-- 内側: move
-- 辺中央付近: rotate
-
-ギズモ付近のクリックでセル選択が誤発火しないようガード処理があります。
-
-## 3.14 filter stack
-
-filter は非破壊でレイヤーへ適用されます。
-
-対応:
+non-destructive stack:
 
 - grayscale
 - binarize
@@ -495,137 +266,355 @@ filter は非破壊でレイヤーへ適用されます。
 - dilation
 - gaussian
 
-filter は単独フラグではなく stack として保持し、順番に適用します。
+filter cacheはruntime cacheであり、永続dataそのものではありません。
 
-ベース canvas 自体は変更せず、必要に応じて filter cache を生成する方式です。
+## 3.9 opacity / blend
 
-## 3.15 text layer
+- opacity: 0〜1
+- blend mode: Canvas 2D composite operation
+- default: `source-over`
 
-text layer は少なくとも以下を保持します。
+## 3.10 bake
+
+- selected tool layer → cell non-destructive bake
+- selected tool layer → bake + source delete
+- all visible tool layers → bake
+- alpha respect toggle
+
+## 3.11 text layer
+
+最低限:
 
 - string
 - font
 - color
 
-UIで文字列、CSS font、色を指定できます。
-
-## 3.16 合成／表示
-
-最終表示は概念的に:
-
-```text
-背景
-+ 焼き付け済み cell canvas
-+ visible cell layers
-+ bake tool 選択時の visible tool layers
-```
-
-を合成して生成します。
-
-レイヤーごとに:
-
-- affine
-- filter stack
-- opacity
-- blend mode
-
-を反映します。
-
-## 3.17 画像 I/O
-
-### map
-
-- map image export
-- map image import
-
-### cell
-
-- selected cell image export
-- selected cell image import
-
-## 3.18 JSON I/O
-
-### map
-
-- map JSON export
-- map JSON import
-
-### cell
-
-- cell JSON export
-- cell JSON import
-
-UI 上は textarea へ出力／貼付する方式です。
-
-レイヤー、affine、filter 等も JSON へ保持することを意図した実装になっていますが、round-trip の自動テストはありません。
+text typeはrasterとは別typeとして扱います。
 
 ---
 
-# 4. `index.html` と `editor.html` の差
+# 4. image mode
 
-| 項目 | `index.html` | `editor.html` |
-|---|---|---|
-| 主対象 | ゲームロジック | 画像／レイヤー |
-| タイルID | あり | 必須概念ではない |
-| terrain | あり | なし |
-| passable | あり | なし |
-| encounter | あり | なし |
-| NPC/event | あり | なし |
-| JSON Schema | あり | なし |
-| YAML | あり | なし |
-| cell layer | なし | あり |
-| tool layer | なし | あり |
-| affine | なし | あり |
-| filter stack | なし | あり |
-| blend/opacity | なし | あり |
-| bake | なし | あり |
-| image I/O | tileset中心 | map/cell image I/O |
+## 4.1 input
 
-つまり、現状の最大の構造的課題は「ゲームマップとしての意味」と「画像レイヤーとしての見た目」が別のモデルに分離している点です。
+- PNG
+- JPEG
+- WebP
+- file input
+- drag & drop
+- `webkitdirectory`
+- asset thumbnail list
+- 最大500asset
 
-# 5. 現状を統一仕様として捉える場合の推奨モデル
+## 4.2 pixelation
 
-実装前の詳細な統合方針は [`unified-editor-design.md`](./unified-editor-design.md) に定義しています。
+- output width / height
+- aspect lock
+- nearest neighbor
+- bilinear
+- simple quantization
+- median cut
+- custom palette nearest mapping
+- 4 / 8 / 16 / 32 / 64 / 256 colors
+- Floyd–Steinberg dithering
+- alpha handling
 
-将来統合する場合は、概念的に次のような構造へ寄せると整理しやすいです。
+## 4.3 editing
+
+- pen
+- eraser
+- picker
+- fill
+- line
+- rectangle
+- selection
+- selection move
+- copy / paste
+- flip H / V
+- rotate ±90°
+- exact RGB replace
+- matching color → transparent
+- Undo / Redo
+
+## 4.4 palette
+
+- extracted palette
+- custom palette
+- add / edit / remove
+- current imageから抽出
+
+## 4.5 output
+
+- PNG
+- image JSON
+
+image JSONではRGBAと画像編集設定をround-tripします。
+
+## 4.6 layer transfer
+
+明示操作で:
+
+- image → current CELL raster layer
+- image → TOOL raster layer
+
+へnearest-neighborで転送します。
+
+image workspace自体は転送後も保持します。
+
+---
+
+# 5. legacy visual map/cell I/O
+
+`editor.html` の既存map/cell JSON UIはversion 1のflattened形式です。
+
+## map v1
+
+概念:
+
+```text
+version: 1
+n
+cols
+rows
+backgroundColor
+showGrid
+showCellGrid
+cells[] = composite PNG data URL
+```
+
+## cell v1
+
+概念:
+
+```text
+version: 1
+n
+cx
+cy
+data = composite PNG data URL
+```
+
+この形式では元のCELL layer stackは保存されません。
+
+失われる代表例:
+
+- layer type
+- layer order
+- layer name
+- visibility
+- opacity
+- blend mode
+- affine
+- filters
+- text metadata
+- individual raster/grid content
+- `cellCurrentId`
+
+したがってlegacy v1から非破壊layer stateを復元することはできません。
+
+---
+
+# 6. unified map v2
+
+format:
+
+```text
+format: dq1editor-map
+version: 2
+```
+
+主要構造:
 
 ```text
 Map
  ├─ metadata
- │   ├─ map_id
- │   ├─ name
- │   ├─ type
- │   ├─ bgm
- │   └─ encounter_tables
- ├─ visual settings
- │   ├─ cell_resolution
- │   ├─ background
- │   └─ tileset/assets
- └─ cells[]
-     ├─ gameplay
-     │   ├─ tile_id
-     │   ├─ terrain
-     │   ├─ passable
-     │   ├─ encounter
-     │   └─ event
-     └─ visual
-         ├─ baked raster
+ ├─ size
+ ├─ gameplay
+ ├─ cells[]          gameplay cells
+ └─ visual
+     ├─ cell_resolution
+     ├─ background
+     └─ cells[]
+         ├─ baked
          └─ layers[]
-             ├─ raster/grid/text
-             ├─ affine
-             ├─ filters
-             ├─ opacity
-             └─ blendMode
 ```
 
-ツールレイヤーは保存済みマップデータとは別の editor workspace state として扱うのが自然です。
+## 6.1 visual layer in unified v2
 
-# 6. 現在の既知注意点
+現行forward adapterは少なくとも以下を扱います。
 
-- `toolLayerEditButton` の重複 ID は解消済み。
-- `test/p0-static-check.mjs` による JavaScript 構文／HTML ID 一意性チェックのみで、ブラウザ自動テストはない。
-- `editor.html` が1ファイルに集中している。
-- `index.html` と `editor.html` のモデルが未統合。
-- open PR に既に master と重複している可能性の高い旧ブランチが残っている。
+- raster
+- grid
+- text
+- id
+- visible
+- opacity
+- blend mode
+- affine
+- filter stack
+- raster/grid content
+- text string / font / color
 
-以上が 2026-09-03 調査時点の現行仕様です。
+## 6.2 migration
+
+対応済み:
+
+- legacy gameplay JSON → unified v2
+- legacy visual map v1 → unified v2
+- gameplay + visual legacy merge
+
+legacy visualからは存在しないlayer stackを捏造しません。
+
+---
+
+# 7. unified preview
+
+`unified-preview.html` はread-onlyです。
+
+## 7.1 display
+
+座標単位で:
+
+- baked image
+- tile ID
+- terrain
+- passable
+- event
+- encounter zone
+- layer count
+
+を確認できます。
+
+## 7.2 migration preview
+
+`src/unified-import-preview.mjs` により、apply前に次を確認します。
+
+- source format
+- version
+- size
+- migration changes
+- missing information
+- validation errors
+
+対応source:
+
+- unified v2
+- legacy gameplay
+- legacy visual
+- unknown / invalid
+
+## 7.3 application plan
+
+`src/unified-import-plan.mjs` によりtarget別のplanを生成します。
+
+対象:
+
+- gameplay
+- visual
+
+planは概ね:
+
+- replace
+- preserve
+- decode operations
+- warnings
+- rejection reasons
+
+を表します。
+
+現時点では**plan生成のみ**で、stateへapplyしません。
+
+---
+
+# 8. browser integration
+
+## 8.1 unified export
+
+両editorからunified JSONをdownload可能です。
+
+## 8.2 preview handoff
+
+`src/unified-export-browser.mjs` により、明示操作時のみ:
+
+1. unified JSONをsame-origin storageへ保存
+2. `unified-preview.html` を開く
+3. preview側で1回読み取る
+4. storageから削除
+
+というone-shot handoffを行います。
+
+## 8.3 current-cell sync
+
+`BroadcastChannel` で3画面間の `x/y` のみ同期します。
+
+同期しないもの:
+
+- map data
+- layer state
+- current layer
+- tool
+- Undo history
+
+---
+
+# 9. tests
+
+主要Node tests:
+
+- `test/p0-static-check.mjs`
+- `test/unified-map.test.mjs`
+- `test/unified-map-adapters.test.mjs`
+- `test/unified-preview-model.test.mjs`
+- `test/cell-selection-channel.test.mjs`
+- `test/unified-export-browser.test.mjs`
+- `test/unified-import-preview.test.mjs`
+- `test/unified-import-plan.test.mjs`
+
+PR #33ではこれらが成功しています。
+
+実ブラウザE2Eは依然として限定的です。
+
+---
+
+# 10. 未実装 / 次段階
+
+## 10.1 gameplay unified import apply
+
+次の優先作業。
+
+```text
+JSON
+ ↓
+migration / validation
+ ↓
+application plan
+ ↓
+explicit apply
+ ↓
+index.html gameplay state
+```
+
+visualを変更しない片側適用とします。
+
+## 10.2 visual unified import apply
+
+gameplay適用とは別段階。
+
+必要:
+
+- PNG decode
+- baked cell restore
+- raster / grid / text restore
+- opacity / blend / affine / filters restore
+- ID collision / remap
+- safe current-layer reconstruction
+
+## 10.3 visual map/cell JSON v2
+
+legacy v1とは別に、CELL layer stackを保持する非破壊visual formatが必要です。
+
+## 10.4 UI統合
+
+上記のimport/export round-tripが安定した後に検討します。
+
+`index.html` と `editor.html` の全面統合はまだ実施しません。
