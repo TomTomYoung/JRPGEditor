@@ -1,153 +1,238 @@
 # DQ1Editor 開発進捗
 
 最終調査日: 2026-09-03 (JST)
+対象ブランチ: `master`
 
 ## 1. 現在地
 
-現行 `master` は `ca5782e600ba7c7ce6832158ec58302f6772da64`（2025-09-30）です。
+確認時点の `master` HEAD:
 
-開発は大きく2段階に分かれています。
+- `d6fd9256d1ceaeec3d70c176deff73d6cf219b0f`
+- PR #31 merge
+- `Add unified map v2 + image-mode features and minimal Node static tests`
 
-- `index.html`: DQ1風マップの論理データ編集基盤
-- `editor.html`: セル／画像レイヤー編集基盤
+現在のDQ1Editorは大きく3層に分かれています。
 
-直近の開発はほぼ `editor.html` に集中しており、特に「セルごとのレイヤースタック」と「焼き付け用ツールレイヤー」を整理し、操作対象となる current layer を統一する方向で進んでいます。
+1. `index.html`
+   - DQ1風マップの gameplay / logical data 編集
+2. `editor.html`
+   - map / cell visual layer 編集
+   - image asset / pixel editing
+3. `src/unified-map.mjs`
+   - gameplay と visual を将来統合するための UI 非依存 v2 data model / migration / validation 基盤
 
-## 2. 実装済みの主な進捗
+画像編集機能はかなり揃いました。現在の主要課題は **live editor state の非破壊 serialization** と、その後の gameplay / visual 統合です。
 
-### 2.1 初期の表示・編集系
+---
 
-PR #1〜#2 で以下を追加。
+## 2. 既存 visual editor の到達点
 
-- 背景色選択
-- マップグリッド表示切替
-- セル内部グリッド表示切替
+`editor.html` には以下が実装済みです。
 
-### 2.2 非破壊フィルタ
+### map / cell editing
 
-PR #3〜#7 でレイヤーフィルタを段階的に追加・整理。
+- map mode / cell mode
+- cell resolution / map size / zoom
+- selecting cell / current cell 分離
+- CELL layer stack
+- TOOL layer stack
+- raster / grid / text layer
+- unified current layer routing
+- opacity / blend mode / visibility
+- affine transform / gizmo
+- non-destructive filter stack
+- bake workflow
+- map / cell image import/export
 
-現在のフィルタ種別:
+### image mode
 
-- grayscale
-- binarize
-- erosion
-- dilation
-- gaussian
+PR #29〜#31 で以下まで実装済みです。
 
-最終的に単純なチェックボックス群ではなく、順序を持つ filter stack として管理される構造になっています。
-
-### 2.3 アフィン変形
-
-PR #8、#13、#14 などで以下を追加・修正。
-
-- 平行移動
-- 拡大縮小
-- 回転
-- shear X/Y
-- mirror X/Y
-- セル中央基準での拡大縮小
-- セル中央基準での回転
-- ドラッグ操作用アフィンギズモ
-- ギズモ操作時のセル誤選択防止
-
-### 2.4 マップ／セル編集モード
-
-PR #9〜#12 で以下を実装。
-
-- マップモード
-- セルモード
-- ズーム +/-
-- ズームスライダー
-- セルモードでは current cell のみを拡大表示
-- 選択セルと current cell の区別
-- current cell の強調表示
-
-### 2.5 レイヤー合成
-
-PR #15〜#16 でレイヤーごとに以下を追加。
-
-- blend mode
-- opacity
-- 焼き付け時に opacity を反映するかの切替
-
-表示時・焼き付け時の両方でレイヤー属性を利用する設計です。
-
-### 2.6 マップ／セル I/O
-
-PR #17 で以下を追加。
-
-- マップ画像書き出し
-- マップ画像読み込み
-- マップJSON書き出し
-- マップJSON読み込み
-- セル画像書き出し
-- セル画像読み込み
-- セルJSON書き出し
-- セルJSON読み込み
-
-### 2.7 セル単位レイヤースタック
-
-PR #18 で構造が大きく変更されました。
-
-- 各セルが独自の `layers` を保持
-- 各セルが `cellCurrentId` を保持
-- raster / grid / text のセルレイヤー追加
-- レイヤー移動、削除、消去
-- セルレイヤーをマップ合成に参加
-
-これが現在の `editor.html` の中核です。
-
-### 2.8 焼き付け用ツールレイヤー
-
-PR #18〜#20 で、セルレイヤーとは別に「焼き付けレイヤーツール」を導入。
-
-主な仕様:
-
-- ツールレイヤーは current cell を基準位置として保持
-- raster / grid / text を追加可能
-- 非破壊焼き付け
-- 焼き付け後にツールレイヤーを削除する破壊的焼き付け
-- 可視ツールレイヤーの一括焼き付け
-- bake tool が非選択時はツールレイヤーを通常表示から外す
-- bake tool 中はアフィンギズモを再利用可能
-
-### 2.9 current layer の統一
-
-PR #23、#25、#26 で current layer 周りを整理。
-
-現行実装は以下の3つを同期しています。
-
-- セルスコープの current: `cellCurrentId`
-- ツールスコープの current: `toolCurrentId`
-- 全体 current: `globalCurrent = { scope, id }`
-
-操作対象をセルレイヤー／ツールレイヤー間で一意に切り替える設計です。
-
-### 2.10 ツールレイヤー編集 UI
-
-PR #27〜#28 で以下を追加。
-
-- `ツールレイヤーを編集` ボタン
-- bake tool を開いた時のみレイヤー管理部を展開
-- ツールレイヤー管理パネルを常時露出させない UI
-
-### 2.11 軽量画像編集モード
-
-`editor.html` に map / cell とは独立した image mode を追加しました。
-
-- ファイル選択およびドラッグ＆ドロップによる PNG / JPEG / WebP 読込
-- nearest / bilinear 縮小、色数制限、alpha 保持、ディザリング
-- ピクセルグリッド付き拡大表示と抽出パレット
-- ペン、消しゴム、スポイト、塗りつぶし、直線、矩形
+- PNG / JPEG / WebP load
+- single file / multi-file D&D
+- `webkitdirectory` asset folder
+- thumbnail asset browser
+- nearest / bilinear resampling
+- simple quantization
+- median cut
+- custom palette nearest mapping
+- Floyd–Steinberg dithering
+- alpha handling
+- pen / eraser / picker / fill / line / rect
+- rectangular selection
+- selection move
+- internal copy / paste
+- flip horizontal / vertical
+- rotate ±90°
+- exact RGB replace
+- matching color to transparent
 - Undo / Redo
-- PNG と version 付き JSON の書き出し、JSON 再読込
+- PNG export
+- image JSON round-trip
+- image -> current CELL raster layer
+- image -> TOOL raster layer
 
-画像ワークスペースの状態と入力イベントは既存のセル／ツールレイヤーから分離しています。
+画像編集の基本機能追加は一旦完了扱いとします。
 
-## 3. 現在 open の PR
+---
 
-調査時点で open PR は次の4件です。
+## 3. PR #31: unified map v2 foundation
+
+PR #31 で `src/unified-map.mjs` と `doc/unified-editor-design.md` が追加されました。
+
+### unified format
+
+- `format: "dq1editor-map"`
+- `version: 2`
+- `metadata`
+- `size`
+- `gameplay`
+- `cells[]` gameplay cells
+- `visual`
+- `visual.cells[]`
+
+### 実装済み関数
+
+- `validateUnifiedMap`
+- `assertUnifiedMap`
+- `serializeUnifiedMap`
+- `parseUnifiedMap`
+- `migrateGameplayMap`
+- `migrateVisualMap`
+- `mergeLegacyMaps`
+
+### migration
+
+- legacy gameplay JSON -> unified v2
+- legacy `editor.html` visual map JSON v1 -> unified v2
+- gameplay / visual legacy JSON の size 一致時 merge
+
+### tests
+
+`test/unified-map.test.mjs` に Node built-in test runner を使ったテストを追加。
+
+- validation
+- gameplay migration
+- visual migration
+- legacy merge
+- JSON round-trip
+
+`test/p0-static-check.mjs` では引き続き以下を確認します。
+
+- inline JavaScript syntax
+- duplicate HTML id
+- required controls
+
+PR #31 ではこれらが成功しています。
+
+---
+
+## 4. 重要: unified v2 と editor serialization はまだ接続されていない
+
+PR #31 により unified format の**純粋データ層**はできましたが、`editor.html` の既存 map / cell JSON I/O はまだ旧方式です。
+
+### 現行 map JSON export
+
+現行コードは概ね次です。
+
+```js
+{
+  version: 1,
+  n,
+  cols,
+  rows,
+  backgroundColor,
+  showGrid,
+  showCellGrid,
+  cells: mapCells.map(cell => cell.canvas.toDataURL("image/png"))
+}
+```
+
+各 cell の composite canvas を PNG 化して保存するため、保存時に layer stack は flatten されます。
+
+### 現行 cell JSON export
+
+同様に cell 単体も:
+
+```js
+{
+  version: 1,
+  n,
+  cx,
+  cy,
+  data: mapCells[index].canvas.toDataURL("image/png")
+}
+```
+
+であり、editable layer structure は保存されません。
+
+### 現時点で失われる情報
+
+- layer id
+- type
+- order
+- name
+- visible
+- opacity
+- blendMode
+- affine
+- filter stack
+- text metadata
+- `cellCurrentId`
+- raster/grid layer の個別内容
+
+したがって、**`src/unified-map.mjs` の存在だけでは editor の非破壊保存問題は解決していません。**
+
+---
+
+## 5. unified v2 の現在の限界
+
+`src/unified-map.mjs` は統合形式の骨格として有効ですが、まだ runtime editor adapter ではありません。
+
+現在未実装:
+
+- `editor.html` live state -> serializable visual layer model
+- serializable visual layer model -> `editor.html` live state
+- raster/grid/text 各 layer の完全 round-trip
+- affine/filter/opacity/blend/text の round-trip
+- cell current layer の復元
+- imported layer id の collision handling
+- `index.html` live state adapter
+- unified v2 をUIから import/exportする導線
+- read-only unified preview
+
+また validator は format / coordinates / raster content 等の基礎検証が中心で、layer の全編集属性を厳密に検証する段階にはまだ到達していません。
+
+---
+
+## 6. テスト状況
+
+### 自動で確認済み
+
+- Node static check
+- duplicate ID check
+- unified v2 migration unit tests
+- unified v2 JSON semantic round-trip
+
+### 未確認 / 弱い
+
+ブラウザ自動化環境がないため、実UI E2Eは依然弱いです。
+
+- image D&D
+- folder chooser
+- pixel tools の長い操作列
+- image -> CELL / TOOL transfer
+- affine / filter / bake UI 回帰
+- map / cell JSON live round-trip
+- unified format UI integration
+
+Playwright導入が環境要因で失敗する場合、同じ導入試行を繰り返すより純粋関数のNode testsを増やす方を優先します。
+
+---
+
+## 7. open PR
+
+旧PRとして以下が残っています。
 
 - #19 `Improve layer scope routing and serialization fidelity`
 - #21 `Align tool layers with current cell and centralize layer selection`
@@ -293,28 +378,30 @@ Planには置換／decode操作、保持する反対側のデータとworkspace 
 
 ### 5.2 2つのエディタが未統合
 
-`index.html` は DQ1ゲームデータ寄り、`editor.html` は画像レイヤー寄りで、データ構造も別です。
+#21/#22/#24 は既に master に取り込まれた機能と重複する旧ブランチの可能性が高いです。
 
-そのため現状は、1つの DQ1 マップを作る際に
+#19 は serialization 関連のアイデアを含むため参照価値はありますが、現在の master から大きく乖離しています。**そのまま merge せず、必要な考え方だけを現行コードへ移植する対象**とします。
 
-- 論理情報
-- 見た目／レイヤー情報
+---
 
-を同じデータモデルで扱うところまでは到達していません。
+## 8. 現在の優先順位
 
-### 5.3 `editor.html` の責務が大きい
+1. **editor live visual state の非破壊 serialization / deserialization**
+2. raster / grid / text + affine / filter / opacity / blend / text の round-trip tests
+3. legacy visual JSON v1 backward compatibility
+4. visual serializer と `src/unified-map.mjs` の adapter 接続
+5. `index.html` gameplay state adapter
+6. read-only unified preview
+7. unified import/export UI
+8. 最後に入口 / UI 統合
 
-HTML/CSS/状態管理/レンダリング/I/O/フィルタ/アフィン/レイヤー管理が1ファイルに集中しています。
+`index.html` と `editor.html` の全面マージはまだ行いません。
 
-今後変更量が増える場合、少なくとも以下の分離が有効です。
+---
 
-- state/model
-- renderer
-- layer/filter/affine
-- import/export
-- UI binding
+## 9. 現在の評価
 
-## 6. 次に進めるなら優先度が高い項目
+画像素材制作機能は実用域に近づいています。またPR #31で gameplay / visual 統合のデータ設計も始まりました。
 
 1. open PR #19/#21/#22/#24 の整理・close
 2. 実ブラウザ環境で画像編集および map / cell 操作の P0 回帰確認
@@ -324,8 +411,14 @@ HTML/CSS/状態管理/レンダリング/I/O/フィルタ/アフィン/レイヤ
 6. 最低限のブラウザ自動テスト導入
 7. `editor.html` のモジュール分割
 
-## 7. 進捗の要約
+```text
+editor runtime layer state
+        ↓  未接続
+non-destructive visual serialization
+        ↓
+unified map v2
+```
 
-現状は「単純なマップペイント試作」段階を越えており、`editor.html` には画像編集ソフトに近いレイヤー操作基盤がかなり実装されています。
+の中央部分が欠けています。
 
-一方で、DQ1ゲームデータ編集機能を持つ `index.html` と画像レイヤー編集機能を持つ `editor.html` がまだ別系統なので、プロジェクト全体としては「編集機能の部品は揃ってきたが、最終的な統一 DQ1Editor には未統合」という段階です。
+次の実装では新しい画像機能を増やすより、この保存・復元経路を完成させることが最優先です。
