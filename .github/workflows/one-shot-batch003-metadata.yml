@@ -1,0 +1,82 @@
+name: One-shot batch-003 monster metadata
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/one-shot-batch003-metadata.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Update batch-003 manifest and roster
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+
+          roster_path = Path('assets/monsters/roster.json')
+          manifest_path = Path('assets/monsters/manifest.json')
+          roster = json.loads(roster_path.read_text(encoding='utf-8'))
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+
+          batch = [m for m in roster['monsters'] if m.get('batch') == 'batch-003']
+          if len(batch) != 8:
+              raise SystemExit(f'expected 8 batch-003 items, got {len(batch)}')
+
+          manifest_by_id = {m['id']: m for m in manifest['monsters']}
+          for item in batch:
+              item['status'] = 'generated'
+              monster_id = item['id']
+              path = f'assets/monsters/generated/batch-003/{monster_id}.png'
+              if not Path(path).exists():
+                  raise SystemExit(f'missing generated sprite: {path}')
+              manifest_by_id[monster_id] = {
+                  'id': monster_id,
+                  'name': item['name'],
+                  'status': 'generated',
+                  'family': item['family'],
+                  'path': path,
+                  'batch': 'batch-003',
+                  'recommended_size': item.get('recommended_size', [48, 48]),
+                  'recommended_colors': item.get('recommended_colors', 16),
+                  'tags': item.get('tags', []),
+              }
+
+          existing_order = [m['id'] for m in manifest['monsters']]
+          manifest['monsters'] = [manifest_by_id[mid] for mid in existing_order]
+          for item in batch:
+              if item['id'] not in existing_order:
+                  manifest['monsters'].append(manifest_by_id[item['id']])
+
+          manifest['generated_at'] = '2026-09-04'
+          roster_path.write_text(json.dumps(roster, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Static regression check
+        run: node test/p0-static-check.mjs
+      - name: Monster asset tests
+        run: node --test test/monster-assets.test.mjs test/monster-roster.test.mjs test/monster-approval.test.mjs
+      - name: Full Node tests
+        run: node --test test/*.test.mjs
+      - name: Whitespace check
+        run: git diff --check
+      - name: Commit batch-003 metadata
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add assets/monsters/manifest.json assets/monsters/roster.json
+          if git diff --cached --quiet; then
+            echo 'No metadata changes to commit'
+          else
+            git commit -m 'Register generated monster batch 003'
+            git push origin master
+          fi
