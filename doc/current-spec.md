@@ -11,8 +11,21 @@ DQ1Editor は現在、用途の異なる2つの単一HTMLアプリで構成さ�
 |---|---|
 | `index.html` | DQ1風マップの論理データ編集 |
 | `editor.html` | セル／マップ画像のレイヤー編集 |
+| `unified-preview.html` | gameplay / visual統合データの読取専用表示 |
 
 両者は現時点では直接統合されていません。
+
+統合準備として、`src/unified-map.mjs`にversion 2共通形式のvalidator / serializerと、既存gameplay / visual
+map JSONからのmigration関数があります。`src/unified-map-adapters.mjs`は両エディタのstate snapshotを共通形式へ
+変換し、visual layerのCanvasは注入されたcallbackでPNG化します。現時点では両HTMLのUIからは呼び出していません。
+
+`unified-preview.html`ではversion 2統合JSONを検証して表示できるほか、旧gameplay JSONと旧visual map JSONを
+size検証付きで結合できます。各座標についてbaked画像、tile ID、terrain、通行可否、event、encounter zone、
+layer数を表示します。
+
+3画面は`BroadcastChannel`上のversion付き座標messageにより、current cellの`x` / `y`だけを同期します。
+プレビューのセル選択は各editorの該当セルを選択しますが、map内容、current layer、tool、Undo履歴は共有しません。
+`BroadcastChannel`非対応環境では同期だけを無効化し、各画面の単独機能は維持します。
 
 ---
 
@@ -274,19 +287,34 @@ current cell のみを表示し、セルを拡大して編集します。
 
 既存の map / cell レイヤー状態から独立した、軽量なドット画像編集ワークスペースです。
 
-- PNG / JPEG / WebP のファイル選択（複数選択時は先頭を使用）とドラッグ＆ドロップ
+- PNG / JPEG / WebP の単一ファイル選択と複数ファイルのドラッグ＆ドロップ
+- `webkitdirectory` による素材フォルダ選択、画像抽出、サムネイル一覧からの読込
 - 元画像プレビュー
 - 1〜512 px の出力幅・高さとアスペクト比維持
 - nearest neighbor / bilinear リサンプリング
-- 4 / 8 / 16 / 32 / 64 / 256 色への量子化
+- 単純量子化または median cut による 4 / 8 / 16 / 32 / 64 / 256 色への量子化
 - alpha 保持と Floyd–Steinberg ディザリング
+- カスタムパレットの画像からの抽出、色の追加／編集／削除、nearest color mapping
 - ペン、消しゴム、スポイト、塗りつぶし、直線、矩形
 - 最大50件の全体スナップショットによる Undo / Redo
 - 2〜40倍ズーム、ピクセルグリッド、抽出パレット
 - PNG 書き出し
 - version 付き JSON の書き出し・再読込（RGBA を base64 で保持）
+- 編集結果を current cell の新規ラスタレイヤーへ nearest neighbor で転送
+- 編集結果を current cell 位置の新規 raster tool layer へ nearest neighbor で転送
+- 矩形範囲の選択／ドラッグ移動と、内部クリップボードによるコピー／貼り付け
+- 選択範囲（未選択時は画像全体）の左右反転、上下反転、時計回り／反時計回り90度回転
+- 選択範囲（未選択時は画像全体）の完全一致RGB色置換、透過色指定
 
-画像モードの作業データは既存の `current layer` とは別に管理され、モードを往復しても map / cell のレイヤー選択や内容を変更しません。
+画像モードの作業データは既存の `current layer` とは別に管理されます。明示的に「現在セルへ送る」または
+「ツールレイヤーへ送る」を実行した場合だけ、新規レイヤーを作成して current layer にします。
+
+範囲選択中の変形は選択範囲だけを書き換えます。画像全体の90度回転ではキャンバスの幅と高さも入れ替わります。
+色置換はalphaを維持し、透過色指定は一致したピクセルのRGBAを透明へ変更します。
+
+量子化方式とカスタムパレットは画像JSONの `settings` に保存され、再読込時に復元されます。
+
+素材一覧は画像編集キャンバスとは別の一時stateで、最大500件を保持します。サーバ監視や外部AI APIとの接続は行いません。
 
 UI上でも両方を表示します。
 
@@ -544,6 +572,8 @@ UI 上は textarea へ出力／貼付する方式です。
 
 # 5. 現状を統一仕様として捉える場合の推奨モデル
 
+実装前の詳細な統合方針は [`unified-editor-design.md`](./unified-editor-design.md) に定義しています。
+
 将来統合する場合は、概念的に次のような構造へ寄せると整理しやすいです。
 
 ```text
@@ -579,8 +609,8 @@ Map
 
 # 6. 現在の既知注意点
 
-- `editor.html` に `id="toolLayerEditButton"` が重複している。
-- automated test がない。
+- `toolLayerEditButton` の重複 ID は解消済み。
+- `test/p0-static-check.mjs` による JavaScript 構文／HTML ID 一意性チェックのみで、ブラウザ自動テストはない。
 - `editor.html` が1ファイルに集中している。
 - `index.html` と `editor.html` のモデルが未統合。
 - open PR に既に master と重複している可能性の高い旧ブランチが残っている。

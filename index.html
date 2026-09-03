@@ -404,6 +404,7 @@ const mapCtx = mapCanvas.getContext("2d");
 const tilesetCanvas = D("tilesetCanvas");
 const tilesetCtx = tilesetCanvas.getContext("2d");
 let mouseDown = false;
+let cellSelectionChannel = null;
 
 function initAjv(){
   const ajv = new Ajv({allErrors:true, strict:false});
@@ -637,8 +638,9 @@ mapCanvas.addEventListener("mousemove", e=>{
 /* =======================
    選択セル → プロパティパネル
    ======================= */
-function selectCell(cell, focus=true){
+function selectCell(cell, focus=true, broadcast=true){
   state.ui.selectedCell = cell;
+  if(focus && broadcast) cellSelectionChannel?.publish(cell.x, cell.y);
   D("cell_x").value = cell.x;
   D("cell_y").value = cell.y;
   D("cell_tile_id").value = cell.tile_id|0;
@@ -929,6 +931,15 @@ D("exportJsonBtn").addEventListener("click", ()=>{
 syncStateToForm();
 drawTileset();
 drawMap();
+import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
+  cellSelectionChannel = createCellSelectionChannel({
+    source: "gameplay-editor",
+    onSelection: ({ x, y }) => {
+      const cell = state.map.cells.find(item => item.x === x && item.y === y);
+      if(cell) selectCell(cell, true, false);
+    }
+  });
+}).catch(error => console.warn("Current cell sync is unavailable.", error));
 </script>
 </body>
 </html>
