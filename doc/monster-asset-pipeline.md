@@ -45,10 +45,12 @@ nearest / quantization / palette調整
   ↓
 pixel edit
   ↓
-必要なら approved/ へ昇格
+approved候補PNG + manifest更新案を書出し
+  ↓
+ユーザー確認後 approved/ へ配置・manifest反映
 ```
 
-半自動運用では「生成とリポジトリ格納」までを自動寄りにし、最終ドット調整はユーザーが行う。
+半自動運用では「生成とリポジトリ格納」までを自動寄りにし、最終ドット調整と採否判断はユーザーが行う。
 
 ---
 
@@ -201,9 +203,17 @@ moss_blob_elder.png
 }
 ```
 
+採用後は元の `path` を残したまま、次を追加する。
+
+```json
+{
+  "status": "approved",
+  "approved_path": "assets/monsters/approved/moss_blob.png"
+}
+```
+
 将来追加可能なfield:
 
-- `approved_path`
 - `palette`
 - `source_prompt_id`
 - `notes`
@@ -231,7 +241,11 @@ moss_blob_elder.png
 3. 必要に応じてnearest縮小・量子化
 4. pixel edit
 5. 必要に応じてCELL / TOOL layerへ送る
-6. 採用素材は将来 `approved/` へ移す
+6. `approved PNG` で `<id>.png` を書き出す
+7. `manifest更新JSON` でその個体を `status: approved` / `approved_path` 付きにしたmanifest更新案を書き出す
+8. PNGを `assets/monsters/approved/` へ配置し、更新案を確認して正式 `manifest.json` へ反映する
+
+browser側はGitHubへ自動commitしない。最終採用の意思決定とリポジトリ反映を分離する。
 
 ---
 
@@ -293,7 +307,7 @@ assets/monsters/generated/batch-001/
 - クリックした素材を既存 `loadImageSource()` 経由でimage modeへ読込
 - `recommended_size` を幅 / 高さへ反映
 - `recommended_colors` を色数へ反映
-- 将来 `approved_path` が存在する場合はそちらを優先
+- `approved_path` が存在する場合はそちらを優先
 
 既存のローカルファイル、drag & drop、`webkitdirectory` 素材一覧とは別stateとして扱い、それらの機能を置き換えない。
 
@@ -314,15 +328,35 @@ manifestとPNGはsame-originの相対URLで取得するため、`editor.html` �
 - `status` が `generated` / `approved` のいずれか
 - `family` / `tags` の基本型
 
-実装時の自動確認では既存Node test群を含む24テストとstatic HTML/JavaScript checkが成功した。
+### 12.2 approval export workflow
+
+Monsters一覧から素材を開いた場合、image modeは編集中個体のmetadataを保持する。
+
+保持対象はimage JSONにも含めるため、画像JSONを保存して後日再開しても対象monster IDを復元できる。
+
+編集後に次を利用できる。
+
+- `approved PNG`
+  - 現在のpixel workspaceを `<id>.png` として書き出す
+- `manifest更新JSON`
+  - 現在のmanifestを複製し、対象個体だけを `status: approved` に変更
+  - `approved_path: assets/monsters/approved/<id>.png` を設定
+  - `manifest.approved.<id>.json` として書き出す
+
+重要なのは、この操作が**候補ファイルの書出しまで**であること。`approved/` への配置やGitHub commitは自動実行しない。
+
+`test/monster-approval.test.mjs` で、承認UI、monster IDの引継ぎ、image JSON metadataへの保存、approved path生成を静的確認する。
+
+実装時はstatic HTML/JavaScript check、monster asset test、monster approval test、既存Node test全体、`git diff --check` が成功した。
 
 ---
 
 ## 13. 現段階で自動化しないもの
 
-- `approved/` への自動昇格
+- `approved/` への自動ファイル配置
 - editorからGitHubへの自動commit
 - 外部AI APIのeditor内組込み
 - ユーザー確認なしの量子化・ドット修正
+- ユーザー確認なしの `status: approved` 確定
 
 このため現在の運用は引き続き**半自動**であり、生成・格納・manifest登録まではAI側、最終編集・採否判断はユーザー側とする。
