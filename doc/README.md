@@ -11,7 +11,8 @@
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` と共通moduleの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export境界、段階的統合方針
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け作業指示書。現在は画像機能追加ではなく unified import適用を中心に管理
-- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材のロスター設計、画像規格、生成→格納→ドット編集の半自動運用方針
+- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材の画像規格、生成→格納→ドット編集→approved候補書出しの半自動運用方針
+- [monster-roster.md](./monster-roster.md) — 40体を5バッチ×8体で管理するproduction roster。機械可読な正本は `assets/monsters/roster.json`
 
 ## 実装基準
 
@@ -27,7 +28,7 @@ PR #33 merge commit:
 
 - `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
 
-その後のドキュメント更新で `master` HEAD は進むため、このSHAは実装内容の基準点として扱います。
+その後のドキュメント更新とmonster asset pipeline実装で `master` HEAD は進むため、このSHAは統合基盤の基準点として扱います。
 
 ## 現在の構成
 
@@ -56,8 +57,20 @@ visual / pixel / layer editor。
 - image mode
 - asset folder / palette / pixel editing / selection / transform
 - image → CELL / TOOL layer転送
+- manifest連動 `Monsters` asset browser
+- monster ID / metadataをimage workspaceへ引継ぎ
+- approved候補PNG / manifest更新案の書出し
 - unified v2 JSON export
 - unified previewへのone-shot受渡し
+
+### `assets/monsters/`
+
+モンスター素材pipeline。
+
+- `manifest.json`: 実在するgenerated / approved素材
+- `roster.json`: 40体production plan
+- `generated/`: 未調整素材
+- `approved/`: 採用済み素材
 
 ### `unified-preview.html`
 
@@ -91,11 +104,11 @@ UI非依存の統合処理を段階的に分離しています。
 
 一方、統合JSONを既存editor stateへ実際に書き戻す処理はまだ未完成です。
 
-現在の次段階は:
+現在の統合エディタ側の次段階は:
 
 1. gameplay側の明示的 import apply
 2. visual側のPNG decode / layer復元
 3. visual map/cell JSONの非破壊round-trip
 4. その後に統合UIを進める
 
-です。
+monster asset pipeline側は `batch-002` のplanned 8体から順に生成・manifest登録を進める。
