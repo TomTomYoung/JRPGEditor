@@ -1,0 +1,46 @@
+name: One-shot monster approval integration
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - tools/patch_monster_approval.py
+      - test/monster-approval.test.mjs
+      - .github/workflows/one-shot-monster-approval.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Patch editor
+        run: python3 tools/patch_monster_approval.py
+      - name: Normalize patch whitespace
+        run: sed -i 's/[[:space:]]\+$//' editor.html
+      - name: Static regression check
+        run: node test/p0-static-check.mjs
+      - name: Monster manifest test
+        run: node --test test/monster-assets.test.mjs
+      - name: Monster approval test
+        run: node --test test/monster-approval.test.mjs
+      - name: Full Node tests
+        run: node --test test/*.test.mjs
+      - name: Whitespace check
+        run: git diff --check
+      - name: Commit approval integration
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add editor.html
+          if git diff --cached --quiet; then
+            echo 'No editor changes to commit'
+          else
+            git commit -m 'Add monster approval export workflow'
+            git push origin master
+          fi
