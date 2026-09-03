@@ -1,464 +1,571 @@
 # Codex向け作業指示書: DQ1Editor 次期作業
 
 最終更新: 2026-09-03
+対象: 現行 `master`
 
-## 0. この文書の位置づけ
+## 0. 最初に読むこと
 
-この文書は、Codex に DQ1Editor の次の実装作業を依頼するための現行指示書である。
-
-**画像編集モードの初期実装は完了済み。新規に同じ機能を作り直してはならない。**
-
-まず必ず以下を読むこと。
+作業開始前に必ず次を読む。
 
 1. `doc/progress.md`
 2. `doc/current-spec.md`
 3. この文書
-4. 現行 `editor.html`
+4. `editor.html`
 5. 必要に応じて `index.html`
+6. serialization作業時のみ open PR #19 の差分
 
-既存実装を前提に、差分を最小化しながら次の段階へ進めること。
+**過去のP1〜P4画像機能はPR #30でほぼ実装済みである。同じ機能を作り直してはならない。**
 
 ---
 
-# 1. 現在の到達点
+# 1. 現在の基準リビジョン
 
-## 1.1 画像編集モード
+確認時点の `master` HEAD:
 
-PR #29 およびその後の修正で、以下は実装済み。
+- `96a7c2ad1fd9c68f0e3f69b169cef1316cf42134`
+- PR #30 merge
 
-- `map / cell / image` の編集モード切替
-- PNG / JPEG / WebP のファイル読込
-- ドラッグアンドドロップ
-- 元画像プレビュー
-- 出力幅 / 高さ指定
-- アスペクト比維持
+PR #30:
+
+`Image editor: asset browser, quantization/palette, selection/transform, layer transfer, and add static checks`
+
+---
+
+# 2. 実装済み: 再実装禁止
+
+## 2.1 基本 image mode
+
+以下は実装済み。
+
+- map / cell / image mode
+- PNG / JPEG / WebP 読込
+- D&D
+- preview
+- width / height
+- aspect ratio lock
 - nearest / bilinear
-- 色数設定
 - alpha保持
 - Floyd–Steinberg dithering
-- ドット化
-- ピクセルグリッド
-- ズーム
-- ペン
-- 消しゴム
-- スポイト
-- 塗りつぶし
-- 直線
-- 矩形
-- パレット抽出表示
+- pixel grid
+- zoom
+- pen
+- eraser
+- picker
+- fill
+- line
+- rect
 - Undo / Redo
 - PNG export
-- version付き JSON export / import
-- image mode と既存 map / cell state の分離
-- `toolLayerEditButton` の重複ID解消
+- image JSON export/import
 
-## 1.2 PR #29 後に追加修正済みの事項
+## 2.2 PR #29後の修正
 
-以下も修正済みなので、同じ修正を再実装しないこと。
+以下も修正済み。
 
-- fill後のパレット即時更新
-- line / rect の mouseup 座標を終点として使用
-- 左クリック以外での画像描画を抑止
-- 同じ画像ファイルを再選択可能にするため file input をリセット
-- アスペクト比維持を幅→高さ、高さ→幅の双方向へ修正
-- 実装が単一画像前提なので file input の `multiple` を削除
-- 大画像×高zoomで巨大Canvasにならないよう表示Canvas最大辺を制限
-- 画像JSON読込時に 512x512 上限を検証
-- JSONから sampling / colors / dithering / alpha を復元
-- JSON読込時に history / future / drag state をリセット
-- JSON読込時に元画像参照と古いプレビューを破棄
+- fill後 palette更新
+- line / rect の mouseup終点
+- 左クリック限定
+- 同一file再読込
+- aspect ratio双方向同期
+- 大画像のzoom上限
+- image JSON入力検証
+- sampling / colors / dithering / alpha復元
 
-直近の画像編集修正コミット:
+## 2.3 PR #30
 
-- `1df286a8f324f62cf375c4dc0489056223388f5a`
-  - `Fix image editor interaction and state handling`
+以下も実装済み。
 
-修正時には以下のチェックを通過済み。
+### asset browser
 
-- embedded JavaScript の `node --check`
-- HTML duplicate id check
-- `git diff --check`
+- `webkitdirectory`
+- folder input
+- thumbnail list
+- PNG / JPEG / WebP filtering
+- multi-file D&D
+- 最大500素材
+- asset object URL管理
 
-ただし、**実ブラウザでの十分なE2E操作テストはまだ弱い**。
+### quantization / palette
 
----
+- simple quantization
+- median cut
+- custom palette
+- nearest palette mapping
+- palette add
+- palette edit
+- palette remove
+- imageからpalette抽出
+- image JSONへquantization/customPalette保存復元
 
-# 2. Codexが次にやる作業
+### selection / transform
 
-以下を優先順に進めること。
-
----
-
-## P0: 現行実装の安定化・回帰確認
-
-新機能を増やす前に、現在の `master` を実ブラウザ相当で検証する。
-
-### 2.1 画像編集モードの操作確認
-
-最低限、次の一連操作を確認すること。
-
-1. image modeへ切替
-2. PNG読込
-3. JPEG読込
-4. WebP読込
-5. D&D読込
-6. nearestでドット化
-7. bilinearでドット化
-8. 4 / 8 / 16 / 32 / 64 / 256色の各設定
-9. alpha保持ON/OFF
-10. dithering ON/OFF
-11. pen連続描画
-12. eraser連続描画
-13. picker
-14. fill
-15. line
-16. rect
-17. Undoを複数回
-18. Redoを複数回
-19. PNG export
-20. JSON export → JSON import のround-trip
-21. image → map → cell → image のモード往復
-22. 画像編集後も map / cell の既存機能が壊れていないこと
-
-### 2.2 回帰確認対象
-
-特に次を確認する。
-
-- current cell
-- current layer
-- cell layer追加 / 削除 / 並べ替え
-- tool layer追加 / 削除 / 並べ替え
-- bake
-- affine gizmo
-- filter stack
-- map image import/export
-- cell image import/export
-- map JSON import/export
-- cell JSON import/export
-
-### 2.3 テスト方針
-
-可能なら Playwright 等でブラウザテストを追加する。
-
-ただし、テスト基盤導入のために大規模な依存関係やビルド環境を持ち込まないこと。
-
-最低限毎回:
-
-- JavaScript syntax check
-- duplicate id check
-- `git diff --check`
-
-を行うこと。
-
-ブラウザ自動化が環境上不可能な場合は、その理由と未確認項目をPR本文へ明記すること。
-
----
-
-# 3. P1: 画像編集モードと既存セル／レイヤーの接続
-
-P0で重大な回帰がないことを確認した後に着手する。
-
-この段階が次の主要機能追加である。
-
-## 3.1 編集画像 → 現在セル
-
-画像編集モードの編集中画像を、現在選択されているセルへ送れるようにする。
-
-最初は次の仕様でよい。
-
-- `現在セルへ送る` ボタン
-- imageWork の内容を現在セルの**新規ラスタレイヤー**として追加
-- 元画像ではなく、現在のドット編集結果を使う
-- 画像サイズがセル解像度 `n×n` と異なる場合は nearest neighbor で `n×n` に合わせる
-- 既存レイヤーを破壊しない
-- 新規レイヤーを current layer にする
-- Undo対象は image mode 内だけでよく、既存レイヤー側のUndo新設はこのタスクに含めない
-
-## 3.2 編集画像 → ツールレイヤー
-
-次に、編集中画像を bake tool 用の新規 raster tool layer として送れるようにする。
-
-- `ツールレイヤーへ送る` ボタン
-- current cell位置へ配置
-- 新規 tool raster layer を生成
-- current tool layer にする
-- bake / affine / filter の既存処理をそのまま利用可能にする
-
-## 3.3 受け入れ条件
-
-- image mode から1クリックでセルレイヤー化できる
-- image mode から1クリックでツールレイヤー化できる
-- 元の画像編集データは保持される
-- map/cell/image間を往復しても state が混線しない
-
----
-
-# 4. P2: ドット編集機能の実用性向上
-
-P1完了後に進める。
-
-優先順:
-
-1. 範囲選択
-2. コピー / 貼り付け
-3. 選択範囲移動
-4. 左右反転
-5. 上下反転
-6. 90度回転
-7. 色置換
-8. 透過色指定
-
-## 4.1 範囲選択
-
-矩形範囲を選択し、その範囲だけに操作を適用できること。
-
-第一段階では矩形選択だけでよい。
-
-## 4.2 コピー / 貼り付け
-
-ブラウザOSクリップボード連携は必須ではない。
-
-まず内部クリップボードでよい。
-
-- copy
-- paste
-- move
-- cancel
-
-## 4.3 変形
-
-選択範囲または画像全体へ:
-
+- rectangular selection
+- selection move
+- internal copy / paste
+- selection cancel
 - horizontal flip
 - vertical flip
-- rotate 90° clockwise
-- rotate 90° counter-clockwise
+- 90° clockwise
+- 90° counter-clockwise
 
-を適用できるようにする。
+### layer transfer
+
+- image → current cell raster layer
+- image → raster tool layer
+- nearest neighbor `n×n` conversion
+- transferred layerをcurrentに設定
+
+### static test
+
+- `test/p0-static-check.mjs`
+- inline JS syntax check
+- duplicate id check
+- required image control existence check
 
 ---
 
-# 5. P3: ドット化アルゴリズム改善
+# 3. 現在の最重要問題
 
-現行の色数制限は軽量な単純量子化として扱う。
+## map/cell JSONが非破壊編集を保存していない
 
-品質改善はこの段階で行う。
+現行 `editor.html` の map JSON export は各cellについて、概ね次の形で保存している。
 
-## 5.1 パレット量子化
+```js
+cell.canvas.toDataURL("image/png")
+```
 
-候補:
+cell JSONも同様に、合成済みcell canvasをPNG data URLとして保存する。
 
-- median cut
-- octree
-- k-means
+つまりJSON export/importを行うと、見た目はある程度戻っても、**レイヤー編集可能な状態は失われる**。
 
-軽量ブラウザ実装に適した方式を選ぶこと。
+失われる主な情報:
 
-必須条件:
+- `layers[]`
+- layer type
+- layer order
+- layer id
+- name
+- visible
+- opacity
+- blendMode
+- affine matrix
+- filter stack
+- text metadata
+- cell current layer
+- tool layer workspace state
 
-- 既存の単純量子化も残す
-- algorithm selectorを追加して切替可能にする
-- 4 / 8 / 16 / 32 / 64 / 256 色の上限を概ね守る
-- alphaを破壊しない
+現在の `editor.html` が非破壊レイヤー編集を主機能にしている以上、これは最優先で修正する。
 
-## 5.2 カスタムパレット
+---
+
+# 4. NEXT TASK — serialization fidelity
+
+**次のCodex作業はこれだけを行う。画像編集の新機能追加や index/editor 統合には着手しない。**
+
+## 4.1 目的
+
+`editor.html` の map JSON / cell JSON を、レイヤー構造を保ったまま export → import できるようにする。
+
+## 4.2 versioning
+
+既存の flattened JSON を壊さないこと。
+
+推奨:
+
+- legacy flattened format: version 1
+- layer-aware format: version 2
+
+version 2 exporterをデフォルトにしてよい。
+
+importは最低限:
+
+- version 1 を読める
+- version 2 を読める
+
+こと。
+
+## 4.3 cell serialization
+
+cellごとに最低限以下を保存する。
+
+```text
+cellCurrentId
+layers[]
+```
+
+各layer:
+
+```text
+id
+type
+name
+visible
+opacity
+blendMode
+affine
+filters
+text
+image data
+```
+
+### raster / grid
+
+layer canvasのRGBAまたはPNG data URLを保存する。
+
+### text
+
+少なくとも:
+
+- str
+- font
+- color
+
+を保存する。
+
+text layer canvasを再生成できる場合でも、互換性確保のためmetadataを正として扱う。
+
+### affine
+
+`a,b,c,d,e,f` をそのまま保存する。
+
+### filters
+
+filter stackの順序と各parameterを保存する。
+
+### composite
+
+- visible
+- opacity
+- blendMode
+
+を保存する。
+
+## 4.4 map serialization
 
 最低限:
 
-- 現在画像からパレット抽出
-- パレット色の追加
-- パレット色の削除
-- パレット色の編集
-- 指定パレットへのnearest color mapping
+```text
+version
+n
+cols
+rows
+backgroundColor
+showGrid
+showCellGrid
+cells[]
+```
 
-## 5.3 DQ向けパレット
+を保存する。
 
-DQ1風素材制作をしやすくするため、プリセットパレットを後から追加できる設計にする。
+各 `cells[]` は前項のlayer-aware cell recordとする。
 
-特定パレット値の確定は別途仕様化してよい。
+## 4.5 tool layers
+
+tool layerは「マップ本体データ」ではなく editor workspace state とみなす。
+
+ただし現状の用途を考え、map JSON version 2 に optional workspace として保存してよい。
+
+例:
+
+```text
+workspace
+ ├─ toolLayers[]
+ ├─ toolCurrentId
+ └─ globalCurrent
+```
+
+重要:
+
+- gameplay/save data と editor temporary state を概念上区別する
+- field名で区別する
+- import時にworkspaceが無くても正常動作する
+
+## 4.6 ID restoration
+
+import後にlayer ID collisionが起きないこと。
+
+現行 `idgen()` が単純連番であるため、importした既存IDと新規作成layerのIDが衝突する可能性を考慮する。
+
+対策例:
+
+- import時にIDを再採番しcurrent referenceをmapping
+- またはid generatorを既存最大IDより先へ進める
+
+どちらでもよいが、current referenceが壊れないこと。
+
+## 4.7 backward compatibility
+
+version 1 import時は現行のflattened画像読込を維持する。
+
+version 1をversion 2相当に読み込む場合:
+
+- 1 cell = 1 raster layer
+
+として復元してよい。
+
+## 4.8 import validation
+
+壊れたJSONで既存map stateを途中まで破壊しないこと。
+
+可能なら:
+
+1. parse
+2. validate / normalize
+3. temporary model構築
+4. 成功後にcurrent state置換
+
+の順にする。
+
+全面的なstate architecture変更は不要。
 
 ---
 
-# 6. P4: 素材ブラウザ／フォルダ入力
+# 5. テスト要件
 
-AIが画像を所定フォルダへ生成し、その中からユーザーが編集対象を選ぶ運用を補強する。
+## 5.1 static testは必須
 
-外部AI APIをDQ1Editorから直接呼ぶ必要はない。
+毎回:
 
-## 6.1 第一候補
+```bash
+node test/p0-static-check.mjs
+```
 
-`webkitdirectory` 等を利用し、ユーザーが素材フォルダを選べるようにする。
+を実行する。
 
-- フォルダ選択
-- 画像ファイルだけ抽出
-- サムネイル一覧
-- サムネイルクリックでimage modeへロード
+加えて:
 
-## 6.2 D&D複数ファイル
+- `git diff --check`
 
-複数画像がドロップされた場合に素材一覧へ追加する方式も検討する。
+を実行する。
 
-単一画像編集stateと素材一覧stateは分離すること。
+## 5.2 serialization testを追加
 
-## 6.3 非対象
+今回のPRでは、serializationのround-tripを自動検証できるテストを追加する。
 
-この段階でも以下は不要。
+ブラウザ依存を最小化するため、可能ならserialization / normalizationのpure functionをテスト可能な境界へ寄せる。
 
-- サーバ常駐フォルダ監視
-- AI生成API呼び出し
-- クラウドストレージ同期
+ただしテストのためだけの大規模リファクタは禁止。
+
+最低限テストするケース:
+
+1. raster layer 2枚の順序
+2. visible false
+3. opacity
+4. blendMode
+5. affine
+6. filter stack順序
+7. filter parameter
+8. text metadata
+9. cellCurrentId
+10. map size / background / grid
+11. version 1 import
+12. version 2 round-trip
+
+## 5.3 browser automation
+
+PR #30作業時、Codex環境では Playwright導入が npm registry 403 で失敗した。
+
+**同じ導入失敗を理由なく繰り返さないこと。**
+
+既にbrowser runtimeが利用可能なら使ってよい。
+利用できない場合は、静的／Nodeテストを実行し、browser未確認項目をPR本文に明記する。
 
 ---
 
-# 7. P5: `index.html` と `editor.html` の統合設計
+# 6. open PR #19 の扱い
 
-これは画像編集安定化後の大きな課題。
+PR #19:
 
-現状:
+`Improve layer scope routing and serialization fidelity`
 
-- `index.html` = DQ1ゲームデータ／論理マップ
-- `editor.html` = 画像／セルレイヤー／画像素材編集
+には serialization改善案が含まれる。
 
-で分離している。
+ただしbaseが古く、現行masterとは大きく乖離している。
 
-最終的には、1つのマップデータに gameplay と visual の両方を持たせる方向を検討する。
+## 禁止
 
-概念:
+- PR #19 をそのままmerge
+- PR #19 をrebaseして無理に取り込む
+- 現行のPR #29/#30機能を巻き戻す
+
+## やること
+
+- diffを参考資料として読む
+- serialization関連の有効な考え方だけ抽出
+- 現行masterへ新規実装としてport
+
+実装完了後、#19が不要になったことを報告する。
+
+---
+
+# 7. image modeで追加確認するedge case
+
+serialization作業のついでに大改造してはならないが、明確なバグを発見した場合は同PRで小修正してよい。
+
+確認対象:
+
+- non-square selectionの90° rotation
+- selectionをcanvas端へmove
+- pasteのclipping
+- transparent selection move
+- Undo / Redo後のselection state
+- image → cell transfer後のcurrent layer
+- image → tool transfer後のbake / affine / filter
+
+ただし、serializationと無関係な新UIは追加しない。
+
+---
+
+# 8. serialization完了後の次段階
+
+## P1: `index.html` + `editor.html` 統合設計
+
+serializationが安定してから進める。
+
+**最初は設計文書だけ。巨大統合実装は禁止。**
+
+設計項目:
+
+1. unified map schema
+2. gameplay / visual separation
+3. cell coordinate mapping
+4. tile_id と visual cell の関係
+5. assetsの扱い
+6. serialization version
+7. migration
+8. editor workspace state
+9. schema validation
+10. UI統合方法
+
+推奨概念:
 
 ```text
 Map
  ├─ metadata
  ├─ gameplay
+ │   ├─ tile_id
  │   ├─ terrain
  │   ├─ passable
  │   ├─ encounter
  │   └─ events
- └─ visual
-     ├─ cells
-     │   ├─ baked raster
-     │   └─ layers[]
-     └─ assets
+ ├─ visual
+ │   ├─ settings
+ │   └─ cells[]
+ │       └─ layers[]
+ └─ editorWorkspace (optional)
+     ├─ toolLayers
+     └─ current state
 ```
 
-ただし、**いきなり `index.html` と `editor.html` を巨大マージしてはならない。**
+## P2: 統合実装
 
-まず以下を文書化すること。
-
-1. 共通データモデル
-2. map/cell座標の対応
-3. tile_id と visual cell の関係
-4. serialization versioning
-5. migration方針
-6. UI統合方針
-
-この段階では、先に設計文書をPRに含めてから実装へ進むこと。
+設計合意後のみ着手する。
 
 ---
 
-# 8. 今はやらないこと
+# 9. 今はやらないこと
 
-次は明示指示があるまで実装しない。
+明示指示があるまで実装しない。
 
-- 外部AI画像生成APIとの直接接続
-- 自動プロンプト生成
-- サーバ側画像処理
-- Photoshop級の画像編集機能
-- 大規模フレームワーク移行
-- React/Vue等への全面移植
-- `editor.html` の全面書き直し
-- `index.html` と `editor.html` の一括統合
+- 外部AI API直接接続
+- 自動AI画像生成
+- サーバ常駐folder watcher
+- cloud storage sync
+- Photoshop級機能追加
+- React/Vue等への全面移行
+- `editor.html` 全面書き直し
+- `index.html` / `editor.html` 一括巨大merge
+- unrelated refactor
 
 ---
 
-# 9. 実装ルール
+# 10. 実装ルール
 
-## 9.1 既存機能を優先
+## 10.1 現行機能を壊さない
 
-新機能を入れるために、既存の以下を破壊してはならない。
+必ず維持する。
 
 - map mode
 - cell mode
-- layer current管理
+- image mode
+- cell layers
+- tool layers
+- current layer routing
 - bake
 - affine
 - filters
-- import/export
+- image editor
+- asset browser
+- image → cell/tool transfer
 
-## 9.2 stateの分離
+## 10.2 最小変更
 
-画像編集用stateとDQ1Editor既存stateは可能な限り分離する。
+必要なhelper関数追加は可。
 
-接続が必要なときだけ明示的な変換関数を通す。
+「コードをきれいにするため」だけの大規模変更は禁止。
 
-例:
+## 10.3 PR単位
 
-```text
-imageWork
-   ↓ explicit transfer
-cell raster layer
-```
+**次のPRは serialization fidelity だけで1本にまとめる。**
 
-暗黙的にcurrent layerへ描画する設計は禁止。
+細かいcommitは複数でもよいが、PRは機能単位でまとめる。
 
-## 9.3 大規模リファクタ禁止
+別PRに分けるもの:
 
-「きれいにするため」という理由だけで既存コードを大幅に書き換えない。
+- index/editor統合設計
+- 統合実装
+- unrelated image UI enhancements
 
-必要なリファクタは、具体的なバグ回避または機能実装上の必要性をPR本文に明記する。
+## 10.4 docs
 
-## 9.4 PR単位
+実装完了時:
 
-基本は**1つの検証可能な機能単位を1 PR**とする。
+- `doc/current-spec.md`
+- `doc/progress.md`
+- この指示書
 
-ただし数行ごとにPRを分けない。
-
-現在の推奨境界:
-
-- PR A: P0 安定化・テスト
-- PR B: image → cell/tool layer連携
-- PR C: selection / copy / transform
-- PR D: quantization / palette改善
-- PR E: asset browser
-
-エラー修正が連鎖する場合は、同一原因・同一機能範囲なら1 PRにまとめてよい。
+を現状に合わせて更新する。
 
 ---
 
-# 10. Codexが次に着手する具体的タスク
+# 11. NEXT TASK 完了条件
 
-現時点では次を最優先とする。
+serialization PRは次を満たしたら完了。
 
-## NEXT TASK
-
-**現行 `master` の画像編集モードおよび既存 map/cell 機能を実ブラウザ相当で回帰確認し、発見した不具合だけを修正する。新機能は追加しない。**
-
-完了条件:
-
-1. P0の主要操作を確認
-2. 明確な不具合を修正
-3. syntax check成功
-4. duplicate id check成功
-5. `git diff --check`成功
-6. 可能ならbrowser automation成功
-7. browser automation不能なら理由を記録
-8. `doc/progress.md` に検証結果を追記
-9. PR本文に「確認済み」「未確認」を明確に分けて記載
-
-P0完了後、次のタスクは **image → cell/tool layer連携** とする。
+1. map JSON version 2 export
+2. map JSON version 2 import
+3. cell JSON version 2 export
+4. cell JSON version 2 import
+5. layer order保持
+6. raster/grid/text保持
+7. affine保持
+8. filters保持
+9. opacity保持
+10. blendMode保持
+11. visibility保持
+12. text metadata保持
+13. current layer reference保持
+14. version 1 backward compatibility
+15. ID collision対策
+16. `node test/p0-static-check.mjs`成功
+17. serialization round-trip test成功
+18. `git diff --check`成功
+19. 既存image mode機能を削除していない
+20. docs更新
 
 ---
 
-# 11. Codexの完了報告形式
+# 12. 完了報告形式
 
-作業完了時は必ず以下を報告する。
+CodexはPR作成時に必ず報告する。
 
-1. 実装・修正した内容
-2. 変更ファイル一覧
-3. 実行したテスト
-4. 実ブラウザで確認した操作
-5. 未確認項目
-6. 既知の制限
-7. 次に進めるべきP番号
-
-仕様変更があれば `doc/current-spec.md` を更新すること。
-進捗変更があれば `doc/progress.md` を更新すること。
+1. 実装内容
+2. serialization schema
+3. version 1との互換方式
+4. 変更ファイル
+5. 実行したテスト
+6. browser確認済み項目
+7. browser未確認項目
+8. 既知の制限
+9. open PR #19から参考にした内容の有無
+10. 次の推奨作業
