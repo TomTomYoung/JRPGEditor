@@ -11,9 +11,9 @@
 - `batch-002`: generated 8体
 - `batch-003`: generated 8体
 - `batch-004`: generated 8体
-- `batch-005`: planned 8体
+- `batch-005`: generated 8体
 
-現在は **32 / 40体 generated**。
+現在は **40 / 40体 generated**。
 
 機械可読な正本は `assets/monsters/roster.json` とする。
 
@@ -91,7 +91,7 @@ assets/monsters/generated/batch-004/
 - tier 3組は `recommended_colors: 24`
 - tier 4組は `recommended_colors: 32`
 
-## 6. batch-005 — planned
+## 6. batch-005 — generated
 
 1. `moon_horn_beast` — Moon Horn Beast
 2. `storm_idol` — Storm Idol
@@ -102,7 +102,13 @@ assets/monsters/generated/batch-004/
 7. `marsh_colossus` — Marsh Colossus
 8. `eclipse_titan` — Eclipse Titan
 
-最後の2体はboss枠として64×64 / 32色を推奨し、それ以外は原則48×48を基準とする。
+格納先:
+
+```text
+assets/monsters/generated/batch-005/
+```
+
+全8体を `manifest.json` に `status: generated` で登録済み。通常6体は48×48 / 32色、`marsh_colossus` と `eclipse_titan` は64×64 / 32色。
 
 ## 7. 状態遷移
 
@@ -132,4 +138,4 @@ approved
 
 batch-004登録時は、static HTML/JavaScript check、monster asset/roster/approval tests、全Node test、`git diff --check` が成功した。
 
-次の生成対象は `batch-005` の8体とする。
+40体すべてgenerated到達。以後はimage modeでの調整・approved化を進める。

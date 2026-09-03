@@ -71,7 +71,7 @@ visual / pixel / layer editor。
 - `roster.json`: 40体production plan
 - `generated/`: 未調整素材
 - `approved/`: 採用済み素材
-- 現在 `batch-001`〜`batch-004` の32体をgenerated登録済み
+- 現在 `batch-001`〜`batch-005` の40体をgenerated登録済み
 
 ### `unified-preview.html`
 
@@ -112,4 +112,4 @@ UI非依存の統合処理を段階的に分離しています。
 3. visual map/cell JSONの非破壊round-trip
 4. その後に統合UIを進める
 
-monster asset pipeline側の次生成対象は `batch-005` のplanned 8体。
+monster asset pipelineは40 / 40体 generated到達。次段階は調整・approved化。
