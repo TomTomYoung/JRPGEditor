@@ -1,39 +1,100 @@
 # DQ1Editor documentation
 
-最終調査日: 2026-09-03 (JST)
+最終更新: 2026-09-03 (JST)
+対象: `master`
 
-この `doc/` は、現行 `master` の実装と GitHub 上の開発履歴を基準に、DQ1Editor の現在地を整理したものです。
+この `doc/` は、現行実装・統合基盤・Codex向け次作業を整理するためのドキュメントです。
 
-- [progress.md](./progress.md) — 開発進捗、主要な実装履歴、未マージPR、課題
-- [current-spec.md](./current-spec.md) — 現状の機能仕様、データ構造、操作モデル、ファイルごとの役割
-- [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け実装指示書。軽量画像編集モード、画像取込、ドット化、ドット編集、保存要件
-- [unified-editor-design.md](./unified-editor-design.md) — gameplayとvisualの共通データモデル、座標、versioning、migration、段階的UI統合設計
+## ドキュメント一覧
 
-## 基準リビジョン
+- [progress.md](./progress.md) — 現在の到達点、PR進捗、テスト状況、残課題、次の優先順位
+- [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` と共通moduleの現行仕様
+- [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export境界、段階的統合方針
+- [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け作業指示書。現在は画像機能追加ではなく unified import適用を中心に管理
 
-- default branch: `master`
-- 調査時点の HEAD: `ca5782e600ba7c7ce6832158ec58302f6772da64`
-- HEAD 日時: 2025-09-30 07:21:40 UTC
-- HEAD 内容: PR #28 `Gate bake tool layer controls behind edit button` のマージ
+## 実装基準
 
-2026-09-03 の調査時点では、2025-09-30 以降に `master` へ新しいコミットは確認できませんでした。
+2026-09-03時点で確認済みの主要実装基準は次です。
 
-## 現在のリポジトリ構成
+- PR #29: 軽量画像編集モード
+- PR #30: 素材ブラウザ、量子化、選択/変形、image→layer転送
+- PR #31: unified map v2、migration / validation基盤
+- PR #32: editor-state adapters、read-only統合プレビュー、current-cell同期
+- PR #33: unified JSON export、preview受渡し、migration preview、import application plan
 
-実装は現状ほぼ単一 HTML + JavaScript で、ルートに次の2系統があります。
+PR #33 merge commit:
 
-1. `index.html`
-   - DQ1風マップの「ゲームデータ」編集を主目的とするエディタ。
-   - タイル、地形、通行可否、エンカウント、イベント、開始位置を編集。
-   - JSON Schema / Ajv による検証、YAML/JSON 入出力を持つ。
+- `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
 
-2. `editor.html`
-   - セル／マップの「画像・レイヤー」編集を主目的とするエディタ。
-   - セル単位レイヤー、ツールレイヤー、アフィン、フィルタ、焼き付け、画像/JSON 入出力を持つ。
-   - 2025-09-24〜09-30 の開発の大部分はこちらに集中している。
+その後のドキュメント更新で `master` HEAD は進むため、このSHAは実装内容の基準点として扱います。
 
-3. `unified-preview.html`
-   - version 2統合JSON、または旧gameplay / visual JSONを読み込む読取専用プレビュー。
-   - gameplay属性とvisualのbaked画像を同じ座標のカードに表示する。
+## 現在の構成
 
-現時点では編集UIは統合されておらず、統合プレビューから既存editor stateへの書戻しも行いません。
+### `index.html`
+
+DQ1風マップの gameplay / logical data editor。
+
+- tile / terrain / passable
+- encounter
+- event
+- start position
+- YAML / JSON
+- Ajv / JSON Schema validation
+- unified v2 JSON export
+- unified previewへのone-shot受渡し
+
+### `editor.html`
+
+visual / pixel / layer editor。
+
+- CELL / TOOL layers
+- raster / grid / text
+- affine / filters / opacity / blend
+- bake
+- map / cell image I/O
+- image mode
+- asset folder / palette / pixel editing / selection / transform
+- image → CELL / TOOL layer転送
+- unified v2 JSON export
+- unified previewへのone-shot受渡し
+
+### `unified-preview.html`
+
+read-only unified preview / import inspection UI。
+
+- unified v2表示
+- legacy gameplay / visual migration preview
+- gameplay / visualを座標単位で確認
+- import前の変更・欠落・エラー表示
+- target別application plan表示
+- current-cell座標同期
+
+### `src/`
+
+UI非依存の統合処理を段階的に分離しています。
+
+主要module:
+
+- `unified-map.mjs`
+- `unified-map-adapters.mjs`
+- `unified-preview-model.mjs`
+- `unified-preview.mjs`
+- `cell-selection-channel.mjs`
+- `unified-export-browser.mjs`
+- `unified-import-preview.mjs`
+- `unified-import-plan.mjs`
+
+## 現在の重要な境界
+
+統合JSONの **export・validation・migration preview・application plan生成までは実装済み**です。
+
+一方、統合JSONを既存editor stateへ実際に書き戻す処理はまだ未完成です。
+
+現在の次段階は:
+
+1. gameplay側の明示的 import apply
+2. visual側のPNG decode / layer復元
+3. visual map/cell JSONの非破壊round-trip
+4. その後に統合UIを進める
+
+です。
