@@ -266,98 +266,76 @@ Codex環境では Chromium / Chrome / Firefox / Playwright が利用できず、
 - text layer metadata
 - `cellCurrentId`
 
-import後は、合成済み画像をラスタとして復元するだけです。
+現在のリポジトリにはブラウザテストスイート、CI設定、package 構成はなく、単一HTMLをブラウザで動かす開発形態です。
+P0確認で、Node.js 標準機能だけを使う最小限の静的回帰チェックを追加しました。
 
 これは現在の最重要実装課題です。
 
-### 5.2 cell JSON も flatten される
+### 4.1 2026-09-03 P0 回帰確認
 
-cell JSON も `mapCells[index].canvas.toDataURL("image/png")` を `data` として保存するため、同じくレイヤー構造を失います。
+依存パッケージを追加しない静的回帰チェック `test/p0-static-check.mjs` を追加し、
+`index.html` と `editor.html` の全インライン JavaScript の構文、および HTML の重複 ID がないことを確認しました。
 
-### 5.3 open PR #19
+Chromium / Chrome / Firefox および Playwright が環境に存在せず、Playwright の一時導入も npm registry の
+403 応答により失敗したため、実ブラウザでの P0 操作確認は実施できていません。したがって、画像形式別読込、
+D&D、各量子化設定、描画ツール、Undo / Redo、PNG / JSON I/O、モード往復、および map / cell の操作回帰は未確認です。
+コードの静的確認では、今回修正を必要とする明確な実装不具合は見つかりませんでした。
 
-PR #19 `Improve layer scope routing and serialization fidelity` は古いbaseですが、affine / filter / bake data の serialization 改善を意図しています。
+### 4.2 画像編集結果のレイヤー連携
 
-**そのままmergeしてはいけません。**
+画像編集モードに「現在セルへ送る」と「ツールレイヤーへ送る」を追加しました。どちらも元の画像編集データを
+変更せず、現在のドット編集結果をセル解像度へ nearest neighbor で変換した新規ラスタレイヤーを作成します。
+セル転送では current cell のレイヤースタックへ追加し、ツール転送では current cell の位置に raster tool layer を
+追加します。作成されたレイヤーはそれぞれ current layer になります。
 
-現在の `master` と比較し、serializationに有効な考え方・コードだけを移植候補として扱う価値があります。
+### 4.3 ドット編集の選択／コピー／変形
 
-### 5.4 selection / transform edge cases
+矩形選択、選択範囲のドラッグ移動、選択解除、および内部クリップボードへのコピー／貼り付けを追加しました。
+さらに、選択範囲または画像全体へ左右反転、上下反転、時計回り／反時計回り90度回転を適用できます。
+画像全体の90度回転時は出力キャンバスの幅と高さを入れ替えます。画像を変更する貼り付け、移動、変形は
+既存の Undo / Redo 履歴へ記録されます。
 
-PR #30 の selection / transform は実装済みですが、実ブラウザ確認がありません。
+完全一致するRGBを対象にした色置換と透過色指定も追加しました。選択範囲がある場合はその範囲内だけに適用し、
+未選択時は画像全体へ適用します。通常の色置換では既存alphaを維持し、透過色指定では一致ピクセルを透明化します。
+変更があった操作だけを Undo / Redo 履歴へ記録します。
 
-特に確認対象:
+### 4.4 量子化とカスタムパレット
 
-- 選択範囲をcanvas端へ移動した時のclipping
-- 非正方形selectionの90°回転
-- paste時に画像外へはみ出す場合
-- Undo / Redo後のselection state
-- 透明pixelを含むmove / transform
+従来の単純量子化を残したまま、色頻度を考慮して分割する median cut と、指定パレットへの nearest color mapping を
+選択できるようにしました。カスタムパレットは現在画像から最大256色を抽出でき、色の追加、選択、編集、削除に
+対応します。alpha保持とFloyd–Steinberg ditheringは各量子化方式で利用でき、選択方式とカスタムパレットは画像JSONで
+round-tripします。
 
-### 5.5 `editor.html` の責務集中
+### 4.5 素材ブラウザ／フォルダ入力
 
-HTML / CSS / state / renderer / layer / filter / affine / image editor / serialization が単一ファイルに集中しています。
+`webkitdirectory` を利用した素材フォルダ選択と、PNG / JPEG / WebPだけを抽出するサムネイル一覧を追加しました。
+サムネイルのクリックで画像編集元へ読み込めます。複数画像のD&Dでも一覧へまとめて追加し、先頭画像を編集元として
+読み込みます。素材一覧は単一画像の編集stateから分離し、明示的に一覧をクリアした際は生成したobject URLも解放します。
+ブラウザ内の一時一覧のみで、サーバ側フォルダ監視やAI API呼び出しは行いません。
 
-ただし現時点で全面リファクタは行いません。serializationや統合に必要な範囲でのみ関数境界を整理します。
+### 4.6 gameplay / visual 統合設計
 
-### 5.6 `index.html` / `editor.html` 未統合
+`doc/unified-editor-design.md` に、共通データモデル、map/cell座標対応、`tile_id`とvisual cellの分離、
+serialization versioning、旧形式のmigration、段階的なUI統合方針を定義しました。現段階では設計だけを追加し、
+`index.html`と`editor.html`の実装は統合していません。最初の実装単位をUI変更ではなく、version 2 serializer / validator、
+migration関数、fixture testとして切り出しました。
 
-- `index.html`: gameplay / logical map
-- `editor.html`: visual / layer / asset
+### 4.7 version 2 serializer / migration基盤
 
-が別モデルです。
+`src/unified-map.mjs`に、統合形式のvalidator、assertion、JSON serializer / parserを追加しました。座標の欠落・重複・
+範囲外、size、version、画像encoding、layer typeを検証します。また、旧gameplay mapと旧visual mapを入力objectを
+変更せずにversion 2へ移行し、sizeが一致する2形式を結合できます。旧visual mapは保存済みのbaked PNGだけを移行し、
+存在しないlayer情報は生成しません。
 
-最終的な DQ1Editor には統合設計が必要です。
+小さな旧形式fixtureとNode.js標準test runnerによるテストを追加し、migration、結合、JSON round-trip、size不一致、
+重複座標、未知versionの拒否を確認しました。このmoduleはまだ`index.html` / `editor.html`のUIへ接続していません。
 
----
+## 5. 現在確認できる技術的な注意点
 
-## 6. open PR
+### 5.1 `toolLayerEditButton` の重複 ID（解消済み）
 
-確認時点:
-
-- #19 `Improve layer scope routing and serialization fidelity`
-- #21 `Align tool layers with current cell and centralize layer selection`
-- #22 同系統
-- #24 同系統
-
-#21/#22/#24 は後続PRで同趣旨の変更が `master` に入っており、旧ブランチとして整理対象です。
-
-#19 は serialization の参考資料として確認後、必要コードを現行masterへportしてからcloseする方針が適切です。
-
----
-
-## 7. 次の優先順位
-
-### P0: serialization fidelity
-
-`editor.html` の map/cell JSON を **非破壊layer stackとしてround-trip** できるようにする。
-
-要件:
-
-- 新しい version を導入
-- raster / grid / text layerを保存
-- image data保存
-- affine保存
-- filter stack保存
-- opacity / blendMode / visible / name保存
-- text metadata保存
-- current layer情報保存
-- backward compatibilityとして既存version 1 flattened JSONを読める
-- import/export round-tripの静的またはNodeテスト追加
-
-### P1: serialization回帰テスト
-
-- map JSON round-trip
-- cell JSON round-trip
-- layer順序
-- affine
-- filters
-- opacity
-- blendMode
-- text
-- backward compatibility v1
-
-### P2: image mode edge-case修正
+現行実装では `id="toolLayerEditButton"` は1箇所だけであり、重複は解消済みです。
+静的回帰チェックでも、`editor.html` と `index.html` の全 ID が一意であることを検証します。
 
 ユーザー操作または再現可能なテストで見つかった問題だけを直す。
 
@@ -385,7 +363,13 @@ P3の設計合意後に行う。
 
 現在は、
 
-**画像を持ち込む → ドット化する → paletteを調整する → ドット編集する → selection/transformする → セルまたはツールレイヤーへ送る**
+1. open PR #19/#21/#22/#24 の整理・close
+2. 実ブラウザ環境で画像編集および map / cell 操作の P0 回帰確認
+3. `editor.html` の JSON round-trip を実データで確認
+4. filter / affine / opacity / blend mode / bake の保存復元テスト
+5. `index.html` と `editor.html` の統合方針決定
+6. 最低限のブラウザ自動テスト導入
+7. `editor.html` のモジュール分割
 
 まで実装済みです。
 

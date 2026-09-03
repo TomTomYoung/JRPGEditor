@@ -8,6 +8,8 @@ const requiredIds = {
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
     "imageSelectionCancel", "imageFlipH", "imageFlipV",
     "imageRotateCW", "imageRotateCCW",
+    "imageReplaceFrom", "imageReplaceTo", "imageReplaceColor",
+    "imageMakeTransparent",
     "imageQuantization", "imageCustomColor", "imagePaletteAdd",
     "imagePaletteEdit", "imagePaletteRemove", "imagePaletteExtract",
     "imageCustomPalette",
