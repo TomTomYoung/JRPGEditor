@@ -291,8 +291,14 @@
       }
       .image-drop.dragover { border-color: var(--accent); background: #182238; color: var(--fg); }
       #imageSourcePreview { max-width: 100%; max-height: 150px; display: none; margin: 8px auto 0; image-rendering: auto; }
-      #imagePalette { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
-      #imagePalette button { width: 22px; height: 22px; padding: 0; border-radius: 4px; }
+      #imagePalette, #imageCustomPalette { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+      #imagePalette button, #imageCustomPalette button { width: 22px; height: 22px; padding: 0; border-radius: 4px; }
+      #imageCustomPalette button.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #imageAssetList { display: grid; grid-template-columns: repeat(auto-fill,minmax(72px,1fr)); gap: 6px; margin-top: 8px; }
+      #imageAssetList button { padding: 4px; min-width: 0; overflow: hidden; }
+      #imageAssetList img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; image-rendering: auto; background: #111827; }
+      #imageAssetList span { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+      .file-button { border: 1px solid #3b4b69; border-radius: 7px; padding: 7px 10px; background: #202b42; color: var(--fg); cursor: pointer; }
     </style>
   </head>
 
@@ -310,6 +316,8 @@
           <input id="imageSourceFile" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:8px;max-width:100%" />
           <img id="imageSourcePreview" alt="元画像プレビュー" />
         </div>
+        <div class="row" style="margin-top:8px"><label class="file-button">素材フォルダを選択<input id="imageAssetDirectory" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple style="display:none" /></label><button id="imageAssetClear">素材一覧をクリア</button></div>
+        <div id="imageAssetList" aria-label="画像素材一覧"></div>
         <div class="hr"></div>
         <div class="row"><span class="pill">ドット化</span></div>
         <div class="row" style="margin-top:6px">
@@ -321,15 +329,18 @@
           <select id="imageSampling"><option value="nearest">nearest</option><option value="bilinear">bilinear</option></select>
           <label>色数</label><select id="imageColors"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>256</option></select>
         </div>
+        <div class="row" style="margin-top:6px"><label>量子化</label><select id="imageQuantization"><option value="simple">単純量子化</option><option value="medianCut">median cut</option><option value="custom">カスタムパレット</option></select></div>
         <div class="row" style="margin-top:6px">
           <label><input id="imageKeepAlpha" type="checkbox" checked />alpha保持</label>
           <label><input id="imageDither" type="checkbox" />Floyd–Steinberg</label>
           <button id="imagePixelate" class="primary">ドット化</button>
         </div>
+        <div class="row" style="margin-top:6px"><input id="imageCustomColor" type="color" value="#000000" /><button id="imagePaletteAdd">追加</button><button id="imagePaletteEdit">編集</button><button id="imagePaletteRemove">削除</button><button id="imagePaletteExtract">画像から抽出</button></div>
+        <div id="imageCustomPalette" aria-label="カスタムパレット"></div>
         <div class="hr"></div>
         <div class="row"><span class="pill">ドット編集</span></div>
         <div class="row" style="margin-top:6px">
-          <select id="imageTool"><option value="pen">ペン</option><option value="eraser">消しゴム</option><option value="picker">スポイト</option><option value="fill">塗りつぶし</option><option value="line">直線</option><option value="rect">矩形</option></select>
+          <select id="imageTool"><option value="pen">ペン</option><option value="eraser">消しゴム</option><option value="picker">スポイト</option><option value="fill">塗りつぶし</option><option value="line">直線</option><option value="rect">矩形</option><option value="select">範囲選択／移動</option></select>
           <input id="imageColor" type="color" value="#000000" />
           <button id="imageUndo">Undo</button><button id="imageRedo">Redo</button>
         </div>
@@ -340,6 +351,13 @@
           <input id="imageGridColor" type="color" value="#53617a" title="グリッド色" />
         </div>
         <div id="imagePalette" aria-label="抽出パレット"></div>
+        <div class="hr"></div>
+        <div class="row"><button id="imageCopy">コピー</button><button id="imagePaste">貼り付け</button><button id="imageSelectionCancel">選択解除</button></div>
+        <div class="row" style="margin-top:6px"><button id="imageFlipH">左右反転</button><button id="imageFlipV">上下反転</button><button id="imageRotateCW">↻ 90°</button><button id="imageRotateCCW">↺ 90°</button></div>
+        <div class="row" style="margin-top:6px"><label>置換元</label><input id="imageReplaceFrom" type="color" value="#000000" /><label>置換先</label><input id="imageReplaceTo" type="color" value="#ffffff" /><button id="imageReplaceColor">色置換</button><button id="imageMakeTransparent">置換元を透過</button></div>
+        <p class="muted small">変形は選択範囲、未選択時は画像全体に適用します。</p>
+        <div class="hr"></div>
+        <div class="row"><button id="imageToCell" class="primary">現在セルへ送る</button><button id="imageToTool">ツールレイヤーへ送る</button></div>
         <div class="hr"></div>
         <div class="row"><button id="imagePngExport">PNG書き出し</button><button id="imageJsonExport">JSON書き出し</button><button id="imageJsonImport">JSON読込</button></div>
         <textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
@@ -559,6 +577,10 @@
           <button id="mapJsonExport" type="button">マップJSON書き出し</button>
           <button id="mapJsonImport" type="button">マップJSON読込</button>
         </div>
+        <div class="row" style="margin-top: 6px">
+          <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
+          <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
+        </div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -705,6 +727,8 @@
         const mapJsonExportBtn = $("#mapJsonExport");
         const mapJsonImportBtn = $("#mapJsonImport");
         const mapJsonBox = $("#mapJsonBox");
+        const visualUnifiedJsonExportBtn = $("#visualUnifiedJsonExport");
+        const visualUnifiedPreviewBtn = $("#visualUnifiedPreview");
         const cellImageExportBtn = $("#cellImageExport");
         const cellImageFileInput = $("#cellImageFile");
         const cellJsonExportBtn = $("#cellJsonExport");
@@ -872,6 +896,7 @@
 
         let nowSelecting = { cx: -1, cy: -1 };
         let currentCell = null;
+        let cellSelectionChannel = null;
 
         const hasSelectingCell = () =>
           nowSelecting.cx >= 0 && nowSelecting.cy >= 0;
@@ -908,7 +933,7 @@
           updateSelectionInfo();
         }
 
-        function setCurrentCell(cx, cy) {
+        function setCurrentCell(cx, cy, broadcast = true) {
           const prevCell = hasCurrentCell()
             ? { cx: currentCell.cx, cy: currentCell.cy }
             : null;
@@ -925,6 +950,7 @@
             currentCell = null;
           }
           const cellChanged = !sameCell(prevCell, currentCell);
+          if (cellChanged && hasCurrentCell() && broadcast) cellSelectionChannel?.publish(currentCell.cx, currentCell.cy);
           const shouldLeaveCellMode = !hasCurrentCell() && editMode === "cell";
           if (!hasCurrentCell()) {
             cellScale = null;
@@ -3825,6 +3851,27 @@
             }
           });
         }
+        async function buildVisualUnifiedJson() {
+          for (let i = 0; i < mapCells.length; i++) ensureCellComposite(i);
+          const [{ adaptVisualEditorState }, { serializeUnifiedMap }] = await Promise.all([
+            import("./src/unified-map-adapters.mjs"),
+            import("./src/unified-map.mjs"),
+          ]);
+          const snapshot = { n, cols, rows, backgroundColor, mapCells };
+          return serializeUnifiedMap(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") }));
+        }
+        if (visualUnifiedJsonExportBtn) visualUnifiedJsonExportBtn.addEventListener("click", async () => {
+          try {
+            const [text, { downloadUnifiedJson }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
+            downloadUnifiedJson(text, `visual_${cols}x${rows}_unified_v2.json`);
+          } catch (error) { console.error(error); alert(error.message); }
+        });
+        if (visualUnifiedPreviewBtn) visualUnifiedPreviewBtn.addEventListener("click", async () => {
+          try {
+            const [text, { openUnifiedPreview }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
+            openUnifiedPreview(text);
+          } catch (error) { console.error(error); alert(error.message); }
+        });
         if (cellImageExportBtn) {
           cellImageExportBtn.addEventListener("click", () => {
             const coords = getActiveCellCoords();
@@ -3959,6 +4006,9 @@
         const imageState = {
           source: null, sourceName: "", width: 16, height: 16, zoom: 20,
           history: [], future: [], dragging: false, start: null, last: null,
+          selection: null, movingSelection: false, clipboard: null,
+          customPalette: [], customPaletteIndex: -1,
+          assets: [],
         };
         const IMAGE_CANVAS_MAX_SIDE = 2048;
         let imageAspectSync = false;
@@ -3979,6 +4029,7 @@
           imageWork.width = shot.width; imageWork.height = shot.height;
           imageState.width = shot.width; imageState.height = shot.height;
           imageWorkCtx.putImageData(shot, 0, 0);
+          imageState.selection = null; imageState.movingSelection = false;
           $("#imageWidth").value = shot.width; $("#imageHeight").value = shot.height;
           renderImageEditor(); updateImagePalette();
         }
@@ -4010,6 +4061,13 @@
             for (let x = 0; x <= imageState.width; x++) { imageCtx.moveTo(x * z + .5, 0); imageCtx.lineTo(x * z + .5, imageCanvas.height); }
             for (let y = 0; y <= imageState.height; y++) { imageCtx.moveTo(0, y * z + .5); imageCtx.lineTo(imageCanvas.width, y * z + .5); }
             imageCtx.stroke();
+          }
+          if (imageState.selection) {
+            const s=imageState.selection;
+            imageCtx.save();imageCtx.strokeStyle="#ffffff";imageCtx.lineWidth=1;imageCtx.setLineDash([4,3]);
+            imageCtx.strokeRect(s.x*z+.5,s.y*z+.5,s.width*z,s.height*z);
+            imageCtx.strokeStyle="#000000";imageCtx.lineDashOffset=3.5;
+            imageCtx.strokeRect(s.x*z+.5,s.y*z+.5,s.width*z,s.height*z);imageCtx.restore();
           }
         }
         function imagePoint(e) {
@@ -4054,8 +4112,19 @@
           $("#imageWidth").value = clamp(Math.max(1, Math.round(height * imageState.source.width / imageState.source.height)), 1, 512);
           imageAspectSync = false;
         }
+        function isSupportedImageFile(file) { return !!file&&(/^image\/(png|jpeg|webp)$/i.test(file.type)||/\.(png|jpe?g|webp)$/i.test(file.name)); }
+        function renderImageAssets() {
+          const box=$("#imageAssetList");box.textContent="";
+          imageState.assets.forEach(asset=>{const button=document.createElement("button"),img=document.createElement("img"),label=document.createElement("span");button.type="button";button.title=asset.file.webkitRelativePath||asset.file.name;img.src=asset.url;img.alt="";label.textContent=asset.file.name;button.append(img,label);button.addEventListener("click",()=>loadImageSource(asset.file).catch(err=>{console.error(err);imageStatus("画像の読み込みに失敗しました。");}));box.appendChild(button);});
+        }
+        function addImageAssets(files) {
+          const accepted=Array.from(files||[]).filter(isSupportedImageFile),keyOf=file=>`${file.webkitRelativePath||file.name}:${file.size}:${file.lastModified}`,known=new Set(imageState.assets.map(asset=>keyOf(asset.file))),added=[];
+          for(const file of accepted){const key=keyOf(file);if(known.has(key)||imageState.assets.length>=500)continue;known.add(key);added.push(file);imageState.assets.push({file,url:URL.createObjectURL(file)});}
+          renderImageAssets();return added;
+        }
+        function clearImageAssets() { imageState.assets.forEach(asset=>URL.revokeObjectURL(asset.url));imageState.assets=[];renderImageAssets();imageStatus("素材一覧をクリアしました。"); }
         async function loadImageSource(file) {
-          if (!file || !/^image\/(png|jpeg|webp)$/i.test(file.type)) { imageStatus("PNG / JPEG / WebP を選択してください。"); return; }
+          if (!isSupportedImageFile(file)) { imageStatus("PNG / JPEG / WebP を選択してください。"); return; }
           const img=await loadImageFromFile(file); imageState.source=img; imageState.sourceName=file.name;
           const preview=$("#imageSourcePreview"); preview.src=img.src; preview.style.display="block";
           syncImageAspectFromWidth();
@@ -4068,32 +4137,166 @@
           for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4; for(let c=0;c<3;c++){const old=p[i+c], step=steps[c], val=channelBits[c]?Math.round(old/step)*step:0, err=old-val; p[i+c]=val; if(dither){[[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]].forEach(([dx,dy,f])=>{const nx=x+dx,ny=y+dy;if(nx>=0&&nx<w&&ny<h)p[(ny*w+nx)*4+c]+=err*f;});}} if(!keepAlpha)p[i+3]=255;}
           for(let i=0;i<data.data.length;i++)data.data[i]=clamp(Math.round(p[i]),0,255);
         }
+        function medianCutPalette(data,count) {
+          const histogram=new Map();
+          for(let i=0;i<data.length;i+=4){if(!data[i+3])continue;const key=(data[i]<<16)|(data[i+1]<<8)|data[i+2],entry=histogram.get(key);if(entry)entry.count++;else histogram.set(key,{r:data[i],g:data[i+1],b:data[i+2],count:1});}
+          let boxes=[[...histogram.values()]];if(!boxes[0].length)return [[0,0,0]];
+          while(boxes.length<count){let best=-1,bestRange=-1,channel="r";boxes.forEach((box,index)=>{if(box.length<2)return;for(const c of ["r","g","b"]){let min=255,max=0;for(const color of box){min=Math.min(min,color[c]);max=Math.max(max,color[c]);}const range=max-min;if(range>bestRange){best=index;bestRange=range;channel=c;}}});if(best<0)break;
+            const box=boxes.splice(best,1)[0].sort((a,b)=>a[channel]-b[channel]),total=box.reduce((sum,x)=>sum+x.count,0);let sum=0,cut=1;for(;cut<box.length;cut++){sum+=box[cut-1].count;if(sum>=total/2)break;}cut=Math.min(cut,box.length-1);boxes.push(box.slice(0,cut),box.slice(cut));
+          }
+          return boxes.map(box=>{const total=box.reduce((sum,x)=>sum+x.count,0);return ["r","g","b"].map(c=>Math.round(box.reduce((sum,x)=>sum+x[c]*x.count,0)/total));});
+        }
+        function nearestPaletteColor(r,g,b,palette) {
+          let best=palette[0],distance=Infinity;for(const color of palette){const dr=r-color[0],dg=g-color[1],db=b-color[2],next=dr*dr+dg*dg+db*db;if(next<distance){best=color;distance=next;}}return best;
+        }
+        function quantizeToPalette(data,palette,dither,keepAlpha) {
+          const w=data.width,h=data.height,p=new Float32Array(data.data);
+          for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(keepAlpha&&p[i+3]===0)continue;const color=nearestPaletteColor(p[i],p[i+1],p[i+2],palette);
+            for(let c=0;c<3;c++){const error=p[i+c]-color[c];p[i+c]=color[c];if(dither){for(const [dx,dy,f] of [[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]]){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<w&&ny<h)p[(ny*w+nx)*4+c]+=error*f;}}}if(!keepAlpha)p[i+3]=255;
+          }
+          for(let i=0;i<data.data.length;i++)data.data[i]=clamp(Math.round(p[i]),0,255);
+        }
+        function customPaletteRgb() { return imageState.customPalette.map(color=>hexRgba(color).slice(0,3)); }
+        function renderCustomPalette() {
+          const box=$("#imageCustomPalette");box.textContent="";imageState.customPalette.forEach((color,index)=>{const button=document.createElement("button");button.type="button";button.style.background=color;button.title=color;button.classList.toggle("active",index===imageState.customPaletteIndex);button.addEventListener("click",()=>{imageState.customPaletteIndex=index;$("#imageCustomColor").value=color;$("#imageColor").value=color;renderCustomPalette();});box.appendChild(button);});
+        }
+        function addCustomPaletteColor() { const color=$("#imageCustomColor").value.toLowerCase();if(!imageState.customPalette.includes(color)&&imageState.customPalette.length<256)imageState.customPalette.push(color);imageState.customPaletteIndex=imageState.customPalette.indexOf(color);renderCustomPalette(); }
+        function editCustomPaletteColor() { const i=imageState.customPaletteIndex;if(i<0)return;const color=$("#imageCustomColor").value.toLowerCase();imageState.customPalette[i]=color;imageState.customPalette=[...new Set(imageState.customPalette)];imageState.customPaletteIndex=imageState.customPalette.indexOf(color);renderCustomPalette(); }
+        function removeCustomPaletteColor() { const i=imageState.customPaletteIndex;if(i<0)return;imageState.customPalette.splice(i,1);imageState.customPaletteIndex=Math.min(i,imageState.customPalette.length-1);renderCustomPalette(); }
+        function extractCustomPalette() { if(!imageWork.width)return;const data=imageWorkCtx.getImageData(0,0,imageWork.width,imageWork.height).data,colors=[];for(let i=0;i<data.length&&colors.length<256;i+=4){if(!data[i+3])continue;const color="#"+[data[i],data[i+1],data[i+2]].map(v=>v.toString(16).padStart(2,"0")).join("");if(!colors.includes(color))colors.push(color);}imageState.customPalette=colors;imageState.customPaletteIndex=colors.length?0:-1;if(colors.length)$("#imageCustomColor").value=colors[0];renderCustomPalette();imageStatus(`${colors.length} 色をカスタムパレットへ抽出しました。`); }
         function pixelateImage() {
           if(!imageState.source){imageStatus("先に画像を読み込んでください。");return;}
+          const algorithm=$("#imageQuantization").value;if(algorithm==="custom"&&!imageState.customPalette.length){imageStatus("カスタムパレットへ色を追加してください。");return;}
           const w=clamp(parseInt($("#imageWidth").value,10)||16,1,512), h=clamp(parseInt($("#imageHeight").value,10)||16,1,512);
           imageState.width=w;imageState.height=h;imageWork.width=w;imageWork.height=h;
           imageWorkCtx.imageSmoothingEnabled=$("#imageSampling").value==="bilinear";
           imageWorkCtx.clearRect(0,0,w,h);imageWorkCtx.drawImage(imageState.source,0,0,w,h);
-          const data=imageWorkCtx.getImageData(0,0,w,h);quantizeImage(data,Number($("#imageColors").value),$("#imageDither").checked,$("#imageKeepAlpha").checked);imageWorkCtx.putImageData(data,0,0);
-          imageState.history=[];imageState.future=[];renderImageEditor();updateImagePalette();imageStatus(`${w}×${h} / ${$("#imageColors").value}色設定でドット化しました。`);
+          const data=imageWorkCtx.getImageData(0,0,w,h),count=Number($("#imageColors").value),dither=$("#imageDither").checked,keepAlpha=$("#imageKeepAlpha").checked;
+          if(algorithm==="simple")quantizeImage(data,count,dither,keepAlpha);else quantizeToPalette(data,algorithm==="medianCut"?medianCutPalette(data.data,count):customPaletteRgb(),dither,keepAlpha);imageWorkCtx.putImageData(data,0,0);
+          imageState.history=[];imageState.future=[];imageState.selection=null;imageState.clipboard=null;renderImageEditor();updateImagePalette();imageStatus(`${w}×${h} / ${$("#imageColors").value}色設定でドット化しました。`);
+        }
+        function selectionFromPoints(a,b) {
+          const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
+          return {x,y,width:Math.abs(a.x-b.x)+1,height:Math.abs(a.y-b.y)+1};
+        }
+        function selectionContains(s,p) { return !!s&&p.x>=s.x&&p.y>=s.y&&p.x<s.x+s.width&&p.y<s.y+s.height; }
+        function activeImageRegion() { return imageState.selection||{x:0,y:0,width:imageState.width,height:imageState.height}; }
+        function copyImageSelection() {
+          if(!imageWork.width)return;
+          const s=activeImageRegion();imageState.clipboard=imageWorkCtx.getImageData(s.x,s.y,s.width,s.height);
+          imageStatus(`${s.width}×${s.height} px を内部クリップボードへコピーしました。`);
+        }
+        function pasteImageSelection() {
+          if(!imageState.clipboard||!imageWork.width){imageStatus("先に選択範囲をコピーしてください。");return;}
+          const x=imageState.selection?imageState.selection.x:0,y=imageState.selection?imageState.selection.y:0,c=imageState.clipboard;
+          pushImageHistory();imageWorkCtx.putImageData(c,x,y);
+          imageState.selection={x,y,width:Math.min(c.width,imageState.width-x),height:Math.min(c.height,imageState.height-y)};
+          renderImageEditor();updateImagePalette();imageStatus(`${c.width}×${c.height} px を貼り付けました。`);
+        }
+        function moveImageSelection(end) {
+          const s=imageState.selection;if(!s)return;
+          const dx=end.x-imageState.start.x,dy=end.y-imageState.start.y;if(!dx&&!dy)return;
+          pushImageHistory();const pixels=imageWorkCtx.getImageData(s.x,s.y,s.width,s.height);
+          imageWorkCtx.clearRect(s.x,s.y,s.width,s.height);
+          const x=clamp(s.x+dx,0,imageState.width-1),y=clamp(s.y+dy,0,imageState.height-1);
+          imageWorkCtx.putImageData(pixels,x,y);imageState.selection={x,y,width:Math.min(s.width,imageState.width-x),height:Math.min(s.height,imageState.height-y)};
+        }
+        function transformImageRegion(kind) {
+          if(!imageWork.width)return;
+          const s=activeImageRegion(),src=imageWorkCtx.getImageData(s.x,s.y,s.width,s.height),rotate=kind==="cw"||kind==="ccw";
+          const outW=rotate?s.height:s.width,outH=rotate?s.width:s.height,out=imageWorkCtx.createImageData(outW,outH);
+          for(let y=0;y<s.height;y++)for(let x=0;x<s.width;x++){
+            let tx=x,ty=y;if(kind==="flipH")tx=s.width-1-x;else if(kind==="flipV")ty=s.height-1-y;
+            else if(kind==="cw"){tx=s.height-1-y;ty=x;}else if(kind==="ccw"){tx=y;ty=s.width-1-x;}
+            const from=(y*s.width+x)*4,to=(ty*outW+tx)*4;out.data.set(src.data.subarray(from,from+4),to);
+          }
+          pushImageHistory();
+          if(!imageState.selection&&rotate){imageWork.width=outW;imageWork.height=outH;imageState.width=outW;imageState.height=outH;$("#imageWidth").value=outW;$("#imageHeight").value=outH;imageWorkCtx.putImageData(out,0,0);}
+          else {imageWorkCtx.clearRect(s.x,s.y,s.width,s.height);imageWorkCtx.putImageData(out,s.x,s.y);if(imageState.selection)imageState.selection={x:s.x,y:s.y,width:Math.min(outW,imageState.width-s.x),height:Math.min(outH,imageState.height-s.y)};}
+          renderImageEditor();updateImagePalette();
+        }
+        function replaceImageColor(makeTransparent=false) {
+          if(!imageWork.width)return;
+          const s=activeImageRegion(),from=hexRgba($("#imageReplaceFrom").value),to=makeTransparent?[0,0,0,0]:hexRgba($("#imageReplaceTo").value),data=imageWorkCtx.getImageData(s.x,s.y,s.width,s.height);let changed=0;
+          for(let i=0;i<data.data.length;i+=4){if(data.data[i]!==from[0]||data.data[i+1]!==from[1]||data.data[i+2]!==from[2]||(!makeTransparent&&from[0]===to[0]&&from[1]===to[1]&&from[2]===to[2])||(makeTransparent&&data.data[i+3]===0&&data.data[i]===0&&data.data[i+1]===0&&data.data[i+2]===0))continue;data.data[i]=to[0];data.data[i+1]=to[1];data.data[i+2]=to[2];if(makeTransparent)data.data[i+3]=0;changed++;}
+          if(!changed){imageStatus("置換元の色は対象範囲にありません。");return;}
+          pushImageHistory();imageWorkCtx.putImageData(data,s.x,s.y);renderImageEditor();updateImagePalette();imageStatus(`${changed} px を${makeTransparent?"透過":"色置換"}しました。`);
+        }
+        function copyImageWorkToLayer(layer) {
+          layer.ctx.save();
+          layer.ctx.setTransform(1, 0, 0, 1, 0, 0);
+          layer.ctx.clearRect(0, 0, n, n);
+          layer.ctx.imageSmoothingEnabled = false;
+          layer.ctx.drawImage(imageWork, 0, 0, n, n);
+          layer.ctx.restore();
+          markLayerFilterDirty(layer);
+        }
+        function transferImageToCell() {
+          if (!imageWork.width) { imageStatus("先に画像をドット化するか画像JSONを読み込んでください。"); return; }
+          const data = getCurrentCellData();
+          if (!data) { imageStatus("送信先の現在セルを map / cell モードで選択してください。"); return; }
+          const layer = createLayerRecord("raster", {
+            name: `画像素材 ${imageState.width}×${imageState.height}`,
+            cx: data.coords.cx,
+            cy: data.coords.cy,
+            scope: LAYER_SCOPE.CELL,
+            cellIndex: data.index,
+          });
+          copyImageWorkToLayer(layer);
+          ensureCellLayerArray(data.cell).push(layer);
+          data.cell.cellCurrentId = layer.id;
+          setCurrentLayer(layer);
+          markCellDirtyByIndex(data.index);
+          refreshCellLayerList();
+          refreshPanels();
+          render();
+          imageStatus(`編集画像をセル (${data.coords.cx},${data.coords.cy}) の新規ラスタレイヤーへ送りました。`);
+        }
+        function transferImageToTool() {
+          if (!imageWork.width) { imageStatus("先に画像をドット化するか画像JSONを読み込んでください。"); return; }
+          if (!hasCurrentCell()) { imageStatus("配置先の現在セルを map / cell モードで選択してください。"); return; }
+          const layer = createLayerRecord("raster", {
+            name: `画像素材 ${imageState.width}×${imageState.height}`,
+            cx: currentCell.cx,
+            cy: currentCell.cy,
+            scope: LAYER_SCOPE.TOOL,
+          });
+          copyImageWorkToLayer(layer);
+          toolLayers.push(layer);
+          setCurrentLayer(layer);
+          refreshBakeLayerList();
+          refreshPanels();
+          render();
+          imageStatus(`編集画像をセル (${currentCell.cx},${currentCell.cy}) 配置の新規ツールレイヤーへ送りました。`);
         }
         function bytesToBase64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);}
         function base64ToBytes(s){const b=atob(s),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 
-        $("#imageSourceFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await loadImageSource(f);}catch(err){console.error(err);imageStatus("画像の読み込みに失敗しました。");}finally{e.target.value="";}});
-        const drop=$("#imageDropZone"); ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");})); ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");})); drop.addEventListener("drop",e=>{const f=Array.from(e.dataTransfer.files).find(x=>x.type.startsWith("image/"));if(f)loadImageSource(f).catch(err=>{console.error(err);imageStatus("画像の読み込みに失敗しました。");});});
+        $("#imageSourceFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{addImageAssets([f]);await loadImageSource(f);}catch(err){console.error(err);imageStatus("画像の読み込みに失敗しました。");}finally{e.target.value="";}});
+        $("#imageAssetDirectory").addEventListener("change",e=>{const accepted=addImageAssets(e.target.files);imageStatus(`${accepted.length} 件の画像を素材一覧へ追加しました。`);e.target.value="";});
+        $("#imageAssetClear").addEventListener("click",clearImageAssets);
+        const drop=$("#imageDropZone"); ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");})); ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");})); drop.addEventListener("drop",e=>{const supported=Array.from(e.dataTransfer.files).filter(isSupportedImageFile),added=addImageAssets(supported),file=supported[0];if(file)loadImageSource(file).then(()=>imageStatus(`${added.length} 件を素材一覧へ追加し、${file.name} を読み込みました。`)).catch(err=>{console.error(err);imageStatus("画像の読み込みに失敗しました。");});});
         $("#imageWidth").addEventListener("change",syncImageAspectFromWidth);
         $("#imageHeight").addEventListener("change",syncImageAspectFromHeight);
         $("#imageKeepAspect").addEventListener("change",()=>{if($("#imageKeepAspect").checked)syncImageAspectFromWidth();});
         $("#imagePixelate").addEventListener("click",pixelateImage);
         $("#imageZoom").addEventListener("input",e=>{imageState.zoom=Number(e.target.value);$("#imageZoomText").textContent=`${imageState.zoom}×`;renderImageEditor();});
         $("#imageGrid").addEventListener("change",renderImageEditor); $("#imageGridColor").addEventListener("input",renderImageEditor);
-        imageCanvas.addEventListener("mousedown",e=>{if(e.button!==0||!imageWork.width)return;e.preventDefault();const p=imagePoint(e),tool=$("#imageTool").value; if(tool==="picker"){const c=getImagePixel(p.x,p.y);$("#imageColor").value="#"+c.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join("");return;} pushImageHistory();imageState.dragging=true;imageState.start=p;imageState.last=p;const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);if(tool==="fill"){fillImageAt(p,rgba);imageState.dragging=false;renderImageEditor();updateImagePalette();return;}else if(tool==="pen"||tool==="eraser")setImagePixel(p.x,p.y,rgba);renderImageEditor();});
-        imageCanvas.addEventListener("mousemove",e=>{const p=imagePoint(e);cellpxEl.textContent=`(${p.x},${p.y})`;if(!imageState.dragging)return;const tool=$("#imageTool").value;if(tool!=="pen"&&tool!=="eraser"){imageState.last=p;return;}const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);drawImageLine(imageState.last,p,rgba);imageState.last=p;renderImageEditor();});
-        window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
+        $("#imagePaletteAdd").addEventListener("click",addCustomPaletteColor);$("#imagePaletteEdit").addEventListener("click",editCustomPaletteColor);
+        $("#imagePaletteRemove").addEventListener("click",removeCustomPaletteColor);$("#imagePaletteExtract").addEventListener("click",extractCustomPalette);
+        $("#imageToCell").addEventListener("click",transferImageToCell);
+        $("#imageToTool").addEventListener("click",transferImageToTool);
+        $("#imageCopy").addEventListener("click",copyImageSelection);$("#imagePaste").addEventListener("click",pasteImageSelection);
+        $("#imageSelectionCancel").addEventListener("click",()=>{imageState.selection=null;renderImageEditor();});
+        $("#imageFlipH").addEventListener("click",()=>transformImageRegion("flipH"));$("#imageFlipV").addEventListener("click",()=>transformImageRegion("flipV"));
+        $("#imageRotateCW").addEventListener("click",()=>transformImageRegion("cw"));$("#imageRotateCCW").addEventListener("click",()=>transformImageRegion("ccw"));
+        $("#imageReplaceColor").addEventListener("click",()=>replaceImageColor(false));$("#imageMakeTransparent").addEventListener("click",()=>replaceImageColor(true));
+        imageCanvas.addEventListener("mousedown",e=>{if(e.button!==0||!imageWork.width)return;e.preventDefault();const p=imagePoint(e),tool=$("#imageTool").value; if(tool==="picker"){const c=getImagePixel(p.x,p.y);$("#imageColor").value="#"+c.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join("");return;} imageState.dragging=true;imageState.start=p;imageState.last=p;if(tool==="select"){imageState.movingSelection=selectionContains(imageState.selection,p);if(!imageState.movingSelection)imageState.selection=selectionFromPoints(p,p);renderImageEditor();return;}pushImageHistory();const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);if(tool==="fill"){fillImageAt(p,rgba);imageState.dragging=false;renderImageEditor();updateImagePalette();return;}else if(tool==="pen"||tool==="eraser")setImagePixel(p.x,p.y,rgba);renderImageEditor();});
+        imageCanvas.addEventListener("mousemove",e=>{const p=imagePoint(e);cellpxEl.textContent=`(${p.x},${p.y})`;if(!imageState.dragging)return;const tool=$("#imageTool").value;if(tool==="select"){if(!imageState.movingSelection)imageState.selection=selectionFromPoints(imageState.start,p);imageState.last=p;renderImageEditor();return;}if(tool!=="pen"&&tool!=="eraser"){imageState.last=p;return;}const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);drawImageLine(imageState.last,p,rgba);imageState.last=p;renderImageEditor();});
+        window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="select"){if(imageState.movingSelection)moveImageSelection(end);else imageState.selection=selectionFromPoints(imageState.start,end);imageState.movingSelection=false;}if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
         $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
         $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
-        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked},metadata:{sourceName:imageState.sourceName}},null,2);});
+        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked,quantization:$("#imageQuantization").value,customPalette:imageState.customPalette},metadata:{sourceName:imageState.sourceName}},null,2);});
         $("#imageJsonImport").addEventListener("click",()=>{
           try {
             const j=JSON.parse($("#imageJsonBox").value);
@@ -4102,17 +4305,19 @@
             if(bytes.length!==j.width*j.height*4)throw new Error();
             imageWork.width=j.width;imageWork.height=j.height;imageState.width=j.width;imageState.height=j.height;
             imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);
-            imageState.history=[];imageState.future=[];imageState.dragging=false;imageState.start=null;imageState.last=null;
+            imageState.history=[];imageState.future=[];imageState.dragging=false;imageState.start=null;imageState.last=null;imageState.selection=null;imageState.movingSelection=false;imageState.clipboard=null;imageState.customPalette=[];imageState.customPaletteIndex=-1;
             imageState.source=null;imageState.sourceName=j.metadata&&typeof j.metadata.sourceName==="string"?j.metadata.sourceName:"";
             $("#imageWidth").value=j.width;$("#imageHeight").value=j.height;
             if(j.settings&&typeof j.settings==="object"){
               if(j.settings.sampling==="nearest"||j.settings.sampling==="bilinear")$("#imageSampling").value=j.settings.sampling;
               const colors=Number(j.settings.colors);if([4,8,16,32,64,256].includes(colors))$("#imageColors").value=String(colors);
               if(typeof j.settings.dithering==="boolean")$("#imageDither").checked=j.settings.dithering;
+              if(["simple","medianCut","custom"].includes(j.settings.quantization))$("#imageQuantization").value=j.settings.quantization;
+              if(Array.isArray(j.settings.customPalette))imageState.customPalette=j.settings.customPalette.filter(color=>/^#[0-9a-f]{6}$/i.test(color)).slice(0,256).map(color=>color.toLowerCase());
             }
             if(typeof j.alpha==="boolean")$("#imageKeepAlpha").checked=j.alpha;
             const preview=$("#imageSourcePreview");preview.removeAttribute("src");preview.style.display="none";
-            renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
+            imageState.customPaletteIndex=imageState.customPalette.length?0:-1;renderCustomPalette();renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
           } catch(e) {
             console.error(e);
             alert("画像JSONの形式が正しくありません。");
@@ -4154,6 +4359,16 @@
         writeParamsToUI();
         updateZoomUI();
         updateEditModeUI();
+        import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
+          cellSelectionChannel = createCellSelectionChannel({
+            source: "visual-editor",
+            onSelection: ({ x, y }) => {
+              if (x >= cols || y >= rows) return;
+              setSelecting(x, y);
+              setCurrentCell(x, y, false);
+            },
+          });
+        }).catch(error => console.warn("Current cell sync is unavailable.", error));
       })();
     </script>
   </body>
