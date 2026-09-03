@@ -307,7 +307,7 @@
         <div class="row"><span class="pill">画像素材</span></div>
         <div id="imageDropZone" class="image-drop" style="margin-top:8px">
           画像をここへドロップ<br /><span class="small">PNG / JPEG / WebP</span>
-          <input id="imageSourceFile" type="file" accept="image/png,image/jpeg,image/webp" multiple style="margin-top:8px;max-width:100%" />
+          <input id="imageSourceFile" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:8px;max-width:100%" />
           <img id="imageSourcePreview" alt="元画像プレビュー" />
         </div>
         <div class="hr"></div>
@@ -3960,6 +3960,8 @@
           source: null, sourceName: "", width: 16, height: 16, zoom: 20,
           history: [], future: [], dragging: false, start: null, last: null,
         };
+        const IMAGE_CANVAS_MAX_SIDE = 2048;
+        let imageAspectSync = false;
 
         function imageStatus(message) { $("#imageStatus").textContent = message; }
         function imageSnapshot() {
@@ -3980,9 +3982,22 @@
           $("#imageWidth").value = shot.width; $("#imageHeight").value = shot.height;
           renderImageEditor(); updateImagePalette();
         }
+        function syncImageZoom() {
+          const maxDim = Math.max(1, imageState.width, imageState.height);
+          const safeMax = Math.max(2, Math.min(40, Math.floor(IMAGE_CANVAS_MAX_SIDE / maxDim)));
+          const slider = $("#imageZoom");
+          imageState.zoom = clamp(Math.round(Number(imageState.zoom) || 20), 2, safeMax);
+          if (slider) {
+            slider.max = String(safeMax);
+            slider.value = String(imageState.zoom);
+          }
+          const label = $("#imageZoomText");
+          if (label) label.textContent = `${imageState.zoom}×`;
+          return imageState.zoom;
+        }
         function renderImageEditor() {
           if (!imageCanvas) return;
-          const z = imageState.zoom;
+          const z = syncImageZoom();
           imageCanvas.width = Math.max(1, imageState.width * z);
           imageCanvas.height = Math.max(1, imageState.height * z);
           imageCtx.imageSmoothingEnabled = false;
@@ -4023,11 +4038,27 @@
           for(let i=0;i<d.length&&colors.size<64;i+=4) if(d[i+3]) colors.add("#"+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,"0")).join(""));
           colors.forEach(color=>{const b=document.createElement("button");b.type="button";b.style.background=color;b.title=color;b.addEventListener("click",()=>$("#imageColor").value=color);box.appendChild(b);});
         }
+        function syncImageAspectFromWidth() {
+          if (imageAspectSync || !imageState.source || !$("#imageKeepAspect").checked) return;
+          imageAspectSync = true;
+          const width = clamp(parseInt($("#imageWidth").value, 10) || 1, 1, 512);
+          $("#imageWidth").value = width;
+          $("#imageHeight").value = clamp(Math.max(1, Math.round(width * imageState.source.height / imageState.source.width)), 1, 512);
+          imageAspectSync = false;
+        }
+        function syncImageAspectFromHeight() {
+          if (imageAspectSync || !imageState.source || !$("#imageKeepAspect").checked) return;
+          imageAspectSync = true;
+          const height = clamp(parseInt($("#imageHeight").value, 10) || 1, 1, 512);
+          $("#imageHeight").value = height;
+          $("#imageWidth").value = clamp(Math.max(1, Math.round(height * imageState.source.width / imageState.source.height)), 1, 512);
+          imageAspectSync = false;
+        }
         async function loadImageSource(file) {
           if (!file || !/^image\/(png|jpeg|webp)$/i.test(file.type)) { imageStatus("PNG / JPEG / WebP を選択してください。"); return; }
           const img=await loadImageFromFile(file); imageState.source=img; imageState.sourceName=file.name;
           const preview=$("#imageSourcePreview"); preview.src=img.src; preview.style.display="block";
-          if ($("#imageKeepAspect").checked) { $("#imageHeight").value=Math.max(1,Math.round(Number($("#imageWidth").value)*img.height/img.width)); }
+          syncImageAspectFromWidth();
           imageStatus(`${file.name} (${img.width}×${img.height}) を読み込みました。`);
         }
         function quantizeImage(data, count, dither, keepAlpha) {
@@ -4049,19 +4080,44 @@
         function bytesToBase64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);}
         function base64ToBytes(s){const b=atob(s),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 
-        $("#imageSourceFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)loadImageSource(f).catch(()=>imageStatus("画像の読み込みに失敗しました。"));});
-        const drop=$("#imageDropZone"); ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");})); ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");})); drop.addEventListener("drop",e=>{const f=Array.from(e.dataTransfer.files).find(x=>x.type.startsWith("image/"));if(f)loadImageSource(f).catch(()=>imageStatus("画像の読み込みに失敗しました。"));});
-        $("#imageWidth").addEventListener("change",()=>{if(imageState.source&&$("#imageKeepAspect").checked)$("#imageHeight").value=Math.max(1,Math.round(Number($("#imageWidth").value)*imageState.source.height/imageState.source.width));});
+        $("#imageSourceFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await loadImageSource(f);}catch(err){console.error(err);imageStatus("画像の読み込みに失敗しました。");}finally{e.target.value="";}});
+        const drop=$("#imageDropZone"); ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("dragover");})); ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("dragover");})); drop.addEventListener("drop",e=>{const f=Array.from(e.dataTransfer.files).find(x=>x.type.startsWith("image/"));if(f)loadImageSource(f).catch(err=>{console.error(err);imageStatus("画像の読み込みに失敗しました。");});});
+        $("#imageWidth").addEventListener("change",syncImageAspectFromWidth);
+        $("#imageHeight").addEventListener("change",syncImageAspectFromHeight);
+        $("#imageKeepAspect").addEventListener("change",()=>{if($("#imageKeepAspect").checked)syncImageAspectFromWidth();});
         $("#imagePixelate").addEventListener("click",pixelateImage);
         $("#imageZoom").addEventListener("input",e=>{imageState.zoom=Number(e.target.value);$("#imageZoomText").textContent=`${imageState.zoom}×`;renderImageEditor();});
         $("#imageGrid").addEventListener("change",renderImageEditor); $("#imageGridColor").addEventListener("input",renderImageEditor);
-        imageCanvas.addEventListener("mousedown",e=>{if(!imageWork.width)return;const p=imagePoint(e),tool=$("#imageTool").value; if(tool==="picker"){const c=getImagePixel(p.x,p.y);$("#imageColor").value="#"+c.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join("");return;} pushImageHistory();imageState.dragging=true;imageState.start=p;imageState.last=p;const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);if(tool==="fill"){fillImageAt(p,rgba);imageState.dragging=false;}else if(tool==="pen"||tool==="eraser")setImagePixel(p.x,p.y,rgba);renderImageEditor();});
+        imageCanvas.addEventListener("mousedown",e=>{if(e.button!==0||!imageWork.width)return;e.preventDefault();const p=imagePoint(e),tool=$("#imageTool").value; if(tool==="picker"){const c=getImagePixel(p.x,p.y);$("#imageColor").value="#"+c.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join("");return;} pushImageHistory();imageState.dragging=true;imageState.start=p;imageState.last=p;const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);if(tool==="fill"){fillImageAt(p,rgba);imageState.dragging=false;renderImageEditor();updateImagePalette();return;}else if(tool==="pen"||tool==="eraser")setImagePixel(p.x,p.y,rgba);renderImageEditor();});
         imageCanvas.addEventListener("mousemove",e=>{const p=imagePoint(e);cellpxEl.textContent=`(${p.x},${p.y})`;if(!imageState.dragging)return;const tool=$("#imageTool").value;if(tool!=="pen"&&tool!=="eraser"){imageState.last=p;return;}const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);drawImageLine(imageState.last,p,rgba);imageState.last=p;renderImageEditor();});
-        window.addEventListener("mouseup",()=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imageState.last;if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;renderImageEditor();updateImagePalette();});
+        window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
         $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
         $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
         $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked},metadata:{sourceName:imageState.sourceName}},null,2);});
-        $("#imageJsonImport").addEventListener("click",()=>{try{const j=JSON.parse($("#imageJsonBox").value);if(j.version!==1||j.type!=="dq1editor-image"||!Number.isInteger(j.width)||!Number.isInteger(j.height)||j.width<1||j.height<1||typeof j.pixels!=="string")throw new Error();const bytes=base64ToBytes(j.pixels);if(bytes.length!==j.width*j.height*4)throw new Error();imageWork.width=j.width;imageWork.height=j.height;imageState.width=j.width;imageState.height=j.height;imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);imageState.history=[];imageState.future=[];$("#imageWidth").value=j.width;$("#imageHeight").value=j.height;imageState.sourceName=j.metadata&&j.metadata.sourceName||"";renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。");}catch(e){alert("画像JSONの形式が正しくありません。");}});
+        $("#imageJsonImport").addEventListener("click",()=>{
+          try {
+            const j=JSON.parse($("#imageJsonBox").value);
+            if(j.version!==1||j.type!=="dq1editor-image"||!Number.isInteger(j.width)||!Number.isInteger(j.height)||j.width<1||j.height<1||j.width>512||j.height>512||typeof j.pixels!=="string")throw new Error();
+            const bytes=base64ToBytes(j.pixels);
+            if(bytes.length!==j.width*j.height*4)throw new Error();
+            imageWork.width=j.width;imageWork.height=j.height;imageState.width=j.width;imageState.height=j.height;
+            imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);
+            imageState.history=[];imageState.future=[];imageState.dragging=false;imageState.start=null;imageState.last=null;
+            imageState.source=null;imageState.sourceName=j.metadata&&typeof j.metadata.sourceName==="string"?j.metadata.sourceName:"";
+            $("#imageWidth").value=j.width;$("#imageHeight").value=j.height;
+            if(j.settings&&typeof j.settings==="object"){
+              if(j.settings.sampling==="nearest"||j.settings.sampling==="bilinear")$("#imageSampling").value=j.settings.sampling;
+              const colors=Number(j.settings.colors);if([4,8,16,32,64,256].includes(colors))$("#imageColors").value=String(colors);
+              if(typeof j.settings.dithering==="boolean")$("#imageDither").checked=j.settings.dithering;
+            }
+            if(typeof j.alpha==="boolean")$("#imageKeepAlpha").checked=j.alpha;
+            const preview=$("#imageSourcePreview");preview.removeAttribute("src");preview.style.display="none";
+            renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
+          } catch(e) {
+            console.error(e);
+            alert("画像JSONの形式が正しくありません。");
+          }
+        });
 
         // 表示設定
         $("#bilinear").addEventListener("change", render);
