@@ -1,255 +1,394 @@
 # DQ1Editor 開発進捗
 
 最終調査日: 2026-09-03 (JST)
+対象ブランチ: `master`
 
 ## 1. 現在地
 
-現行 `master` は `ca5782e600ba7c7ce6832158ec58302f6772da64`（2025-09-30）です。
+現行 `master` の確認時点 HEAD は次です。
 
-開発は大きく2段階に分かれています。
+- `96a7c2ad1fd9c68f0e3f69b169cef1316cf42134`
+- `Merge pull request #30 from TomTomYoung/codex-s1zsri`
+- PR #30: `Image editor: asset browser, quantization/palette, selection/transform, layer transfer, and add static checks`
 
-- `index.html`: DQ1風マップの論理データ編集基盤
-- `editor.html`: セル／画像レイヤー編集基盤
+プロジェクトは現在も2系統です。
 
-直近の開発はほぼ `editor.html` に集中しており、特に「セルごとのレイヤースタック」と「焼き付け用ツールレイヤー」を整理し、操作対象となる current layer を統一する方向で進んでいます。
+- `index.html`: DQ1風マップの論理データ編集
+- `editor.html`: セル／画像レイヤー／画像素材編集
+
+2026-09-03 の作業で `editor.html` の画像編集機能が大きく進み、単なる補助画像エディタではなく、**素材取込 → ドット化 → 手修正 → セル／ツールレイヤーへ転送**まで通る状態になりました。
+
+一方、プロジェクト全体の最大課題は次の2点です。
+
+1. `editor.html` の map/cell JSON がレイヤー構造を保存せず、合成済み PNG へ flatten している
+2. `index.html` のゲームロジックモデルと `editor.html` の visual layer モデルが未統合
+
+---
 
 ## 2. 実装済みの主な進捗
 
-### 2.1 初期の表示・編集系
+### 2.1 表示・編集基盤
 
-PR #1〜#2 で以下を追加。
+PR #1〜#2:
 
-- 背景色選択
-- マップグリッド表示切替
-- セル内部グリッド表示切替
+- 背景色
+- マップグリッド
+- セル内部グリッド
 
 ### 2.2 非破壊フィルタ
 
-PR #3〜#7 でレイヤーフィルタを段階的に追加・整理。
-
-現在のフィルタ種別:
+PR #3〜#7:
 
 - grayscale
 - binarize
 - erosion
 - dilation
 - gaussian
-
-最終的に単純なチェックボックス群ではなく、順序を持つ filter stack として管理される構造になっています。
+- 順序付き filter stack
+- filter cache
 
 ### 2.3 アフィン変形
 
-PR #8、#13、#14 などで以下を追加・修正。
+PR #8、#13、#14 など:
 
-- 平行移動
-- 拡大縮小
-- 回転
+- translation
+- scale
+- rotation
 - shear X/Y
 - mirror X/Y
-- セル中央基準での拡大縮小
-- セル中央基準での回転
-- ドラッグ操作用アフィンギズモ
+- center pivot
+- affine gizmo
 - ギズモ操作時のセル誤選択防止
 
-### 2.4 マップ／セル編集モード
+### 2.4 map / cell 編集モード
 
-PR #9〜#12 で以下を実装。
+PR #9〜#12:
 
-- マップモード
-- セルモード
-- ズーム +/-
-- ズームスライダー
-- セルモードでは current cell のみを拡大表示
-- 選択セルと current cell の区別
-- current cell の強調表示
+- map mode
+- cell mode
+- zoom +/-
+- zoom slider
+- current cell の単独拡大表示
+- selecting cell / current cell の分離
 
 ### 2.5 レイヤー合成
 
-PR #15〜#16 でレイヤーごとに以下を追加。
+PR #15〜#16:
 
 - blend mode
 - opacity
-- 焼き付け時に opacity を反映するかの切替
+- bake時のalpha反映切替
 
-表示時・焼き付け時の両方でレイヤー属性を利用する設計です。
+### 2.6 map / cell I/O
 
-### 2.6 マップ／セル I/O
+PR #17:
 
-PR #17 で以下を追加。
+- map image import/export
+- cell image import/export
+- map JSON import/export
+- cell JSON import/export
 
-- マップ画像書き出し
-- マップ画像読み込み
-- マップJSON書き出し
-- マップJSON読み込み
-- セル画像書き出し
-- セル画像読み込み
-- セルJSON書き出し
-- セルJSON読み込み
+ただし **JSONは現行実装では非破壊レイヤー構造を保存していません**。詳細は後述。
 
-### 2.7 セル単位レイヤースタック
+### 2.7 CELL layer stack
 
-PR #18 で構造が大きく変更されました。
+PR #18:
 
-- 各セルが独自の `layers` を保持
-- 各セルが `cellCurrentId` を保持
-- raster / grid / text のセルレイヤー追加
-- レイヤー移動、削除、消去
-- セルレイヤーをマップ合成に参加
+- セルごとの `layers[]`
+- `cellCurrentId`
+- raster / grid / text
+- add / remove / reorder / clear
+- map合成への参加
 
-これが現在の `editor.html` の中核です。
+### 2.8 TOOL layer / bake
 
-### 2.8 焼き付け用ツールレイヤー
+PR #18〜#20:
 
-PR #18〜#20 で、セルレイヤーとは別に「焼き付けレイヤーツール」を導入。
+- raster / grid / text tool layer
+- current cell追従
+- non-destructive bake
+- bake後のsource削除
+- visible tool layers一括bake
+- bake tool非選択時の通常表示除外
 
-主な仕様:
+### 2.9 current layer 統一
 
-- ツールレイヤーは current cell を基準位置として保持
-- raster / grid / text を追加可能
-- 非破壊焼き付け
-- 焼き付け後にツールレイヤーを削除する破壊的焼き付け
-- 可視ツールレイヤーの一括焼き付け
-- bake tool が非選択時はツールレイヤーを通常表示から外す
-- bake tool 中はアフィンギズモを再利用可能
+PR #23、#25、#26:
 
-### 2.9 current layer の統一
+- cell current: `cellCurrentId`
+- tool current: `toolCurrentId`
+- global current: `{ scope, id }`
+- scope間 fallback / synchronization
 
-PR #23、#25、#26 で current layer 周りを整理。
+### 2.10 tool layer UI
 
-現行実装は以下の3つを同期しています。
+PR #27〜#28:
 
-- セルスコープの current: `cellCurrentId`
-- ツールスコープの current: `toolCurrentId`
-- 全体 current: `globalCurrent = { scope, id }`
+- `ツールレイヤーを編集`
+- bake layer panel の展開制御
 
-操作対象をセルレイヤー／ツールレイヤー間で一意に切り替える設計です。
+`toolLayerEditButton` の重複IDはその後解消済みです。
 
-### 2.10 ツールレイヤー編集 UI
+---
 
-PR #27〜#28 で以下を追加。
+## 3. 画像編集モードの進捗
 
-- `ツールレイヤーを編集` ボタン
-- bake tool を開いた時のみレイヤー管理部を展開
-- ツールレイヤー管理パネルを常時露出させない UI
+### 3.1 PR #29: 初期画像編集モード
 
-### 2.11 軽量画像編集モード
+PR #29 で `image` mode を追加。
 
-`editor.html` に map / cell とは独立した image mode を追加しました。
+実装:
 
-- ファイル選択およびドラッグ＆ドロップによる PNG / JPEG / WebP 読込
-- nearest / bilinear 縮小、色数制限、alpha 保持、ディザリング
-- ピクセルグリッド付き拡大表示と抽出パレット
-- ペン、消しゴム、スポイト、塗りつぶし、直線、矩形
+- PNG / JPEG / WebP 読込
+- D&D
+- 元画像 preview
+- width / height
+- aspect ratio lock
+- nearest / bilinear
+- simple quantization
+- alpha保持
+- Floyd–Steinberg dithering
+- pixel grid / zoom
+- pen / eraser / picker / fill / line / rect
+- palette表示
 - Undo / Redo
-- PNG と version 付き JSON の書き出し、JSON 再読込
+- PNG export
+- version付き image JSON import/export
 
-画像ワークスペースの状態と入力イベントは既存のセル／ツールレイヤーから分離しています。
+PR #29 後、`1df286a8f324f62cf375c4dc0489056223388f5a` で以下を追加修正済み。
 
-## 3. 現在 open の PR
+- fill後のpalette更新
+- line / rect の mouseup 終点処理
+- 左クリック限定
+- 同一ファイル再選択
+- aspect ratio双方向同期
+- zoom安全上限
+- image JSON入力検証と設定復元
 
-調査時点で open PR は次の4件です。
+### 3.2 PR #30: 画像モード実用化
 
-- #19 `Improve layer scope routing and serialization fidelity`
-- #21 `Align tool layers with current cell and centralize layer selection`
-- #22 同上の別ブランチ
-- #24 同上の別ブランチ
+PR #30 で、前回ロードマップの P1〜P4 相当がほぼ一括実装されました。
 
-ただし #21/#22/#24 と同趣旨の変更は #23、#25、#26 等を経て既に `master` 側へ取り込まれているため、これらは実質的に重複・旧ブランチ化している可能性が高いです。
+#### 素材ブラウザ
 
-#19 は serialization fidelity や affine/filter/bake データ保持改善を含むため、現行 `master` と差分比較して有効部分が残っているか確認する価値があります。
+- `webkitdirectory` によるフォルダ選択
+- PNG / JPEG / WebP 抽出
+- サムネイル一覧
+- 最大500素材
+- 複数画像D&D
+- サムネイルクリック読込
+- object URL の明示解放
+
+#### 量子化 / palette
+
+- simple quantization
+- median cut
+- custom palette nearest mapping
+- custom palette追加 / 編集 / 削除
+- 現在画像からpalette抽出
+- quantization方式とcustom paletteのimage JSON round-trip
+
+#### selection / clipboard / transform
+
+- 矩形選択
+- 選択範囲移動
+- 内部clipboard copy / paste
+- selection cancel
+- horizontal flip
+- vertical flip
+- clockwise 90° rotation
+- counter-clockwise 90° rotation
+
+#### image → layer transfer
+
+- image work → current cell の新規 raster layer
+- image work → current cell 位置の新規 raster tool layer
+- nearest neighborで `n×n` へ変換
+- 転送先を current layer に設定
+- image work 自体は非破壊で保持
+
+---
 
 ## 4. テスト状況
 
-GitHub 上の各 PR では、多くが以下の状態です。
+### 4.1 静的チェック
 
-- automated test: なし
-- UI変更: 未テスト、または手動確認のみ
+PR #30 で `test/p0-static-check.mjs` が追加されました。
 
-現在のリポジトリにはブラウザテストスイート、CI設定、package 構成はなく、単一HTMLをブラウザで動かす開発形態です。
-P0確認で、Node.js 標準機能だけを使う最小限の静的回帰チェックを追加しました。
+Node.js標準機能だけで以下を確認します。
 
-そのため、機能量に対して回帰テストの保証は弱い状態です。
+- `index.html` の inline JavaScript syntax
+- `editor.html` の inline JavaScript syntax
+- duplicate HTML id
+- 画像モードの主要control ID存在
 
-### 4.1 2026-09-03 P0 回帰確認
+PR #30 ではこのチェックが成功しています。
 
-依存パッケージを追加しない静的回帰チェック `test/p0-static-check.mjs` を追加し、
-`index.html` と `editor.html` の全インライン JavaScript の構文、および HTML の重複 ID がないことを確認しました。
+### 4.2 実ブラウザテスト
 
-Chromium / Chrome / Firefox および Playwright が環境に存在せず、Playwright の一時導入も npm registry の
-403 応答により失敗したため、実ブラウザでの P0 操作確認は実施できていません。したがって、画像形式別読込、
-D&D、各量子化設定、描画ツール、Undo / Redo、PNG / JSON I/O、モード往復、および map / cell の操作回帰は未確認です。
-コードの静的確認では、今回修正を必要とする明確な実装不具合は見つかりませんでした。
+依然として弱いです。
 
-### 4.2 画像編集結果のレイヤー連携
+Codex環境では Chromium / Chrome / Firefox / Playwright が利用できず、Playwright導入も npm registry 403 により実行できませんでした。
 
-画像編集モードに「現在セルへ送る」と「ツールレイヤーへ送る」を追加しました。どちらも元の画像編集データを
-変更せず、現在のドット編集結果をセル解像度へ nearest neighbor で変換した新規ラスタレイヤーを作成します。
-セル転送では current cell のレイヤースタックへ追加し、ツール転送では current cell の位置に raster tool layer を
-追加します。作成されたレイヤーはそれぞれ current layer になります。
+そのため以下は実ブラウザE2Eとしては未保証です。
 
-### 4.3 ドット編集の選択／コピー／変形
+- PNG / JPEG / WebP 実読込
+- folder chooser
+- multi-file D&D
+- simple / median cut / custom palette の表示上の挙動
+- selection / move / copy / paste
+- flip / rotate
+- image → cell/tool transfer
+- Undo / Redo の長い操作列
+- map / cell / image モード往復
+- bake / affine / filter のUI回帰
 
-矩形選択、選択範囲のドラッグ移動、選択解除、および内部クリップボードへのコピー／貼り付けを追加しました。
-さらに、選択範囲または画像全体へ左右反転、上下反転、時計回り／反時計回り90度回転を適用できます。
-画像全体の90度回転時は出力キャンバスの幅と高さを入れ替えます。画像を変更する貼り付け、移動、変形は
-既存の Undo / Redo 履歴へ記録されます。
+**Codexに同じPlaywright導入失敗を毎回繰り返させるのは優先しません。** 実ブラウザ確認ができない環境では静的チェックを維持し、ユーザー側で発見された再現可能な不具合を優先して修正します。
 
-### 4.4 量子化とカスタムパレット
+---
 
-従来の単純量子化を残したまま、色頻度を考慮して分割する median cut と、指定パレットへの nearest color mapping を
-選択できるようにしました。カスタムパレットは現在画像から最大256色を抽出でき、色の追加、選択、編集、削除に
-対応します。alpha保持とFloyd–Steinberg ditheringは各量子化方式で利用でき、選択方式とカスタムパレットは画像JSONで
-round-tripします。
+## 5. 現在の重要な技術課題
 
-### 4.5 素材ブラウザ／フォルダ入力
+### 5.1 map JSON が layer stack を保存していない
 
-`webkitdirectory` を利用した素材フォルダ選択と、PNG / JPEG / WebPだけを抽出するサムネイル一覧を追加しました。
-サムネイルのクリックで画像編集元へ読み込めます。複数画像のD&Dでも一覧へまとめて追加し、先頭画像を編集元として
-読み込みます。素材一覧は単一画像の編集stateから分離し、明示的に一覧をクリアした際は生成したobject URLも解放します。
-ブラウザ内の一時一覧のみで、サーバ側フォルダ監視やAI API呼び出しは行いません。
+現行 `editor.html` の map JSON export は、各cellを `cell.canvas.toDataURL("image/png")` に変換して `cells[]` に保存しています。
 
-## 5. 現在確認できる技術的な注意点
+したがって保存時に次が失われます。
 
-### 5.1 `toolLayerEditButton` の重複 ID（解消済み）
+- layer type
+- layer順序
+- layer name
+- visibility
+- opacity
+- blendMode
+- affine
+- filter stack
+- text layer metadata
+- `cellCurrentId`
 
-現行実装では `id="toolLayerEditButton"` は1箇所だけであり、重複は解消済みです。
-静的回帰チェックでも、`editor.html` と `index.html` の全 ID が一意であることを検証します。
+import後は、合成済み画像をラスタとして復元するだけです。
 
-### 5.2 2つのエディタが未統合
+これは現在の最重要実装課題です。
 
-`index.html` は DQ1ゲームデータ寄り、`editor.html` は画像レイヤー寄りで、データ構造も別です。
+### 5.2 cell JSON も flatten される
 
-そのため現状は、1つの DQ1 マップを作る際に
+cell JSON も `mapCells[index].canvas.toDataURL("image/png")` を `data` として保存するため、同じくレイヤー構造を失います。
 
-- 論理情報
-- 見た目／レイヤー情報
+### 5.3 open PR #19
 
-を同じデータモデルで扱うところまでは到達していません。
+PR #19 `Improve layer scope routing and serialization fidelity` は古いbaseですが、affine / filter / bake data の serialization 改善を意図しています。
 
-### 5.3 `editor.html` の責務が大きい
+**そのままmergeしてはいけません。**
 
-HTML/CSS/状態管理/レンダリング/I/O/フィルタ/アフィン/レイヤー管理が1ファイルに集中しています。
+現在の `master` と比較し、serializationに有効な考え方・コードだけを移植候補として扱う価値があります。
 
-今後変更量が増える場合、少なくとも以下の分離が有効です。
+### 5.4 selection / transform edge cases
 
-- state/model
-- renderer
-- layer/filter/affine
-- import/export
-- UI binding
+PR #30 の selection / transform は実装済みですが、実ブラウザ確認がありません。
 
-## 6. 次に進めるなら優先度が高い項目
+特に確認対象:
 
-1. open PR #19/#21/#22/#24 の整理・close
-2. 実ブラウザ環境で画像編集および map / cell 操作の P0 回帰確認
-3. `editor.html` の JSON round-trip を実データで確認
-4. filter / affine / opacity / blend mode / bake の保存復元テスト
-5. `index.html` と `editor.html` の統合方針決定
-6. 最低限のブラウザ自動テスト導入
-7. `editor.html` のモジュール分割
+- 選択範囲をcanvas端へ移動した時のclipping
+- 非正方形selectionの90°回転
+- paste時に画像外へはみ出す場合
+- Undo / Redo後のselection state
+- 透明pixelを含むmove / transform
 
-## 7. 進捗の要約
+### 5.5 `editor.html` の責務集中
 
-現状は「単純なマップペイント試作」段階を越えており、`editor.html` には画像編集ソフトに近いレイヤー操作基盤がかなり実装されています。
+HTML / CSS / state / renderer / layer / filter / affine / image editor / serialization が単一ファイルに集中しています。
 
-一方で、DQ1ゲームデータ編集機能を持つ `index.html` と画像レイヤー編集機能を持つ `editor.html` がまだ別系統なので、プロジェクト全体としては「編集機能の部品は揃ってきたが、最終的な統一 DQ1Editor には未統合」という段階です。
+ただし現時点で全面リファクタは行いません。serializationや統合に必要な範囲でのみ関数境界を整理します。
+
+### 5.6 `index.html` / `editor.html` 未統合
+
+- `index.html`: gameplay / logical map
+- `editor.html`: visual / layer / asset
+
+が別モデルです。
+
+最終的な DQ1Editor には統合設計が必要です。
+
+---
+
+## 6. open PR
+
+確認時点:
+
+- #19 `Improve layer scope routing and serialization fidelity`
+- #21 `Align tool layers with current cell and centralize layer selection`
+- #22 同系統
+- #24 同系統
+
+#21/#22/#24 は後続PRで同趣旨の変更が `master` に入っており、旧ブランチとして整理対象です。
+
+#19 は serialization の参考資料として確認後、必要コードを現行masterへportしてからcloseする方針が適切です。
+
+---
+
+## 7. 次の優先順位
+
+### P0: serialization fidelity
+
+`editor.html` の map/cell JSON を **非破壊layer stackとしてround-trip** できるようにする。
+
+要件:
+
+- 新しい version を導入
+- raster / grid / text layerを保存
+- image data保存
+- affine保存
+- filter stack保存
+- opacity / blendMode / visible / name保存
+- text metadata保存
+- current layer情報保存
+- backward compatibilityとして既存version 1 flattened JSONを読める
+- import/export round-tripの静的またはNodeテスト追加
+
+### P1: serialization回帰テスト
+
+- map JSON round-trip
+- cell JSON round-trip
+- layer順序
+- affine
+- filters
+- opacity
+- blendMode
+- text
+- backward compatibility v1
+
+### P2: image mode edge-case修正
+
+ユーザー操作または再現可能なテストで見つかった問題だけを直す。
+
+### P3: `index.html` + `editor.html` 統合設計
+
+まず設計文書のみ。
+
+- common map schema
+- gameplay / visual の境界
+- cell座標対応
+- tile_id と visual layer の関係
+- serialization versioning
+- migration
+- workspace state
+
+### P4: 実装統合
+
+P3の設計合意後に行う。
+
+---
+
+## 8. 進捗要約
+
+画像編集側はかなり進みました。
+
+現在は、
+
+**画像を持ち込む → ドット化する → paletteを調整する → ドット編集する → selection/transformする → セルまたはツールレイヤーへ送る**
+
+まで実装済みです。
+
+したがって次に機能を増やすより、**非破壊編集データを正しく保存・復元できるようにすること**が重要です。
+
+その後、`index.html` の gameplay model と `editor.html` の visual model を統一していく段階です。
