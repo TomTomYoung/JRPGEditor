@@ -1,0 +1,17 @@
+{
+  "map_id": "test_map",
+  "name": "Fixture",
+  "type": "town",
+  "width": 2,
+  "height": 1,
+  "tileset": "fixture.png",
+  "bgm_id": "town_theme",
+  "encounter_enabled": false,
+  "default_encounter_rate": 12,
+  "encounter_tables": {},
+  "start_position": { "x": 0, "y": 0, "facing": "E" },
+  "cells": [
+    { "x": 0, "y": 0, "tile_id": 4, "terrain": "town", "passable": true },
+    { "x": 1, "y": 0, "tile_id": 8, "terrain": "wall", "passable": false }
+  ]
+}

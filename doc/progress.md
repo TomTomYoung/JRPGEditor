@@ -165,19 +165,76 @@ GitHub 上の各 PR では、多くが以下の状態です。
 - automated test: なし
 - UI変更: 未テスト、または手動確認のみ
 
-現在のリポジトリにはテストスイート、CI設定、package 構成は見当たらず、単一HTMLをブラウザで動かす開発形態です。
+現在のリポジトリにはブラウザテストスイート、CI設定、package 構成はなく、単一HTMLをブラウザで動かす開発形態です。
+P0確認で、Node.js 標準機能だけを使う最小限の静的回帰チェックを追加しました。
 
 そのため、機能量に対して回帰テストの保証は弱い状態です。
 
+### 4.1 2026-09-03 P0 回帰確認
+
+依存パッケージを追加しない静的回帰チェック `test/p0-static-check.mjs` を追加し、
+`index.html` と `editor.html` の全インライン JavaScript の構文、および HTML の重複 ID がないことを確認しました。
+
+Chromium / Chrome / Firefox および Playwright が環境に存在せず、Playwright の一時導入も npm registry の
+403 応答により失敗したため、実ブラウザでの P0 操作確認は実施できていません。したがって、画像形式別読込、
+D&D、各量子化設定、描画ツール、Undo / Redo、PNG / JSON I/O、モード往復、および map / cell の操作回帰は未確認です。
+コードの静的確認では、今回修正を必要とする明確な実装不具合は見つかりませんでした。
+
+### 4.2 画像編集結果のレイヤー連携
+
+画像編集モードに「現在セルへ送る」と「ツールレイヤーへ送る」を追加しました。どちらも元の画像編集データを
+変更せず、現在のドット編集結果をセル解像度へ nearest neighbor で変換した新規ラスタレイヤーを作成します。
+セル転送では current cell のレイヤースタックへ追加し、ツール転送では current cell の位置に raster tool layer を
+追加します。作成されたレイヤーはそれぞれ current layer になります。
+
+### 4.3 ドット編集の選択／コピー／変形
+
+矩形選択、選択範囲のドラッグ移動、選択解除、および内部クリップボードへのコピー／貼り付けを追加しました。
+さらに、選択範囲または画像全体へ左右反転、上下反転、時計回り／反時計回り90度回転を適用できます。
+画像全体の90度回転時は出力キャンバスの幅と高さを入れ替えます。画像を変更する貼り付け、移動、変形は
+既存の Undo / Redo 履歴へ記録されます。
+
+完全一致するRGBを対象にした色置換と透過色指定も追加しました。選択範囲がある場合はその範囲内だけに適用し、
+未選択時は画像全体へ適用します。通常の色置換では既存alphaを維持し、透過色指定では一致ピクセルを透明化します。
+変更があった操作だけを Undo / Redo 履歴へ記録します。
+
+### 4.4 量子化とカスタムパレット
+
+従来の単純量子化を残したまま、色頻度を考慮して分割する median cut と、指定パレットへの nearest color mapping を
+選択できるようにしました。カスタムパレットは現在画像から最大256色を抽出でき、色の追加、選択、編集、削除に
+対応します。alpha保持とFloyd–Steinberg ditheringは各量子化方式で利用でき、選択方式とカスタムパレットは画像JSONで
+round-tripします。
+
+### 4.5 素材ブラウザ／フォルダ入力
+
+`webkitdirectory` を利用した素材フォルダ選択と、PNG / JPEG / WebPだけを抽出するサムネイル一覧を追加しました。
+サムネイルのクリックで画像編集元へ読み込めます。複数画像のD&Dでも一覧へまとめて追加し、先頭画像を編集元として
+読み込みます。素材一覧は単一画像の編集stateから分離し、明示的に一覧をクリアした際は生成したobject URLも解放します。
+ブラウザ内の一時一覧のみで、サーバ側フォルダ監視やAI API呼び出しは行いません。
+
+### 4.6 gameplay / visual 統合設計
+
+`doc/unified-editor-design.md` に、共通データモデル、map/cell座標対応、`tile_id`とvisual cellの分離、
+serialization versioning、旧形式のmigration、段階的なUI統合方針を定義しました。現段階では設計だけを追加し、
+`index.html`と`editor.html`の実装は統合していません。最初の実装単位をUI変更ではなく、version 2 serializer / validator、
+migration関数、fixture testとして切り出しました。
+
+### 4.7 version 2 serializer / migration基盤
+
+`src/unified-map.mjs`に、統合形式のvalidator、assertion、JSON serializer / parserを追加しました。座標の欠落・重複・
+範囲外、size、version、画像encoding、layer typeを検証します。また、旧gameplay mapと旧visual mapを入力objectを
+変更せずにversion 2へ移行し、sizeが一致する2形式を結合できます。旧visual mapは保存済みのbaked PNGだけを移行し、
+存在しないlayer情報は生成しません。
+
+小さな旧形式fixtureとNode.js標準test runnerによるテストを追加し、migration、結合、JSON round-trip、size不一致、
+重複座標、未知versionの拒否を確認しました。このmoduleはまだ`index.html` / `editor.html`のUIへ接続していません。
+
 ## 5. 現在確認できる技術的な注意点
 
-### 5.1 `editor.html` に同一 id が2個ある
+### 5.1 `toolLayerEditButton` の重複 ID（解消済み）
 
-現行 `master` では `id="toolLayerEditButton"` のボタンが2箇所存在します。
-
-JavaScript は `document.querySelector('#toolLayerEditButton')` で取得しているため、原則として最初の要素だけが参照されます。
-
-PR #28 は「bake tool properties section に移す」という意図ですが、旧ボタンが残っているように見えるため、DOM ID 重複として整理した方が安全です。
+現行実装では `id="toolLayerEditButton"` は1箇所だけであり、重複は解消済みです。
+静的回帰チェックでも、`editor.html` と `index.html` の全 ID が一意であることを検証します。
 
 ### 5.2 2つのエディタが未統合
 
@@ -205,7 +262,7 @@ HTML/CSS/状態管理/レンダリング/I/O/フィルタ/アフィン/レイヤ
 ## 6. 次に進めるなら優先度が高い項目
 
 1. open PR #19/#21/#22/#24 の整理・close
-2. `toolLayerEditButton` の DOM ID 重複解消
+2. 実ブラウザ環境で画像編集および map / cell 操作の P0 回帰確認
 3. `editor.html` の JSON round-trip を実データで確認
 4. filter / affine / opacity / blend mode / bake の保存復元テスト
 5. `index.html` と `editor.html` の統合方針決定
