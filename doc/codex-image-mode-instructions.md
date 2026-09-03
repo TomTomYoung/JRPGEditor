@@ -1,464 +1,523 @@
 # Codex向け作業指示書: DQ1Editor 次期作業
 
 最終更新: 2026-09-03
+対象: 現行 `master`
 
-## 0. この文書の位置づけ
+## 0. 最初に読むこと
 
-この文書は、Codex に DQ1Editor の次の実装作業を依頼するための現行指示書である。
-
-**画像編集モードの初期実装は完了済み。新規に同じ機能を作り直してはならない。**
-
-まず必ず以下を読むこと。
+作業開始前に必ず次を読む。
 
 1. `doc/progress.md`
 2. `doc/current-spec.md`
-3. この文書
-4. 現行 `editor.html`
-5. 必要に応じて `index.html`
+3. `doc/unified-editor-design.md`
+4. この文書
+5. `editor.html`
+6. `src/unified-map.mjs`
+7. `test/unified-map.test.mjs`
+8. serialization の参考が必要な場合のみ open PR #19 の差分
 
-既存実装を前提に、差分を最小化しながら次の段階へ進めること。
+**PR #29〜#31 で image mode と unified map v2 foundation は実装済み。同じ機能を作り直してはならない。**
 
 ---
 
-# 1. 現在の到達点
+# 1. 現在の基準リビジョン
 
-## 1.1 画像編集モード
+確認時点の `master` HEAD:
 
-PR #29 およびその後の修正で、以下は実装済み。
+- `d6fd9256d1ceaeec3d70c176deff73d6cf219b0f`
+- PR #31 merge
 
-- `map / cell / image` の編集モード切替
-- PNG / JPEG / WebP のファイル読込
-- ドラッグアンドドロップ
-- 元画像プレビュー
-- 出力幅 / 高さ指定
-- アスペクト比維持
+PR #31:
+
+`Add unified map v2 + image-mode features and minimal Node static tests`
+
+---
+
+# 2. 実装済み: 再実装禁止
+
+## 2.1 image mode
+
+以下は実装済み。
+
+- map / cell / image mode
+- PNG / JPEG / WebP load
+- D&D
+- asset folder (`webkitdirectory`)
+- thumbnail asset browser
 - nearest / bilinear
-- 色数設定
-- alpha保持
+- simple quantization
+- median cut
+- custom palette mapping
 - Floyd–Steinberg dithering
-- ドット化
-- ピクセルグリッド
-- ズーム
-- ペン
-- 消しゴム
-- スポイト
-- 塗りつぶし
-- 直線
-- 矩形
-- パレット抽出表示
+- alpha handling
+- pen / eraser / picker / fill / line / rect
+- rectangular selection
+- selection move
+- internal copy / paste
+- flip H / V
+- rotate ±90°
+- exact RGB replace
+- matching color -> transparent
 - Undo / Redo
 - PNG export
-- version付き JSON export / import
-- image mode と既存 map / cell state の分離
-- `toolLayerEditButton` の重複ID解消
+- image JSON import/export
+- image -> CELL raster layer
+- image -> TOOL raster layer
 
-## 1.2 PR #29 後に追加修正済みの事項
+新しい画像編集機能の追加は、明示指示がない限り行わない。
 
-以下も修正済みなので、同じ修正を再実装しないこと。
+## 2.2 static tests
 
-- fill後のパレット即時更新
-- line / rect の mouseup 座標を終点として使用
-- 左クリック以外での画像描画を抑止
-- 同じ画像ファイルを再選択可能にするため file input をリセット
-- アスペクト比維持を幅→高さ、高さ→幅の双方向へ修正
-- 実装が単一画像前提なので file input の `multiple` を削除
-- 大画像×高zoomで巨大Canvasにならないよう表示Canvas最大辺を制限
-- 画像JSON読込時に 512x512 上限を検証
-- JSONから sampling / colors / dithering / alpha を復元
-- JSON読込時に history / future / drag state をリセット
-- JSON読込時に元画像参照と古いプレビューを破棄
+実装済み:
 
-直近の画像編集修正コミット:
+- `test/p0-static-check.mjs`
+- inline JS parse check
+- duplicate HTML id check
+- required control check
 
-- `1df286a8f324f62cf375c4dc0489056223388f5a`
-  - `Fix image editor interaction and state handling`
+## 2.3 unified map v2 foundation
 
-修正時には以下のチェックを通過済み。
+`src/unified-map.mjs` に以下が実装済み。
 
-- embedded JavaScript の `node --check`
-- HTML duplicate id check
-- `git diff --check`
+- `UNIFIED_MAP_FORMAT = "dq1editor-map"`
+- `UNIFIED_MAP_VERSION = 2`
+- `validateUnifiedMap`
+- `assertUnifiedMap`
+- `serializeUnifiedMap`
+- `parseUnifiedMap`
+- `migrateGameplayMap`
+- `migrateVisualMap`
+- `mergeLegacyMaps`
 
-ただし、**実ブラウザでの十分なE2E操作テストはまだ弱い**。
+`test/unified-map.test.mjs` に migration / validation / merge / round-trip tests がある。
 
----
-
-# 2. Codexが次にやる作業
-
-以下を優先順に進めること。
+`doc/unified-editor-design.md` に gameplay / visual 統合方針がある。
 
 ---
 
-## P0: 現行実装の安定化・回帰確認
+# 3. 重要: まだ解決していない問題
 
-新機能を増やす前に、現在の `master` を実ブラウザ相当で検証する。
+`src/unified-map.mjs` は純粋データモデルであり、**`editor.html` の live layer state とはまだ接続されていない。**
 
-### 2.1 画像編集モードの操作確認
+現行 `editor.html` の map JSON export は依然として:
 
-最低限、次の一連操作を確認すること。
+```js
+{
+  version: 1,
+  n,
+  cols,
+  rows,
+  backgroundColor,
+  showGrid,
+  showCellGrid,
+  cells: mapCells.map(cell => cell.canvas.toDataURL("image/png"))
+}
+```
 
-1. image modeへ切替
-2. PNG読込
-3. JPEG読込
-4. WebP読込
-5. D&D読込
-6. nearestでドット化
-7. bilinearでドット化
-8. 4 / 8 / 16 / 32 / 64 / 256色の各設定
-9. alpha保持ON/OFF
-10. dithering ON/OFF
-11. pen連続描画
-12. eraser連続描画
-13. picker
-14. fill
-15. line
-16. rect
-17. Undoを複数回
-18. Redoを複数回
-19. PNG export
-20. JSON export → JSON import のround-trip
-21. image → map → cell → image のモード往復
-22. 画像編集後も map / cell の既存機能が壊れていないこと
+cell JSON export も:
 
-### 2.2 回帰確認対象
+```js
+{
+  version: 1,
+  n,
+  cx,
+  cy,
+  data: mapCells[index].canvas.toDataURL("image/png")
+}
+```
 
-特に次を確認する。
+である。
 
-- current cell
-- current layer
-- cell layer追加 / 削除 / 並べ替え
-- tool layer追加 / 削除 / 並べ替え
-- bake
-- affine gizmo
+つまり map/cell JSON 保存時に editable layer state が flatten される。
+
+失われるもの:
+
+- layer id
+- layer type
+- layer order
+- name
+- visible
+- opacity
+- blendMode
+- affine
 - filter stack
-- map image import/export
-- cell image import/export
-- map JSON import/export
-- cell JSON import/export
+- text metadata
+- raster/grid individual content
+- `cellCurrentId`
 
-### 2.3 テスト方針
-
-可能なら Playwright 等でブラウザテストを追加する。
-
-ただし、テスト基盤導入のために大規模な依存関係やビルド環境を持ち込まないこと。
-
-最低限毎回:
-
-- JavaScript syntax check
-- duplicate id check
-- `git diff --check`
-
-を行うこと。
-
-ブラウザ自動化が環境上不可能な場合は、その理由と未確認項目をPR本文へ明記すること。
+**次の作業の最優先はここを直すこと。**
 
 ---
 
-# 3. P1: 画像編集モードと既存セル／レイヤーの接続
+# 4. NEXT TASK
 
-P0で重大な回帰がないことを確認した後に着手する。
+## editor live visual state の非破壊 serialization / deserialization
 
-この段階が次の主要機能追加である。
+新機能を増やさず、`editor.html` の CELL layer state を完全に保存・復元できる経路を作る。
 
-## 3.1 編集画像 → 現在セル
+### 4.1 原則
 
-画像編集モードの編集中画像を、現在選択されているセルへ送れるようにする。
+- runtime object (`CanvasRenderingContext2D`, DOM, cache object等) をJSONへ直接入れない
+- JSON-safeな純粋data modelへ変換する
+- import時にruntime layer recordを再生成する
+- existing v1 flattened JSON は引き続き読めること
+- current masterのUI挙動を壊さない
+- `src/unified-map.mjs` と矛盾する別世界のモデルを作らない
 
-最初は次の仕様でよい。
+### 4.2 visual serialization module
 
-- `現在セルへ送る` ボタン
-- imageWork の内容を現在セルの**新規ラスタレイヤー**として追加
-- 元画像ではなく、現在のドット編集結果を使う
-- 画像サイズがセル解像度 `n×n` と異なる場合は nearest neighbor で `n×n` に合わせる
-- 既存レイヤーを破壊しない
-- 新規レイヤーを current layer にする
-- Undo対象は image mode 内だけでよく、既存レイヤー側のUndo新設はこのタスクに含めない
-
-## 3.2 編集画像 → ツールレイヤー
-
-次に、編集中画像を bake tool 用の新規 raster tool layer として送れるようにする。
-
-- `ツールレイヤーへ送る` ボタン
-- current cell位置へ配置
-- 新規 tool raster layer を生成
-- current tool layer にする
-- bake / affine / filter の既存処理をそのまま利用可能にする
-
-## 3.3 受け入れ条件
-
-- image mode から1クリックでセルレイヤー化できる
-- image mode から1クリックでツールレイヤー化できる
-- 元の画像編集データは保持される
-- map/cell/image間を往復しても state が混線しない
-
----
-
-# 4. P2: ドット編集機能の実用性向上
-
-P1完了後に進める。
-
-優先順:
-
-1. 範囲選択
-2. コピー / 貼り付け
-3. 選択範囲移動
-4. 左右反転
-5. 上下反転
-6. 90度回転
-7. 色置換
-8. 透過色指定
-
-## 4.1 範囲選択
-
-矩形範囲を選択し、その範囲だけに操作を適用できること。
-
-第一段階では矩形選択だけでよい。
-
-## 4.2 コピー / 貼り付け
-
-ブラウザOSクリップボード連携は必須ではない。
-
-まず内部クリップボードでよい。
-
-- copy
-- paste
-- move
-- cancel
-
-## 4.3 変形
-
-選択範囲または画像全体へ:
-
-- horizontal flip
-- vertical flip
-- rotate 90° clockwise
-- rotate 90° counter-clockwise
-
-を適用できるようにする。
-
----
-
-# 5. P3: ドット化アルゴリズム改善
-
-現行の色数制限は軽量な単純量子化として扱う。
-
-品質改善はこの段階で行う。
-
-## 5.1 パレット量子化
+`editor.html` 内に巨大なserializerを直書きするより、UI非依存の純粋関数を `src/` 以下へ置くことを優先する。
 
 候補:
 
-- median cut
-- octree
-- k-means
+- `src/visual-map.mjs`
+- `src/editor-visual-serialization.mjs`
 
-軽量ブラウザ実装に適した方式を選ぶこと。
+名前は既存命名と整合するものを選ぶ。
 
-必須条件:
-
-- 既存の単純量子化も残す
-- algorithm selectorを追加して切替可能にする
-- 4 / 8 / 16 / 32 / 64 / 256 色の上限を概ね守る
-- alphaを破壊しない
-
-## 5.2 カスタムパレット
-
-最低限:
-
-- 現在画像からパレット抽出
-- パレット色の追加
-- パレット色の削除
-- パレット色の編集
-- 指定パレットへのnearest color mapping
-
-## 5.3 DQ向けパレット
-
-DQ1風素材制作をしやすくするため、プリセットパレットを後から追加できる設計にする。
-
-特定パレット値の確定は別途仕様化してよい。
-
----
-
-# 6. P4: 素材ブラウザ／フォルダ入力
-
-AIが画像を所定フォルダへ生成し、その中からユーザーが編集対象を選ぶ運用を補強する。
-
-外部AI APIをDQ1Editorから直接呼ぶ必要はない。
-
-## 6.1 第一候補
-
-`webkitdirectory` 等を利用し、ユーザーが素材フォルダを選べるようにする。
-
-- フォルダ選択
-- 画像ファイルだけ抽出
-- サムネイル一覧
-- サムネイルクリックでimage modeへロード
-
-## 6.2 D&D複数ファイル
-
-複数画像がドロップされた場合に素材一覧へ追加する方式も検討する。
-
-単一画像編集stateと素材一覧stateは分離すること。
-
-## 6.3 非対象
-
-この段階でも以下は不要。
-
-- サーバ常駐フォルダ監視
-- AI生成API呼び出し
-- クラウドストレージ同期
-
----
-
-# 7. P5: `index.html` と `editor.html` の統合設計
-
-これは画像編集安定化後の大きな課題。
-
-現状:
-
-- `index.html` = DQ1ゲームデータ／論理マップ
-- `editor.html` = 画像／セルレイヤー／画像素材編集
-
-で分離している。
-
-最終的には、1つのマップデータに gameplay と visual の両方を持たせる方向を検討する。
-
-概念:
+最低限、以下の純粋データを表現すること。
 
 ```text
-Map
- ├─ metadata
- ├─ gameplay
- │   ├─ terrain
- │   ├─ passable
- │   ├─ encounter
- │   └─ events
- └─ visual
-     ├─ cells
-     │   ├─ baked raster
-     │   └─ layers[]
-     └─ assets
+visual map
+ ├─ format / version
+ ├─ cell_resolution
+ ├─ cols / rows or size
+ ├─ background
+ ├─ display settings
+ └─ cells[]
+     ├─ x / y
+     ├─ baked raster
+     ├─ current_layer_id
+     └─ layers[]
 ```
 
-ただし、**いきなり `index.html` と `editor.html` を巨大マージしてはならない。**
+### 4.3 layer serialization
 
-まず以下を文書化すること。
+各 CELL layer について最低限保存する。
 
-1. 共通データモデル
-2. map/cell座標の対応
-3. tile_id と visual cell の関係
-4. serialization versioning
-5. migration方針
-6. UI統合方針
+#### common
 
-この段階では、先に設計文書をPRに含めてから実装へ進むこと。
-
----
-
-# 8. 今はやらないこと
-
-次は明示指示があるまで実装しない。
-
-- 外部AI画像生成APIとの直接接続
-- 自動プロンプト生成
-- サーバ側画像処理
-- Photoshop級の画像編集機能
-- 大規模フレームワーク移行
-- React/Vue等への全面移植
-- `editor.html` の全面書き直し
-- `index.html` と `editor.html` の一括統合
-
----
-
-# 9. 実装ルール
-
-## 9.1 既存機能を優先
-
-新機能を入れるために、既存の以下を破壊してはならない。
-
-- map mode
-- cell mode
-- layer current管理
-- bake
+- id
+- type
+- name
+- visible
+- opacity
+- blendMode
 - affine
-- filters
-- import/export
+- filter stack
+- order
 
-## 9.2 stateの分離
+#### raster
 
-画像編集用stateとDQ1Editor既存stateは可能な限り分離する。
+- editable raster content
+- PNG data URL 等、現在ブラウザ内で確実に復元できる方式
 
-接続が必要なときだけ明示的な変換関数を通す。
+#### grid
+
+- type を raster に潰さない
+- grid layer として復元可能な情報を保存
+- current implementation が canvas-backed なら、必要な canvas content と semantic metadata を保存
+
+#### text
+
+- type を raster に潰さない
+- string
+- font
+- color
+- その他現行runtimeで編集に必要なtext metadata
+- 必要なら visual fidelity 用 raster snapshot を併記してよいが、semantic text metadataを失ってはならない
+
+### 4.4 affine
+
+UIの一時値ではなく、layerが保持する canonical affine state を保存する。
+
+現行 layer record が持つ実データを調査し、import後に同じ描画結果・編集状態へ戻すこと。
+
+### 4.5 filters
+
+保存対象:
+
+- filter stack order
+- filter type
+- 各 filter parameter
+
+保存対象外:
+
+- filter cache
+- dirty flags等、再生成可能なruntime cache
+
+import後は cache を再生成可能な初期状態にする。
+
+### 4.6 current layer
+
+map export/import では各cellの `cellCurrentId` を意味的に復元する。
+
+ただし layer ID は衝突しうる。
+
+- whole-map replace importでは、保存IDを維持してもよいが全体一意性を検証する
+- cell単体 import を既存mapへ追加・置換する場合は、必要に応じて新IDを発行する
+- IDを変更した場合は `cellCurrentId` もremapする
+
+`globalCurrent` は runtime focus なので、map dataにそのまま保存しなくてよい。import完了後に安全な current layer を再構築する。
+
+### 4.7 baked cell raster
+
+cell base / baked canvas も保存する。
+
+CELL layersだけ保存して baked content を落としてはならない。
+
+### 4.8 TOOL layers
+
+今回の必須範囲は CELL layers と map/cell visual serialization。
+
+TOOL layer は editor workspace state であり、統合map本体へ自動保存しない。
+
+ただし将来保存できるようserializerの構造を閉じすぎないこと。
+
+---
+
+# 5. visual JSON format と unified v2 の関係
+
+## 5.1 fake gameplay を作らない
+
+`editor.html` は gameplay data を持っていない。
+
+そのため、editor単体の保存UIで unified map v2 を出すためだけに、**偽の `tile_id` / terrain / passable を大量生成して正式gameplay dataのように扱ってはならない。**
+
+legacy migration helperの安全なdefault生成と、live editor saveは別問題である。
+
+## 5.2 推奨構成
+
+まず editor 専用の versioned visual serialization を定義し、その純粋visual dataを unified v2 の `visual` sectionへ変換できる adapter を持たせる。
 
 例:
 
 ```text
-imageWork
-   ↓ explicit transfer
-cell raster layer
+editor runtime
+   ↓
+visual map v2 / visual DTO
+   ↓ adapter
+unifiedMap.visual
 ```
 
-暗黙的にcurrent layerへ描画する設計は禁止。
+専用format名を使う場合は、例えば:
 
-## 9.3 大規模リファクタ禁止
+```text
+format: "dq1editor-visual-map"
+version: 2
+```
 
-「きれいにするため」という理由だけで既存コードを大幅に書き換えない。
+のように unified map と明確に識別する。
 
-必要なリファクタは、具体的なバグ回避または機能実装上の必要性をPR本文に明記する。
-
-## 9.4 PR単位
-
-基本は**1つの検証可能な機能単位を1 PR**とする。
-
-ただし数行ごとにPRを分けない。
-
-現在の推奨境界:
-
-- PR A: P0 安定化・テスト
-- PR B: image → cell/tool layer連携
-- PR C: selection / copy / transform
-- PR D: quantization / palette改善
-- PR E: asset browser
-
-エラー修正が連鎖する場合は、同一原因・同一機能範囲なら1 PRにまとめてよい。
+ただし最終命名は `doc/unified-editor-design.md` と整合させ、仕様文書も更新すること。
 
 ---
 
-# 10. Codexが次に着手する具体的タスク
+# 6. backward compatibility
 
-現時点では次を最優先とする。
+## 6.1 map JSON v1
 
-## NEXT TASK
+現在の flattened format:
 
-**現行 `master` の画像編集モードおよび既存 map/cell 機能を実ブラウザ相当で回帰確認し、発見した不具合だけを修正する。新機能は追加しない。**
+```text
+version: 1
+n / cols / rows
+cells[] = PNG data URL
+```
+
+を引き続き読み込めること。
+
+import時は:
+
+- baked rasterとして復元
+-存在しないlayer stackを捏造しない
+- 情報損失が旧format由来であることをコード上明確にする
+
+## 6.2 cell JSON v1
+
+現在の:
+
+```text
+version: 1
+n / cx / cy
+data = PNG data URL
+```
+
+も引き続き読めること。
+
+---
+
+# 7. tests
+
+この作業はブラウザE2Eより、まず純粋serializerのNode testsを厚くする。
+
+最低限追加するfixture:
+
+### raster layer fixture
+
+- non-default opacity
+- non-default blendMode
+- affineあり
+- filter複数
+
+### grid layer fixture
+
+- gridとしてround-trip
+
+### text layer fixture
+
+- string
+- font
+- color
+- affine
+- filter
+
+### multi-layer cell
+
+- 3種類混在
+- layer order確認
+- current layer確認
+
+### map
+
+- 複数cell
+- baked raster + layers混在
+- empty cell
+
+### legacy
+
+- map v1 import
+- cell v1 import
+
+### invalid input
+
+- unsupported version
+- invalid image encoding
+- duplicate layer IDs
+- invalid layer type
+- invalid affine/filter data
 
 完了条件:
 
-1. P0の主要操作を確認
-2. 明確な不具合を修正
-3. syntax check成功
-4. duplicate id check成功
-5. `git diff --check`成功
-6. 可能ならbrowser automation成功
-7. browser automation不能なら理由を記録
-8. `doc/progress.md` に検証結果を追記
-9. PR本文に「確認済み」「未確認」を明確に分けて記載
+```text
+export state A
+→ parse/import
+→ reconstruct state B
+→ export state B
+```
 
-P0完了後、次のタスクは **image → cell/tool layer連携** とする。
+で runtime cache を除く意味的データが同一であること。
 
 ---
 
-# 11. Codexの完了報告形式
+# 8. `src/unified-map.mjs` の補強
 
-作業完了時は必ず以下を報告する。
+visual serializerを接続する際、必要なら `validateUnifiedMap` の layer validation を強化する。
 
-1. 実装・修正した内容
-2. 変更ファイル一覧
-3. 実行したテスト
-4. 実ブラウザで確認した操作
-5. 未確認項目
-6. 既知の制限
-7. 次に進めるべきP番号
+最低限検討:
 
-仕様変更があれば `doc/current-spec.md` を更新すること。
-進捗変更があれば `doc/progress.md` を更新すること。
+- layer id
+- type
+- visible
+- opacity range
+- blend mode string
+- affine shape
+- filters array
+- raster content encoding
+- text metadata
+
+ただし validator拡張だけして、editor live serializationを後回しにしてはならない。
+
+主目的は **editorで保存したものをeditorで非破壊に復元できること**。
+
+---
+
+# 9. 今回はやらないこと
+
+NEXT TASKでは以下を実装しない。
+
+- `index.html` と `editor.html` の全面統合
+- read-only unified preview
+- gameplay編集UIの移植
+- unified undo
+- TOOL workspace persistence
+- external AI API
+- 新しい画像編集ツール
+- React/Vue等への移植
+- editor.html全面リファクタ
+
+serializer完成後に次へ進む。
+
+---
+
+# 10. NEXT TASK の受け入れ条件
+
+1. map visual JSON v2相当を非破壊exportできる
+2. exportしたmapをimportすると CELL layers が復元される
+3. raster layerが復元される
+4. grid layerがgridとして復元される
+5. text layerがtextとして復元され編集可能
+6. layer orderが一致
+7. visible / opacity / blendModeが一致
+8. affineが一致
+9. filter stackと順序が一致
+10. baked cell rasterが一致
+11. cell current layerが意味的に復元される
+12. v1 map JSONを引き続きimport可能
+13. v1 cell JSONを引き続きimport可能
+14. Node round-trip tests成功
+15. `node test/p0-static-check.mjs` 成功
+16. `node --test` 成功
+17. `git diff --check` 成功
+18. `doc/current-spec.md` を実装仕様に更新
+19. `doc/progress.md` を更新
+
+---
+
+# 11. 次の段階
+
+NEXT TASK完了後の順序:
+
+1. editor visual DTO <-> unified v2 `visual` adapter
+2. `index.html` gameplay state adapter
+3. gameplay + visual の read-only unified preview
+4. unified import/export UI
+5. cell selection同期
+6. 最後に入口/UI統合
+
+---
+
+# 12. PR運用
+
+このタスクは serialization の1機能単位として **1 PRにまとめてよい**。
+
+途中の数行修正ごとにPRを分けない。
+
+ただし unified preview や gameplay adapter まで同じPRへ混ぜない。
+
+PR本文には必ず以下を記載する。
+
+1. serialized fields
+2. intentionally excluded runtime fields
+3. v1 migration behavior
+4. ID collision strategy
+5. tests
+6. browser未確認項目
+7. known limitations
+
+---
+
+# 13. Codex完了報告
+
+作業完了時は以下を報告する。
+
+1. 実装内容
+2. 変更ファイル
+3. visual JSON v2 / DTO構造
+4. layer type別の保存方式
+5. v1 compatibility
+6. ID remap方針
+7. tests結果
+8. 実ブラウザ確認の有無
+9. 未確認項目
+10. 次に進むべき作業
