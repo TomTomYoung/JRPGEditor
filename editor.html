@@ -378,6 +378,7 @@
         <div class="row"><button id="imageToCell" class="primary">現在セルへ送る</button><button id="imageToTool">ツールレイヤーへ送る</button></div>
         <div class="hr"></div>
         <div class="row"><button id="imagePngExport">PNG書き出し</button><button id="imageJsonExport">JSON書き出し</button><button id="imageJsonImport">JSON読込</button></div>
+        <div class="row" style="margin-top:6px"><span id="monsterEditTarget" class="muted small">Monster未選択</span><button id="monsterApprovedPngExport" type="button" disabled>approved PNG</button><button id="monsterApprovedManifestExport" type="button" disabled>manifest更新JSON</button></div>
         <textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
         <p id="imageStatus" class="muted small">画像を読み込んでください。</p>
       </div>
@@ -4027,11 +4028,26 @@
           selection: null, movingSelection: false, clipboard: null,
           customPalette: [], customPaletteIndex: -1,
           assets: [],
+          monsterAsset: null,
         };
         const IMAGE_CANVAS_MAX_SIDE = 2048;
         let imageAspectSync = false;
 
         function imageStatus(message) { $("#imageStatus").textContent = message; }
+        function updateMonsterEditTarget() {
+          const target = $("#monsterEditTarget");
+          const pngButton = $("#monsterApprovedPngExport");
+          const manifestButton = $("#monsterApprovedManifestExport");
+          const item = imageState.monsterAsset;
+          const valid = !!(item && typeof item.id === "string" && item.id);
+          if (target) {
+            target.textContent = valid
+              ? `編集中: ${item.name || item.id} [${item.id}] / ${item.status || "unknown"}`
+              : "Monster未選択";
+          }
+          if (pngButton) pngButton.disabled = !valid || !imageWork.width;
+          if (manifestButton) manifestButton.disabled = !valid;
+        }
         function imageSnapshot() {
           if (!imageWork.width || !imageWork.height) return null;
           return imageWorkCtx.getImageData(0, 0, imageWork.width, imageWork.height);
@@ -4080,6 +4096,7 @@
             for (let y = 0; y <= imageState.height; y++) { imageCtx.moveTo(0, y * z + .5); imageCtx.lineTo(imageCanvas.width, y * z + .5); }
             imageCtx.stroke();
           }
+          updateMonsterEditTarget();
           if (imageState.selection) {
             const s=imageState.selection;
             imageCtx.save();imageCtx.strokeStyle="#ffffff";imageCtx.lineWidth=1;imageCtx.setLineDash([4,3]);
@@ -4141,9 +4158,11 @@
           renderImageAssets();return added;
         }
         function clearImageAssets() { imageState.assets.forEach(asset=>URL.revokeObjectURL(asset.url));imageState.assets=[];renderImageAssets();imageStatus("素材一覧をクリアしました。"); }
-        async function loadImageSource(file) {
+        async function loadImageSource(file, options = {}) {
           if (!isSupportedImageFile(file)) { imageStatus("PNG / JPEG / WebP を選択してください。"); return; }
           const img=await loadImageFromFile(file); imageState.source=img; imageState.sourceName=file.name;
+          imageState.monsterAsset = options.monsterAsset || null;
+          updateMonsterEditTarget();
           const preview=$("#imageSourcePreview"); preview.src=img.src; preview.style.display="block";
           syncImageAspectFromWidth();
           imageStatus(`${file.name} (${img.width}×${img.height}) を読み込みました。`);
@@ -4289,6 +4308,67 @@
         }
         function bytesToBase64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);}
         function base64ToBytes(s){const b=atob(s),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+        function monsterMetadataSnapshot(item) {
+          if (!item || typeof item.id !== "string" || !item.id) return null;
+          return {
+            id: item.id,
+            name: typeof item.name === "string" ? item.name : item.id,
+            status: typeof item.status === "string" ? item.status : "generated",
+            family: typeof item.family === "string" ? item.family : "",
+            path: typeof item.path === "string" ? item.path : "",
+            approved_path: typeof item.approved_path === "string" ? item.approved_path : "",
+            batch: typeof item.batch === "string" ? item.batch : "",
+            recommended_size: Array.isArray(item.recommended_size) ? item.recommended_size.slice(0, 2) : null,
+            recommended_colors: Number.isFinite(Number(item.recommended_colors)) ? Number(item.recommended_colors) : null,
+            tags: Array.isArray(item.tags) ? item.tags.slice() : [],
+          };
+        }
+        function exportApprovedMonsterPng() {
+          const item = monsterMetadataSnapshot(imageState.monsterAsset);
+          if (!item || !imageWork.width) { imageStatus("Monsters一覧から素材を開き、編集画像を用意してください。"); return; }
+          downloadDataURL(`${item.id}.png`, imageWork.toDataURL("image/png"));
+          imageStatus(`${item.id}.png をapproved候補として書き出しました。assets/monsters/approved/ へ配置してください。`);
+        }
+        function buildApprovedMonsterManifest() {
+          const item = monsterMetadataSnapshot(imageState.monsterAsset);
+          if (!item) throw new Error("Monster素材が選択されていません。");
+          const source = monsterRepoState.manifest && Array.isArray(monsterRepoState.manifest.monsters)
+            ? monsterRepoState.manifest
+            : { version: 1, monsters: monsterRepoState.items };
+          const manifest = JSON.parse(JSON.stringify(source));
+          if (!Array.isArray(manifest.monsters)) throw new Error("manifest.monsters がありません。");
+          const index = manifest.monsters.findIndex(monster => monster && monster.id === item.id);
+          if (index < 0) throw new Error(`${item.id} がmanifestにありません。`);
+          manifest.monsters[index] = {
+            ...manifest.monsters[index],
+            status: "approved",
+            approved_path: `assets/monsters/approved/${item.id}.png`,
+          };
+          return manifest;
+        }
+        function downloadJsonObject(filename, value) {
+          const blob = new Blob([JSON.stringify(value, null, 2) + "\n"], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 0);
+        }
+        function exportApprovedMonsterManifest() {
+          try {
+            const item = monsterMetadataSnapshot(imageState.monsterAsset);
+            if (!item) throw new Error("Monster素材が選択されていません。");
+            const manifest = buildApprovedMonsterManifest();
+            downloadJsonObject(`manifest.approved.${item.id}.json`, manifest);
+            imageStatus(`manifest更新案を書き出しました。${item.id}.png をapproved/へ配置後、内容を確認してmanifest.jsonへ反映してください。`);
+          } catch (error) {
+            console.error(error);
+            imageStatus(error.message || String(error));
+          }
+        }
 
         $("#imageSourceFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{addImageAssets([f]);await loadImageSource(f);}catch(err){console.error(err);imageStatus("画像の読み込みに失敗しました。");}finally{e.target.value="";}});
         $("#imageAssetDirectory").addEventListener("change",e=>{const accepted=addImageAssets(e.target.files);imageStatus(`${accepted.length} 件の画像を素材一覧へ追加しました。`);e.target.value="";});
@@ -4304,6 +4384,8 @@
         $("#imagePaletteRemove").addEventListener("click",removeCustomPaletteColor);$("#imagePaletteExtract").addEventListener("click",extractCustomPalette);
         $("#imageToCell").addEventListener("click",transferImageToCell);
         $("#imageToTool").addEventListener("click",transferImageToTool);
+        $("#monsterApprovedPngExport").addEventListener("click",exportApprovedMonsterPng);
+        $("#monsterApprovedManifestExport").addEventListener("click",exportApprovedMonsterManifest);
         $("#imageCopy").addEventListener("click",copyImageSelection);$("#imagePaste").addEventListener("click",pasteImageSelection);
         $("#imageSelectionCancel").addEventListener("click",()=>{imageState.selection=null;renderImageEditor();});
         $("#imageFlipH").addEventListener("click",()=>transformImageRegion("flipH"));$("#imageFlipV").addEventListener("click",()=>transformImageRegion("flipV"));
@@ -4314,7 +4396,7 @@
         window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="select"){if(imageState.movingSelection)moveImageSelection(end);else imageState.selection=selectionFromPoints(imageState.start,end);imageState.movingSelection=false;}if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
         $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
         $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
-        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked,quantization:$("#imageQuantization").value,customPalette:imageState.customPalette},metadata:{sourceName:imageState.sourceName}},null,2);});
+        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked,quantization:$("#imageQuantization").value,customPalette:imageState.customPalette},metadata:{sourceName:imageState.sourceName,monsterAsset:monsterMetadataSnapshot(imageState.monsterAsset)}},null,2);});
         $("#imageJsonImport").addEventListener("click",()=>{
           try {
             const j=JSON.parse($("#imageJsonBox").value);
@@ -4325,6 +4407,9 @@
             imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);
             imageState.history=[];imageState.future=[];imageState.dragging=false;imageState.start=null;imageState.last=null;imageState.selection=null;imageState.movingSelection=false;imageState.clipboard=null;imageState.customPalette=[];imageState.customPaletteIndex=-1;
             imageState.source=null;imageState.sourceName=j.metadata&&typeof j.metadata.sourceName==="string"?j.metadata.sourceName:"";
+            const importedMonster=j.metadata&&j.metadata.monsterAsset&&typeof j.metadata.monsterAsset.id==="string"?j.metadata.monsterAsset:null;
+            imageState.monsterAsset=importedMonster?monsterMetadataSnapshot(importedMonster):null;
+            updateMonsterEditTarget();
             $("#imageWidth").value=j.width;$("#imageHeight").value=j.height;
             if(j.settings&&typeof j.settings==="object"){
               if(j.settings.sampling==="nearest"||j.settings.sampling==="bilinear")$("#imageSampling").value=j.settings.sampling;
@@ -4393,7 +4478,7 @@
         // Repository monster asset browser. Keeps local folder assets separate and reads
         // assets/monsters/manifest.json only when served through HTTP(S).
         const MONSTER_MANIFEST_URL = "./assets/monsters/manifest.json";
-        const monsterRepoState = { items: [], loaded: false, loading: false };
+        const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false };
 
         function monsterRepoPath(item) {
           const raw = String(item?.approved_path || item?.path || "").replace(/^\.?\//, "");
@@ -4438,7 +4523,7 @@
           if (!response.ok) throw new Error(`画像読込失敗: HTTP ${response.status}`);
           const blob = await response.blob();
           const file = new File([blob], `${item.id || "monster"}.png`, { type: blob.type || "image/png" });
-          await loadImageSource(file);
+          await loadImageSource(file, { monsterAsset: item });
 
           const size = Array.isArray(item.recommended_size) ? item.recommended_size : null;
           if (size && Number.isInteger(size[0]) && Number.isInteger(size[1])) {
@@ -4489,6 +4574,7 @@
             if (!response.ok) throw new Error(`manifest読込失敗: HTTP ${response.status}`);
             const manifest = await response.json();
             if (!manifest || !Array.isArray(manifest.monsters)) throw new Error("manifest.monsters が配列ではありません");
+            monsterRepoState.manifest = manifest;
             monsterRepoState.items = manifest.monsters.filter(item => item && item.id && (item.path || item.approved_path));
             monsterRepoState.loaded = true;
             rebuildMonsterRepoFamilyOptions();
