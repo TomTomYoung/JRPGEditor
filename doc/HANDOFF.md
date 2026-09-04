@@ -101,7 +101,7 @@ CI成功   ← 現在ここ
 
 ### Track C: tileset / map chip / atlas editor
 
-現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはあるが、専用 `tileset.html` UI、atlas packing、map chip pixel editor、manifest consumer統合、animation/autotile等はまだ未実装。
+現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはある。Track CではC0/C1のpure model・slicer・deterministic row-major packing・atlas coreまで実装済みで、専用 `tileset.html` UI、map chip pixel editor、manifest consumer統合、animation/autotile等はまだ未実装。
 
 Track Cの仕様正本:
 

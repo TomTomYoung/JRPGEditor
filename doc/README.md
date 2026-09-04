@@ -26,7 +26,7 @@
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向けunified editor次作業指示。monster作業とは別トラック
 - [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
 - [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
-- [monster-review-2026-09-04.md](./monster-review-2026-09-04.md) — 40体一次レビュー結果、needs-edit/hold、次の修正対象
+- [monster-review-2026-09-04.md](./monster-review-2026-09-04.md) — 40体一次レビューの履歴（当時のneeds-edit/holdを含む。現在は40体すべて正式採用済み）
 
 ## 現在の3トラック
 
@@ -97,15 +97,15 @@ actual editor state apply   ← 未完成
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
 
-## runtime基準
+## runtime / Track C core基準
 
-monster一次レビュー終了時に確認したruntime基準:
+現在のTrack C C0/C1実装基準:
 
 ```text
-56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
+65e5f147f0543fa05ee5b58f84ad4c6221ae4c27
 ```
 
-この後のdoc-only commitはruntime挙動を変更しない。
+Node tests workflow run #83 (`33866068386`) success。以後のdoc-only commitはこのruntime挙動を変更しない。
 
 ## 現在の構成
 
