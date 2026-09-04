@@ -1,205 +1,340 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-09-03 (JST)
+最終更新: 2026-09-04 (JST)
 対象ブランチ: `master`
 
-## 1. 現在地
+## 0. 引継ぎ入口
 
-確認済みの最新主要実装は PR #33 です。
+別セッション・別担当は最初に `doc/HANDOFF.md` を読む。
 
-- PR #33 merge: `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
-- title: `Add unified v2 map format, adapters, read-only preview, image-editor enhancements, and Node.js tests`
+現在は2トラック並行:
 
-その後、Codex向け作業指示書と本ドキュメント群を更新しているため、現在の `master` HEAD はこのSHAより先に進みます。
+- Track A: unified editor
+- Track B: monster asset pipeline
 
-現在のDQ1Editorは次の4層に整理できます。
+直前の実作業は Track B。
 
-1. `index.html`
-   - gameplay / logical map editor
-2. `editor.html`
-   - visual / layer / pixel editor
-3. `unified-preview.html`
-   - read-only unified preview / import inspection UI
-4. `src/*.mjs`
-   - unified data model、adapter、migration preview、application plan、browser境界
-
-現在の主課題は、**統合JSONを実際のeditor stateへ安全に適用すること**です。
-
----
-
-## 2. 画像編集モード
-
-PR #29〜#30を中心に実装済みです。
-
-### 入力
-
-- PNG / JPEG / WebP
-- drag & drop
-- `webkitdirectory` asset folder
-- thumbnail asset browser
-- 最大500素材
-
-### ドット化
-
-- arbitrary output size
-- nearest neighbor
-- bilinear
-- simple quantization
-- median cut
-- custom palette nearest mapping
-- Floyd–Steinberg dithering
-- alpha handling
-
-### 編集
-
-- pen
-- eraser
-- picker
-- fill
-- line
-- rectangle
-- rectangular selection
-- selection move
-- copy / paste
-- flip H / V
-- rotate ±90°
-- exact RGB replace
-- matching color → transparent
-- Undo / Redo
-
-### 出力・連携
-
-- PNG export
-- image JSON import/export
-- image → current CELL raster layer
-- image → TOOL raster layer
-
-画像機能の追加自体は一旦完了扱いです。明示指示がない限り、次作業では新しい画像ツールを増やしません。
-
----
-
-## 3. visual editor基盤
-
-`editor.html` には次が実装済みです。
-
-- map / cell / image mode
-- CELL layer stack
-- TOOL layer stack
-- raster / grid / text
-- current layer routing
-- visibility
-- opacity
-- blend mode
-- affine transform
-- affine gizmo
-- non-destructive filter stack
-- bake workflow
-- map / cell image I/O
-- legacy map / cell JSON I/O
-
-現行legacy map/cell JSONは依然としてversion 1のflattened PNG形式です。このため既存のmap/cell JSON UIだけではCELL layer stackを非破壊保存できません。
-
----
-
-## 4. unified map v2
-
-PR #31以降で統合基盤が追加されました。
-
-### format
+runtime確認基準:
 
 ```text
-format: dq1editor-map
-version: 2
-metadata
-gameplay
-size
-cells[]
-visual
-visual.cells[]
+56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
 ```
 
-### `src/unified-map.mjs`
-
-実装済み:
-
-- `validateUnifiedMap`
-- `assertUnifiedMap`
-- `serializeUnifiedMap`
-- `parseUnifiedMap`
-- `migrateGameplayMap`
-- `migrateVisualMap`
-- `mergeLegacyMaps`
-
-対応:
-
-- legacy gameplay → unified v2
-- legacy visual map v1 → unified v2
-- gameplay / visual legacy merge
-- version / size / coordinate / image encoding等のvalidation
+この後のdoc-only commitはruntime挙動を変更しない。
 
 ---
 
-## 5. editor-state adapter
+## 1. Track A — unified editor
 
-PR #32で `src/unified-map-adapters.mjs` が追加されました。
+### 1.1 到達点
 
-### forward adapter
+主要実装:
 
-- `adaptGameplayEditorState`
-- `adaptVisualEditorState`
-- `combineEditorStates`
+- PR #29: image mode
+- PR #30: asset browser / quantization / palette / selection / transform / image→layer
+- PR #31: unified map v2 / migration / validation
+- PR #32: gameplay/visual forward adapters / read-only preview / current-cell sync
+- PR #33: unified export / preview handoff / migration preview / import application plan
 
-visual側では少なくとも次をunified v2へ変換します。
+PR #33 merge:
 
-- baked cell PNG
-- raster layer
-- grid layer
-- text layer
-- layer id
-- visibility
-- opacity
-- blend mode
-- affine
-- filter stack
-- raster/grid canvas content
-- text string / font / color
+```text
+d01dd975e8e8f113a619d6d3d95d42282859ff1a
+```
 
-Canvas serializationはcallback注入でDOM依存を避けています。
+現在:
 
-### 現在の限界
+```text
+index/editor state
+  ↓
+forward adapter
+  ↓
+unified v2
+  ↓
+JSON export / preview
+  ↓
+migration preview
+  ↓
+target別 application plan
+  ↓
+actual state apply   ← 未完成
+```
 
-forward方向はありますが、unified v2 visual dataから `editor.html` runtime layer stateへ戻す完全なinverse適用はまだ未実装です。
+### 1.2 実装済み
 
----
+#### `src/unified-map.mjs`
 
-## 6. read-only unified preview
+- validate / assert
+- parse / serialize
+- legacy gameplay migration
+- legacy visual migration
+- legacy merge
 
-PR #32で以下が追加されました。
+#### `src/unified-map-adapters.mjs`
+
+- gameplay editor state → unified v2
+- visual editor state → unified v2
+- combine
+- baked PNG
+- raster/grid/text layer
+- opacity / blend / affine / filters
+- text metadata
+
+#### preview
 
 - `unified-preview.html`
 - `src/unified-preview.mjs`
 - `src/unified-preview-model.mjs`
+- read-only
 
-表示できるもの:
+#### browser boundary
 
-- gameplay attributes
-- baked visual
-- tile ID
-- terrain
-- passable
-- event
-- encounter zone
-- layer count
+- unified JSON download
+- one-shot localStorage handoff
+- popup/storage error handling
 
-legacy gameplay / visual JSONもmigration経由で確認できます。
+#### import inspection
 
-プレビューはread-onlyです。editor stateへ直接書き戻しません。
+- source format/version判定
+- migration preview
+- information loss / defaults / validation error表示
+- gameplay/visual target別plan
+- size mismatch拒否
+- cross-domain legacy import拒否
+
+### 1.3 未完成
+
+#### P0: gameplay unified import apply
+
+```text
+JSON
+ ↓
+parse/migrate/validate
+ ↓
+application plan
+ ↓
+explicit apply
+ ↓
+index.html gameplay state
+```
+
+条件:
+
+- visual stateを触らない
+- size mismatchを拒否
+- atomic apply
+- schema再validation
+- UI/state再同期
+
+#### P1: visual unified import apply
+
+必要:
+
+- PNG decode
+- baked restore
+- raster/grid/text runtime layer reconstruction
+- layer order
+- opacity/blend
+- affine
+- filters
+- text metadata
+- ID collision/remap
+- current layer fallback
+- async failure時にpartial stateを残さない
+
+#### P2: visual map/cell JSON v2
+
+現行 `editor.html` legacy map/cell JSON v1はflattened PNGでlossy。
+
+必要:
+
+- editor専用visual DTO
+- non-destructive map round-trip
+- non-destructive cell round-trip
+- v1 backward compatibility
+
+#### P3: UI統合
+
+上記が安定してから行う。
+
+全面HTML統合やframework migrationは優先しない。
 
 ---
 
-## 7. current-cell同期
+## 2. Track B — monster asset pipeline
 
-`src/cell-selection-channel.mjs` に `BroadcastChannel` ベースの座標同期があります。
+### 2.1 生成
+
+40体production rosterを5 batch × 8体で作成済み。
+
+- batch-001: 8 generated
+- batch-002: 8 generated
+- batch-003: 8 generated
+- batch-004: 8 generated
+- batch-005: 8 generated
+
+合計:
+
+```text
+40 / 40 generated
+```
+
+正本:
+
+- `assets/monsters/roster.json`
+- `assets/monsters/manifest.json`
+
+### 2.2 editor連携
+
+`editor.html` image modeに実装済み:
+
+- manifest自動読込
+- repository monster thumbnails
+- name / ID / tag検索
+- family/status filter
+- click→image mode load
+- recommended size/colors反映
+- monster identity保持
+- approved候補PNG export
+- manifest update candidate JSON export
+
+### 2.3 Review queue
+
+実装済み:
+
+- 前 / 次
+- 次の未判定
+- candidate
+- needs-edit
+- hold
+- 判定解除
+- note
+- localStorage保存
+- review JSON export
+- review JSON import
+- repository card直接クリック時のreview target同期
+
+review decisionはmanifest `approved` と別。
+
+### 2.4 40体一次レビュー
+
+完了。
+
+結果:
+
+```text
+total       40
+candidate   34
+needs-edit   5
+hold         1
+unreviewed   0
+```
+
+機械可読正本:
+
+```text
+assets/monsters/reviews/review-2026-09-04.json
+```
+
+説明:
+
+```text
+doc/monster-review-2026-09-04.md
+```
+
+needs-edit:
+
+1. `rust_squire`
+   - 鎧/従者より瓶・柱に見える
+2. `bone_crow`
+   - 鳥より翼付き人型骸骨に見える
+3. `grave_hound`
+   - 犬型の胴体/脚/尾が弱い
+4. `mask_raider`
+   - 仮面以外のraider情報が弱く `dusk_bandit` と近い
+5. `thorn_wyrm`
+   - wyrmより植物/甲殻の塊に見える
+
+hold:
+
+- `eclipse_titan`
+  - boss可読性はあるが他39体より機械/SF寄り
+  - 全体美術方向確認までhold維持
+
+### 2.5 `ash_monk` PNG破損対応
+
+一次レビュー用contact sheet作成時に `ash_monk.png` の破損を発見。
+
+症状:
+
+- PNG signature正常
+- IHDR width/height正常
+- IDAT zlib streamが破損
+
+対応:
+
+- 48×48の有効PNGへ差替え
+- `test/monster-assets.test.mjs` を強化
+- IDAT concat + zlib inflateまで検証
+
+今後PNG追加/置換時はsignature/sizeだけで正常判定しない。
+
+### 2.6 monster次作業
+
+直近の作業を継続するなら:
+
+1. needs-edit 5体を再生成/修正
+2. 既存ID/path/batchを維持
+3. 48×48へ整形
+4. PNG integrity test
+5. 5体再レビュー
+6. review JSON更新
+7. review doc更新
+8. 通過個体をcandidateへ移す
+9. `eclipse_titan` はholdのまま
+10. ユーザー明示採用までmanifest `approved` にしない
+
+---
+
+## 3. image mode全般
+
+PR #29〜#30中心に実装済み。
+
+入力:
+
+- PNG/JPEG/WebP
+- D&D
+- folder asset browser
+
+ドット化:
+
+- nearest/bilinear
+- simple/median-cut/custom palette
+- Floyd–Steinberg
+- alpha
+
+編集:
+
+- pen/eraser/picker/fill/line/rect
+- selection/move/copy/paste
+- flip/rotate
+- RGB replace
+- matching color→transparent
+- Undo/Redo
+
+出力:
+
+- PNG
+- image JSON
+- CELL/TOOL raster transfer
+
+明示指示がない限り新しいimage tool追加は優先しない。
+
+---
+
+## 4. current-cell同期
+
+`BroadcastChannel` で同期するのは座標 `x/y` のみ。
 
 対象:
 
@@ -207,217 +342,80 @@ legacy gameplay / visual JSONもmigration経由で確認できます。
 - `editor.html`
 - `unified-preview.html`
 
-共有するもの:
-
-- current cellの `x / y`
-
-共有しないもの:
+共有しない:
 
 - map data
-- layers
+- gameplay
+- visual layer
 - current layer
 - tool
 - Undo history
 
-API非対応時はno-op fallbackです。
-
 ---
 
-## 8. PR #33: unified export / import inspection
+## 5. テスト
 
-PR #33で統合導線がさらに進みました。
+基本:
 
-### 8.1 unified JSON export
-
-`index.html` と `editor.html` に以下を追加済みです。
-
-- 統合JSON書き出し
-- 統合プレビューへ送る
-
-Gameplay editorは現在stateをgameplay側snapshotへ、visual editorは現在のbaked cell / CELL layersをvisual側snapshotへ変換します。
-
-### 8.2 one-shot preview handoff
-
-`src/unified-export-browser.mjs` にbrowser境界を分離しています。
-
-- Blob URL download
-- `localStorage` one-shot handoff
-- preview open
-- handoff consume後に削除
-
-popup block / storage error等は既存editor stateを変更せずエラー扱いにします。
-
-### 8.3 migration preview
-
-`src/unified-import-preview.mjs` を追加済みです。
-
-入力をstateへ適用せず、次を判定・表示します。
-
-- unified v2
-- legacy gameplay
-- legacy visual
-- unknown format
-- version
-- size
-- migrationで追加されるdefault
-- 欠落情報
-- validation errors
-
-### 8.4 import application plan
-
-`src/unified-import-plan.mjs` を追加済みです。
-
-対象を明示的に分けます。
-
-- gameplay apply plan
-- visual apply plan
-
-planには概ね以下を含みます。
-
-- replace対象
-- preserve対象
-- decode処理
-- warnings
-- rejection reasons
-- validated map
-
-拒否対象:
-
-- size mismatch
-- legacy gameplay → visualへの誤適用
-- legacy visual → gameplayへの誤適用
-- invalid target / invalid JSON
-
-**重要:** 現時点ではplan生成までで、editor stateへの本適用はまだ未完成です。
-
----
-
-## 9. テスト状況
-
-Node.js標準機能中心でテストがあります。
-
-主要ファイル:
-
-- `test/p0-static-check.mjs`
-- `test/unified-map.test.mjs`
-- `test/unified-map-adapters.test.mjs`
-- `test/unified-preview-model.test.mjs`
-- `test/cell-selection-channel.test.mjs`
-- `test/unified-export-browser.test.mjs`
-- `test/unified-import-preview.test.mjs`
-- `test/unified-import-plan.test.mjs`
-
-PR #33ではNode test群とstatic checkが成功しています。
-
-### 実ブラウザE2E
-
-依然として弱いです。
-
-自動保証されていない主な領域:
-
-- image D&D / folder chooser
-- 長いpixel edit操作列
-- affine / filter / bake UI
-- map / cell / image mode往復
-- popup / storageを含む実ブラウザ統合導線
-- 将来のunified import apply
-
-Playwright / Chromiumが利用できない環境では、同じ導入失敗を繰り返すよりpure moduleのNode testsを優先します。
-
----
-
-## 10. 既知の注意点
-
-### legacy visual JSON
-
-`editor.html` の既存map/cell JSONはflatten済みPNGを保存します。
-
-したがってlegacy JSONからは、元のCELL layer stack、affine、filter、text metadata等を復元できません。
-
-### visual unified export
-
-forward adapterによりlayer情報をunified v2へ出せますが、既存のlegacy map/cell JSON UIとは別経路です。
-
-### fake gameplay
-
-visual editor単独snapshotでは安全な既定gameplayを補完する経路がありますが、これはvisualからgameplayを推測したものではありません。正式なgameplay編集データと混同しないことが必要です。
-
-### open PR
-
-旧PR #19 / #21 / #22 / #24 は現行masterと乖離・重複している可能性が高いです。
-
-特に #19 はserializationの考え方を参照する価値はありますが、そのままmergeする対象ではありません。
-
----
-
-## 11. 現在の優先順位
-
-### P0: gameplay unified import apply
-
-次のPRではまずgameplay側に限定します。
-
-```text
-input JSON
-  ↓
-migration / validation
-  ↓
-application plan
-  ↓
-explicit user apply
-  ↓
-index.html gameplay state
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
 ```
 
-要求:
+monster関連:
 
-- plan確認後の明示操作
-- visual stateを変更しない
-- size mismatch拒否
-- legacy / unified sourceの境界維持
-- schema / UI再同期
-- Node tests
+```bash
+node --test \
+  test/monster-assets.test.mjs \
+  test/monster-roster.test.mjs \
+  test/monster-approval.test.mjs \
+  test/monster-review.test.mjs \
+  test/monster-review-data.test.mjs
+```
 
-### P1: visual unified import apply
+40体一次レビュー後の最終確認:
 
-P0とは別PR。
+- static check: pass
+- monster tests: pass
+- full Node tests: 34 / 34 pass
+- whitespace check: pass
 
-必要:
+### browser E2E
 
-- PNG decode
-- baked cell復元
-- raster / grid / text復元
-- opacity / blend / affine / filters復元
-- layer ID collision/remap
-- current layer fallback
-- asynchronous failure時に既存stateを壊さない
+限定的。
 
-### P2: visual map/cell JSON v2
+特に自動保証が弱い:
 
-- editor専用visual DTO
-- non-destructive map JSON round-trip
-- non-destructive cell JSON round-trip
-- legacy v1 compatibility
-
-### P3: UI統合
-
-上記が安定した後に、入口・導線をまとめます。
-
-全面的なHTML統合や大規模リファクタはまだ優先しません。
+- D&D / folder chooser
+- 長いpixel edit sequence
+- affine/filter/bake UI
+- popup/storageを含む実ブラウザ動作
+- 将来のunified actual apply
 
 ---
 
-## 12. 現在の評価
+## 6. 既知の注意点
 
-画像編集、unified v2 data model、forward adapters、preview、export、migration preview、application planまで揃い、統合は設計段階から**実適用直前の段階**へ進みました。
+- legacy visual map/cell JSON v1はflattened PNGでlossy
+- forward unified exportはlayer情報を保持するがlegacy I/Oとは別経路
+- visual editor単独snapshotのgameplay defaultは正式gameplayではない
+- old PR #19/#21/#22/#24はそのままmergeしない
+- monster `candidate` は `approved` ではない
+- `eclipse_titan` holdを勝手に解除しない
 
-現在欠けている中心部分は次です。
+---
+
+## 7. 次作業の選択ルール
+
+ユーザーが単に「つづけて」と言う場合は直前trackを継続する。
+
+現在の直前track:
 
 ```text
-unified JSON
-    ↓
-validated application plan
-    ↓
-actual editor state apply   ← 次の実装
+monster asset pipeline
 ```
 
-まずgameplay、次にvisualの順で書戻しを完成させるのが現在の方針です。
+したがって次はneeds-edit 5体修正→再レビュー。
+
+ユーザーがunified/import/Codex/map editorを明示した場合のみ Track A のP0 gameplay applyへ戻る。
