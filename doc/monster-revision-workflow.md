@@ -72,7 +72,29 @@ src/monster-revision.mjs
 scripts/monster-revision.mjs
 ```
 
-### 読み取り専用plan
+### 全個体のworking差分確認
+
+```bash
+node scripts/monster-revision.mjs status
+```
+
+40体のcurrent approvedとworking/generatedをSHA-256で比較し、個体ごとに `changed: true/false` を返す。
+
+変更がある個体だけ:
+
+```bash
+node scripts/monster-revision.mjs status --changed-only
+```
+
+これはread-only。manifest / PNG / revisionを変更しない。
+
+用途:
+
+- どのworking assetが採用版から変わっているか一括確認
+- 差し替え待ち個体の抽出
+- 意図しないworking変更の検知
+
+### 1体のread-only plan
 
 ```bash
 node scripts/monster-revision.mjs plan moss_blob
@@ -120,13 +142,14 @@ node scripts/monster-revision.mjs approve moss_blob --user-approved --note "pixe
 
 1. `generated/batch-001/moss_blob.png` を修正または再生成
 2. PNG integrityを検証
-3. `editor.html` の `作業版 generated` で表示
-4. Review queueで確認
-5. `node scripts/monster-revision.mjs plan moss_blob` で差分・次revisionを確認
-6. ユーザーが新しい版を採用すると判断
-7. `approve ... --user-approved` を実行
-8. Node tests / `git diff --check` を通す
-9. commit
+3. `node scripts/monster-revision.mjs status --changed-only` で差し替え待ちを確認
+4. `editor.html` の `作業版 generated` で表示
+5. Review queueで確認
+6. `node scripts/monster-revision.mjs plan moss_blob` で差分・次revisionを確認
+7. ユーザーが新しい版を採用すると判断
+8. `approve ... --user-approved` を実行
+9. Node tests / `git diff --check` を通す
+10. commit
 
 未採用の試作で `approved/` を上書きしない。
 
@@ -164,6 +187,7 @@ revision処理:
 
 ```bash
 node --test test/monster-revision.test.mjs
+node --test test/monster-revision-cli.test.mjs
 ```
 
 browser source/revision UX:
