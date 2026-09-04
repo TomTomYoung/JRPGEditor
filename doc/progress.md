@@ -132,7 +132,7 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - revisionは1段だけ進める
 - old revision保持
 
-### 2.4 editor source/revision UX
+### 2.4 editor source/revision/diff UX
 
 `editor.html` Monsters browser:
 
@@ -143,18 +143,24 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - `working/generated` 表示
 - workspace metadataに revision/source provenance保持
 - approved済み個体もReview queueでworkingを再レビュー可能
+- manifest読込後にworking/approved PNGをバイト比較
+- カードへ `working≠approved` / `working=approved` を表示
+- `変更ありだけ` filter
+- 差分件数 / 一致件数 / 判定失敗件数を一覧上部へ表示
+- Review queueの `次の変更あり` でchanged workingへ直接移動
+- `次の変更あり` は対象をworking sourceで開く
 
 既存のrepository browser/IIFEスコープ不整合も修正済み。
 
 主要commit:
 
 ```text
-2fa26888e86cfb458b4ee9e324f58a313f669560
+2fa26888e86cfb458b4ee9e324f58a313f669560  approved/working source UX + scope fix
+4615624dc8f1b369ee83a91807547a0d307bcf13  working/approved diff display + changed-only filter
+9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
 ```
 
-### 2.5 status scan
-
-追加:
+### 2.5 CLI status scan
 
 ```text
 e8714117a0a37c1258a6b3120866df49e7011e6f  Add monster revision status command
@@ -194,6 +200,7 @@ test/monster-candidate-sheet.test.mjs
 test/monster-revision.test.mjs
 test/monster-revision-cli.test.mjs
 test/monster-browser-source.test.mjs
+test/monster-diff-filter.test.mjs
 ```
 
 確認済み:
@@ -201,9 +208,10 @@ test/monster-browser-source.test.mjs
 ```text
 run #14 33836305903  success  browser source/revision UX後
 run #20 33836485215  success  status command/tests後
+run #29 33836841714  success  changed-only filter + diff test + one-time workflow cleanup後
 ```
 
-一時的なeditor patch workflow/scriptは適用後に削除済み。
+editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除。恒久workflowは `node-tests.yml` のみ。
 
 ---
 
@@ -211,11 +219,11 @@ run #20 33836485215  success  status command/tests後
 
 直前Track Bを続ける場合:
 
-1. CLI `status` のchanged判定をeditor browserにも表示
-2. changed only filterを追加
-3. 実際に修正指示が来た個体だけr002へ進める
-4. 派生版は必要時に新ID追加
+1. Review queueの判定をworking画像内容のfingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
+2. 実際に修正指示が来た個体だけr002へ進める
+3. 派生版は必要時に新ID追加
+4. roster追加が必要になった時だけbatch/manifestを拡張
 
-採用/revision/rollback/CI/source切替/CLI差分抽出の基盤は完成済み。
+採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigationの基盤は完成済み。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
