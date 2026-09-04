@@ -22,8 +22,14 @@ const MANIFEST_PATH = "assets/monsters/manifest.json";
 
 function usage() {
   console.log(`Usage:
+  node scripts/monster-revision.mjs status [--changed-only]
   node scripts/monster-revision.mjs plan <id>
   node scripts/monster-revision.mjs approve <id> --user-approved [--note <text>]
+
+status:
+  Read-only. Checks every approved monster and reports whether its working/generated
+  PNG differs from the current approved PNG. Use --changed-only to list only assets
+  that have pending working changes.
 
 plan:
   Read-only. Shows the current approved revision, the working/generated source,
@@ -39,13 +45,20 @@ approve:
 }
 
 function parseArgs(argv) {
-  const [command, id, ...rest] = argv;
+  const [command, maybeId, ...tail] = argv;
+  const rest = command === "status" ? [maybeId, ...tail].filter(Boolean) : tail;
+  const id = command === "status" ? null : maybeId;
   let userApproved = false;
+  let changedOnly = false;
   let note = "";
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i];
     if (arg === "--user-approved") {
       userApproved = true;
+      continue;
+    }
+    if (arg === "--changed-only") {
+      changedOnly = true;
       continue;
     }
     if (arg === "--note") {
@@ -55,7 +68,7 @@ function parseArgs(argv) {
     }
     throw new Error(`unknown argument: ${arg}`);
   }
-  return { command, id, userApproved, note };
+  return { command, id, userApproved, changedOnly, note };
 }
 
 function loadManifest() {
@@ -121,6 +134,44 @@ function printPlan(plan, fileState) {
   );
 }
 
+function statusMonsters(manifest, { changedOnly = false } = {}) {
+  if (!manifest || !Array.isArray(manifest.monsters)) {
+    throw new Error("manifest.monsters must be an array");
+  }
+  const rows = [];
+  for (const monster of manifest.monsters) {
+    if (!monster || monster.status !== "approved") continue;
+    const plan = planMonsterRevision(manifest, monster.id);
+    const state = validatePlanFiles(plan);
+    rows.push({
+      id: plan.id,
+      name: plan.name,
+      current_revision: plan.current_revision,
+      next_revision: plan.next_revision,
+      working_path: plan.working_path,
+      approved_path: plan.approved_path,
+      changed: state.changed,
+      working_sha256: state.working_sha256,
+      approved_sha256: state.approved_sha256,
+    });
+  }
+  const changed = rows.filter(row => row.changed);
+  const visible = changedOnly ? changed : rows;
+  console.log(
+    JSON.stringify(
+      {
+        total_approved: rows.length,
+        changed_count: changed.length,
+        unchanged_count: rows.length - changed.length,
+        changed_only: changedOnly,
+        monsters: visible,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
 function approveMonster({ manifest, plan, fileState, note }) {
   if (!fileState.changed) {
     throw new Error(`${plan.id}: working PNG is identical to the current approved PNG; revision not advanced`);
@@ -179,10 +230,10 @@ function approveMonster({ manifest, plan, fileState, note }) {
 
 try {
   const args = parseArgs(process.argv.slice(2));
-  if (!args.command || !args.id || !["plan", "approve"].includes(args.command)) {
-    usage();
-    process.exitCode = 2;
-  } else {
+  if (args.command === "status") {
+    const manifest = loadManifest();
+    statusMonsters(manifest, { changedOnly: args.changedOnly });
+  } else if (["plan", "approve"].includes(args.command) && args.id) {
     const manifest = loadManifest();
     const plan = planMonsterRevision(manifest, args.id);
     const fileState = validatePlanFiles(plan);
@@ -194,6 +245,9 @@ try {
       }
       approveMonster({ manifest, plan, fileState, note: args.note });
     }
+  } else {
+    usage();
+    process.exitCode = 2;
   }
 } catch (error) {
   console.error(error?.message || String(error));
