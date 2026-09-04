@@ -28,6 +28,19 @@ test("changed-only filter is driven by binary working/approved comparison", () =
   assert.ok(editor.includes('changedOnly && monsterRepoDiffState(item) !== "changed"'));
 });
 
+test("review queue can jump directly to the next changed working asset", () => {
+  for (const token of [
+    "monsterReviewNextChanged",
+    "openNextChangedMonster",
+    'monsterRepoDiffState(item) === "changed"',
+    'sourceSelect.value = "working"',
+    'loadMonsterRepoAsset(target, { source: "working" })',
+    "変更ありのworking素材はありません。",
+  ]) {
+    assert.ok(editor.includes(token), `missing next-changed review token: ${token}`);
+  }
+});
+
 test("manifest reload refreshes diff state without changing approval metadata", () => {
   assert.ok(editor.includes("await refreshMonsterRepoDiffState();"));
   assert.ok(editor.includes("monsterRepoState.diffById.clear();"));
