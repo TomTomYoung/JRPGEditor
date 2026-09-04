@@ -171,40 +171,80 @@ approved_revision_path: assets/monsters/revisions/r001/<id>.png
 doc/monster-revision-workflow.md
 ```
 
-変更時:
+revision helper / CLI:
 
-1. generated側だけ修正
-2. PNG integrity確認
-3. review
-4. ユーザー採用判断
-5. 新revision `r002` 以降を保存
-6. approvedを更新
-7. manifest revisionを更新
-8. approval record追加
+```text
+src/monster-revision.mjs
+scripts/monster-revision.mjs
+```
 
-旧revisionは削除・上書きしない。
+読み取り専用確認:
+
+```bash
+node scripts/monster-revision.mjs plan <id>
+```
+
+ユーザー採用後のみ:
+
+```bash
+node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
+```
+
+安全条件:
+
+- `--user-approved` 必須
+- workingとapprovedが同一ならrevisionを進めない
+- current approvedとcurrent revision archiveのbytes一致を要求
+- next revisionの上書きを拒否
+- revisionは必ず1段だけ進める
+- old revisionは削除・上書きしない
+
+### 2.5 browser source/revision UX
+
+`editor.html` image modeに実装済み:
+
+- `現在採用版`
+  - `approved_path` を表示/読込
+  - `current/approved · rNNN` を表示
+- `作業版 generated`
+  - `path` を表示/読込
+  - `working/generated` を表示
+- image workspace metadataに
+  - `approved_revision`
+  - `approved_revision_path`
+  - `source_kind`
+  を保持
+- Review queueはmanifest statusから独立し、approved個体もworking版を再レビュー可能
+
+browser codeがimage editor IIFE外から内部関数を呼んでいた既存スコープ不整合も修正済み。
+
+UX patch commit:
+
+```text
+2fa26888e86cfb458b4ee9e324f58a313f669560
+```
+
+### 2.6 今後の差し替えフロー
+
+```text
+generatedを変更
+  ↓
+editor: 作業版 generated で確認
+  ↓
+Review queue
+  ↓
+monster-revision.mjs plan <id>
+  ↓
+ユーザー採用
+  ↓
+approve <id> --user-approved
+  ↓
+r002+
+  ↓
+approved更新 / manifest更新 / approval record
+```
 
 派生版として同時利用する場合は新IDを作る。
-
-### 2.5 browser
-
-`editor.html` image mode:
-
-- manifest自動読込
-- name / ID / tag検索
-- family/status filter
-- approved_path優先表示
-- repository thumbnail
-- image mode load
-- recommended size/colors
-- approval candidate export
-- Review queue
-
-残るUX改善候補:
-
-- approved/current と generated/working を明示表示
-- revision番号表示
-- working sourceを明示的に開く操作
 
 ---
 
@@ -226,7 +266,15 @@ git diff --check
 
 を実行。
 
-`test/monster-approved-set.test.mjs` は:
+monster追加tests:
+
+```text
+test/monster-approved-set.test.mjs
+test/monster-revision.test.mjs
+test/monster-browser-source.test.mjs
+```
+
+検査内容:
 
 - 40/40 approved
 - approved_path実在
@@ -234,32 +282,19 @@ git diff --check
 - revision番号/path整合
 - approved=current revision bytes
 - initial approval recordが40 IDを網羅
+- revision planは1段だけ進む
+- revision metadata updateは対象1体だけ
+- browserでapproved/working sourceを切替可能
+- source/revision provenanceをimage metadataへ保持
+- repository browserがimage editorと同一scope内にある
 
-を検査する。
-
-workflow run #1 はcandidate sheet testの範囲誤判定で1件failure。採用データ自体はpassしていた。
-
-修正commit:
-
-```text
-1ec5e63219baf6b0a17d2cf68f045cb2c9bc0ec5
-```
-
-修正後workflow run #2:
+revision helper追加後のCI run #7:
 
 ```text
-33833734391
+33835935542
 ```
 
-結果:
-
-```text
-Static check      success
-Full Node tests   success
-Whitespace check success
-```
-
-CI基盤は完成済み。
+結果: success。
 
 ---
 
@@ -267,10 +302,10 @@ CI基盤は完成済み。
 
 直前Track Bを続ける場合:
 
-1. editorのapproved/current・generated/working・revision表示を整理
+1. working/generated と current approved の内容差分がある個体をbrowser上で見分ける仕組みを追加
 2. 実際の差し替え指示が来た個体だけr002へ進める
 3. 派生版は必要に応じて新IDを追加
 
-CIを新たに作る作業へは戻らない。
+採用/revision/CI/browser source切替の基盤は完成済みなので、同じ基盤を作り直さない。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
