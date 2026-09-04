@@ -1,157 +1,183 @@
-# Codex向け作業指示書: DQ1Editor 次期作業
+# Codex向け作業指示書: DQ1Editor unified editor次期作業
 
-最終更新: 2026-09-03
+最終更新: 2026-09-04 (JST)
 対象: 現行 `master`
 
-## 0. 最初に読むこと
+## 0. この文書を使う条件
 
-作業開始前に必ず次を読む。
+この文書は **Track A: unified editor** の作業指示書である。
 
-1. `doc/progress.md`
-2. `doc/current-spec.md`
-3. `doc/unified-editor-design.md`
-4. この文書
-5. `index.html`
-6. `editor.html`
-7. `unified-preview.html`
-8. `src/unified-map.mjs`
-9. `src/unified-map-adapters.mjs`
-10. `src/unified-import-preview.mjs`
-11. `src/unified-import-plan.mjs`
-12. `src/unified-export-browser.mjs`
-13. `src/cell-selection-channel.mjs`
-14. 関連する `test/*.test.mjs`
+ユーザーがmonster asset pipelineの続きを依頼している場合は、このNEXT TASKを勝手に開始してはならない。
 
-**PR #29〜#33で image mode、unified map v2、forward adapter、read-only preview、current-cell同期、統合JSON export、migration preview、import plan は実装済みである。同じ機能を作り直してはならない。**
+まず `doc/HANDOFF.md` を読み、現在どちらのtrackを継続すべきか判断する。
+
+- monster / 画像素材 / 40体 / review / needs-edit の続き → Track B
+- unified / import / gameplay / map editor / Codexの実装 → Track A
+
+単に「つづけて」と言われた場合は直前trackを継続する。
 
 ---
 
-# 1. 実装基準
+## 1. 最初に読むこと
 
-PR #33 merge:
+Track Aを開始する場合、必ず次を読む。
 
-- `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
-- `Add unified v2 map format, adapters, read-only preview, image-editor enhancements, and Node.js tests`
+1. `doc/HANDOFF.md`
+2. `doc/progress.md`
+3. `doc/current-spec.md`
+4. `doc/unified-editor-design.md`
+5. この文書
+6. `index.html`
+7. `editor.html`
+8. `unified-preview.html`
+9. `src/unified-map.mjs`
+10. `src/unified-map-adapters.mjs`
+11. `src/unified-import-preview.mjs`
+12. `src/unified-import-plan.mjs`
+13. `src/unified-export-browser.mjs`
+14. `src/cell-selection-channel.mjs`
+15. 関連する `test/*.test.mjs`
 
-この文書更新後は `master` HEAD が進むため、上記SHAは実装確認基準として扱う。
+PR #29〜#33で以下は実装済み。再実装しない。
+
+- image mode
+- unified map v2
+- forward adapters
+- read-only preview
+- current-cell sync
+- unified JSON export
+- preview handoff
+- migration preview
+- import application plan
 
 ---
 
-# 2. 実装済み: 再実装禁止
+## 2. 実装基準
 
-## 2.1 image mode
+unified editor主要実装基準:
 
-以下は実装済み。
+```text
+PR #33 merge
+d01dd975e8e8f113a619d6d3d95d42282859ff1a
+```
 
-- PNG / JPEG / WebP 読込
+monster一次レビュー終了時runtime確認基準:
+
+```text
+56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
+```
+
+後続doc-only commitが存在してもruntime差分とはみなさない。
+
+---
+
+## 3. 実装済み: 再実装禁止
+
+### image mode
+
+- PNG/JPEG/WebP
 - D&D
-- asset folder / thumbnails
-- nearest / bilinear
-- simple quantization / median cut / custom palette
-- Floyd–Steinberg dithering
-- alpha handling
-- pen / eraser / picker / fill / line / rect
-- rectangular selection / move / copy / paste
-- flip H / V / rotate ±90°
-- exact RGB replace / transparent color
-- Undo / Redo
-- PNG / image JSON import/export
-- image → CELL raster layer
-- image → TOOL raster layer
+- folder assets/thumbnails
+- nearest/bilinear
+- simple/median-cut/custom palette
+- Floyd–Steinberg
+- alpha
+- pen/eraser/picker/fill/line/rect
+- selection/move/copy/paste
+- flip/rotate
+- exact RGB replace
+- matching color→transparent
+- Undo/Redo
+- PNG/image JSON
+- image→CELL
+- image→TOOL
 
-新しい画像編集機能は明示指示がない限り追加しない。
+monster browser/review queueも既に存在する。unified taskに混ぜて作り直さない。
 
-## 2.2 unified map v2
+### unified map v2
 
-`src/unified-map.mjs` に以下が実装済み。
+`src/unified-map.mjs`:
 
-- format/version validation
-- `serializeUnifiedMap`
-- `parseUnifiedMap`
+- validation
+- assert
+- parse/serialize
 - legacy gameplay migration
 - legacy visual migration
-- gameplay + visual merge
+- legacy merge
 
-## 2.3 editor-state forward adapters
+### forward adapters
 
-`src/unified-map-adapters.mjs` に以下が実装済み。
+`src/unified-map-adapters.mjs`:
 
 - gameplay state → unified v2
 - visual state → unified v2
-- gameplay + visual combine
+- combine
 
-visual adapter は baked PNG、raster/grid/text layer、opacity、blend、affine、filters、text metadata 等を保持する。
+visualはbaked、raster/grid/text、opacity、blend、affine、filters、text metadataを扱う。
 
-## 2.4 read-only unified preview
-
-以下は実装済み。
+### read-only preview
 
 - `unified-preview.html`
 - preview model
-- legacy gameplay / visual のmigration preview
-- unified v2表示
-- gameplay / visual座標対応表示
+- legacy migration preview
+- gameplay/visual座標対応表示
 
-## 2.5 current-cell sync
+### current-cell sync
 
-`BroadcastChannel`により以下の間で current cell の `x/y` のみ同期する。
+`BroadcastChannel`で `x/y` のみ同期。
 
 - `index.html`
 - `editor.html`
 - `unified-preview.html`
 
-map data、layer、tool、Undoは共有しない。
+map data/layers/tool/Undoは共有しない。
 
-## 2.6 unified export / preview handoff
+### unified export / preview handoff
 
-PR #33で以下を実装済み。
-
-### index.html
+両editor:
 
 - `統合JSON書き出し`
 - `統合プレビューへ送る`
 
-### editor.html
-
-- `統合JSON書き出し`
-- `統合プレビューへ送る`
-
-### browser boundary
+browser boundary:
 
 - Blob download
 - one-shot localStorage handoff
-- preview側consume後削除
-- popup block/error handling
+- consume後削除
+- popup/storage error handling
 
-## 2.7 migration preview / import plan
-
-以下は実装済み。
+### migration preview / import plan
 
 - `src/unified-import-preview.mjs`
 - `src/unified-import-plan.mjs`
 
 対応:
 
-- v2 / legacy gameplay / legacy visual / unknown format判定
-- migrationで増えるdefault値の表示
-- 失われる情報の警告
-- validation error表示
-- gameplay / visual target別plan
-- replace対象
-- preserve対象
-- decode操作
-- size mismatch拒否
-- cross-domain import拒否
+- v2 / legacy gameplay / legacy visual / unknown
+- migration defaults
+- information loss warning
+- validation error
+- gameplay/visual target別plan
+- replace/preserve
+- decode operation
+- size mismatch reject
+- cross-domain legacy reject
 
-**現時点ではplanを作るだけで、editor stateへの書戻しはまだ行わない。**
+**現時点ではplanまで。actual editor-state applyは未完成。**
 
 ---
 
-# 3. 現在の未解決点
+## 4. NEXT TASK
 
-## 3.1 import planはあるが apply がない
+# gameplay unified import apply
 
-現在:
+既存のimport preview / import planを利用し、**gameplay側だけ** unified/legacy gameplay dataを `index.html` stateへ明示適用できるようにする。
+
+visual applyは同じPRへ混ぜない。
+
+---
+
+## 5. 必須フロー
 
 ```text
 input JSON
@@ -160,347 +186,316 @@ parse / migrate / validate
   ↓
 import preview
   ↓
-import plan
+create gameplay application plan
   ↓
-STOP
+user explicit apply
+  ↓
+pure gameplay state construction
+  ↓
+validation
+  ↓
+atomic replace
+  ↓
+UI / canvas再同期
 ```
 
-ここから実際の editor state へ反映する処理が未実装。
-
-## 3.2 gameplay apply と visual apply は分ける
-
-### gameplay
-
-同期的なpure data更新が中心で比較的単純。
-
-### visual
-
-以下を伴うため別PRにする。
-
-- PNG decode
-- Canvas復元
-- raster/grid/text runtime layer再生成
-- affine/filter復元
-- layer id / current layer処理
-- 非同期エラー処理
-
-**gameplayとvisualを一つの巨大PRで同時に実装しない。**
-
-## 3.3 editor.html の legacy map/cell JSON はまだ flatten
-
-既存の map/cell JSON v1 は合成済みPNG中心であり、CELL layer stackの完全round-tripはできない。
-
-これは visual apply の段階で整理する。
+直接JSONから既存stateを書き換えない。
 
 ---
 
-# 4. NEXT TASK
+## 6. gameplay apply原則
 
-## gameplay unified import apply
+### planを迂回しない
 
-PR #33で作成済みの import preview / import plan を利用し、**gameplay側だけ** version 2 unified data を `index.html` state に明示適用できるようにする。
+既存 `src/unified-import-plan.mjs` のrejection/preserve境界を利用する。
 
-visual側にはまだ着手しない。
+### explicit applyのみ
 
----
+ファイル選択、parse、previewだけではstateを変更しない。
 
-# 5. gameplay apply の原則
+`適用` 等の明示操作時のみ変更する。
 
-## 5.1 planを必ず通す
+### visualを変更しない
 
-直接JSONから `state.map` を書き換えない。
+次を変更しない。
 
-必ず:
-
-```text
-JSON
- ↓
-parse/migrate
- ↓
-create import plan
- ↓
-plan確認
- ↓ user explicit apply
-apply gameplay
-```
-
-という経路にする。
-
-## 5.2 明示操作のみ
-
-ファイル選択・preview表示だけでstateを変更しない。
-
-ユーザーが `適用` を押した時だけ変更する。
-
-## 5.3 visual stateを触らない
-
-gameplay importで以下を変更しない。
-
-- editor.html visual map
-- visual layers
+- `editor.html` visual map
+- CELL/TOOL layers
 - image workspace
-- current tool
-- visual Undo history
+- visual current tool
+- visual Undo
 
-## 5.4 size mismatch
+### size mismatch
 
-既存 import plan の方針を維持する。
+- auto resize禁止
+- crop禁止
+- stretch禁止
+- planがrejectしたらapplyしない
 
-- 自動resize禁止
-- crop/stretch禁止
-- size mismatch時はapply拒否
+### gameplay置換範囲
 
-## 5.5 gameplay置換範囲
+少なくとも:
 
-少なくとも以下を意味的に反映する。
+metadata:
 
-- metadata
-  - map_id
-  - name
-  - type
-  - bgm_id
-- size
+- map_id
+- name
+- type
+- bgm_id
+
+map/gameplay:
+
+- width/height
 - tileset reference
-- encounter settings
-- encounter tables
-- start position
-- gameplay cells
-  - tile_id
-  - terrain
-  - passable
-  - encounter fields
-  - damage_per_step
-  - event
+- encounter_enabled
+- default_encounter_rate
+- encounter_tables
+- start_position
 
-未知fieldを無断で捨てる場合は仕様・テストで明示する。
+cells:
 
-## 5.6 schema validation
+- tile_id
+- terrain
+- passable
+- encounter_zone
+- encounter_rate
+- damage_per_step
+- event
 
-apply前に現行 `index.html` の gameplay schema と矛盾しないことを確認する。
+未知fieldを落とす場合は仕様/testで明示する。
 
-必要なら unified → gameplay state adapter の出力後にもvalidateする。
+### schema validation
 
-## 5.7 atomic apply
+apply前に `index.html` gameplay schemaと整合すること。
 
-途中で例外が発生した場合、半分だけstateを書き換えない。
+unified→gameplay state construction後にもvalidationを通す。
+
+### atomicity
+
+途中失敗でpartial mutationを残さない。
 
 推奨:
 
-1. new stateをpure dataで構築
-2. validation
-3. 問題なければ一括replace
+1. candidate stateをpure dataで構築
+2. validate
+3. success時のみ一括replace
 4. UI再同期
 
 ---
 
-# 6. UI
+## 7. pure module優先
 
-最小限でよい。
+DOMへロジックを直書きしない。
 
 候補:
 
-- `統合JSON読込`
-- `取込前チェック`
-- `適用計画`
-- `gameplayへ適用`
-
-既存 `unified-preview.html` のplan表示を利用してもよいが、巨大な新UIは作らない。
-
-ユーザーが確認すべき項目:
-
-- format/version
-- map size
-- migration有無
-- warning
-- preserveされるvisual
-- replaceされるgameplay
-- apply可能/不可能
-
----
-
-# 7. gameplay apply adapter
-
-UIへ直接ロジックを埋め込まず、pure moduleを優先する。
+```text
+src/unified-gameplay-import.mjs
+```
 
 例:
 
-- `src/unified-gameplay-import.mjs`
-- `applyGameplayImportPlan`
 - `createGameplayEditorStateFromUnified`
+- `applyGameplayImportPlan`
 
-名前は既存命名と整合させる。
+実際の命名は既存moduleと整合させる。
 
-DOM非依存でテスト可能にする。
+pure data部分はNode test可能にする。
 
 ---
 
-# 8. tests
+## 8. UI
 
-最低限Node testを追加する。
+最小限。
 
-## 8.1 valid unified v2
+既存preview/planを活用し、巨大な新UIを作らない。
 
-- metadata
-- map size
-- gameplay settings
-- cells
-- events
-- encounter data
+ユーザーが確認できること:
 
-が正しく反映される。
+- source format/version
+- size
+- migration有無
+- warnings
+- replace gameplay
+- preserve visual
+- apply可否
 
-## 8.2 legacy gameplay
+apply buttonはplanがapply可能なときだけ意味を持つ。
 
-legacy gameplay → migrate → plan → apply が通る。
+---
 
-## 8.3 visual-only legacy
+## 9. tests
 
-gameplay applyを拒否する。
+最低限:
 
-## 8.4 size mismatch
+### valid unified v2
 
-拒否する。
+metadata/gameplay/cells/events/encounterが正しく反映。
 
-## 8.5 invalid data
+### legacy gameplay
+
+legacy → migrate → plan → apply。
+
+### legacy visual
+
+gameplay targetへreject。
+
+### size mismatch
+
+reject。
+
+### invalid gameplay
+
+例:
 
 - invalid terrain
 - invalid passable
 - invalid event
-- invalid start position
-- invalid encounter data
+- invalid start_position
+- invalid encounter
 
-等を適切に拒否する。
+### atomicity
 
-## 8.6 atomicity
+failure時に元state不変。
 
-validation failure時に元stateを変更しない。
+### preserve
 
-## 8.7 preserve
+visual側を変更しない。
 
-visual側データを入力・出力で変更しないことをplanレベルで確認する。
+### UI/static
+
+既存static checkを壊さない。
 
 ---
 
-# 9. NEXT TASK 受け入れ条件
+## 10. 受け入れ条件
 
-1. unified v2 gameplay を `index.html` stateへ適用できる
-2. apply前に import plan を必ず作る
-3. user explicit applyのみで変更
-4. size mismatchを拒否
-5. legacy gameplayをmigration経由で適用可能
-6. legacy visual→gameplay適用を拒否
-7. visual stateを変更しない
+1. unified v2 gameplayを `index.html` stateへapply可能
+2. import plan必須
+3. explicit applyのみ
+4. size mismatch reject
+5. legacy gameplay対応
+6. legacy visual→gameplay reject
+7. visual stateを触らない
 8. atomic apply
-9. UI fieldsがstateと再同期
-10. map canvasが再描画
-11. schema validation成功
+9. schema validation
+10. UI fields再同期
+11. canvas再描画
 12. Node tests追加
-13. `node --test` 成功
-14. `node test/p0-static-check.mjs` 成功
-15. `git diff --check` 成功
-16. `doc/current-spec.md` 更新
-17. `doc/progress.md` 更新
+13. `node --test test/*.test.mjs` pass
+14. `node test/p0-static-check.mjs` pass
+15. `git diff --check` pass
+16. `doc/HANDOFF.md` 更新
+17. `doc/current-spec.md` 更新
+18. `doc/progress.md` 更新
+19. `doc/unified-editor-design.md` 更新
+20. この指示書のNEXT TASKを次段階へ更新
 
 ---
 
-# 10. NEXT TASK後の作業
+## 11. NEXT TASK後
 
-## P2: visual unified import apply
+### P1: visual unified import apply
 
-次のPRで実装する。
-
-目的:
+別PR。
 
 ```text
 unified v2 visual
  ↓
+validate plan
+ ↓
 PNG decode
  ↓
-CELL runtime layer reconstruction
+CELL runtime reconstruction
  ↓
 editor.html visual state
 ```
 
-必須対象:
+必須:
 
-- baked raster
-- raster layer
-- grid layer
-- text layer
-- layer order
+- baked
+- raster
+- grid
+- text
+- order
 - visible
 - opacity
-- blend mode
+- blend
 - affine
-- filter stack
+- filters
 - text metadata
-- layer ID collision/remap
-- safe current layer reconstruction
+- ID collision/remap
+- current layer safe fallback
+- async failure atomicity
 
-この段階で `editor.html` の map/cell JSON v2 非破壊round-tripも整理する。
+### P2: visual map/cell JSON v2
 
-## P3: visual save/load round-trip
-
-- map visual JSON v2
-- cell visual JSON v2
+- editor visual DTO
+- map non-destructive round-trip
+- cell non-destructive round-trip
 - v1 backward compatibility
-- forward → inverse → forward semantic equality test
+- semantic round-trip tests
 
-## P4: unified import/export UI integration
+### P3: unified UX integration
 
-両側applyが安定した後に、gameplay + visualを一つの統合操作導線へまとめる。
+両側applyが安定した後。
 
 ---
 
-# 11. 今回やらないこと
+## 12. 今回やらないこと
 
-NEXT TASKでは以下を実装しない。
-
-- visual layer復元
-- editor.html map/cell JSON v2化
-- TOOL workspace persistence
-- unified undo
+- visual apply
+- visual map/cell JSON v2
+- TOOL persistence
+- unified Undo
 - image editor新機能
+- monster再生成/レビュー
 - external AI API
 - React/Vue移行
 - index/editor全面統合
 - BroadcastChannelでmap data共有
 
+monster作業を依頼された場合は、この「今回やらないこと」が逆に適用されるわけではない。`doc/HANDOFF.md` のTrack B指示へ切り替える。
+
 ---
 
-# 12. PR運用
+## 13. PR運用
 
-今回は **gameplay applyだけで1 PR**。
+1 PR = gameplay apply。
 
 visual applyを混ぜない。
 
-PR本文には必ず以下を書く。
+PR本文:
 
-1. supported input formats
+1. supported source formats
 2. migration behavior
 3. plan→apply flow
 4. replaced gameplay fields
-5. preserved fields/state
+5. preserved state
 6. rejection conditions
-7. atomicity strategy
+7. atomicity
 8. tests
-9. browser未確認項目
-10. next task = visual apply
+9. browser verification
+10. limitations
+11. next task = visual apply
 
 ---
 
-# 13. Codex完了報告
+## 14. 完了報告
 
-作業完了時は以下を報告する。
+必ず:
 
 1. 実装内容
 2. 変更ファイル
-3. gameplay apply adapter構造
+3. pure import module構造
 4. UI導線
-5. migration対応
+5. source/migration対応
 6. rejection条件
 7. atomicity
-8. tests結果
-9. browser確認の有無
-10. 既知の制限
-11. 次に進むべき visual apply 作業
+8. test結果
+9. browser確認
+10. 既知制限
+11. 次のvisual apply作業
+12. 更新したdoc
+
+を報告する。
