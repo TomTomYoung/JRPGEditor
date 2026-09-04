@@ -53,14 +53,16 @@ assets/monsters/generated/batch-004/
 assets/monsters/generated/batch-005/
 ```
 
-### 一次レビュー
+### review
 
-完了。
+初回レビュー後にneeds-edit 5体を再生成し、再レビューまで完了。
+
+現在:
 
 ```text
 total       40
-candidate   34
-needs-edit   5
+candidate   39
+needs-edit   0
 hold         1
 unreviewed   0
 ```
@@ -77,6 +79,12 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
+再生成5体のasset commit:
+
+```text
+84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
+```
+
 ---
 
 ## 3. 状態の意味
@@ -87,13 +95,13 @@ doc/monster-review-2026-09-04.md
 
 ### review `candidate`
 
-一次レビュー通過。
+レビュー通過。
 
 **manifestの `approved` とは別。**
 
 ### review `needs-edit`
 
-見た目を修正して再レビューする。
+見た目を修正して再レビューする。現在0体。
 
 ### review `hold`
 
@@ -187,21 +195,14 @@ IDとfilename stemは同一。
 lower_snake_case.png
 ```
 
-例:
+既存IDを修正時に勝手にrenameしない。
 
-```text
-moss_blob.png
-rust_squire.png
-```
-
-variant:
+variant例:
 
 ```text
 moss_blob_red.png
 moss_blob_elder.png
 ```
-
-既存IDを修正時に勝手にrenameしない。
 
 ---
 
@@ -223,7 +224,7 @@ moss_blob_elder.png
 }
 ```
 
-ユーザー採用後:
+ユーザー採用後のみ:
 
 ```json
 {
@@ -317,117 +318,105 @@ version: 1
 
 ---
 
-## 11. 2026-09-04 一次レビュー結果
+## 11. 2026-09-04 needs-edit再生成
 
-### needs-edit 5体
+初回needs-editだった5体:
 
-#### `rust_squire`
+- `rust_squire`
+- `bone_crow`
+- `grave_hound`
+- `mask_raider`
+- `thorn_wyrm`
 
-問題:
+を元ID/path/batchを維持して再生成した。
 
-- 胴体が瓶/柱状に見える
-- 鎧/従者情報が弱い
+### `rust_squire`
 
-修正目標:
+- 兜
+- 盾
+- 腕
+- 剣
+- 両脚
+- 錆色/金属色の鎧構造
 
-- 兜を明確化
-- 腕を明確化
-- 武器追加/強調
-- 金属鎧の胴体構造を強める
+を分離し、瓶/柱状の見え方を解消。
 
-#### `bone_crow`
+### `bone_crow`
 
-問題:
+- 左右の大翼
+- 長い嘴
+- compactな鳥胴
+- 尾羽
 
-- カラスより翼付き人型骸骨に見える
+を主役化し、人型腰脚を除去。
 
-修正目標:
+### `grave_hound`
 
-- 嘴を強める
-- 鳥胴を強める
-- 翼面積を増やす
-- 人型脚を弱める
+- 長い鼻先
+- 四脚
+- 水平な背中
+- 上向きの尾
 
-#### `grave_hound`
+で四足houndの輪郭を明確化。
 
-問題:
+### `mask_raider`
 
-- 頭部は成立
-- 胴体が幽霊の塊に見えやすい
+- 斜めの長柄武器
+- 広い踏み込み
+- 肩装備
+- 副武器
 
-修正目標:
+でraid actionを追加し `dusk_bandit` と差別化。
 
-- 鼻先
-- 前脚
-- 背中ライン
-- 尾
-
-で犬型を明確にする。
-
-#### `mask_raider`
-
-問題:
-
-- 仮面以外のraider情報が弱い
-- `dusk_bandit` と差別化不足
-
-修正目標:
-
-- 武器
-- raid/attack posture
-- 装備silhouette
-- banditと異なる体型/姿勢
-
-#### `thorn_wyrm`
-
-問題:
-
-- 植物/甲殻の塊に見える
-- wyrm構造が弱い
-
-修正目標:
+### `thorn_wyrm`
 
 ```text
-頭 → 長い胴 → 尾
+頭 → S字状の長胴 → 曲がる尾
 ```
 
-を明確化。
+を一続きの脚なしシルエットとして構成。
 
-### hold 1体
+再レビューでは5体ともcandidate。
 
-#### `eclipse_titan`
+---
+
+## 12. hold 1体
+
+### `eclipse_titan`
 
 - boss可読性はある
 - 他39体より機械/SF寄り
 
 全体美術方向を確認するまでhold。
 
-勝手に修正/approved化しない。
+勝手に:
+
+- 再生成
+- candidate化
+- approved化
+
+しない。
 
 ---
 
-## 12. 次の実作業
+## 13. 次の実作業
 
-直前trackを継続する場合:
+直前Track Bを継続する場合:
 
-1. needs-edit 5体を修正/再生成
-2. original ID維持
-3. original batch/path維持
-4. 48×48へ整形
-5. transparency確認
-6. PNG integrity test
-7. 5体再レビュー
-8. `assets/monsters/reviews/review-2026-09-04.json` を更新、または新しい日付reviewを作る
-9. `doc/monster-review-2026-09-04.md` を更新、または新しい日付docを作る
-10. candidate化できた個体だけdecision更新
-11. `eclipse_titan` はhold維持
-12. ユーザー採用前にmanifest approved化しない
+1. candidate 39体をユーザー確認用にまとめる
+2. ユーザー指定個体だけminor pixel cleanup
+3. `eclipse_titan` の美術方向をユーザー確認
+4. 明示採用された個体のみapproved候補を作る
+5. `approved/` へ格納
+6. manifest正式更新
+
+candidate→approvedを自動化しない。
 
 ---
 
-## 13. PNG integrity
+## 14. PNG integrity
 
-重要な既知事例:
+既知事例:
 
 `ash_monk.png` が一度:
 
@@ -437,8 +426,6 @@ version: 1
 
 だった。
 
-見た目レビュー用contact sheet作成時にPillow decodeで発覚。
-
 対応済み:
 
 - `ash_monk` を有効な48×48 PNGへ差替え
@@ -446,11 +433,19 @@ version: 1
 
 現在testはIDAT chunksを連結し、zlib inflateまで確認する。
 
-generated PNG追加/置換では必ず通す。
+今回再生成した5体はローカルで:
+
+- PNG signature
+- 48×48 IHDR
+- IDAT zlib inflate
+- Pillow full decode
+- RGBA transparency
+
+を確認済み。
 
 ---
 
-## 14. tests
+## 15. tests
 
 monster:
 
@@ -471,16 +466,19 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-一次レビュー後の最終確認:
+review-data testの現在期待値:
 
-- static pass
-- monster tests pass
-- full Node tests 34/34 pass
-- whitespace pass
+```text
+candidate 39 / needs-edit 0 / hold 1
+```
+
+5 PNG単体のintegrity検証はpass。
+
+このセッションではrepo全体をローカルcheckoutしていないためfull Node testは未実行。
 
 ---
 
-## 15. 自動化しないもの
+## 16. 自動化しないもの
 
 - user approvalなしのapproved確定
 - editorからGitHubへの自動commit
@@ -491,7 +489,7 @@ git diff --check
 
 ---
 
-## 16. 作業完了時doc更新
+## 17. 作業完了時doc更新
 
 最低限:
 
