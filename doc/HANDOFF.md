@@ -547,7 +547,7 @@ unified:
 
 ## 9. 次に何をするか
 
-ユーザーが単に「つづけて」「続き」と言う場合は直前Track Bを継続。
+ユーザーが単に「つづけて」「続き」と言う場合は直前に明示されたTrackを継続する。現在の直前Trackは Track C。
 
 Track Bの次候補:
 
@@ -556,6 +556,14 @@ Track Bの次候補:
 3. r002+採用後は `node scripts/build-monster-640.mjs` で640版も再生成
 4. 派生版を同時利用したい場合は新IDを追加
 5. roster追加が必要になった時だけbatch/manifestを拡張
+
+Track Cの次候補:
+
+1. C0: `src/tileset-model.mjs` / validation / legacy grid adapterをpure moduleで実装
+2. C1: slicer / atlas rect model / deterministic packingを実装
+3. C2: `tileset.html` のTile Library / Slice / Atlas UIを実装
+4. C3: map chip pixel editorを既存image mode primitive再利用で実装
+5. C4: `index.html` をmanifest tileset consumerへ拡張し、legacy PNG modeと共存
 
 **採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsing / review fingerprint失効判定の基盤は完成済み。これを作り直さない。**
 

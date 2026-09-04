@@ -13,7 +13,7 @@
 - Track B: monster asset pipeline
 - Track C: tileset / map chip / atlas editor
 
-直前作業は Track B。
+直前作業は Track C。
 
 ---
 
@@ -281,7 +281,7 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 
 ---
 
-## 4. 次作業
+## 5. 次作業
 
 直前Track Bを続ける場合:
 
@@ -292,5 +292,15 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 5. roster追加が必要になった時だけbatch/manifestを拡張
 
 採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigation/640派生生成/640 source browsing/review fingerprint失効判定の基盤は完成済み。
+
+Track Cを続ける場合:
+
+1. C0 pure tileset model / validation / legacy grid adapter
+2. C1 slicer / atlas core / deterministic packing
+3. C2 `tileset.html` UI
+4. C3 chip pixel editor
+5. C4 `index.html` manifest tileset consumer integration
+
+`tileset` / `atlas` / `map chip` が明示された場合はTrack Cへ進む。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
