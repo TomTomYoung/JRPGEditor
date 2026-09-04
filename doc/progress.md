@@ -5,20 +5,18 @@
 
 ## 0. 引継ぎ入口
 
-別セッション・別担当は最初に `doc/HANDOFF.md` を読む。
+最初に `doc/HANDOFF.md` を読む。
 
 現在は2トラック並行:
 
 - Track A: unified editor
 - Track B: monster asset pipeline
 
-直前の実作業は Track B。
+直前作業は Track B。
 
 ---
 
 ## 1. Track A — unified editor
-
-### 1.1 到達点
 
 主要実装:
 
@@ -52,77 +50,26 @@ target別 application plan
 actual state apply   ← 未完成
 ```
 
-### 1.2 次の実装
+次:
 
-P0: gameplay unified import apply
-
-条件:
-
-- visual stateを触らない
-- size mismatchを拒否
-- atomic apply
-- schema再validation
-- UI/state再同期
-
-その後:
-
-- P1 visual unified import apply
-- P2 visual map/cell JSON v2 non-destructive round-trip
-- P3 UI統合
-
-全面HTML統合やframework migrationは優先しない。
+1. P0 gameplay unified import apply
+2. P1 visual unified import apply
+3. P2 visual map/cell JSON v2 non-destructive round-trip
+4. P3 UI統合
 
 ---
 
 ## 2. Track B — monster asset pipeline
 
-### 2.1 生成
+### 2.1 生成・レビュー
 
-40体production rosterを5 batch × 8体で作成済み。
+40体production roster:
 
 ```text
 40 / 40 generated
 ```
 
-正本:
-
-- `assets/monsters/roster.json`
-- `assets/monsters/manifest.json`
-
-### 2.2 editor連携
-
-`editor.html` image modeに実装済み:
-
-- manifest自動読込
-- repository monster thumbnails
-- name / ID / tag検索
-- family/status filter
-- click→image mode load
-- recommended size/colors反映
-- monster identity保持
-- approved候補PNG export
-- manifest update candidate JSON export
-
-### 2.3 Review queue
-
-実装済み:
-
-- 前 / 次
-- 次の未判定
-- candidate
-- needs-edit
-- hold
-- 判定解除
-- note
-- localStorage保存
-- review JSON export/import
-- repository card直接クリック時のreview target同期
-
-review decisionはmanifest `approved` と別。
-
-### 2.4 レビュー現在地
-
-初回レビューでは:
+初回レビュー後:
 
 ```text
 candidate   34
@@ -130,7 +77,7 @@ needs-edit   5
 hold         1
 ```
 
-needs-editだった5体:
+needs-edit 5体を再生成:
 
 - `rust_squire`
 - `bone_crow`
@@ -138,169 +85,132 @@ needs-editだった5体:
 - `mask_raider`
 - `thorn_wyrm`
 
-を2026-09-04に再生成し、48×48 PNGへ差し替えた。
-
 asset commit:
 
 ```text
 84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
 ```
 
-再レビュー後:
+再レビュー時点:
 
 ```text
-total       40
 candidate   39
 needs-edit   0
 hold         1
-unreviewed   0
 ```
 
-機械可読正本:
+review履歴:
 
 ```text
 assets/monsters/reviews/review-2026-09-04.json
 ```
 
-説明:
+### 2.2 正式採用
+
+ユーザーが2026-09-04に現行40体をすべて採用。
+
+**現在の正式状態:**
 
 ```text
-doc/monster-review-2026-09-04.md
+approved 40 / 40
+rejected  0 / 40
 ```
 
-### 2.5 採用確認シート
+`eclipse_titan` も採用済み。以前のholdはレビュー履歴として残す。
 
-39 candidateをユーザーが一望できるよう、画像付き一覧を追加済み。
+現在の正本:
 
 ```text
-doc/monster-candidate-sheet-2026-09-04.md
+assets/monsters/manifest.json
+assets/monsters/approvals/approval-2026-09-04.json
 ```
 
-内容:
-
-- batch 001〜005ごとにcandidateを表示
-- generated PNGを直接参照
-- ID / name / familyを併記
-- `eclipse_titan` はcandidateから分離してHold欄へ表示
-- ID列挙で採用指示可能
-
-追加commit:
+### 2.3 approved / revision分離
 
 ```text
-59db4b73cf63a90b52d05bc746cadec28b44d93e
+generated/<batch>/<id>.png
+  = editable working source
+
+approved/<id>.png
+  = current accepted version
+
+revisions/r001/<id>.png
+  = immutable initial approval snapshot
 ```
 
-整合性test:
+40体のapproved snapshot commit:
 
 ```text
-test/monster-candidate-sheet.test.mjs
+d580881fff0357ffeec9ae4b684100b9a120efe5
 ```
 
-このtestはreview JSON / manifest / candidate sheetの一致を検査する。
+r001 archive commit:
 
-### 2.6 再生成5体の要点
+```text
+955f874b15201f8002840e5977ec9675ac6223d2
+```
 
-- `rust_squire`: 兜・盾・腕・剣・脚を分離し鎧兵化
-- `bone_crow`: 大翼・嘴・鳥胴・尾羽を主役にし人型脚を除去
-- `grave_hound`: 長い鼻先・四脚・背中・尾で四足hound化
-- `mask_raider`: 長柄武器・踏み込み・肩装備・副武器でraid postureを追加
-- `thorn_wyrm`: 頭→S字長胴→尾の脚なしwyrm構造へ変更
+manifest approval/revision metadata commit:
 
-5体とも:
+```text
+67a86f518e1bc07bbf835f0494cd7a150bf02664
+```
 
-- 48×48
-- RGBA透明PNG
-- 元ID/path/batch維持
-- manifest/roster status変更なし
+各manifest entry:
 
-### 2.7 PNG integrity
+```text
+status: approved
+approved_path: assets/monsters/approved/<id>.png
+approved_revision: 1
+approved_revision_path: assets/monsters/revisions/r001/<id>.png
+```
 
-過去に `ash_monk.png` のIDAT破損を検出したため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
+### 2.4 将来差し替え
 
-今回再生成した5体はローカルで:
+運用正本:
 
-- PNG signature
-- IHDR 48×48
-- IDAT inflate
-- Pillow full decode
-- RGBA transparency
+```text
+doc/monster-revision-workflow.md
+```
 
-を確認済み。
+変更時:
 
-### 2.8 monster次作業
+1. generated側だけ修正
+2. PNG integrity確認
+3. review
+4. ユーザー採用判断
+5. 新revision `r002` 以降を保存
+6. approvedを更新
+7. manifest revisionを更新
+8. approval record追加
 
-直近のTrack Bを続けるなら:
+旧revisionは削除・上書きしない。
 
-1. `doc/monster-candidate-sheet-2026-09-04.md` を基準にユーザー採用判断
-2. 指定個体のみminor pixel cleanup
-3. `eclipse_titan` の美術方向をユーザー確認
-4. ユーザー明示採用個体のみ `approved/` へ配置
-5. manifest正式更新
+派生版として同時利用する場合は新IDを作る。
 
-`eclipse_titan` はhold維持。
+### 2.5 browser
 
-ユーザー採用前にmanifest `approved` にしない。
+`editor.html` image mode:
+
+- manifest自動読込
+- name / ID / tag検索
+- family/status filter
+- approved_path優先表示
+- repository thumbnail
+- image mode load
+- recommended size/colors
+- approval candidate export
+- Review queue
+
+次のUX改善候補:
+
+- approved current / generated workingを明示表示
+- revision番号表示
+- working sourceを明示的に開く操作
 
 ---
 
-## 3. image mode全般
-
-PR #29〜#30中心に実装済み。
-
-入力:
-
-- PNG/JPEG/WebP
-- D&D
-- folder asset browser
-
-ドット化:
-
-- nearest/bilinear
-- simple/median-cut/custom palette
-- Floyd–Steinberg
-- alpha
-
-編集:
-
-- pen/eraser/picker/fill/line/rect
-- selection/move/copy/paste
-- flip/rotate
-- RGB replace
-- matching color→transparent
-- Undo/Redo
-
-出力:
-
-- PNG
-- image JSON
-- CELL/TOOL raster transfer
-
-明示指示がない限り新しいimage tool追加は優先しない。
-
----
-
-## 4. current-cell同期
-
-`BroadcastChannel` で同期するのは座標 `x/y` のみ。
-
-対象:
-
-- `index.html`
-- `editor.html`
-- `unified-preview.html`
-
-共有しない:
-
-- map data
-- gameplay
-- visual layer
-- current layer
-- tool
-- Undo history
-
----
-
-## 5. テスト
+## 3. tests
 
 基本:
 
@@ -310,55 +220,40 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster:
+monster主要:
 
 ```bash
 node --test \
   test/monster-assets.test.mjs \
   test/monster-roster.test.mjs \
   test/monster-approval.test.mjs \
+  test/monster-approved-set.test.mjs \
   test/monster-review.test.mjs \
   test/monster-review-data.test.mjs \
   test/monster-candidate-sheet.test.mjs
 ```
 
-`test/monster-review-data.test.mjs` は現在:
+`test/monster-approved-set.test.mjs` 追加済み。
 
-```text
-candidate 39 / needs-edit 0 / hold 1
-```
+検査:
 
-を期待する。
+- 40/40 approved
+- approved_path実在
+- revision snapshot実在
+- revision番号/path整合
+- approved=current revision bytes
+- initial approval recordが40 IDを網羅
 
-今回の5 PNG単体integrity検証はpass。
-
-candidate sheet consistency testは追加済みだが、このセッションではrepo全体をローカルcheckoutしていないため実行未確認。
-
-full Node testも同理由で未実行。`.github/workflows` も見つからず、Actionsによる自動検証は確認できていない。
-
----
-
-## 6. 既知の注意点
-
-- legacy visual map/cell JSON v1はflattened PNGでlossy
-- forward unified exportはlayer情報を保持するがlegacy I/Oとは別経路
-- visual editor単独snapshotのgameplay defaultは正式gameplayではない
-- old PR #19/#21/#22/#24はそのままmergeしない
-- monster `candidate` は `approved` ではない
-- `eclipse_titan` holdを勝手に解除しない
+このセッションではrepo全体のローカルcheckoutをしていないため、full Node testは未実行。
 
 ---
 
-## 7. 次作業の選択ルール
+## 4. 次作業
 
-ユーザーが単に「つづけて」と言う場合は直前trackを継続する。
+直前Track Bを続ける場合:
 
-現在の直前track:
+1. CIでNode testsを自動実行可能にする
+2. editorのapproved/working/revision表示を整理
+3. 実際の差し替え指示が来た個体だけr002へ進める
 
-```text
-monster asset pipeline
-```
-
-candidate確認シート作成済みなので、次はユーザー採用判断または指定個体cleanup。
-
-ユーザーがunified/import/Codex/map editorを明示した場合は Track A のP0 gameplay applyへ戻る。
+unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
