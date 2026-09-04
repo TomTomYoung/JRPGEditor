@@ -333,7 +333,7 @@
           <input id="monsterRepoSearch" type="search" placeholder="名前 / ID / tag検索" aria-label="モンスター素材検索" />
           <select id="monsterRepoFamily" aria-label="モンスターfamily"><option value="">全family</option></select>
           <select id="monsterRepoStatus" aria-label="モンスターstatus"><option value="">全status</option><option value="generated">generated</option><option value="approved">approved</option></select>
-          <select id="monsterRepoSource" aria-label="開くモンスター素材版"><option value="approved">現在採用版</option><option value="working">作業版 generated</option></select>
+          <select id="monsterRepoSource" aria-label="開くモンスター素材版"><option value="approved">現在採用版</option><option value="working">作業版 generated</option><option value="large640">640版</option></select>
           <label class="small"><input id="monsterRepoChangedOnly" type="checkbox" />変更ありだけ</label>
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
@@ -4048,7 +4048,7 @@
           const item = imageState.monsterAsset;
           const valid = !!(item && typeof item.id === "string" && item.id);
           if (target) {
-            const sourceLabel = item?.source_kind === "working" ? "working/generated" : "current/approved";
+            const sourceLabel = item?.source_kind === "working" ? "working/generated" : item?.source_kind === "large640" ? "large/640 derivative" : "current/approved";
             const revisionLabel = Number.isInteger(item?.approved_revision)
               ? `r${String(item.approved_revision).padStart(3, "0")}`
               : "revision ?";
@@ -4330,7 +4330,7 @@
             approved_path: typeof item.approved_path === "string" ? item.approved_path : "",
             approved_revision: Number.isInteger(item.approved_revision) ? item.approved_revision : null,
             approved_revision_path: typeof item.approved_revision_path === "string" ? item.approved_revision_path : "",
-            source_kind: item.source_kind === "working" ? "working" : "approved",
+            source_kind: item.source_kind === "working" ? "working" : item.source_kind === "large640" ? "large640" : "approved",
             batch: typeof item.batch === "string" ? item.batch : "",
             recommended_size: Array.isArray(item.recommended_size) ? item.recommended_size.slice(0, 2) : null,
             recommended_colors: Number.isFinite(Number(item.recommended_colors)) ? Number(item.recommended_colors) : null,
@@ -4707,11 +4707,18 @@
         loadMonsterReviewState();
 
         function monsterRepoSourceMode() {
-          return document.getElementById("monsterRepoSource")?.value === "working" ? "working" : "approved";
+          const value = document.getElementById("monsterRepoSource")?.value;
+          if (value === "working") return "working";
+          if (value === "large640") return "large640";
+          return "approved";
         }
 
         function monsterRepoPath(item, source = monsterRepoSourceMode()) {
-          const selected = source === "working" ? item?.path : (item?.approved_path || item?.path);
+          const selected = source === "working"
+            ? item?.path
+            : source === "large640"
+              ? `assets/monsters/large/640/${item?.id}.png`
+              : (item?.approved_path || item?.path);
           const raw = String(selected || "").replace(/^\.?\//, "");
           return raw ? `./${raw}` : "";
         }
@@ -4721,6 +4728,7 @@
           const revision = Number.isInteger(item?.approved_revision)
             ? `r${String(item.approved_revision).padStart(3, "0")}`
             : "revision ?";
+          if (source === "large640") return `large/640 · from approved ${revision}`;
           return `current/approved · ${revision}`;
         }
 
@@ -4827,7 +4835,7 @@
         }
 
         async function loadMonsterRepoAsset(item, options = {}) {
-          const source = options.source === "working" ? "working" : "approved";
+          const source = options.source === "working" ? "working" : options.source === "large640" ? "large640" : "approved";
           if (item?.id) {
             monsterReviewState.currentId = item.id;
             saveMonsterReviewState();
