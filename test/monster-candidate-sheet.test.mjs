@@ -8,11 +8,23 @@ const sheet = readFileSync('doc/monster-candidate-sheet-2026-09-04.md', 'utf8');
 
 const manifestById = new Map(manifest.monsters.map(monster => [monster.id, monster]));
 
+function sectionBounds(text) {
+  const candidateStart = text.indexOf('\n## Batch 001\n');
+  const holdStart = text.indexOf('\n## Hold — candidate外\n');
+  assert.notEqual(candidateStart, -1, 'candidate sheet must contain Batch 001');
+  assert.notEqual(holdStart, -1, 'candidate sheet must contain the Hold section');
+  assert.ok(candidateStart < holdStart, 'candidate batches must precede the Hold section');
+  return { candidateStart, holdStart };
+}
+
 function candidateSection(text) {
-  const holdHeading = '\n## Hold — candidate外\n';
-  const index = text.indexOf(holdHeading);
-  assert.notEqual(index, -1, 'candidate sheet must contain the Hold section');
-  return text.slice(0, index);
+  const { candidateStart, holdStart } = sectionBounds(text);
+  return text.slice(candidateStart, holdStart);
+}
+
+function holdSection(text) {
+  const { holdStart } = sectionBounds(text);
+  return text.slice(holdStart);
 }
 
 test('candidate review sheet lists every current candidate asset', () => {
@@ -33,7 +45,7 @@ test('hold entries are separated from the candidate section', () => {
   assert.equal(holds.length, 1);
 
   const candidateText = candidateSection(sheet);
-  const holdText = sheet.slice(candidateText.length);
+  const holdText = holdSection(sheet);
 
   for (const row of holds) {
     const monster = manifestById.get(row.id);
