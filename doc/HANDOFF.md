@@ -101,9 +101,9 @@ CI成功   ← 現在ここ
 
 ### Track C: tileset / map chip / atlas editor
 
-現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはあるが、tile自体の専用編集、stable ID、atlas layout編集、repack、manifest、animation/autotile等は未実装。
+現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはあるが、専用 `tileset.html` UI、atlas packing、map chip pixel editor、manifest consumer統合、animation/autotile等はまだ未実装。
 
-Track Cは大型機能として仕様化済み。正本:
+Track Cの仕様正本:
 
 ```text
 doc/tileset-atlas-editor-spec.md
@@ -119,8 +119,8 @@ doc/tileset-atlas-editor-spec.md
 
 実装順序:
 
-1. C0 pure tileset model / validation / legacy adapter
-2. C1 slicer / atlas core / deterministic packing
+1. C0 pure tileset model / validation / legacy adapter **完了**
+2. C1 slicer / atlas core / deterministic packing **次に実装**
 3. C2 `tileset.html` UI
 4. C3 map chip pixel editor
 5. C4 `index.html` manifest tileset consumer integration
@@ -128,7 +128,52 @@ doc/tileset-atlas-editor-spec.md
 7. C6 animation
 8. C7 autotile
 
-**現在は仕様確定・未実装。**
+C0は PR #34 で実装・masterへmerge済み。**再実装しない。**
+
+実装済み:
+
+```text
+src/tileset-model.mjs
+src/tileset-validation.mjs
+src/tileset-legacy-adapter.mjs
+
+test/tileset-model.test.mjs
+test/tileset-validation.test.mjs
+test/tileset-legacy-adapter.test.mjs
+```
+
+C0で確立済みの境界:
+
+- `dq1editor-tileset` version 1 manifest model
+- logical `tiles[].id` とatlas `rect` の分離
+- reorder時もtile IDを維持
+- rect差し替え時もtile IDを維持
+- manifest validation / parse / serialize
+- duplicate ID / atlas bounds / rect overlap等の検証
+- legacy row-major grid PNGからstable IDを維持したmanifestへ変換
+- DOM非依存のpure moduleとしてNode test可能
+
+主要commit / PR:
+
+```text
+dbfb1fd315af65dcc2377d8a9151e3bfa6c903e8  Implement Track C0 tileset model
+c88f874b5b298d01117a8db2d0ccc3845daf4d1a  Merge PR #34
+PR #34  Implement Track C0: tileset model, validation, and legacy-grid adapter
+```
+
+Node tests workflow run #79 (`33843479497`) は success。
+
+現在地:
+
+```text
+Track C specification
+  ↓
+C0 model / validation / legacy adapter   完了
+  ↓
+C1 slicer / atlas rect core / deterministic packing   ← 次はここ
+```
+
+**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0を新規実装し直さないこと。C1は既存C0 APIとstable tile ID invariantを前提に追加する。**
 
 ## 2. monster assetの4層
 
@@ -487,6 +532,15 @@ node --test \
   test/monster-review-fingerprint.test.mjs
 ```
 
+Track C C0:
+
+```bash
+node test/p0-static-check.mjs
+node --test test/tileset-*.test.mjs
+node --test test/*.test.mjs
+git diff --check
+```
+
 GitHub Actions:
 
 ```text
@@ -511,6 +565,12 @@ working diff filter + test + one-time workflow cleanup後:
 
 ```text
 run #29 33836841714  success
+```
+
+Track C C0 / PR #34 merge後:
+
+```text
+run #79 33843479497  success
 ```
 
 ## 8. 作業開始時の読書順
@@ -545,6 +605,17 @@ unified:
 10. `src/unified-import-plan.mjs`
 11. 関連tests
 
+tileset / Track C:
+
+5. `doc/tileset-atlas-editor-spec.md`
+6. `src/tileset-model.mjs`
+7. `src/tileset-validation.mjs`
+8. `src/tileset-legacy-adapter.mjs`
+9. `test/tileset-model.test.mjs`
+10. `test/tileset-validation.test.mjs`
+11. `test/tileset-legacy-adapter.test.mjs`
+12. C1実装時は既存C0 API / testsを先に確認してから追加する
+
 ## 9. 次に何をするか
 
 ユーザーが単に「つづけて」「続き」と言う場合は直前に明示されたTrackを継続する。現在の直前Trackは Track C。
@@ -559,15 +630,25 @@ Track Bの次候補:
 
 Track Cの次候補:
 
-1. C0: `src/tileset-model.mjs` / validation / legacy grid adapterをpure moduleで実装
-2. C1: slicer / atlas rect model / deterministic packingを実装
-3. C2: `tileset.html` のTile Library / Slice / Atlas UIを実装
-4. C3: map chip pixel editorを既存image mode primitive再利用で実装
-5. C4: `index.html` をmanifest tileset consumerへ拡張し、legacy PNG modeと共存
+1. **C1: slicer / atlas rect model / deterministic packingを実装**
+2. C2: `tileset.html` のTile Library / Slice / Atlas UIを実装
+3. C3: map chip pixel editorを既存image mode primitive再利用で実装
+4. C4: `index.html` をmanifest tileset consumerへ拡張し、legacy PNG modeと共存
+5. C5以降: advanced atlas / bundle → animation → autotile
+
+C1着手時の必須条件:
+
+- C0 (`src/tileset-model.mjs` / validation / legacy adapter) を再実装しない
+- existing manifest version 1 とstable `tile_id` invariantを維持する
+- slicer / packingはDOM非依存pure coreを優先する
+- deterministic packingは同一入力から同一rect配置を返す
+- reorder / repackでlogical tile IDを変えない
+- legacy grid adapterのrow-major ID互換を壊さない
+- C1のpure module testsを追加し、既存 `test/tileset-*.test.mjs` も全て通す
 
 **採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsing / review fingerprint失効判定の基盤は完成済み。これを作り直さない。**
 
-ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。
+ユーザーが「unified」「import」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。単に「Codexで続けて」「作業を継続」と言われた場合は、このHANDOFFの直前Trackを優先する。
 
 ## 10. 禁止事項
 
@@ -578,6 +659,8 @@ Track Cの次候補:
 - 既存名を無意味に変更しない
 - image modeを作り直さない
 - unified map v2を別形式として作り直さない
+- Track C C0を作り直さない
+- stable tile IDをatlas row-major位置へ戻さない
 - old PR #19/#21/#22/#24をそのままmergeしない
 - TOOL layers / Undo / selectionをmap dataへ勝手に永続化しない
 - revision履歴を削除・上書きしない
