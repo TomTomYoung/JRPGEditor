@@ -61,130 +61,62 @@ actual state apply   ← 未完成
 
 ## 2. Track B — monster asset pipeline
 
-### 2.1 生成・レビュー
-
-40体production roster:
+### 2.1 現在の正式状態
 
 ```text
-40 / 40 generated
+production roster  40
+approved            40 / 40
+rejected             0 / 40
+current revision    r001 × 40
+r002+                 0
 ```
 
-初回レビュー後:
+`eclipse_titan` もユーザー明示判断で採用済み。以前のholdはreview履歴として保存。
 
-```text
-candidate   34
-needs-edit   5
-hold         1
-```
-
-needs-edit 5体を再生成:
-
-- `rust_squire`
-- `bone_crow`
-- `grave_hound`
-- `mask_raider`
-- `thorn_wyrm`
-
-asset commit:
-
-```text
-84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
-```
-
-再レビュー時点:
-
-```text
-candidate   39
-needs-edit   0
-hold         1
-```
-
-review履歴:
-
-```text
-assets/monsters/reviews/review-2026-09-04.json
-```
-
-### 2.2 正式採用
-
-ユーザーが2026-09-04に現行40体をすべて採用。
-
-```text
-approved 40 / 40
-rejected   0 / 40
-```
-
-`eclipse_titan` も採用済み。以前のholdはレビュー履歴として残す。
-
-現在の採用正本:
+正本:
 
 ```text
 assets/monsters/manifest.json
 assets/monsters/approvals/approval-2026-09-04.json
 ```
 
-### 2.3 approved / revision分離
+### 2.2 asset層
 
 ```text
 generated/<batch>/<id>.png
-  = editable working source
+  = working source
 
 approved/<id>.png
-  = current accepted version
+  = current accepted
 
-revisions/r001/<id>.png
-  = immutable initial approval snapshot
+revisions/rNNN/<id>.png
+  = immutable accepted snapshot
 ```
 
-40体approved snapshot:
+初回採用 `r001` は全40体保存済み。
 
-```text
-d580881fff0357ffeec9ae4b684100b9a120efe5
-```
-
-r001 archive:
-
-```text
-955f874b15201f8002840e5977ec9675ac6223d2
-```
-
-manifest approval/revision metadata:
-
-```text
-67a86f518e1bc07bbf835f0494cd7a150bf02664
-```
-
-各manifest entry:
-
-```text
-status: approved
-approved_path: assets/monsters/approved/<id>.png
-approved_revision: 1
-approved_revision_path: assets/monsters/revisions/r001/<id>.png
-```
-
-### 2.4 将来差し替え
-
-運用正本:
-
-```text
-doc/monster-revision-workflow.md
-```
-
-revision helper / CLI:
+### 2.3 revision基盤
 
 ```text
 src/monster-revision.mjs
 scripts/monster-revision.mjs
+doc/monster-revision-workflow.md
 ```
 
-読み取り専用確認:
+全個体差分:
+
+```bash
+node scripts/monster-revision.mjs status
+node scripts/monster-revision.mjs status --changed-only
+```
+
+1体plan:
 
 ```bash
 node scripts/monster-revision.mjs plan <id>
 ```
 
-ユーザー採用後のみ:
+ユーザー採用後だけ:
 
 ```bash
 node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
@@ -192,71 +124,56 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 
 安全条件:
 
+- SHA-256でworking/current比較
+- current approved == current revision archiveを要求
+- unchanged assetはrevisionを進めない
 - `--user-approved` 必須
-- workingとapprovedが同一ならrevisionを進めない
-- current approvedとcurrent revision archiveのbytes一致を要求
-- next revisionの上書きを拒否
-- revisionは必ず1段だけ進める
-- old revisionは削除・上書きしない
+- next revision上書き拒否
+- revisionは1段だけ進める
+- old revision保持
 
-### 2.5 browser source/revision UX
+### 2.4 editor source/revision UX
 
-`editor.html` image modeに実装済み:
+`editor.html` Monsters browser:
 
-- `現在採用版`
-  - `approved_path` を表示/読込
-  - `current/approved · rNNN` を表示
-- `作業版 generated`
-  - `path` を表示/読込
-  - `working/generated` を表示
-- image workspace metadataに
-  - `approved_revision`
-  - `approved_revision_path`
-  - `source_kind`
-  を保持
-- Review queueはmanifest statusから独立し、approved個体もworking版を再レビュー可能
+- `現在採用版` / `作業版 generated` 切替
+- approvedは `approved_path`
+- workingは `path`
+- `current/approved · rNNN` 表示
+- `working/generated` 表示
+- workspace metadataに revision/source provenance保持
+- approved済み個体もReview queueでworkingを再レビュー可能
 
-browser codeがimage editor IIFE外から内部関数を呼んでいた既存スコープ不整合も修正済み。
+既存のrepository browser/IIFEスコープ不整合も修正済み。
 
-UX patch commit:
+主要commit:
 
 ```text
 2fa26888e86cfb458b4ee9e324f58a313f669560
 ```
 
-### 2.6 今後の差し替えフロー
+### 2.5 status scan
+
+追加:
 
 ```text
-generatedを変更
-  ↓
-editor: 作業版 generated で確認
-  ↓
-Review queue
-  ↓
-monster-revision.mjs plan <id>
-  ↓
-ユーザー採用
-  ↓
-approve <id> --user-approved
-  ↓
-r002+
-  ↓
-approved更新 / manifest更新 / approval record
+e8714117a0a37c1258a6b3120866df49e7011e6f  Add monster revision status command
+d074d627fee4332ed0b87384ccf962b0b9dbbefb  Test monster revision status command
 ```
 
-派生版として同時利用する場合は新IDを作る。
+`status` は40体のworking/current approvedをread-onlyで検査し、`changed_count` / `unchanged_count` と各個体SHA-256を返す。
 
 ---
 
 ## 3. tests / CI
 
-GitHub Actions:
+恒久workflow:
 
 ```text
 .github/workflows/node-tests.yml
 ```
 
-push / PR to masterで:
+push / PR to master:
 
 ```bash
 node test/p0-static-check.mjs
@@ -264,37 +181,29 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-を実行。
-
-monster追加tests:
+monster主要tests:
 
 ```text
+test/monster-assets.test.mjs
+test/monster-roster.test.mjs
+test/monster-approval.test.mjs
 test/monster-approved-set.test.mjs
+test/monster-review.test.mjs
+test/monster-review-data.test.mjs
+test/monster-candidate-sheet.test.mjs
 test/monster-revision.test.mjs
+test/monster-revision-cli.test.mjs
 test/monster-browser-source.test.mjs
 ```
 
-検査内容:
-
-- 40/40 approved
-- approved_path実在
-- revision snapshot実在
-- revision番号/path整合
-- approved=current revision bytes
-- initial approval recordが40 IDを網羅
-- revision planは1段だけ進む
-- revision metadata updateは対象1体だけ
-- browserでapproved/working sourceを切替可能
-- source/revision provenanceをimage metadataへ保持
-- repository browserがimage editorと同一scope内にある
-
-revision helper追加後のCI run #7:
+確認済み:
 
 ```text
-33835935542
+run #14 33836305903  success  browser source/revision UX後
+run #20 33836485215  success  status command/tests後
 ```
 
-結果: success。
+一時的なeditor patch workflow/scriptは適用後に削除済み。
 
 ---
 
@@ -302,10 +211,11 @@ revision helper追加後のCI run #7:
 
 直前Track Bを続ける場合:
 
-1. working/generated と current approved の内容差分がある個体をbrowser上で見分ける仕組みを追加
-2. 実際の差し替え指示が来た個体だけr002へ進める
-3. 派生版は必要に応じて新IDを追加
+1. CLI `status` のchanged判定をeditor browserにも表示
+2. changed only filterを追加
+3. 実際に修正指示が来た個体だけr002へ進める
+4. 派生版は必要時に新ID追加
 
-採用/revision/CI/browser source切替の基盤は完成済みなので、同じ基盤を作り直さない。
+採用/revision/rollback/CI/source切替/CLI差分抽出の基盤は完成済み。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
