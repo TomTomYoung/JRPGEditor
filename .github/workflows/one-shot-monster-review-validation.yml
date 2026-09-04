@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Static regression check
         run: node test/p0-static-check.mjs
       - name: Monster asset and review tests
@@ -21,4 +23,4 @@ jobs:
       - name: Full Node tests
         run: node --test test/*.test.mjs
       - name: Repository whitespace check
-        run: git diff --check HEAD^
+        run: git diff --check HEAD^ HEAD
