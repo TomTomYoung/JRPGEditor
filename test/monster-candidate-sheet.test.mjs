@@ -23,7 +23,7 @@ test('candidate review sheet lists every current candidate asset', () => {
   for (const row of candidates) {
     const monster = manifestById.get(row.id);
     assert.ok(monster, `candidate missing from manifest: ${row.id}`);
-    assert.match(candidateText, new RegExp(`\\`${row.id}\\``), `candidate id missing from sheet: ${row.id}`);
+    assert.ok(candidateText.includes(`\`${row.id}\``), `candidate id missing from sheet: ${row.id}`);
     assert.ok(candidateText.includes(`../${monster.path}`), `candidate image missing from sheet: ${row.id}`);
   }
 });
