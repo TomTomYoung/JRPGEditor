@@ -1,26 +1,40 @@
 # DQ1Editor gameplay / visual 統合設計
 
-最終更新: 2026-09-03
-実装基準: PR #33 merge `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
+最終更新: 2026-09-04 (JST)
+対象: `master`
+
+引継ぎ時は `doc/HANDOFF.md` を先に読む。
+
+主要実装基準:
+
+```text
+PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
+```
+
+monster asset pipelineは別trackであり、この統合設計と混ぜない。
 
 ## 1. 目的
 
-`index.html` のgameplay dataと `editor.html` のvisual dataを、互いを暗黙に破壊せず1つのmapとして扱うための境界を定義します。
+`index.html` のgameplay dataと `editor.html` のvisual dataを、互いを暗黙に破壊せず1つのmapとして扱う。
 
-現在は設計だけではなく、以下まで実装済みです。
+実装済み:
 
 - unified v2 data model
-- validator / serializer / parser
+- validation / parse / serialize
 - legacy migration
-- gameplay / visual forward adapters
+- gameplay/visual forward adapters
 - read-only unified preview
 - current-cell coordinate sync
 - unified JSON export
-- previewへのone-shot handoff
+- one-shot preview handoff
 - migration preview
 - target別application plan
 
-未完成なのは**validated planを実際のeditor stateへapplyする部分**です。
+未完成:
+
+- application plan → actual gameplay state apply
+- application plan → actual visual state apply
+- visual editor専用non-destructive map/cell JSON v2
 
 ---
 
@@ -66,8 +80,8 @@ root:
 
 - root `cells[]` = gameplay semantics
 - `visual.cells[]` = visual state
-- gameplayとvisualは同じ座標を共有するが別責務
-- visual編集からterrain / event / passable等を推測しない
+- 同じ座標を共有するが責務は別
+- visualからterrain/event/passable/tile_idを推測しない
 - gameplay編集からvisual layerを暗黙変更しない
 
 ---
@@ -88,9 +102,9 @@ root:
 }
 ```
 
-基準は `index.html` の現行schemaです。
+基準は `index.html` の現行schema。
 
-未知fieldをvisualへ移動したり、visual情報からgameplayを推測しません。
+unknown fieldをvisualへ逃がさない。
 
 ---
 
@@ -124,64 +138,74 @@ root:
 }
 ```
 
-現行forward adapterではraster / grid / textを扱います。
+forward adapter対応:
 
-readできないlayer typeを勝手にraster化しません。
+- raster
+- grid
+- text
+- id
+- visible
+- opacity
+- blend
+- affine
+- filters
+- raster/grid content
+- text string/font/color
+
+unsupported layerを勝手にrasterへ変換しない。
 
 ---
 
-## 5. tile_idとvisualの関係
+## 5. tile_idとvisual
 
-`tile_id` とvisual cellは同一概念にしません。
-
-1. `tile_id` はgameplay参照
-2. visual cellは個別編集された見た目
-3. visualが空の場合のみtileset表示をfallbackにできる
-4. visual編集で `tile_id` を変更しない
-5. shared visual assetが必要なら将来 `visual_asset_id` 等を別途導入する
+- `tile_id` = gameplay reference
+- visual cell = 個別見た目
+- visual empty時のみtileset fallbackを検討可能
+- visual編集でtile_idを変更しない
+- shared visual assetが必要なら将来別IDを導入
 
 ---
 
 ## 6. 座標とサイズ
 
-- origin: left-top `(0, 0)`
-- x: right
-- y: down
-- valid: `0 <= x < width`, `0 <= y < height`
-- linear index: `y * width + x`
-- gameplay / visualはcoordinateで対応
-- map size mismatchは自動crop/stretchしない
-- `cell_resolution` はvisual pixel sizeでありgameplay coordinateへ影響しない
+- origin `(0,0)` = left-top
+- x→right
+- y→down
+- index = `y * width + x`
+- valid rangeを超えない
+- gameplay/visualはcoordinate対応
+- size mismatchを自動crop/stretch/resizeしない
+- `cell_resolution` はvisual pixel size
 
-現行import planではsize mismatchを拒否します。
+import planはsize mismatchをrejectする。
 
 ---
 
 ## 7. versioning
 
-- format名とversionを両方見る
-- unified format: `dq1editor-map`
-- current version: `2`
-- versionだけでlegacy visual / image JSONと混同しない
-- unknown future versionは拒否
-- migrationは入力objectをmutateしない
-- migration後にvalidationしてから次段階へ渡す
+- format + version両方を見る
+- format `dq1editor-map`
+- current version `2`
+- image JSON / legacy visualとversionだけで混同しない
+- unknown future version reject
+- migrationはinput mutate禁止
+- migration後validation必須
 
 ---
 
 ## 8. legacy migration
 
-### 8.1 gameplay legacy
+### gameplay legacy
 
-- metadataへ移送
-- encounter / start / tilesetをgameplayへ移送
-- width / height → `size`
-- existing cellsをgameplay cellsとして保持
-- visualは空で初期化
+- metadata移送
+- encounter/start/tileset → gameplay
+- width/height → size
+- cells保持
+- visualは空
 
-### 8.2 visual map v1
+### visual map v1
 
-legacy visual map:
+legacy:
 
 ```text
 version: 1
@@ -192,56 +216,34 @@ cells[] = flattened PNG
 migration:
 
 - `n` → `visual.cell_resolution`
-- cols / rows → size
-- composite PNG → `visual.cells[].baked`
-- legacyに存在しないlayer stackは生成しない
-- gameplayは安全なdefaultを補完できるが、画像から推測した値ではない
+- cols/rows → size
+- composite PNG → baked
+- 存在しないlayer stackを捏造しない
+- gameplay defaultは画像から推測した値ではない
 
-### 8.3 legacy merge
+### merge
 
-- gameplay / visual size一致を必須
-- mismatch時の自動resizeは禁止
+size一致必須。
 
 ---
 
 ## 9. forward adapter
 
-`src/unified-map-adapters.mjs` に実装済みです。
+`src/unified-map-adapters.mjs`:
 
-### gameplay
+- `adaptGameplayEditorState()`
+- `adaptVisualEditorState()`
+- combine
 
-`adaptGameplayEditorState()`
+Canvas→PNGはcallback注入。
 
-### visual
-
-`adaptVisualEditorState()`
-
-visual adapterの対象:
-
-- baked canvas
-- raster
-- grid
-- text
-- id
-- visible
-- opacity
-- blend mode
-- affine
-- filters
-- raster/grid content
-- text string/font/color
-
-Canvas→PNGはcallback注入です。
-
-DOM依存をpure moduleへ持ち込みません。
+DOM依存をpure moduleへ持ち込まない。
 
 ---
 
 ## 10. export境界
 
-PR #33時点で両editorからunified v2をexportできます。
-
-### gameplay editor
+### gameplay
 
 ```text
 index state
@@ -253,10 +255,10 @@ unified v2
 download / preview handoff
 ```
 
-### visual editor
+### visual
 
 ```text
-editor visual snapshot
+editor visual state
  ↓
 adaptVisualEditorState
  ↓
@@ -265,143 +267,136 @@ unified v2
 download / preview handoff
 ```
 
-visual editor単独snapshotで補完されるgameplay defaultは正式なgameplay編集結果ではありません。
+visual editor単独snapshotで補完されるgameplay defaultは正式gameplay結果ではない。
 
 ---
 
 ## 11. preview handoff
 
-`src/unified-export-browser.mjs` をbrowser boundaryとします。
-
-明示操作時のみ:
+`src/unified-export-browser.mjs`:
 
 1. JSONをsame-origin storageへ保存
-2. previewをopen
+2. preview open
 3. previewが1回consume
-4. storage entryを削除
+4. storage削除
 
-暗黙同期には使いません。
+暗黙同期には使わない。
 
 ---
 
 ## 12. read-only preview
 
-`unified-preview.html` / `src/unified-preview*.mjs` はread-onlyです。
+`unified-preview.html` / `src/unified-preview*.mjs` はread-only。
 
 用途:
 
-- gameplay / visualの対応確認
-- legacy migration確認
-- layer count / baked visual確認
-- import前のinspection
+- gameplay/visual対応確認
+- migration確認
+- baked/layer count確認
+- import前inspection
 
-previewからeditor stateを直接書き換えません。
+previewからstateを直接書き換えない。
 
 ---
 
 ## 13. migration preview
 
-`src/unified-import-preview.mjs` に実装済みです。
-
-apply前に:
+`src/unified-import-preview.mjs`:
 
 - source format
 - version
 - size
-- validation result
+- validation
 - migration changes
 - default追加
 - information loss
 
-を表示します。
-
-入力をstateへ適用しないpure inspection段階です。
+input stateを変更しない。
 
 ---
 
 ## 14. application plan
 
-`src/unified-import-plan.mjs` に実装済みです。
+`src/unified-import-plan.mjs`:
 
 plan target:
 
 - gameplay
 - visual
 
-基本原則:
+原則:
 
-- 片側だけをreplace
-- 反対側をpreserve
-- decode等の必要操作を明示
-- warnings / rejection reasonsを返す
-- size mismatchを拒否
-- legacy gameplayをvisualへ適用しない
-- legacy visualをgameplayへ適用しない
+- target側のみreplace
+- opposite側preserve
+- required decode operation明示
+- warnings / rejection reasons
+- size mismatch reject
+- legacy gameplay→visual reject
+- legacy visual→gameplay reject
 
-現在は**plan生成まで**です。
+**現在はplan生成まで。**
 
 ---
 
-## 15. actual apply設計
+## 15. actual apply
 
-次段階です。
-
-### 15.1 gameplay apply
-
-最初に実装します。
+### 15.1 gameplay apply — 次のTrack A実装
 
 ```text
 source JSON
  ↓
-migration preview
+parse/migrate/validate
  ↓
 application plan
  ↓
-explicit user action
+explicit user apply
  ↓
-gameplay apply adapter
+pure gameplay state construction
  ↓
-index.html state
+validation
+ ↓
+atomic replace
+ ↓
+index UI/canvas sync
 ```
 
 要求:
 
-- visualを変更しない
-- existing planのrejectionを迂回しない
-- state mutation前に必要validation完了
-- apply後にUI / schema validation再同期
-- failure時にpartial stateを残さない
+- visual不変
+- plan rejection迂回禁止
+- apply前validation
+- failure時partial mutationなし
+- schema/UI再同期
 
-### 15.2 visual apply
+### 15.2 visual apply — gameplay後
 
-gameplayとは別PRで実装します。
-
-必要処理:
+必要:
 
 - PNG decode
-- baked cell reconstruction
-- raster layer reconstruction
-- grid layer reconstruction
-- text layer reconstruction
-- opacity / blend
+- baked reconstruction
+- raster reconstruction
+- grid reconstruction
+- text reconstruction
+- order
+- opacity/blend
 - affine
-- filter stack
-- layer ID validation / remap
-- current layer safe fallback
-
-非同期decode失敗時に既存stateを壊さないことが重要です。
+- filters
+- text metadata
+- ID validation/remap
+- current layer fallback
+- async failure atomicity
 
 ---
 
 ## 16. visual map/cell JSON v2
 
-unified mapとは別に、`editor.html` 単体の非破壊保存形式が必要です。
+unified mapとは別にeditor-only non-destructive save formatが必要。
 
 理由:
 
-- editor単体は正式gameplay dataを持たない
-- legacy map/cell JSON v1はflatten済み
-- editor workspace復元情報とmap semanticsを分離したい
+- editor単独は正式gameplay dataを持たない
+- legacy v1はflatten済み
+- editor workspace復元情報とmap semanticsを分離する
 
 想定:
 
@@ -417,31 +412,33 @@ unifiedMap.visual
 
 - cell resolution
 - map size
-- background
-- display settings
-- baked raster
+- background/display settings
+- baked
 - CELL layers
-- type / order / name
-- visible / opacity / blend
+- type/order/name
+- visible/opacity/blend
 - affine
 - filters
 - text metadata
-- editor-specific current layer metadata
+- current layer metadata
 
-TOOL layers、Undo、selection、asset browserは原則map dataへ自動保存しません。
+原則保存しない:
+
+- TOOL layers
+- Undo
+- selection
+- asset browser state
 
 ---
 
 ## 17. current-cell同期
 
-`BroadcastChannel`で同期するのはcoordinateだけです。
-
-共有:
+`BroadcastChannel`で共有:
 
 - x
 - y
 
-非共有:
+共有しない:
 
 - map data
 - gameplay
@@ -450,15 +447,15 @@ TOOL layers、Undo、selection、asset browserは原則map dataへ自動保存�
 - tool
 - Undo
 
-同期範囲を安易に拡大しません。
+同期範囲を安易に拡張しない。
 
 ---
 
 ## 18. test strategy
 
-pure data / plan / adapterはNode testsを優先します。
+pure moduleはNode tests優先。
 
-現行主要tests:
+現行:
 
 - unified-map
 - unified-map-adapters
@@ -469,47 +466,45 @@ pure data / plan / adapterはNode testsを優先します。
 - unified-import-plan
 - p0 static check
 
-actual apply実装時は:
+actual apply時に追加:
 
-- no partial mutation
+- atomicity
 - target isolation
 - size mismatch
 - invalid input
 - legacy source
 - round-trip semantics
 
-を追加します。
-
-実ブラウザE2Eは補完的に扱います。
+実ブラウザE2Eは補完。
 
 ---
 
 ## 19. 非対象
 
-現時点で優先しないもの:
-
-- `index.html` / `editor.html` の即時全面統合
-- visualからterrain / event / tile_idを推測
-- gameplayからvisual layerを自動生成
+- index/editor即時全面統合
+- visual→gameplay推測
+- gameplay→visual自動生成
 - unified Undo
-- tool layer永続化
+- TOOL persistence
+- monster asset生成/レビュー
 - external AI API
-- server-side processing
 - cloud sync
-- React/Vue等への全面移植
+- React/Vue全面移植
+
+monster作業は `doc/HANDOFF.md` Track Bへ切り替える。
 
 ---
 
 ## 20. 実装順序
 
-現在の順序:
+Track A:
 
 1. gameplay unified import apply
 2. visual unified import apply
-3. editor visual map/cell JSON v2 round-trip
-4. unified import/export UX整理
-5. 実ブラウザ回帰確認強化
-6. 必要に応じてeditor.htmlの段階的module分割
+3. editor visual map/cell JSON v2
+4. unified import/export UX
+5. browser regression強化
+6. 必要なら段階的module分割
 7. 最後に入口/UI統合
 
-一括でHTMLをマージせず、データ境界とapply境界を先に完成させます。
+データ境界とapply境界を先に完成させる。
