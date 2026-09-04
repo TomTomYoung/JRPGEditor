@@ -334,6 +334,7 @@
           <select id="monsterRepoFamily" aria-label="モンスターfamily"><option value="">全family</option></select>
           <select id="monsterRepoStatus" aria-label="モンスターstatus"><option value="">全status</option><option value="generated">generated</option><option value="approved">approved</option></select>
           <select id="monsterRepoSource" aria-label="開くモンスター素材版"><option value="approved">現在採用版</option><option value="working">作業版 generated</option></select>
+          <label class="small"><input id="monsterRepoChangedOnly" type="checkbox" />変更ありだけ</label>
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
         <div id="monsterRepoAssetList" aria-label="リポジトリ内モンスター素材一覧"></div>
@@ -4489,7 +4490,7 @@
         // Repository monster asset browser. Keeps local folder assets separate and reads
         // assets/monsters/manifest.json only when served through HTTP(S).
         const MONSTER_MANIFEST_URL = "./assets/monsters/manifest.json";
-        const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false };
+        const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false, diffLoading: false, diffById: new Map() };
         const MONSTER_REVIEW_STORAGE_KEY = "dq1editor-monster-review-v1";
         const monsterReviewState = { decisions: {}, currentId: null };
 
@@ -4693,6 +4694,76 @@
           return `current/approved · ${revision}`;
         }
 
+        function monsterRepoDiffState(item) {
+          return monsterRepoState.diffById.get(item?.id) || "unknown";
+        }
+
+        function monsterRepoDiffLabel(item) {
+          const state = monsterRepoDiffState(item);
+          if (state === "changed") return "working≠approved";
+          if (state === "same") return "working=approved";
+          if (state === "checking") return "差分確認中";
+          if (state === "error") return "差分確認失敗";
+          return "差分未確認";
+        }
+
+        function monsterRepoBytesEqual(left, right) {
+          if (left.byteLength !== right.byteLength) return false;
+          for (let i = 0; i < left.byteLength; i++) if (left[i] !== right[i]) return false;
+          return true;
+        }
+
+        async function compareMonsterRepoSources(item) {
+          const workingUrl = monsterRepoPath(item, "working");
+          const approvedUrl = monsterRepoPath(item, "approved");
+          if (!workingUrl || !approvedUrl) return "error";
+          if (workingUrl === approvedUrl) return "same";
+          const [workingResponse, approvedResponse] = await Promise.all([
+            fetch(workingUrl, { cache: "no-store" }),
+            fetch(approvedUrl, { cache: "no-store" }),
+          ]);
+          if (!workingResponse.ok || !approvedResponse.ok) return "error";
+          const [workingBuffer, approvedBuffer] = await Promise.all([
+            workingResponse.arrayBuffer(),
+            approvedResponse.arrayBuffer(),
+          ]);
+          return monsterRepoBytesEqual(new Uint8Array(workingBuffer), new Uint8Array(approvedBuffer)) ? "same" : "changed";
+        }
+
+        async function refreshMonsterRepoDiffState() {
+          if (monsterRepoState.diffLoading) return;
+          monsterRepoState.diffLoading = true;
+          monsterRepoState.diffById.clear();
+          const items = monsterRepoState.items.slice();
+          for (const item of items) monsterRepoState.diffById.set(item.id, "checking");
+          renderMonsterRepoAssets();
+          try {
+            const concurrency = 6;
+            for (let i = 0; i < items.length; i += concurrency) {
+              await Promise.all(items.slice(i, i + concurrency).map(async item => {
+                try { monsterRepoState.diffById.set(item.id, await compareMonsterRepoSources(item)); }
+                catch (error) { console.warn(`monster diff check failed: ${item.id}`, error); monsterRepoState.diffById.set(item.id, "error"); }
+              }));
+              renderMonsterRepoAssets();
+            }
+          } finally {
+            monsterRepoState.diffLoading = false;
+            renderMonsterRepoAssets();
+          }
+        }
+
+        function monsterRepoDiffSummary() {
+          let changed = 0, same = 0, error = 0, checking = 0;
+          for (const item of monsterRepoState.items) {
+            const state = monsterRepoDiffState(item);
+            if (state === "changed") changed++;
+            else if (state === "same") same++;
+            else if (state === "error") error++;
+            else if (state === "checking") checking++;
+          }
+          return { changed, same, error, checking };
+        }
+
         function setMonsterRepoStatus(message, state = "") {
           const node = document.getElementById("monsterRepoAssetStatus");
           if (!node) return;
@@ -4713,9 +4784,11 @@
           const query = (document.getElementById("monsterRepoSearch")?.value || "").trim().toLowerCase();
           const family = document.getElementById("monsterRepoFamily")?.value || "";
           const status = document.getElementById("monsterRepoStatus")?.value || "";
+          const changedOnly = document.getElementById("monsterRepoChangedOnly")?.checked || false;
           return monsterRepoState.items.filter(item => {
             if (family && item.family !== family) return false;
             if (status && item.status !== status) return false;
+            if (changedOnly && monsterRepoDiffState(item) !== "changed") return false;
             if (!query) return true;
             const haystack = [item.id, item.name, item.family, item.status, item.batch, ...(Array.isArray(item.tags) ? item.tags : [])]
               .filter(Boolean).join(" ").toLowerCase();
@@ -4759,7 +4832,7 @@
           for (const item of items) {
             const button = document.createElement("button");
             button.type = "button";
-            button.title = `${item.name || item.id}\n${item.family || ""} / ${item.status || ""}\n${monsterRepoSourceLabel(item, source)}\n${(item.tags || []).join(", ")}`;
+            button.title = `${item.name || item.id}\n${item.family || ""} / ${item.status || ""}\n${monsterRepoSourceLabel(item, source)}\n${monsterRepoDiffLabel(item)}\n${(item.tags || []).join(", ")}`;
             const img = document.createElement("img");
             img.loading = "lazy";
             img.alt = item.name || item.id || "monster";
@@ -4769,7 +4842,7 @@
             name.textContent = item.name || item.id || "(unnamed)";
             const meta = document.createElement("span");
             meta.className = "monster-meta";
-            meta.textContent = [item.family, item.status, monsterRepoSourceLabel(item, source)].filter(Boolean).join(" · ");
+            meta.textContent = [item.family, item.status, monsterRepoSourceLabel(item, source), monsterRepoDiffLabel(item)].filter(Boolean).join(" · ");
             button.append(img, name, meta);
             button.addEventListener("click", async () => {
               try { await loadMonsterRepoAsset(item, { source }); }
@@ -4777,7 +4850,7 @@
             });
             container.appendChild(button);
           }
-          if (monsterRepoState.loaded) setMonsterRepoStatus(`${items.length} / ${monsterRepoState.items.length} 体を表示`, "ok");
+          if (monsterRepoState.loaded) { const diff = monsterRepoDiffSummary(); setMonsterRepoStatus(`${items.length} / ${monsterRepoState.items.length} 体を表示 · working差分 ${diff.changed} · 一致 ${diff.same}${diff.checking ? ` · 確認中 ${diff.checking}` : ""}${diff.error ? ` · 判定失敗 ${diff.error}` : ""}`, diff.error ? "error" : "ok"); }
           updateMonsterReviewUi();
         }
 
@@ -4795,6 +4868,7 @@
             monsterRepoState.loaded = true;
             rebuildMonsterRepoFamilyOptions();
             renderMonsterRepoAssets();
+            await refreshMonsterRepoDiffState();
           } catch (error) {
             console.error(error);
             monsterRepoState.loaded = false;
@@ -4804,7 +4878,7 @@
           }
         }
 
-        for (const id of ["monsterRepoSearch", "monsterRepoFamily", "monsterRepoStatus", "monsterRepoSource"]) {
+        for (const id of ["monsterRepoSearch", "monsterRepoFamily", "monsterRepoStatus", "monsterRepoSource", "monsterRepoChangedOnly"]) {
           document.getElementById(id)?.addEventListener(id === "monsterRepoSearch" ? "input" : "change", renderMonsterRepoAssets);
         }
         document.getElementById("monsterRepoReload")?.addEventListener("click", loadMonsterRepoManifest);
