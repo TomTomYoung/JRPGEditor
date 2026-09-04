@@ -1,0 +1,31 @@
+name: Node tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Static check
+        run: node test/p0-static-check.mjs
+
+      - name: Node tests
+        run: node --test test/*.test.mjs
+
+      - name: Whitespace check
+        run: git diff --check
