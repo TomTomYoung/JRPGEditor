@@ -99,7 +99,7 @@ hold:
 
 ### C. tileset / map chip / atlas editor
 
-状態: **仕様確定・未実装**。
+状態: **C0/C1 pure core完了・C2 UI未実装**。
 
 現状は `index.html` にlegacy grid tilesetの読込・選択・map paintのみ存在する。専用chip editor / atlas editorは未実装。
 

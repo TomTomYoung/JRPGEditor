@@ -120,15 +120,15 @@ doc/tileset-atlas-editor-spec.md
 実装順序:
 
 1. C0 pure tileset model / validation / legacy adapter **完了**
-2. C1 slicer / atlas core / deterministic packing **次に実装**
-3. C2 `tileset.html` UI
+2. C1 slicer / atlas core / deterministic packing **完了**
+3. C2 `tileset.html` UI **次に実装**
 4. C3 map chip pixel editor
 5. C4 `index.html` manifest tileset consumer integration
 6. C5 advanced atlas / bundle
 7. C6 animation
 8. C7 autotile
 
-C0は PR #34 で実装・masterへmerge済み。**再実装しない。**
+C0は PR #34 で実装・masterへmerge済み。**再実装しない。** C1もpure moduleとして実装済み。
 
 実装済み:
 
@@ -136,10 +136,16 @@ C0は PR #34 で実装・masterへmerge済み。**再実装しない。**
 src/tileset-model.mjs
 src/tileset-validation.mjs
 src/tileset-legacy-adapter.mjs
+src/tileset-slicer.mjs
+src/tileset-packer.mjs
+src/tileset-atlas.mjs
 
 test/tileset-model.test.mjs
 test/tileset-validation.test.mjs
 test/tileset-legacy-adapter.test.mjs
+test/tileset-slicer.test.mjs
+test/tileset-packer.test.mjs
+test/tileset-atlas.test.mjs
 ```
 
 C0で確立済みの境界:
@@ -170,10 +176,12 @@ Track C specification
   ↓
 C0 model / validation / legacy adapter   完了
   ↓
-C1 slicer / atlas rect core / deterministic packing   ← 次はここ
+C1 slicer / atlas rect core / deterministic row-major packing   完了
+  ↓
+C2 tileset.html UI   ← 次はここ
 ```
 
-**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0を新規実装し直さないこと。C1は既存C0 APIとstable tile ID invariantを前提に追加する。**
+**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0/C1を新規実装し直さないこと。C2は既存pure APIとstable tile ID invariantを前提に追加する。**
 
 ## 2. monster assetの4層
 
