@@ -84,6 +84,10 @@ editor: working/approved差分表示 + changed-only filter
   ↓
 Review queue: 次の変更あり navigation
   ↓
+640×640派生素材 40体生成
+  ↓
+editor: approved / working / large640 3ソース切替
+  ↓
 CI成功   ← 現在ここ
 ```
 
@@ -91,7 +95,7 @@ CI成功   ← 現在ここ
 
 `eclipse_titan` は一次レビュー時には美術方向理由でholdだったが、ユーザーが「現状で非採用にはしない。全部採用」と明示したため現行版を正式採用。以前のholdはレビュー履歴として残す。
 
-## 2. monster assetの3層
+## 2. monster assetの4層
 
 ```text
 assets/monsters/generated/<batch>/<id>.png
@@ -102,6 +106,17 @@ assets/monsters/approved/<id>.png
 
 assets/monsters/revisions/rNNN/<id>.png
   = immutable approval snapshot。旧版も残す。
+
+assets/monsters/large/640/<id>.png
+  = current approvedから決定的に生成する640×640派生素材。
+```
+
+640版のmanifest / builder:
+
+```text
+assets/monsters/large/manifest.json
+scripts/build-monster-640.mjs
+doc/monster-large-640.md
 ```
 
 初回採用は全40体 `r001`。
@@ -198,11 +213,14 @@ approvals/ 個体別record
 - name / ID / tag検索
 - family/status filter
 - repository thumbnail
-- `現在採用版` / `作業版 generated` source切替
+- `現在採用版` / `作業版 generated` / `640版` source切替
 - current approvedは `approved_path` を使用
 - workingは `path` を使用
+- 640版は `assets/monsters/large/640/<id>.png` を使用
 - `current/approved · rNNN` 表示
 - `working/generated` 表示
+- `large/640 · from approved rNNN` 表示
+- `source_kind` は `approved` / `working` / `large640`
 - image workspace metadataに
   - `approved_revision`
   - `approved_revision_path`
@@ -225,6 +243,7 @@ approvals/ 個体別record
 - Review queueをmanifest `status === generated` 依存から分離
 - approved済み個体もworking版を再レビュー可能
 - editor側のworking/approved比較は表示・絞り込み専用で、approval/revisionは自動更新しない
+- 640版を開いてもreview / approval / revisionは自動更新しない
 
 主要commit:
 
@@ -232,6 +251,8 @@ approvals/ 個体別record
 2fa26888e86cfb458b4ee9e324f58a313f669560  approved/working source UX + scope fix
 4615624dc8f1b369ee83a91807547a0d307bcf13  diff display + changed-only filter
 9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
+91fc4800d88d4d7bd5a8ccd31dea2e30ff1585ce  40 monster 640 derivatives
+81c69f5e3e9ddf991b56f451ba4b4aac88f3851b  editor 640 source integration
 ```
 
 ## 5. review / approval / revisionを混同しない
@@ -417,7 +438,8 @@ node --test \
   test/monster-revision.test.mjs \
   test/monster-revision-cli.test.mjs \
   test/monster-browser-source.test.mjs \
-  test/monster-diff-filter.test.mjs
+  test/monster-diff-filter.test.mjs \
+  test/monster-large-assets.test.mjs
 ```
 
 GitHub Actions:
@@ -459,8 +481,9 @@ monster:
 
 5. `doc/monster-asset-pipeline.md`
 6. `doc/monster-revision-workflow.md`
-7. `doc/monster-roster.md`
-8. `assets/monsters/manifest.json`
+7. `doc/monster-large-640.md`
+8. `doc/monster-roster.md`
+9. `assets/monsters/manifest.json`
 9. 最新 `assets/monsters/approvals/*.json`
 10. 必要なら `assets/monsters/reviews/*.json`
 11. `src/monster-revision.mjs`
@@ -485,10 +508,11 @@ Track Bの次候補:
 
 1. Review queueの判定をworking画像fingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
 2. 実際に修正指示が来た個体だけr002以降へ進める
-3. 派生版を同時利用したい場合は新IDを追加
-4. roster追加が必要になった時だけbatch/manifestを拡張
+3. r002+採用後は `node scripts/build-monster-640.mjs` で640版も再生成
+4. 派生版を同時利用したい場合は新IDを追加
+5. roster追加が必要になった時だけbatch/manifestを拡張
 
-**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigationの基盤は完成済み。これを作り直さない。**
+**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsingの基盤は完成済み。これを作り直さない。**
 
 ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。
 
