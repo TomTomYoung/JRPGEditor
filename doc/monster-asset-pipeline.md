@@ -79,10 +79,22 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
+採用確認シート:
+
+```text
+doc/monster-candidate-sheet-2026-09-04.md
+```
+
 再生成5体のasset commit:
 
 ```text
 84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
+```
+
+採用確認シートcommit:
+
+```text
+59db4b73cf63a90b52d05bc746cadec28b44d93e
 ```
 
 ---
@@ -135,9 +147,9 @@ Review queue
   ↓
 必要ならimage mode修正
   ↓
-approved候補PNG + manifest更新候補JSON
+candidate sheet
   ↓
-ユーザー採用
+ユーザー採用判断
   ↓
 approved/
   ↓
@@ -380,7 +392,51 @@ version: 1
 
 ---
 
-## 12. hold 1体
+## 12. candidate採用確認シート
+
+ユーザーが39 candidateを一望して採否を指定できるよう:
+
+```text
+doc/monster-candidate-sheet-2026-09-04.md
+```
+
+を作成済み。
+
+構成:
+
+- batch 001〜005
+- generated画像プレビュー
+- ID
+- name
+- family
+- hold個体の分離表示
+
+採用指示はID列挙で受ける。
+
+例:
+
+```text
+moss_blob, ember_moth, rust_squire を採用
+```
+
+全candidateを採用する場合でも、明示指示を受けるまでmanifest statusを変更しない。
+
+整合性test:
+
+```text
+test/monster-candidate-sheet.test.mjs
+```
+
+検査内容:
+
+- current candidate 39体が全てsheetに存在
+- manifest画像pathがsheetに存在
+- hold個体がcandidate欄に混入しない
+- hold個体がHold欄に存在
+
+---
+
+## 13. hold 1体
 
 ### `eclipse_titan`
 
@@ -399,22 +455,23 @@ version: 1
 
 ---
 
-## 13. 次の実作業
+## 14. 次の実作業
 
 直前Track Bを継続する場合:
 
-1. candidate 39体をユーザー確認用にまとめる
-2. ユーザー指定個体だけminor pixel cleanup
-3. `eclipse_titan` の美術方向をユーザー確認
-4. 明示採用された個体のみapproved候補を作る
-5. `approved/` へ格納
-6. manifest正式更新
+1. candidate sheetをユーザーが確認
+2. 採用IDまたは修正IDを受ける
+3. 修正指定があれば該当個体のみminor pixel cleanup
+4. `eclipse_titan` の美術方向を確認
+5. 明示採用された個体のみapproved候補を作る
+6. `approved/` へ格納
+7. manifest正式更新
 
 candidate→approvedを自動化しない。
 
 ---
 
-## 14. PNG integrity
+## 15. PNG integrity
 
 既知事例:
 
@@ -445,7 +502,7 @@ candidate→approvedを自動化しない。
 
 ---
 
-## 15. tests
+## 16. tests
 
 monster:
 
@@ -455,7 +512,8 @@ node --test \
   test/monster-roster.test.mjs \
   test/monster-approval.test.mjs \
   test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs
+  test/monster-review-data.test.mjs \
+  test/monster-candidate-sheet.test.mjs
 ```
 
 full:
@@ -474,11 +532,13 @@ candidate 39 / needs-edit 0 / hold 1
 
 5 PNG単体のintegrity検証はpass。
 
-このセッションではrepo全体をローカルcheckoutしていないためfull Node testは未実行。
+candidate sheet consistency testは追加済みだが、このセッションではrepo全体をローカルcheckoutしていないため実行未確認。
+
+full Node testも未実行。
 
 ---
 
-## 16. 自動化しないもの
+## 17. 自動化しないもの
 
 - user approvalなしのapproved確定
 - editorからGitHubへの自動commit
@@ -489,7 +549,7 @@ candidate 39 / needs-edit 0 / hold 1
 
 ---
 
-## 17. 作業完了時doc更新
+## 18. 作業完了時doc更新
 
 最低限:
 
@@ -499,5 +559,6 @@ candidate 39 / needs-edit 0 / hold 1
 - `doc/monster-roster.md`（status/構成変更時）
 - review doc
 - machine-readable review JSON
+- candidate sheet（採用対象構成に変化がある場合）
 
 別セッションがこの文書と `HANDOFF.md` だけで次の対象・判断基準・禁止事項を理解できる状態を維持する。
