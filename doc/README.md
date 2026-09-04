@@ -60,6 +60,7 @@ visual / pixel / layer editor。
 - manifest連動 `Monsters` asset browser
 - monster ID / metadataをimage workspaceへ引継ぎ
 - approved候補PNG / manifest更新案の書出し
+- generated 40体のReview queue（candidate / 要修正 / 保留、localStorage保存、review JSON出力）
 - unified v2 JSON export
 - unified previewへのone-shot受渡し
 
@@ -112,4 +113,4 @@ UI非依存の統合処理を段階的に分離しています。
 3. visual map/cell JSONの非破壊round-trip
 4. その後に統合UIを進める
 
-monster asset pipelineは40 / 40体 generated到達。次段階は調整・approved化。
+monster asset pipelineは40 / 40体 generated到達。次段階はReview queueで選別し、candidateから調整・approved化。

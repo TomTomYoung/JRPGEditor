@@ -360,3 +360,15 @@ Monsters一覧から素材を開いた場合、image modeは編集中個体のme
 - ユーザー確認なしの `status: approved` 確定
 
 このため現在の運用は引き続き**半自動**であり、生成・格納・manifest登録まではAI側、最終編集・採否判断はユーザー側とする。
+
+## Review queue
+
+40体のgenerated素材は `editor.html` のReview queueで順送り確認する。レビュー判定はmanifest statusとは分離し、ブラウザlocalStorage `dq1editor-monster-review-v1` に保存する。
+
+判定は以下の3種。
+
+- `candidate`: 現状を採用候補とする
+- `needs-edit`: image modeで修正してから再確認する
+- `hold`: 判断保留
+
+`review JSON` は `dq1editor-monster-review` version 1として40体分の判定を出力する。この段階では `approved` へ自動変更しない。candidateをimage modeで確認・必要なら修正し、approved PNGとmanifest更新案を書き出した後に採用する。

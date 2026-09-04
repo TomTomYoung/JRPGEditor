@@ -336,6 +336,11 @@
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
         <div id="monsterRepoAssetList" aria-label="リポジトリ内モンスター素材一覧"></div>
+        <div class="row" style="margin-top:8px"><span class="pill">Review queue</span><button id="monsterReviewPrev" type="button">← 前</button><span id="monsterReviewProgress" class="mono small">0 / 0</span><button id="monsterReviewNext" type="button">次 →</button></div>
+        <div class="row" style="margin-top:6px"><button id="monsterReviewCandidate" type="button">candidate</button><button id="monsterReviewNeedsEdit" type="button">要修正</button><button id="monsterReviewHold" type="button">保留</button><button id="monsterReviewClear" type="button">判定解除</button></div>
+        <div class="row" style="margin-top:6px"><input id="monsterReviewNote" type="text" placeholder="レビュー注記（任意）" style="flex:1 1 180px;min-width:0" /><button id="monsterReviewExport" type="button">review JSON</button></div>
+        <div id="monsterReviewCurrent" class="muted small" style="margin-top:6px">レビュー対象未読込</div>
+        <div id="monsterReviewSummary" class="muted small" style="margin-top:3px">candidate 0 / 要修正 0 / 保留 0 / 未判定 0</div>
         <div class="hr"></div>
         <div class="row"><span class="pill">ドット化</span></div>
         <div class="row" style="margin-top:6px">
@@ -4479,6 +4484,138 @@
         // assets/monsters/manifest.json only when served through HTTP(S).
         const MONSTER_MANIFEST_URL = "./assets/monsters/manifest.json";
         const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false };
+        const MONSTER_REVIEW_STORAGE_KEY = "dq1editor-monster-review-v1";
+        const monsterReviewState = { decisions: {}, currentId: null };
+
+        function loadMonsterReviewState() {
+          try {
+            const raw = localStorage.getItem(MONSTER_REVIEW_STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.version === 1 && parsed.decisions && typeof parsed.decisions === "object") {
+              monsterReviewState.decisions = parsed.decisions;
+              monsterReviewState.currentId = typeof parsed.currentId === "string" ? parsed.currentId : null;
+            }
+          } catch (error) {
+            console.warn("monster review state load failed", error);
+          }
+        }
+
+        function saveMonsterReviewState() {
+          try {
+            localStorage.setItem(MONSTER_REVIEW_STORAGE_KEY, JSON.stringify({
+              version: 1,
+              currentId: monsterReviewState.currentId,
+              decisions: monsterReviewState.decisions,
+            }));
+          } catch (error) {
+            console.warn("monster review state save failed", error);
+          }
+        }
+
+        function monsterReviewItems() {
+          return monsterRepoState.items.filter(item => item && item.status === "generated");
+        }
+
+        function monsterReviewCurrentItem() {
+          const items = monsterReviewItems();
+          if (!items.length) return null;
+          let item = items.find(candidate => candidate.id === monsterReviewState.currentId);
+          if (!item) {
+            item = items[0];
+            monsterReviewState.currentId = item.id;
+          }
+          return item;
+        }
+
+        function monsterReviewCounts() {
+          const counts = { candidate: 0, "needs-edit": 0, hold: 0, unreviewed: 0 };
+          for (const item of monsterReviewItems()) {
+            const decision = monsterReviewState.decisions[item.id]?.decision;
+            if (decision === "candidate" || decision === "needs-edit" || decision === "hold") counts[decision]++;
+            else counts.unreviewed++;
+          }
+          return counts;
+        }
+
+        function updateMonsterReviewUi() {
+          const items = monsterReviewItems();
+          const item = monsterReviewCurrentItem();
+          const progress = document.getElementById("monsterReviewProgress");
+          const current = document.getElementById("monsterReviewCurrent");
+          const summary = document.getElementById("monsterReviewSummary");
+          const note = document.getElementById("monsterReviewNote");
+          const index = item ? items.findIndex(candidate => candidate.id === item.id) : -1;
+          if (progress) progress.textContent = item ? `${index + 1} / ${items.length}` : `0 / ${items.length}`;
+          const review = item ? monsterReviewState.decisions[item.id] : null;
+          if (current) current.textContent = item ? `${item.name || item.id} [${item.id}] — ${review?.decision || "未判定"}` : "レビュー対象なし";
+          if (note) note.value = review?.note || "";
+          const counts = monsterReviewCounts();
+          if (summary) summary.textContent = `candidate ${counts.candidate} / 要修正 ${counts["needs-edit"]} / 保留 ${counts.hold} / 未判定 ${counts.unreviewed}`;
+          for (const id of ["monsterReviewPrev", "monsterReviewNext", "monsterReviewCandidate", "monsterReviewNeedsEdit", "monsterReviewHold", "monsterReviewClear", "monsterReviewExport"]) {
+            const control = document.getElementById(id);
+            if (control) control.disabled = !items.length;
+          }
+        }
+
+        async function openMonsterReviewOffset(offset) {
+          const items = monsterReviewItems();
+          if (!items.length) return;
+          const current = monsterReviewCurrentItem();
+          let index = Math.max(0, items.findIndex(item => current && item.id === current.id));
+          index = (index + offset + items.length) % items.length;
+          monsterReviewState.currentId = items[index].id;
+          saveMonsterReviewState();
+          updateMonsterReviewUi();
+          try {
+            await loadMonsterRepoAsset(items[index]);
+          } catch (error) {
+            setMonsterRepoStatus(error?.message || String(error), "error");
+          }
+        }
+
+        function setMonsterReviewDecision(decision) {
+          const item = monsterReviewCurrentItem();
+          if (!item) return;
+          const note = document.getElementById("monsterReviewNote")?.value.trim() || "";
+          if (!decision) delete monsterReviewState.decisions[item.id];
+          else monsterReviewState.decisions[item.id] = {
+            decision,
+            note,
+            updated_at: new Date().toISOString(),
+          };
+          saveMonsterReviewState();
+          updateMonsterReviewUi();
+        }
+
+        function exportMonsterReviewPlan() {
+          const payload = {
+            format: "dq1editor-monster-review",
+            version: 1,
+            exported_at: new Date().toISOString(),
+            manifest_generated_at: monsterRepoState.manifest?.generated_at || null,
+            decisions: monsterReviewItems().map(item => ({
+              id: item.id,
+              name: item.name || item.id,
+              batch: item.batch || null,
+              family: item.family || null,
+              decision: monsterReviewState.decisions[item.id]?.decision || "unreviewed",
+              note: monsterReviewState.decisions[item.id]?.note || "",
+            })),
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = "dq1editor-monster-review.json";
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          URL.revokeObjectURL(url);
+          imageStatus("monster review JSONを書き出しました。");
+        }
+
+        loadMonsterReviewState();
 
         function monsterRepoPath(item) {
           const raw = String(item?.approved_path || item?.path || "").replace(/^\.?\//, "");
@@ -4563,6 +4700,7 @@
             container.appendChild(button);
           }
           if (monsterRepoState.loaded) setMonsterRepoStatus(`${items.length} / ${monsterRepoState.items.length} 体を表示`, "ok");
+          updateMonsterReviewUi();
         }
 
         async function loadMonsterRepoManifest() {
@@ -4592,6 +4730,13 @@
           document.getElementById(id)?.addEventListener(id === "monsterRepoSearch" ? "input" : "change", renderMonsterRepoAssets);
         }
         document.getElementById("monsterRepoReload")?.addEventListener("click", loadMonsterRepoManifest);
+        document.getElementById("monsterReviewPrev")?.addEventListener("click", () => openMonsterReviewOffset(-1));
+        document.getElementById("monsterReviewNext")?.addEventListener("click", () => openMonsterReviewOffset(1));
+        document.getElementById("monsterReviewCandidate")?.addEventListener("click", () => setMonsterReviewDecision("candidate"));
+        document.getElementById("monsterReviewNeedsEdit")?.addEventListener("click", () => setMonsterReviewDecision("needs-edit"));
+        document.getElementById("monsterReviewHold")?.addEventListener("click", () => setMonsterReviewDecision("hold"));
+        document.getElementById("monsterReviewClear")?.addEventListener("click", () => setMonsterReviewDecision(null));
+        document.getElementById("monsterReviewExport")?.addEventListener("click", exportMonsterReviewPlan);
         loadMonsterRepoManifest();
 
       </script>
