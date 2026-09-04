@@ -37,23 +37,100 @@ revisions/rNNN/<id>.png
 
 `path` と `approved_path` を同一用途にしない。
 
-## 3. 将来の差し替え
+## 3. editor.html での確認
+
+Monsters browserには素材版の切替を設けている。
+
+```text
+現在採用版
+  → approved_pathを表示・読込
+  → current/approved · rNNN と表示
+
+作業版 generated
+  → pathを表示・読込
+  → working/generated と表示
+```
+
+カードにはfamily / manifest status / source種別 / current revisionを表示する。
+
+画像編集へ読み込んだ後も `monsterAsset` metadataに以下を保持する。
+
+```text
+approved_revision
+approved_revision_path
+source_kind = approved | working
+```
+
+Review queueはmanifest `status` とは独立して全monsterを対象にできる。したがって、すでにapprovedの個体でもworking版を再レビューできる。
+
+## 4. 差し替えCLI
+
+実装:
+
+```text
+src/monster-revision.mjs
+scripts/monster-revision.mjs
+```
+
+### 読み取り専用plan
+
+```bash
+node scripts/monster-revision.mjs plan moss_blob
+```
+
+確認するもの:
+
+- working/generated path
+- current approved path
+- current revision
+- next revision
+- working PNGとapproved PNGのSHA-256
+- 実際に画像が変わっているか
+
+`plan` はファイルを書き換えない。
+
+### ユーザー採用後の実更新
+
+```bash
+node scripts/monster-revision.mjs approve moss_blob --user-approved --note "pixel cleanup"
+```
+
+`approve` は `--user-approved` が無い限り拒否する。
+
+また以下も拒否する。
+
+- working PNGとcurrent approved PNGが同一
+- next revision pathが既に存在
+- current approvedとcurrent revision archiveのbytesが不一致
+- manifest revision metadataが不正
+- revisionを2段以上飛ばす更新
+
+成功時:
+
+1. working PNGを新しい `revisions/rNNN/<id>.png` へ保存
+2. `approved/<id>.png` を同じ新版へ更新
+3. manifestの `approved_revision` / `approved_revision_path` を1段進める
+4. `assets/monsters/approvals/` に個体別approval recordを追加
+
+旧revisionは変更しない。
+
+## 5. 将来の差し替え
 
 例: `moss_blob` を描き直す場合。
 
 1. `generated/batch-001/moss_blob.png` を修正または再生成
 2. PNG integrityを検証
-3. image mode / Review queueで確認
-4. ユーザーが新しい版を採用すると判断
-5. 現在の `approved/moss_blob.png` は既存revisionに残したままにする
-6. 新版を `revisions/r002/moss_blob.png` へ保存
-7. `approved/moss_blob.png` を新版へ更新
-8. manifestを `approved_revision: 2` / `approved_revision_path: .../r002/...` へ更新
-9. approval recordを追加
+3. `editor.html` の `作業版 generated` で表示
+4. Review queueで確認
+5. `node scripts/monster-revision.mjs plan moss_blob` で差分・次revisionを確認
+6. ユーザーが新しい版を採用すると判断
+7. `approve ... --user-approved` を実行
+8. Node tests / `git diff --check` を通す
+9. commit
 
 未採用の試作で `approved/` を上書きしない。
 
-## 4. 一部だけ変更する場合
+## 6. 一部だけ変更する場合
 
 revision番号は個体単位で進めてよい。
 
@@ -64,7 +141,7 @@ revision番号は個体単位で進めてよい。
 
 全40体を毎回まとめて更新する必要はない。
 
-## 5. 派生版
+## 7. 派生版
 
 別個体として同時使用したい場合は元IDを上書きせず、新IDを作る。
 
@@ -75,13 +152,38 @@ moss_blob_elder
 
 単なる置換なら元IDを維持してrevisionを進める。
 
-## 6. ロールバック
+## 8. ロールバック
 
 過去版へ戻す場合は `revisions/rNNN/<id>.png` を参照できる。
 
 ロールバックも新しい採用判断として記録する。過去revisionファイルそのものを削除・改変しない。
 
-## 7. 初回採用
+## 9. テスト
+
+revision処理:
+
+```bash
+node --test test/monster-revision.test.mjs
+```
+
+browser source/revision UX:
+
+```bash
+node --test test/monster-browser-source.test.mjs
+node --test test/monster-review.test.mjs
+```
+
+全体:
+
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
+```
+
+GitHub Actions `Node tests` でもpush/PRごとに実行する。
+
+## 10. 初回採用
 
 2026-09-04:
 
