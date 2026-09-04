@@ -56,26 +56,28 @@ Review queue実装済み
   ↓
 40体一次レビュー完了
   ↓
-needs-edit 5体 + hold 1体   ← 現在ここ
+needs-edit 5体を再生成/修正済み
   ↓
-再生成/修正
+5体再レビュー通過済み
   ↓
-再レビュー
+39 candidate + 1 hold   ← 現在ここ
+  ↓
+ユーザー確認/必要ならminor cleanup
   ↓
 ユーザー採用
   ↓
 approved/
 ```
 
-一次レビュー結果:
+現在のレビュー結果:
 
 - total: 40
-- candidate: 34
-- needs-edit: 5
+- candidate: 39
+- needs-edit: 0
 - hold: 1
 - unreviewed: 0
 
-needs-edit:
+2026-09-04に再生成してcandidate化した5体:
 
 - `rust_squire`
 - `bone_crow`
@@ -99,17 +101,15 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
-## 2. runtime基準
+## 2. runtime / asset基準
 
-モンスター一次レビュー終了時に確認したruntime基準commit:
+unified editorの主要runtime実装基準:
 
 ```text
 56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
 ```
 
-このcommit以降にdoc-only commitが追加されていても、runtime基準としては上記を参照してよい。
-
-unified editorの主要実装基準:
+unified editor主要PR:
 
 - PR #29: image mode
 - PR #30: asset browser / palette / selection / layer transfer
@@ -122,6 +122,14 @@ PR #33 merge:
 ```text
 d01dd975e8e8f113a619d6d3d95d42282859ff1a
 ```
+
+monster再生成5体のasset差し替えcommit:
+
+```text
+84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
+```
+
+この後にreview/test/doc commitが追加されている。
 
 ## 3. 作業開始前の読書順
 
@@ -156,45 +164,73 @@ d01dd975e8e8f113a619d6d3d95d42282859ff1a
 
 ユーザーが単に「つづけて」「続き」と言った場合、**直前の作業トラックを継続する**。
 
-この文書作成時点の直前作業はmonster asset pipelineなので、明示的な別指示がなければ次は:
+この文書更新時点の直前作業はmonster asset pipeline。
 
-1. needs-edit 5体を修正/再生成
-2. 48×48規格へ整形
-3. 元の `generated/<batch>/<id>.png` を置換
-4. manifest/rosterのID・path・sizeを維持
-5. PNG実デコード検証
-6. 5体を再レビュー
-7. review JSONとreview docを更新
-8. candidate化できた個体だけcandidateへ移す
+needs-editは0になったため、次は:
 
-`eclipse_titan` は勝手に修正・approved化しない。hold理由は「他39体より機械/SF寄りで、ゲーム全体の美術方向確認が必要」。
+1. candidate 39体をユーザー確認可能な形にまとめる
+2. ユーザー指示があれば特定個体だけminor pixel cleanup
+3. `eclipse_titan` の美術方向をユーザーへ確認
+4. ユーザーが明示採用した個体だけ `approved/` へ配置
+5. manifestを正式更新
 
-一方、ユーザーが「Codex」「unified」「import」「map editor」等を明示したら Track A に戻り、`doc/codex-image-mode-instructions.md` の NEXT TASKを実施する。
+`eclipse_titan` は勝手に修正・candidate化・approved化しない。hold理由は「他39体より機械/SF寄りで、ゲーム全体の美術方向確認が必要」。
 
-## 5. monster修正時の品質基準
+ユーザーが「Codex」「unified」「import」「map editor」等を明示したら Track A に戻り、P0 gameplay unified import applyを実施する。
 
-needs-edit 5体の修正目標:
+## 5. 今回再生成した5体の修正内容
 
-- `rust_squire`: 兜・腕・武器を強め、瓶/柱に見える胴体を鎧へ寄せる
-- `bone_crow`: 嘴・鳥胴・翼面積を強め、人型脚を弱める
-- `grave_hound`: 鼻先・前脚・背中・尾で犬型シルエットを明確化
-- `mask_raider`: 仮面以外に武器・姿勢・raid感を追加し `dusk_bandit` と差別化
-- `thorn_wyrm`: 植物の塊ではなく、頭→長い胴→尾のwyrm構造を明確化
+### `rust_squire`
 
-共通:
+- 兜
+- 盾
+- 腕
+- 剣
+- 両脚
+- 錆色/金属色の鎧構造
 
-- 単体
-- 透明背景
-- 48×48を基本
-- 正面〜やや斜め正面
-- 小さくして読めるシルエット
-- 少色化しやすい
-- 他個体と輪郭が重複しすぎない
-- 既存DQ固有モンスターを複製しない
+を分離し、瓶/柱状の見え方を解消。
+
+### `bone_crow`
+
+- 大翼
+- 長い嘴
+- compactな鳥胴
+- 尾羽
+
+を主役にし、人型腰脚を除去。
+
+### `grave_hound`
+
+- 長い鼻先
+- 四脚
+- 水平な背中
+- 上向きの尾
+
+を明確化。
+
+### `mask_raider`
+
+- 斜めの長柄武器
+- 広い踏み込み
+- 肩装備
+- 副武器
+
+を追加し `dusk_bandit` と差別化。
+
+### `thorn_wyrm`
+
+```text
+頭 → S字状の長胴 → 尾
+```
+
+を一続きの脚なしシルエットとして明確化。
+
+5体とも48×48透明PNG、元ID/path/batch維持。
 
 ## 6. PNG integrityの重要事項
 
-一次レビュー用contact sheet作成時、`ash_monk.png` が:
+過去に `ash_monk.png` が:
 
 - PNG signature正常
 - IHDR寸法正常
@@ -202,11 +238,17 @@ needs-edit 5体の修正目標:
 
 という状態だった。
 
-`ash_monk` は有効な48×48 PNGへ差し替え済み。
-
 そのため `test/monster-assets.test.mjs` はPNG signature/寸法だけでなく、IDATのzlib展開まで検査する。
 
-今後、generated PNGを追加・置換した場合は必ずこのテストを通す。
+今回再生成した5体はローカルで:
+
+- signature
+- 48×48 IHDR
+- IDAT inflate
+- Pillow full decode
+- RGBA transparency
+
+を確認済み。
 
 ## 7. monster statusの意味
 
@@ -216,11 +258,11 @@ needs-edit 5体の修正目標:
 
 ### review `candidate`
 
-一次レビュー通過。**manifestのapprovedとは別概念**。
+レビュー通過。**manifestのapprovedとは別概念**。
 
 ### review `needs-edit`
 
-修正して再レビューする。
+修正して再レビューする。現在0体。
 
 ### review `hold`
 
@@ -281,7 +323,7 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster作業時に特に確認:
+monster:
 
 ```bash
 node --test \
@@ -292,9 +334,15 @@ node --test \
   test/monster-review-data.test.mjs
 ```
 
-一次レビュー後の最終確認では全Node test 34件がpassした。
+`test/monster-review-data.test.mjs` の期待値は現在:
 
-実ブラウザE2Eは限定的なので、UI変更時は静的テストpassだけで完全保証とはみなさない。
+```text
+candidate 39 / needs-edit 0 / hold 1
+```
+
+今回の5 PNG自体のintegrity検証はpass。
+
+このセッションではリポジトリ全体のローカルcheckoutをしていないため、全Node testは未実行。GitHub Actions workflowも現在見つからない。
 
 ## 11. 作業上の禁止事項
 
@@ -320,7 +368,7 @@ node --test \
 - `doc/progress.md`
 - `doc/monster-asset-pipeline.md`
 - `doc/monster-roster.md`（status/構成に変化がある場合）
-- `doc/monster-review-2026-09-04.md` または新しい日付のreview doc
+- review doc / review JSON
 
 ### unified editor作業
 
@@ -332,17 +380,14 @@ node --test \
 - `doc/unified-editor-design.md`
 - `doc/codex-image-mode-instructions.md`
 
-## 13. 引継ぎ時の完了報告テンプレート
+## 13. 今回の完了報告
 
-最低限、次を残す。
-
-1. どのtrackを作業したか
-2. 実装/生成した内容
-3. 変更ファイル
-4. runtimeに影響するcommit
-5. test結果
-6. browser確認の有無
-7. 既知の制限
-8. 次の一手
-
-この情報が `doc/HANDOFF.md` と `doc/progress.md` に一致していれば、別セッションでも作業を再開できる状態とみなす。
+1. Track Bを継続
+2. needs-edit 5体を再生成し48×48 PNGへ差し替え
+3. 5体を再レビューし全てcandidate化
+4. `eclipse_titan` はhold維持
+5. manifest/rosterのID/path/statusは変更なし
+6. asset差し替えcommit: `84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1`
+7. 5 PNGのsignature/size/IDAT decode/Pillow decode確認済み
+8. 全Node testは未実行
+9. 次の一手はcandidate 39体のユーザー確認、またはTrack A P0へ戻ること
