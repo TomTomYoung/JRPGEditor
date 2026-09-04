@@ -4490,7 +4490,7 @@
         // Repository monster asset browser. Keeps local folder assets separate and reads
         // assets/monsters/manifest.json only when served through HTTP(S).
         const MONSTER_MANIFEST_URL = "./assets/monsters/manifest.json";
-        const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false, diffLoading: false, diffById: new Map() };
+        const monsterRepoState = { items: [], manifest: null, loaded: false, loading: false, diffLoading: false, diffById: new Map(), workingFingerprintById: new Map() };
         const MONSTER_REVIEW_STORAGE_KEY = "dq1editor-monster-review-v1";
         const monsterReviewState = { decisions: {}, currentId: null };
 
@@ -4499,7 +4499,7 @@
             const raw = localStorage.getItem(MONSTER_REVIEW_STORAGE_KEY);
             if (!raw) return;
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.version === 1 && parsed.decisions && typeof parsed.decisions === "object") {
+            if (parsed && (parsed.version === 1 || parsed.version === 2) && parsed.decisions && typeof parsed.decisions === "object") {
               monsterReviewState.decisions = parsed.decisions;
               monsterReviewState.currentId = typeof parsed.currentId === "string" ? parsed.currentId : null;
             }
@@ -4511,13 +4511,37 @@
         function saveMonsterReviewState() {
           try {
             localStorage.setItem(MONSTER_REVIEW_STORAGE_KEY, JSON.stringify({
-              version: 1,
+              version: 2,
               currentId: monsterReviewState.currentId,
               decisions: monsterReviewState.decisions,
             }));
           } catch (error) {
             console.warn("monster review state save failed", error);
           }
+        }
+
+        function monsterWorkingFingerprint(itemOrId) {
+          const id = typeof itemOrId === "string" ? itemOrId : itemOrId?.id;
+          return id ? (monsterRepoState.workingFingerprintById.get(id) || null) : null;
+        }
+
+        function monsterReviewRecordState(item) {
+          const record = item?.id ? monsterReviewState.decisions[item.id] : null;
+          if (!record) return { active: null, stale: null, fingerprint: monsterWorkingFingerprint(item) };
+          const fingerprint = monsterWorkingFingerprint(item);
+          if (!fingerprint || !record.working_fingerprint || record.working_fingerprint === fingerprint) {
+            return { active: record, stale: null, fingerprint };
+          }
+          return { active: null, stale: record, fingerprint };
+        }
+
+        function backfillMonsterReviewFingerprint(item) {
+          const record = item?.id ? monsterReviewState.decisions[item.id] : null;
+          const fingerprint = monsterWorkingFingerprint(item);
+          if (!record || record.working_fingerprint || !fingerprint) return false;
+          record.working_fingerprint = fingerprint;
+          record.fingerprint_backfilled_at = new Date().toISOString();
+          return true;
         }
 
         function monsterReviewItems() {
@@ -4538,7 +4562,7 @@
         function monsterReviewCounts() {
           const counts = { candidate: 0, "needs-edit": 0, hold: 0, unreviewed: 0 };
           for (const item of monsterReviewItems()) {
-            const decision = monsterReviewState.decisions[item.id]?.decision;
+            const decision = monsterReviewRecordState(item).active?.decision;
             if (decision === "candidate" || decision === "needs-edit" || decision === "hold") counts[decision]++;
             else counts.unreviewed++;
           }
@@ -4554,8 +4578,10 @@
           const note = document.getElementById("monsterReviewNote");
           const index = item ? items.findIndex(candidate => candidate.id === item.id) : -1;
           if (progress) progress.textContent = item ? `${index + 1} / ${items.length}` : `0 / ${items.length}`;
-          const review = item ? monsterReviewState.decisions[item.id] : null;
-          if (current) current.textContent = item ? `${item.name || item.id} [${item.id}] — ${review?.decision || "未判定"}` : "レビュー対象なし";
+          const reviewState = item ? monsterReviewRecordState(item) : { active: null, stale: null, fingerprint: null };
+          const review = reviewState.active;
+          const staleSuffix = reviewState.stale ? ` — 旧判定 ${reviewState.stale.decision || "?"}（working画像変更で無効）` : "";
+          if (current) current.textContent = item ? `${item.name || item.id} [${item.id}] — ${review?.decision || "未判定"}${staleSuffix}` : "レビュー対象なし";
           if (note) note.value = review?.note || "";
           const counts = monsterReviewCounts();
           if (summary) summary.textContent = `candidate ${counts.candidate} / 要修正 ${counts["needs-edit"]} / 保留 ${counts.hold} / 未判定 ${counts.unreviewed}`;
@@ -4589,7 +4615,7 @@
           let target = null;
           for (let step = 1; step <= items.length; step++) {
             const item = items[(start + step) % items.length];
-            const decision = monsterReviewState.decisions[item.id]?.decision;
+            const decision = monsterReviewRecordState(item).active?.decision;
             if (decision !== "candidate" && decision !== "needs-edit" && decision !== "hold") {
               target = item;
               break;
@@ -4642,7 +4668,7 @@
         async function importMonsterReviewPlan(file) {
           if (!file) return;
           const payload = JSON.parse(await file.text());
-          if (!payload || payload.format !== "dq1editor-monster-review" || payload.version !== 1 || !Array.isArray(payload.decisions)) {
+          if (!payload || payload.format !== "dq1editor-monster-review" || (payload.version !== 1 && payload.version !== 2) || !Array.isArray(payload.decisions)) {
             throw new Error("review JSON形式が不正です");
           }
           const allowedIds = new Set(monsterReviewItems().map(item => item.id));
@@ -4653,7 +4679,8 @@
             nextDecisions[row.id] = {
               decision: row.decision,
               note: typeof row.note === "string" ? row.note : "",
-              updated_at: new Date().toISOString(),
+              working_fingerprint: typeof row.working_fingerprint === "string" && row.working_fingerprint ? row.working_fingerprint : monsterWorkingFingerprint(row.id),
+              updated_at: typeof row.updated_at === "string" ? row.updated_at : new Date().toISOString(),
             };
           }
           monsterReviewState.decisions = nextDecisions;
@@ -4668,11 +4695,21 @@
           if (!item) return;
           const note = document.getElementById("monsterReviewNote")?.value.trim() || "";
           if (!decision) delete monsterReviewState.decisions[item.id];
-          else monsterReviewState.decisions[item.id] = {
-            decision,
-            note,
-            updated_at: new Date().toISOString(),
-          };
+          else {
+            const previousState = monsterReviewRecordState(item);
+            const history = Array.isArray(previousState.stale?.history) ? previousState.stale.history.slice() : [];
+            if (previousState.stale) {
+              const { history: ignoredHistory, ...previousRecord } = previousState.stale;
+              history.push({ ...previousRecord, superseded_at: new Date().toISOString() });
+            }
+            monsterReviewState.decisions[item.id] = {
+              decision,
+              note,
+              working_fingerprint: monsterWorkingFingerprint(item),
+              updated_at: new Date().toISOString(),
+              ...(history.length ? { history } : {}),
+            };
+          }
           saveMonsterReviewState();
           updateMonsterReviewUi();
         }
@@ -4680,7 +4717,7 @@
         function exportMonsterReviewPlan() {
           const payload = {
             format: "dq1editor-monster-review",
-            version: 1,
+            version: 2,
             exported_at: new Date().toISOString(),
             manifest_generated_at: monsterRepoState.manifest?.generated_at || null,
             decisions: monsterReviewItems().map(item => ({
@@ -4688,8 +4725,15 @@
               name: item.name || item.id,
               batch: item.batch || null,
               family: item.family || null,
-              decision: monsterReviewState.decisions[item.id]?.decision || "unreviewed",
-              note: monsterReviewState.decisions[item.id]?.note || "",
+              decision: monsterReviewRecordState(item).active?.decision || "unreviewed",
+              note: monsterReviewRecordState(item).active?.note || "",
+              working_fingerprint: monsterWorkingFingerprint(item),
+              stale_previous: monsterReviewRecordState(item).stale ? {
+                decision: monsterReviewRecordState(item).stale.decision || null,
+                note: monsterReviewRecordState(item).stale.note || "",
+                working_fingerprint: monsterReviewRecordState(item).stale.working_fingerprint || null,
+                updated_at: monsterReviewRecordState(item).stale.updated_at || null,
+              } : null,
             })),
           };
           const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
@@ -4751,6 +4795,16 @@
           return true;
         }
 
+        async function monsterRepoFingerprintBytes(bytes) {
+          if (globalThis.crypto?.subtle) {
+            const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+            return `sha256:${Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("")}`;
+          }
+          let hash = 0x811c9dc5;
+          for (const value of bytes) { hash ^= value; hash = Math.imul(hash, 0x01000193) >>> 0; }
+          return `fnv1a32:${bytes.byteLength}:${hash.toString(16).padStart(8, "0")}`;
+        }
+
         async function compareMonsterRepoSources(item) {
           const workingUrl = monsterRepoPath(item, "working");
           const approvedUrl = monsterRepoPath(item, "approved");
@@ -4765,28 +4819,37 @@
             workingResponse.arrayBuffer(),
             approvedResponse.arrayBuffer(),
           ]);
-          return monsterRepoBytesEqual(new Uint8Array(workingBuffer), new Uint8Array(approvedBuffer)) ? "same" : "changed";
+          const workingBytes = new Uint8Array(workingBuffer);
+          monsterRepoState.workingFingerprintById.set(item.id, await monsterRepoFingerprintBytes(workingBytes));
+          return monsterRepoBytesEqual(workingBytes, new Uint8Array(approvedBuffer)) ? "same" : "changed";
         }
 
         async function refreshMonsterRepoDiffState() {
           if (monsterRepoState.diffLoading) return;
           monsterRepoState.diffLoading = true;
           monsterRepoState.diffById.clear();
+          monsterRepoState.workingFingerprintById.clear();
           const items = monsterRepoState.items.slice();
           for (const item of items) monsterRepoState.diffById.set(item.id, "checking");
           renderMonsterRepoAssets();
+          let reviewFingerprintMigrated = false;
           try {
             const concurrency = 6;
             for (let i = 0; i < items.length; i += concurrency) {
               await Promise.all(items.slice(i, i + concurrency).map(async item => {
-                try { monsterRepoState.diffById.set(item.id, await compareMonsterRepoSources(item)); }
+                try {
+                  monsterRepoState.diffById.set(item.id, await compareMonsterRepoSources(item));
+                  if (backfillMonsterReviewFingerprint(item)) reviewFingerprintMigrated = true;
+                }
                 catch (error) { console.warn(`monster diff check failed: ${item.id}`, error); monsterRepoState.diffById.set(item.id, "error"); }
               }));
               renderMonsterRepoAssets();
             }
           } finally {
+            if (reviewFingerprintMigrated) saveMonsterReviewState();
             monsterRepoState.diffLoading = false;
             renderMonsterRepoAssets();
+            updateMonsterReviewUi();
           }
         }
 
