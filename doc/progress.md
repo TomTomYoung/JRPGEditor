@@ -14,14 +14,6 @@
 
 直前の実作業は Track B。
 
-runtime確認基準:
-
-```text
-56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
-```
-
-この後のdoc-only commitはruntime挙動を変更しない。
-
 ---
 
 ## 1. Track A — unified editor
@@ -60,63 +52,9 @@ target別 application plan
 actual state apply   ← 未完成
 ```
 
-### 1.2 実装済み
+### 1.2 次の実装
 
-#### `src/unified-map.mjs`
-
-- validate / assert
-- parse / serialize
-- legacy gameplay migration
-- legacy visual migration
-- legacy merge
-
-#### `src/unified-map-adapters.mjs`
-
-- gameplay editor state → unified v2
-- visual editor state → unified v2
-- combine
-- baked PNG
-- raster/grid/text layer
-- opacity / blend / affine / filters
-- text metadata
-
-#### preview
-
-- `unified-preview.html`
-- `src/unified-preview.mjs`
-- `src/unified-preview-model.mjs`
-- read-only
-
-#### browser boundary
-
-- unified JSON download
-- one-shot localStorage handoff
-- popup/storage error handling
-
-#### import inspection
-
-- source format/version判定
-- migration preview
-- information loss / defaults / validation error表示
-- gameplay/visual target別plan
-- size mismatch拒否
-- cross-domain legacy import拒否
-
-### 1.3 未完成
-
-#### P0: gameplay unified import apply
-
-```text
-JSON
- ↓
-parse/migrate/validate
- ↓
-application plan
- ↓
-explicit apply
- ↓
-index.html gameplay state
-```
+P0: gameplay unified import apply
 
 条件:
 
@@ -126,36 +64,11 @@ index.html gameplay state
 - schema再validation
 - UI/state再同期
 
-#### P1: visual unified import apply
+その後:
 
-必要:
-
-- PNG decode
-- baked restore
-- raster/grid/text runtime layer reconstruction
-- layer order
-- opacity/blend
-- affine
-- filters
-- text metadata
-- ID collision/remap
-- current layer fallback
-- async failure時にpartial stateを残さない
-
-#### P2: visual map/cell JSON v2
-
-現行 `editor.html` legacy map/cell JSON v1はflattened PNGでlossy。
-
-必要:
-
-- editor専用visual DTO
-- non-destructive map round-trip
-- non-destructive cell round-trip
-- v1 backward compatibility
-
-#### P3: UI統合
-
-上記が安定してから行う。
+- P1 visual unified import apply
+- P2 visual map/cell JSON v2 non-destructive round-trip
+- P3 UI統合
 
 全面HTML統合やframework migrationは優先しない。
 
@@ -166,14 +79,6 @@ index.html gameplay state
 ### 2.1 生成
 
 40体production rosterを5 batch × 8体で作成済み。
-
-- batch-001: 8 generated
-- batch-002: 8 generated
-- batch-003: 8 generated
-- batch-004: 8 generated
-- batch-005: 8 generated
-
-合計:
 
 ```text
 40 / 40 generated
@@ -210,22 +115,43 @@ index.html gameplay state
 - 判定解除
 - note
 - localStorage保存
-- review JSON export
-- review JSON import
+- review JSON export/import
 - repository card直接クリック時のreview target同期
 
 review decisionはmanifest `approved` と別。
 
-### 2.4 40体一次レビュー
+### 2.4 レビュー現在地
 
-完了。
+初回レビューでは:
 
-結果:
+```text
+candidate   34
+needs-edit   5
+hold         1
+```
+
+needs-editだった5体:
+
+- `rust_squire`
+- `bone_crow`
+- `grave_hound`
+- `mask_raider`
+- `thorn_wyrm`
+
+を2026-09-04に再生成し、48×48 PNGへ差し替えた。
+
+asset commit:
+
+```text
+84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
+```
+
+再レビュー後:
 
 ```text
 total       40
-candidate   34
-needs-edit   5
+candidate   39
+needs-edit   0
 hold         1
 unreviewed   0
 ```
@@ -242,57 +168,48 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
-needs-edit:
+### 2.5 再生成5体の要点
 
-1. `rust_squire`
-   - 鎧/従者より瓶・柱に見える
-2. `bone_crow`
-   - 鳥より翼付き人型骸骨に見える
-3. `grave_hound`
-   - 犬型の胴体/脚/尾が弱い
-4. `mask_raider`
-   - 仮面以外のraider情報が弱く `dusk_bandit` と近い
-5. `thorn_wyrm`
-   - wyrmより植物/甲殻の塊に見える
+- `rust_squire`: 兜・盾・腕・剣・脚を分離し鎧兵化
+- `bone_crow`: 大翼・嘴・鳥胴・尾羽を主役にし人型脚を除去
+- `grave_hound`: 長い鼻先・四脚・背中・尾で四足hound化
+- `mask_raider`: 長柄武器・踏み込み・肩装備・副武器でraid postureを追加
+- `thorn_wyrm`: 頭→S字長胴→尾の脚なしwyrm構造へ変更
 
-hold:
+5体とも:
 
-- `eclipse_titan`
-  - boss可読性はあるが他39体より機械/SF寄り
-  - 全体美術方向確認までhold維持
+- 48×48
+- RGBA透明PNG
+- 元ID/path/batch維持
+- manifest/roster status変更なし
 
-### 2.5 `ash_monk` PNG破損対応
+### 2.6 PNG integrity
 
-一次レビュー用contact sheet作成時に `ash_monk.png` の破損を発見。
+過去に `ash_monk.png` のIDAT破損を検出したため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
 
-症状:
+今回再生成した5体はローカルで:
 
-- PNG signature正常
-- IHDR width/height正常
-- IDAT zlib streamが破損
+- PNG signature
+- IHDR 48×48
+- IDAT inflate
+- Pillow full decode
+- RGBA transparency
 
-対応:
+を確認済み。
 
-- 48×48の有効PNGへ差替え
-- `test/monster-assets.test.mjs` を強化
-- IDAT concat + zlib inflateまで検証
+### 2.7 monster次作業
 
-今後PNG追加/置換時はsignature/sizeだけで正常判定しない。
+直近のTrack Bを続けるなら:
 
-### 2.6 monster次作業
+1. candidate 39体をユーザー確認用にまとめる
+2. 指定個体のみminor pixel cleanup
+3. `eclipse_titan` の美術方向をユーザー確認
+4. ユーザー明示採用個体のみ `approved/` へ配置
+5. manifest正式更新
 
-直近の作業を継続するなら:
+`eclipse_titan` はhold維持。
 
-1. needs-edit 5体を再生成/修正
-2. 既存ID/path/batchを維持
-3. 48×48へ整形
-4. PNG integrity test
-5. 5体再レビュー
-6. review JSON更新
-7. review doc更新
-8. 通過個体をcandidateへ移す
-9. `eclipse_titan` はholdのまま
-10. ユーザー明示採用までmanifest `approved` にしない
+ユーザー採用前にmanifest `approved` にしない。
 
 ---
 
@@ -363,7 +280,7 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster関連:
+monster:
 
 ```bash
 node --test \
@@ -374,24 +291,17 @@ node --test \
   test/monster-review-data.test.mjs
 ```
 
-40体一次レビュー後の最終確認:
+`test/monster-review-data.test.mjs` は現在:
 
-- static check: pass
-- monster tests: pass
-- full Node tests: 34 / 34 pass
-- whitespace check: pass
+```text
+candidate 39 / needs-edit 0 / hold 1
+```
 
-### browser E2E
+を期待する。
 
-限定的。
+今回の5 PNG単体integrity検証はpass。
 
-特に自動保証が弱い:
-
-- D&D / folder chooser
-- 長いpixel edit sequence
-- affine/filter/bake UI
-- popup/storageを含む実ブラウザ動作
-- 将来のunified actual apply
+このセッションではリポジトリ全体をローカルcheckoutしていないため、full Node testは未実行。`.github/workflows` も見つからず、Actionsによる自動検証は確認できていない。
 
 ---
 
@@ -416,6 +326,6 @@ node --test \
 monster asset pipeline
 ```
 
-したがって次はneeds-edit 5体修正→再レビュー。
+needs-editは解消済みなので、次はcandidate 39体のユーザー確認/採用準備。
 
-ユーザーがunified/import/Codex/map editorを明示した場合のみ Track A のP0 gameplay applyへ戻る。
+ユーザーがunified/import/Codex/map editorを明示した場合は Track A のP0 gameplay applyへ戻る。
