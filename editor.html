@@ -338,7 +338,7 @@
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
         <div id="monsterRepoAssetList" aria-label="リポジトリ内モンスター素材一覧"></div>
-        <div class="row" style="margin-top:8px"><span class="pill">Review queue</span><button id="monsterReviewPrev" type="button">← 前</button><span id="monsterReviewProgress" class="mono small">0 / 0</span><button id="monsterReviewNext" type="button">次 →</button><button id="monsterReviewNextUnreviewed" type="button">次の未判定</button></div>
+        <div class="row" style="margin-top:8px"><span class="pill">Review queue</span><button id="monsterReviewPrev" type="button">← 前</button><span id="monsterReviewProgress" class="mono small">0 / 0</span><button id="monsterReviewNext" type="button">次 →</button><button id="monsterReviewNextUnreviewed" type="button">次の未判定</button><button id="monsterReviewNextChanged" type="button">次の変更あり</button></div>
         <div class="row" style="margin-top:6px"><button id="monsterReviewCandidate" type="button">candidate</button><button id="monsterReviewNeedsEdit" type="button">要修正</button><button id="monsterReviewHold" type="button">保留</button><button id="monsterReviewClear" type="button">判定解除</button></div>
         <div class="row" style="margin-top:6px"><input id="monsterReviewNote" type="text" placeholder="レビュー注記（任意）" style="flex:1 1 180px;min-width:0" /><button id="monsterReviewExport" type="button">review JSON</button><label class="file-button">review JSON読込<input id="monsterReviewImportFile" type="file" accept="application/json" style="display:none" /></label></div>
         <div id="monsterReviewCurrent" class="muted small" style="margin-top:6px">レビュー対象未読込</div>
@@ -4559,7 +4559,7 @@
           if (note) note.value = review?.note || "";
           const counts = monsterReviewCounts();
           if (summary) summary.textContent = `candidate ${counts.candidate} / 要修正 ${counts["needs-edit"]} / 保留 ${counts.hold} / 未判定 ${counts.unreviewed}`;
-          for (const id of ["monsterReviewPrev", "monsterReviewNext", "monsterReviewNextUnreviewed", "monsterReviewCandidate", "monsterReviewNeedsEdit", "monsterReviewHold", "monsterReviewClear", "monsterReviewExport"]) {
+          for (const id of ["monsterReviewPrev", "monsterReviewNext", "monsterReviewNextUnreviewed", "monsterReviewNextChanged", "monsterReviewCandidate", "monsterReviewNeedsEdit", "monsterReviewHold", "monsterReviewClear", "monsterReviewExport"]) {
             const control = document.getElementById(id);
             if (control) control.disabled = !items.length;
           }
@@ -4604,6 +4604,36 @@
           updateMonsterReviewUi();
           try {
             await loadMonsterRepoAsset(target);
+          } catch (error) {
+            setMonsterRepoStatus(error?.message || String(error), "error");
+          }
+        }
+
+        async function openNextChangedMonster() {
+          const items = monsterReviewItems();
+          if (!items.length) return;
+          const current = monsterReviewCurrentItem();
+          const start = Math.max(0, items.findIndex(item => current && item.id === current.id));
+          let target = null;
+          for (let step = 1; step <= items.length; step++) {
+            const item = items[(start + step) % items.length];
+            if (monsterRepoDiffState(item) === "changed") {
+              target = item;
+              break;
+            }
+          }
+          if (!target) {
+            imageStatus(monsterRepoState.diffLoading ? "working差分を確認中です。" : "変更ありのworking素材はありません。");
+            return;
+          }
+          monsterReviewState.currentId = target.id;
+          const sourceSelect = document.getElementById("monsterRepoSource");
+          if (sourceSelect) sourceSelect.value = "working";
+          saveMonsterReviewState();
+          updateMonsterReviewUi();
+          renderMonsterRepoAssets();
+          try {
+            await loadMonsterRepoAsset(target, { source: "working" });
           } catch (error) {
             setMonsterRepoStatus(error?.message || String(error), "error");
           }
@@ -4885,6 +4915,7 @@
         document.getElementById("monsterReviewPrev")?.addEventListener("click", () => openMonsterReviewOffset(-1));
         document.getElementById("monsterReviewNext")?.addEventListener("click", () => openMonsterReviewOffset(1));
         document.getElementById("monsterReviewNextUnreviewed")?.addEventListener("click", openNextUnreviewedMonster);
+        document.getElementById("monsterReviewNextChanged")?.addEventListener("click", openNextChangedMonster);
         document.getElementById("monsterReviewCandidate")?.addEventListener("click", () => setMonsterReviewDecision("candidate"));
         document.getElementById("monsterReviewNeedsEdit")?.addEventListener("click", () => setMonsterReviewDecision("needs-edit"));
         document.getElementById("monsterReviewHold")?.addEventListener("click", () => setMonsterReviewDecision("hold"));
