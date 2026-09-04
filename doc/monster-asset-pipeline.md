@@ -20,15 +20,16 @@ DQ1Editor image mode / asset browserで扱える、軽量なオリジナルJRPG�
 ```text
 40 / 40 generated
 40 / 40 approved
+0 rejected
 ```
-
-現時点で非採用個体は0。
 
 初回採用revision:
 
 ```text
-r001
+r001 × 40
 ```
+
+現時点でr002以上へ昇格した個体は0。
 
 正本:
 
@@ -49,54 +50,33 @@ assets/monsters/reviews/review-2026-09-04.json
 
 ## 3. assetの3層
 
-### generated
+### generated / working
 
 ```text
 assets/monsters/generated/<batch>/<id>.png
 ```
 
-作業原本。
+作業原本。将来の再生成・pixel cleanup・palette変更・silhouette変更はここで行う。
 
-将来:
-
-- 再生成
-- pixel cleanup
-- palette変更
-- silhouette変更
-
-を行ってよい。
-
-### approved
+### approved / current
 
 ```text
 assets/monsters/approved/<id>.png
 ```
 
-現在採用中の版。
+現在採用中の版。未採用workingで上書きしない。
 
-未採用の試作で上書きしない。
-
-### revisions
+### revisions / immutable history
 
 ```text
 assets/monsters/revisions/rNNN/<id>.png
 ```
 
-採用時点の固定snapshot。
-
-現在全40体:
-
-```text
-r001
-```
-
-旧revisionは削除・上書きしない。
+採用時点の固定snapshot。旧revisionは削除・上書きしない。
 
 ---
 
 ## 4. manifest
-
-現在の採用個体:
 
 ```json
 {
@@ -114,9 +94,7 @@ r001
 - `path`: working source
 - `approved_path`: current accepted asset
 - `approved_revision`: current accepted revision number
-- `approved_revision_path`: immutable snapshot matching current approved version
-
-editorは `approved_path` があればそちらを優先表示する。
+- `approved_revision_path`: immutable snapshot matching current approved
 
 ---
 
@@ -124,13 +102,13 @@ editorは `approved_path` があればそちらを優先表示する。
 
 2026-09-04にユーザーが40体すべて採用。
 
-approved snapshot commit:
+approved snapshot:
 
 ```text
 d580881fff0357ffeec9ae4b684100b9a120efe5
 ```
 
-r001 archive commit:
+r001 archive:
 
 ```text
 955f874b15201f8002840e5977ec9675ac6223d2
@@ -150,7 +128,29 @@ assets/monsters/approvals/approval-2026-09-04.json
 
 ---
 
-## 6. 将来の差し替え
+## 6. editor browser
+
+`editor.html` image modeのMonsters browser:
+
+- manifest自動読込
+- name / ID / tag検索
+- family/status filter
+- thumbnail
+- `現在採用版` / `作業版 generated` source切替
+- approvedは `approved_path` を使用
+- workingは `path` を使用
+- `current/approved · rNNN` 表示
+- `working/generated` 表示
+- image workspaceに `approved_revision` / `approved_revision_path` / `source_kind` 保持
+- Review queue
+
+Review queueはmanifest approval statusと独立。approved個体のworking版も再レビューできる。
+
+Repository browserがimage editorのIIFE外から内部関数を参照していた既存スコープ不整合も修正済み。
+
+---
+
+## 7. 差し替え / revision CLI
 
 詳細:
 
@@ -158,39 +158,75 @@ assets/monsters/approvals/approval-2026-09-04.json
 doc/monster-revision-workflow.md
 ```
 
-基本:
+実装:
+
+```text
+src/monster-revision.mjs
+scripts/monster-revision.mjs
+```
+
+### 全個体working差分
+
+```bash
+node scripts/monster-revision.mjs status
+node scripts/monster-revision.mjs status --changed-only
+```
+
+current approvedとworkingをSHA-256で比較するread-only scan。
+
+### 1体plan
+
+```bash
+node scripts/monster-revision.mjs plan <id>
+```
+
+### ユーザー採用後だけrevision更新
+
+```bash
+node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
+```
+
+`--user-approved` 必須。
+
+拒否条件:
+
+- working == current approved
+- current approved != current revision archive
+- next revisionが既存
+- revision metadata不整合
+- revision飛ばし
+
+基本フロー:
 
 ```text
 working generated
   ↓ 修正
+status --changed-only
+  ↓
 integrity check
   ↓
-review
+editor working表示 / review
+  ↓
+plan <id>
   ↓
 user approval
   ↓
-new revision snapshot
+approve <id> --user-approved
   ↓
-approved更新
+new immutable revision
   ↓
-manifest revision更新
+current approved更新
   ↓
-approval record追加
+manifest + approval record
 ```
 
-例:
-
-```text
-moss_blob r001 → r002
-```
-
-他39体を同時更新する必要はない。
+一部個体だけr002へ進めてよい。他39体を同時更新する必要はない。
 
 ---
 
-## 7. 派生版
+## 8. 派生版
 
-置換なら同じID + revisionを進める。
+単なる置換なら同じID + revisionを進める。
 
 同時に別個体として使うなら新ID:
 
@@ -203,7 +239,7 @@ moss_blob_elder
 
 ---
 
-## 8. 画像規格
+## 9. 画像規格
 
 通常:
 
@@ -228,7 +264,7 @@ moss_blob_elder
 
 ---
 
-## 9. Review queue
+## 10. Review queue
 
 `editor.html` image modeに実装済み:
 
@@ -246,7 +282,7 @@ review decisionとmanifest approvalは別概念。
 
 ---
 
-## 10. PNG integrity
+## 11. PNG integrity
 
 過去に `ash_monk.png` で、signature/IHDR正常だがIDAT stream破損を経験した。
 
@@ -256,36 +292,51 @@ review decisionとmanifest approvalは別概念。
 
 ---
 
-## 11. tests
+## 12. tests / CI
 
 ```bash
-node --test \
-  test/monster-assets.test.mjs \
-  test/monster-roster.test.mjs \
-  test/monster-approval.test.mjs \
-  test/monster-approved-set.test.mjs \
-  test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs \
-  test/monster-candidate-sheet.test.mjs
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
 ```
 
-`test/monster-approved-set.test.mjs`:
+monster主要:
 
-- 40/40 approved
-- approved_path exists
-- approved_revision_path exists
-- revision number/path一致
-- approved bytes = current revision bytes
-- initial approval recordが40 IDsを正確に保持
+```text
+test/monster-assets.test.mjs
+test/monster-roster.test.mjs
+test/monster-approval.test.mjs
+test/monster-approved-set.test.mjs
+test/monster-review.test.mjs
+test/monster-review-data.test.mjs
+test/monster-candidate-sheet.test.mjs
+test/monster-revision.test.mjs
+test/monster-revision-cli.test.mjs
+test/monster-browser-source.test.mjs
+```
+
+恒久CI:
+
+```text
+.github/workflows/node-tests.yml
+```
+
+確認済み:
+
+```text
+run #14 33836305903 success
+run #20 33836485215 success
+```
 
 ---
 
-## 12. 次作業
+## 13. 次作業
 
 Track Bを続けるなら:
 
-1. CIでNode testsを自動化
-2. editor上でapproved current / generated working / revision番号を明示
+1. CLI `status` のchanged判定をeditor browserにも表示
+2. changed-only filterを追加
 3. 差し替え依頼が来た個体だけr002以降へ進める
+4. 派生版は必要時だけ新ID追加
 
-40体を再生成し直す作業へ戻らない。
+40体を再生成し直す作業、CI基盤再構築、revision基盤再設計へ戻らない。
