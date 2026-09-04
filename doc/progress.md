@@ -164,6 +164,10 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - `変更ありだけ` filter
 - 差分件数 / 一致件数 / 判定失敗件数を一覧上部へ表示
 - Review queueの `次の変更あり` でchanged workingへ直接移動
+- review decisionをworking画像fingerprintへ紐付け
+- working画像変更後の旧判定はstaleとして保持しつつ未判定扱い
+- v1 localStorage review stateをv2へ互換移行
+- 再レビュー時に旧stale recordをhistoryへ保存
 - 640版を開いてもreview/approval/revisionは自動変更しない
 
 既存のrepository browser/IIFEスコープ不整合も修正済み。
@@ -232,6 +236,7 @@ test/monster-revision-cli.test.mjs
 test/monster-browser-source.test.mjs
 test/monster-diff-filter.test.mjs
 test/monster-large-assets.test.mjs
+test/monster-review-fingerprint.test.mjs
 ```
 
 確認済み:
@@ -253,12 +258,12 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 
 直前Track Bを続ける場合:
 
-1. Review queueの判定をworking画像内容のfingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
+1. revision approveと640派生再生成の連携を整理する
 2. 実際に修正指示が来た個体だけr002へ進める
 3. r002採用後は640派生版も再ビルドする
 4. 派生版は必要時に新ID追加
 5. roster追加が必要になった時だけbatch/manifestを拡張
 
-採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigation/640派生生成/640 source browsingの基盤は完成済み。
+採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigation/640派生生成/640 source browsing/review fingerprint失効判定の基盤は完成済み。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。

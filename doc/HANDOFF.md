@@ -88,6 +88,10 @@ Review queue: 次の変更あり navigation
   ↓
 editor: approved / working / large640 3ソース切替
   ↓
+review decisionをworking画像fingerprintへ紐付け
+  ↓
+画像変更時は旧判定を未判定扱い + 履歴保持
+  ↓
 CI成功   ← 現在ここ
 ```
 
@@ -236,6 +240,11 @@ approvals/ 個体別record
 - diff summary: changed / same / checking / error
 - `次の変更あり` でchanged workingへ直接移動
 - `次の変更あり` はsource selectをworkingへ切り替えて対象を開く
+- review localStorageはv2で `working_fingerprint` を保存
+- v1 review stateは初回fingerprint取得時に現行working fingerprintを補完して移行
+- fingerprint不一致の旧判定はUI上未判定、record自体はstaleとして保持
+- 再レビュー時にstale recordをhistoryへ退避
+- review JSON exportはv2、importはv1/v2両対応
 
 重要修正:
 
@@ -253,6 +262,7 @@ approvals/ 個体別record
 9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
 91fc4800d88d4d7bd5a8ccd31dea2e30ff1585ce  40 monster 640 derivatives
 81c69f5e3e9ddf991b56f451ba4b4aac88f3851b  editor 640 source integration
+135916b311e9e16bc1c3bc602599041994890c35  review fingerprint binding
 ```
 
 ## 5. review / approval / revisionを混同しない
@@ -290,15 +300,18 @@ revision r001 × 40
 
 将来workingを `needs-edit` にしても、current approvedを自動失効させない。
 
-### 5.1 残っているreview state課題
+### 5.1 review state fingerprint対応済み
 
-Review queueのlocalStorage decisionは現在monster ID単位。
+Review queueのdecisionはmonster IDだけでなくworking画像fingerprintへ紐づく。
 
-そのため、同じIDのworking PNGを後から差し替えた場合、古い `candidate` / `hold` がUI上残る可能性がある。
+- storage schemaはv2
+- v1 stateは現行working fingerprintを初回補完して互換移行
+- fingerprint不一致の旧判定は削除せずstaleとして保持
+- stale判定はcandidate/needs-edit/hold件数に含めずUI上は未判定
+- 再レビュー時は旧stale recordをhistoryへ退避
+- approval/revisionとは独立
 
-次のTrack B優先候補は、review decisionへworking画像fingerprintを保存し、画像内容が変わったら旧判定を自動で未判定扱いにすること。
-
-この変更でもreview履歴そのものは削除せず、approval/revisionとは分離する。
+実装commit: `135916b311e9e16bc1c3bc602599041994890c35`。
 
 ## 6. 主要commit
 
@@ -439,7 +452,8 @@ node --test \
   test/monster-revision-cli.test.mjs \
   test/monster-browser-source.test.mjs \
   test/monster-diff-filter.test.mjs \
-  test/monster-large-assets.test.mjs
+  test/monster-large-assets.test.mjs \
+  test/monster-review-fingerprint.test.mjs
 ```
 
 GitHub Actions:
@@ -506,13 +520,13 @@ unified:
 
 Track Bの次候補:
 
-1. Review queueの判定をworking画像fingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
+1. revision approveと640派生再生成の連携を整理し、r002+採用時のlarge更新忘れをさらに減らす
 2. 実際に修正指示が来た個体だけr002以降へ進める
 3. r002+採用後は `node scripts/build-monster-640.mjs` で640版も再生成
 4. 派生版を同時利用したい場合は新IDを追加
 5. roster追加が必要になった時だけbatch/manifestを拡張
 
-**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsingの基盤は完成済み。これを作り直さない。**
+**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsing / review fingerprint失効判定の基盤は完成済み。これを作り直さない。**
 
 ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。
 
