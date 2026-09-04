@@ -3,47 +3,114 @@
 最終更新: 2026-09-04 (JST)
 対象: `master`
 
-この `doc/` は、現行実装・統合基盤・Codex向け次作業を整理するためのドキュメントです。
+この `doc/` は、現行実装・進捗・作業引継ぎ・monster asset pipeline・unified editor開発方針を整理するためのドキュメントです。
+
+## 最初に読む文書
+
+作業を引き継ぐ場合は、最初に必ず:
+
+- [HANDOFF.md](./HANDOFF.md) — **現在地、2つの作業トラック、次の一手、禁止事項、検証方法をまとめた引継ぎ正面入口**
+
+を読む。
+
+その後、対象作業に応じて下記へ進む。
 
 ## ドキュメント一覧
 
-- [progress.md](./progress.md) — 現在の到達点、PR進捗、テスト状況、残課題、次の優先順位
-- [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` と共通moduleの現行仕様
-- [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export境界、段階的統合方針
-- [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け作業指示書。現在は画像機能追加ではなく unified import適用を中心に管理
-- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材の画像規格、生成→格納→レビュー→ドット編集→approved候補書出しの半自動運用方針
-- [monster-roster.md](./monster-roster.md) — 40体を5バッチ×8体で管理するproduction roster。機械可読な正本は `assets/monsters/roster.json`
+- [HANDOFF.md](./HANDOFF.md) — 現在の引継ぎ正本。別セッション/別担当はここから開始
+- [progress.md](./progress.md) — 現在の到達点、完了済み、残課題、優先順位
+- [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` / monster browserの現行仕様
+- [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export/apply境界
+- [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向けunified editor次作業指示。monster作業とは別トラック
+- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
+- [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
+- [monster-review-2026-09-04.md](./monster-review-2026-09-04.md) — 40体一次レビュー結果、needs-edit/hold、次の修正対象
 
-一次レビューの機械可読結果:
+## 現在の2トラック
 
-- `assets/monsters/reviews/review-2026-09-04.json`
-- 40 / 40体レビュー済み
-- candidate 34体
-- needs-edit 5体
-- hold 1体
-- approved への自動昇格は行っていない
+### A. unified editor
 
-## 実装基準
+主要実装:
 
-2026-09-03時点で確認済みの主要実装基準は次です。
+- PR #29: image mode
+- PR #30: asset browser / palette / selection / layer transfer
+- PR #31: unified map v2 / migration / validation
+- PR #32: editor-state forward adapters / read-only preview / current-cell sync
+- PR #33: unified JSON export / migration preview / import application plan
 
-- PR #29: 軽量画像編集モード
-- PR #30: 素材ブラウザ、量子化、選択/変形、image→layer転送
-- PR #31: unified map v2、migration / validation基盤
-- PR #32: editor-state adapters、read-only統合プレビュー、current-cell同期
-- PR #33: unified JSON export、preview受渡し、migration preview、import application plan
+PR #33 merge:
 
-PR #33 merge commit:
+```text
+d01dd975e8e8f113a619d6d3d95d42282859ff1a
+```
 
-- `d01dd975e8e8f113a619d6d3d95d42282859ff1a`
+現在:
 
-その後のドキュメント更新とmonster asset pipeline実装で `master` HEAD は進むため、このSHAは統合基盤の基準点として扱います。
+```text
+unified JSON
+  ↓
+validation / migration
+  ↓
+preview
+  ↓
+application plan
+  ↓
+actual editor state apply   ← 未完成
+```
+
+次:
+
+1. gameplay unified import apply
+2. visual unified import apply
+3. visual map/cell JSON v2 non-destructive round-trip
+4. unified UX整理
+
+### B. monster asset pipeline
+
+現在:
+
+- `assets/monsters/roster.json`: 40体
+- `batch-001`〜`batch-005`: 8体ずつgenerated済み
+- `editor.html` Monsters browser: 実装済み
+- Review queue: 実装済み
+- 40体一次レビュー: 完了
+
+一次レビュー:
+
+- candidate: 34
+- needs-edit: 5
+- hold: 1
+- unreviewed: 0
+
+needs-edit:
+
+- `rust_squire`
+- `bone_crow`
+- `grave_hound`
+- `mask_raider`
+- `thorn_wyrm`
+
+hold:
+
+- `eclipse_titan`
+
+次はneeds-edit 5体の修正→再レビュー。candidateはまだapprovedではない。
+
+## runtime基準
+
+monster一次レビュー終了時に確認したruntime基準:
+
+```text
+56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
+```
+
+この後のdoc-only commitはruntime挙動を変更しない。
 
 ## 現在の構成
 
 ### `index.html`
 
-DQ1風マップの gameplay / logical data editor。
+DQ1風 gameplay / logical map editor。
 
 - tile / terrain / passable
 - encounter
@@ -51,39 +118,26 @@ DQ1風マップの gameplay / logical data editor。
 - start position
 - YAML / JSON
 - Ajv / JSON Schema validation
-- unified v2 JSON export
-- unified previewへのone-shot受渡し
+- unified v2 export
+- unified preview handoff
 
 ### `editor.html`
 
-visual / pixel / layer editor。
+visual / layer / pixel editor。
 
 - CELL / TOOL layers
 - raster / grid / text
 - affine / filters / opacity / blend
 - bake
-- map / cell image I/O
+- map / cell legacy image I/O
 - image mode
 - asset folder / palette / pixel editing / selection / transform
-- image → CELL / TOOL layer転送
-- manifest連動 `Monsters` asset browser
-- monster ID / metadataをimage workspaceへ引継ぎ
-- approved候補PNG / manifest更新案の書出し
-- generated 40体のReview queue（candidate / 要修正 / 保留、localStorage保存、review JSON入出力、次の未判定送り）
-- unified v2 JSON export
-- unified previewへのone-shot受渡し
-
-### `assets/monsters/`
-
-モンスター素材pipeline。
-
-- `manifest.json`: 実在するgenerated / approved素材
-- `roster.json`: 40体production plan
-- `generated/`: 未調整素材
-- `approved/`: 採用済み素材
-- `reviews/`: 一次レビュー結果
-- 現在 `batch-001`〜`batch-005` の40体をgenerated登録済み
-- `ash_monk.png` はレビュー時の実デコード検査で破損を検出し、48×48の有効なPNGへ差し替え済み
+- image → CELL / TOOL
+- manifest連動 Monsters browser
+- monster metadata引継ぎ
+- approved候補PNG / manifest更新案export
+- Review queue / review JSON import-export
+- unified v2 export / preview handoff
 
 ### `unified-preview.html`
 
@@ -91,37 +145,43 @@ read-only unified preview / import inspection UI。
 
 - unified v2表示
 - legacy gameplay / visual migration preview
-- gameplay / visualを座標単位で確認
-- import前の変更・欠落・エラー表示
-- target別application plan表示
+- application plan表示
 - current-cell座標同期
 
-### `src/`
+### `assets/monsters/`
 
-UI非依存の統合処理を段階的に分離しています。
+- `manifest.json`: generated / approved素材の正本
+- `roster.json`: 40体production roster
+- `generated/`: 未採用素材
+- `approved/`: ユーザー採用済みのみ
+- `reviews/`: 機械可読レビュー
 
-主要module:
+## PNG integrity
 
-- `unified-map.mjs`
-- `unified-map-adapters.mjs`
-- `unified-preview-model.mjs`
-- `unified-preview.mjs`
-- `cell-selection-channel.mjs`
-- `unified-export-browser.mjs`
-- `unified-import-preview.mjs`
-- `unified-import-plan.mjs`
+`ash_monk.png` で「PNG signatureとIHDRは正常だがIDAT streamが破損」という問題が一度発生した。
 
-## 現在の重要な境界
+修正版へ差し替え済みで、`test/monster-assets.test.mjs` はIDAT zlib展開まで検証する。
 
-統合JSONの **export・validation・migration preview・application plan生成までは実装済み**です。
+今後のmonster PNG追加/置換ではこのテストを必ず通す。
 
-一方、統合JSONを既存editor stateへ実際に書き戻す処理はまだ未完成です。
+## 基本テスト
 
-現在の統合エディタ側の次段階は:
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
+```
 
-1. gameplay側の明示的 import apply
-2. visual側のPNG decode / layer復元
-3. visual map/cell JSONの非破壊round-trip
-4. その後に統合UIを進める
+monster一次レビュー後の確認では全Node test 34件がpassした。
 
-monster asset pipelineは40 / 40体 generated・一次レビュー完了。次段階は `needs-edit` 5体の修正、`hold` 1体の方向性判断、candidate 34体の順次approved化。
+## 重要な境界
+
+- `index.html` と `editor.html` はまだ全面統合しない
+- unified previewはread-only
+- import planはあるがactual applyは未完成
+- legacy visual map/cell JSON v1はflattened PNGでlossy
+- gameplayとvisualを互いから推測しない
+- monster review `candidate` とmanifest `approved` を混同しない
+- `eclipse_titan` のholdは美術方向確認まで維持
+
+詳細は [HANDOFF.md](./HANDOFF.md) を参照する。
