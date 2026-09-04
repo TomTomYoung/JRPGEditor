@@ -5,11 +5,13 @@
 
 作業引継ぎは `doc/HANDOFF.md` を先に読む。
 
-runtime確認基準:
+runtime / Track C core確認基準:
 
 ```text
-56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
+65e5f147f0543fa05ee5b58f84ad4c6221ae4c27
 ```
+
+Node tests workflow run #83 (`33866068386`) success。
 
 unified editor主要実装基準:
 
@@ -37,6 +39,12 @@ PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
 - `src/unified-export-browser.mjs`
 - `src/unified-import-preview.mjs`
 - `src/unified-import-plan.mjs`
+- `src/tileset-model.mjs`
+- `src/tileset-validation.mjs`
+- `src/tileset-legacy-adapter.mjs`
+- `src/tileset-slicer.mjs`
+- `src/tileset-packer.mjs`
+- `src/tileset-atlas.mjs`
 
 主要asset data:
 
@@ -332,125 +340,74 @@ source:
 assets/monsters/manifest.json
 ```
 
+現在のsource切替:
+
+- `現在採用版` = `approved_path`
+- `作業版 generated` = `path`
+- `640版` = `assets/monsters/large/640/<id>.png`
+
 機能:
 
-- image mode開始時manifest取得
-- manifest再読込
 - name / ID / tag検索
-- family filter
-- status filter
+- family / status filter
 - thumbnail
-- clickでimage modeへ読込
-- `recommended_size` 反映
-- `recommended_colors` 反映
-- `approved_path` があれば優先
+- source/revision表示
+- working/approved PNGのバイト比較
+- `working≠approved` / `working=approved` 表示
+- changed-only filter
+- diff summary
+- Review queueの「次の変更あり」
+- selected sourceをimage modeへ読込
 
-local file / D&D / folder browserとは別state。
-
-same-origin `fetch()` を使うため、通常は `file://` 直開きではなくHTTP server経由で利用する。
+`source_kind` は `approved` / `working` / `large640`。
 
 ---
 
-## 6. monster edit / approval candidate workflow
+## 6. monster approval / revision
 
-repository monsterを開くとimage workspaceがmonster identityを保持する。
+現在の正式状態:
 
-保持対象はimage JSONにも含む。
+```text
+approved 40 / 40
+rejected  0 / 40
+current revision r001 × 40
+r002+ 0
+large/640 40 / 40
+```
 
-編集後:
+asset層:
 
-- `approved PNG`
-  - `<id>.png` を書き出す
-- `manifest更新JSON`
-  - 対象を `status: approved` にする候補JSON
-  - `approved_path: assets/monsters/approved/<id>.png`
+```text
+generated/<batch>/<id>.png = working source
+approved/<id>.png          = current accepted
+revisions/rNNN/<id>.png    = immutable accepted snapshot
+large/640/<id>.png         = current approved派生640版
+```
 
-ここでのexportは**候補**。
-
-ブラウザがGitHubへ自動commitしない。
-
-ユーザー明示採用前に正式manifestをapprovedへ変更しない。
+差し替えは `scripts/monster-revision.mjs` の status / plan / approveで管理し、ユーザー明示採用なしにrevisionを進めない。
 
 ---
 
 ## 7. Monster Review queue
 
-40体のgenerated素材を順送りレビューするUI。
+review decisionとmanifest approvalは別。
 
-機能:
+現在のbrowser review stateはv2でworking画像fingerprintへ紐づく。
 
-- 前
-- 次
-- 次の未判定
-- candidate
-- needs-edit
-- hold
-- 判定解除
-- note
-- localStorage保存
-- review JSON export
-- review JSON import
-- repository asset直接click時にreview target同期
+- working画像変更後の旧判定はstaleとして保持
+- stale判定はUI上未判定扱い
+- 再レビュー時に旧判定をhistoryへ退避
+- review JSON exportはv2
+- importはv1/v2両対応
+- approved済み個体もworking版を再レビュー可能
 
-localStorage key:
-
-```text
-dq1editor-monster-review-v1
-```
-
-review JSON format:
-
-```text
-dq1editor-monster-review
-version: 1
-```
-
-review decisionとmanifest statusは別。
-
-### 2026-09-04一次レビュー
-
-- candidate: 34
-- needs-edit: 5
-- hold: 1
-- unreviewed: 0
-
-needs-edit:
-
-- `rust_squire`
-- `bone_crow`
-- `grave_hound`
-- `mask_raider`
-- `thorn_wyrm`
-
-hold:
-
-- `eclipse_titan`
-
-正本:
-
-```text
-assets/monsters/reviews/review-2026-09-04.json
-```
+2026-09-04一次レビュー時のcandidate/hold記録は品質評価履歴であり、現在の正式採用状態を表さない。全40体はユーザー判断で正式採用済み。
 
 ---
 
-## 8. monster PNG validation
+## 8. monster PNG / approved set validation
 
-`test/monster-assets.test.mjs` はmanifest assetについて:
-
-- ID format / duplicate
-- path duplicate
-- file existence
-- PNG signature
-- IHDR size
-- `recommended_size` consistency
-- status/family/tags basic type
-- IDAT chunk concat
-- zlib inflate
-
-を確認する。
-
-これは `ash_monk.png` がsignature/IHDR正常でもIDAT破損していた問題を受けた強化。
+monster testsはPNG signature/IHDRだけでなくIDAT zlib展開まで確認する。approved setについては current approved と current revision snapshot の一致、40体全採用、revision path整合等も検証する。
 
 ---
 
@@ -636,27 +593,18 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-主要unified tests:
+主要tileset tests:
 
-- `unified-map.test.mjs`
-- `unified-map-adapters.test.mjs`
-- `unified-preview-model.test.mjs`
-- `cell-selection-channel.test.mjs`
-- `unified-export-browser.test.mjs`
-- `unified-import-preview.test.mjs`
-- `unified-import-plan.test.mjs`
+- `tileset-model.test.mjs`
+- `tileset-validation.test.mjs`
+- `tileset-legacy-adapter.test.mjs`
+- `tileset-slicer.test.mjs`
+- `tileset-packer.test.mjs`
+- `tileset-atlas.test.mjs`
 
-monster tests:
+Track C C1 merge後のmaster Node tests workflow run #83 (`33866068386`) success。
 
-- `monster-assets.test.mjs`
-- `monster-roster.test.mjs`
-- `monster-approval.test.mjs`
-- `monster-review.test.mjs`
-- `monster-review-data.test.mjs`
-
-一次レビュー後の最終確認で全Node test 34件pass。
-
-実ブラウザE2Eは限定的。
+実ブラウザE2Eは限定的。C2では `tileset-browser-static.test.mjs` を追加予定。
 
 ---
 
@@ -664,12 +612,11 @@ monster tests:
 
 ### monster track直近
 
-1. needs-edit 5体修正
-2. PNG integrity test
-3. 再レビュー
-4. review JSON/doc更新
-5. candidate化
-6. ユーザー採用後のみapproved
+基盤は完成済み。実際にworking差し替え指示が来た個体だけ次revisionへ進める。revision approve後は640派生版を再ビルドする。
+
+### Track C直近
+
+C0/C1完了。次はC2 `tileset.html` UI。Codex指示は `doc/codex-track-c-instructions.md`。
 
 ### unified track P0
 
@@ -710,14 +657,38 @@ UX/entry integration。
 
 ---
 
-## 16. Track C planned — tileset / map chip / atlas editor
+## 16. Track C — tileset / map chip / atlas editor
 
-現状確認:
+状態: **C0/C1完了、C2未実装**。
 
-- `index.html` はtileset画像load、単一 `tileSize`、自動 `tilesPerRow`、click tile選択、`tile_id` map paintを実装済み
-- `tile_id` はatlas上のrow-major indexに直接依存
-- dedicated chip editor / atlas editor / tileset manifest / stable tile ID / repack / animation / autotileは未実装
+C0 PR #34:
 
-大型機能としての仕様は `doc/tileset-atlas-editor-spec.md` に固定。
+- `dq1editor-tileset` version 1 manifest model
+- stable logical tile ID
+- manifest validation / parse / serialize
+- duplicate ID / overlap / bounds validation
+- legacy fixed-grid row-major adapter
 
-Track Cでは既存map互換のため `tile_id` integerを維持しつつ、atlas rectからlogical IDを分離する。legacy PNG modeは残し、manifest tilesetは明示導入する。
+C1 PR #35:
+
+- `sliceImageGrid()`
+- `assignSliceIds()`
+- `packRowMajor()`
+- `moveTileRect()`
+- `swapTileRects()`
+- `applyAtlasLayout()`
+- `buildAtlasPixels()`
+
+重要不変条件:
+
+- tile IDとatlas rectは分離
+- reorder / move / repackでtile IDを変更しない
+- legacy row-major変換時は既存tile IDを維持
+- map/gameplay stateをpure tileset処理から変更しない
+
+現在の `index.html` はまだlegacy grid PNG consumer。manifest tileset consumerはC4で実装予定。
+
+次はC2 `tileset.html` UI。C3 pixel editor、C4 index consumerにはまだ進んでいない。
+
+仕様: `doc/tileset-atlas-editor-spec.md`
+Codex工程指示: `doc/codex-track-c-instructions.md`

@@ -218,6 +218,12 @@ node --test test/monster-large-assets.test.mjs
 doc/tileset-atlas-editor-spec.md
 ```
 
+Codex現在工程指示:
+
+```text
+doc/codex-track-c-instructions.md
+```
+
 設計中心:
 
 ```text
@@ -228,7 +234,7 @@ map cell.tile_id
   -> atlas.png
 ```
 
-実装済みのC0 model/validation/legacy adapterとC1 slicer/atlas/row-major packerを土台に、次は`tileset.html` UIを実装する。
+実装済みのC0 model/validation/legacy adapterとC1 slicer/atlas/row-major packerを土台に、次はC2 `tileset.html` UIを実装する。C0=PR #34、C1=PR #35。master実装基準は `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27`。
 
 ---
 
@@ -273,6 +279,7 @@ run #14 33836305903  success  browser source/revision UX後
 run #20 33836485215  success  status command/tests後
 run #29 33836841714  success  changed-only filter + diff test + one-time workflow cleanup後
 run #41 33837849084  success  640 derivative set/docs後
+run #83 33866068386  success  Track C1 merge後のmaster full CI
 ```
 
 640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。

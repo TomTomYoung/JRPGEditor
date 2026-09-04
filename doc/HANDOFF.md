@@ -109,6 +109,12 @@ Track Cの仕様正本:
 doc/tileset-atlas-editor-spec.md
 ```
 
+Codex向けの現在工程指示:
+
+```text
+doc/codex-track-c-instructions.md
+```
+
 最重要原則:
 
 - `tile_id` をatlas物理位置から分離する
@@ -128,7 +134,7 @@ doc/tileset-atlas-editor-spec.md
 7. C6 animation
 8. C7 autotile
 
-C0は PR #34 で実装・masterへmerge済み。**再実装しない。** C1もpure moduleとして実装済み。
+C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加する。
 
 実装済み:
 
@@ -164,10 +170,13 @@ C0で確立済みの境界:
 ```text
 dbfb1fd315af65dcc2377d8a9151e3bfa6c903e8  Implement Track C0 tileset model
 c88f874b5b298d01117a8db2d0ccc3845daf4d1a  Merge PR #34
+08451aaa02d8c1d846e767770a2adeb562be0dcb  Implement Track C1 tileset atlas core
+65e5f147f0543fa05ee5b58f84ad4c6221ae4c27  Merge PR #35
 PR #34  Implement Track C0: tileset model, validation, and legacy-grid adapter
+PR #35  Implement Track C1 tileset slicer, deterministic packer, and atlas core
 ```
 
-Node tests workflow run #79 (`33843479497`) は success。
+master `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27` の Node tests workflow run #83 (`33866068386`) は success。
 
 現在地:
 

@@ -22,6 +22,7 @@
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` / monster browserの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export/apply境界
 - [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md) — Track C: map chip / tileset / atlas editorの大型仕様
+- [codex-track-c-instructions.md](./codex-track-c-instructions.md) — Codex向けTrack C現在工程（C2）実装指示
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向けunified editor次作業指示。monster作業とは別トラック
 - [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
 - [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
@@ -70,40 +71,31 @@ actual editor state apply   ← 未完成
 
 現在:
 
-- `assets/monsters/roster.json`: 40体
-- `batch-001`〜`batch-005`: 8体ずつgenerated済み
-- `editor.html` Monsters browser: 実装済み
-- Review queue: 実装済み
-- 40体一次レビュー: 完了
+- production roster 40
+- approved 40 / 40
+- rejected 0
+- current revision r001 × 40
+- 640×640派生版 40 / 40
+- Monsters browser: approved / working / large640切替
+- working/approved差分表示 + changed-only filter
+- Review queue fingerprint対応
+- revision status / plan / approve CLI
 
-一次レビュー:
-
-- candidate: 34
-- needs-edit: 5
-- hold: 1
-- unreviewed: 0
-
-needs-edit:
-
-- `rust_squire`
-- `bone_crow`
-- `grave_hound`
-- `mask_raider`
-- `thorn_wyrm`
-
-hold:
-
-- `eclipse_titan`
-
-次はneeds-edit 5体の修正→再レビュー。candidateはまだapprovedではない。
+一次レビュー時のhold/needs-editは履歴として保持するが、現在は全40体正式採用済み。
 
 ### C. tileset / map chip / atlas editor
 
 状態: **C0/C1 pure core完了・C2 UI未実装**。
 
-現状は `index.html` にlegacy grid tilesetの読込・選択・map paintのみ存在する。専用chip editor / atlas editorは未実装。
+- PR #34: model / validation / legacy row-major adapter
+- PR #35: slicer / deterministic row-major packer / atlas core
+- master実装基準: `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27`
+- CI run #83 `33866068386`: success
+
+現状の `index.html` はlegacy grid tileset consumerのまま。次はC2 `tileset.html` UI。C3 chip pixel editor / C4 manifest consumer integrationは未実装。
 
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
+Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
 
 ## runtime基準
 
@@ -190,7 +182,8 @@ monster一次レビュー後の確認では全Node test 34件がpassした。
 - import planはあるがactual applyは未完成
 - legacy visual map/cell JSON v1はflattened PNGでlossy
 - gameplayとvisualを互いから推測しない
-- monster review `candidate` とmanifest `approved` を混同しない
-- `eclipse_titan` のholdは美術方向確認まで維持
+- monster review履歴とmanifest `approved` を混同しない
+- monster 40体は全採用済み。旧hold/needs-editは履歴
+- Track Cではtile IDとatlas物理位置を混同しない
 
 詳細は [HANDOFF.md](./HANDOFF.md) を参照する。
