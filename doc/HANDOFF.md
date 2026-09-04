@@ -78,7 +78,11 @@ revision helper / safe CLI
   ↓
 editor: approved / working source切替
   ↓
-全40体 working差分 status scan
+CLI: 全40体 working差分 status scan
+  ↓
+editor: working/approved差分表示 + changed-only filter
+  ↓
+Review queue: 次の変更あり navigation
   ↓
 CI成功   ← 現在ここ
 ```
@@ -208,17 +212,26 @@ approvals/ 個体別record
 - Review queue
 - review JSON export/import
 - approval candidate export
+- manifest読込後にworking/approved PNGをバイト比較
+- cardへ `working≠approved` / `working=approved` 表示
+- `変更ありだけ` filter
+- diff summary: changed / same / checking / error
+- `次の変更あり` でchanged workingへ直接移動
+- `次の変更あり` はsource selectをworkingへ切り替えて対象を開く
 
 重要修正:
 
 - repository monster browserがimage editor IIFE外から内部関数を参照していた既存スコープ不整合を修正
 - Review queueをmanifest `status === generated` 依存から分離
 - approved済み個体もworking版を再レビュー可能
+- editor側のworking/approved比較は表示・絞り込み専用で、approval/revisionは自動更新しない
 
 主要commit:
 
 ```text
-2fa26888e86cfb458b4ee9e324f58a313f669560
+2fa26888e86cfb458b4ee9e324f58a313f669560  approved/working source UX + scope fix
+4615624dc8f1b369ee83a91807547a0d307bcf13  diff display + changed-only filter
+9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
 ```
 
 ## 5. review / approval / revisionを混同しない
@@ -255,6 +268,16 @@ revision r001 × 40
 ```
 
 将来workingを `needs-edit` にしても、current approvedを自動失効させない。
+
+### 5.1 残っているreview state課題
+
+Review queueのlocalStorage decisionは現在monster ID単位。
+
+そのため、同じIDのworking PNGを後から差し替えた場合、古い `candidate` / `hold` がUI上残る可能性がある。
+
+次のTrack B優先候補は、review decisionへworking画像fingerprintを保存し、画像内容が変わったら旧判定を自動で未判定扱いにすること。
+
+この変更でもreview履歴そのものは削除せず、approval/revisionとは分離する。
 
 ## 6. 主要commit
 
@@ -344,7 +367,31 @@ status test:
 d074d627fee4332ed0b87384ccf962b0b9dbbefb
 ```
 
-一時的なeditor exact-patch用workflow/scriptは適用後に削除済み。恒久workflowは `.github/workflows/node-tests.yml`。
+editor working diff filter:
+
+```text
+4615624dc8f1b369ee83a91807547a0d307bcf13
+```
+
+editor diff test:
+
+```text
+595222b9a07d7b12ff467f4e4dbfce1ecf09cc02
+```
+
+next changed review navigation:
+
+```text
+9aaebdaf67f6fb10425856937dbd074cd358f596
+```
+
+next changed review test更新:
+
+```text
+7b1c57d04fad85db8b16012b5305b92375781afb
+```
+
+editor exact-patch用の一時workflow/scriptは適用後に削除する。恒久workflowは `.github/workflows/node-tests.yml` のみ。
 
 ## 7. tests / CI
 
@@ -369,7 +416,8 @@ node --test \
   test/monster-candidate-sheet.test.mjs \
   test/monster-revision.test.mjs \
   test/monster-revision-cli.test.mjs \
-  test/monster-browser-source.test.mjs
+  test/monster-browser-source.test.mjs \
+  test/monster-diff-filter.test.mjs
 ```
 
 GitHub Actions:
@@ -390,6 +438,12 @@ status command/tests追加後:
 
 ```text
 run #20 33836485215  success
+```
+
+working diff filter + test + one-time workflow cleanup後:
+
+```text
+run #29 33836841714  success
 ```
 
 ## 8. 作業開始時の読書順
@@ -429,12 +483,12 @@ unified:
 
 Track Bの次候補:
 
-1. CLI `status` のchanged判定をeditor browser上にも表示し、変更ありだけ絞り込めるUXを追加
+1. Review queueの判定をworking画像fingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
 2. 実際に修正指示が来た個体だけr002以降へ進める
 3. 派生版を同時利用したい場合は新IDを追加
 4. roster追加が必要になった時だけbatch/manifestを拡張
 
-**採用 / revision / rollback / CI / source切替 / CLI差分抽出の基盤は完成済み。これを作り直さない。**
+**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigationの基盤は完成済み。これを作り直さない。**
 
 ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。
 
