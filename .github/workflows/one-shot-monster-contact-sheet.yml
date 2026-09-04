@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build review sheets
+      - name: Build review sheets and validate PNG decode
         run: |
           python3 -m pip install --quiet pillow
           python3 - <<'PY'
@@ -27,6 +27,7 @@ jobs:
           out = Path('monster-review-sheets')
           out.mkdir(exist_ok=True)
           font = ImageFont.load_default()
+          corrupt=[]
 
           def checker(size):
               im = Image.new('RGB', size, (28,32,42))
@@ -38,6 +39,20 @@ jobs:
                       d.rectangle((x,y,x+s-1,y+s-1), fill=c)
               return im
 
+          def decode(item):
+              p=Path(item.get('approved_path') or item['path'])
+              try:
+                  with Image.open(p) as im:
+                      im.load()
+                      return im.convert('RGBA').copy(), None
+              except Exception as e:
+                  corrupt.append({'id':item['id'],'path':str(p),'error':repr(e)})
+                  return None, repr(e)
+
+          decoded={}
+          for item in items:
+              decoded[item['id']]=decode(item)
+
           def sheet(rows, name):
               cols=4; cellw=220; cellh=220
               h=((len(rows)+cols-1)//cols)*cellh
@@ -45,13 +60,19 @@ jobs:
               draw=ImageDraw.Draw(canvas)
               for i,item in enumerate(rows):
                   x=(i%cols)*cellw; y=(i//cols)*cellh
-                  draw.rectangle((x+4,y+4,x+cellw-5,y+cellh-5), outline=(80,96,130), width=2)
-                  p=Path(item.get('approved_path') or item['path'])
-                  src=Image.open(p).convert('RGBA')
+                  src,err=decoded[item['id']]
+                  border=(150,55,55) if err else (80,96,130)
+                  draw.rectangle((x+4,y+4,x+cellw-5,y+cellh-5), outline=border, width=2)
                   bg=checker((160,160)).convert('RGBA')
-                  scale=max(1,min(140//src.width,140//src.height))
-                  disp=src.resize((src.width*scale,src.height*scale), Image.Resampling.NEAREST)
-                  bg.alpha_composite(disp,((160-disp.width)//2,(160-disp.height)//2))
+                  if src is not None:
+                      scale=max(1,min(140//src.width,140//src.height))
+                      disp=src.resize((src.width*scale,src.height*scale), Image.Resampling.NEAREST)
+                      bg.alpha_composite(disp,((160-disp.width)//2,(160-disp.height)//2))
+                  else:
+                      d=ImageDraw.Draw(bg)
+                      d.line((20,20,140,140),fill=(230,70,70),width=6)
+                      d.line((140,20,20,140),fill=(230,70,70),width=6)
+                      d.text((45,72),'CORRUPT',font=font,fill=(255,210,210))
                   canvas.paste(bg.convert('RGB'),(x+30,y+10))
                   draw.text((x+10,y+174),item['id'],font=font,fill=(235,240,250))
                   draw.text((x+10,y+190),f"{item.get('batch','')} | {item.get('family','')} | {item.get('recommended_size')} | {item.get('recommended_colors')}c",font=font,fill=(165,178,205))
@@ -61,6 +82,8 @@ jobs:
               sheet([m for m in items if m.get('batch')==batch], f'{batch}.png')
           sheet(items, 'all-40.png')
           Path(out/'manifest-snapshot.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+          Path(out/'decode-report.json').write_text(json.dumps({'total':len(items),'valid':len(items)-len(corrupt),'corrupt':corrupt}, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(json.dumps({'total':len(items),'valid':len(items)-len(corrupt),'corrupt':corrupt}, ensure_ascii=False, indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
