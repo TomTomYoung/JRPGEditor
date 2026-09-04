@@ -11,8 +11,17 @@
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` と共通moduleの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export境界、段階的統合方針
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向け作業指示書。現在は画像機能追加ではなく unified import適用を中心に管理
-- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材の画像規格、生成→格納→ドット編集→approved候補書出しの半自動運用方針
+- [monster-asset-pipeline.md](./monster-asset-pipeline.md) — オリジナルモンスター素材の画像規格、生成→格納→レビュー→ドット編集→approved候補書出しの半自動運用方針
 - [monster-roster.md](./monster-roster.md) — 40体を5バッチ×8体で管理するproduction roster。機械可読な正本は `assets/monsters/roster.json`
+
+一次レビューの機械可読結果:
+
+- `assets/monsters/reviews/review-2026-09-04.json`
+- 40 / 40体レビュー済み
+- candidate 34体
+- needs-edit 5体
+- hold 1体
+- approved への自動昇格は行っていない
 
 ## 実装基準
 
@@ -60,7 +69,7 @@ visual / pixel / layer editor。
 - manifest連動 `Monsters` asset browser
 - monster ID / metadataをimage workspaceへ引継ぎ
 - approved候補PNG / manifest更新案の書出し
-- generated 40体のReview queue（candidate / 要修正 / 保留、localStorage保存、review JSON出力）
+- generated 40体のReview queue（candidate / 要修正 / 保留、localStorage保存、review JSON入出力、次の未判定送り）
 - unified v2 JSON export
 - unified previewへのone-shot受渡し
 
@@ -72,7 +81,9 @@ visual / pixel / layer editor。
 - `roster.json`: 40体production plan
 - `generated/`: 未調整素材
 - `approved/`: 採用済み素材
+- `reviews/`: 一次レビュー結果
 - 現在 `batch-001`〜`batch-005` の40体をgenerated登録済み
+- `ash_monk.png` はレビュー時の実デコード検査で破損を検出し、48×48の有効なPNGへ差し替え済み
 
 ### `unified-preview.html`
 
@@ -113,4 +124,4 @@ UI非依存の統合処理を段階的に分離しています。
 3. visual map/cell JSONの非破壊round-trip
 4. その後に統合UIを進める
 
-monster asset pipelineは40 / 40体 generated到達。次段階はReview queueで選別し、candidateから調整・approved化。
+monster asset pipelineは40 / 40体 generated・一次レビュー完了。次段階は `needs-edit` 5体の修正、`hold` 1体の方向性判断、candidate 34体の順次approved化。
