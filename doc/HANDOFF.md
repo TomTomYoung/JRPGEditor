@@ -60,42 +60,38 @@ d01dd975e8e8f113a619d6d3d95d42282859ff1a
   ↓
 5 batch × 8体 generated済み
   ↓
-一次レビュー
-  ↓
-needs-edit 5体再生成
-  ↓
-再レビュー
-  ↓
-採用確認
+一次レビュー / needs-edit 5体再生成 / 再レビュー
   ↓
 ユーザーが40体すべて採用
   ↓
-approved/ 40体作成
+approved/ 40体
   ↓
-r001 revision snapshot 40体作成
+revisions/r001/ 40体
   ↓
 manifest 40/40 approved
   ↓
-GitHub Actions検証成功   ← 現在ここ
+revision helper + 安全CLI
+  ↓
+editorで current approved / working generated 切替
+  ↓
+CI回帰検証   ← 現在ここ
 ```
 
-**現時点で非採用個体は0。40体すべて正式採用。**
+**現時点で非採用個体は0。40体すべて正式採用。全個体のcurrent revisionはr001。**
 
-`eclipse_titan` は一次レビューでは美術方向理由でholdだったが、ユーザーが「現状で非採用にはしない。全部採用」と明示したため、現行版を正式採用した。以前のhold評価はレビュー履歴として残す。
+`eclipse_titan` は一次レビュー時には美術方向理由でholdだったが、ユーザーが「現状で非採用にはしない。全部採用」と明示したため現行版を正式採用した。以前のhold評価はレビュー履歴として残す。
 
 ## 2. monsterの3層構造
 
-今後の差し替えを容易にするため、採用と作業原本を分離した。
-
 ```text
 assets/monsters/generated/<batch>/<id>.png
-  = 作業原本。将来の修正・再生成対象。
+  = working source。将来の修正・再生成対象。
 
 assets/monsters/approved/<id>.png
-  = 現在ゲームで採用中の版。
+  = current accepted version。ゲームで現在採用中。
 
 assets/monsters/revisions/rNNN/<id>.png
-  = 採用時点の固定スナップショット。
+  = immutable approval snapshot。過去版も残す。
 ```
 
 初回採用は全40体 `r001`。
@@ -114,45 +110,112 @@ manifestの各個体は現在:
 
 `path` と `approved_path` を同一用途として扱わない。
 
-## 3. 採用記録・revision運用
+## 3. 採用記録 / revision運用
 
-機械可読な初回採用記録:
+初回採用記録:
 
 ```text
 assets/monsters/approvals/approval-2026-09-04.json
 ```
 
-差し替え運用:
+詳細運用:
 
 ```text
 doc/monster-revision-workflow.md
 ```
 
-将来1体だけ変更する場合でも全40体を更新する必要はない。
-
-例:
+revisionロジック:
 
 ```text
-moss_blob r001
-  ↓ generatedを修正
-review
-  ↓ user approval
-moss_blob r002
+src/monster-revision.mjs
 ```
 
-その際:
+安全CLI:
 
-- r001は残す
-- 新版を `revisions/r002/moss_blob.png` に保存
-- `approved/moss_blob.png` を新版へ更新
-- manifestの `approved_revision` を2へ更新
-- 新しいapproval recordを追加
+```text
+scripts/monster-revision.mjs
+```
 
-未採用の試作で `approved/` を上書きしない。
+### read-only plan
 
-派生版として旧版と新版を同時利用する場合は元IDを上書きせず、新IDを追加する。
+```bash
+node scripts/monster-revision.mjs plan moss_blob
+```
 
-## 4. reviewとapprovalを混同しない
+確認:
+
+- working/generated path
+- current approved path
+- current revision
+- next revision
+- working / approved SHA-256
+- workingがcurrent approvedと実際に違うか
+
+`plan` は書き換えない。
+
+### ユーザーが新版を採用した後だけ実更新
+
+```bash
+node scripts/monster-revision.mjs approve moss_blob --user-approved --note "pixel cleanup"
+```
+
+安全条件:
+
+- `--user-approved` 必須
+- workingとapprovedが同一ならrevisionを進めない
+- current approved bytesとcurrent revision archive bytesの一致を要求
+- 既存next revisionを上書きしない
+- revisionは必ず1段だけ進める
+- old revisionは削除・改変しない
+
+成功時:
+
+1. working PNG → `revisions/r002+/<id>.png`
+2. 同じ新版 → `approved/<id>.png`
+3. manifest revision metadataを1段更新
+4. `assets/monsters/approvals/` に個体別approval record追加
+
+**現時点ではr002を実際に作った個体は0。**
+
+## 4. editor.html Monsters browser
+
+実装済み:
+
+- manifest自動読込
+- name / ID / tag検索
+- family/status filter
+- repository thumbnail
+- `現在採用版` / `作業版 generated` のsource切替
+- `現在採用版`
+  - `approved_path` を表示/読込
+  - `current/approved · rNNN` 表示
+- `作業版 generated`
+  - `path` を表示/読込
+  - `working/generated` 表示
+- image workspace metadataに以下を保持
+  - `approved_revision`
+  - `approved_revision_path`
+  - `source_kind`
+- recommended size/colors反映
+- approved候補PNG export
+- manifest update candidate JSON export
+- Review queue
+- review JSON export/import
+- localStorage review state
+
+重要修正:
+
+Repository monster browserがimage editor IIFEの外から内部関数 `loadImageSource` / `imageStatus` を参照していた既存スコープ不整合を修正した。現在はbrowserコードも同じIIFE内。
+
+Review queueもmanifest `status === generated` に依存しない。approved済み個体でもworking版を再レビュー可能。
+
+主要commit:
+
+```text
+2fa26888e86cfb458b4ee9e324f58a313f669560
+```
+
+## 5. reviewとapprovalを混同しない
 
 レビュー履歴:
 
@@ -166,7 +229,7 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
-レビュー最終時点は:
+採用直前のreview最終時点:
 
 ```text
 candidate   39
@@ -174,36 +237,39 @@ needs-edit   0
 hold         1
 ```
 
-これは**採用前の品質評価履歴**であり、現在の採用状態ではない。
+これは採用前の品質評価履歴。
 
 現在の正式採用状態はmanifest / approval recordが正本:
 
 ```text
 approved 40 / 40
 rejected   0 / 40
+current revision r001 × 40
 ```
 
-## 5. asset関連主要commit
+将来workingを再レビューして `needs-edit` 等にしても、その時点でcurrent approvedを自動的に失効させない。
 
-needs-edit 5体の再生成:
+## 6. 主要commit
+
+needs-edit 5体再生成:
 
 ```text
 84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
 ```
 
-40体の `approved/` snapshot作成:
+40体 `approved/` snapshot:
 
 ```text
 d580881fff0357ffeec9ae4b684100b9a120efe5
 ```
 
-40体の `revisions/r001/` archive作成:
+40体 `revisions/r001/` archive:
 
 ```text
 955f874b15201f8002840e5977ec9675ac6223d2
 ```
 
-manifestを40/40 approved + revision metadataへ更新:
+manifest 40/40 approved + revision metadata:
 
 ```text
 67a86f518e1bc07bbf835f0494cd7a150bf02664
@@ -215,73 +281,83 @@ manifestを40/40 approved + revision metadataへ更新:
 b954d62f7528b09baff0358964edf7827b44b2b0
 ```
 
-revision workflow doc:
-
-```text
-4ff278a5813a540368f9a802d9abd6dfdfc48d5c
-```
-
-approved/revision整合性test:
-
-```text
-87e6c29899b405b703afda5d42ed687869d8c2f6
-```
-
-GitHub Actions workflow追加:
+Node test CI追加:
 
 ```text
 693fd67eb80362656b2c803b12617100e9f6ab34
 ```
 
-candidate sheet testの範囲誤判定修正:
+revision helper:
 
 ```text
-1ec5e63219baf6b0a17d2cf68f045cb2c9bc0ec5
+3cabbf61adbf0b03ba48d9ec8f8e883552656d6a
 ```
 
-## 6. monster browser / image mode
-
-`editor.html` image modeには以下が実装済み。
-
-- manifest自動読込
-- name / ID / tag検索
-- family/status filter
-- repository thumbnail
-- `approved_path` があればapproved版を優先表示
-- clickでimage modeへ読込
-- recommended size/colors反映
-- approved候補PNG export
-- manifest update candidate JSON export
-- Review queue
-- review JSON export/import
-- localStorage review state
-
-現在ブラウザ表示はapproved版を優先するが、カード上では `approved/current` と `generated/working` の区別やrevision番号をまだ明示していない。これは次のUX改善候補。
-
-ブラウザからGitHubへ自動commitはしない。
-
-## 7. integrity / CI
-
-過去に `ash_monk.png` がPNG signature/IHDR正常でもIDAT stream破損だったため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
-
-`test/monster-approved-set.test.mjs` は:
-
-- 40体すべてstatus=approved
-- approved_path実在
-- approved_revision_path実在
-- revision番号とpath一致
-- 現行approved bytesとcurrent revision bytes一致
-- 初回approval recordが40 IDを一度ずつ含む
-
-を検査する。
-
-GitHub Actions:
+revision CLI:
 
 ```text
-.github/workflows/node-tests.yml
+c7b231e4641ccaba70c147f052cab8e7e77dc38b
 ```
 
-push / PR to `master` で:
+revision unit tests:
+
+```text
+5c7ddf9b1f31062fc1cb25cc9ff030500eb22afd
+```
+
+approved/working browser UX + scope fix:
+
+```text
+2fa26888e86cfb458b4ee9e324f58a313f669560
+```
+
+review static tests updated:
+
+```text
+09bb07ea832948df7db8024cc0773cb8cb2967c2
+```
+
+browser source tests:
+
+```text
+a5e5251d414b5d61bc6dc51ecf05fa494103f13d
+```
+
+approval identity test updated for source provenance:
+
+```text
+87cdfd4c209da0df097c50a592803ed18c45840f
+```
+
+CLI safety integration test:
+
+```text
+b668896eba2d9c0773ca68a152597b3d4b33bd94
+```
+
+一時的にeditor.htmlへexact patchを適用するため使ったworkflow/scriptは適用完了後に削除済み。恒久workflowは `.github/workflows/node-tests.yml` のみ。
+
+## 7. integrity / tests / CI
+
+過去に `ash_monk.png` がPNG signature/IHDR正常でもIDAT stream破損だったため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで検査する。
+
+主要monster tests:
+
+```bash
+node --test \
+  test/monster-assets.test.mjs \
+  test/monster-roster.test.mjs \
+  test/monster-approval.test.mjs \
+  test/monster-approved-set.test.mjs \
+  test/monster-review.test.mjs \
+  test/monster-review-data.test.mjs \
+  test/monster-candidate-sheet.test.mjs \
+  test/monster-revision.test.mjs \
+  test/monster-revision-cli.test.mjs \
+  test/monster-browser-source.test.mjs
+```
+
+full:
 
 ```bash
 node test/p0-static-check.mjs
@@ -289,9 +365,21 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-を実行する。
+GitHub Actions:
 
-初回runはcandidate sheet testの範囲指定ミスで1件failしたが、採用データ自体の不整合ではなかった。範囲を `Batch 001` からHold直前までに限定して修正後、run #2 (`33833734391`) は **success**。Static check / full Node tests / whitespace check がすべてpassした。
+```text
+.github/workflows/node-tests.yml
+```
+
+push / PR to masterでfull検証を行う。
+
+browser source UX追加後、旧 `monster-approval.test.mjs` が古い呼び出し文字列を期待して1件failした。実装不具合ではなくテスト更新漏れ。修正後のrun #14:
+
+```text
+33836305903
+```
+
+は **success**。
 
 ## 8. 作業開始時の読書順
 
@@ -310,7 +398,9 @@ monster作業:
 8. `assets/monsters/manifest.json`
 9. 最新 `assets/monsters/approvals/*.json`
 10. 必要なら `assets/monsters/reviews/*.json`
-11. `test/monster-*.test.mjs`
+11. `src/monster-revision.mjs`
+12. `scripts/monster-revision.mjs`
+13. `test/monster-*.test.mjs`
 
 unified作業:
 
@@ -324,15 +414,16 @@ unified作業:
 
 ## 9. 次に何をするか
 
-ユーザーが単に「つづけて」と言う場合、直前のTrack Bを継続する。
+ユーザーが単に「つづけて」「続き」と言う場合は直前Track Bを継続する。
 
-Track Bで今後優先すること:
+Track Bの次候補:
 
-1. editorでapproved/current・generated/working・revision番号を明示的に見分けられるUXを追加
-2. 将来修正指示が来た個体だけr002以降へ進める
-3. 派生版なら元ID上書きではなく新IDを追加
+1. `generated` とcurrent `approved` のbytes差分がある個体を一覧・browserで見分けられるようにする
+2. 実際に修正指示が来た個体だけr002以降へ進める
+3. 派生版を同時使用したい場合は新IDを追加
+4. roster追加が必要になった時だけbatch/manifestを拡張
 
-CI接続は完了済みなので、再度CI基盤を作る作業へ戻らない。
+**採用/revision/rollback/CI/browser source切替の基盤は完成済み。これを作り直さない。**
 
 ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施する。
 
@@ -348,29 +439,5 @@ CI接続は完了済みなので、再度CI基盤を作る作業へ戻らない�
 - old PR #19/#21/#22/#24をそのままmergeしない
 - TOOL layers / Undo / selectionをmap dataへ勝手に永続化しない
 - revision履歴を削除・上書きしない
-- 未採用の試作でapproved版を上書きしない
-
-## 11. tests
-
-基本:
-
-```bash
-node test/p0-static-check.mjs
-node --test test/*.test.mjs
-git diff --check
-```
-
-monster主要:
-
-```bash
-node --test \
-  test/monster-assets.test.mjs \
-  test/monster-roster.test.mjs \
-  test/monster-approval.test.mjs \
-  test/monster-approved-set.test.mjs \
-  test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs \
-  test/monster-candidate-sheet.test.mjs
-```
-
-最新確認済みCI run #2 (`33833734391`): success。
+- 未採用のworking試作でapproved版を上書きしない
+- ユーザー採用判断なしにr002+へ昇格しない
