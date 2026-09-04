@@ -29,11 +29,11 @@ test("review decisions remain separate from manifest approval", () => {
   assert.ok(editor.includes('setMonsterReviewDecision("candidate")'));
   assert.ok(editor.includes('setMonsterReviewDecision("needs-edit")'));
   assert.ok(editor.includes('setMonsterReviewDecision("hold")'));
-  assert.ok(editor.includes('status === "generated"'));
+  assert.ok(editor.includes('return monsterRepoState.items.filter(item => item && item.id);'));
 });
 
-test("direct repository asset load synchronizes review target", () => {
-  assert.ok(editor.includes('if (item?.status === "generated" && item.id)'));
+test("direct repository asset load synchronizes review target regardless of approval status", () => {
+  assert.ok(editor.includes('if (item?.id)'));
   assert.ok(editor.includes('monsterReviewState.currentId = item.id'));
 });
 
