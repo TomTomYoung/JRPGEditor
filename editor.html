@@ -307,7 +307,7 @@
       #monsterRepoAssetStatus[data-state="error"] { color: #ff9a9a; }
       #monsterRepoAssetStatus[data-state="ok"] { color: #9fe0ae; }
       #monsterRepoSearch { flex: 1 1 120px; min-width: 0; }
-      #monsterRepoFamily, #monsterRepoStatus { flex: 1 1 100px; min-width: 0; }
+      #monsterRepoFamily, #monsterRepoStatus, #monsterRepoSource { flex: 1 1 100px; min-width: 0; }
     </style>
   </head>
 
@@ -333,6 +333,7 @@
           <input id="monsterRepoSearch" type="search" placeholder="名前 / ID / tag検索" aria-label="モンスター素材検索" />
           <select id="monsterRepoFamily" aria-label="モンスターfamily"><option value="">全family</option></select>
           <select id="monsterRepoStatus" aria-label="モンスターstatus"><option value="">全status</option><option value="generated">generated</option><option value="approved">approved</option></select>
+          <select id="monsterRepoSource" aria-label="開くモンスター素材版"><option value="approved">現在採用版</option><option value="working">作業版 generated</option></select>
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
         <div id="monsterRepoAssetList" aria-label="リポジトリ内モンスター素材一覧"></div>
@@ -4046,8 +4047,12 @@
           const item = imageState.monsterAsset;
           const valid = !!(item && typeof item.id === "string" && item.id);
           if (target) {
+            const sourceLabel = item?.source_kind === "working" ? "working/generated" : "current/approved";
+            const revisionLabel = Number.isInteger(item?.approved_revision)
+              ? `r${String(item.approved_revision).padStart(3, "0")}`
+              : "revision ?";
             target.textContent = valid
-              ? `編集中: ${item.name || item.id} [${item.id}] / ${item.status || "unknown"}`
+              ? `編集中: ${item.name || item.id} [${item.id}] / ${sourceLabel} / ${revisionLabel}`
               : "Monster未選択";
           }
           if (pngButton) pngButton.disabled = !valid || !imageWork.width;
@@ -4322,6 +4327,9 @@
             family: typeof item.family === "string" ? item.family : "",
             path: typeof item.path === "string" ? item.path : "",
             approved_path: typeof item.approved_path === "string" ? item.approved_path : "",
+            approved_revision: Number.isInteger(item.approved_revision) ? item.approved_revision : null,
+            approved_revision_path: typeof item.approved_revision_path === "string" ? item.approved_revision_path : "",
+            source_kind: item.source_kind === "working" ? "working" : "approved",
             batch: typeof item.batch === "string" ? item.batch : "",
             recommended_size: Array.isArray(item.recommended_size) ? item.recommended_size.slice(0, 2) : null,
             recommended_colors: Number.isFinite(Number(item.recommended_colors)) ? Number(item.recommended_colors) : null,
@@ -4477,8 +4485,6 @@
             },
           });
         }).catch(error => console.warn("Current cell sync is unavailable.", error));
-      })();
-
 
         // Repository monster asset browser. Keeps local folder assets separate and reads
         // assets/monsters/manifest.json only when served through HTTP(S).
@@ -4514,7 +4520,7 @@
         }
 
         function monsterReviewItems() {
-          return monsterRepoState.items.filter(item => item && item.status === "generated");
+          return monsterRepoState.items.filter(item => item && item.id);
         }
 
         function monsterReviewCurrentItem() {
@@ -4669,9 +4675,22 @@
 
         loadMonsterReviewState();
 
-        function monsterRepoPath(item) {
-          const raw = String(item?.approved_path || item?.path || "").replace(/^\.?\//, "");
+        function monsterRepoSourceMode() {
+          return document.getElementById("monsterRepoSource")?.value === "working" ? "working" : "approved";
+        }
+
+        function monsterRepoPath(item, source = monsterRepoSourceMode()) {
+          const selected = source === "working" ? item?.path : (item?.approved_path || item?.path);
+          const raw = String(selected || "").replace(/^\.?\//, "");
           return raw ? `./${raw}` : "";
+        }
+
+        function monsterRepoSourceLabel(item, source = monsterRepoSourceMode()) {
+          if (source === "working") return "working/generated";
+          const revision = Number.isInteger(item?.approved_revision)
+            ? `r${String(item.approved_revision).padStart(3, "0")}`
+            : "revision ?";
+          return `current/approved · ${revision}`;
         }
 
         function setMonsterRepoStatus(message, state = "") {
@@ -4704,20 +4723,21 @@
           });
         }
 
-        async function loadMonsterRepoAsset(item) {
-          if (item?.status === "generated" && item.id) {
+        async function loadMonsterRepoAsset(item, options = {}) {
+          const source = options.source === "working" ? "working" : "approved";
+          if (item?.id) {
             monsterReviewState.currentId = item.id;
             saveMonsterReviewState();
             updateMonsterReviewUi();
           }
-          const url = monsterRepoPath(item);
+          const url = monsterRepoPath(item, source);
           if (!url) throw new Error("素材pathがありません");
           setMonsterRepoStatus(`${item.name || item.id} を読込中…`);
           const response = await fetch(url, { cache: "no-store" });
           if (!response.ok) throw new Error(`画像読込失敗: HTTP ${response.status}`);
           const blob = await response.blob();
           const file = new File([blob], `${item.id || "monster"}.png`, { type: blob.type || "image/png" });
-          await loadImageSource(file, { monsterAsset: item });
+          await loadImageSource(file, { monsterAsset: { ...item, source_kind: source } });
 
           const size = Array.isArray(item.recommended_size) ? item.recommended_size : null;
           if (size && Number.isInteger(size[0]) && Number.isInteger(size[1])) {
@@ -4727,7 +4747,7 @@
           const colors = String(item.recommended_colors || "");
           const colorSelect = document.getElementById("imageColors");
           if (colorSelect && [...colorSelect.options].some(option => option.value === colors)) colorSelect.value = colors;
-          setMonsterRepoStatus(`${item.name || item.id} をimage modeへ読み込みました`, "ok");
+          setMonsterRepoStatus(`${item.name || item.id} (${monsterRepoSourceLabel(item, source)}) をimage modeへ読み込みました`, "ok");
         }
 
         function renderMonsterRepoAssets() {
@@ -4735,23 +4755,24 @@
           if (!container) return;
           container.replaceChildren();
           const items = filteredMonsterRepoItems();
+          const source = monsterRepoSourceMode();
           for (const item of items) {
             const button = document.createElement("button");
             button.type = "button";
-            button.title = `${item.name || item.id}\n${item.family || ""} / ${item.status || ""}\n${(item.tags || []).join(", ")}`;
+            button.title = `${item.name || item.id}\n${item.family || ""} / ${item.status || ""}\n${monsterRepoSourceLabel(item, source)}\n${(item.tags || []).join(", ")}`;
             const img = document.createElement("img");
             img.loading = "lazy";
             img.alt = item.name || item.id || "monster";
-            img.src = monsterRepoPath(item);
+            img.src = monsterRepoPath(item, source);
             const name = document.createElement("span");
             name.className = "monster-name";
             name.textContent = item.name || item.id || "(unnamed)";
             const meta = document.createElement("span");
             meta.className = "monster-meta";
-            meta.textContent = [item.family, item.status].filter(Boolean).join(" · ");
+            meta.textContent = [item.family, item.status, monsterRepoSourceLabel(item, source)].filter(Boolean).join(" · ");
             button.append(img, name, meta);
             button.addEventListener("click", async () => {
-              try { await loadMonsterRepoAsset(item); }
+              try { await loadMonsterRepoAsset(item, { source }); }
               catch (error) { console.error(error); setMonsterRepoStatus(error.message || String(error), "error"); }
             });
             container.appendChild(button);
@@ -4783,7 +4804,7 @@
           }
         }
 
-        for (const id of ["monsterRepoSearch", "monsterRepoFamily", "monsterRepoStatus"]) {
+        for (const id of ["monsterRepoSearch", "monsterRepoFamily", "monsterRepoStatus", "monsterRepoSource"]) {
           document.getElementById(id)?.addEventListener(id === "monsterRepoSearch" ? "input" : "change", renderMonsterRepoAssets);
         }
         document.getElementById("monsterRepoReload")?.addEventListener("click", loadMonsterRepoManifest);
@@ -4805,6 +4826,7 @@
           }
         });
         loadMonsterRepoManifest();
+      })();
 
       </script>
   </body>
