@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: Patch docs
-        run: node scripts/apply-monster-review-fingerprint-docs-v2.mjs
+        run: node scripts/apply-monster-review-fingerprint-docs-v3.mjs
       - name: Verify
         run: |
           node test/p0-static-check.mjs
