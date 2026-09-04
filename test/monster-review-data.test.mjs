@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync('assets/monsters/manifest.json', 'utf8'));
 const review = JSON.parse(readFileSync('assets/monsters/reviews/review-2026-09-04.json', 'utf8'));
 
-test('first-pass monster review covers the full manifest exactly once', () => {
+test('current monster review covers the full manifest exactly once', () => {
   assert.equal(review.format, 'dq1editor-monster-review');
   assert.equal(review.version, 1);
   assert.equal(review.summary.total, 40);
@@ -31,5 +31,5 @@ test('review summary matches decision counts', () => {
   assert.equal(review.summary.needs_edit, counts['needs-edit']);
   assert.equal(review.summary.hold, counts.hold);
   assert.equal(review.summary.unreviewed, 0);
-  assert.deepEqual(counts, { candidate: 34, 'needs-edit': 5, hold: 1 });
+  assert.deepEqual(counts, { candidate: 39, 'needs-edit': 0, hold: 1 });
 });
