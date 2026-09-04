@@ -69,6 +69,7 @@ approved            40 / 40
 rejected             0 / 40
 current revision    r001 × 40
 r002+                 0
+large/640            40 / 40
 ```
 
 `eclipse_titan` もユーザー明示判断で採用済み。以前のholdはreview履歴として保存。
@@ -91,9 +92,20 @@ approved/<id>.png
 
 revisions/rNNN/<id>.png
   = immutable accepted snapshot
+
+large/640/<id>.png
+  = current approvedから決定的に生成する640×640派生素材
 ```
 
-初回採用 `r001` は全40体保存済み。
+初回採用 `r001` は全40体保存済み。640版も40体生成済み。
+
+640版の正本・再生成:
+
+```text
+assets/monsters/large/manifest.json
+scripts/build-monster-640.mjs
+doc/monster-large-640.md
+```
 
 ### 2.3 revision基盤
 
@@ -131,24 +143,28 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - next revision上書き拒否
 - revisionは1段だけ進める
 - old revision保持
+- approved更新後は640版を再ビルドする
 
 ### 2.4 editor source/revision/diff UX
 
 `editor.html` Monsters browser:
 
-- `現在採用版` / `作業版 generated` 切替
+- `現在採用版` / `作業版 generated` / `640版` の3ソース切替
 - approvedは `approved_path`
 - workingは `path`
+- 640版は `assets/monsters/large/640/<id>.png`
 - `current/approved · rNNN` 表示
 - `working/generated` 表示
+- `large/640 · from approved rNNN` 表示
 - workspace metadataに revision/source provenance保持
+- `source_kind` は `approved` / `working` / `large640`
 - approved済み個体もReview queueでworkingを再レビュー可能
 - manifest読込後にworking/approved PNGをバイト比較
 - カードへ `working≠approved` / `working=approved` を表示
 - `変更ありだけ` filter
 - 差分件数 / 一致件数 / 判定失敗件数を一覧上部へ表示
 - Review queueの `次の変更あり` でchanged workingへ直接移動
-- `次の変更あり` は対象をworking sourceで開く
+- 640版を開いてもreview/approval/revisionは自動変更しない
 
 既存のrepository browser/IIFEスコープ不整合も修正済み。
 
@@ -158,6 +174,8 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 2fa26888e86cfb458b4ee9e324f58a313f669560  approved/working source UX + scope fix
 4615624dc8f1b369ee83a91807547a0d307bcf13  working/approved diff display + changed-only filter
 9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
+91fc4800d88d4d7bd5a8ccd31dea2e30ff1585ce  40 monster 640 derivatives
+81c69f5e3e9ddf991b56f451ba4b4aac88f3851b  editor 640 source integration
 ```
 
 ### 2.5 CLI status scan
@@ -168,6 +186,18 @@ d074d627fee4332ed0b87384ccf962b0b9dbbefb  Test monster revision status command
 ```
 
 `status` は40体のworking/current approvedをread-onlyで検査し、`changed_count` / `unchanged_count` と各個体SHA-256を返す。
+
+### 2.6 640 derivative build
+
+```bash
+node scripts/build-monster-640.mjs
+node --test test/monster-large-assets.test.mjs
+```
+
+- 48×48は13倍nearest-neighborで624×624にし、640透明canvas中央配置
+- 64×64は10倍で640×640
+- large manifestへsource revision / source SHA-256 / output SHA-256を記録
+- large setは新しいapproval revisionではない
 
 ---
 
@@ -201,6 +231,7 @@ test/monster-revision.test.mjs
 test/monster-revision-cli.test.mjs
 test/monster-browser-source.test.mjs
 test/monster-diff-filter.test.mjs
+test/monster-large-assets.test.mjs
 ```
 
 確認済み:
@@ -209,7 +240,10 @@ test/monster-diff-filter.test.mjs
 run #14 33836305903  success  browser source/revision UX後
 run #20 33836485215  success  status command/tests後
 run #29 33836841714  success  changed-only filter + diff test + one-time workflow cleanup後
+run #41 33837849084  success  640 derivative set/docs後
 ```
+
+640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。
 
 editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除。恒久workflowは `node-tests.yml` のみ。
 
@@ -221,9 +255,10 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 
 1. Review queueの判定をworking画像内容のfingerprintへ紐づけ、画像変更後の古いcandidate/holdを未判定扱いにする
 2. 実際に修正指示が来た個体だけr002へ進める
-3. 派生版は必要時に新ID追加
-4. roster追加が必要になった時だけbatch/manifestを拡張
+3. r002採用後は640派生版も再ビルドする
+4. 派生版は必要時に新ID追加
+5. roster追加が必要になった時だけbatch/manifestを拡張
 
-採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigationの基盤は完成済み。
+採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigation/640派生生成/640 source browsingの基盤は完成済み。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
