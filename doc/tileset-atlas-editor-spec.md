@@ -1,0 +1,968 @@
+# DQ1Editor Tileset / Map Chip / Atlas Editor 仕様
+
+最終更新: 2026-09-04 (JST)
+状態: **設計確定・未実装**
+作業トラック: **Track C — Tileset / Map Chip / Atlas Editor**
+
+## 1. 背景と現状判定
+
+現行 `index.html` には、タイルセット画像を1枚読み込み、単一の `tileSize` で等間隔グリッド分割し、クリック位置から `tile_id` を選択してマップへ塗る機能がある。
+
+現在の基本式:
+
+```text
+tilesPerRow = floor(image.width / tileSize)
+tile_id = y * tilesPerRow + x
+```
+
+マップ描画時も `tile_id` から同じ式でatlas上の矩形を逆算する。
+
+したがって現状は:
+
+```text
+既存:
+  タイルセットPNG読込
+  固定サイズgrid slice
+  tile選択
+  tile_idでmap paint
+
+未実装:
+  マップチップ自体の専用編集
+  tile IDとatlas座標の分離
+  atlas内配置編集
+  tile追加/複製/削除/並べ替え
+  複数画像からatlas生成
+  margin/spacing対応
+  manifest管理
+  tile property/tag管理
+  animation
+  autotile / adjacency rule
+  deterministic repack
+  atlas round-trip
+```
+
+よって「マップチップ選択」は既にあるが、「マップチップ編集 / atlas編集」は新規大型機能として扱う。
+
+---
+
+## 2. 設計上の最重要原則
+
+### 2.1 `tile_id` をatlas物理位置から分離する
+
+現行の最大の制約は、`tile_id` が実質的に「atlas上のrow-major index」になっていること。
+
+これをTrack Cでは以下へ変更する。
+
+```text
+map cell.tile_id
+      ↓ logical reference
+Tileset Manifest tiles[].id
+      ↓
+atlas rect { x, y, w, h }
+      ↓
+atlas.png
+```
+
+**atlasを並べ替えたり再packしても `tile_id` は変えない。**
+
+これにより:
+
+- atlas整理で既存mapが壊れない
+- tileを追加しても既存IDをずらさない
+- atlasの横幅を変えてもmap semanticsを維持できる
+- compact repackが可能になる
+
+### 2.2 tile IDは安定ID
+
+P0では既存互換のため `tile_id` は非負整数を維持する。
+
+ルール:
+
+- IDは一度発行したら原則変更しない
+- 削除済みIDを自動再利用しない
+- atlas順序とID順序を同一視しない
+- reorder/repackでIDを採番し直さない
+
+### 2.3 gameplay semanticsとvisual assetを混同しない
+
+既存方針を維持する。
+
+- `tile_id` = visual asset reference
+- `terrain` / `passable` / `event` = map cell gameplay semantics
+- tile manifest側に推奨属性を持たせても、既存map cellへ暗黙適用しない
+- visual画像からterrain/passableを推測しない
+
+---
+
+## 3. UI構成
+
+`editor.html` は既に大きいため、Track Cの主要UIは新規 `tileset.html` とする。
+
+想定構成:
+
+```text
+index.html
+  = gameplay map editor / tileset consumer
+
+editor.html
+  = visual layer / generic pixel editor
+
+tileset.html
+  = tileset / map chip / atlas dedicated editor
+```
+
+将来的に入口をまとめても、内部state/moduleは分離する。
+
+### 3.1 画面レイアウト
+
+#### 左: Tile Library
+
+- tile一覧
+- thumbnail
+- ID
+- name
+- tags
+- search
+- group filter
+- unused / referenced filter
+- multi-select
+- drag reorder（表示順のみ）
+
+#### 中央: Chip Editor / Atlas Preview
+
+モード切替:
+
+- `Chip`
+- `Atlas`
+- `Slice`
+- `Autotile`（後段）
+
+#### 右: Properties
+
+選択tile:
+
+- ID
+- name
+- tags
+- group
+- atlas rect
+- source provenance
+- animation membership
+- suggested terrain/passable（任意・明示適用専用）
+
+Tileset:
+
+- tileset_id
+- name
+- logical tile width / height
+- atlas width / height
+- packing mode
+- margin
+- spacing
+- background alpha
+
+---
+
+## 4. Tileset manifest format
+
+新規format:
+
+```text
+format: dq1editor-tileset
+version: 1
+```
+
+概念例:
+
+```json
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld",
+  "name": "Overworld",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 256,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "manual"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass",
+      "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+      "tags": ["field", "grass"],
+      "group": "terrain",
+      "source": {
+        "kind": "slice",
+        "source_id": "legacy-import",
+        "source_rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+      },
+      "suggested_gameplay": {
+        "terrain": "grass",
+        "passable": true
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}
+```
+
+### 必須条件
+
+- `tiles[].id` unique non-negative integer
+- `tiles[].rect` overlap禁止（明示aliasを除く）
+- rectはatlas bounds内
+- P0ではrect w/h = logical tile size
+- `atlas.image` はPNGを基本とする
+- map側はrectを保持しない
+
+---
+
+## 5. legacy grid tileset互換
+
+現行PNGを壊さない。
+
+### legacy mode
+
+`index.html` の従来形式:
+
+```text
+image + tileSize + tilesPerRow
+```
+
+は引き続き読める。
+
+### manifest conversion
+
+ユーザーが「Tileset化」を明示した場合のみ:
+
+```text
+legacy PNG
+  ↓
+grid slicer
+  ↓
+tiles[].id = existing row-major index
+  ↓
+manifest + atlas
+```
+
+これにより変換直後の `tile_id` は既存mapと完全一致する。
+
+### 禁止
+
+- legacy PNG読込だけで勝手にmanifest化しない
+- tile IDを自動remapしない
+- mapを書き換えない
+
+---
+
+## 6. Slice機能
+
+P0必須。
+
+入力:
+
+- PNG
+- JPEG
+- WebP
+
+設定:
+
+- tile width
+- tile height
+- offset X/Y
+- margin
+- spacing X/Y
+- columns/rows auto detect
+- transparent/empty tile skip option
+
+preview:
+
+- slice grid overlay
+- slice index
+- crop preview
+- selected slices import
+- all import
+
+ID assignment:
+
+- 新規tileset: 0から連番
+- 既存tileset追加: `max(existing id)+1` 以降
+- explicit ID指定可能
+
+empty tile skipでも既存importのrow-major compatibility modeではID穴を保持できる。
+
+---
+
+## 7. Map Chip編集
+
+P0では専用Chip canvasを用意しつつ、pixel editing primitiveは可能な限り `editor.html` image modeの実装をmoduleへ切り出して再利用する。
+
+必要ツール:
+
+- pen
+- eraser
+- picker
+- fill
+- line
+- rectangle
+- selection
+- selection move
+- copy/paste
+- flip H/V
+- rotate ±90
+- RGB replace
+- color→transparent
+- Undo/Redo
+- palette
+
+追加:
+
+- neighboring tile ghost preview
+- seamless edge preview
+- 2×2 / 3×3 repeat preview
+- transparent checkerboard
+- logical pixel grid
+
+### edit commit
+
+1 tile編集時:
+
+```text
+selected tile pixels
+  ↓
+working tile buffer更新
+  ↓
+atlas dirty
+  ↓
+rebuild atlas preview
+```
+
+他tileのID・pixel dataを変更しない。
+
+---
+
+## 8. Atlas編集
+
+### P0
+
+- atlas grid表示
+- tile rect表示
+- ID/name overlay
+- zoom/pan
+- tile selection
+- drag move
+- swap
+- duplicate
+- add
+- delete
+- empty slot
+- atlas canvas resize
+- row/column append
+- deterministic rebuild
+
+### P1
+
+- multi-select move
+- align/distribute
+- manual free placement（logical tile grid snap必須）
+- compact repack
+- width constraint
+- height constraint
+- power-of-two option
+- max size validation
+- padding/extrude option
+
+### packing mode
+
+最低3種:
+
+```text
+manual
+row-major
+compact
+```
+
+`compact` の具体アルゴリズムはpure module化し、入力順・tie-breakを固定して同じ入力から同じatlasを生成する。
+
+---
+
+## 9. tile追加・削除・並べ替え
+
+### add
+
+- blank tile
+- image import
+- duplicate existing
+- slice import
+
+### duplicate
+
+新IDを発行する。
+
+### delete
+
+削除前に参照検査。
+
+参照中の場合:
+
+```text
+Referenced by map(s): N
+```
+
+を出し、既定では削除拒否。
+
+force deleteは将来機能。P0では実装しない。
+
+### reorder
+
+Tile Library表示順またはatlas配置だけを変える。
+
+**tile IDは変えない。**
+
+---
+
+## 10. tile property
+
+P0:
+
+- id
+- name
+- tags
+- group
+- note
+
+P1:
+
+- suggested terrain
+- suggested passable
+- suggested encounter class
+
+これらsuggested gameplay値は**テンプレート**であり、mapへ自動反映しない。
+
+明示操作:
+
+```text
+Apply tile suggestions to selected map cells
+```
+
+のような機能を将来追加する場合も、差分preview→explicit applyを必須とする。
+
+---
+
+## 11. Animation
+
+P2。
+
+例:
+
+```json
+{
+  "id": "water_01",
+  "frames": [12, 13, 14, 13],
+  "durations_ms": [180, 180, 180, 180],
+  "loop": true
+}
+```
+
+map cellの `tile_id` は代表tile IDを保持する。
+
+rendererがanimation tableを解決する。
+
+編集UI:
+
+- frame list
+- drag reorder
+- duration
+- play/pause
+- speed preview
+
+atlas座標はanimation semanticsではない。
+
+---
+
+## 12. Autotile / adjacency
+
+P3。
+
+最初から画像推論型にはしない。
+
+**明示ルール型**とする。
+
+候補:
+
+- 4-neighbor bitmask
+- 8-neighbor bitmask
+- Wang edge/corner
+
+P3初期は4-neighborを推奨。
+
+例:
+
+```json
+{
+  "id": "water-edge",
+  "mode": "bitmask-4",
+  "members": {
+    "0": 100,
+    "1": 101,
+    "2": 102,
+    "3": 103
+  }
+}
+```
+
+map paint時:
+
+- autotile brush選択
+- target groupを塗る
+- affected neighborsのみ再評価
+- explicit result tile_idをmap cellへ保存
+
+これによりruntime rendererへautotile依存を必須にしない方式を選べる。
+
+---
+
+## 13. file layout
+
+想定:
+
+```text
+assets/tilesets/<tileset_id>/
+  manifest.json
+  atlas.png
+  sources/
+    ... optional source images
+```
+
+P1以降、個別chip sourceを保持する場合:
+
+```text
+assets/tilesets/<tileset_id>/chips/<tile_id>.png
+```
+
+ただしP0はブラウザ内working buffersを正本にし、`manifest.json + atlas.png` のround-tripをまず完成させる。
+
+source bundle/ZIPはP1。
+
+---
+
+## 14. import / export
+
+### import
+
+- manifest JSON + atlas PNG
+- legacy grid PNG
+- image folder → tiles
+- single image → slicer
+
+### export
+
+P0:
+
+- `atlas.png`
+- `manifest.json`
+
+P1:
+
+- ZIP bundle
+- individual chip PNG export
+- source preservation bundle
+
+### round-trip条件
+
+```text
+import manifest+atlas
+  ↓
+no edit
+  ↓
+export
+```
+
+で以下を保存:
+
+- tile IDs
+- rects
+- names
+- tags
+- groups
+- animation/autotile metadata
+- atlas pixel content
+
+JSONのproperty順序は保証不要だがsemantic equalityは保証する。
+
+---
+
+## 15. `index.html` integration
+
+現行 `gameplay.tileset` / map `tileset` stringは当面維持する。
+
+解決規則案:
+
+```text
+*.png / data:image/*
+  → legacy grid tileset
+
+*.json with format=dq1editor-tileset
+  → manifest tileset
+```
+
+manifest modeではmap描画時:
+
+```text
+tile_id
+ ↓
+manifest tiles[id]
+ ↓
+rect
+ ↓
+drawImage(atlas, rect...)
+```
+
+### index側追加UI
+
+- tileset manifest読込
+- current tileset表示
+- Tile Library popup/panel
+- tile search/group filter
+- selected tile name + ID
+- missing tile警告
+
+既存のsimple tileset canvasはlegacy modeとして残す。
+
+---
+
+## 16. unified map integration
+
+現行unified v2では:
+
+```text
+gameplay.tileset: string
+cells[].tile_id: integer
+```
+
+を維持する。
+
+Track C P0ではunified map versionを上げない。
+
+`gameplay.tileset` がmanifest path/idを指すだけでよい。
+
+### 重要
+
+- atlas rectをmapへ埋め込まない
+- map cellはtile IDだけを持つ
+- tileset manifestは独立asset
+- visual layer stateへtileset dataを複製しない
+
+将来asset bundleをunifiedに内包する場合は別versionで設計する。
+
+---
+
+## 17. map reference validation
+
+新規pure moduleで:
+
+```text
+map cells[].tile_id
+vs
+tileset tiles[].id
+```
+
+を検査する。
+
+結果:
+
+- missing tile ID
+- unused tile ID
+- duplicate ID
+- atlas rect invalid
+- atlas rect overlap
+- out-of-bounds rect
+
+削除・import・tileset切替時に利用する。
+
+---
+
+## 18. module構成
+
+予定:
+
+```text
+tileset.html
+src/tileset-model.mjs
+src/tileset-validation.mjs
+src/tileset-slicer.mjs
+src/tileset-atlas.mjs
+src/tileset-packer.mjs
+src/tileset-io.mjs
+src/tileset-map-refs.mjs
+src/tileset-handoff.mjs
+```
+
+後段:
+
+```text
+src/tileset-animation.mjs
+src/tileset-autotile.mjs
+```
+
+pure data処理はDOMから分離し、Node test可能にする。
+
+---
+
+## 19. browser handoff
+
+全面同期はしない。
+
+用途別one-shot handoff:
+
+### tileset → index
+
+- tileset manifest preview/use
+
+### tileset → editor image mode
+
+- selected chip pixel dataを編集
+- edit resultをtileset working stateへ戻す
+
+ここは明示操作のみ。
+
+`BroadcastChannel`でtileset全体を常時同期しない。
+
+---
+
+## 20. Undo / dirty state
+
+Track C専用Undoを持つ。
+
+Undo対象:
+
+- chip pixel edit
+- tile metadata edit
+- add/duplicate/delete
+- atlas move
+- pack
+- slice import
+
+Undo対象外:
+
+- file download
+- external map edits
+
+state:
+
+```text
+clean
+working-dirty
+atlas-dirty
+```
+
+ページ離脱時dirty warning。
+
+---
+
+## 21. performance目標
+
+P0基準:
+
+- tile数: 1〜1024
+- logical tile size: 8〜64pxを主対象
+- atlas: 最大4096×4096をhard limit候補
+- thumbnail virtualizeは512超で検討
+- pixel editorはselected tileのみ高倍率render
+- atlas rebuildはdirty時のみ
+
+2048以上のtile数はP0非対象。
+
+---
+
+## 22. validation / error policy
+
+破壊的自動修復をしない。
+
+例:
+
+- duplicate ID → reject
+- missing referenced ID → warning/error
+- rect overlap → reject export
+- out-of-bounds → reject export
+- atlas PNG dimension mismatch → reject/explicit repair
+- map sizeとは無関係
+
+repair操作はpreviewしてからexplicit apply。
+
+---
+
+## 23. tests
+
+P0で追加必須:
+
+```text
+test/tileset-model.test.mjs
+test/tileset-validation.test.mjs
+test/tileset-slicer.test.mjs
+test/tileset-atlas.test.mjs
+test/tileset-packer.test.mjs
+test/tileset-io.test.mjs
+test/tileset-map-refs.test.mjs
+test/tileset-browser-static.test.mjs
+```
+
+重点ケース:
+
+- stable tile ID
+- reorder後ID不変
+- repack後ID不変
+- legacy row-major conversion
+- slice margin/spacing
+- duplicate ID reject
+- rect overlap reject
+- bounds reject
+- missing map reference
+- delete referenced tile reject
+- manifest round-trip
+- deterministic pack
+
+---
+
+## 24. acceptance criteria
+
+### P0完了条件
+
+1. legacy tileset PNGをgrid sliceしてmanifest化できる
+2. 変換時に現行row-major `tile_id` を完全維持できる
+3. tileを個別pixel編集できる
+4. tileを追加/複製できる
+5. tileをatlas内で移動/並べ替えできる
+6. atlas位置変更でtile IDが変わらない
+7. atlas PNG + manifest JSONを書き出せる
+8. 書き出したtilesetを再読込できる
+9. `index.html` がmanifest tilesetを使ってmapを描画できる
+10. existing legacy PNG modeを壊さない
+11. missing tile referenceを検出する
+12. full Node test + static check + whitespace check pass
+
+### P1完了条件
+
+- compact repack
+- multi-select atlas editing
+- ZIP/source bundle
+- individual chip import/export
+- map usage count
+
+### P2
+
+- animation
+
+### P3
+
+- autotile / adjacency
+
+---
+
+## 25. 実装順序
+
+Track C:
+
+### C0 — pure data model
+
+1. `tileset-model.mjs`
+2. validation
+3. legacy grid adapter
+4. tests
+
+### C1 — slicer + atlas core
+
+1. slicer
+2. atlas rect model
+3. row-major/manual pack
+4. atlas builder
+5. tests
+
+### C2 — `tileset.html`
+
+1. tile library
+2. slice UI
+3. atlas preview/edit
+4. property editor
+5. import/export
+
+### C3 — chip pixel editor
+
+1. reuse/refactor existing image-mode primitives
+2. chip editing
+3. repeat/seam preview
+4. Undo
+
+### C4 — `index.html` consumer integration
+
+1. manifest load
+2. tile ID→rect resolve
+3. tile browser
+4. legacy mode coexistence
+5. reference validation
+
+### C5 — advanced atlas
+
+- compact pack
+- ZIP/source bundle
+- usage analysis
+
+### C6 — animation
+
+### C7 — autotile
+
+---
+
+## 26. 非対象 / 禁止事項
+
+Track C初期では以下をしない。
+
+- `tile_id` の自動再採番
+- atlas reorderに伴うmap自動書換え
+- visual画像からterrain/passable推測
+- gameplay cellからchip画像自動生成
+- index/editor/tilesetの全面単一SPA化
+- React/Vueへの全面移植
+- arbitrary-size sprite atlasをmap tile仕様へ混ぜる
+- object sprite / character sprite / monster atlasとの統合
+- AIによるautotile推論
+
+---
+
+## 27. 最終的な責務境界
+
+```text
+Tileset Editor
+  owns:
+    tile identity
+    tile pixels
+    atlas layout
+    tile metadata
+    animations/autotiles
+
+Gameplay Map Editor
+  owns:
+    map coordinates
+    tile_id reference
+    terrain/passable/event/encounter
+
+Visual Layer Editor
+  owns:
+    per-cell visual layers
+    raster/grid/text
+    affine/filter/blend
+```
+
+この3領域は相互参照してよいが、**暗黙に相手のstateを書き換えない**。
+
+これをTrack Cの設計原則とする。
