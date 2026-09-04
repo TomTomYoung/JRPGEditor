@@ -9,7 +9,7 @@
 
 作業を引き継ぐ場合は、最初に必ず:
 
-- [HANDOFF.md](./HANDOFF.md) — **現在地、2つの作業トラック、次の一手、禁止事項、検証方法をまとめた引継ぎ正面入口**
+- [HANDOFF.md](./HANDOFF.md) — **現在地、3つの作業トラック、次の一手、禁止事項、検証方法をまとめた引継ぎ正面入口**
 
 を読む。
 
@@ -21,12 +21,13 @@
 - [progress.md](./progress.md) — 現在の到達点、完了済み、残課題、優先順位
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` / monster browserの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export/apply境界
+- [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md) — Track C: map chip / tileset / atlas editorの大型仕様
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向けunified editor次作業指示。monster作業とは別トラック
 - [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
 - [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
 - [monster-review-2026-09-04.md](./monster-review-2026-09-04.md) — 40体一次レビュー結果、needs-edit/hold、次の修正対象
 
-## 現在の2トラック
+## 現在の3トラック
 
 ### A. unified editor
 
@@ -95,6 +96,14 @@ hold:
 - `eclipse_titan`
 
 次はneeds-edit 5体の修正→再レビュー。candidateはまだapprovedではない。
+
+### C. tileset / map chip / atlas editor
+
+状態: **仕様確定・未実装**。
+
+現状は `index.html` にlegacy grid tilesetの読込・選択・map paintのみ存在する。専用chip editor / atlas editorは未実装。
+
+仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 
 ## runtime基準
 

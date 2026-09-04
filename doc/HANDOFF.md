@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とする。
 
-## 1. 現在の2トラック
+## 1. 現在の3トラック
 
 ### Track A: unified editor
 
@@ -98,6 +98,37 @@ CI成功   ← 現在ここ
 **非採用0。40体すべて正式採用。現時点で全個体current revisionはr001。r002以上へ実昇格した個体はまだ0。**
 
 `eclipse_titan` は一次レビュー時には美術方向理由でholdだったが、ユーザーが「現状で非採用にはしない。全部採用」と明示したため現行版を正式採用。以前のholdはレビュー履歴として残す。
+
+### Track C: tileset / map chip / atlas editor
+
+現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはあるが、tile自体の専用編集、stable ID、atlas layout編集、repack、manifest、animation/autotile等は未実装。
+
+Track Cは大型機能として仕様化済み。正本:
+
+```text
+doc/tileset-atlas-editor-spec.md
+```
+
+最重要原則:
+
+- `tile_id` をatlas物理位置から分離する
+- reorder/repackしてもtile IDを変えない
+- legacy grid PNG modeを維持する
+- terrain/passable等gameplay semanticsをvisual tileから暗黙推測しない
+- 主要UIは新規 `tileset.html` とし、巨大化した `editor.html` へ直接詰め込まない
+
+実装順序:
+
+1. C0 pure tileset model / validation / legacy adapter
+2. C1 slicer / atlas core / deterministic packing
+3. C2 `tileset.html` UI
+4. C3 map chip pixel editor
+5. C4 `index.html` manifest tileset consumer integration
+6. C5 advanced atlas / bundle
+7. C6 animation
+8. C7 autotile
+
+**現在は仕様確定・未実装。**
 
 ## 2. monster assetの4層
 

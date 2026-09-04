@@ -707,3 +707,17 @@ Visual map/cell JSON v2 non-destructive round-trip。
 UX/entry integration。
 
 全面統合は最後。
+
+---
+
+## 16. Track C planned — tileset / map chip / atlas editor
+
+現状確認:
+
+- `index.html` はtileset画像load、単一 `tileSize`、自動 `tilesPerRow`、click tile選択、`tile_id` map paintを実装済み
+- `tile_id` はatlas上のrow-major indexに直接依存
+- dedicated chip editor / atlas editor / tileset manifest / stable tile ID / repack / animation / autotileは未実装
+
+大型機能としての仕様は `doc/tileset-atlas-editor-spec.md` に固定。
+
+Track Cでは既存map互換のため `tile_id` integerを維持しつつ、atlas rectからlogical IDを分離する。legacy PNG modeは残し、manifest tilesetは明示導入する。

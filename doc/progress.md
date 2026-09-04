@@ -7,10 +7,11 @@
 
 最初に `doc/HANDOFF.md` を読む。
 
-現在は2トラック並行:
+現在は3トラック並行:
 
 - Track A: unified editor
 - Track B: monster asset pipeline
+- Track C: tileset / map chip / atlas editor
 
 直前作業は Track B。
 
@@ -205,7 +206,33 @@ node --test test/monster-large-assets.test.mjs
 
 ---
 
-## 3. tests / CI
+## 3. Track C — tileset / map chip / atlas editor
+
+状態: **仕様確定・未実装**。
+
+現状の `index.html` はtileset PNGを固定gridとして読むconsumer機能のみ。tile selection / map paintは可能だが、chip編集・stable ID・atlas layout編集・manifest・repack等は未実装。
+
+仕様正本:
+
+```text
+doc/tileset-atlas-editor-spec.md
+```
+
+設計中心:
+
+```text
+map cell.tile_id
+  -> stable logical tile ID
+  -> tileset manifest tiles[].id
+  -> atlas rect
+  -> atlas.png
+```
+
+実装開始時はC0 pure data modelから行う。atlas UIから先に作らない。
+
+---
+
+## 4. tests / CI
 
 恒久workflow:
 
