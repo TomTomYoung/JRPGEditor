@@ -371,4 +371,4 @@ Monsters一覧から素材を開いた場合、image modeは編集中個体のme
 - `needs-edit`: image modeで修正してから再確認する
 - `hold`: 判断保留
 
-`review JSON` は `dq1editor-monster-review` version 1として40体分の判定を出力する。この段階では `approved` へ自動変更しない。candidateをimage modeで確認・必要なら修正し、approved PNGとmanifest更新案を書き出した後に採用する。
+`review JSON` は `dq1editor-monster-review` version 1として40体分の判定を出力し、別ブラウザ・別セッションから再読込できる。`次の未判定` で未レビュー個体だけを順送りできる。この段階では `approved` へ自動変更しない。candidateをimage modeで確認・必要なら修正し、approved PNGとmanifest更新案を書き出した後に採用する。
