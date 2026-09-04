@@ -60,7 +60,9 @@ needs-edit 5体を再生成/修正済み
   ↓
 5体再レビュー通過済み
   ↓
-39 candidate + 1 hold   ← 現在ここ
+39 candidate + 1 hold
+  ↓
+採用確認シート作成済み   ← 現在ここ
   ↓
 ユーザー確認/必要ならminor cleanup
   ↓
@@ -76,6 +78,14 @@ approved/
 - needs-edit: 0
 - hold: 1
 - unreviewed: 0
+
+採用確認用の一覧:
+
+```text
+doc/monster-candidate-sheet-2026-09-04.md
+```
+
+このシートは39 candidateをbatch別に画像付きで並べ、`eclipse_titan` をHold欄へ分離している。
 
 2026-09-04に再生成してcandidate化した5体:
 
@@ -114,7 +124,7 @@ unified editor主要PR:
 - PR #29: image mode
 - PR #30: asset browser / palette / selection / layer transfer
 - PR #31: unified map v2 / migration / validation
-- PR #32: forward adapters / read-only preview / current-cell sync
+- PR #32: unified export / migration preview / import application plan
 - PR #33: unified export / migration preview / import application plan
 
 PR #33 merge:
@@ -129,7 +139,18 @@ monster再生成5体のasset差し替えcommit:
 84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
 ```
 
-この後にreview/test/doc commitが追加されている。
+採用確認シート追加commit:
+
+```text
+59db4b73cf63a90b52d05bc746cadec28b44d93e
+```
+
+候補シート整合性test追加・整理:
+
+```text
+5df4766b7118869b0c5cfee251fff7d9b8772e03
+cfc66be893d87328539c34e4407c68eade175a19
+```
 
 ## 3. 作業開始前の読書順
 
@@ -155,10 +176,11 @@ monster再生成5体のasset差し替えcommit:
 5. `doc/monster-asset-pipeline.md`
 6. `doc/monster-roster.md`
 7. `doc/monster-review-2026-09-04.md`
-8. `assets/monsters/manifest.json`
-9. `assets/monsters/roster.json`
-10. `assets/monsters/reviews/review-2026-09-04.json`
-11. `test/monster-*.test.mjs`
+8. `doc/monster-candidate-sheet-2026-09-04.md`
+9. `assets/monsters/manifest.json`
+10. `assets/monsters/roster.json`
+11. `assets/monsters/reviews/review-2026-09-04.json`
+12. `test/monster-*.test.mjs`
 
 ## 4. 次に何をするかの判断
 
@@ -166,13 +188,15 @@ monster再生成5体のasset差し替えcommit:
 
 この文書更新時点の直前作業はmonster asset pipeline。
 
-needs-editは0になったため、次は:
+candidate確認シートまで作成済みなので、次は:
 
-1. candidate 39体をユーザー確認可能な形にまとめる
+1. `doc/monster-candidate-sheet-2026-09-04.md` を基準にユーザー採用判断を受ける
 2. ユーザー指示があれば特定個体だけminor pixel cleanup
 3. `eclipse_titan` の美術方向をユーザーへ確認
 4. ユーザーが明示採用した個体だけ `approved/` へ配置
 5. manifestを正式更新
+
+**採用指示がない状態で39 candidateをapprovedへ一括昇格しない。**
 
 `eclipse_titan` は勝手に修正・candidate化・approved化しない。hold理由は「他39体より機械/SF寄りで、ゲーム全体の美術方向確認が必要」。
 
@@ -228,7 +252,30 @@ needs-editは0になったため、次は:
 
 5体とも48×48透明PNG、元ID/path/batch維持。
 
-## 6. PNG integrityの重要事項
+## 6. candidate採用確認シート
+
+`doc/monster-candidate-sheet-2026-09-04.md` は以下を目的とする。
+
+- 39 candidateをbatch別に一望
+- generated画像を直接表示
+- ID / name / familyを確認
+- `eclipse_titan` をHold欄へ分離
+- ID列挙で採用指示を出せるようにする
+
+整合性test:
+
+```text
+test/monster-candidate-sheet.test.mjs
+```
+
+検査内容:
+
+- review JSONのcandidate 39体が全てsheetに存在
+- manifest上の各画像pathがsheetに存在
+- hold個体がcandidateセクションへ混入しない
+- hold個体がHoldセクションに存在
+
+## 7. PNG integrityの重要事項
 
 過去に `ash_monk.png` が:
 
@@ -250,7 +297,7 @@ needs-editは0になったため、次は:
 
 を確認済み。
 
-## 7. monster statusの意味
+## 8. monster statusの意味
 
 ### `generated`
 
@@ -274,7 +321,7 @@ needs-editは0になったため、次は:
 
 AI/担当者の判断だけで `status: approved` に変更しない。
 
-## 8. monster browser / review UI
+## 9. monster browser / review UI
 
 `editor.html` image modeには以下がある。
 
@@ -299,7 +346,7 @@ AI/担当者の判断だけで `status: approved` に変更しない。
 
 ブラウザからGitHubへ自動commitはしない。
 
-## 9. unified editorで絶対に混同しない境界
+## 10. unified editorで絶対に混同しない境界
 
 - `index.html`: gameplay/logical editor
 - `editor.html`: visual/layer/pixel editor
@@ -313,7 +360,7 @@ AI/担当者の判断だけで `status: approved` に変更しない。
 - visual importでgameplayを暗黙変更しない
 - size mismatchを自動crop/stretchしない
 
-## 10. テスト
+## 11. テスト
 
 基本:
 
@@ -331,7 +378,8 @@ node --test \
   test/monster-roster.test.mjs \
   test/monster-approval.test.mjs \
   test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs
+  test/monster-review-data.test.mjs \
+  test/monster-candidate-sheet.test.mjs
 ```
 
 `test/monster-review-data.test.mjs` の期待値は現在:
@@ -344,7 +392,7 @@ candidate 39 / needs-edit 0 / hold 1
 
 このセッションではリポジトリ全体のローカルcheckoutをしていないため、全Node testは未実行。GitHub Actions workflowも現在見つからない。
 
-## 11. 作業上の禁止事項
+## 12. 作業上の禁止事項
 
 明示指示がない限り:
 
@@ -358,7 +406,7 @@ candidate 39 / needs-edit 0 / hold 1
 - monster candidateを勝手にapproved化しない
 - `eclipse_titan` のholdを勝手に解除しない
 
-## 12. 作業完了時に更新するdoc
+## 13. 作業完了時に更新するdoc
 
 ### monster作業
 
@@ -369,6 +417,7 @@ candidate 39 / needs-edit 0 / hold 1
 - `doc/monster-asset-pipeline.md`
 - `doc/monster-roster.md`（status/構成に変化がある場合）
 - review doc / review JSON
+- candidate sheet（採用対象構成に変化がある場合）
 
 ### unified editor作業
 
@@ -380,14 +429,15 @@ candidate 39 / needs-edit 0 / hold 1
 - `doc/unified-editor-design.md`
 - `doc/codex-image-mode-instructions.md`
 
-## 13. 今回の完了報告
+## 14. 今回の完了報告
 
 1. Track Bを継続
-2. needs-edit 5体を再生成し48×48 PNGへ差し替え
-3. 5体を再レビューし全てcandidate化
+2. needs-edit 5体は既に再生成・candidate化済み
+3. 39 candidateを画像付き採用確認シートに整理
 4. `eclipse_titan` はhold維持
-5. manifest/rosterのID/path/statusは変更なし
-6. asset差し替えcommit: `84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1`
-7. 5 PNGのsignature/size/IDAT decode/Pillow decode確認済み
-8. 全Node testは未実行
-9. 次の一手はcandidate 39体のユーザー確認、またはTrack A P0へ戻ること
+5. `doc/monster-candidate-sheet-2026-09-04.md` を追加
+6. `test/monster-candidate-sheet.test.mjs` を追加
+7. candidate/holdのsheet整合性をtest仕様化
+8. approvedへの変更は一切行っていない
+9. full Node testはローカルcheckout不在のため未実行
+10. 次の一手はユーザー採用判断、指定個体cleanup、または `eclipse_titan` の美術方向判断
