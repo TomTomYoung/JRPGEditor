@@ -109,16 +109,14 @@ assets/monsters/reviews/review-2026-09-04.json
 
 ユーザーが2026-09-04に現行40体をすべて採用。
 
-**現在の正式状態:**
-
 ```text
 approved 40 / 40
-rejected  0 / 40
+rejected   0 / 40
 ```
 
 `eclipse_titan` も採用済み。以前のholdはレビュー履歴として残す。
 
-現在の正本:
+現在の採用正本:
 
 ```text
 assets/monsters/manifest.json
@@ -138,19 +136,19 @@ revisions/r001/<id>.png
   = immutable initial approval snapshot
 ```
 
-40体のapproved snapshot commit:
+40体approved snapshot:
 
 ```text
 d580881fff0357ffeec9ae4b684100b9a120efe5
 ```
 
-r001 archive commit:
+r001 archive:
 
 ```text
 955f874b15201f8002840e5977ec9675ac6223d2
 ```
 
-manifest approval/revision metadata commit:
+manifest approval/revision metadata:
 
 ```text
 67a86f518e1bc07bbf835f0494cd7a150bf02664
@@ -202,17 +200,23 @@ doc/monster-revision-workflow.md
 - approval candidate export
 - Review queue
 
-次のUX改善候補:
+残るUX改善候補:
 
-- approved current / generated workingを明示表示
+- approved/current と generated/working を明示表示
 - revision番号表示
 - working sourceを明示的に開く操作
 
 ---
 
-## 3. tests
+## 3. tests / CI
 
-基本:
+GitHub Actions:
+
+```text
+.github/workflows/node-tests.yml
+```
+
+push / PR to masterで:
 
 ```bash
 node test/p0-static-check.mjs
@@ -220,22 +224,9 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster主要:
+を実行。
 
-```bash
-node --test \
-  test/monster-assets.test.mjs \
-  test/monster-roster.test.mjs \
-  test/monster-approval.test.mjs \
-  test/monster-approved-set.test.mjs \
-  test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs \
-  test/monster-candidate-sheet.test.mjs
-```
-
-`test/monster-approved-set.test.mjs` 追加済み。
-
-検査:
+`test/monster-approved-set.test.mjs` は:
 
 - 40/40 approved
 - approved_path実在
@@ -244,7 +235,31 @@ node --test \
 - approved=current revision bytes
 - initial approval recordが40 IDを網羅
 
-このセッションではrepo全体のローカルcheckoutをしていないため、full Node testは未実行。
+を検査する。
+
+workflow run #1 はcandidate sheet testの範囲誤判定で1件failure。採用データ自体はpassしていた。
+
+修正commit:
+
+```text
+1ec5e63219baf6b0a17d2cf68f045cb2c9bc0ec5
+```
+
+修正後workflow run #2:
+
+```text
+33833734391
+```
+
+結果:
+
+```text
+Static check      success
+Full Node tests   success
+Whitespace check success
+```
+
+CI基盤は完成済み。
 
 ---
 
@@ -252,8 +267,10 @@ node --test \
 
 直前Track Bを続ける場合:
 
-1. CIでNode testsを自動実行可能にする
-2. editorのapproved/working/revision表示を整理
-3. 実際の差し替え指示が来た個体だけr002へ進める
+1. editorのapproved/current・generated/working・revision表示を整理
+2. 実際の差し替え指示が来た個体だけr002へ進める
+3. 派生版は必要に応じて新IDを追加
+
+CIを新たに作る作業へは戻らない。
 
 unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
