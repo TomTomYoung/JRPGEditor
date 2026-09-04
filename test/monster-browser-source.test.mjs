@@ -4,27 +4,30 @@ import { readFileSync } from "node:fs";
 
 const editor = readFileSync("editor.html", "utf8");
 
-test("monster browser exposes approved and working source selection", () => {
+test("monster browser exposes approved, working, and 640 derivative source selection", () => {
   for (const token of [
     'id="monsterRepoSource"',
     'value="approved">現在採用版',
     'value="working">作業版 generated',
+    'value="large640">640版',
     'function monsterRepoSourceMode()',
     'function monsterRepoSourceLabel(item, source = monsterRepoSourceMode())',
-    'source === "working" ? item?.path : (item?.approved_path || item?.path)',
+    'source === "large640"',
+    'assets/monsters/large/640/${item?.id}.png',
     'loadMonsterRepoAsset(item, { source })',
     'current/approved · ${revision}',
     'working/generated',
+    'large/640 · from approved ${revision}',
   ]) {
     assert.ok(editor.includes(token), `missing monster source UX token: ${token}`);
   }
 });
 
-test("monster identity snapshot preserves revision and source provenance", () => {
+test("monster identity snapshot preserves revision and three-way source provenance", () => {
   for (const token of [
     'approved_revision: Number.isInteger(item.approved_revision) ? item.approved_revision : null',
     'approved_revision_path: typeof item.approved_revision_path === "string" ? item.approved_revision_path : ""',
-    'source_kind: item.source_kind === "working" ? "working" : "approved"',
+    'item.source_kind === "large640" ? "large640"',
     'monsterAsset: { ...item, source_kind: source }',
   ]) {
     assert.ok(editor.includes(token), `missing monster provenance token: ${token}`);
