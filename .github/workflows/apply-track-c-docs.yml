@@ -1,0 +1,36 @@
+name: Apply Track C documentation
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/apply-track-c-docs.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply Track C docs
+        run: node scripts/apply-track-c-doc-patch.mjs
+      - name: Verify
+        run: |
+          node test/p0-static-check.mjs
+          node --test test/*.test.mjs
+          git diff --check
+      - name: Commit docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add doc/HANDOFF.md doc/progress.md doc/current-spec.md doc/README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Document Track C tileset atlas editor"
+          git push origin HEAD:master
