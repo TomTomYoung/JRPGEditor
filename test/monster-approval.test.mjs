@@ -24,5 +24,5 @@ test('repository monster load preserves identity and source provenance in image 
   assert.ok(editor.includes('monsterAsset:monsterMetadataSnapshot(imageState.monsterAsset)'));
   assert.ok(editor.includes('imageState.monsterAsset=importedMonster?monsterMetadataSnapshot(importedMonster):null'));
   assert.ok(editor.includes('approved_revision: Number.isInteger(item.approved_revision) ? item.approved_revision : null'));
-  assert.ok(editor.includes('source_kind: item.source_kind === "working" ? "working" : "approved"'));
+  assert.ok(editor.includes('item.source_kind === "large640" ? "large640"'));
 });
