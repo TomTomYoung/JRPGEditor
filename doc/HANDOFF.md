@@ -74,7 +74,9 @@ approved/ 40体作成
   ↓
 r001 revision snapshot 40体作成
   ↓
-manifest 40/40 approved   ← 現在ここ
+manifest 40/40 approved
+  ↓
+GitHub Actions検証成功   ← 現在ここ
 ```
 
 **現時点で非採用個体は0。40体すべて正式採用。**
@@ -148,6 +150,8 @@ moss_blob r002
 
 未採用の試作で `approved/` を上書きしない。
 
+派生版として旧版と新版を同時利用する場合は元IDを上書きせず、新IDを追加する。
+
 ## 4. reviewとapprovalを混同しない
 
 レビュー履歴:
@@ -162,7 +166,7 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
-レビュー上は最終時点で:
+レビュー最終時点は:
 
 ```text
 candidate   39
@@ -170,14 +174,13 @@ needs-edit   0
 hold         1
 ```
 
-だった。
-
 これは**採用前の品質評価履歴**であり、現在の採用状態ではない。
 
 現在の正式採用状態はmanifest / approval recordが正本:
 
 ```text
 approved 40 / 40
+rejected   0 / 40
 ```
 
 ## 5. asset関連主要commit
@@ -224,6 +227,18 @@ approved/revision整合性test:
 87e6c29899b405b703afda5d42ed687869d8c2f6
 ```
 
+GitHub Actions workflow追加:
+
+```text
+693fd67eb80362656b2c803b12617100e9f6ab34
+```
+
+candidate sheet testの範囲誤判定修正:
+
+```text
+1ec5e63219baf6b0a17d2cf68f045cb2c9bc0ec5
+```
+
 ## 6. monster browser / image mode
 
 `editor.html` image modeには以下が実装済み。
@@ -241,23 +256,15 @@ approved/revision整合性test:
 - review JSON export/import
 - localStorage review state
 
+現在ブラウザ表示はapproved版を優先するが、カード上では `approved/current` と `generated/working` の区別やrevision番号をまだ明示していない。これは次のUX改善候補。
+
 ブラウザからGitHubへ自動commitはしない。
 
-## 7. PNG integrity
+## 7. integrity / CI
 
 過去に `ash_monk.png` がPNG signature/IHDR正常でもIDAT stream破損だったため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
 
-再生成5体は:
-
-- signature
-- IHDR
-- IDAT inflate
-- full decode
-- RGBA transparency
-
-を確認済み。
-
-現在追加した `test/monster-approved-set.test.mjs` は:
+`test/monster-approved-set.test.mjs` は:
 
 - 40体すべてstatus=approved
 - approved_path実在
@@ -267,6 +274,24 @@ approved/revision整合性test:
 - 初回approval recordが40 IDを一度ずつ含む
 
 を検査する。
+
+GitHub Actions:
+
+```text
+.github/workflows/node-tests.yml
+```
+
+push / PR to `master` で:
+
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
+```
+
+を実行する。
+
+初回runはcandidate sheet testの範囲指定ミスで1件failしたが、採用データ自体の不整合ではなかった。範囲を `Batch 001` からHold直前までに限定して修正後、run #2 (`33833734391`) は **success**。Static check / full Node tests / whitespace check がすべてpassした。
 
 ## 8. 作業開始時の読書順
 
@@ -303,10 +328,11 @@ unified作業:
 
 Track Bで今後優先すること:
 
-1. approval/revisionの自動検証をCIへ接続
-2. browserでapproved版とworking/generated版を明示的に見分けられるUXを追加
-3. 将来修正指示が来た個体だけr002以降へ進める
-4. 派生版なら元ID上書きではなく新IDを追加
+1. editorでapproved/current・generated/working・revision番号を明示的に見分けられるUXを追加
+2. 将来修正指示が来た個体だけr002以降へ進める
+3. 派生版なら元ID上書きではなく新IDを追加
+
+CI接続は完了済みなので、再度CI基盤を作る作業へ戻らない。
 
 ユーザーが「Codex」「unified」「import」「map editor」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施する。
 
@@ -347,4 +373,4 @@ node --test \
   test/monster-candidate-sheet.test.mjs
 ```
 
-このセッションではrepo全体のローカルcheckoutをしていないため、full Node testはまだ未実行。
+最新確認済みCI run #2 (`33833734391`): success。
