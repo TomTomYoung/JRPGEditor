@@ -33,6 +33,33 @@ assets/monsters/large/manifest.json
 
 非整数補間を使わず、元pixelの輪郭と色を維持する。
 
+## editor.html での利用
+
+Monsters browserのsource selectorは3種類:
+
+```text
+現在採用版
+作業版 generated
+640版
+```
+
+`640版` を選ぶと:
+
+```text
+assets/monsters/large/640/<id>.png
+```
+
+をimage workspaceへ読み込む。
+
+表示ラベルは `large/640 · from approved rNNN`。workspaceの `source_kind` は `large640` として保持する。
+
+重要:
+
+- `large640` は採用revisionではない
+- 640版を開いても `approved_revision` は進めない
+- review / approved / revision metadataを自動変更しない
+- working/approved差分判定は従来どおり元pixel素材同士で行う
+
 ## 再生成
 
 ```bash
@@ -56,6 +83,21 @@ node --test test/monster-large-assets.test.mjs
 ```
 
 `test/monster-large-assets.test.mjs` はlarge manifestのsource revision / source SHA-256を現行approvedと突き合わせるため、640版の更新忘れを検出する。
+
+## 自動検証
+
+```text
+test/monster-large-assets.test.mjs
+test/monster-browser-source.test.mjs
+test/monster-approval.test.mjs
+```
+
+検証対象:
+
+- 40体すべて640×640
+- large manifestがcurrent approved revision/SHAと一致
+- editorに `large640` source optionがある
+- source provenanceがapproved/working/large640の3値で保持される
 
 ## 正本との関係
 
