@@ -124,7 +124,7 @@ unified editor主要PR:
 - PR #29: image mode
 - PR #30: asset browser / palette / selection / layer transfer
 - PR #31: unified map v2 / migration / validation
-- PR #32: unified export / migration preview / import application plan
+- PR #32: gameplay/visual forward adapters / read-only preview / current-cell sync
 - PR #33: unified export / migration preview / import application plan
 
 PR #33 merge:
