@@ -1,0 +1,43 @@
+name: Apply monster next changed review patch
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/apply-monster-next-changed.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply exact patch
+        run: node scripts/apply-monster-next-changed-patch.mjs
+
+      - name: Static check
+        run: node test/p0-static-check.mjs
+
+      - name: Node tests
+        run: node --test test/*.test.mjs
+
+      - name: Commit editor patch
+        run: |
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editor.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Navigate review queue to changed monster working assets"
+          git push origin HEAD:master
