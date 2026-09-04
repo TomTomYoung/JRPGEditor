@@ -1,0 +1,69 @@
+name: One-shot monster contact sheet
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/one-shot-monster-contact-sheet.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build review sheets
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          from PIL import Image, ImageDraw, ImageFont
+
+          manifest = json.loads(Path('assets/monsters/manifest.json').read_text(encoding='utf-8'))
+          items = manifest['monsters']
+          out = Path('monster-review-sheets')
+          out.mkdir(exist_ok=True)
+          font = ImageFont.load_default()
+
+          def checker(size):
+              im = Image.new('RGB', size, (28,32,42))
+              d = ImageDraw.Draw(im)
+              s = 12
+              for y in range(0,size[1],s):
+                  for x in range(0,size[0],s):
+                      c = (48,54,68) if ((x//s)+(y//s))%2 else (34,39,50)
+                      d.rectangle((x,y,x+s-1,y+s-1), fill=c)
+              return im
+
+          def sheet(rows, name):
+              cols=4; cellw=220; cellh=220
+              h=((len(rows)+cols-1)//cols)*cellh
+              canvas=Image.new('RGB',(cols*cellw,h),(14,18,26))
+              draw=ImageDraw.Draw(canvas)
+              for i,item in enumerate(rows):
+                  x=(i%cols)*cellw; y=(i//cols)*cellh
+                  draw.rectangle((x+4,y+4,x+cellw-5,y+cellh-5), outline=(80,96,130), width=2)
+                  p=Path(item.get('approved_path') or item['path'])
+                  src=Image.open(p).convert('RGBA')
+                  bg=checker((160,160)).convert('RGBA')
+                  scale=max(1,min(140//src.width,140//src.height))
+                  disp=src.resize((src.width*scale,src.height*scale), Image.Resampling.NEAREST)
+                  bg.alpha_composite(disp,((160-disp.width)//2,(160-disp.height)//2))
+                  canvas.paste(bg.convert('RGB'),(x+30,y+10))
+                  draw.text((x+10,y+174),item['id'],font=font,fill=(235,240,250))
+                  draw.text((x+10,y+190),f"{item.get('batch','')} | {item.get('family','')} | {item.get('recommended_size')} | {item.get('recommended_colors')}c",font=font,fill=(165,178,205))
+              canvas.save(out/name)
+
+          for batch in sorted({m.get('batch') for m in items if m.get('batch')}):
+              sheet([m for m in items if m.get('batch')==batch], f'{batch}.png')
+          sheet(items, 'all-40.png')
+          Path(out/'manifest-snapshot.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monster-review-sheets
+          path: monster-review-sheets/
+          retention-days: 1
