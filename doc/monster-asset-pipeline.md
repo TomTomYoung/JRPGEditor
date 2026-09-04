@@ -9,556 +9,283 @@
 
 DQ1Editor image mode / asset browserで扱える、軽量なオリジナルJRPGモンスター素材群を整備する。
 
-「DQ1くらい」は既存作品の固有キャラクターを複製する意味ではなく、次の抽象的な設計目安を指す。
-
-- 初期家庭用JRPG程度の情報量
-- 単体シルエット中心
-- 少色
-- 小型spriteへ落とし込みやすい
-- 正面〜やや斜め正面
-- 低解像度でも特徴が残る
-
-現在は40体production rosterを作成済み。
+「DQ1くらい」は既存作品の固有キャラクターを複製する意味ではなく、初期家庭用JRPG程度の情報量・少色・単体シルエット・低解像度可読性を設計目安とする。
 
 ---
 
 ## 2. 現在地
 
-### roster
+40体production roster:
 
 ```text
 40 / 40 generated
-5 batch × 8体
+40 / 40 approved
+```
+
+現時点で非採用個体は0。
+
+初回採用revision:
+
+```text
+r001
 ```
 
 正本:
-
-```text
-assets/monsters/roster.json
-```
-
-### manifest
 
 ```text
 assets/monsters/manifest.json
+assets/monsters/approvals/approval-2026-09-04.json
 ```
 
-### generated assets
-
-```text
-assets/monsters/generated/batch-001/
-assets/monsters/generated/batch-002/
-assets/monsters/generated/batch-003/
-assets/monsters/generated/batch-004/
-assets/monsters/generated/batch-005/
-```
-
-### review
-
-初回レビュー後にneeds-edit 5体を再生成し、再レビューまで完了。
-
-現在:
-
-```text
-total       40
-candidate   39
-needs-edit   0
-hold         1
-unreviewed   0
-```
-
-正本:
+review履歴:
 
 ```text
 assets/monsters/reviews/review-2026-09-04.json
 ```
 
-説明:
-
-```text
-doc/monster-review-2026-09-04.md
-```
-
-採用確認シート:
-
-```text
-doc/monster-candidate-sheet-2026-09-04.md
-```
-
-再生成5体のasset commit:
-
-```text
-84c9f8d7cb0b3e9c43e93d7df49f3101fdf52aa1
-```
-
-採用確認シートcommit:
-
-```text
-59db4b73cf63a90b52d05bc746cadec28b44d93e
-```
+`eclipse_titan` はreview上はhold履歴があるが、ユーザー明示判断により現行版を採用済み。
 
 ---
 
-## 3. 状態の意味
-
-### roster / manifest `generated`
-
-画像生成・格納済み。最終採用前。
-
-### review `candidate`
-
-レビュー通過。
-
-**manifestの `approved` とは別。**
-
-### review `needs-edit`
-
-見た目を修正して再レビューする。現在0体。
-
-### review `hold`
-
-技術的に壊れているとは限らない。美術方向等の判断待ち。
-
-### manifest `approved`
-
-ユーザーが最終採用した素材のみ。
-
-AI/担当者の判断だけで `approved` に変更しない。
-
----
-
-## 4. 標準フロー
-
-```text
-roster
-  ↓
-生成
-  ↓
-generated/<batch>/へ格納
-  ↓
-manifest登録
-  ↓
-DQ1Editor Monsters browser
-  ↓
-Review queue
-  ├─ candidate
-  ├─ needs-edit
-  └─ hold
-  ↓
-必要ならimage mode修正
-  ↓
-candidate sheet
-  ↓
-ユーザー採用判断
-  ↓
-approved/
-  ↓
-manifest正式更新
-```
-
-ブラウザ側からGitHubへ自動commitしない。
-
----
-
-## 5. 画像規格
+## 3. assetの3層
 
 ### generated
 
-- PNG
-- 透明背景優先
-- 1体のみ
-- 正方形
-- 中央配置
-- 背景演出なし
-- 強すぎる遠近なし
-- 足元/下端を概ね揃える
-
-### working size
-
-基本:
-
 ```text
-48×48
+assets/monsters/generated/<batch>/<id>.png
 ```
 
-大型/ボス:
+作業原本。
+
+将来:
+
+- 再生成
+- pixel cleanup
+- palette変更
+- silhouette変更
+
+を行ってよい。
+
+### approved
 
 ```text
-64×64
+assets/monsters/approved/<id>.png
 ```
 
-### colors
+現在採用中の版。
 
-目安:
+未採用の試作で上書きしない。
 
-- small: 8〜16
-- middle: 16〜32
-- boss: 32程度
+### revisions
 
-manifestの `recommended_colors` を初期作業目安とする。
+```text
+assets/monsters/revisions/rNNN/<id>.png
+```
+
+採用時点の固定snapshot。
+
+現在全40体:
+
+```text
+r001
+```
+
+旧revisionは削除・上書きしない。
 
 ---
 
-## 6. 命名
+## 4. manifest
 
-IDとfilename stemは同一。
-
-```text
-lower_snake_case.png
-```
-
-既存IDを修正時に勝手にrenameしない。
-
-variant例:
-
-```text
-moss_blob_red.png
-moss_blob_elder.png
-```
-
----
-
-## 7. manifest
-
-基本:
+現在の採用個体:
 
 ```json
 {
   "id": "moss_blob",
-  "name": "Moss Blob",
-  "status": "generated",
-  "family": "soft-body",
-  "path": "assets/monsters/generated/batch-001/moss_blob.png",
-  "batch": "batch-001",
-  "recommended_size": [48, 48],
-  "recommended_colors": 16,
-  "tags": ["small", "early-game"]
-}
-```
-
-ユーザー採用後のみ:
-
-```json
-{
   "status": "approved",
-  "approved_path": "assets/monsters/approved/moss_blob.png"
+  "path": "assets/monsters/generated/batch-001/moss_blob.png",
+  "approved_path": "assets/monsters/approved/moss_blob.png",
+  "approved_revision": 1,
+  "approved_revision_path": "assets/monsters/revisions/r001/moss_blob.png"
 }
 ```
 
-元 `path` は残す。
+意味:
+
+- `path`: working source
+- `approved_path`: current accepted asset
+- `approved_revision`: current accepted revision number
+- `approved_revision_path`: immutable snapshot matching current approved version
+
+editorは `approved_path` があればそちらを優先表示する。
 
 ---
 
-## 8. Monsters repository browser
+## 5. 初回採用
 
-`editor.html` image modeに実装済み。
+2026-09-04にユーザーが40体すべて採用。
 
-機能:
-
-- manifest自動fetch
-- manifest再読込
-- name/ID/tag検索
-- family filter
-- status filter
-- thumbnail
-- click→image mode
-- recommended size/colors反映
-- approved_path優先
-
-local file/D&D/folder browserとは別state。
-
-same-origin fetchのためHTTP server経由利用を基本とする。
-
----
-
-## 9. monster identity / approval candidate export
-
-repository monsterをimage modeで開くと、そのmonster metadataをworkspaceが保持する。
-
-image JSONにも保持。
-
-出力:
-
-### `approved PNG`
-
-現在pixel workspaceを `<id>.png` でexport。
-
-### `manifest更新JSON`
-
-対象個体を:
+approved snapshot commit:
 
 ```text
-status: approved
-approved_path: assets/monsters/approved/<id>.png
+d580881fff0357ffeec9ae4b684100b9a120efe5
 ```
 
-にした**候補manifest JSON**をexport。
+r001 archive commit:
 
-これは正式commitではない。
+```text
+955f874b15201f8002840e5977ec9675ac6223d2
+```
+
+manifest更新:
+
+```text
+67a86f518e1bc07bbf835f0494cd7a150bf02664
+```
+
+approval record:
+
+```text
+assets/monsters/approvals/approval-2026-09-04.json
+```
 
 ---
 
-## 10. Review queue
+## 6. 将来の差し替え
 
-実装済み:
+詳細:
 
-- previous
-- next
+```text
+doc/monster-revision-workflow.md
+```
+
+基本:
+
+```text
+working generated
+  ↓ 修正
+integrity check
+  ↓
+review
+  ↓
+user approval
+  ↓
+new revision snapshot
+  ↓
+approved更新
+  ↓
+manifest revision更新
+  ↓
+approval record追加
+```
+
+例:
+
+```text
+moss_blob r001 → r002
+```
+
+他39体を同時更新する必要はない。
+
+---
+
+## 7. 派生版
+
+置換なら同じID + revisionを進める。
+
+同時に別個体として使うなら新ID:
+
+```text
+moss_blob_red
+moss_blob_elder
+```
+
+元IDを失わない。
+
+---
+
+## 8. 画像規格
+
+通常:
+
+```text
+48×48 PNG
+```
+
+大型/boss:
+
+```text
+64×64 PNG
+```
+
+原則:
+
+- transparency
+- 単体
+- 正方形
+- 中央配置
+- 少色
+- 小サイズでシルエットが読める
+
+---
+
+## 9. Review queue
+
+`editor.html` image modeに実装済み:
+
+- previous / next
 - next unreviewed
 - candidate
 - needs-edit
 - hold
 - clear
 - note
-- review JSON export
-- review JSON import
+- review JSON export/import
 - localStorage persistence
-- direct repository asset click sync
 
-localStorage:
-
-```text
-dq1editor-monster-review-v1
-```
-
-review JSON:
-
-```text
-format: dq1editor-monster-review
-version: 1
-```
+review decisionとmanifest approvalは別概念。
 
 ---
 
-## 11. 2026-09-04 needs-edit再生成
+## 10. PNG integrity
 
-初回needs-editだった5体:
+過去に `ash_monk.png` で、signature/IHDR正常だがIDAT stream破損を経験した。
 
-- `rust_squire`
-- `bone_crow`
-- `grave_hound`
-- `mask_raider`
-- `thorn_wyrm`
+そのため `test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
 
-を元ID/path/batchを維持して再生成した。
-
-### `rust_squire`
-
-- 兜
-- 盾
-- 腕
-- 剣
-- 両脚
-- 錆色/金属色の鎧構造
-
-を分離し、瓶/柱状の見え方を解消。
-
-### `bone_crow`
-
-- 左右の大翼
-- 長い嘴
-- compactな鳥胴
-- 尾羽
-
-を主役化し、人型腰脚を除去。
-
-### `grave_hound`
-
-- 長い鼻先
-- 四脚
-- 水平な背中
-- 上向きの尾
-
-で四足houndの輪郭を明確化。
-
-### `mask_raider`
-
-- 斜めの長柄武器
-- 広い踏み込み
-- 肩装備
-- 副武器
-
-でraid actionを追加し `dusk_bandit` と差別化。
-
-### `thorn_wyrm`
-
-```text
-頭 → S字状の長胴 → 曲がる尾
-```
-
-を一続きの脚なしシルエットとして構成。
-
-再レビューでは5体ともcandidate。
+生成・差し替え時は必ずintegrityを確認する。
 
 ---
 
-## 12. candidate採用確認シート
-
-ユーザーが39 candidateを一望して採否を指定できるよう:
-
-```text
-doc/monster-candidate-sheet-2026-09-04.md
-```
-
-を作成済み。
-
-構成:
-
-- batch 001〜005
-- generated画像プレビュー
-- ID
-- name
-- family
-- hold個体の分離表示
-
-採用指示はID列挙で受ける。
-
-例:
-
-```text
-moss_blob, ember_moth, rust_squire を採用
-```
-
-全candidateを採用する場合でも、明示指示を受けるまでmanifest statusを変更しない。
-
-整合性test:
-
-```text
-test/monster-candidate-sheet.test.mjs
-```
-
-検査内容:
-
-- current candidate 39体が全てsheetに存在
-- manifest画像pathがsheetに存在
-- hold個体がcandidate欄に混入しない
-- hold個体がHold欄に存在
-
----
-
-## 13. hold 1体
-
-### `eclipse_titan`
-
-- boss可読性はある
-- 他39体より機械/SF寄り
-
-全体美術方向を確認するまでhold。
-
-勝手に:
-
-- 再生成
-- candidate化
-- approved化
-
-しない。
-
----
-
-## 14. 次の実作業
-
-直前Track Bを継続する場合:
-
-1. candidate sheetをユーザーが確認
-2. 採用IDまたは修正IDを受ける
-3. 修正指定があれば該当個体のみminor pixel cleanup
-4. `eclipse_titan` の美術方向を確認
-5. 明示採用された個体のみapproved候補を作る
-6. `approved/` へ格納
-7. manifest正式更新
-
-candidate→approvedを自動化しない。
-
----
-
-## 15. PNG integrity
-
-既知事例:
-
-`ash_monk.png` が一度:
-
-- signature正常
-- IHDR size正常
-- IDAT stream破損
-
-だった。
-
-対応済み:
-
-- `ash_monk` を有効な48×48 PNGへ差替え
-- `test/monster-assets.test.mjs` 強化
-
-現在testはIDAT chunksを連結し、zlib inflateまで確認する。
-
-今回再生成した5体はローカルで:
-
-- PNG signature
-- 48×48 IHDR
-- IDAT zlib inflate
-- Pillow full decode
-- RGBA transparency
-
-を確認済み。
-
----
-
-## 16. tests
-
-monster:
+## 11. tests
 
 ```bash
 node --test \
   test/monster-assets.test.mjs \
   test/monster-roster.test.mjs \
   test/monster-approval.test.mjs \
+  test/monster-approved-set.test.mjs \
   test/monster-review.test.mjs \
   test/monster-review-data.test.mjs \
   test/monster-candidate-sheet.test.mjs
 ```
 
-full:
+`test/monster-approved-set.test.mjs`:
 
-```bash
-node test/p0-static-check.mjs
-node --test test/*.test.mjs
-git diff --check
-```
-
-review-data testの現在期待値:
-
-```text
-candidate 39 / needs-edit 0 / hold 1
-```
-
-5 PNG単体のintegrity検証はpass。
-
-candidate sheet consistency testは追加済みだが、このセッションではrepo全体をローカルcheckoutしていないため実行未確認。
-
-full Node testも未実行。
+- 40/40 approved
+- approved_path exists
+- approved_revision_path exists
+- revision number/path一致
+- approved bytes = current revision bytes
+- initial approval recordが40 IDsを正確に保持
 
 ---
 
-## 17. 自動化しないもの
+## 12. 次作業
 
-- user approvalなしのapproved確定
-- editorからGitHubへの自動commit
-- candidate→approved自動昇格
-- hold自動解除
-- external AI APIをeditorへ埋込
-- roster外の大量追加を無計画に行う
+Track Bを続けるなら:
 
----
+1. CIでNode testsを自動化
+2. editor上でapproved current / generated working / revision番号を明示
+3. 差し替え依頼が来た個体だけr002以降へ進める
 
-## 18. 作業完了時doc更新
-
-最低限:
-
-- `doc/HANDOFF.md`
-- `doc/progress.md`
-- `doc/monster-asset-pipeline.md`
-- `doc/monster-roster.md`（status/構成変更時）
-- review doc
-- machine-readable review JSON
-- candidate sheet（採用対象構成に変化がある場合）
-
-別セッションがこの文書と `HANDOFF.md` だけで次の対象・判断基準・禁止事項を理解できる状態を維持する。
+40体を再生成し直す作業へ戻らない。
