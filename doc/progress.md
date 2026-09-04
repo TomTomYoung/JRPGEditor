@@ -168,7 +168,37 @@ assets/monsters/reviews/review-2026-09-04.json
 doc/monster-review-2026-09-04.md
 ```
 
-### 2.5 再生成5体の要点
+### 2.5 採用確認シート
+
+39 candidateをユーザーが一望できるよう、画像付き一覧を追加済み。
+
+```text
+doc/monster-candidate-sheet-2026-09-04.md
+```
+
+内容:
+
+- batch 001〜005ごとにcandidateを表示
+- generated PNGを直接参照
+- ID / name / familyを併記
+- `eclipse_titan` はcandidateから分離してHold欄へ表示
+- ID列挙で採用指示可能
+
+追加commit:
+
+```text
+59db4b73cf63a90b52d05bc746cadec28b44d93e
+```
+
+整合性test:
+
+```text
+test/monster-candidate-sheet.test.mjs
+```
+
+このtestはreview JSON / manifest / candidate sheetの一致を検査する。
+
+### 2.6 再生成5体の要点
 
 - `rust_squire`: 兜・盾・腕・剣・脚を分離し鎧兵化
 - `bone_crow`: 大翼・嘴・鳥胴・尾羽を主役にし人型脚を除去
@@ -183,7 +213,7 @@ doc/monster-review-2026-09-04.md
 - 元ID/path/batch維持
 - manifest/roster status変更なし
 
-### 2.6 PNG integrity
+### 2.7 PNG integrity
 
 過去に `ash_monk.png` のIDAT破損を検出したため、`test/monster-assets.test.mjs` はIDAT zlib inflateまで確認する。
 
@@ -197,11 +227,11 @@ doc/monster-review-2026-09-04.md
 
 を確認済み。
 
-### 2.7 monster次作業
+### 2.8 monster次作業
 
 直近のTrack Bを続けるなら:
 
-1. candidate 39体をユーザー確認用にまとめる
+1. `doc/monster-candidate-sheet-2026-09-04.md` を基準にユーザー採用判断
 2. 指定個体のみminor pixel cleanup
 3. `eclipse_titan` の美術方向をユーザー確認
 4. ユーザー明示採用個体のみ `approved/` へ配置
@@ -288,7 +318,8 @@ node --test \
   test/monster-roster.test.mjs \
   test/monster-approval.test.mjs \
   test/monster-review.test.mjs \
-  test/monster-review-data.test.mjs
+  test/monster-review-data.test.mjs \
+  test/monster-candidate-sheet.test.mjs
 ```
 
 `test/monster-review-data.test.mjs` は現在:
@@ -301,7 +332,9 @@ candidate 39 / needs-edit 0 / hold 1
 
 今回の5 PNG単体integrity検証はpass。
 
-このセッションではリポジトリ全体をローカルcheckoutしていないため、full Node testは未実行。`.github/workflows` も見つからず、Actionsによる自動検証は確認できていない。
+candidate sheet consistency testは追加済みだが、このセッションではrepo全体をローカルcheckoutしていないため実行未確認。
+
+full Node testも同理由で未実行。`.github/workflows` も見つからず、Actionsによる自動検証は確認できていない。
 
 ---
 
@@ -326,6 +359,6 @@ candidate 39 / needs-edit 0 / hold 1
 monster asset pipeline
 ```
 
-needs-editは解消済みなので、次はcandidate 39体のユーザー確認/採用準備。
+candidate確認シート作成済みなので、次はユーザー採用判断または指定個体cleanup。
 
 ユーザーがunified/import/Codex/map editorを明示した場合は Track A のP0 gameplay applyへ戻る。
