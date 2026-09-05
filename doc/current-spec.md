@@ -722,7 +722,7 @@ PR #36 — C2/C3/C4 baseline:
 
 - blank add / duplicate / reference-safe delete
 - atlas drag move / canvas resize / row-column append等
--一部 advanced slicer / seam-neighbor preview
+- 一部 advanced slicer / seam-neighbor preview
 - browser E2E不足
 
 C5 compact packing / ZIP-source bundle / usage analysis、C6 animation、C7 autotileは未着手。
