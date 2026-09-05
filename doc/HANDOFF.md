@@ -1,6 +1,6 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-09-04 (JST)
+最終更新: 2026-09-05 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とする。
@@ -103,7 +103,15 @@ CI成功   ← 現在ここ
 
 ### Track C: tileset / map chip / atlas editor
 
-現状の `index.html` は、1枚のtileset PNGを単一tile sizeで等間隔grid分割し、atlas上のrow-major indexをそのまま `tile_id` として利用する。タイル選択・map paintはある。Track CではC0/C1のpure model・slicer・deterministic row-major packing・atlas coreまで実装済みで、専用 `tileset.html` UI、map chip pixel editor、manifest consumer統合、animation/autotile等はまだ未実装。
+PR #37 まで master へmerge済み。**C0〜C7で予定していた主要機能は実装済みだが、仕様書の全acceptance criteriaを満たしたとは扱わない。**
+
+最新runtime基準:
+
+```text
+0f959dc57a8054a36a87af0c42dd3d875ab15005  Merge PR #37
+```
+
+Node tests workflow run #105 (`33957628029`) は **success / 105 tests pass / 0 fail**。static checkと `git diff --check` も成功。
 
 Track Cの仕様正本:
 
@@ -111,21 +119,24 @@ Track Cの仕様正本:
 doc/tileset-atlas-editor-spec.md
 ```
 
-Codex向けの現在工程指示:
+Codex向け現在工程:
 
 ```text
 doc/codex-track-c-instructions.md
 ```
 
-最重要原則:
+### 実装済み milestone
 
-- `tile_id` をatlas物理位置から分離する
-- reorder/repackしてもtile IDを変えない
-- legacy grid PNG modeを維持する
-- terrain/passable等gameplay semanticsをvisual tileから暗黙推測しない
-- 主要UIは新規 `tileset.html` とし、巨大化した `editor.html` へ直接詰め込まない
+1. C0 model / validation / legacy adapter — PR #34
+2. C1 slicer / deterministic row-major packer / atlas core — PR #35
+3. C2 `tileset.html` UI — PR #36/#37
+4. C3 chip pixel editor — PR #36/#37
+5. C4 `index.html` manifest consumer — PR #36/#37
+6. C5 advanced atlas / bundle主要機能 — PR #37
+7. C6 animation — PR #37
+8. C7 explicit bitmask-4 autotile — PR #37
 
-実装順序:
+PR #37で追加・拡張された主要機能:
 
 1. C0 pure tileset model / validation / legacy adapter **完了**
 2. C1 slicer / atlas core / deterministic packing **完了**
@@ -141,46 +152,30 @@ C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実�
 実装済み:
 
 ```text
-src/tileset-model.mjs
-src/tileset-validation.mjs
-src/tileset-legacy-adapter.mjs
-src/tileset-slicer.mjs
-src/tileset-packer.mjs
-src/tileset-atlas.mjs
-
-test/tileset-model.test.mjs
-test/tileset-validation.test.mjs
-test/tileset-legacy-adapter.test.mjs
-test/tileset-slicer.test.mjs
-test/tileset-packer.test.mjs
-test/tileset-atlas.test.mjs
+src/tileset-io.mjs
+src/tileset-animation.mjs
+src/tileset-autotile.mjs
 ```
 
-C0で確立済みの境界:
+### 重要: C0〜C7主要機能実装済み ≠ 仕様完全完了
 
-- `dq1editor-tileset` version 1 manifest model
-- logical `tiles[].id` とatlas `rect` の分離
-- reorder時もtile IDを維持
-- rect差し替え時もtile IDを維持
-- manifest validation / parse / serialize
-- duplicate ID / atlas bounds / rect overlap等の検証
-- legacy row-major grid PNGからstable IDを維持したmanifestへ変換
-- DOM非依存のpure moduleとしてNode test可能
+実コードと仕様を照合すると、次のgapが残る。
 
-主要commit / PR:
+- **blank tile add未実装**
+- duplicateの新IDが現在 `max(existing id)+1` であり、過去の最大IDを削除した後は**削除済みIDを再利用し得る**。仕様の「削除済みIDを自動再利用しない」をまだ保証していない
+- deleteのreference safetyはusage mapを明示読込した場合だけ有効。usage情報未読込でもdeleteできるため、**参照状態不明を安全側へ倒していない**
+- usage確認は現在読み込んだmap単位で、複数map横断の参照保証ではない
+- atlas drag move未実装。現在は座標入力 / swap / arrange / repack
+- atlas canvas resize / row-column append / empty-slot操作は未実装
+- slicerのtransparent/empty skip、explicit ID等の一部高度option未実装
+- neighboring tile ghost等のseam補助は限定的。3×3 repeat previewはある
+- browser実E2Eは未整備で、主にpure Node tests + static assertions
 
-```text
-dbfb1fd315af65dcc2377d8a9151e3bfa6c903e8  Implement Track C0 tileset model
-c88f874b5b298d01117a8db2d0ccc3845daf4d1a  Merge PR #34
-08451aaa02d8c1d846e767770a2adeb562be0dcb  Implement Track C1 tileset atlas core
-65e5f147f0543fa05ee5b58f84ad4c6221ae4c27  Merge PR #35
-PR #34  Implement Track C0: tileset model, validation, and legacy-grid adapter
-PR #35  Implement Track C1 tileset slicer, deterministic packer, and atlas core
-```
+### 次のTrack C作業
 
-master `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27` の Node tests workflow run #83 (`33866068386`) は success。
+**post-PR37 spec-gap hardening** を行う。新しいC番号を増やすより、既存仕様の不変条件と未完acceptance criteriaを閉じる。
 
-現在地:
+優先:
 
 ```text
 Track C specification

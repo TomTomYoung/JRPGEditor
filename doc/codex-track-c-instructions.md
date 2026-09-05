@@ -1,236 +1,184 @@
 # Codex向け Track C 実装指示
 
-最終更新: 2026-09-04 (JST)
+最終更新: 2026-09-05 (JST)
 対象ブランチ: `master`
 対象Track: **Track C — tileset / map chip / atlas editor**
+現在工程: **post-PR37 spec-gap hardening**
 
 ## 1. 最初に読む
-
-必ず以下の順で読むこと。
 
 1. `doc/HANDOFF.md`
 2. `doc/tileset-atlas-editor-spec.md`
 3. `doc/current-spec.md`
 4. `doc/progress.md`
-5. `src/tileset-model.mjs`
-6. `src/tileset-validation.mjs`
-7. `src/tileset-legacy-adapter.mjs`
-8. `src/tileset-slicer.mjs`
-9. `src/tileset-packer.mjs`
-10. `src/tileset-atlas.mjs`
-11. `test/tileset-*.test.mjs`
-12. `index.html` の既存tileset処理
+5. `tileset.html`
+6. `src/tileset-browser.mjs`
+7. `src/tileset-model.mjs` / `src/tileset-validation.mjs`
+8. `src/tileset-packer.mjs` / `src/tileset-atlas.mjs`
+9. `src/tileset-map-refs.mjs` / `src/tileset-io.mjs`
+10. `src/tileset-animation.mjs` / `src/tileset-autotile.mjs`
+11. `index.html` のlegacy/manifest/animation/autotile処理
+12. `test/tileset-*.test.mjs` と `test/pixel-editor-core.test.mjs`
 
 ## 2. 現在地
 
-C0/C1は完了してmasterへmerge済み。
+- PR #34: C0
+- PR #35: C1
+- PR #36: C2/C3/C4 baseline
+- PR #37: C5/C6/C7主要機能 + C2〜C4拡張
 
-- PR #34: C0 model / validation / legacy-grid adapter
-- PR #35: C1 slicer / deterministic row-major packer / atlas core
-
-現在のmaster基準:
-
-```text
-65e5f147f0543fa05ee5b58f84ad4c6221ae4c27
-```
-
-Node tests workflow run #83 (`33866068386`) success。
-
-**C0/C1を再実装しない。**
-
-既存pure APIを前提にC2へ進む。
-
-## 3. 今回の作業: C2 `tileset.html` UI
-
-今回のスコープは **C2のみ**。
-
-新規:
+master runtime基準:
 
 ```text
-tileset.html
+0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-必要なら小さなbrowser helper moduleを `src/` に追加してよい。ただしpure coreの責務をDOMへ戻さない。
+CI run #105 (`33957628029`): success / 105 tests pass。
 
-### C2で実装する
+**C0〜C7を再実装しない。**
 
-- Tile Library
-  - tile thumbnail
-  - stable ID表示
-  - name表示
-  - search
-  - group/tag filterの最低限
-  - tile selection
-- Slice UI
-  - PNG/JPEG/WebP load
-  - tile width/height
-  - offset X/Y
-  - margin
-  - spacing X/Y
-  - columns/rows auto detect
-  - slice overlay preview
-  - selected/all import
-  - ID assignmentは `assignSliceIds()` を使う
-- Atlas UI
-  - atlas preview
-  - tile rect overlay
-  - ID/name overlay
-  - zoom
-  - tile selection
-  - move/swap等は既存 `tileset-atlas.mjs` のAPIを利用
-  - row-major repackは `packRowMajor()` + `applyAtlasLayout()` を利用
-- Properties
-  - IDは表示中心。自動再採番しない
-  - name
-  - tags
-  - group
-  - rect表示
-- import/export
-  - manifest JSON import/export
-  - atlas PNG import
-  - atlas PNG export
-  - manifest validationを必ず通す
-- dirty state
-  - working dirty表示
-  - page離脱時warningの最低限
+ただし仕様完全完了ではない。今回は工程追加ではなく既存仕様gapを閉じる。
 
-## 4. C2では実装しない
+## 3. 今回のスコープ: spec-gap hardening
 
-以下は次段階なので今回触らない。
+### A. stable ID lifecycle correctness
 
-- C3 map chip pixel editor
-- C4 `index.html` manifest consumer integration
-- animation
-- autotile
-- compact packing
-- ZIP/source bundle
-- map使用数解析
-- React/Vue等への移植
-- `editor.html`へのTrack C UI統合
-- `tile_id`の自動再採番
-- map cellの自動書換え
+最優先。
 
-`index.html` / `editor.html` は、C2のために不要なら変更しない。
+現duplicateは `Math.max(...manifest.tiles.map(...))+1` なので、最大IDを削除した後は削除済みIDを再利用し得る。仕様の「削除済みIDを自動再利用しない」をround-trip後も保証すること。
 
-## 5. 絶対に維持する不変条件
+要件:
 
-### stable tile ID
+- 新規ID allocatorを永続化する
+- deleteでallocatorを巻き戻さない
+- export/import後も次IDが維持される
+- legacy manifestとの互換を保つ
+- 既存tile IDは一切変更しない
 
-```text
-map tile_id
-  -> logical tiles[].id
-  -> atlas rect
-```
+推奨: version 1互換のoptional top-level `next_tile_id` 等を導入し、validation/model/legacy adapter/importで整合させる。ただし同等以上に安全な永続方式なら可。
 
-atlas move / reorder / repackで `tiles[].id` を変えない。
+### B. blank tile add
 
-### legacy互換
+- logical tile sizeの透明blank tileを追加
+- allocatorから新stable IDを発行
+- pixelsByIdへ透明RGBA bufferを追加
+- atlas layoutを安全に拡張/repack
+- 既存IDは変更しない
 
-legacy grid PNGを明示変換する場合、row-major IDを維持する。
+### C. reference-safe delete境界
 
-### gameplayとの境界
+現状はusage map未読込でもdelete可能。P0ではforce deleteを実装しない方針なので、安全側へ倒す。
 
-- visual tileからterrain/passable/eventを推測しない
-- suggested gameplayがあってもmapへ暗黙適用しない
-- map dataをC2から書き換えない
+- reference stateがunknownならdeleteを拒否
+- usage mapを明示読込して0参照を確認した場合のみdelete可能
+- referencedなら拒否
+- 「1 mapだけ確認済み」と「repository全map安全」を混同しない
+- 複数map横断を実装しない場合はUI/docで境界を明示
 
-### validation
-
-破壊的な自動修復をしない。
-
-- duplicate ID: reject
-- overlap: reject
-- out-of-bounds: reject
-- invalid atlas dimensions: reject
-
-## 6. 既存API
-
-### C0
-
-`src/tileset-model.mjs`
-
-- `createTileset()`
-- `reorderTiles()`
-- `withTileRects()`
-
-`src/tileset-validation.mjs`
-
-- `validateTileset()`
-- `assertTileset()`
-- `serializeTileset()`
-- `parseTileset()`
-
-`src/tileset-legacy-adapter.mjs`
-
-- `adaptLegacyGridTileset()`
-
-### C1
-
-`src/tileset-slicer.mjs`
-
-- `sliceImageGrid()`
-- `assignSliceIds()`
-
-`src/tileset-packer.mjs`
-
-- `packRowMajor()`
-
-`src/tileset-atlas.mjs`
-
-- `moveTileRect()`
-- `swapTileRects()`
-- `applyAtlasLayout()`
-- `buildAtlasPixels()`
-
-これらの意味を重複実装しない。
-
-## 7. C2 acceptance criteria
+### D. atlas P0不足
 
 最低限:
 
-1. `tileset.html` が存在し、単独でHTTP server経由で開ける
-2. manifest JSONを読み込める
-3. atlas PNGを読み込める
-4. manifest tileを一覧・選択できる
-5. stable tile IDを表示する
-6. slicer previewが動く
-7. slice import時にstable IDを発行できる
-8. atlas previewでtile rectを確認できる
-9. move/swap/repack後もtile IDが変わらない
-10. manifest JSONを書き出せる
-11. atlas PNGを書き出せる
-12. invalid manifestは明示エラーでrejectする
-13. C3/C4へ越境しない
-14. `test/tileset-browser-static.test.mjs` を追加する
-15. existing tileset pure testsを壊さない
-16. full Node testsを通す
+- atlas canvas上のdrag move
+- atlas width/height resize
+- row/column appendまたは同等の安全な拡張操作
+- overlap / out-of-boundsはvalidationでreject
+- move/resizeでtile IDを変更しない
+
+### E. tests / browser validation
+
+追加必須:
+
+- deleted-max-ID後も新IDが再利用されない
+- export/import後もallocatorが継続
+- blank add
+- unknown-reference delete reject
+- referenced delete reject
+- unreferenced delete preserves other IDs
+- drag/resize preserves stable IDs
+- invalid overlap/bounds reject
+- existing compact/animation/autotile testsを維持
+
+可能ならHTTP/browser smoke/E2Eを追加。実行不能ならPR本文に明記。
+
+## 4. 今回やらない
+
+- C0〜C7の作り直し
+- animation/autotileの別方式への全面再設計
+- gameplay semanticsの画像推測
+- tile ID remap
+- map cellの暗黙書換え
+- force delete
+- React/Vue移植
+- unified editor import apply
+
+## 5. 絶対不変条件
+
+```text
+map cell.tile_id
+  -> stable logical tiles[].id
+  -> atlas rect
+  -> atlas pixels
+```
+
+- atlas reorder / move / repack / compact / resizeでtile IDを変更しない
+- deleted IDを自動再利用しない
+- legacy PNG modeを維持
+- manifest modeはstable IDでrectを解決
+- gameplay semanticsをvisual tileから推測しない
+- destructive auto-repair禁止
+- duplicate ID / overlap / out-of-boundsを黙って修復しない
+
+## 6. 既存実装を再利用する
+
+- C0/C1 pure APIs
+- `src/pixel-editor-core.mjs`
+- `src/tileset-map-refs.mjs`
+- `src/tileset-io.mjs`
+- `src/tileset-animation.mjs`
+- `src/tileset-autotile.mjs`
+- `packCompact`
+
+意味をDOM側へ重複実装しない。
+
+## 7. acceptance criteria
+
+1. deleted IDをexport/import後も再利用しない
+2. blank addが新stable IDで動く
+3. unknown reference stateではdelete拒否
+4. referenced delete拒否
+5. unreferenced deleteで他ID不変
+6. drag moveでID不変
+7. atlas resize/appendで既存ID/rectを意図せず破壊しない
+8. invalid overlap/bounds reject
+9. legacy consumerを壊さない
+10. manifest/compact/animation/autotileを壊さない
+11. full Node tests pass
+12. static check pass
+13. `git diff --check` pass
 
 ## 8. 必須検証
 
 ```bash
 node test/p0-static-check.mjs
-node --test test/tileset-*.test.mjs
+node --test test/tileset-*.test.mjs test/pixel-editor-core.test.mjs
 node --test test/*.test.mjs
 git diff --check
 ```
 
-可能ならHTTP smoke testも行う。
-
-browser E2Eを実行できない場合は、その事実をPR本文に明記する。
-
 ## 9. PR単位
 
-C2完了時点でPRを作成して停止する。
+このhardeningを1 PRとして完了させて停止する。
 
-**C3以降へ自動的に進まない。**
+PR本文に:
 
-PR本文には:
-
-- 変更範囲
-- stable ID invariantの維持方法
-- 使用した既存pure API
+- stable ID allocatorの永続方式
+- deleted ID非再利用の保証方法
+- blank add
+- delete safetyの境界
+- atlas drag/resize
 - tests
-- browser E2E実施有無
-- C3/C4未実装であること
+- browser smoke/E2E実施有無
+- C0〜C7既存機能を壊していないこと
 
 を明記する。

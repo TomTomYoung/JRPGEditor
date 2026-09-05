@@ -1,49 +1,46 @@
 # DQ1Editor Tileset / Map Chip / Atlas Editor 仕様
 
-最終更新: 2026-09-04 (JST)
-状態: **設計確定・未実装**
+最終更新: 2026-09-05 (JST)
+状態: **設計正本。PR #37まででC0〜C7主要機能実装済み。spec-gap hardening未完**
 作業トラック: **Track C — Tileset / Map Chip / Atlas Editor**
 
 ## 1. 背景と現状判定
 
-現行 `index.html` には、タイルセット画像を1枚読み込み、単一の `tileSize` で等間隔グリッド分割し、クリック位置から `tile_id` を選択してマップへ塗る機能がある。
+Track CはPR #34〜#37で段階実装済み。
 
-現在の基本式:
-
-```text
-tilesPerRow = floor(image.width / tileSize)
-tile_id = y * tilesPerRow + x
-```
-
-マップ描画時も `tile_id` から同じ式でatlas上の矩形を逆算する。
-
-したがって現状は:
+現在:
 
 ```text
-既存:
-  タイルセットPNG読込
-  固定サイズgrid slice
-  tile選択
-  tile_idでmap paint
-
-未実装:
-  マップチップ自体の専用編集
-  tile IDとatlas座標の分離
-  atlas内配置編集
-  tile追加/複製/削除/並べ替え
-  複数画像からatlas生成
-  margin/spacing対応
-  manifest管理
-  tile property/tag管理
-  animation
-  autotile / adjacency rule
-  deterministic repack
-  atlas round-trip
+C0 model / validation / legacy adapter                 完了
+C1 slicer / deterministic row-major pack / atlas core 完了
+C2 tileset.html UI                                     主要実装済み
+C3 chip pixel editor                                   主要実装済み
+C4 index.html manifest consumer                        主要実装済み
+C5 advanced atlas / bundle                             主要実装済み
+C6 animation                                           主要実装済み
+C7 explicit bitmask-4 autotile                         主要実装済み
+post-PR37 spec-gap hardening                           次
 ```
 
-よって「マップチップ選択」は既にあるが、「マップチップ編集 / atlas編集」は新規大型機能として扱う。
+最新runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005` (PR #37 merge)。CI run #105 `33957628029` は105 tests pass。
 
----
+PR #37でC5 compact packing / power-of-two / ZIP bundle / usage count、C6 animation、C7 explicit 4-neighbor autotileまで実装された。
+
+ただし、**工程ラベルC0〜C7が埋まったことと本仕様のacceptance criteria完全達成は同義ではない。**
+
+現時点の主な未充足・hardening対象:
+
+- blank tile add
+- deleted ID非再利用の永続保証。現duplicateの `max(existing id)+1` は最大ID削除後に旧IDを再利用し得る
+- deleteはusage map未読込時にreference state unknownでも実行可能。P0 safetyとして未完成
+- 複数map横断のreference safety
+- atlas drag move
+- atlas canvas resize / row-column append / empty-slot操作
+- slicerのtransparent/empty skip、explicit ID等の一部高度option
+- neighboring ghost等のseam preview補助の一部
+- browser smoke/E2E
+
+次工程はC番号追加ではなく **post-PR37 spec-gap hardening** とする。
 
 ## 2. 設計上の最重要原則
 
@@ -694,30 +691,31 @@ tileset tiles[].id
 
 ## 18. module構成
 
-予定:
+実装済み:
 
 ```text
 tileset.html
 src/tileset-model.mjs
 src/tileset-validation.mjs
+src/tileset-legacy-adapter.mjs
 src/tileset-slicer.mjs
 src/tileset-atlas.mjs
 src/tileset-packer.mjs
-src/tileset-io.mjs
+src/tileset-browser.mjs
+src/pixel-editor-core.mjs
 src/tileset-map-refs.mjs
-src/tileset-handoff.mjs
 ```
 
-後段:
+未実装/後段候補:
 
 ```text
-src/tileset-animation.mjs
-src/tileset-autotile.mjs
+src/tileset-io.mjs          optional P0/P1整理候補
+src/tileset-handoff.mjs     explicit handoffをmodule化する場合
+src/tileset-animation.mjs   C6
+src/tileset-autotile.mjs    C7
 ```
 
 pure data処理はDOMから分離し、Node test可能にする。
-
----
 
 ## 19. browser handoff
 
@@ -804,37 +802,70 @@ repair操作はpreviewしてからexplicit apply。
 
 ## 23. tests
 
-P0で追加必須:
+現在存在する主要Track C tests:
 
 ```text
 test/tileset-model.test.mjs
 test/tileset-validation.test.mjs
+test/tileset-legacy-adapter.test.mjs
 test/tileset-slicer.test.mjs
 test/tileset-atlas.test.mjs
 test/tileset-packer.test.mjs
-test/tileset-io.test.mjs
 test/tileset-map-refs.test.mjs
 test/tileset-browser-static.test.mjs
+test/tileset-manifest-consumer.test.mjs
+test/pixel-editor-core.test.mjs
 ```
 
 重点ケース:
 
 - stable tile ID
-- reorder後ID不変
-- repack後ID不変
+- reorder / repack / rect move後ID不変
 - legacy row-major conversion
 - slice margin/spacing
 - duplicate ID reject
-- rect overlap reject
-- bounds reject
-- missing map reference
-- delete referenced tile reject
-- manifest round-trip
+- rect overlap / bounds reject
+- missing / unused map reference
+- manifest semantic round-trip
 - deterministic pack
+- pixel primitive immutability / determinism
+- legacy + manifest consumer coexistence
 
----
+P0 gap closureで追加すべき重点:
+
+- add / duplicate ID allocation
+- referenced delete拒否
+- unreferenced delete後ID不変
+- atlas resize / interactive move
+- lifecycle後manifest+atlas round-trip
 
 ## 24. acceptance criteria
+
+### 現在のP0判定 (2026-09-05)
+
+実装済み/概ね到達:
+
+- legacy row-major ID維持のpure adapter
+- stable IDとatlas rect分離
+- per-tile pixel editing baseline
+- atlas move-by-coordinate / swap / deterministic row-major repack
+- atlas PNG + manifest JSON export/import baseline
+- `index.html` manifest tileset rendering
+- legacy PNG mode coexistence
+- missing tile reference検出
+- full Node/static/whitespace CI
+
+未充足または要補強:
+
+- blank tile add
+- selected tile duplicate
+- referenced delete既定拒否
+- atlas drag move
+- atlas canvas resize / row-column append
+- P0 lifecycle全体のround-trip test
+- browser実E2E
+
+したがって **P0はまだ完全完了扱いにしない。**
 
 ### P0完了条件
 
@@ -867,49 +898,32 @@ test/tileset-browser-static.test.mjs
 
 - autotile / adjacency
 
----
-
 ## 25. 実装順序
 
 Track C:
 
-### C0 — pure data model
+### C0 — pure data model — 完了 (PR #34)
 
-1. `tileset-model.mjs`
-2. validation
-3. legacy grid adapter
-4. tests
+### C1 — slicer + atlas core — 完了 (PR #35)
 
-### C1 — slicer + atlas core
+### C2 — `tileset.html` UI baseline — 実装済み (PR #36)
 
-1. slicer
-2. atlas rect model
-3. row-major/manual pack
-4. atlas builder
-5. tests
+Tile Library / Slice / Atlas / Properties / import-exportを実装。
 
-### C2 — `tileset.html`
+### C3 — chip pixel editor baseline — 実装済み (PR #36)
 
-1. tile library
-2. slice UI
-3. atlas preview/edit
-4. property editor
-5. import/export
+pixel primitive、Undo/Redo、selection/copy-paste、transform、3×3 repeat previewを実装。
 
-### C3 — chip pixel editor
+### C4 — `index.html` consumer baseline — 実装済み (PR #36)
 
-1. reuse/refactor existing image-mode primitives
-2. chip editing
-3. repeat/seam preview
-4. Undo
+manifest load、stable ID→rect resolve、tile browser、legacy coexistence、reference validationを実装。
 
-### C4 — `index.html` consumer integration
+### P0 gap closure — 次
 
-1. manifest load
-2. tile ID→rect resolve
-3. tile browser
-4. legacy mode coexistence
-5. reference validation
+- add / duplicate / safe delete
+- atlas drag / resize系
+- lifecycle / round-trip test強化
+- browser smoke/E2E補強
 
 ### C5 — advanced atlas
 
@@ -920,8 +934,6 @@ Track C:
 ### C6 — animation
 
 ### C7 — autotile
-
----
 
 ## 26. 非対象 / 禁止事項
 
