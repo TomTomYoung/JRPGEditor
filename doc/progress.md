@@ -208,9 +208,9 @@ node --test test/monster-large-assets.test.mjs
 
 ## 3. Track C — tileset / map chip / atlas editor
 
-状態: **C0/C1完了、C2/C3/C4 baseline実装済み。P0仕様gap closureが次。**
+状態: **C0〜C7実装済み**。
 
-PR:
+`index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
 
 - #34 C0 model / validation / legacy adapter
 - #35 C1 slicer / deterministic packer / atlas core
@@ -231,7 +231,13 @@ PR:
 - `src/pixel-editor-core.mjs`
 - `src/tileset-map-refs.mjs`
 
-追加browser module:
+実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
+
+C5ではdeterministic compact packing、power-of-two atlas option、map usage count、参照中tileの削除拒否、tile duplicate、individual chip PNG export、multi-select rect arrangement、manifest/atlas/chipsを含むZIP source bundleを実装済み。
+
+C6ではanimation定義のvalidation/CRUD/frame resolution、`tileset.html` の編集・再生preview、`index.html` のrepresentative tile ID runtime描画を実装済み。
+
+C7では明示的4-neighbor bitmask autotile ruleのvalidation/CRUDと、affected neighborsだけを再評価して結果tile IDを保存するgameplay brushを実装済み。Track CのC0〜C7工程は完了。
 
 - `src/tileset-browser.mjs`
 
@@ -304,13 +310,9 @@ Track Cを続ける場合:
 
 1. C0 pure tileset model / validation / legacy grid adapter（完了）
 2. C1 slicer / atlas core / deterministic row-major packing（完了）
-3. C2 `tileset.html` UI baseline（実装済み）
-4. C3 chip pixel editor baseline（実装済み）
-5. C4 `index.html` manifest consumer baseline（実装済み）
-6. **P0 gap closure（次）**: add / duplicate / safe delete / atlas P0不足 / round-trip tests
-7. C5 advanced atlas: compact pack / ZIP-source bundle / usage analysis
-8. C6 animation
-9. C7 autotile
+3. C2 `tileset.html` UI（完了）
+4. C3 chip pixel editor
+5. C4 `index.html` manifest tileset consumer integration
 
 `tileset` / `atlas` / `map chip` が明示された場合はTrack Cへ進む。
 

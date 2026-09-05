@@ -36,3 +36,40 @@ export function packRowMajor(tiles, { tileWidth, tileHeight = tileWidth, columns
     height: margin * 2 + (usedRows ? usedRows * tileHeight + (usedRows - 1) * spacing : 0),
   };
 }
+
+function nextPowerOfTwo(value) {
+  let result = 1;
+  while (result < value) result *= 2;
+  return result;
+}
+
+/** Deterministically choose the smallest-area uniform grid within an optional width limit. */
+export function packCompact(tiles, {
+  tileWidth,
+  tileHeight = tileWidth,
+  margin = 0,
+  spacing = 0,
+  maxWidth = 4096,
+  powerOfTwo = false,
+} = {}) {
+  if (!Number.isInteger(maxWidth) || maxWidth <= 0) throw new TypeError("maxWidth must be a positive integer");
+  if (typeof powerOfTwo !== "boolean") throw new TypeError("powerOfTwo must be a boolean");
+  const maximumColumns = Math.floor((maxWidth - margin * 2 + spacing) / (tileWidth + spacing));
+  if (maximumColumns < 1) throw new RangeError("maxWidth cannot fit one tile");
+  if (!tiles.length) return packRowMajor(tiles, { tileWidth, tileHeight, columns: 1, margin, spacing });
+
+  let best = null;
+  for (let columns = 1; columns <= Math.min(maximumColumns, tiles.length); columns++) {
+    const layout = packRowMajor(tiles, { tileWidth, tileHeight, columns, margin, spacing });
+    const width = powerOfTwo ? nextPowerOfTwo(layout.width) : layout.width;
+    const height = powerOfTwo ? nextPowerOfTwo(layout.height) : layout.height;
+    if (width > maxWidth) continue;
+    const candidate = { ...layout, width, height };
+    const score = [width * height, Math.max(width, height), Math.abs(width - height), columns];
+    if (!best || score.some((value, index) => value < best.score[index] && score.slice(0, index).every((prior, priorIndex) => prior === best.score[priorIndex]))) {
+      best = { layout: candidate, score };
+    }
+  }
+  if (!best) throw new RangeError("No compact layout fits maxWidth");
+  return best.layout;
+}

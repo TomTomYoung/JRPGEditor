@@ -12,7 +12,21 @@ test("tileset C2 page exposes the required browser controls", () => {
     "atlasFile", "exportManifest", "exportAtlas", "dirtyState", "propertiesForm",
     "chipCanvas", "chipTool", "chipUndo", "chipRedo", "chipRepeatCanvas",
     "chipCopy", "chipPaste", "chipSelectionCancel",
+    "compactBtn", "compactMaxWidth", "usageMapFile", "duplicateTile", "deleteTile", "exportTile", "arrangeSelected", "exportBundle",
+    "animationList", "animationId", "animationFrames", "animationDurations", "saveAnimation", "playAnimation", "animationPreview",
+    "autotileList", "autotileId", "autotileMembers", "saveAutotile", "deleteAutotile",
   ]) assert.match(html, new RegExp(`id=["']${id}["']`), `missing #${id}`);
+});
+
+test("tileset C7 exposes explicit autotile rule editing", () => {
+  assert.match(browserModule, /\bupsertAutotile\b/);
+  assert.match(browserModule, /\bremoveAutotile\b/);
+  assert.match(browserModule, /mode:"bitmask-4"/);
+});
+
+test("tileset C6 exposes validated animation editing and playback", () => {
+  for (const api of ["upsertAnimation", "removeAnimation", "resolveAnimationFrame"]) assert.match(browserModule, new RegExp(`\\b${api}\\b`));
+  assert.match(browserModule, /requestAnimationFrame\(animationTick\)/);
 });
 
 test("tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs", () => {
@@ -30,6 +44,15 @@ test("tileset C3 exposes non-destructive chip editing through shared pixel primi
   }
   assert.match(browserModule, /chipHistory/);
   assert.match(browserModule, /3×3 repeat preview|chipRepeatCanvas/);
+});
+
+test("tileset C5 exposes compact packing and reference-safe tile operations", () => {
+  assert.match(browserModule, /\bpackCompact\b/);
+  assert.match(browserModule, /countTileReferences/);
+  assert.match(browserModule, /is referenced by/);
+  assert.match(browserModule, /Math\.max\(\.\.\.manifest\.tiles\.map/);
+  assert.match(browserModule, /buildTilesetBundle/);
+  assert.match(browserModule, /selectedIds/);
 });
 
 test("tileset C2 keeps later tracks out of scope", () => {

@@ -1,4 +1,6 @@
 import { TILESET_FORMAT, TILESET_VERSION } from "./tileset-model.mjs";
+import { validateAnimationDefinitions } from "./tileset-animation.mjs";
+import { validateAutotileDefinitions } from "./tileset-autotile.mjs";
 
 const PACKING_MODES = new Set(["manual", "row-major", "compact"]);
 
@@ -80,6 +82,12 @@ export function validateTileset(tileset) {
 
   for (const field of ["animations", "autotiles", "groups"]) {
     if (!Array.isArray(tileset[field])) errors.push(`${field} must be an array`);
+  }
+  if (Array.isArray(tileset.animations) && Array.isArray(tileset.tiles)) {
+    errors.push(...validateAnimationDefinitions(tileset.animations, new Set(tileset.tiles.map(tile => tile?.id))));
+  }
+  if (Array.isArray(tileset.autotiles) && Array.isArray(tileset.tiles)) {
+    errors.push(...validateAutotileDefinitions(tileset.autotiles, new Set(tileset.tiles.map(tile => tile?.id))));
   }
   return errors;
 }

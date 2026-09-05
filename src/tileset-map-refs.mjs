@@ -23,3 +23,11 @@ export function validateMapTileReferences(cells, tileset) {
     unusedIds: [...tileIds].filter(id => !referencedIds.has(id)).sort((a, b) => a - b),
   };
 }
+
+/** Count references by logical ID for usage displays and safe-delete checks. */
+export function countTileReferences(cells, tileset) {
+  const result = validateMapTileReferences(cells, tileset);
+  const counts = new Map(tileset.tiles.map(tile => [tile.id, 0]));
+  for (const cell of cells) if (counts.has(cell?.tile_id)) counts.set(cell.tile_id, counts.get(cell.tile_id) + 1);
+  return { counts, ...result };
+}

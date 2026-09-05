@@ -22,6 +22,9 @@
       <label>Zoom <input id="atlasZoom" type="range" min="1" max="8" value="2"></label>
       <label>Columns <input id="packColumns" type="number" min="1" value="8" style="width:70px"></label>
       <button id="repackBtn">Row-major repack</button><button id="swapBtn" disabled>Swap with selected…</button>
+      <label>Max width <input id="compactMaxWidth" type="number" min="1" value="4096" style="width:90px"></label>
+      <label><input id="compactPowerOfTwo" type="checkbox"> Power of 2</label><button id="compactBtn">Compact repack</button>
+      <button id="arrangeSelected" disabled>Arrange selected</button>
     </div>
     <div class="canvas-wrap"><canvas id="atlasCanvas" width="512" height="320"></canvas></div>
     <p class="hint">Tileをクリックして選択。MoveはPropertiesで座標を指定します。repack/swap/moveでも論理IDは変わりません。</p>
@@ -50,7 +53,8 @@
     <h2>Files</h2>
     <div class="row"><label>Manifest JSON<input id="manifestFile" type="file" accept="application/json,.json"></label></div>
     <div class="row"><label>Atlas PNG<input id="atlasFile" type="file" accept="image/png"></label></div>
-    <div class="row"><button id="exportManifest">Export manifest</button><button id="exportAtlas">Export atlas PNG</button></div>
+    <div class="row"><button id="exportManifest">Export manifest</button><button id="exportAtlas">Export atlas PNG</button><button id="exportBundle">Export ZIP bundle</button></div>
+    <div class="row"><label>Usage map JSON<input id="usageMapFile" type="file" accept="application/json,.json"></label></div>
     <div id="message" class="message" role="status"></div>
     <h2 style="margin-top:18px">Properties</h2>
     <div id="propertiesEmpty" class="empty">Tileを選択してください</div>
@@ -62,7 +66,22 @@
       <div class="row"><label>Rect X<input id="rectX" type="number" min="0"></label><label>Rect Y<input id="rectY" type="number" min="0"></label></div>
       <label>Rect (read-only)<input id="rectDisplay" readonly></label>
       <button id="applyProperties" class="primary">Apply properties / move</button>
+      <div class="row"><button id="duplicateTile">Duplicate tile</button><button id="exportTile">Export tile PNG</button><button id="deleteTile" class="danger">Delete tile</button></div>
+      <div id="tileUsage" class="hint">Map usage: not loaded</div>
     </div>
+    <h2 style="margin-top:18px">Animations</h2>
+    <select id="animationList" size="4" style="width:100%"></select>
+    <label>Animation ID<input id="animationId" placeholder="water"></label>
+    <label>Frame tile IDs<input id="animationFrames" placeholder="12, 13, 14, 13"></label>
+    <label>Durations ms<input id="animationDurations" placeholder="180, 180, 180, 180"></label>
+    <label><input id="animationLoop" type="checkbox" checked> Loop</label>
+    <div class="row"><button id="saveAnimation" class="primary">Add / Update</button><button id="deleteAnimation">Delete</button><button id="playAnimation">Play</button></div>
+    <canvas id="animationPreview" width="192" height="192"></canvas>
+    <h2 style="margin-top:18px">Autotiles (4-neighbor)</h2>
+    <select id="autotileList" size="4" style="width:100%"></select>
+    <label>Rule ID<input id="autotileId" placeholder="water-edge"></label>
+    <label>Mask → tile ID JSON<textarea id="autotileMembers" placeholder='{"0":100,"1":101,"2":102}'></textarea></label>
+    <div class="row"><button id="saveAutotile" class="primary">Add / Update</button><button id="deleteAutotile">Delete</button></div>
   </section>
 </main>
 <script type="module" src="./src/tileset-browser.mjs"></script>

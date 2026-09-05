@@ -612,7 +612,7 @@ git diff --check
 
 PR #36 merge後 master Node tests workflow run #96 (`33941657082`) success。
 
-`node --test test/*.test.mjs` は **89 tests / 89 pass / 0 fail**。static checkは `index.html` / `editor.html` / `unified-preview.html` / `tileset.html` を対象に成功。
+実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
 
 実ブラウザE2Eはまだ限定的。
 
@@ -624,18 +624,7 @@ PR #36 merge後 master Node tests workflow run #96 (`33941657082`) success。
 
 ### Track C直近
 
-C0/C1完了。PR #36でC2/C3/C4 baselineがmasterへ入った。
-
-ただしTrack C仕様P0の全項目は未完了。次は **P0 gap closure**:
-
-- blank tile add
-- duplicate with new stable ID
-- reference-safe delete
-- atlas drag move / resize系P0不足
-- lifecycle / round-trip test強化
-- browser smoke/E2E補強
-
-これを終えてからC5 advanced atlas（compact / ZIP-source bundle / usage analysis）へ進む。
+C0/C1/C2完了。`tileset.html` はTile Library、Slice、Atlas、Properties、import/exportを提供する。C3/C4は未実装。
 
 ### unified track P0
 
@@ -676,7 +665,7 @@ UX/entry integration。
 
 ## 16. Track C — tileset / map chip / atlas editor
 
-状態: **C0/C1完了、C2/C3/C4 baseline実装済み。P0完全完了ではない。**
+状態: **C0〜C7完了**。
 
 PR #34 — C0:
 
@@ -720,12 +709,11 @@ PR #36 — C2/C3/C4 baseline:
 
 現時点の明確なP0 gap:
 
-- blank add / duplicate / reference-safe delete
-- atlas drag move / canvas resize / row-column append等
-- 一部 advanced slicer / seam-neighbor preview
-- browser E2E不足
+`index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
 
-C5 compact packing / ZIP-source bundle / usage analysis、C6 animation、C7 autotileは未着手。
+C2 UI、C3 pixel editor、C4 index consumerまで完了。
+
+C5はcompact packing、power-of-two option、map usage count、reference-safe delete、duplicate、individual chip export、multi-select rect arrangement、ZIP/source bundleまで完了。C6はanimation validation、編集、preview、gameplay renderingまで完了。C7はexplicit bitmask-4 rule編集とgameplay autotile brushまで完了。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`

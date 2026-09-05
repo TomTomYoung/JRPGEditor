@@ -91,6 +91,8 @@
         <button class="btn" id="toolRect">矩形塗り</button>
         <button class="btn" id="toolStartPos">開始位置</button>
         <button class="btn" id="toolPicker">スポイト</button>
+        <button class="btn" id="toolAutotile">オートタイル</button>
+        <select id="autotileBrush" disabled><option value="">Autotile rule</option></select>
       </div>
       <div class="muted small">ショートカット: 1=ペイント, 2=矩形, 3=開始位置, 4=スポイト</div>
     </div>
@@ -392,7 +394,7 @@ const state = {
   },
   tileset:{
     image:null, url:"", tileSize:16, tileHeight:16, tilesPerRow:1,
-    mode:"legacy", manifest:null, manifestUrl:"", tilesById:new Map()
+    mode:"legacy", manifest:null, manifestUrl:"", tilesById:new Map(), resolveAnimatedId:null, applyAutotile:null
   },
   ui:{
     tool:"paint",
@@ -417,6 +419,15 @@ const tilesetCanvas = D("tilesetCanvas");
 const tilesetCtx = tilesetCanvas.getContext("2d");
 let mouseDown = false;
 let cellSelectionChannel = null;
+let mapAnimationRequest = 0;
+
+function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
+function startMapAnimation(){
+  stopMapAnimation();
+  if(state.tileset.mode!=="manifest" || !state.tileset.manifest?.animations.length) return;
+  const tick=now=>{drawMap(now);mapAnimationRequest=requestAnimationFrame(tick)};
+  mapAnimationRequest=requestAnimationFrame(tick);
+}
 
 function initAjv(){
   const ajv = new Ajv({allErrors:true, strict:false});
@@ -440,6 +451,10 @@ D("tilesetInput").addEventListener("change", e=>{
     state.tileset.mode = "legacy";
     state.tileset.manifest = null;
     state.tileset.tilesById = new Map();
+    state.tileset.resolveAnimatedId = null;
+    state.tileset.applyAutotile = null;
+    D("autotileBrush").replaceChildren(new Option("Autotile rule", "")); D("autotileBrush").disabled=true;
+    stopMapAnimation();
     const ts = parseInt(D("tileSize").value,10) || 16;
     state.tileset.tileSize = ts;
     state.tileset.tileHeight = ts;
@@ -501,19 +516,22 @@ D("manifestTileGroup").addEventListener("change",renderManifestTileList);
 D("tilesetManifestInput").addEventListener("change",async event=>{
   const file=event.target.files[0]; if(!file)return;
   try{
-    const { parseTileset } = await import("./src/tileset-validation.mjs");
+    const [{ parseTileset }, { resolveAnimationFrame }, { applyAutotileBrush }] = await Promise.all([import("./src/tileset-validation.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")]);
     const manifest=parseTileset(await file.text());
     state.tileset.mode="manifest"; state.tileset.manifest=manifest; state.tileset.manifestUrl=file.name;
     state.tileset.tilesById=new Map(manifest.tiles.map(tile=>[tile.id,tile]));
+    state.tileset.resolveAnimatedId=(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id};
+    state.tileset.applyAutotile=(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y);
+    D("autotileBrush").replaceChildren(new Option("Autotile rule", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
     state.tileset.tileSize=manifest.tile_size.width; state.tileset.tileHeight=manifest.tile_size.height;
     D("tileSize").value=manifest.tile_size.width; D("tileSize").disabled=true; D("tilesPerRow").value="-";
     state.map.tileset=file.name; D("tilesetPath").value=file.name;
-    renderManifestTileList(); await refreshManifestReferenceStatus(); drawTileset(); drawMap();
+    renderManifestTileList(); await refreshManifestReferenceStatus(); drawTileset(); drawMap(); startMapAnimation();
   }catch(error){alert(error.message)}
 });
 D("tilesetAtlasInput").addEventListener("change",event=>{
   const file=event.target.files[0]; if(!file)return; const url=URL.createObjectURL(file),image=new Image();
-  image.onload=()=>{if(!state.tileset.manifest){URL.revokeObjectURL(url);alert("Manifestを先に読み込んでください");return}if(image.width!==state.tileset.manifest.atlas.width||image.height!==state.tileset.manifest.atlas.height){URL.revokeObjectURL(url);alert(`Atlas dimension mismatch: expected ${state.tileset.manifest.atlas.width}×${state.tileset.manifest.atlas.height}`);return}state.tileset.image=image;state.tileset.url=url;drawTileset();drawMap()}; image.src=url;
+  image.onload=()=>{if(!state.tileset.manifest){URL.revokeObjectURL(url);alert("Manifestを先に読み込んでください");return}if(image.width!==state.tileset.manifest.atlas.width||image.height!==state.tileset.manifest.atlas.height){URL.revokeObjectURL(url);alert(`Atlas dimension mismatch: expected ${state.tileset.manifest.atlas.width}×${state.tileset.manifest.atlas.height}`);return}state.tileset.image=image;state.tileset.url=url;drawTileset();drawMap();startMapAnimation()}; image.src=url;
 });
 
 function drawTileset(){
@@ -577,7 +595,7 @@ resetCells();
 /* =======================
    マップ描画
    ======================= */
-function drawMap(){
+function drawMap(animationElapsed=0){
   const { width, height, cells, start_position } = state.map;
   const { image, tileSize, tileHeight, tilesPerRow } = state.tileset;
   const { zoom, showGrid } = state.ui;
@@ -592,7 +610,8 @@ function drawMap(){
     const dx = cell.x * tileSize * zoom;
     const dy = cell.y * tileHeight * zoom;
     if(image){
-      const id = cell.tile_id|0;
+      const logicalId = cell.tile_id|0;
+      const id = state.tileset.resolveAnimatedId ? state.tileset.resolveAnimatedId(logicalId,animationElapsed) : logicalId;
       const tile = state.tileset.mode==="manifest" ? state.tileset.tilesById.get(id) : null;
       if(tile) mapCtx.drawImage(image,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,dx,dy,tileSize*zoom,tileHeight*zoom);
       else if(state.tileset.mode==="legacy"){
@@ -670,10 +689,12 @@ function paintCell(cell, tileId){
 
 mapCanvas.addEventListener("mousedown", e=>{
   mouseDown = true;
-  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  let cell = cellAtCanvasPoint(e.clientX, e.clientY);
   if(!cell) return;
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
+  } else if(state.ui.tool==="autotile"){
+    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);cell=state.map.cells.find(item=>item.x===cell.x&&item.y===cell.y)}
   } else if(state.ui.tool==="rect"){
     state.ui.rectStart = { x:cell.x, y:cell.y };
   } else if(state.ui.tool==="start"){
@@ -692,6 +713,8 @@ mapCanvas.addEventListener("mousemove", e=>{
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
     drawMap();
+  } else if(state.ui.tool==="autotile"){
+    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);drawMap()}
   }
 });
 window.addEventListener("mouseup", ()=>{
@@ -842,11 +865,13 @@ function setTool(t){
   D("toolRect").classList.toggle("primary", t==="rect");
   D("toolStartPos").classList.toggle("primary", t==="start");
   D("toolPicker").classList.toggle("primary", t==="picker");
+  D("toolAutotile").classList.toggle("primary", t==="autotile");
 }
 D("toolPaint").onclick=()=>setTool("paint");
 D("toolRect").onclick=()=>setTool("rect");
 D("toolStartPos").onclick=()=>setTool("start");
 D("toolPicker").onclick=()=>setTool("picker");
+D("toolAutotile").onclick=()=>setTool("autotile");
 setTool("paint");
 
 window.addEventListener("keydown", e=>{

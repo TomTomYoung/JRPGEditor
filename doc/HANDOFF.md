@@ -136,17 +136,16 @@ doc/codex-track-c-instructions.md
 
 ### PR #36で追加された主要実装
 
-```text
-tileset.html
-src/tileset-browser.mjs
-src/pixel-editor-core.mjs
-src/tileset-map-refs.mjs
+1. C0 pure tileset model / validation / legacy adapter **完了**
+2. C1 slicer / atlas core / deterministic packing **完了**
+3. C2 `tileset.html` UI **完了**
+4. C3 map chip pixel editor **完了**
+5. C4 `index.html` manifest tileset consumer integration **完了**
+6. C5 advanced atlas / bundle **完了**
+7. C6 animation **完了**
+8. C7 autotile **完了**
 
-test/pixel-editor-core.test.mjs
-test/tileset-browser-static.test.mjs
-test/tileset-manifest-consumer.test.mjs
-test/tileset-map-refs.test.mjs
-```
+C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加済み。
 
 `tileset.html` 現在機能:
 
@@ -182,27 +181,27 @@ test/tileset-map-refs.test.mjs
 
 また、`src/tileset-io.mjs` はまだ存在せず、source bundle / ZIP / compact packing / usage countはC5以降。
 
-### 次のTrack C作業
+```text
+Track C specification
+  ↓
+C0 model / validation / legacy adapter   完了
+  ↓
+C1 slicer / atlas rect core / deterministic row-major packing   完了
+  ↓
+C2 tileset.html UI   完了
+  ↓
+C3 map chip pixel editor   完了
+  ↓
+C4 index.html manifest consumer integration   完了
+  ↓
+C5 advanced atlas / bundle   完了
+  ↓
+C6 animation   完了
+  ↓
+C7 autotile   完了
+```
 
-**C5へ進む前に、P0 gap closureを1 PRで行う。**
-
-優先:
-
-1. tile lifecycle（add / duplicate / safe delete）
-2. atlas操作のP0不足（drag move / resize系）
-3. P0 round-trip / lifecycle tests強化
-4. 必要なbrowser smoke/E2E補強
-5. その後C5 compact pack / ZIP-source bundle / usage analysis
-
-最重要不変条件:
-
-- `tile_id` とatlas物理位置を分離する
-- reorder / move / repackでtile IDを変更しない
-- legacy grid PNG modeを維持する
-- terrain/passable/event等をvisual tileから暗黙推測しない
-- Track Cからmap gameplay stateを暗黙変更しない
-
-**CodexはC0〜C4を作り直さず、まずP0 gap closureだけを別PRで実施する。C5/C6/C7へ越境しない。**
+**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0〜C7を新規実装し直さないこと。C7では明示的4-neighbor bitmask ruleのvalidation/CRUDとgameplay autotile brushを実装済み。**
 
 ## 2. monster assetの4層
 
