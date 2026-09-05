@@ -1,6 +1,6 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-09-04 (JST)
+最終更新: 2026-09-05 (JST)
 対象ブランチ: `master`
 
 ## 0. 引継ぎ入口
@@ -212,27 +212,24 @@ node --test test/monster-large-assets.test.mjs
 
 `index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
 
-仕様正本:
+- #34 C0 model / validation / legacy adapter
+- #35 C1 slicer / deterministic packer / atlas core
+- #36 C2 tileset UI + C3 pixel editor core + C4 manifest consumer
+
+最新master runtime:
 
 ```text
-doc/tileset-atlas-editor-spec.md
+56464794d4d7b6b3a40dccfe7380f69960d05322
 ```
 
-Codex現在工程指示:
+`index.html` はlegacy grid PNG modeとmanifest tileset modeを併存。manifest modeではstable IDからatlas rectを解決して描画する。
 
-```text
-doc/codex-track-c-instructions.md
-```
+`tileset.html` はTile Library / Slice / Atlas / Properties / manifest+atlas import-export / chip editorを提供する。
 
-設計中心:
+追加pure module:
 
-```text
-map cell.tile_id
-  -> stable logical tile ID
-  -> tileset manifest tiles[].id
-  -> atlas rect
-  -> atlas.png
-```
+- `src/pixel-editor-core.mjs`
+- `src/tileset-map-refs.mjs`
 
 実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
 
@@ -242,7 +239,9 @@ C6ではanimation定義のvalidation/CRUD/frame resolution、`tileset.html` の�
 
 C7では明示的4-neighbor bitmask autotile ruleのvalidation/CRUDと、affected neighborsだけを再評価して結果tile IDを保存するgameplay brushを実装済み。Track CのC0〜C7工程は完了。
 
----
+- `src/tileset-browser.mjs`
+
+ただし仕様書P0全項目が完了したわけではない。blank add / duplicate / safe delete / atlas drag・resize系等が残るため、**C5前にP0 gap closure**を行う。
 
 ## 4. tests / CI
 
@@ -286,6 +285,7 @@ run #20 33836485215  success  status command/tests後
 run #29 33836841714  success  changed-only filter + diff test + one-time workflow cleanup後
 run #41 33837849084  success  640 derivative set/docs後
 run #83 33866068386  success  Track C1 merge後のmaster full CI
+run #96 33941657082  success  PR #36 merge後 / 89 tests pass / C2-C4 baseline
 ```
 
 640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。

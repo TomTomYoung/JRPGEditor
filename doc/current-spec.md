@@ -1,17 +1,17 @@
 # DQ1Editor 現状仕様
 
-最終更新: 2026-09-04 (JST)
+最終更新: 2026-09-05 (JST)
 対象: `master`
 
 作業引継ぎは `doc/HANDOFF.md` を先に読む。
 
-runtime / Track C core確認基準:
+runtime / Track C確認基準:
 
 ```text
-65e5f147f0543fa05ee5b58f84ad4c6221ae4c27
+56464794d4d7b6b3a40dccfe7380f69960d05322
 ```
 
-Node tests workflow run #83 (`33866068386`) success。
+Node tests workflow run #96 (`33941657082`) success。89 tests pass。
 
 unified editor主要実装基準:
 
@@ -27,6 +27,7 @@ PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
 |---|---|
 | `index.html` | gameplay / logical map編集 |
 | `editor.html` | visual layer / pixel asset / monster asset編集 |
+| `tileset.html` | tileset / map chip / atlas専用編集 |
 | `unified-preview.html` | unified dataのread-only表示、migration/import plan確認 |
 
 主要module:
@@ -45,6 +46,9 @@ PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
 - `src/tileset-slicer.mjs`
 - `src/tileset-packer.mjs`
 - `src/tileset-atlas.mjs`
+- `src/tileset-browser.mjs`
+- `src/pixel-editor-core.mjs`
+- `src/tileset-map-refs.mjs`
 
 主要asset data:
 
@@ -601,12 +605,16 @@ git diff --check
 - `tileset-slicer.test.mjs`
 - `tileset-packer.test.mjs`
 - `tileset-atlas.test.mjs`
+- `pixel-editor-core.test.mjs`
+- `tileset-browser-static.test.mjs`
+- `tileset-manifest-consumer.test.mjs`
+- `tileset-map-refs.test.mjs`
 
-Track C C1 merge後のmaster Node tests workflow run #83 (`33866068386`) success。
+PR #36 merge後 master Node tests workflow run #96 (`33941657082`) success。
 
 実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
 
----
+実ブラウザE2Eはまだ限定的。
 
 ## 15. 未実装 / 次段階
 
@@ -655,13 +663,11 @@ UX/entry integration。
 
 全面統合は最後。
 
----
-
 ## 16. Track C — tileset / map chip / atlas editor
 
 状態: **C0〜C7完了**。
 
-C0 PR #34:
+PR #34 — C0:
 
 - `dq1editor-tileset` version 1 manifest model
 - stable logical tile ID
@@ -669,7 +675,7 @@ C0 PR #34:
 - duplicate ID / overlap / bounds validation
 - legacy fixed-grid row-major adapter
 
-C1 PR #35:
+PR #35 — C1:
 
 - `sliceImageGrid()`
 - `assignSliceIds()`
@@ -679,12 +685,29 @@ C1 PR #35:
 - `applyAtlasLayout()`
 - `buildAtlasPixels()`
 
+PR #36 — C2/C3/C4 baseline:
+
+- `tileset.html`
+- `src/tileset-browser.mjs`
+- `src/pixel-editor-core.mjs`
+- `src/tileset-map-refs.mjs`
+- manifest+atlas import/export
+- slicer UI
+- atlas preview / move-by-coordinate / swap / row-major repack
+- chip pixel editor + history + selection/copy-paste + 3×3 repeat preview
+- `index.html` legacy/manifest dual consumer
+- stable ID → rect rendering
+- missing/unused tile reference validation
+
 重要不変条件:
 
 - tile IDとatlas rectは分離
 - reorder / move / repackでtile IDを変更しない
 - legacy row-major変換時は既存tile IDを維持
 - map/gameplay stateをpure tileset処理から変更しない
+- visual tileからterrain/passable/eventを暗黙推測しない
+
+現時点の明確なP0 gap:
 
 `index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
 
