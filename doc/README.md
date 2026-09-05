@@ -85,14 +85,14 @@ actual editor state apply   ← 未完成
 
 ### C. tileset / map chip / atlas editor
 
-状態: **C0/C1 pure core完了・C2 UI未実装**。
+状態: **C0〜C7実装済み**。
 
 - PR #34: model / validation / legacy row-major adapter
 - PR #35: slicer / deterministic row-major packer / atlas core
 - master実装基準: `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27`
 - CI run #83 `33866068386`: success
 
-現状の `index.html` はlegacy grid tileset consumerのまま。次はC2 `tileset.html` UI。C3 chip pixel editor / C4 manifest consumer integrationは未実装。
+`index.html` はlegacy grid tileset consumerを維持しつつ、C4 manifest consumerにも対応する。C2 UIとC3 chip pixel editorも実装済み。
 
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)

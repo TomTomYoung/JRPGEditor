@@ -127,14 +127,14 @@ doc/codex-track-c-instructions.md
 
 1. C0 pure tileset model / validation / legacy adapter **完了**
 2. C1 slicer / atlas core / deterministic packing **完了**
-3. C2 `tileset.html` UI **次に実装**
-4. C3 map chip pixel editor
-5. C4 `index.html` manifest tileset consumer integration
-6. C5 advanced atlas / bundle
-7. C6 animation
-8. C7 autotile
+3. C2 `tileset.html` UI **完了**
+4. C3 map chip pixel editor **完了**
+5. C4 `index.html` manifest tileset consumer integration **完了**
+6. C5 advanced atlas / bundle **完了**
+7. C6 animation **完了**
+8. C7 autotile **完了**
 
-C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加する。
+C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加済み。
 
 実装済み:
 
@@ -187,10 +187,20 @@ C0 model / validation / legacy adapter   完了
   ↓
 C1 slicer / atlas rect core / deterministic row-major packing   完了
   ↓
-C2 tileset.html UI   ← 次はここ
+C2 tileset.html UI   完了
+  ↓
+C3 map chip pixel editor   完了
+  ↓
+C4 index.html manifest consumer integration   完了
+  ↓
+C5 advanced atlas / bundle   完了
+  ↓
+C6 animation   完了
+  ↓
+C7 autotile   完了
 ```
 
-**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0/C1を新規実装し直さないこと。C2は既存pure APIとstable tile ID invariantを前提に追加する。**
+**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0〜C7を新規実装し直さないこと。C7では明示的4-neighbor bitmask ruleのvalidation/CRUDとgameplay autotile brushを実装済み。**
 
 ## 2. monster assetの4層
 

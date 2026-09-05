@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 
-const files = ["index.html", "editor.html", "unified-preview.html"];
+const files = ["index.html", "editor.html", "unified-preview.html", "tileset.html"];
 const requiredIds = {
-  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn"],
+  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn", "tilesetManifestInput", "tilesetAtlasInput", "manifestTileList", "toolAutotile", "autotileBrush"],
   "editor.html": [
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
     "imageSelectionCancel", "imageFlipH", "imageFlipV",
@@ -22,6 +22,10 @@ const requiredIds = {
     "unifiedFile", "unifiedJson", "mergeLegacy", "analyzeImport", "renderUnified",
     "previewStatus", "importAnalysis", "previewTitle", "previewMeta", "previewGrid",
     "importTarget", "importCurrentWidth", "importCurrentHeight", "buildImportPlan", "importPlan",
+  ],
+  "tileset.html": [
+    "tileLibrary", "atlasCanvas", "sliceCanvas", "manifestFile", "atlasFile",
+    "exportManifest", "exportAtlas", "dirtyState", "chipCanvas", "chipRepeatCanvas",
   ],
 };
 
