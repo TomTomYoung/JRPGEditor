@@ -8,7 +8,7 @@
 主要実装基準:
 
 ```text
-PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
+PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
 monster asset pipelineは別trackであり、この統合設計と混ぜない。
@@ -29,12 +29,13 @@ monster asset pipelineは別trackであり、この統合設計と混ぜない�
 - one-shot preview handoff
 - migration preview
 - target別application plan
+- gameplay actual apply
+- visual actual apply
 
 未完成:
 
-- application plan → actual gameplay state apply（実装済み）
-- application plan → actual visual state apply
 - visual editor専用non-destructive map/cell JSON v2
+- unified import/export UX整理 / final entry integration
 
 ---
 
@@ -315,173 +316,105 @@ input stateを変更しない。
 
 ---
 
-## 14. application plan
+## 14. application plan / actual apply
 
-`src/unified-import-plan.mjs`:
+`src/unified-import-plan.mjs` はgameplay/visual target、replace/preserve、decode operation、warnings/rejections、size mismatch、cross-domain legacy rejectionを管理する。
 
-plan target:
+### gameplay actual apply — 実装済み
 
-- gameplay
-- visual
+`src/unified-gameplay-import.mjs`:
 
-原則:
+- applicable gameplay planのみ受理
+- unified mapからeditor gameplay map candidate構築
+- injected `validateMap` 必須
+- validation failureで現state不変
+- success時もdetached stateを返す
 
-- target側のみreplace
-- opposite側preserve
-- required decode operation明示
-- warnings / rejection reasons
-- size mismatch reject
-- legacy gameplay→visual reject
-- legacy visual→gameplay reject
+`index.html` はpreview/plan後の明示Applyでcandidate validation後にatomic assignmentし、visual/editor stateを保持する。
 
-Gameplay targetはactual applyまで実装済み。Visual targetはplan生成まで。
+### visual actual apply — 実装済み
 
----
+`src/unified-visual-import.mjs`:
 
-## 15. actual apply
+- applicable visual planのみ受理
+- PNG data URL decodeをcallback注入
+- baked/raster/grid/text metadataをdetached candidateへ構築
+- decode failureで現state不変
 
-### 15.1 gameplay apply — 実装済み
+`editor.html` は明示ApplyでCELL runtimeを再構築し、失敗時snapshot rollbackを行う。gameplayは保持する。
 
-```text
-source JSON
- ↓
-parse/migrate/validate
- ↓
-application plan
- ↓
-explicit user apply
- ↓
-pure gameplay state construction
- ↓
-validation
- ↓
-atomic replace
- ↓
-index UI/canvas sync
-```
-
-要求:
-
-- visual不変
-- plan rejection迂回禁止
-- apply前validation
-- failure時partial mutationなし
-- schema/UI再同期
-
-### 15.2 visual apply — 実装済み
-
-`src/unified-visual-import.mjs` のplan認可、async PNG decode、detached candidate構築に加え、`editor.html` の明示Apply、CELL runtime reconstruction、失敗時rollbackを実装済み。次はvisual map/cell JSON v2。
-
-必要:
-
-- PNG decode
-- baked reconstruction
-- raster reconstruction
-- grid reconstruction
-- text reconstruction
-- order
-- opacity/blend
-- affine
-- filters
-- text metadata
-- ID validation/remap
-- current layer fallback
-- async failure atomicity
+**両actual applyを再実装しない。**
 
 ---
 
-## 16. visual map/cell JSON v2
+## 15. visual map/cell JSON v2 — 次
 
 unified mapとは別にeditor-only non-destructive save formatが必要。
 
-理由:
+目的:
 
-- editor単独は正式gameplay dataを持たない
-- legacy v1はflatten済み
-- editor workspace復元情報とmap semanticsを分離する
+- legacy visual v1 flattened PNGの情報損失を解消
+- editor単独workspaceを正式gameplay semanticsから分離
+- visual DTOをunifiedMap.visualとのadapter境界にする
 
-想定:
+保存対象候補:
 
-```text
-editor runtime
-   ↕
-editor visual DTO v2
-   ↕ adapter
-unifiedMap.visual
-```
-
-保存候補:
-
-- cell resolution
-- map size
-- background/display settings
+- cell resolution / map size / background / display settings
 - baked
-- CELL layers
-- type/order/name
-- visible/opacity/blend
-- affine
-- filters
+- CELL layer order / id / type / name
+- visible / opacity / blend
+- affine / filters
+- raster/grid content
 - text metadata
-- current layer metadata
+- current CELL layer metadata
 
 原則保存しない:
 
 - TOOL layers
-- Undo
+- Undo/Redo history
 - selection
-- asset browser state
+- image workspace / asset browser state
+
+要件:
+
+- v2 map save → load → saveでsemantic equality
+- v2 cell save/loadも同様
+- legacy v1読込を維持
+- malformed/unsupported dataでpartial mutationなし
+- unsupported layerを暗黙flattenしない
+- gameplay stateを変更しない
 
 ---
 
-## 17. current-cell同期
+## 16. current-cell同期
 
-`BroadcastChannel`で共有:
-
-- x
-- y
-
-共有しない:
-
-- map data
-- gameplay
-- visual layers
-- current layer
-- tool
-- Undo
-
-同期範囲を安易に拡張しない。
+`BroadcastChannel`で共有するのはx/yのみ。map data、gameplay、visual layers、current layer、tool、Undoは共有しない。
 
 ---
 
-## 18. test strategy
+## 17. test strategy
 
-pure moduleはNode tests優先。
+pure moduleはNode tests優先。PR #38 merge時点でfull suiteは **116/116 pass**。
 
-現行:
+actual apply tests:
 
-- unified-map
-- unified-map-adapters
-- unified-preview-model
-- cell-selection-channel
-- unified-export-browser
-- unified-import-preview
-- unified-import-plan
-- p0 static check
+- gameplay candidate/schema/atomicity/target isolation
+- visual decode/metadata/atomicity/gameplay preservation
+- browser explicit-apply static checks
 
-actual apply時に追加:
+次のv2 round-tripで追加:
 
-- atomicity
-- target isolation
-- size mismatch
-- invalid input
-- legacy source
-- round-trip semantics
+- map/cell semantic equality
+- current-layer fallback
+- malformed/unknown version rejection
+- legacy v1 compatibility
+- gameplay preservation
 
 実ブラウザE2Eは補完。
 
 ---
 
-## 19. 非対象
+## 18. 非対象
 
 - index/editor即時全面統合
 - visual→gameplay推測
@@ -493,10 +426,21 @@ actual apply時に追加:
 - cloud sync
 - React/Vue全面移植
 
-monster作業は `doc/HANDOFF.md` Track Bへ切り替える。
-
 ---
 
+## 19. 実装順序
+
+Track A:
+
+1. gameplay unified import apply（完了）
+2. visual unified import apply（完了）
+3. **editor visual map/cell JSON v2（次）**
+4. unified import/export UX
+5. browser regression/E2E強化
+6. 必要なら段階的module分割
+7. 最後に入口/UI統合
+
+データ境界とapply境界は完成済み。次はeditor-only visual persistence境界を完成させる。
 ## 20. 実装順序
 
 Track A:

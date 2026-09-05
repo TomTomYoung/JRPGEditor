@@ -22,7 +22,7 @@ C7 explicit bitmask-4 autotile                         主要実装済み
 post-PR37 spec-gap hardening                           次
 ```
 
-最新runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005` (PR #37 merge)。CI run #105 `33957628029` は105 tests pass。
+Track C runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005` (PR #37 merge)。overall masterは `9cda49dfb94180c327fc1f98c45cdd48fc695a6c` (PR #38) だがPR #38はTrack Cコードを変更していない。latest full CI run #111 `33963398550` は116 tests pass。
 
 PR #37でC5 compact packing / power-of-two / ZIP bundle / usage count、C6 animation、C7 explicit 4-neighbor autotileまで実装された。
 

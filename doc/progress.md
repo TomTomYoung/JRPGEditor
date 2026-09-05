@@ -26,11 +26,12 @@
 - PR #31: unified map v2 / migration / validation
 - PR #32: gameplay/visual forward adapters / read-only preview / current-cell sync
 - PR #33: unified export / preview handoff / migration preview / import application plan
+- PR #38: gameplay/visual actual apply + browser integration + apply tests
 
-PR #33 merge:
+最新overall master:
 
 ```text
-d01dd975e8e8f113a619d6d3d95d42282859ff1a
+9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
 現在:
@@ -50,17 +51,26 @@ target別 application plan
   ↓
 gameplay state apply   完了
   ↓
-visual state apply   ← 未完成
+visual state apply     完了
+  ↓
+visual map/cell JSON v2 non-destructive round-trip   ← 次
 ```
+
+PR #38で追加:
+
+- `src/unified-gameplay-import.mjs`
+- `src/unified-visual-import.mjs`
+- gameplay明示Apply / schema validation / atomic map replace
+- visual明示Apply / async PNG decode / detached candidate / rollback
+- opposite domain preservation
+- browser/static + pure Node tests
 
 次:
 
 1. P0 gameplay unified import apply（完了）
 2. P1 visual unified import apply（完了）
-3. P2 visual map/cell JSON v2 non-destructive round-trip（次）
-4. P3 UI統合
-
----
+3. **P2 visual map/cell JSON v2 non-destructive round-trip（次）**
+4. P3 unified import/export UX整理・入口統合
 
 ## 2. Track B — monster asset pipeline
 
@@ -210,56 +220,41 @@ node --test test/monster-large-assets.test.mjs
 
 ## 3. Track C — tileset / map chip / atlas editor
 
-状態: **C0〜C7実装済み**。
-
-`index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
+状態: **C0〜C7主要機能実装済み。spec-gap hardening未完。**
 
 - #34 C0 model / validation / legacy adapter
 - #35 C1 slicer / deterministic packer / atlas core
 - #36 C2 UI + C3 pixel editor baseline + C4 manifest consumer baseline
 - #37 C5 compact/bundle + C6 animation + C7 autotile、およびC2〜C4拡張
 
-最新master runtime:
+Track C runtime基準:
 
 ```text
 0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
+PR #38はTrack Cコードを変更していないため、前回確認したhardening gapは継続。
+
 実装済み:
 
 - legacy grid / manifest tileset dual consumer
 - stable ID → atlas rect rendering
-- slicer / row-major repack / compact repack / power-of-two option
-- chip pixel editor / selection / copy-paste / Undo-Redo / transforms / repeat preview
-- duplicate / individual tile export / multi-select arrange
-- map usage countと、usage情報がある場合のreferenced delete拒否
+- slicer / row-major / compact / power-of-two packing
+- chip pixel editor / history / selection / transforms / repeat preview
+- duplicate / tile PNG export / multi-select arrange
+- map usage count + usage情報がある場合のreferenced delete拒否
 - deterministic ZIP bundle
 - animation validation / CRUD / preview / gameplay frame resolution
 - explicit bitmask-4 autotile rule / gameplay brush
 
-新規・拡張module:
-
-- `src/tileset-io.mjs`
-- `src/tileset-animation.mjs`
-- `src/tileset-autotile.mjs`
-- `src/tileset-map-refs.mjs`
-- `src/tileset-packer.mjs`
-- `src/tileset-validation.mjs`
-
-実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
-
-C5ではdeterministic compact packing、power-of-two atlas option、map usage count、参照中tileの削除拒否、tile duplicate、individual chip PNG export、multi-select rect arrangement、manifest/atlas/chipsを含むZIP source bundleを実装済み。
-
-C6ではanimation定義のvalidation/CRUD/frame resolution、`tileset.html` の編集・再生preview、`index.html` のrepresentative tile ID runtime描画を実装済み。
-
-C7では明示的4-neighbor bitmask autotile ruleのvalidation/CRUDと、affected neighborsだけを再評価して結果tile IDを保存するgameplay brushを実装済み。Track CのC0〜C7工程は完了。
+未完 / hardening対象:
 
 - blank tile add
-- deleted ID非再利用の永続保証。現duplicateは `max(existing id)+1` のため最大ID削除後に再利用し得る
-- usage未読込時のdelete safety。現状は参照状態unknownでもdelete可能
-- 複数map横断のreference safety
+- deleted ID非再利用の永続保証
+- usage/reference state unknown時のdelete拒否
+- 複数map横断のreference safety境界
 - atlas drag move
-- atlas canvas resize / row-column append / empty-slot系
+- atlas resize / row-column append / empty-slot系
 - slicer高度optionの一部
 - browser smoke/E2E
 
@@ -309,6 +304,7 @@ run #41 33837849084  success  640 derivative set/docs後
 run #83 33866068386  success  Track C1 merge後のmaster full CI
 run #96 33941657082  success  PR #36 merge後 / 89 tests pass / C2-C4 baseline
 run #105 33957628029 success  PR #37 merge後 / 105 tests pass / C5-C7主要機能
+run #111 33963398550 success  PR #38 merge後 / 116 tests pass / gameplay+visual actual apply
 ```
 
 640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。
@@ -319,24 +315,35 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 
 ## 5. 次作業
 
-直前Track Bを続ける場合:
+Track Aを続ける場合:
 
-1. revision approveと640派生再生成の連携を整理する
-2. 実際に修正指示が来た個体だけr002へ進める
-3. r002採用後は640派生版も再ビルドする
-4. 派生版は必要時に新ID追加
-5. roster追加が必要になった時だけbatch/manifestを拡張
+1. **visual map/cell JSON v2 non-destructive round-trip**
+2. editor visual DTOのpure serialize/parse/validate
+3. map/cell v2 save/load UI
+4. legacy v1 backward compatibility
+5. CELL layer metadata/current-layer round-trip
+6. TOOL / Undo / selectionは非永続
+7. semantic round-trip / regression tests
 
-採用/revision/rollback/CI/source切替/CLI差分抽出/editor差分表示/changed-only navigation/640派生生成/640 source browsing/review fingerprint失効判定の基盤は完成済み。
+Track Bを続ける場合:
+
+1. revision approveと640派生再生成の連携整理
+2. 実修正個体だけr002+へ進める
+3. r002+採用後に640版再生成
+4. 必要時だけ新ID/roster追加
 
 Track Cを続ける場合:
 
-1. C0 pure tileset model / validation / legacy grid adapter（完了）
-2. C1 slicer / atlas core / deterministic row-major packing（完了）
-3. C2 `tileset.html` UI（完了）
-4. C3 chip pixel editor
-5. C4 `index.html` manifest tileset consumer integration
+1. **post-PR37 spec-gap hardening**
+2. stable ID allocator永続化 / deleted ID非再利用
+3. blank add
+4. unknown-reference delete拒否
+5. atlas drag / resize / row-column append
+6. lifecycle / round-trip tests
+7. browser smoke/E2E
 
-`tileset` / `atlas` / `map chip` が明示された場合はTrack Cへ進む。
+切替:
 
-unified/import/Codex/map editorが明示された場合はTrack Aへ戻る。Gameplay unified import applyは実装済み。既存import analysis/application planを必須経路とし、明示Apply、size mismatch/cross-domain rejection、editor schema validation、atomic map replacement、UI/canvas同期に対応する。次候補はvisual unified import apply。
+- `tileset` / `atlas` / `map chip` → Track C
+- `unified` / `import` / `visual map/cell` → Track A
+- monster / 640 / revision / review → Track B

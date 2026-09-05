@@ -1,301 +1,183 @@
-# Codex向け作業指示書: DQ1Editor unified editor次期作業
+# Codex向け作業指示書: DQ1Editor Track A 次期作業
 
-最終更新: 2026-09-04 (JST)
-対象: 現行 `master`
+最終更新: 2026-09-05 (JST)
+対象: `master`
+対象Track: **Track A — unified editor**
+現在工程: **P2 visual map/cell JSON v2 non-destructive round-trip**
 
-## 0. この文書を使う条件
+## 0. スコープ判定
 
-この文書は **Track A: unified editor** の作業指示書である。
+- unified / import / visual map/cell / map editor → Track A
+- tileset / atlas / map chip → Track C（`doc/codex-track-c-instructions.md`）
+- monster / 640 / revision / review → Track B
 
-ユーザーがmonster asset pipelineの続きを依頼している場合は、このNEXT TASKを勝手に開始してはならない。
+単に「つづけて」の場合は `doc/HANDOFF.md` の直前Trackルールを優先する。
 
-まず `doc/HANDOFF.md` を読み、現在どちらのtrackを継続すべきか判断する。
-
-- monster / 画像素材 / 40体 / review / needs-edit の続き → Track B
-- unified / import / gameplay / map editor / Codexの実装 → Track A
-
-単に「つづけて」と言われた場合は直前trackを継続する。
-
----
-
-## 1. 最初に読むこと
-
-Track Aを開始する場合、必ず次を読む。
+## 1. 最初に読む
 
 1. `doc/HANDOFF.md`
 2. `doc/progress.md`
 3. `doc/current-spec.md`
 4. `doc/unified-editor-design.md`
 5. この文書
-6. `index.html`
-7. `editor.html`
-8. `unified-preview.html`
-9. `src/unified-map.mjs`
-10. `src/unified-map-adapters.mjs`
-11. `src/unified-import-preview.mjs`
-12. `src/unified-import-plan.mjs`
-13. `src/unified-export-browser.mjs`
-14. `src/cell-selection-channel.mjs`
-15. 関連する `test/*.test.mjs`
+6. `editor.html`
+7. `src/unified-map.mjs`
+8. `src/unified-map-adapters.mjs`
+9. `src/unified-import-preview.mjs`
+10. `src/unified-import-plan.mjs`
+11. `src/unified-gameplay-import.mjs`
+12. `src/unified-visual-import.mjs`
+13. legacy visual map/cell I/O実装
+14. 関連tests
 
-PR #29〜#33で以下は実装済み。再実装しない。
+## 2. 現在地
 
-- image mode
-- unified map v2
-- forward adapters
-- read-only preview
-- current-cell sync
-- unified JSON export
-- preview handoff
-- migration preview
-- import application plan
-
----
-
-## 2. 実装基準
-
-unified editor主要実装基準:
+最新overall master:
 
 ```text
-PR #33 merge
-d01dd975e8e8f113a619d6d3d95d42282859ff1a
+9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
-monster一次レビュー終了時runtime確認基準:
+PR #38で以下は完了済み。**再実装しない。**
 
-```text
-56c5bcfa6967372f7d761d2b1c0bee5a89b7bfdf
-```
+- gameplay actual apply
+- visual actual apply
+- explicit apply UI
+- plan rejection / size mismatch / cross-domain rejection
+- gameplay schema validation + atomic replacement
+- visual async PNG decode + detached candidate + rollback
+- opposite-domain preservation
 
-後続doc-only commitが存在してもruntime差分とはみなさない。
+CI run #111 (`33963398550`): **116/116 pass**。
 
----
+## 3. NEXT TASK
 
-## 3. 実装済み: 再実装禁止
+# visual map/cell JSON v2 non-destructive round-trip
 
-### image mode
+legacy visual v1はflattened PNGでlayer情報を失う。v2ではeditor visual workspaceを非破壊で保存/復元する。
 
-- PNG/JPEG/WebP
-- D&D
-- folder assets/thumbnails
-- nearest/bilinear
-- simple/median-cut/custom palette
-- Floyd–Steinberg
-- alpha
-- pen/eraser/picker/fill/line/rect
-- selection/move/copy/paste
-- flip/rotate
-- exact RGB replace
-- matching color→transparent
-- Undo/Redo
-- PNG/image JSON
-- image→CELL
-- image→TOOL
+unified mapそのものをeditor-only save formatとして流用せず、**visual DTO v2を定義し、必要に応じてunifiedMap.visualへadapterする**。
 
-monster browser/review queueも既に存在する。unified taskに混ぜて作り直さない。
+## 4. 保存対象
 
-### unified map v2
+最低限:
 
-`src/unified-map.mjs`:
+- format/version
+- cell resolution
+- map cols/rows
+- background/display settingsの必要部分
+- baked cell image
+- CELL layers[]
+- layer order
+- id / type / name
+- visible / opacity / blendMode
+- affine
+- filters
+- raster/grid PNG content
+- text string/font/color
+- cellCurrentIdまたは同等current-layer metadata
 
-- validation
-- assert
-- parse/serialize
-- legacy gameplay migration
-- legacy visual migration
-- legacy merge
+## 5. 保存しない
 
-### forward adapters
+- TOOL layers
+- Undo/Redo history
+- selection
+- transient drag/gizmo state
+- image workspace
+- asset browser state
+- monster review state
+- gameplay semantics
 
-`src/unified-map-adapters.mjs`:
+これらをv2データから捏造しない。
 
-- gameplay state → unified v2
-- visual state → unified v2
-- combine
+## 6. 必須設計
 
-visualはbaked、raster/grid/text、opacity、blend、affine、filters、text metadataを扱う。
+### pure DTO/module優先
 
-### read-only preview
+serialize/parse/validate/normalizeはDOM非依存にする。Canvas→PNG / PNG→runtime imageはcallback注入。
 
-- `unified-preview.html`
-- preview model
-- legacy migration preview
-- gameplay/visual座標対応表示
+候補module名は既存命名に合わせる。既存名を無意味に変更しない。
 
-### current-cell sync
+### map v2 / cell v2
 
-`BroadcastChannel`で `x/y` のみ同期。
+両方を非破壊round-trip可能にする。cell export/importがmap全体へ不要な副作用を出さない。
 
-- `index.html`
-- `editor.html`
-- `unified-preview.html`
+### backward compatibility
 
-map data/layers/tool/Undoは共有しない。
+legacy visual map/cell v1読込を維持する。v1はlossyであることをUI/仕様で明示し、存在しないlayer stackを捏造しない。
 
-### unified export / preview handoff
+### atomicity
 
-両editor:
+parse/decode/validationを完了してdetached candidateを構築してからruntimeをreplaceする。失敗時は現stateを保持する。
 
-- `統合JSON書き出し`
-- `統合プレビューへ送る`
+### gameplay isolation
 
-browser boundary:
+visual map/cell I/Oからtile_id / terrain / passable / encounter / event等を変更しない。
 
-- Blob download
-- one-shot localStorage handoff
-- consume後削除
-- popup/storage error handling
+## 7. acceptance criteria
 
-### migration preview / import plan
+1. visual map v2 save→load→saveでsemantic equality
+2. visual cell v2 save→load→saveでsemantic equality
+3. raster/grid/text layer metadataを保持
+4. baked contentを保持
+5. layer order / id / current-layer metadataを保持または安全fallback
+6. TOOL/Undo/selectionを永続化しない
+7. legacy v1 importを維持
+8. malformed/unsupported versionをreject
+9. decode failureでpartial mutationなし
+10. gameplay state不変
+11. existing gameplay/visual unified applyを壊さない
+12. full Node/static/whitespace checks pass
 
-- `src/unified-import-preview.mjs`
-- `src/unified-import-plan.mjs`
+## 8. tests
 
-対応:
+必須:
 
-- v2 / legacy gameplay / legacy visual / unknown
-- migration defaults
-- information loss warning
-- validation error
-- gameplay/visual target別plan
-- replace/preserve
-- decode operation
-- size mismatch reject
-- cross-domain legacy reject
-
-Gameplay actual applyは実装済み。Visual actual applyは未完成。
-
----
-
-## 4. NEXT TASK
-
-# visual map/cell JSON v2
-
-Gameplay/visual unified import applyは実装済み。次はeditor visual DTOによるmap/cell JSON v2 non-destructive round-tripを実装する。既存applyを再実装しない。
-
-Gameplay applyを作り直さない。
-
----
-
-## 5. 必須フロー
-
-```text
-input JSON → parse/migrate/validate → visual application plan → explicit apply
-           → async PNG decode → detached visual runtime construction
-           → validation → atomic replace → UI/canvas sync
-```
-
-ファイル選択やpreviewだけでstateを変更しない。
-
-## 6. visual apply原則
-
-- 既存 `src/unified-import-plan.mjs` のvisual target planを迂回しない
-- size mismatch、legacy gameplay→visual、invalid inputをrejectする
-- gameplay metadata / gameplay settings / root cellsを変更しない
-- baked/raster/grid PNG decode失敗時にpartial mutationを残さない
-- layer order、ID、type、visible、opacity、blend、affine、filters、text metadataを保持する
-- TOOL layers、Undo、selection、image workspaceをimport dataから捏造・復元しない
-- current layerが無効な場合だけ安全なfallbackを選ぶ
-
-## 7. pure module優先
-
-visual DTO構築とvalidationはDOMから分離する。Canvas/Image decodeはcallback注入し、Node testではfake decoderを利用できる形にする。
-
-候補: `src/unified-visual-import.mjs`。
-
-## 8. UI
-
-`editor.html` にsource kind/version、size、migration、warnings、replace visual / preserve gameplay、apply可否を表示する最小UIを追加する。Applyはplanがapplicableのときだけ有効化する。
-
-## 9. tests
-
-- valid unified v2 visual layers/bakedの復元
-- legacy visual migration
-- legacy gameplay→visual reject
-- size mismatch / invalid layer / decode failure reject
-- async failure atomicity
+- pure DTO validation/round-trip
+- raster/grid/text mixed layers
+- current-layer valid/invalid fallback
+- map v2 round-trip
+- cell v2 round-trip
+- v1 compatibility
+- malformed/version rejection
+- async decode failure atomicity
 - gameplay preservation
-- TOOL/Undo/selection非永続化
-- UI/static checks
+- browser/static wiring
 
-## 10. 受け入れ条件
+検証:
 
-1. unified v2 / legacy visualをvisual editorへ明示Apply可能
-2. application plan必須
-3. async decode後のatomic replace
-4. gameplay state不変
-5. layer/baked metadata保持
-6. failure時に現行visual state不変
-7. Node/static/full tests pass
-8. 関連docを次段階へ更新
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
+```
 
-## 11. NEXT TASK後
+## 9. 今回やらない
 
-### P2: visual map/cell JSON v2
-
-- editor visual DTO
-- map non-destructive round-trip
-- cell non-destructive round-trip
-- v1 backward compatibility
-- semantic round-trip tests
-
-### P3: unified UX integration
-
-両側applyが安定した後。
-
----
-
-## 12. 今回やらないこと
-
-- visual map/cell JSON v2
+- gameplay/visual actual applyの作り直し
+- index/editor全面統合
 - TOOL persistence
 - unified Undo
-- image editor新機能
-- monster再生成/レビュー
-- external AI API
-- React/Vue移行
-- index/editor全面統合
 - BroadcastChannelでmap data共有
+- tileset hardening
+- monster変更
+- React/Vue移植
 
-monster作業を依頼された場合は、この「今回やらないこと」が逆に適用されるわけではない。`doc/HANDOFF.md` のTrack B指示へ切り替える。
+## 10. PR単位
 
----
+1 PR = visual map/cell JSON v2 round-trip。unified UX全面統合を混ぜない。
 
-## 13. PR運用
+PR本文に:
 
-1 PR = visual apply。visual map/cell JSON v2を混ぜない。
+- v2 format/schema
+- map/cell boundaries
+- preserved fields
+- intentionally non-persistent fields
+- legacy v1 behavior
+- atomicity
+- gameplay isolation
+- tests
+- browser verification
+- known limitations
 
-PR本文:
-
-1. supported source formats
-2. migration behavior
-3. plan→apply flow
-4. replaced visual fields/layers
-5. preserved gameplay state
-6. rejection conditions
-7. atomicity
-8. tests
-9. browser verification
-10. limitations
-11. next task = visual map/cell JSON v2
-
----
-
-## 14. 完了報告
-
-必ず:
-
-1. 実装内容
-2. 変更ファイル
-3. pure import module構造
-4. UI導線
-5. source/migration対応
-6. rejection条件
-7. atomicity
-8. test結果
-9. browser確認
-10. 既知制限
-11. 次のvisual map/cell JSON v2作業
-12. 更新したdoc
-
-を報告する。
+を記載して停止する。

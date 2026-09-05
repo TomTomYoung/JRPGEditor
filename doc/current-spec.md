@@ -5,18 +5,24 @@
 
 作業引継ぎは `doc/HANDOFF.md` を先に読む。
 
-runtime / Track C確認基準:
+overall master確認基準:
 
 ```text
-56464794d4d7b6b3a40dccfe7380f69960d05322
+9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
-Node tests workflow run #96 (`33941657082`) success。89 tests pass。
+Node tests workflow run #111 (`33963398550`) success。**116 tests / 116 pass / 0 fail**。
+
+Track C runtime基準:
+
+```text
+0f959dc57a8054a36a87af0c42dd3d875ab15005  PR #37 merge
+```
 
 unified editor主要実装基準:
 
 ```text
-PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
+PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
 ## 1. 全体構成
@@ -40,6 +46,8 @@ PR #33 merge d01dd975e8e8f113a619d6d3d95d42282859ff1a
 - `src/unified-export-browser.mjs`
 - `src/unified-import-preview.mjs`
 - `src/unified-import-plan.mjs`
+- `src/unified-gameplay-import.mjs`
+- `src/unified-visual-import.mjs`
 - `src/tileset-model.mjs`
 - `src/tileset-validation.mjs`
 - `src/tileset-legacy-adapter.mjs`
@@ -152,9 +160,14 @@ shortcut:
 - unified v2 JSON export
 - unified preview handoff
 
-### 未完成
+### unified import apply
 
-unified JSONから `index.html` gameplay stateへのactual applyは未実装。
+- unified/legacy gameplay → preview/plan → 明示Apply
+- candidateをeditor schemaでvalidation後にatomic replace
+- visual/editor stateを保持
+- size mismatch / cross-domain / schema invalidをreject
+
+`src/unified-gameplay-import.mjs` と `test/unified-gameplay-import*.test.mjs` で検証する。
 
 ---
 
@@ -516,45 +529,31 @@ DOM依存を避けるためCanvas serializationはcallback注入。
 
 ---
 
-## 12. unified preview / import inspection
+## 12. unified preview / import / apply
 
 `unified-preview.html` はread-only。
 
-表示:
-
-- baked visual
-- tile ID
-- terrain
-- passable
-- event
-- encounter zone
-- layer count
-
 `src/unified-import-preview.mjs`:
 
-- v2
-- legacy gameplay
-- legacy visual
-- unknown
-- version
-- size
-- migration changes
-- defaults
-- information loss
-- validation error
+- v2 / legacy gameplay / legacy visual / unknown
+- version / size / migration changes / defaults / information loss / validation error
 
 `src/unified-import-plan.mjs`:
 
-- gameplay target
-- visual target
+- gameplay / visual target
 - replace/preserve
 - decode operations
-- warnings
-- rejection reasons
-- size mismatch拒否
-- cross-domain legacy拒否
+- warnings / rejection reasons
+- size mismatch / cross-domain legacy reject
 
-Gameplay targetはplanからの明示Applyまで実装済み。candidate gameplay mapをeditor schemaで検証した後にatomic replaceし、visual/editor stateは保持する。Visual targetのactual applyは未実装。
+actual apply:
+
+- `src/unified-gameplay-import.mjs`: gameplay plan→candidate→validation→detached state
+- `index.html`: 明示Apply、atomic map assignment、visual/editor state保持
+- `src/unified-visual-import.mjs`: visual plan→async PNG decode→detached candidate
+- `editor.html`: 明示Apply、CELL runtime reconstruction、rollback、gameplay保持
+
+**gameplay/visual actual applyは両方実装済み。** 次はvisual map/cell JSON v2 non-destructive round-trip。
 
 ---
 
@@ -564,26 +563,20 @@ Gameplay targetはplanからの明示Applyまで実装済み。candidate gamepla
 
 `index.html` / `editor.html` からunified JSON download可能。
 
+### explicit import apply
+
+- gameplay: `gameplayUnifiedImportFile` → preview/plan → `applyGameplayUnifiedImport`
+- visual: `visualUnifiedImportFile` → plan → `visualUnifiedImportApply`
+- file selection/previewだけではstateを変更しない
+- rejection/decode/validation failure時はpartial mutationを残さない
+
 ### preview handoff
 
-`src/unified-export-browser.mjs`:
-
-1. same-origin storageへ保存
-2. preview open
-3. preview consume
-4. storage entry削除
+`src/unified-export-browser.mjs`: same-origin storage → preview open → one-shot consume → cleanup。
 
 ### current-cell sync
 
-`BroadcastChannel`で3画面の `x/y` のみ同期。
-
-非同期:
-
-- map data
-- layers
-- current layer
-- tool
-- Undo
+`BroadcastChannel`で3画面の `x/y` のみ同期。map data/layers/current layer/tool/Undoは同期しない。
 
 ---
 
@@ -597,77 +590,94 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
+PR #38 merge後 Node tests workflow run #111 (`33963398550`) success。**116/116 pass**。
+
+主要unified apply tests:
+
+- `unified-gameplay-import.test.mjs`
+- `unified-gameplay-import-browser.test.mjs`
+- `unified-visual-import.test.mjs`
+- `unified-visual-import-browser.test.mjs`
+
 主要tileset tests:
 
-- `tileset-model.test.mjs`
-- `tileset-validation.test.mjs`
-- `tileset-legacy-adapter.test.mjs`
-- `tileset-slicer.test.mjs`
-- `tileset-packer.test.mjs`
-- `tileset-atlas.test.mjs`
-- `pixel-editor-core.test.mjs`
-- `tileset-browser-static.test.mjs`
-- `tileset-manifest-consumer.test.mjs`
-- `tileset-map-refs.test.mjs`
-- `tileset-io.test.mjs`
-- `tileset-animation.test.mjs`
-- `tileset-autotile.test.mjs`
+- model / validation / legacy adapter / slicer / packer / atlas
+- pixel-editor-core / browser static / manifest consumer / map refs
+- io / animation / autotile
 
-PR #37 merge後 master Node tests workflow run #105 (`33957628029`) success。
-
-実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
+browser実E2Eは限定的。pure Node tests + static assertionsが中心。
 
 ---
 
 ## 15. 未実装 / 次段階
 
-### monster track直近
+### Track A直近
 
-基盤は完成済み。実際にworking差し替え指示が来た個体だけ次revisionへ進める。revision approve後は640派生版を再ビルドする。
+**visual map/cell JSON v2 non-destructive round-trip**。
+
+- editor visual DTO v2
+- map v2 / cell v2 save/load
+- legacy v1 backward compatibility
+- CELL layersのtype/order/name/visible/opacity/blend/affine/filters/text metadata保持
+- current layer metadataの安全なround-trip
+- TOOL / Undo / selection / asset browser stateは保存しない
+- semantic round-trip tests
+
+### Track B直近
+
+基盤は完成済み。実際にworking差し替え指示が来た個体だけ次revisionへ進める。r002+採用後は640派生版を再ビルドする。
 
 ### Track C直近
 
-C0/C1/C2完了。`tileset.html` はTile Library、Slice、Atlas、Properties、import/exportを提供する。C3/C4は未実装。
+C0〜C7主要機能は実装済みだがhardening未完。
 
-### unified track P0
-
-Gameplay unified import applyは完了。次はVisual unified import apply。
-
-```text
-JSON
- ↓
-validation/migration
- ↓
-application plan
- ↓
-explicit apply
- ↓
-index gameplay state
-```
-
-### unified track P1
-
-Visual unified import apply。
-
-- PNG decode
-- baked/raster/grid/text restore
-- order/opacity/blend/affine/filter
-- text metadata
-- ID remap
-- current layer fallback
-
-### unified track P2
-
-Visual map/cell JSON v2 non-destructive round-trip。
-
-### unified track P3
-
-UX/entry integration。
-
-全面統合は最後。
+- stable ID allocator永続化 / deleted ID非再利用
+- blank tile add
+- unknown-reference delete拒否
+- atlas drag / resize / row-column append
+- lifecycle / semantic round-trip tests
+- browser smoke/E2E
 
 ---
 
+## 16. Track C — tileset / map chip / atlas editor
+
+状態: **C0〜C7主要機能実装済み。spec-gap hardening未完。**
+
+PR #34 — C0: model / validation / legacy adapter。
+
+PR #35 — C1: slicer / deterministic row-major packing / atlas rect core。
+
+PR #36 — C2/C3/C4 baseline: `tileset.html` / pixel editor / manifest consumer。
+
+PR #37 — C5/C6/C7主要機能:
+
+- `packCompact()` / power-of-two
+- map usage count
+- duplicate / tile PNG export / multi-select arrangement
+- usage情報がある場合のreferenced delete拒否
+- deterministic ZIP bundle
+- animation validation / CRUD / frame resolution
+- explicit bitmask-4 autotile rules / gameplay brush
+
+重要不変条件:
+
+- tile IDとatlas rectは分離
+- reorder / move / repack / compactでtile IDを変更しない
+- legacy row-major互換を維持
+- gameplay semanticsをvisual tileから推測しない
+- deleted IDを自動再利用しない
+
+現実装のgap:
+
+- blank addなし
+- duplicateは `max(existing id)+1` でdeleted-max-IDを再利用し得る
+- reference state unknownでもdelete可能
+- atlas drag / resize / appendなし
+- browser E2E未整備
+
+仕様: `doc/tileset-atlas-editor-spec.md`
+Codex工程指示: `doc/codex-track-c-instructions.md`
 ## 16. Track C — tileset / map chip / atlas editor
 
 状態: **C0〜C7完了**。

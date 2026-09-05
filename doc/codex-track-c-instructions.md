@@ -27,13 +27,15 @@
 - PR #36: C2/C3/C4 baseline
 - PR #37: C5/C6/C7主要機能 + C2〜C4拡張
 
-master runtime基準:
+Track C runtime基準:
 
 ```text
-0f959dc57a8054a36a87af0c42dd3d875ab15005
+0f959dc57a8054a36a87af0c42dd3d875ab15005  PR #37 merge
 ```
 
-CI run #105 (`33957628029`): success / 105 tests pass。
+overall master: `9cda49dfb94180c327fc1f98c45cdd48fc695a6c` (PR #38)。PR #38はTrack Cコードを変更していない。
+
+latest full CI run #111 (`33963398550`): success / 116 tests pass。
 
 **C0〜C7を再実装しない。**
 

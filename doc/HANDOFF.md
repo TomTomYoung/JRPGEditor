@@ -28,14 +28,16 @@ application plan
   ↓
 gameplay actual apply   完了
   ↓
-visual actual apply   ← 未完成
+visual actual apply     完了
+  ↓
+visual map/cell JSON v2 non-destructive round-trip   ← 次
 ```
 
 次の実装優先順位:
 
 1. gameplay unified import apply **完了**
 2. visual unified import apply **完了**
-3. visual map/cell JSON v2 non-destructive round-trip **次候補**
+3. visual map/cell JSON v2 non-destructive round-trip **次**
 4. unified import/export UX整理
 5. その後に入口/UI統合
 
@@ -46,12 +48,24 @@ visual actual apply   ← 未完成
 - PR #31: unified map v2 / migration / validation
 - PR #32: gameplay/visual forward adapters / read-only preview / current-cell sync
 - PR #33: unified export / migration preview / import application plan
+- PR #38: gameplay actual apply / visual actual apply / browser integration / apply tests
 
-PR #33 merge:
+最新overall master:
 
 ```text
-d01dd975e8e8f113a619d6d3d95d42282859ff1a
+9cda49dfb94180c327fc1f98c45cdd48fc695a6c  Merge PR #38
 ```
+
+PR #38 merge後 Node tests workflow run #111 (`33963398550`) は **success / 116 tests pass / 0 fail**。
+
+apply実装:
+
+- `src/unified-gameplay-import.mjs`: plan認可 → gameplay candidate構築 → schema validation → detached state返却
+- `index.html`: preview/plan後の明示Apply、validation後atomic assignment、visual/editor state保持
+- `src/unified-visual-import.mjs`: plan認可 → async PNG decode → detached visual candidate構築
+- `editor.html`: 明示Apply、CELL runtime再構築、失敗時rollback、gameplay保持
+
+**両applyを再実装しない。Track Aの次はvisual editor専用map/cell JSON v2。**
 
 ### Track B: monster asset pipeline
 
@@ -103,15 +117,15 @@ CI成功   ← 現在ここ
 
 ### Track C: tileset / map chip / atlas editor
 
-PR #37 まで master へmerge済み。**C0〜C7で予定していた主要機能は実装済みだが、仕様書の全acceptance criteriaを満たしたとは扱わない。**
+Track C runtimeはPR #37までのコードが基準。PR #38はTrack Aのファイルとdocを変更しており、Track Cのhardening gapを閉じていない。
 
-最新runtime基準:
+Track C runtime基準:
 
 ```text
 0f959dc57a8054a36a87af0c42dd3d875ab15005  Merge PR #37
 ```
 
-Node tests workflow run #105 (`33957628029`) は **success / 105 tests pass / 0 fail**。static checkと `git diff --check` も成功。
+overall masterは `9cda49dfb94180c327fc1f98c45cdd48fc695a6c`。PR #38 merge後full CIは **116/116 pass**。
 
 Track Cの仕様正本:
 
@@ -136,68 +150,43 @@ doc/codex-track-c-instructions.md
 7. C6 animation — PR #37
 8. C7 explicit bitmask-4 autotile — PR #37
 
-PR #37で追加・拡張された主要機能:
+主要実装:
 
-1. C0 pure tileset model / validation / legacy adapter **完了**
-2. C1 slicer / atlas core / deterministic packing **完了**
-3. C2 `tileset.html` UI **完了**
-4. C3 map chip pixel editor **完了**
-5. C4 `index.html` manifest tileset consumer integration **完了**
-6. C5 advanced atlas / bundle **完了**
-7. C6 animation **完了**
-8. C7 autotile **完了**
-
-C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加済み。
-
-実装済み:
-
-```text
-src/tileset-io.mjs
-src/tileset-animation.mjs
-src/tileset-autotile.mjs
-```
+- deterministic compact packing / power-of-two option
+- map usage count
+- tile duplicate / individual chip PNG export / multi-select rect arrangement
+- usage情報がある場合のreferenced delete拒否
+- deterministic ZIP bundle
+- animation validation / CRUD / frame resolution / preview / gameplay rendering
+- explicit bitmask-4 autotile validation / CRUD / gameplay brush
 
 ### 重要: C0〜C7主要機能実装済み ≠ 仕様完全完了
 
-実コードと仕様を照合すると、次のgapが残る。
+残るhardening gap:
 
 - **blank tile add未実装**
-- duplicateの新IDが現在 `max(existing id)+1` であり、過去の最大IDを削除した後は**削除済みIDを再利用し得る**。仕様の「削除済みIDを自動再利用しない」をまだ保証していない
-- deleteのreference safetyはusage mapを明示読込した場合だけ有効。usage情報未読込でもdeleteできるため、**参照状態不明を安全側へ倒していない**
-- usage確認は現在読み込んだmap単位で、複数map横断の参照保証ではない
-- atlas drag move未実装。現在は座標入力 / swap / arrange / repack
-- atlas canvas resize / row-column append / empty-slot操作は未実装
-- slicerのtransparent/empty skip、explicit ID等の一部高度option未実装
-- neighboring tile ghost等のseam補助は限定的。3×3 repeat previewはある
-- browser実E2Eは未整備で、主にpure Node tests + static assertions
+- duplicateが現状 `max(existing id)+1` のため、最大ID削除後に**削除済みIDを再利用し得る**
+- usage map未読込でもdelete可能で、reference state unknownを安全側へ倒していない
+- usage確認は読み込んだmap単位で、複数map横断の安全保証ではない
+- atlas drag move未実装
+- atlas canvas resize / row-column append / empty-slot操作未実装
+- slicer高度optionの一部未実装
+- browser実E2E未整備
 
 ### 次のTrack C作業
 
-**post-PR37 spec-gap hardening** を行う。新しいC番号を増やすより、既存仕様の不変条件と未完acceptance criteriaを閉じる。
+**post-PR37 spec-gap hardening**。新しいC番号を増やさず、既存仕様の不変条件とacceptance criteriaを閉じる。
 
 優先:
 
-```text
-Track C specification
-  ↓
-C0 model / validation / legacy adapter   完了
-  ↓
-C1 slicer / atlas rect core / deterministic row-major packing   完了
-  ↓
-C2 tileset.html UI   完了
-  ↓
-C3 map chip pixel editor   完了
-  ↓
-C4 index.html manifest consumer integration   完了
-  ↓
-C5 advanced atlas / bundle   完了
-  ↓
-C6 animation   完了
-  ↓
-C7 autotile   完了
-```
+1. stable ID allocator永続化 / deleted ID非再利用保証
+2. blank tile add
+3. unknown-reference delete拒否 / reference boundary整理
+4. atlas drag / resize / row-column append
+5. lifecycle / semantic round-trip tests
+6. browser smoke/E2E
 
-**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0〜C7を新規実装し直さないこと。C7では明示的4-neighbor bitmask ruleのvalidation/CRUDとgameplay autotile brushを実装済み。**
+**C0〜C7を作り直さない。**
 
 ## 2. monster assetの4層
 
@@ -627,7 +616,9 @@ unified:
 8. `src/unified-map-adapters.mjs`
 9. `src/unified-import-preview.mjs`
 10. `src/unified-import-plan.mjs`
-11. 関連tests
+11. `src/unified-gameplay-import.mjs`
+12. `src/unified-visual-import.mjs`
+13. 関連tests
 
 tileset / Track C:
 
@@ -642,7 +633,17 @@ tileset / Track C:
 
 ## 9. 次に何をするか
 
-ユーザーが単に「つづけて」「続き」と言う場合は直前に明示されたTrackを継続する。現在の直前Trackは Track C。
+ユーザーが単に「つづけて」「続き」と言う場合は直前に明示されたTrackを継続する。直近mergeはTrack A PR #38だが、Track Cのspec-gap hardeningも未完なので、依頼語で切り分ける。
+
+Track Aの次候補:
+
+1. **visual map/cell JSON v2 non-destructive round-trip**
+2. editor visual DTOをpure module化
+3. map v2 / cell v2の保存・読込
+4. legacy visual v1 backward compatibilityを維持
+5. CELL layer order/type/name/visible/opacity/blend/affine/filters/text/current-layer metadataをround-trip
+6. TOOL / Undo / selection / asset browser stateは保存しない
+7. semantic round-trip / failure atomicity / browser static tests
 
 Track Bの次候補:
 
@@ -654,25 +655,21 @@ Track Bの次候補:
 
 Track Cの次候補:
 
-1. **C1: slicer / atlas rect model / deterministic packingを実装**
-2. C2: `tileset.html` のTile Library / Slice / Atlas UIを実装
-3. C3: map chip pixel editorを既存image mode primitive再利用で実装
-4. C4: `index.html` をmanifest tileset consumerへ拡張し、legacy PNG modeと共存
-5. C5以降: advanced atlas / bundle → animation → autotile
+1. **post-PR37 spec-gap hardening**
+2. stable ID allocator永続化 / deleted ID非再利用保証
+3. blank tile add
+4. reference state unknown時のdelete拒否
+5. atlas drag / resize / row-column append
+6. lifecycle / semantic round-trip tests
+7. browser smoke/E2E
 
-C1着手時の必須条件:
+切替:
 
-- C0 (`src/tileset-model.mjs` / validation / legacy adapter) を再実装しない
-- existing manifest version 1 とstable `tile_id` invariantを維持する
-- slicer / packingはDOM非依存pure coreを優先する
-- deterministic packingは同一入力から同一rect配置を返す
-- reorder / repackでlogical tile IDを変えない
-- legacy grid adapterのrow-major ID互換を壊さない
-- C1のpure module testsを追加し、既存 `test/tileset-*.test.mjs` も全て通す
+- `tileset` / `atlas` / `map chip` → Track C hardening
+- `unified` / `import` / `visual map/cell` → Track A P2
+- monster / 640 / revision / review → Track B
 
-**採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsing / review fingerprint失効判定の基盤は完成済み。これを作り直さない。**
-
-ユーザーが「unified」「import」等を明示したらTrack Aへ戻る。Gameplay unified import applyは完了済みで、次はvisual unified import apply。単に「Codexで続けて」「作業を継続」と言われた場合は、このHANDOFFの直前Trackを優先する。
+**Track Aのgameplay/visual actual apply、Track CのC0〜C7主要機能、Track B基盤を作り直さない。**
 
 ## 10. 禁止事項
 

@@ -39,12 +39,7 @@
 - PR #31: unified map v2 / migration / validation
 - PR #32: editor-state forward adapters / read-only preview / current-cell sync
 - PR #33: unified JSON export / migration preview / import application plan
-
-PR #33 merge:
-
-```text
-d01dd975e8e8f113a619d6d3d95d42282859ff1a
-```
+- PR #38: gameplay/visual actual apply + browser integration
 
 現在:
 
@@ -57,15 +52,12 @@ preview
   ↓
 application plan
   ↓
-actual editor state apply   ← 未完成
+gameplay actual apply   完了
+  ↓
+visual actual apply     完了
+  ↓
+visual map/cell JSON v2 non-destructive round-trip   ← 次
 ```
-
-次:
-
-1. gameplay unified import apply
-2. visual unified import apply
-3. visual map/cell JSON v2 non-destructive round-trip
-4. unified UX整理
 
 ### B. monster asset pipeline
 
@@ -85,29 +77,30 @@ actual editor state apply   ← 未完成
 
 ### C. tileset / map chip / atlas editor
 
-状態: **C0〜C7実装済み**。
+状態: **C0〜C7主要機能実装済み、spec-gap hardening未完。**
 
 - PR #34: model / validation / legacy adapter
 - PR #35: slicer / deterministic row-major packer / atlas core
-- PR #36: `tileset.html` / chip pixel editor / `index.html` manifest consumer baseline
+- PR #36: `tileset.html` / chip pixel editor / manifest consumer baseline
 - PR #37: compact/bundle / animation / explicit bitmask-4 autotile、およびC2〜C4拡張
-- latest runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`
-- CI run #105 `33957628029`: success / 105 tests pass
+- Track C runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`
 
-`index.html` はlegacy grid tileset consumerを維持しつつ、C4 manifest consumerにも対応する。C2 UIとC3 chip pixel editorも実装済み。
+未完: stable ID allocator永続化、blank add、unknown-reference delete safety、atlas drag/resize、browser E2E。
 
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
 
-## runtime / Track C基準
+## runtime / CI基準
 
-現在のTrack C実装基準:
+overall master:
 
 ```text
-0f959dc57a8054a36a87af0c42dd3d875ab15005
+9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ```
 
-Node tests workflow run #105 (`33957628029`) success。105 tests pass。以後のdoc-only commitはruntime挙動を変更しない。
+Node tests workflow run #111 (`33963398550`) success。**116 tests pass**。
+
+Track C runtimeはPR #37の `0f959dc57a8054a36a87af0c42dd3d875ab15005`。PR #38はTrack A apply実装を追加し、Track Cコード自体は変更していない。
 
 ## 現在の構成
 
@@ -123,6 +116,7 @@ DQ1風 gameplay / logical map editor。
 - Ajv / JSON Schema validation
 - unified v2 export
 - unified preview handoff
+- gameplay unified import plan + explicit atomic apply
 
 ### `editor.html`
 
@@ -141,6 +135,7 @@ visual / layer / pixel editor。
 - approved候補PNG / manifest更新案export
 - Review queue / review JSON import-export
 - unified v2 export / preview handoff
+- visual unified import plan + async decode + explicit apply / rollback
 
 ### `tileset.html`
 
@@ -200,7 +195,7 @@ monster一次レビュー後の確認では全Node test 34件がpassした。
 
 - `index.html` と `editor.html` はまだ全面統合しない
 - unified previewはread-only
-- import planはあるがactual applyは未完成
+- gameplay/visual actual applyは実装済み。次はvisual map/cell JSON v2
 - legacy visual map/cell JSON v1はflattened PNGでlossy
 - gameplayとvisualを互いから推測しない
 - monster review履歴とmanifest `approved` を混同しない
