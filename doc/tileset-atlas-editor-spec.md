@@ -1,44 +1,46 @@
 # DQ1Editor Tileset / Map Chip / Atlas Editor 仕様
 
 最終更新: 2026-09-05 (JST)
-状態: **設計正本。C0/C1完了、C2/C3/C4 baseline実装済み、P0 gap closure中**
+状態: **設計正本。PR #37まででC0〜C7主要機能実装済み。spec-gap hardening未完**
 作業トラック: **Track C — Tileset / Map Chip / Atlas Editor**
 
 ## 1. 背景と現状判定
 
-Track CはPR #34〜#36で段階実装済み。
+Track CはPR #34〜#37で段階実装済み。
 
 現在:
 
 ```text
 C0 model / validation / legacy adapter                 完了
 C1 slicer / deterministic row-major pack / atlas core 完了
-C2 tileset.html UI baseline                            実装済み
-C3 chip pixel editor baseline                          実装済み
-C4 index.html manifest consumer baseline               実装済み
-P0 gap closure                                         次
-C5 advanced atlas                                      未着手
-C6 animation                                           未着手
-C7 autotile                                            未着手
+C2 tileset.html UI                                     主要実装済み
+C3 chip pixel editor                                   主要実装済み
+C4 index.html manifest consumer                        主要実装済み
+C5 advanced atlas / bundle                             主要実装済み
+C6 animation                                           主要実装済み
+C7 explicit bitmask-4 autotile                         主要実装済み
+post-PR37 spec-gap hardening                           次
 ```
 
-最新runtime: `56464794d4d7b6b3a40dccfe7380f69960d05322` (PR #36 merge)。CI run #96 `33941657082` は89 tests pass。
+最新runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005` (PR #37 merge)。CI run #105 `33957628029` は105 tests pass。
 
-現行 `index.html` はlegacy grid PNGとmanifest tilesetの両方をconsumerとして扱える。manifest modeではlogical stable tile IDから明示rectを解決する。
+PR #37でC5 compact packing / power-of-two / ZIP bundle / usage count、C6 animation、C7 explicit 4-neighbor autotileまで実装された。
 
-専用 `tileset.html` はTile Library / Slice / Atlas / Properties / manifest+atlas import-export / chip editorを持つ。
+ただし、**工程ラベルC0〜C7が埋まったことと本仕様のacceptance criteria完全達成は同義ではない。**
 
-一方、P0 acceptance criteria全体では未完項目があるため、**C0〜C4 milestone実装済みとP0完全完了を同一視しない。**
+現時点の主な未充足・hardening対象:
 
-主な未完:
+- blank tile add
+- deleted ID非再利用の永続保証。現duplicateの `max(existing id)+1` は最大ID削除後に旧IDを再利用し得る
+- deleteはusage map未読込時にreference state unknownでも実行可能。P0 safetyとして未完成
+- 複数map横断のreference safety
+- atlas drag move
+- atlas canvas resize / row-column append / empty-slot操作
+- slicerのtransparent/empty skip、explicit ID等の一部高度option
+- neighboring ghost等のseam preview補助の一部
+- browser smoke/E2E
 
-- blank add / duplicate / reference-safe delete
-- atlas drag move / resize / row-column append等
-- slicer高度optionの一部
-- neighboring/seam previewの一部
-- browser E2E補強
-
-C5のcompact pack / ZIP-source bundle / usage analysisはP0 gap closure後。
+次工程はC番号追加ではなく **post-PR37 spec-gap hardening** とする。
 
 ## 2. 設計上の最重要原則
 

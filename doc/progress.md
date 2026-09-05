@@ -208,40 +208,54 @@ node --test test/monster-large-assets.test.mjs
 
 ## 3. Track C — tileset / map chip / atlas editor
 
-状態: **C0〜C7実装済み**。
+状態: **PR #37までmerge済み。C0〜C7主要機能は実装済み。ただし仕様完全完了ではなくhardeningが残る。**
 
-`index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
+PR:
 
 - #34 C0 model / validation / legacy adapter
 - #35 C1 slicer / deterministic packer / atlas core
-- #36 C2 tileset UI + C3 pixel editor core + C4 manifest consumer
+- #36 C2 UI + C3 pixel editor baseline + C4 manifest consumer baseline
+- #37 C5 compact/bundle + C6 animation + C7 autotile、およびC2〜C4拡張
 
 最新master runtime:
 
 ```text
-56464794d4d7b6b3a40dccfe7380f69960d05322
+0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-`index.html` はlegacy grid PNG modeとmanifest tileset modeを併存。manifest modeではstable IDからatlas rectを解決して描画する。
+実装済み:
 
-`tileset.html` はTile Library / Slice / Atlas / Properties / manifest+atlas import-export / chip editorを提供する。
+- legacy grid / manifest tileset dual consumer
+- stable ID → atlas rect rendering
+- slicer / row-major repack / compact repack / power-of-two option
+- chip pixel editor / selection / copy-paste / Undo-Redo / transforms / repeat preview
+- duplicate / individual tile export / multi-select arrange
+- map usage countと、usage情報がある場合のreferenced delete拒否
+- deterministic ZIP bundle
+- animation validation / CRUD / preview / gameplay frame resolution
+- explicit bitmask-4 autotile rule / gameplay brush
 
-追加pure module:
+新規・拡張module:
 
-- `src/pixel-editor-core.mjs`
+- `src/tileset-io.mjs`
+- `src/tileset-animation.mjs`
+- `src/tileset-autotile.mjs`
 - `src/tileset-map-refs.mjs`
+- `src/tileset-packer.mjs`
+- `src/tileset-validation.mjs`
 
-実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
+未完 / hardening対象:
 
-C5ではdeterministic compact packing、power-of-two atlas option、map usage count、参照中tileの削除拒否、tile duplicate、individual chip PNG export、multi-select rect arrangement、manifest/atlas/chipsを含むZIP source bundleを実装済み。
+- blank tile add
+- deleted ID非再利用の永続保証。現duplicateは `max(existing id)+1` のため最大ID削除後に再利用し得る
+- usage未読込時のdelete safety。現状は参照状態unknownでもdelete可能
+- 複数map横断のreference safety
+- atlas drag move
+- atlas canvas resize / row-column append / empty-slot系
+- slicer高度optionの一部
+- browser smoke/E2E
 
-C6ではanimation定義のvalidation/CRUD/frame resolution、`tileset.html` の編集・再生preview、`index.html` のrepresentative tile ID runtime描画を実装済み。
-
-C7では明示的4-neighbor bitmask autotile ruleのvalidation/CRUDと、affected neighborsだけを再評価して結果tile IDを保存するgameplay brushを実装済み。Track CのC0〜C7工程は完了。
-
-- `src/tileset-browser.mjs`
-
-ただし仕様書P0全項目が完了したわけではない。blank add / duplicate / safe delete / atlas drag・resize系等が残るため、**C5前にP0 gap closure**を行う。
+次は **post-PR37 spec-gap hardening**。C0〜C7を再実装しない。
 
 ## 4. tests / CI
 
@@ -286,6 +300,7 @@ run #29 33836841714  success  changed-only filter + diff test + one-time workflo
 run #41 33837849084  success  640 derivative set/docs後
 run #83 33866068386  success  Track C1 merge後のmaster full CI
 run #96 33941657082  success  PR #36 merge後 / 89 tests pass / C2-C4 baseline
+run #105 33957628029 success  PR #37 merge後 / 105 tests pass / C5-C7主要機能
 ```
 
 640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。
@@ -308,11 +323,15 @@ editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除
 
 Track Cを続ける場合:
 
-1. C0 pure tileset model / validation / legacy grid adapter（完了）
-2. C1 slicer / atlas core / deterministic row-major packing（完了）
-3. C2 `tileset.html` UI（完了）
-4. C3 chip pixel editor
-5. C4 `index.html` manifest tileset consumer integration
+1. C0〜C7の主要機能は実装済み。再実装しない
+2. **post-PR37 spec-gap hardening（次）**
+3. stable ID allocator永続化 / deleted ID非再利用保証
+4. blank add
+5. unknown-reference delete拒否 + reference boundary整理
+6. atlas drag / resize / row-column append等の残P0
+7. lifecycle / round-trip tests
+8. browser smoke/E2E
+9. hardening完了後にTrack Cをcompleted扱いする
 
 `tileset` / `atlas` / `map chip` が明示された場合はTrack Cへ進む。
 

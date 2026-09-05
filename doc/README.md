@@ -22,7 +22,7 @@
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `unified-preview.html` / monster browserの現行仕様
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル、migration、import/export/apply境界
 - [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md) — Track C: map chip / tileset / atlas editorの大型仕様
-- [codex-track-c-instructions.md](./codex-track-c-instructions.md) — Codex向けTrack C現在工程（P0 gap closure）指示
+- [codex-track-c-instructions.md](./codex-track-c-instructions.md) — Codex向けTrack C現在工程（post-PR37 spec-gap hardening）指示
 - [codex-image-mode-instructions.md](./codex-image-mode-instructions.md) — Codex向けunified editor次作業指示。monster作業とは別トラック
 - [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
 - [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
@@ -85,15 +85,16 @@ actual editor state apply   ← 未完成
 
 ### C. tileset / map chip / atlas editor
 
-状態: **C0〜C7実装済み**。
+状態: **PR #37までmerge済み。C0〜C7主要機能実装済み、spec-gap hardening未完。**
 
 - PR #34: model / validation / legacy adapter
 - PR #35: slicer / deterministic row-major packer / atlas core
-- PR #36: `tileset.html` / chip pixel editor core / `index.html` manifest consumer
-- latest runtime: `56464794d4d7b6b3a40dccfe7380f69960d05322`
-- CI run #96 `33941657082`: success / 89 tests pass
+- PR #36: `tileset.html` / chip pixel editor / `index.html` manifest consumer baseline
+- PR #37: compact/bundle / animation / explicit bitmask-4 autotile、およびC2〜C4拡張
+- latest runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`
+- CI run #105 `33957628029`: success / 105 tests pass
 
-`index.html` はlegacy grid tileset consumerを維持しつつ、C4 manifest consumerにも対応する。C2 UIとC3 chip pixel editorも実装済み。
+C5〜C7主要機能まで存在するが、blank add、deleted ID非再利用の永続保証、unknown-reference delete safety、atlas drag/resize、browser E2E等が残る。
 
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
@@ -103,10 +104,10 @@ Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
 現在のTrack C実装基準:
 
 ```text
-56464794d4d7b6b3a40dccfe7380f69960d05322
+0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-Node tests workflow run #96 (`33941657082`) success。89 tests pass。以後のdoc-only commitはruntime挙動を変更しない。
+Node tests workflow run #105 (`33957628029`) success。105 tests pass。以後のdoc-only commitはruntime挙動を変更しない。
 
 ## 現在の構成
 
@@ -145,12 +146,20 @@ visual / layer / pixel editor。
 
 Track C専用tileset / atlas / chip editor。
 
-- Tile Library search/group
+- Tile Library search/group + multi-select
 - image slicer
 - manifest + atlas import/export
-- atlas preview / swap / coordinate move / row-major repack
+- row-major / compact repack、power-of-two option
+- atlas preview / swap / coordinate move / selected arrangement
 - chip pixel editor / Undo-Redo / selection / copy-paste / transforms / 3×3 repeat
+- map usage count / duplicate / individual chip PNG export
+- usage情報がある場合のreferenced delete拒否
+- deterministic ZIP bundle export
+- animation editor + preview
+- explicit bitmask-4 autotile rule editor
 - dirty warning
+
+未完: blank add、deleted ID非再利用の永続保証、usage未読込時のdelete safety、atlas drag/resize、browser E2E。
 
 ### `unified-preview.html`
 

@@ -3,7 +3,7 @@
 最終更新: 2026-09-05 (JST)
 対象ブランチ: `master`
 対象Track: **Track C — tileset / map chip / atlas editor**
-現在工程: **P0 gap closure（post-C4 baseline / pre-C5）**
+現在工程: **post-PR37 spec-gap hardening**
 
 ## 1. 最初に読む
 
@@ -13,79 +13,104 @@
 4. `doc/progress.md`
 5. `tileset.html`
 6. `src/tileset-browser.mjs`
-7. `src/pixel-editor-core.mjs`
-8. `src/tileset-map-refs.mjs`
-9. C0/C1 pure modules
-10. `index.html` のlegacy/manifest tileset処理
-11. `test/tileset-*.test.mjs` と `test/pixel-editor-core.test.mjs`
+7. `src/tileset-model.mjs` / `src/tileset-validation.mjs`
+8. `src/tileset-packer.mjs` / `src/tileset-atlas.mjs`
+9. `src/tileset-map-refs.mjs` / `src/tileset-io.mjs`
+10. `src/tileset-animation.mjs` / `src/tileset-autotile.mjs`
+11. `index.html` のlegacy/manifest/animation/autotile処理
+12. `test/tileset-*.test.mjs` と `test/pixel-editor-core.test.mjs`
 
 ## 2. 現在地
 
-- PR #34: C0 完了
-- PR #35: C1 完了
-- PR #36: C2/C3/C4 baseline実装済み
+- PR #34: C0
+- PR #35: C1
+- PR #36: C2/C3/C4 baseline
+- PR #37: C5/C6/C7主要機能 + C2〜C4拡張
 
 master runtime基準:
 
 ```text
-56464794d4d7b6b3a40dccfe7380f69960d05322
+0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-CI run #96 (`33941657082`): success / 89 tests pass。
+CI run #105 (`33957628029`): success / 105 tests pass。
 
-**C0〜C4を再実装しない。**
+**C0〜C7を再実装しない。**
 
-ただし仕様書P0の全acceptance criteriaはまだ満たしていない。C5へ進む前にそのgapを閉じる。
+ただし仕様完全完了ではない。今回は工程追加ではなく既存仕様gapを閉じる。
 
-## 3. 今回のスコープ: P0 gap closure
+## 3. 今回のスコープ: spec-gap hardening
 
-優先対象:
+### A. stable ID lifecycle correctness
 
-### A. tile lifecycle
+最優先。
 
-- blank tile add
-- selected tile duplicate
-- duplicateは新しいstable IDを発行する
-- deleteは参照確認を前提とし、referenced tileを既定で拒否する
-- old IDを自動再利用しない
-- lifecycle操作後も他tile IDを変更しない
+現duplicateは `Math.max(...manifest.tiles.map(...))+1` なので、最大IDを削除した後は削除済みIDを再利用し得る。仕様の「削除済みIDを自動再利用しない」をround-trip後も保証すること。
 
-### B. atlas P0不足
+要件:
 
-- drag moveまたは同等の明示interactive move
-- atlas canvas resizeの最低限
-- row/column appendまたはresizeを使った安全な拡張
-- overlap / out-of-boundsは既存validationで拒否
-- move/rebuildでstable IDを変更しない
+- 新規ID allocatorを永続化する
+- deleteでallocatorを巻き戻さない
+- export/import後も次IDが維持される
+- legacy manifestとの互換を保つ
+- 既存tile IDは一切変更しない
 
-### C. round-trip / tests
+推奨: version 1互換のoptional top-level `next_tile_id` 等を導入し、validation/model/legacy adapter/importで整合させる。ただし同等以上に安全な永続方式なら可。
 
-- add / duplicate / delete / move / resizeのpure testを追加
-- manifest semantic round-tripを維持
-- atlas pixel内容を壊さないことを検証
-- legacy grid modeを壊さない
-- manifest consumerを壊さない
+### B. blank tile add
 
-### D. browser validation
+- logical tile sizeの透明blank tileを追加
+- allocatorから新stable IDを発行
+- pixelsByIdへ透明RGBA bufferを追加
+- atlas layoutを安全に拡張/repack
+- 既存IDは変更しない
 
-- static testsを更新
-- 可能ならHTTP/browser smoke test
-- E2Eを実行できない場合はPR本文へ明記
+### C. reference-safe delete境界
+
+現状はusage map未読込でもdelete可能。P0ではforce deleteを実装しない方針なので、安全側へ倒す。
+
+- reference stateがunknownならdeleteを拒否
+- usage mapを明示読込して0参照を確認した場合のみdelete可能
+- referencedなら拒否
+- 「1 mapだけ確認済み」と「repository全map安全」を混同しない
+- 複数map横断を実装しない場合はUI/docで境界を明示
+
+### D. atlas P0不足
+
+最低限:
+
+- atlas canvas上のdrag move
+- atlas width/height resize
+- row/column appendまたは同等の安全な拡張操作
+- overlap / out-of-boundsはvalidationでreject
+- move/resizeでtile IDを変更しない
+
+### E. tests / browser validation
+
+追加必須:
+
+- deleted-max-ID後も新IDが再利用されない
+- export/import後もallocatorが継続
+- blank add
+- unknown-reference delete reject
+- referenced delete reject
+- unreferenced delete preserves other IDs
+- drag/resize preserves stable IDs
+- invalid overlap/bounds reject
+- existing compact/animation/autotile testsを維持
+
+可能ならHTTP/browser smoke/E2Eを追加。実行不能ならPR本文に明記。
 
 ## 4. 今回やらない
 
-- compact packing
-- ZIP/source bundle
-- full usage-count analytics
-- animation
-- autotile
-- unified editor import apply
-- terrain/passable/eventの自動推測/自動適用
+- C0〜C7の作り直し
+- animation/autotileの別方式への全面再設計
+- gameplay semanticsの画像推測
 - tile ID remap
-- map cell自動書換え
-- React/Vue等への移植
-
-これらはC5/C6/C7または別Track。
+- map cellの暗黙書換え
+- force delete
+- React/Vue移植
+- unified editor import apply
 
 ## 5. 絶対不変条件
 
@@ -96,51 +121,41 @@ map cell.tile_id
   -> atlas pixels
 ```
 
-- atlas reorder / move / repack / resizeでtile IDを変更しない
-- legacy PNG modeを維持する
-- manifest modeはstable IDでrectを解決する
+- atlas reorder / move / repack / compact / resizeでtile IDを変更しない
+- deleted IDを自動再利用しない
+- legacy PNG modeを維持
+- manifest modeはstable IDでrectを解決
 - gameplay semanticsをvisual tileから推測しない
 - destructive auto-repair禁止
-- duplicate ID / overlap / out-of-boundsを黙って直さない
+- duplicate ID / overlap / out-of-boundsを黙って修復しない
 
-## 6. 既存APIを再利用する
+## 6. 既存実装を再利用する
 
-C0/C1:
-
-- `createTileset`
-- `reorderTiles`
-- `withTileRects`
-- `validateTileset` / `assertTileset` / `serializeTileset` / `parseTileset`
-- `adaptLegacyGridTileset`
-- `sliceImageGrid` / `assignSliceIds`
-- `packRowMajor`
-- `moveTileRect` / `swapTileRects` / `applyAtlasLayout` / `buildAtlasPixels`
-
-PR #36:
-
+- C0/C1 pure APIs
 - `src/pixel-editor-core.mjs`
 - `src/tileset-map-refs.mjs`
-- `src/tileset-browser.mjs`
+- `src/tileset-io.mjs`
+- `src/tileset-animation.mjs`
+- `src/tileset-autotile.mjs`
+- `packCompact`
 
-既存の意味をDOM側へ重複実装しない。
+意味をDOM側へ重複実装しない。
 
 ## 7. acceptance criteria
 
-1. add blankで新stable IDを発行できる
-2. duplicateで元IDを変えず新IDを作れる
-3. referenced deleteを既定拒否できる
-4. unreferenced delete後も他IDを変えない
-5. atlas interactive move後もID不変
-6. atlas拡張後も既存rect/IDを破壊しない
-7. invalid overlap/boundsをrejectする
-8. manifest export/importのsemantic equalityを維持
-9. atlas pixel内容を保持する
-10. legacy consumerを壊さない
-11. manifest consumerを壊さない
-12. full Node tests pass
-13. static check pass
-14. `git diff --check` pass
-15. C5/C6/C7へ越境しない
+1. deleted IDをexport/import後も再利用しない
+2. blank addが新stable IDで動く
+3. unknown reference stateではdelete拒否
+4. referenced delete拒否
+5. unreferenced deleteで他ID不変
+6. drag moveでID不変
+7. atlas resize/appendで既存ID/rectを意図せず破壊しない
+8. invalid overlap/bounds reject
+9. legacy consumerを壊さない
+10. manifest/compact/animation/autotileを壊さない
+11. full Node tests pass
+12. static check pass
+13. `git diff --check` pass
 
 ## 8. 必須検証
 
@@ -153,16 +168,17 @@ git diff --check
 
 ## 9. PR単位
 
-このP0 gap closureを1 PRとして完了させて停止する。
+このhardeningを1 PRとして完了させて停止する。
 
 PR本文に:
 
-- closed P0 gaps
-- stable ID invariantの維持方法
-- reference-safe deleteの扱い
-- atlas resize/moveのvalidation
+- stable ID allocatorの永続方式
+- deleted ID非再利用の保証方法
+- blank add
+- delete safetyの境界
+- atlas drag/resize
 - tests
 - browser smoke/E2E実施有無
-- C5以降未着手
+- C0〜C7既存機能を壊していないこと
 
 を明記する。

@@ -609,12 +609,17 @@ git diff --check
 - `tileset-browser-static.test.mjs`
 - `tileset-manifest-consumer.test.mjs`
 - `tileset-map-refs.test.mjs`
+- `tileset-io.test.mjs`
+- `tileset-animation.test.mjs`
+- `tileset-autotile.test.mjs`
 
-PR #36 merge後 master Node tests workflow run #96 (`33941657082`) success。
+PR #37 merge後 master Node tests workflow run #105 (`33957628029`) success。
 
-実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
+`node --test test/*.test.mjs` は **105 tests / 105 pass / 0 fail**。static checkは `index.html` / `editor.html` / `unified-preview.html` / `tileset.html` を対象に成功。
 
-実ブラウザE2Eはまだ限定的。
+browser実E2Eは未整備。現状はpure Node testsとstatic assertionsが中心。
+
+---
 
 ## 15. 未実装 / 次段階
 
@@ -624,7 +629,18 @@ PR #36 merge後 master Node tests workflow run #96 (`33941657082`) success。
 
 ### Track C直近
 
-C0/C1/C2完了。`tileset.html` はTile Library、Slice、Atlas、Properties、import/exportを提供する。C3/C4は未実装。
+PR #37でC5/C6/C7主要機能まで入った。次は **post-PR37 spec-gap hardening**。
+
+優先:
+
+- stable ID allocator永続化 / deleted ID非再利用保証
+- blank tile add
+- usage/reference state unknown時のdelete拒否
+- atlas drag move / resize / row-column append
+- lifecycle / semantic round-trip tests
+- browser smoke/E2E
+
+C0〜C7を再実装しない。hardening完了後にTrack Cを仕様完了扱いする。
 
 ### unified track P0
 
@@ -663,9 +679,11 @@ UX/entry integration。
 
 全面統合は最後。
 
+---
+
 ## 16. Track C — tileset / map chip / atlas editor
 
-状態: **C0〜C7完了**。
+状態: **C0〜C7主要機能実装済み。仕様gap hardening未完。**
 
 PR #34 — C0:
 
@@ -693,27 +711,42 @@ PR #36 — C2/C3/C4 baseline:
 - `src/tileset-map-refs.mjs`
 - manifest+atlas import/export
 - slicer UI
-- atlas preview / move-by-coordinate / swap / row-major repack
-- chip pixel editor + history + selection/copy-paste + 3×3 repeat preview
+- atlas preview / coordinate move / swap / row-major repack
+- chip editor / history / selection / copy-paste / 3×3 repeat
 - `index.html` legacy/manifest dual consumer
 - stable ID → rect rendering
-- missing/unused tile reference validation
+
+PR #37 — C5/C6/C7主要機能:
+
+- `packCompact()` / power-of-two option
+- map usage count
+- tile duplicate / individual chip export / multi-select arrangement
+- usage情報がある場合のreferenced delete拒否
+- `src/tileset-io.mjs`: deterministic stored ZIP + tileset bundle
+- `src/tileset-animation.mjs`: animation validation / CRUD / frame resolution
+- `src/tileset-autotile.mjs`: explicit bitmask-4 rules / affected-neighbor brush
+- `index.html`: animation frame rendering / explicit autotile brush
+- manifest validationへanimation/autotile検証統合
 
 重要不変条件:
 
 - tile IDとatlas rectは分離
-- reorder / move / repackでtile IDを変更しない
+- reorder / move / repack / compactでtile IDを変更しない
 - legacy row-major変換時は既存tile IDを維持
-- map/gameplay stateをpure tileset処理から変更しない
-- visual tileからterrain/passable/eventを暗黙推測しない
+- gameplay semanticsをvisual tileから推測しない
+- deleted IDを自動再利用しない
 
-現時点の明確なP0 gap:
+現時点の仕様gap:
 
-`index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
+1. blank add未実装
+2. duplicate ID allocatorが `max(existing id)+1` で、最大ID削除後の非再利用を保証しない
+3. delete safetyはusage map明示読込時のみ。未読込時はreference unknownでもdelete可能
+4. atlas drag move未実装
+5. atlas resize / row-column append / empty-slot操作未実装
+6. slicer高度optionの一部未実装
+7. browser E2E未整備
 
-C2 UI、C3 pixel editor、C4 index consumerまで完了。
-
-C5はcompact packing、power-of-two option、map usage count、reference-safe delete、duplicate、individual chip export、multi-select rect arrangement、ZIP/source bundleまで完了。C6はanimation validation、編集、preview、gameplay renderingまで完了。C7はexplicit bitmask-4 rule編集とgameplay autotile brushまで完了。
+最新runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`。CI run #105 `33957628029` success / 105 tests pass。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`

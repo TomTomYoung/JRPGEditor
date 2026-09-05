@@ -101,15 +101,15 @@ CI成功   ← 現在ここ
 
 ### Track C: tileset / map chip / atlas editor
 
-PR #36 まで master へmerge済み。**C0/C1のpure coreに加え、C2 UI・C3 chip pixel editor基礎・C4 manifest consumer基礎が実装済み。**
+PR #37 まで master へmerge済み。**C0〜C7で予定していた主要機能は実装済みだが、仕様書の全acceptance criteriaを満たしたとは扱わない。**
 
 最新runtime基準:
 
 ```text
-56464794d4d7b6b3a40dccfe7380f69960d05322  Merge PR #36
+0f959dc57a8054a36a87af0c42dd3d875ab15005  Merge PR #37
 ```
 
-Node tests workflow run #96 (`33941657082`) は **success / 89 tests pass**。static checkと `git diff --check` も成功。
+Node tests workflow run #105 (`33957628029`) は **success / 105 tests pass / 0 fail**。static checkと `git diff --check` も成功。
 
 Track Cの仕様正本:
 
@@ -125,83 +125,73 @@ doc/codex-track-c-instructions.md
 
 ### 実装済み milestone
 
-1. C0 pure tileset model / validation / legacy adapter — **完了** (PR #34)
-2. C1 slicer / atlas core / deterministic row-major packing — **完了** (PR #35)
-3. C2 `tileset.html` UI baseline — **実装済み** (PR #36)
-4. C3 map chip pixel editor baseline — **実装済み** (PR #36)
-5. C4 `index.html` manifest tileset consumer baseline — **実装済み** (PR #36)
-6. C5 advanced atlas / bundle — 未着手
-7. C6 animation — 未着手
-8. C7 autotile — 未着手
+1. C0 model / validation / legacy adapter — PR #34
+2. C1 slicer / deterministic row-major packer / atlas core — PR #35
+3. C2 `tileset.html` UI — PR #36/#37
+4. C3 chip pixel editor — PR #36/#37
+5. C4 `index.html` manifest consumer — PR #36/#37
+6. C5 advanced atlas / bundle主要機能 — PR #37
+7. C6 animation — PR #37
+8. C7 explicit bitmask-4 autotile — PR #37
 
-### PR #36で追加された主要実装
+PR #37で追加・拡張された主要機能:
 
-1. C0 pure tileset model / validation / legacy adapter **完了**
-2. C1 slicer / atlas core / deterministic packing **完了**
-3. C2 `tileset.html` UI **完了**
-4. C3 map chip pixel editor **完了**
-5. C4 `index.html` manifest tileset consumer integration **完了**
-6. C5 advanced atlas / bundle **完了**
-7. C6 animation **完了**
-8. C7 autotile **完了**
+- deterministic compact packing / power-of-two option
+- map usage count
+- selected tile duplicate
+- usage countがある場合のreferenced delete拒否
+- individual chip PNG export
+- multi-select rect arrangement
+- manifest + atlas + chipsのdeterministic ZIP bundle
+- animation validation / CRUD / frame resolution / preview / gameplay rendering
+- explicit 4-neighbor bitmask autotile validation / CRUD / gameplay brush
+- manifest validationへanimation/autotile検証統合
 
-C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加済み。
-
-`tileset.html` 現在機能:
-
-- Tile Library: stable ID / name / tag / group検索
-- manifest JSON + atlas PNG import/export
-- image slicer: tile size / offset / margin / spacing / selected import
-- atlas preview / zoom / move-by-coordinate / swap / row-major repack
-- dirty warning
-- chip editor: pen / eraser / picker / fill / line / rectangle / selection / copy-paste / Undo-Redo / flip / rotate / color→transparent / palette / 3×3 repeat preview
-
-`index.html` manifest mode:
-
-- legacy grid PNG modeを維持
-- manifest + atlas読込
-- logical stable tile ID → explicit atlas rect解決
-- manifest tile search / group filter / tile selection
-- missing/unused ID検査用pure moduleを利用
-
-### 重要: C0〜C4 milestone実装済み ≠ Track C P0仕様が完全完了
-
-実コードと `doc/tileset-atlas-editor-spec.md` を照合すると、P0仕様にはまだ未充足がある。
-
-主な残り:
-
-- blank tile追加
-- selected tile duplicate（新stable ID発行）
-- delete + map reference確認 + referenced tile既定削除拒否
-- atlas drag move
-- atlas canvas resize / row-column append / empty-slot系操作
-- slicerのempty/transparent skipやexplicit ID等の高度設定
-- neighboring tile ghost / seam確認などC3追加preview
-- browser実E2Eは限定的
-
-また、`src/tileset-io.mjs` はまだ存在せず、source bundle / ZIP / compact packing / usage countはC5以降。
+主要追加module:
 
 ```text
-Track C specification
-  ↓
-C0 model / validation / legacy adapter   完了
-  ↓
-C1 slicer / atlas rect core / deterministic row-major packing   完了
-  ↓
-C2 tileset.html UI   完了
-  ↓
-C3 map chip pixel editor   完了
-  ↓
-C4 index.html manifest consumer integration   完了
-  ↓
-C5 advanced atlas / bundle   完了
-  ↓
-C6 animation   完了
-  ↓
-C7 autotile   完了
+src/tileset-io.mjs
+src/tileset-animation.mjs
+src/tileset-autotile.mjs
 ```
 
-**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0〜C7を新規実装し直さないこと。C7では明示的4-neighbor bitmask ruleのvalidation/CRUDとgameplay autotile brushを実装済み。**
+### 重要: C0〜C7主要機能実装済み ≠ 仕様完全完了
+
+実コードと仕様を照合すると、次のgapが残る。
+
+- **blank tile add未実装**
+- duplicateの新IDが現在 `max(existing id)+1` であり、過去の最大IDを削除した後は**削除済みIDを再利用し得る**。仕様の「削除済みIDを自動再利用しない」をまだ保証していない
+- deleteのreference safetyはusage mapを明示読込した場合だけ有効。usage情報未読込でもdeleteできるため、**参照状態不明を安全側へ倒していない**
+- usage確認は現在読み込んだmap単位で、複数map横断の参照保証ではない
+- atlas drag move未実装。現在は座標入力 / swap / arrange / repack
+- atlas canvas resize / row-column append / empty-slot操作は未実装
+- slicerのtransparent/empty skip、explicit ID等の一部高度option未実装
+- neighboring tile ghost等のseam補助は限定的。3×3 repeat previewはある
+- browser実E2Eは未整備で、主にpure Node tests + static assertions
+
+### 次のTrack C作業
+
+**post-PR37 spec-gap hardening** を行う。新しいC番号を増やすより、既存仕様の不変条件と未完acceptance criteriaを閉じる。
+
+優先:
+
+1. stable ID allocatorを永続化し、deleted ID非再利用をround-trip後も保証
+2. blank tile add
+3. deleteをreference state unknown時は拒否し、参照検査境界を明確化
+4. atlas drag move / resize / row-column append等のP0不足
+5. lifecycle / round-trip tests
+6. browser smoke/E2E
+
+最重要不変条件:
+
+- `tile_id` とatlas物理位置を分離
+- reorder / move / repack / compactでtile IDを変更しない
+- legacy grid PNG modeを維持
+- terrain/passable/event等をvisual tileから暗黙推測しない
+- Track Cからgameplay stateを暗黙変更しない
+- deleted IDを自動再利用しない
+
+**CodexはC0〜C7を作り直さず、次はspec-gap hardeningだけを別PRで行う。**
 
 ## 2. monster assetの4層
 
