@@ -44,6 +44,12 @@
       タイルセット画像読み込み <input type="file" id="tilesetInput" accept="image/*" hidden>
     </label>
     <label class="btn">
+      Manifest読込 <input type="file" id="tilesetManifestInput" accept="application/json,.json" hidden>
+    </label>
+    <label class="btn">
+      Manifest Atlas読込 <input type="file" id="tilesetAtlasInput" accept="image/png" hidden>
+    </label>
+    <label class="btn">
       マップ読み込み (YAML/JSON) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
     </label>
     <button class="btn primary" id="exportYamlBtn">YAML書き出し</button>
@@ -74,6 +80,18 @@
       <label>タイルセットプレビュー（クリックで選択）</label>
       <canvas id="tilesetCanvas" width="288" height="288"></canvas>
       <div class="gridNote small">選択タイルID: <span id="currentTileId">-</span></div>
+      <div id="tilesetModeStatus" class="gridNote small">Legacy grid mode</div>
+      <div class="row"><input id="manifestTileSearch" placeholder="Manifest tile ID / name / tag" disabled><select id="manifestTileGroup" disabled><option value="">All groups</option></select></div>
+      <div id="manifestTileList" class="small"></div>
+
+      <hr />
+
+      <details>
+        <summary><strong>統合JSON gameplay import</strong></summary>
+        <label>Unified v2 / legacy gameplay JSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
+        <div id="gameplayUnifiedImportSummary" class="small muted">未選択。ファイル選択だけでは適用されません。</div>
+        <button class="btn primary" id="applyGameplayUnifiedImport" disabled>gameplayへ明示適用</button>
+      </details>
 
       <hr />
 
@@ -82,6 +100,8 @@
         <button class="btn" id="toolRect">矩形塗り</button>
         <button class="btn" id="toolStartPos">開始位置</button>
         <button class="btn" id="toolPicker">スポイト</button>
+        <button class="btn" id="toolAutotile">オートタイル</button>
+        <select id="autotileBrush" disabled><option value="">Autotile rule</option></select>
       </div>
       <div class="muted small">ショートカット: 1=ペイント, 2=矩形, 3=開始位置, 4=スポイト</div>
     </div>
@@ -382,7 +402,8 @@ const state = {
     cells:[]
   },
   tileset:{
-    image:null, url:"", tileSize:16, tilesPerRow:1
+    image:null, url:"", tileSize:16, tileHeight:16, tilesPerRow:1,
+    mode:"legacy", manifest:null, manifestUrl:"", tilesById:new Map(), resolveAnimatedId:null, applyAutotile:null
   },
   ui:{
     tool:"paint",
@@ -407,6 +428,16 @@ const tilesetCanvas = D("tilesetCanvas");
 const tilesetCtx = tilesetCanvas.getContext("2d");
 let mouseDown = false;
 let cellSelectionChannel = null;
+let mapAnimationRequest = 0;
+let pendingGameplayImportPlan = null;
+
+function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
+function startMapAnimation(){
+  stopMapAnimation();
+  if(state.tileset.mode!=="manifest" || !state.tileset.manifest?.animations.length) return;
+  const tick=now=>{drawMap(now);mapAnimationRequest=requestAnimationFrame(tick)};
+  mapAnimationRequest=requestAnimationFrame(tick);
+}
 
 function initAjv(){
   const ajv = new Ajv({allErrors:true, strict:false});
@@ -427,10 +458,21 @@ D("tilesetInput").addEventListener("change", e=>{
   img.onload = ()=>{
     state.tileset.image = img;
     state.tileset.url = url;
+    state.tileset.mode = "legacy";
+    state.tileset.manifest = null;
+    state.tileset.tilesById = new Map();
+    state.tileset.resolveAnimatedId = null;
+    state.tileset.applyAutotile = null;
+    D("autotileBrush").replaceChildren(new Option("Autotile rule", "")); D("autotileBrush").disabled=true;
+    stopMapAnimation();
     const ts = parseInt(D("tileSize").value,10) || 16;
     state.tileset.tileSize = ts;
+    state.tileset.tileHeight = ts;
+    D("tileSize").disabled = false;
     state.tileset.tilesPerRow = Math.max(1, Math.floor(img.width / ts));
     D("tilesPerRow").value = state.tileset.tilesPerRow;
+    D("tilesetModeStatus").textContent = "Legacy grid mode";
+    renderManifestTileList();
     drawTileset();
     drawMap();
   };
@@ -441,11 +483,65 @@ D("tileSize").addEventListener("change", ()=>{
   if(state.tileset.image){
     const ts = parseInt(D("tileSize").value,10) || 16;
     state.tileset.tileSize = ts;
+    state.tileset.tileHeight = ts;
     state.tileset.tilesPerRow = Math.max(1, Math.floor(state.tileset.image.width / ts));
     D("tilesPerRow").value = state.tileset.tilesPerRow;
     drawTileset();
     drawMap();
   }
+});
+
+async function refreshManifestReferenceStatus(){
+  if(state.tileset.mode !== "manifest" || !state.tileset.manifest) return;
+  const { validateMapTileReferences } = await import("./src/tileset-map-refs.mjs");
+  const result = validateMapTileReferences(state.map.cells, state.tileset.manifest);
+  const suffix = result.valid ? "references OK" : `missing tile ID: ${result.missingIds.join(", ")}`;
+  D("tilesetModeStatus").textContent = `Manifest: ${state.tileset.manifest.name || state.tileset.manifest.tileset_id} · ${suffix}`;
+  D("tilesetModeStatus").classList.toggle("dangerText", !result.valid);
+}
+
+function renderManifestTileList(){
+  const enabled = state.tileset.mode === "manifest" && !!state.tileset.manifest;
+  D("manifestTileSearch").disabled = !enabled;
+  D("manifestTileGroup").disabled = !enabled;
+  const root = D("manifestTileList"); root.replaceChildren();
+  if(!enabled) return;
+  const query = D("manifestTileSearch").value.trim().toLowerCase();
+  const group = D("manifestTileGroup").value;
+  const groups = [...new Set(state.tileset.manifest.tiles.map(tile=>tile.group).filter(Boolean))].sort();
+  D("manifestTileGroup").replaceChildren(new Option("All groups", ""), ...groups.map(value=>new Option(value,value)));
+  if(groups.includes(group)) D("manifestTileGroup").value = group;
+  for(const tile of state.tileset.manifest.tiles){
+    const searchable = [tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();
+    if((query && !searchable.includes(query)) || (group && tile.group !== group)) continue;
+    const button = document.createElement("button"); button.className="btn"; button.style.margin="3px";
+    button.textContent = `#${tile.id} ${tile.name || "(unnamed)"}`;
+    button.addEventListener("click",()=>{state.ui.currentTileId=tile.id;D("currentTileId").textContent=tile.id;drawTileset()});
+    root.append(button);
+  }
+}
+
+D("manifestTileSearch").addEventListener("input",renderManifestTileList);
+D("manifestTileGroup").addEventListener("change",renderManifestTileList);
+D("tilesetManifestInput").addEventListener("change",async event=>{
+  const file=event.target.files[0]; if(!file)return;
+  try{
+    const [{ parseTileset }, { resolveAnimationFrame }, { applyAutotileBrush }] = await Promise.all([import("./src/tileset-validation.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")]);
+    const manifest=parseTileset(await file.text());
+    state.tileset.mode="manifest"; state.tileset.manifest=manifest; state.tileset.manifestUrl=file.name;
+    state.tileset.tilesById=new Map(manifest.tiles.map(tile=>[tile.id,tile]));
+    state.tileset.resolveAnimatedId=(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id};
+    state.tileset.applyAutotile=(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y);
+    D("autotileBrush").replaceChildren(new Option("Autotile rule", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
+    state.tileset.tileSize=manifest.tile_size.width; state.tileset.tileHeight=manifest.tile_size.height;
+    D("tileSize").value=manifest.tile_size.width; D("tileSize").disabled=true; D("tilesPerRow").value="-";
+    state.map.tileset=file.name; D("tilesetPath").value=file.name;
+    renderManifestTileList(); await refreshManifestReferenceStatus(); drawTileset(); drawMap(); startMapAnimation();
+  }catch(error){alert(error.message)}
+});
+D("tilesetAtlasInput").addEventListener("change",event=>{
+  const file=event.target.files[0]; if(!file)return; const url=URL.createObjectURL(file),image=new Image();
+  image.onload=()=>{if(!state.tileset.manifest){URL.revokeObjectURL(url);alert("Manifestを先に読み込んでください");return}if(image.width!==state.tileset.manifest.atlas.width||image.height!==state.tileset.manifest.atlas.height){URL.revokeObjectURL(url);alert(`Atlas dimension mismatch: expected ${state.tileset.manifest.atlas.width}×${state.tileset.manifest.atlas.height}`);return}state.tileset.image=image;state.tileset.url=url;drawTileset();drawMap();startMapAnimation()}; image.src=url;
 });
 
 function drawTileset(){
@@ -456,6 +552,14 @@ function drawTileset(){
   const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
   const w = image.width * scale, h = image.height * scale;
   tilesetCtx.drawImage(image, 0,0, w,h);
+  if(state.tileset.mode === "manifest"){
+    for(const tile of state.tileset.manifest.tiles){
+      tilesetCtx.strokeStyle=tile.id===state.ui.currentTileId?"#58a6ff":"#2a2f3a";
+      tilesetCtx.lineWidth=tile.id===state.ui.currentTileId?3:1;
+      tilesetCtx.strokeRect(tile.rect.x*scale+.5,tile.rect.y*scale+.5,tile.rect.w*scale-1,tile.rect.h*scale-1);
+    }
+    return;
+  }
   // grid
   tilesetCtx.strokeStyle = "#2a2f3a";
   tilesetCtx.lineWidth = 1;
@@ -472,9 +576,11 @@ tilesetCanvas.addEventListener("click", e=>{
   if(!image) return;
   const rect = tilesetCanvas.getBoundingClientRect();
   const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
-  const x = Math.floor((e.clientX - rect.left)/scale / tileSize);
-  const y = Math.floor((e.clientY - rect.top)/scale / tileSize);
-  const id = y * tilesPerRow + x;
+  const px=(e.clientX-rect.left)/scale,py=(e.clientY-rect.top)/scale;
+  const manifestTile=state.tileset.mode==="manifest"?[...state.tileset.manifest.tiles].reverse().find(tile=>px>=tile.rect.x&&px<tile.rect.x+tile.rect.w&&py>=tile.rect.y&&py<tile.rect.y+tile.rect.h):null;
+  const x = Math.floor(px / tileSize), y = Math.floor(py / tileSize);
+  const id = manifestTile?.id ?? (state.tileset.mode==="legacy" ? y * tilesPerRow + x : -1);
+  if(id<0)return;
   state.ui.currentTileId = id;
   D("currentTileId").textContent = id;
 });
@@ -499,40 +605,44 @@ resetCells();
 /* =======================
    マップ描画
    ======================= */
-function drawMap(){
+function drawMap(animationElapsed=0){
   const { width, height, cells, start_position } = state.map;
-  const { image, tileSize, tilesPerRow } = state.tileset;
+  const { image, tileSize, tileHeight, tilesPerRow } = state.tileset;
   const { zoom, showGrid } = state.ui;
 
   mapCanvas.width = width * tileSize * zoom;
-  mapCanvas.height = height * tileSize * zoom;
+  mapCanvas.height = height * tileHeight * zoom;
   mapCtx.imageSmoothingEnabled = false;
   mapCtx.clearRect(0,0,mapCanvas.width, mapCanvas.height);
 
   // tiles
   for(const cell of cells){
     const dx = cell.x * tileSize * zoom;
-    const dy = cell.y * tileSize * zoom;
+    const dy = cell.y * tileHeight * zoom;
     if(image){
-      const id = cell.tile_id|0;
-      const sx = (id % tilesPerRow) * tileSize;
-      const sy = Math.floor(id / tilesPerRow) * tileSize;
-      mapCtx.drawImage(image, sx, sy, tileSize, tileSize, dx, dy, tileSize*zoom, tileSize*zoom);
+      const logicalId = cell.tile_id|0;
+      const id = state.tileset.resolveAnimatedId ? state.tileset.resolveAnimatedId(logicalId,animationElapsed) : logicalId;
+      const tile = state.tileset.mode==="manifest" ? state.tileset.tilesById.get(id) : null;
+      if(tile) mapCtx.drawImage(image,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,dx,dy,tileSize*zoom,tileHeight*zoom);
+      else if(state.tileset.mode==="legacy"){
+        const sx = (id % tilesPerRow) * tileSize, sy = Math.floor(id / tilesPerRow) * tileSize;
+        mapCtx.drawImage(image, sx, sy, tileSize, tileSize, dx, dy, tileSize*zoom, tileHeight*zoom);
+      }else{mapCtx.fillStyle="#3f1620";mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom)}
     } else {
       // placeholder color
       mapCtx.fillStyle = "#11151f";
-      mapCtx.fillRect(dx,dy,tileSize*zoom,tileSize*zoom);
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom);
     }
     // barrier/swamp hint overlay
     if(cell.terrain === "barrier" || cell.damage_per_step>0){
       mapCtx.fillStyle = "rgba(255,64,64,0.2)";
-      mapCtx.fillRect(dx,dy,tileSize*zoom,tileSize*zoom);
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom);
     }
     if(!cell.passable){
       mapCtx.strokeStyle = "rgba(255,80,80,0.8)";
       mapCtx.beginPath();
-      mapCtx.moveTo(dx,dy); mapCtx.lineTo(dx+tileSize*zoom, dy+tileSize*zoom);
-      mapCtx.moveTo(dx+tileSize*zoom,dy); mapCtx.lineTo(dx,dy+tileSize*zoom);
+      mapCtx.moveTo(dx,dy); mapCtx.lineTo(dx+tileSize*zoom, dy+tileHeight*zoom);
+      mapCtx.moveTo(dx+tileSize*zoom,dy); mapCtx.lineTo(dx,dy+tileHeight*zoom);
       mapCtx.stroke();
     }
   }
@@ -542,7 +652,7 @@ function drawMap(){
     const { x,y } = start_position;
     mapCtx.strokeStyle = "#6aa9ff";
     mapCtx.lineWidth = 2;
-    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileSize*zoom+2,tileSize*zoom-4,tileSize*zoom-4);
+    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileHeight*zoom+2,tileSize*zoom-4,tileHeight*zoom-4);
     D("startPosLabel").textContent = `x=${x}, y=${y}, facing=${start_position.facing}`;
   }
 
@@ -554,7 +664,7 @@ function drawMap(){
       const x = gx*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(x,0); mapCtx.lineTo(x,mapCanvas.height); mapCtx.stroke();
     }
     for(let gy=0; gy<=height; gy++){
-      const y = gy*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(0,y); mapCtx.lineTo(mapCanvas.width,y); mapCtx.stroke();
+      const y = gy*tileHeight*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(0,y); mapCtx.lineTo(mapCanvas.width,y); mapCtx.stroke();
     }
   }
 }
@@ -573,11 +683,11 @@ function drawMap(){
    マップ編集（塗り・選択）
    ======================= */
 function cellAtCanvasPoint(clientX, clientY){
-  const { tileSize } = state.tileset;
+  const { tileSize, tileHeight } = state.tileset;
   const { zoom } = state.ui;
   const rect = mapCanvas.getBoundingClientRect();
   const mx = Math.floor((clientX - rect.left) / (tileSize * zoom));
-  const my = Math.floor((clientY - rect.top)  / (tileSize * zoom));
+  const my = Math.floor((clientY - rect.top)  / (tileHeight * zoom));
   if(mx<0||my<0||mx>=state.map.width||my>=state.map.height) return null;
   return state.map.cells.find(c=>c.x===mx && c.y===my);
 }
@@ -589,10 +699,12 @@ function paintCell(cell, tileId){
 
 mapCanvas.addEventListener("mousedown", e=>{
   mouseDown = true;
-  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  let cell = cellAtCanvasPoint(e.clientX, e.clientY);
   if(!cell) return;
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
+  } else if(state.ui.tool==="autotile"){
+    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);cell=state.map.cells.find(item=>item.x===cell.x&&item.y===cell.y)}
   } else if(state.ui.tool==="rect"){
     state.ui.rectStart = { x:cell.x, y:cell.y };
   } else if(state.ui.tool==="start"){
@@ -611,6 +723,8 @@ mapCanvas.addEventListener("mousemove", e=>{
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
     drawMap();
+  } else if(state.ui.tool==="autotile"){
+    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);drawMap()}
   }
 });
 window.addEventListener("mouseup", ()=>{
@@ -631,6 +745,7 @@ window.addEventListener("mouseup", ()=>{
     drawMap();
   }
   mouseDown = false;
+  refreshManifestReferenceStatus();
 });
 mapCanvas.addEventListener("mousemove", e=>{
   const cell = cellAtCanvasPoint(e.clientX, e.clientY);
@@ -760,11 +875,13 @@ function setTool(t){
   D("toolRect").classList.toggle("primary", t==="rect");
   D("toolStartPos").classList.toggle("primary", t==="start");
   D("toolPicker").classList.toggle("primary", t==="picker");
+  D("toolAutotile").classList.toggle("primary", t==="autotile");
 }
 D("toolPaint").onclick=()=>setTool("paint");
 D("toolRect").onclick=()=>setTool("rect");
 D("toolStartPos").onclick=()=>setTool("start");
 D("toolPicker").onclick=()=>setTool("picker");
+D("toolAutotile").onclick=()=>setTool("autotile");
 setTool("paint");
 
 window.addEventListener("keydown", e=>{
@@ -781,11 +898,15 @@ window.addEventListener("keydown", e=>{
   D(id).addEventListener("change", syncMapFormToState);
 });
 
+function currentTilesetReference(){
+  return state.tileset.mode === "manifest" ? state.tileset.manifestUrl : state.tileset.url;
+}
+
 function syncMapFormToState(){
   state.map.map_id = D("map_id").value || "new_map";
   state.map.name = D("map_name").value || "";
   state.map.type = D("map_type").value;
-  state.map.tileset = D("tilesetPath").value || state.tileset.url || "";
+  state.map.tileset = D("tilesetPath").value || currentTilesetReference() || "";
   state.map.bgm_id = D("bgm_id").value || "";
   state.map.encounter_enabled = (D("encounter_enabled").value === "true");
   state.map.default_encounter_rate = parseInt(D("default_encounter_rate").value,10)||0;
@@ -810,7 +931,7 @@ D("newMapBtn").addEventListener("click", ()=>{
     map_id:"new_map", name:"新しいマップ", type:"overworld",
     width: parseInt(D("mapWidth").value,10)||16,
     height: parseInt(D("mapHeight").value,10)||12,
-    tileset: state.tileset.url || "",
+    tileset: currentTilesetReference() || "",
     bgm_id:"",
     encounter_enabled:true,
     default_encounter_rate:24,
@@ -865,7 +986,32 @@ D("mapInput").addEventListener("change", async (e)=>{
   D("mapHeight").value = state.map.height;
   syncStateToForm();
   drawMap();
+  refreshManifestReferenceStatus();
   showValidation(true, null);
+});
+
+D("gameplayUnifiedImportFile").addEventListener("change",async event=>{
+  const file=event.target.files[0];if(!file)return;
+  const summary=D("gameplayUnifiedImportSummary"),applyButton=D("applyGameplayUnifiedImport");
+  try{
+    const {createUnifiedImportPlan}=await import("./src/unified-import-plan.mjs");
+    pendingGameplayImportPlan=createUnifiedImportPlan(await file.text(),{target:"gameplay",currentSize:{width:state.map.width,height:state.map.height}});
+    const lines=[`source: ${pendingGameplayImportPlan.sourceKind}`,`size: ${pendingGameplayImportPlan.inputSize?.width??"?"} × ${pendingGameplayImportPlan.inputSize?.height??"?"}`,`replace: metadata / gameplay / cells`,`preserve: ${pendingGameplayImportPlan.preserved.join(", ")}`];
+    if(pendingGameplayImportPlan.warnings.length)lines.push(`warnings: ${pendingGameplayImportPlan.warnings.join(" | ")}`);
+    if(pendingGameplayImportPlan.rejectedReasons.length)lines.push(`rejected: ${pendingGameplayImportPlan.rejectedReasons.join(" | ")}`);
+    summary.textContent=lines.join("\n");summary.style.whiteSpace="pre-wrap";applyButton.disabled=!pendingGameplayImportPlan.applicable;
+  }catch(error){pendingGameplayImportPlan=null;applyButton.disabled=true;summary.textContent=error.message}
+});
+
+D("applyGameplayUnifiedImport").addEventListener("click",async()=>{
+  if(!pendingGameplayImportPlan)return;
+  try{
+    const {applyGameplayImportPlan}=await import("./src/unified-gameplay-import.mjs");
+    const next=applyGameplayImportPlan(state,pendingGameplayImportPlan,{validateMap:candidate=>{const valid=state.validators.mapValidate(candidate);return{valid,errors:(state.validators.mapValidate.errors||[]).map(error=>`${error.instancePath||"/"} ${error.message}`)}}});
+    state.map=next.map;pendingGameplayImportPlan=null;D("applyGameplayUnifiedImport").disabled=true;
+    syncStateToForm();state.ui.selectedCell=null;drawMap();refreshManifestReferenceStatus();showValidation(true,null);
+    D("gameplayUnifiedImportSummary").textContent="gameplay import applied atomically; visual/editor state preserved";
+  }catch(error){D("gameplayUnifiedImportSummary").textContent=`Apply rejected: ${error.message}`}
 });
 
 /* =======================
@@ -906,7 +1052,7 @@ D("exportYamlBtn").addEventListener("click", ()=>{
   syncMapFormToState();
   // tileset をデータURLに（画像読み込み済みのとき）
   if(state.tileset.image){
-    state.map.tileset = state.tileset.url;
+    state.map.tileset = currentTilesetReference();
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
@@ -918,7 +1064,7 @@ D("exportYamlBtn").addEventListener("click", ()=>{
 D("exportJsonBtn").addEventListener("click", ()=>{
   syncMapFormToState();
   if(state.tileset.image){
-    state.map.tileset = state.tileset.url;
+    state.map.tileset = currentTilesetReference();
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
@@ -929,7 +1075,7 @@ D("exportJsonBtn").addEventListener("click", ()=>{
 
 async function buildGameplayUnifiedJson(){
   syncMapFormToState();
-  if(state.tileset.image) state.map.tileset = state.tileset.url;
+  if(state.tileset.image) state.map.tileset = currentTilesetReference();
   const [{ adaptGameplayEditorState }, { serializeUnifiedMap }] = await Promise.all([
     import("./src/unified-map-adapters.mjs"),
     import("./src/unified-map.mjs")

@@ -32,7 +32,7 @@ monster asset pipelineは別trackであり、この統合設計と混ぜない�
 
 未完成:
 
-- application plan → actual gameplay state apply
+- application plan → actual gameplay state apply（実装済み）
 - application plan → actual visual state apply
 - visual editor専用non-destructive map/cell JSON v2
 
@@ -334,13 +334,13 @@ plan target:
 - legacy gameplay→visual reject
 - legacy visual→gameplay reject
 
-**現在はplan生成まで。**
+Gameplay targetはactual applyまで実装済み。Visual targetはplan生成まで。
 
 ---
 
 ## 15. actual apply
 
-### 15.1 gameplay apply — 次のTrack A実装
+### 15.1 gameplay apply — 実装済み
 
 ```text
 source JSON
@@ -368,7 +368,9 @@ index UI/canvas sync
 - failure時partial mutationなし
 - schema/UI再同期
 
-### 15.2 visual apply — gameplay後
+### 15.2 visual apply — 実装済み
+
+`src/unified-visual-import.mjs` のplan認可、async PNG decode、detached candidate構築に加え、`editor.html` の明示Apply、CELL runtime reconstruction、失敗時rollbackを実装済み。次はvisual map/cell JSON v2。
 
 必要:
 
@@ -499,8 +501,8 @@ monster作業は `doc/HANDOFF.md` Track Bへ切り替える。
 
 Track A:
 
-1. gameplay unified import apply
-2. visual unified import apply
+1. gameplay unified import apply（完了）
+2. visual unified import apply（次）
 3. editor visual map/cell JSON v2
 4. unified import/export UX
 5. browser regression強化

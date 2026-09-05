@@ -48,14 +48,16 @@ migration preview
   ↓
 target別 application plan
   ↓
-actual state apply   ← 未完成
+gameplay state apply   完了
+  ↓
+visual state apply   ← 未完成
 ```
 
 次:
 
-1. P0 gameplay unified import apply
-2. P1 visual unified import apply
-3. P2 visual map/cell JSON v2 non-destructive round-trip
+1. P0 gameplay unified import apply（完了）
+2. P1 visual unified import apply（完了）
+3. P2 visual map/cell JSON v2 non-destructive round-trip（次）
 4. P3 UI統合
 
 ---
@@ -208,9 +210,9 @@ node --test test/monster-large-assets.test.mjs
 
 ## 3. Track C — tileset / map chip / atlas editor
 
-状態: **C0/C1 pure core完了、C2 UI未実装**。
+状態: **C0〜C7実装済み**。
 
-現状の `index.html` はtileset PNGを固定gridとして読むconsumer機能のみ。tile selection / map paintは可能だが、chip編集・stable ID・atlas layout編集・manifest・repack等は未実装。
+`index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
 
 仕様正本:
 
@@ -234,7 +236,13 @@ map cell.tile_id
   -> atlas.png
 ```
 
-実装済みのC0 model/validation/legacy adapterとC1 slicer/atlas/row-major packerを土台に、次はC2 `tileset.html` UIを実装する。C0=PR #34、C1=PR #35。master実装基準は `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27`。
+実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
+
+C5ではdeterministic compact packing、power-of-two atlas option、map usage count、参照中tileの削除拒否、tile duplicate、individual chip PNG export、multi-select rect arrangement、manifest/atlas/chipsを含むZIP source bundleを実装済み。
+
+C6ではanimation定義のvalidation/CRUD/frame resolution、`tileset.html` の編集・再生preview、`index.html` のrepresentative tile ID runtime描画を実装済み。
+
+C7では明示的4-neighbor bitmask autotile ruleのvalidation/CRUDと、affected neighborsだけを再評価して結果tile IDを保存するgameplay brushを実装済み。Track CのC0〜C7工程は完了。
 
 ---
 
@@ -304,10 +312,10 @@ Track Cを続ける場合:
 
 1. C0 pure tileset model / validation / legacy grid adapter（完了）
 2. C1 slicer / atlas core / deterministic row-major packing（完了）
-3. C2 `tileset.html` UI（次）
+3. C2 `tileset.html` UI（完了）
 4. C3 chip pixel editor
 5. C4 `index.html` manifest tileset consumer integration
 
 `tileset` / `atlas` / `map chip` が明示された場合はTrack Cへ進む。
 
-unified/import/Codex/map editorが明示された場合はTrack A P0へ戻る。
+unified/import/Codex/map editorが明示された場合はTrack Aへ戻る。Gameplay unified import applyは実装済み。既存import analysis/application planを必須経路とし、明示Apply、size mismatch/cross-domain rejection、editor schema validation、atomic map replacement、UI/canvas同期に対応する。次候補はvisual unified import apply。
