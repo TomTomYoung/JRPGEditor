@@ -4,7 +4,7 @@ import vm from "node:vm";
 
 const files = ["index.html", "editor.html", "unified-preview.html", "tileset.html"];
 const requiredIds = {
-  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn", "tilesetManifestInput", "tilesetAtlasInput", "manifestTileList", "toolAutotile", "autotileBrush"],
+  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn", "gameplayUnifiedImportFile", "applyGameplayUnifiedImport", "gameplayUnifiedImportSummary", "tilesetManifestInput", "tilesetAtlasInput", "manifestTileList", "toolAutotile", "autotileBrush"],
   "editor.html": [
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
     "imageSelectionCancel", "imageFlipH", "imageFlipV",
@@ -16,6 +16,7 @@ const requiredIds = {
     "imageCustomPalette",
     "imageAssetDirectory", "imageAssetClear", "imageAssetList",
     "visualUnifiedJsonExport", "visualUnifiedPreview",
+    "visualUnifiedImportFile", "visualUnifiedImportApply", "visualUnifiedImportStatus",
   ],
   "unified-preview.html": [
     "gameplayFile", "gameplayJson", "visualFile", "visualJson",

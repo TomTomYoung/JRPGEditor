@@ -26,14 +26,16 @@ migration preview
   ↓
 application plan
   ↓
-actual editor-state apply   ← 未完成
+gameplay actual apply   完了
+  ↓
+visual actual apply   ← 未完成
 ```
 
 次の実装優先順位:
 
-1. gameplay unified import apply
-2. visual unified import apply
-3. visual map/cell JSON v2 non-destructive round-trip
+1. gameplay unified import apply **完了**
+2. visual unified import apply **完了**
+3. visual map/cell JSON v2 non-destructive round-trip **次候補**
 4. unified import/export UX整理
 5. その後に入口/UI統合
 
@@ -136,18 +138,18 @@ doc/codex-track-c-instructions.md
 
 PR #37で追加・拡張された主要機能:
 
-- deterministic compact packing / power-of-two option
-- map usage count
-- selected tile duplicate
-- usage countがある場合のreferenced delete拒否
-- individual chip PNG export
-- multi-select rect arrangement
-- manifest + atlas + chipsのdeterministic ZIP bundle
-- animation validation / CRUD / frame resolution / preview / gameplay rendering
-- explicit 4-neighbor bitmask autotile validation / CRUD / gameplay brush
-- manifest validationへanimation/autotile検証統合
+1. C0 pure tileset model / validation / legacy adapter **完了**
+2. C1 slicer / atlas core / deterministic packing **完了**
+3. C2 `tileset.html` UI **完了**
+4. C3 map chip pixel editor **完了**
+5. C4 `index.html` manifest tileset consumer integration **完了**
+6. C5 advanced atlas / bundle **完了**
+7. C6 animation **完了**
+8. C7 autotile **完了**
 
-主要追加module:
+C0は PR #34、C1は PR #35 で実装・masterへmerge済み。**C0/C1を再実装しない。** C2は既存pure APIを利用して `tileset.html` UIを追加済み。
+
+実装済み:
 
 ```text
 src/tileset-io.mjs
@@ -175,23 +177,27 @@ src/tileset-autotile.mjs
 
 優先:
 
-1. stable ID allocatorを永続化し、deleted ID非再利用をround-trip後も保証
-2. blank tile add
-3. deleteをreference state unknown時は拒否し、参照検査境界を明確化
-4. atlas drag move / resize / row-column append等のP0不足
-5. lifecycle / round-trip tests
-6. browser smoke/E2E
+```text
+Track C specification
+  ↓
+C0 model / validation / legacy adapter   完了
+  ↓
+C1 slicer / atlas rect core / deterministic row-major packing   完了
+  ↓
+C2 tileset.html UI   完了
+  ↓
+C3 map chip pixel editor   完了
+  ↓
+C4 index.html manifest consumer integration   完了
+  ↓
+C5 advanced atlas / bundle   完了
+  ↓
+C6 animation   完了
+  ↓
+C7 autotile   完了
+```
 
-最重要不変条件:
-
-- `tile_id` とatlas物理位置を分離
-- reorder / move / repack / compactでtile IDを変更しない
-- legacy grid PNG modeを維持
-- terrain/passable/event等をvisual tileから暗黙推測しない
-- Track Cからgameplay stateを暗黙変更しない
-- deleted IDを自動再利用しない
-
-**CodexはC0〜C7を作り直さず、次はspec-gap hardeningだけを別PRで行う。**
+**Codexは `doc/HANDOFF.md` のこの現在地を優先し、C0〜C7を新規実装し直さないこと。C7では明示的4-neighbor bitmask ruleのvalidation/CRUDとgameplay autotile brushを実装済み。**
 
 ## 2. monster assetの4層
 
@@ -666,7 +672,7 @@ C1着手時の必須条件:
 
 **採用 / revision / rollback / CI / source切替 / CLI差分抽出 / editor差分表示 / changed-only navigation / 640派生生成 / 640 source browsing / review fingerprint失効判定の基盤は完成済み。これを作り直さない。**
 
-ユーザーが「unified」「import」等を明示したらTrack Aへ戻り、P0 gameplay unified import applyを実施。単に「Codexで続けて」「作業を継続」と言われた場合は、このHANDOFFの直前Trackを優先する。
+ユーザーが「unified」「import」等を明示したらTrack Aへ戻る。Gameplay unified import applyは完了済みで、次はvisual unified import apply。単に「Codexで続けて」「作業を継続」と言われた場合は、このHANDOFFの直前Trackを優先する。
 
 ## 10. 禁止事項
 

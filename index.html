@@ -86,6 +86,15 @@
 
       <hr />
 
+      <details>
+        <summary><strong>統合JSON gameplay import</strong></summary>
+        <label>Unified v2 / legacy gameplay JSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
+        <div id="gameplayUnifiedImportSummary" class="small muted">未選択。ファイル選択だけでは適用されません。</div>
+        <button class="btn primary" id="applyGameplayUnifiedImport" disabled>gameplayへ明示適用</button>
+      </details>
+
+      <hr />
+
       <div class="toolrow">
         <button class="btn" id="toolPaint">ペイント</button>
         <button class="btn" id="toolRect">矩形塗り</button>
@@ -420,6 +429,7 @@ const tilesetCtx = tilesetCanvas.getContext("2d");
 let mouseDown = false;
 let cellSelectionChannel = null;
 let mapAnimationRequest = 0;
+let pendingGameplayImportPlan = null;
 
 function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
 function startMapAnimation(){
@@ -978,6 +988,30 @@ D("mapInput").addEventListener("change", async (e)=>{
   drawMap();
   refreshManifestReferenceStatus();
   showValidation(true, null);
+});
+
+D("gameplayUnifiedImportFile").addEventListener("change",async event=>{
+  const file=event.target.files[0];if(!file)return;
+  const summary=D("gameplayUnifiedImportSummary"),applyButton=D("applyGameplayUnifiedImport");
+  try{
+    const {createUnifiedImportPlan}=await import("./src/unified-import-plan.mjs");
+    pendingGameplayImportPlan=createUnifiedImportPlan(await file.text(),{target:"gameplay",currentSize:{width:state.map.width,height:state.map.height}});
+    const lines=[`source: ${pendingGameplayImportPlan.sourceKind}`,`size: ${pendingGameplayImportPlan.inputSize?.width??"?"} × ${pendingGameplayImportPlan.inputSize?.height??"?"}`,`replace: metadata / gameplay / cells`,`preserve: ${pendingGameplayImportPlan.preserved.join(", ")}`];
+    if(pendingGameplayImportPlan.warnings.length)lines.push(`warnings: ${pendingGameplayImportPlan.warnings.join(" | ")}`);
+    if(pendingGameplayImportPlan.rejectedReasons.length)lines.push(`rejected: ${pendingGameplayImportPlan.rejectedReasons.join(" | ")}`);
+    summary.textContent=lines.join("\n");summary.style.whiteSpace="pre-wrap";applyButton.disabled=!pendingGameplayImportPlan.applicable;
+  }catch(error){pendingGameplayImportPlan=null;applyButton.disabled=true;summary.textContent=error.message}
+});
+
+D("applyGameplayUnifiedImport").addEventListener("click",async()=>{
+  if(!pendingGameplayImportPlan)return;
+  try{
+    const {applyGameplayImportPlan}=await import("./src/unified-gameplay-import.mjs");
+    const next=applyGameplayImportPlan(state,pendingGameplayImportPlan,{validateMap:candidate=>{const valid=state.validators.mapValidate(candidate);return{valid,errors:(state.validators.mapValidate.errors||[]).map(error=>`${error.instancePath||"/"} ${error.message}`)}}});
+    state.map=next.map;pendingGameplayImportPlan=null;D("applyGameplayUnifiedImport").disabled=true;
+    syncStateToForm();state.ui.selectedCell=null;drawMap();refreshManifestReferenceStatus();showValidation(true,null);
+    D("gameplayUnifiedImportSummary").textContent="gameplay import applied atomically; visual/editor state preserved";
+  }catch(error){D("gameplayUnifiedImportSummary").textContent=`Apply rejected: ${error.message}`}
 });
 
 /* =======================

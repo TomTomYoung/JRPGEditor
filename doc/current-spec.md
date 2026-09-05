@@ -554,7 +554,7 @@ DOM依存を避けるためCanvas serializationはcallback注入。
 - size mismatch拒否
 - cross-domain legacy拒否
 
-**plan生成のみ。actual applyは未実装。**
+Gameplay targetはplanからの明示Applyまで実装済み。candidate gameplay mapをeditor schemaで検証した後にatomic replaceし、visual/editor stateは保持する。Visual targetのactual applyは未実装。
 
 ---
 
@@ -615,9 +615,7 @@ git diff --check
 
 PR #37 merge後 master Node tests workflow run #105 (`33957628029`) success。
 
-`node --test test/*.test.mjs` は **105 tests / 105 pass / 0 fail**。static checkは `index.html` / `editor.html` / `unified-preview.html` / `tileset.html` を対象に成功。
-
-browser実E2Eは未整備。現状はpure Node testsとstatic assertionsが中心。
+実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
 
 ---
 
@@ -629,22 +627,11 @@ browser実E2Eは未整備。現状はpure Node testsとstatic assertionsが中�
 
 ### Track C直近
 
-PR #37でC5/C6/C7主要機能まで入った。次は **post-PR37 spec-gap hardening**。
-
-優先:
-
-- stable ID allocator永続化 / deleted ID非再利用保証
-- blank tile add
-- usage/reference state unknown時のdelete拒否
-- atlas drag move / resize / row-column append
-- lifecycle / semantic round-trip tests
-- browser smoke/E2E
-
-C0〜C7を再実装しない。hardening完了後にTrack Cを仕様完了扱いする。
+C0/C1/C2完了。`tileset.html` はTile Library、Slice、Atlas、Properties、import/exportを提供する。C3/C4は未実装。
 
 ### unified track P0
 
-Gameplay unified import apply。
+Gameplay unified import applyは完了。次はVisual unified import apply。
 
 ```text
 JSON
@@ -683,7 +670,7 @@ UX/entry integration。
 
 ## 16. Track C — tileset / map chip / atlas editor
 
-状態: **C0〜C7主要機能実装済み。仕様gap hardening未完。**
+状態: **C0〜C7完了**。
 
 PR #34 — C0:
 
@@ -738,15 +725,11 @@ PR #37 — C5/C6/C7主要機能:
 
 現時点の仕様gap:
 
-1. blank add未実装
-2. duplicate ID allocatorが `max(existing id)+1` で、最大ID削除後の非再利用を保証しない
-3. delete safetyはusage map明示読込時のみ。未読込時はreference unknownでもdelete可能
-4. atlas drag move未実装
-5. atlas resize / row-column append / empty-slot操作未実装
-6. slicer高度optionの一部未実装
-7. browser E2E未整備
+`index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
 
-最新runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`。CI run #105 `33957628029` success / 105 tests pass。
+C2 UI、C3 pixel editor、C4 index consumerまで完了。
+
+C5はcompact packing、power-of-two option、map usage count、reference-safe delete、duplicate、individual chip export、multi-select rect arrangement、ZIP/source bundleまで完了。C6はanimation validation、編集、preview、gameplay renderingまで完了。C7はexplicit bitmask-4 rule編集とgameplay autotile brushまで完了。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`

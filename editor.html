@@ -607,6 +607,11 @@
           <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
           <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
         </div>
+        <div class="row" style="margin-top: 6px">
+          <input id="visualUnifiedImportFile" type="file" accept="application/json,.json" />
+          <button id="visualUnifiedImportApply" type="button" disabled>Visualへ明示適用</button>
+        </div>
+        <div id="visualUnifiedImportStatus" class="small muted">ファイル選択だけでは適用されません。</div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -755,6 +760,10 @@
         const mapJsonBox = $("#mapJsonBox");
         const visualUnifiedJsonExportBtn = $("#visualUnifiedJsonExport");
         const visualUnifiedPreviewBtn = $("#visualUnifiedPreview");
+        const visualUnifiedImportFile = $("#visualUnifiedImportFile");
+        const visualUnifiedImportApply = $("#visualUnifiedImportApply");
+        const visualUnifiedImportStatus = $("#visualUnifiedImportStatus");
+        let pendingVisualImportPlan = null;
         const cellImageExportBtn = $("#cellImageExport");
         const cellImageFileInput = $("#cellImageFile");
         const cellJsonExportBtn = $("#cellJsonExport");
@@ -3897,6 +3906,42 @@
             const [text, { openUnifiedPreview }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
             openUnifiedPreview(text);
           } catch (error) { console.error(error); alert(error.message); }
+        });
+        if (visualUnifiedImportFile) visualUnifiedImportFile.addEventListener("change", async () => {
+          const file = visualUnifiedImportFile.files && visualUnifiedImportFile.files[0]; if (!file) return;
+          try {
+            const { createUnifiedImportPlan } = await import("./src/unified-import-plan.mjs");
+            pendingVisualImportPlan = createUnifiedImportPlan(await file.text(), { target: "visual", currentSize: { width: cols, height: rows } });
+            const lines = [`source: ${pendingVisualImportPlan.sourceKind}`, `size: ${pendingVisualImportPlan.inputSize?.width ?? "?"} × ${pendingVisualImportPlan.inputSize?.height ?? "?"}`, "replace: visual cells/layers", `preserve: ${pendingVisualImportPlan.preserved.join(", ")}`];
+            if (pendingVisualImportPlan.warnings.length) lines.push(`warnings: ${pendingVisualImportPlan.warnings.join(" | ")}`);
+            if (pendingVisualImportPlan.rejectedReasons.length) lines.push(`rejected: ${pendingVisualImportPlan.rejectedReasons.join(" | ")}`);
+            visualUnifiedImportStatus.textContent = lines.join("\n"); visualUnifiedImportStatus.style.whiteSpace = "pre-wrap";
+            visualUnifiedImportApply.disabled = !pendingVisualImportPlan.applicable;
+          } catch (error) { pendingVisualImportPlan = null; visualUnifiedImportApply.disabled = true; visualUnifiedImportStatus.textContent = error.message; }
+        });
+        if (visualUnifiedImportApply) visualUnifiedImportApply.addEventListener("click", async () => {
+          if (!pendingVisualImportPlan) return;
+          try {
+            const { buildVisualImportCandidate } = await import("./src/unified-visual-import.mjs");
+            const candidate = await buildVisualImportCandidate(pendingVisualImportPlan, { decodePng: loadImageFromDataURL });
+            const snapshot = { n, cols, rows, backgroundColor, mapCells, baseCan, baseCtx, toolLayers, toolCurrentId, currentCell: { ...currentCell }, globalCurrent: { ...globalCurrent } };
+            try {
+              n = candidate.cellResolution; backgroundColor = candidate.background; if (backgroundInput) backgroundInput.value = backgroundColor;
+              toolLayers = []; toolCurrentId = null; buildMap(); const usedIds = new Set();
+              for (const importedCell of candidate.cells) {
+                const index = importedCell.y * cols + importedCell.x, cell = mapCells[index]; cell.layers = [];
+                const definitions = importedCell.layers.length ? importedCell.layers : importedCell.baked ? [{ id: `baked-${index}`, type: "raster", name: "Imported baked", visible: true, opacity: 1, blendMode: "source-over", affine: [1,0,0,1,0,0], filters: [], content: importedCell.baked, text: null }] : [];
+                for (const definition of definitions) {
+                  const affine = definition.affine, layer = createLayerRecord(definition.type, { scope: LAYER_SCOPE.CELL, cellIndex: index, cx: importedCell.x, cy: importedCell.y, name: definition.name, visible: definition.visible, opacity: definition.opacity, blendMode: definition.blendMode, affine: { a: affine[0], b: affine[1], c: affine[2], d: affine[3], e: affine[4], f: affine[5] }, text: definition.text ? { str: definition.text.text, font: definition.text.font, color: definition.text.color } : undefined });
+                  let id = definition.id || layer.id; while (usedIds.has(id)) id = `${definition.id || "layer"}-${usedIds.size + 1}`; layer.id = id; usedIds.add(id); layer.filters = { stack: structuredClone(definition.filters) };
+                  if (definition.content) layer.ctx.drawImage(definition.content, 0, 0, n, n); cell.layers.push(layer);
+                }
+                cell.cellCurrentId = cell.layers[0]?.id ?? null; cell.dirty = true;
+              }
+              globalCurrent.scope = null; globalCurrent.id = null; setCurrentCell(-1, -1); resizeView(); refreshCellLayerList(); refreshBakeLayerList(); refreshPanels(); render();
+            } catch (error) { n=snapshot.n;cols=snapshot.cols;rows=snapshot.rows;backgroundColor=snapshot.backgroundColor;mapCells=snapshot.mapCells;baseCan=snapshot.baseCan;baseCtx=snapshot.baseCtx;toolLayers=snapshot.toolLayers;toolCurrentId=snapshot.toolCurrentId;Object.assign(currentCell,snapshot.currentCell);Object.assign(globalCurrent,snapshot.globalCurrent);throw error; }
+            pendingVisualImportPlan = null; visualUnifiedImportApply.disabled = true; visualUnifiedImportStatus.textContent = "visual import applied atomically; gameplay state preserved";
+          } catch (error) { visualUnifiedImportStatus.textContent = `Apply rejected: ${error.message}`; }
         });
         if (cellImageExportBtn) {
           cellImageExportBtn.addEventListener("click", () => {

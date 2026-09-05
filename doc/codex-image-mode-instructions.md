@@ -163,270 +163,73 @@ browser boundary:
 - size mismatch reject
 - cross-domain legacy reject
 
-**現時点ではplanまで。actual editor-state applyは未完成。**
+Gameplay actual applyは実装済み。Visual actual applyは未完成。
 
 ---
 
 ## 4. NEXT TASK
 
-# gameplay unified import apply
+# visual map/cell JSON v2
 
-既存のimport preview / import planを利用し、**gameplay側だけ** unified/legacy gameplay dataを `index.html` stateへ明示適用できるようにする。
+Gameplay/visual unified import applyは実装済み。次はeditor visual DTOによるmap/cell JSON v2 non-destructive round-tripを実装する。既存applyを再実装しない。
 
-visual applyは同じPRへ混ぜない。
+Gameplay applyを作り直さない。
 
 ---
 
 ## 5. 必須フロー
 
 ```text
-input JSON
-  ↓
-parse / migrate / validate
-  ↓
-import preview
-  ↓
-create gameplay application plan
-  ↓
-user explicit apply
-  ↓
-pure gameplay state construction
-  ↓
-validation
-  ↓
-atomic replace
-  ↓
-UI / canvas再同期
+input JSON → parse/migrate/validate → visual application plan → explicit apply
+           → async PNG decode → detached visual runtime construction
+           → validation → atomic replace → UI/canvas sync
 ```
 
-直接JSONから既存stateを書き換えない。
+ファイル選択やpreviewだけでstateを変更しない。
 
----
+## 6. visual apply原則
 
-## 6. gameplay apply原則
-
-### planを迂回しない
-
-既存 `src/unified-import-plan.mjs` のrejection/preserve境界を利用する。
-
-### explicit applyのみ
-
-ファイル選択、parse、previewだけではstateを変更しない。
-
-`適用` 等の明示操作時のみ変更する。
-
-### visualを変更しない
-
-次を変更しない。
-
-- `editor.html` visual map
-- CELL/TOOL layers
-- image workspace
-- visual current tool
-- visual Undo
-
-### size mismatch
-
-- auto resize禁止
-- crop禁止
-- stretch禁止
-- planがrejectしたらapplyしない
-
-### gameplay置換範囲
-
-少なくとも:
-
-metadata:
-
-- map_id
-- name
-- type
-- bgm_id
-
-map/gameplay:
-
-- width/height
-- tileset reference
-- encounter_enabled
-- default_encounter_rate
-- encounter_tables
-- start_position
-
-cells:
-
-- tile_id
-- terrain
-- passable
-- encounter_zone
-- encounter_rate
-- damage_per_step
-- event
-
-未知fieldを落とす場合は仕様/testで明示する。
-
-### schema validation
-
-apply前に `index.html` gameplay schemaと整合すること。
-
-unified→gameplay state construction後にもvalidationを通す。
-
-### atomicity
-
-途中失敗でpartial mutationを残さない。
-
-推奨:
-
-1. candidate stateをpure dataで構築
-2. validate
-3. success時のみ一括replace
-4. UI再同期
-
----
+- 既存 `src/unified-import-plan.mjs` のvisual target planを迂回しない
+- size mismatch、legacy gameplay→visual、invalid inputをrejectする
+- gameplay metadata / gameplay settings / root cellsを変更しない
+- baked/raster/grid PNG decode失敗時にpartial mutationを残さない
+- layer order、ID、type、visible、opacity、blend、affine、filters、text metadataを保持する
+- TOOL layers、Undo、selection、image workspaceをimport dataから捏造・復元しない
+- current layerが無効な場合だけ安全なfallbackを選ぶ
 
 ## 7. pure module優先
 
-DOMへロジックを直書きしない。
+visual DTO構築とvalidationはDOMから分離する。Canvas/Image decodeはcallback注入し、Node testではfake decoderを利用できる形にする。
 
-候補:
-
-```text
-src/unified-gameplay-import.mjs
-```
-
-例:
-
-- `createGameplayEditorStateFromUnified`
-- `applyGameplayImportPlan`
-
-実際の命名は既存moduleと整合させる。
-
-pure data部分はNode test可能にする。
-
----
+候補: `src/unified-visual-import.mjs`。
 
 ## 8. UI
 
-最小限。
-
-既存preview/planを活用し、巨大な新UIを作らない。
-
-ユーザーが確認できること:
-
-- source format/version
-- size
-- migration有無
-- warnings
-- replace gameplay
-- preserve visual
-- apply可否
-
-apply buttonはplanがapply可能なときだけ意味を持つ。
-
----
+`editor.html` にsource kind/version、size、migration、warnings、replace visual / preserve gameplay、apply可否を表示する最小UIを追加する。Applyはplanがapplicableのときだけ有効化する。
 
 ## 9. tests
 
-最低限:
-
-### valid unified v2
-
-metadata/gameplay/cells/events/encounterが正しく反映。
-
-### legacy gameplay
-
-legacy → migrate → plan → apply。
-
-### legacy visual
-
-gameplay targetへreject。
-
-### size mismatch
-
-reject。
-
-### invalid gameplay
-
-例:
-
-- invalid terrain
-- invalid passable
-- invalid event
-- invalid start_position
-- invalid encounter
-
-### atomicity
-
-failure時に元state不変。
-
-### preserve
-
-visual側を変更しない。
-
-### UI/static
-
-既存static checkを壊さない。
-
----
+- valid unified v2 visual layers/bakedの復元
+- legacy visual migration
+- legacy gameplay→visual reject
+- size mismatch / invalid layer / decode failure reject
+- async failure atomicity
+- gameplay preservation
+- TOOL/Undo/selection非永続化
+- UI/static checks
 
 ## 10. 受け入れ条件
 
-1. unified v2 gameplayを `index.html` stateへapply可能
-2. import plan必須
-3. explicit applyのみ
-4. size mismatch reject
-5. legacy gameplay対応
-6. legacy visual→gameplay reject
-7. visual stateを触らない
-8. atomic apply
-9. schema validation
-10. UI fields再同期
-11. canvas再描画
-12. Node tests追加
-13. `node --test test/*.test.mjs` pass
-14. `node test/p0-static-check.mjs` pass
-15. `git diff --check` pass
-16. `doc/HANDOFF.md` 更新
-17. `doc/current-spec.md` 更新
-18. `doc/progress.md` 更新
-19. `doc/unified-editor-design.md` 更新
-20. この指示書のNEXT TASKを次段階へ更新
-
----
+1. unified v2 / legacy visualをvisual editorへ明示Apply可能
+2. application plan必須
+3. async decode後のatomic replace
+4. gameplay state不変
+5. layer/baked metadata保持
+6. failure時に現行visual state不変
+7. Node/static/full tests pass
+8. 関連docを次段階へ更新
 
 ## 11. NEXT TASK後
-
-### P1: visual unified import apply
-
-別PR。
-
-```text
-unified v2 visual
- ↓
-validate plan
- ↓
-PNG decode
- ↓
-CELL runtime reconstruction
- ↓
-editor.html visual state
-```
-
-必須:
-
-- baked
-- raster
-- grid
-- text
-- order
-- visible
-- opacity
-- blend
-- affine
-- filters
-- text metadata
-- ID collision/remap
-- current layer safe fallback
-- async failure atomicity
 
 ### P2: visual map/cell JSON v2
 
@@ -444,7 +247,6 @@ editor.html visual state
 
 ## 12. 今回やらないこと
 
-- visual apply
 - visual map/cell JSON v2
 - TOOL persistence
 - unified Undo
@@ -461,23 +263,21 @@ monster作業を依頼された場合は、この「今回やらないこと」�
 
 ## 13. PR運用
 
-1 PR = gameplay apply。
-
-visual applyを混ぜない。
+1 PR = visual apply。visual map/cell JSON v2を混ぜない。
 
 PR本文:
 
 1. supported source formats
 2. migration behavior
 3. plan→apply flow
-4. replaced gameplay fields
-5. preserved state
+4. replaced visual fields/layers
+5. preserved gameplay state
 6. rejection conditions
 7. atomicity
 8. tests
 9. browser verification
 10. limitations
-11. next task = visual apply
+11. next task = visual map/cell JSON v2
 
 ---
 
@@ -495,7 +295,7 @@ PR本文:
 8. test結果
 9. browser確認
 10. 既知制限
-11. 次のvisual apply作業
+11. 次のvisual map/cell JSON v2作業
 12. 更新したdoc
 
 を報告する。

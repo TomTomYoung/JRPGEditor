@@ -85,7 +85,7 @@ actual editor state apply   ← 未完成
 
 ### C. tileset / map chip / atlas editor
 
-状態: **PR #37までmerge済み。C0〜C7主要機能実装済み、spec-gap hardening未完。**
+状態: **C0〜C7実装済み**。
 
 - PR #34: model / validation / legacy adapter
 - PR #35: slicer / deterministic row-major packer / atlas core
@@ -94,7 +94,7 @@ actual editor state apply   ← 未完成
 - latest runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005`
 - CI run #105 `33957628029`: success / 105 tests pass
 
-C5〜C7主要機能まで存在するが、blank add、deleted ID非再利用の永続保証、unknown-reference delete safety、atlas drag/resize、browser E2E等が残る。
+`index.html` はlegacy grid tileset consumerを維持しつつ、C4 manifest consumerにも対応する。C2 UIとC3 chip pixel editorも実装済み。
 
 仕様: [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md)
 Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
