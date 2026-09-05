@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import test from "node:test";
+
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+test("gameplay editor exposes manifest and atlas loading without removing legacy input", () => {
+  for (const id of ["tilesetInput", "tilesetManifestInput", "tilesetAtlasInput", "tilesetModeStatus", "manifestTileSearch", "manifestTileGroup", "manifestTileList"]) {
+    assert.match(html, new RegExp(`id=["']${id}["']`), `missing #${id}`);
+  }
+  assert.match(html, /mode:"legacy"/);
+  assert.match(html, /mode\s*=\s*"manifest"/);
+});
+
+test("manifest rendering resolves stable IDs to explicit rects", () => {
+  assert.match(html, /tilesById\.get\(id\)/);
+  assert.match(html, /tile\.rect\.x,tile\.rect\.y,tile\.rect\.w,tile\.rect\.h/);
+  assert.match(html, /import\("\.\/src\/tileset-validation\.mjs"\)/);
+  assert.match(html, /import\("\.\/src\/tileset-map-refs\.mjs"\)/);
+});
+
+test("manifest mode saves the manifest reference rather than the atlas object URL", () => {
+  assert.match(html, /currentTilesetReference/);
+  assert.match(html, /state\.tileset\.manifestUrl/);
+});
