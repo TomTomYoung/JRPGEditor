@@ -604,7 +604,7 @@ git diff --check
 
 Track C C1 merge後のmaster Node tests workflow run #83 (`33866068386`) success。
 
-実ブラウザE2Eは限定的。C2では `tileset-browser-static.test.mjs` を追加予定。
+実ブラウザE2Eは限定的。C2の `tileset-browser-static.test.mjs` でUI境界とpure API利用を静的検証する。
 
 ---
 
@@ -616,7 +616,7 @@ Track C C1 merge後のmaster Node tests workflow run #83 (`33866068386`) success
 
 ### Track C直近
 
-C0/C1完了。次はC2 `tileset.html` UI。Codex指示は `doc/codex-track-c-instructions.md`。
+C0/C1/C2完了。`tileset.html` はTile Library、Slice、Atlas、Properties、import/exportを提供する。C3/C4は未実装。
 
 ### unified track P0
 
@@ -659,7 +659,7 @@ UX/entry integration。
 
 ## 16. Track C — tileset / map chip / atlas editor
 
-状態: **C0/C1完了、C2未実装**。
+状態: **C0〜C4完了**。
 
 C0 PR #34:
 
@@ -686,9 +686,9 @@ C1 PR #35:
 - legacy row-major変換時は既存tile IDを維持
 - map/gameplay stateをpure tileset処理から変更しない
 
-現在の `index.html` はまだlegacy grid PNG consumer。manifest tileset consumerはC4で実装予定。
+`index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
 
-次はC2 `tileset.html` UI。C3 pixel editor、C4 index consumerにはまだ進んでいない。
+C2 UI、C3 pixel editor、C4 index consumerまで完了。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`

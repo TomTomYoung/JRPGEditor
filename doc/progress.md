@@ -208,9 +208,9 @@ node --test test/monster-large-assets.test.mjs
 
 ## 3. Track C — tileset / map chip / atlas editor
 
-状態: **C0/C1 pure core完了、C2 UI未実装**。
+状態: **C0〜C4実装済み**。
 
-現状の `index.html` はtileset PNGを固定gridとして読むconsumer機能のみ。tile selection / map paintは可能だが、chip編集・stable ID・atlas layout編集・manifest・repack等は未実装。
+`index.html` は従来の固定grid PNG modeに加えてmanifest tilesetを読み込み、stable IDからatlas rectを解決して描画できる。tilesetの編集・repackは引き続き専用の `tileset.html` が担当する。
 
 仕様正本:
 
@@ -234,7 +234,7 @@ map cell.tile_id
   -> atlas.png
 ```
 
-実装済みのC0 model/validation/legacy adapterとC1 slicer/atlas/row-major packerを土台に、次はC2 `tileset.html` UIを実装する。C0=PR #34、C1=PR #35。master実装基準は `65e5f147f0543fa05ee5b58f84ad4c6221ae4c27`。
+実装済みのC0/C1 pure APIを利用したC2 UIとC3 map chip pixel editorに加え、C4で `index.html` のmanifest consumerを追加した。legacy grid modeを維持しながらmanifest/atlas読込、stable ID→rect描画、tile検索、missing reference警告に対応する。
 
 ---
 
@@ -304,7 +304,7 @@ Track Cを続ける場合:
 
 1. C0 pure tileset model / validation / legacy grid adapter（完了）
 2. C1 slicer / atlas core / deterministic row-major packing（完了）
-3. C2 `tileset.html` UI（次）
+3. C2 `tileset.html` UI（完了）
 4. C3 chip pixel editor
 5. C4 `index.html` manifest tileset consumer integration
 
