@@ -1,6 +1,6 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-09-05 (JST)
+最終更新: 2026-09-06 (JST)
 対象ブランチ: `master`
 
 ## 0. 引継ぎ入口
@@ -13,7 +13,13 @@
 - Track B: monster asset pipeline
 - Track C: tileset / map chip / atlas editor
 
-直前作業は Track C。
+直前作業は **Track Bの高精細rendered 640生成**。
+
+rendered 640専用正本:
+
+```text
+doc/monster-rendered-640.md
+```
 
 ---
 
@@ -27,12 +33,6 @@
 - PR #32: gameplay/visual forward adapters / read-only preview / current-cell sync
 - PR #33: unified export / preview handoff / migration preview / import application plan
 - PR #38: gameplay/visual actual apply + browser integration + apply tests
-
-最新overall master:
-
-```text
-9cda49dfb94180c327fc1f98c45cdd48fc695a6c
-```
 
 現在:
 
@@ -56,15 +56,6 @@ visual state apply     完了
 visual map/cell JSON v2 non-destructive round-trip   ← 次
 ```
 
-PR #38で追加:
-
-- `src/unified-gameplay-import.mjs`
-- `src/unified-visual-import.mjs`
-- gameplay明示Apply / schema validation / atomic map replace
-- visual明示Apply / async PNG decode / detached candidate / rollback
-- opposite domain preservation
-- browser/static + pure Node tests
-
 次:
 
 1. P0 gameplay unified import apply（完了）
@@ -72,9 +63,11 @@ PR #38で追加:
 3. **P2 visual map/cell JSON v2 non-destructive round-trip（次）**
 4. P3 unified import/export UX整理・入口統合
 
+---
+
 ## 2. Track B — monster asset pipeline
 
-### 2.1 現在の正式状態
+### 2.1 pixel-art正式状態
 
 ```text
 production roster  40
@@ -101,26 +94,115 @@ generated/<batch>/<id>.png
   = working source
 
 approved/<id>.png
-  = current accepted
+  = current accepted pixel-art
 
 revisions/rNNN/<id>.png
   = immutable accepted snapshot
 
 large/640/<id>.png
-  = current approvedから決定的に生成する640×640派生素材
+  = current approved pixel-artから決定的に生成する640×640派生素材
+
+rendered/640/<id>.png
+  = approved spriteをidentity referenceに、最初から高精細で描き起こした別系統
 ```
 
-初回採用 `r001` は全40体保存済み。640版も40体生成済み。
+**`large/640` と `rendered/640` は別物。互いに上書きしない。**
 
-640版の正本・再生成:
+### 2.3 rendered 640 高精細生成版
+
+正本:
 
 ```text
-assets/monsters/large/manifest.json
-scripts/build-monster-640.mjs
-doc/monster-large-640.md
+assets/monsters/rendered/manifest.json
+doc/monster-rendered-640.md
 ```
 
-### 2.3 revision基盤
+現在:
+
+```text
+rendered 19 / 40
+remaining 21
+```
+
+登録済み19体:
+
+```text
+moss_blob
+ember_moth
+thorn_pod
+cave_gnawer
+rust_squire
+bone_crow
+mud_lizard
+crystal_imp
+lantern_slug
+storm_gnat
+root_jackal
+quarry_beetle
+ash_monk
+grave_mushroom
+mire_crab
+grave_hound
+iron_toad
+mask_raider
+thorn_wyrm
+```
+
+**次の生成バッチ:**
+
+```text
+1. reed_serpent
+2. brass_wisp
+3. dusk_bandit
+4. horned_mole
+5. glass_bat
+```
+
+この5体完了後は `24 / 40`。
+
+その次:
+
+```text
+root_witch
+kiln_golem
+frost_spore
+gale_harpy
+crypt_warden
+```
+
+残り全21体と順序は `doc/monster-rendered-640.md` を参照。
+
+生成ルール:
+
+- `assets/monsters/approved/<id>.png` をidentity referenceとする
+- 1体 = 1独立画像
+- 1:1正方形
+- 高精細に最初から描き起こす
+- 比較表 / sprite sheet / 複数体コラージュは禁止
+- 画像内へmonster名・ファイル名・カードUIを書かない
+- generated image追加はapproved revision昇格ではない
+
+GitHub運用:
+
+1. ユーザーが `assets/monsters/rendered/640/` へPNGを追加
+2. 一時名 `ChatGPT Image ...png` でも可
+3. 最新commitの追加画像だけ確認
+4. 生成順とmonster IDを照合
+5. blobを保持して `<id>.png` へrename
+6. 元の一時pathを削除
+7. `assets/monsters/rendered/manifest.json` のentry/countを更新
+8. CI確認
+
+roster未割当のextras:
+
+```text
+ember_imp_variant.png
+plague_moth_shaman.png
+```
+
+勝手に既存IDへ割り当てない。
+
+### 2.4 revision基盤
 
 ```text
 src/monster-revision.mjs
@@ -156,9 +238,9 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - next revision上書き拒否
 - revisionは1段だけ進める
 - old revision保持
-- approved更新後は640版を再ビルドする
+- approved更新後はlarge/640を再ビルドする
 
-### 2.4 editor source/revision/diff UX
+### 2.5 editor source/revision/diff UX
 
 `editor.html` Monsters browser:
 
@@ -170,51 +252,15 @@ node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
 - `working/generated` 表示
 - `large/640 · from approved rNNN` 表示
 - workspace metadataに revision/source provenance保持
-- `source_kind` は `approved` / `working` / `large640`
 - approved済み個体もReview queueでworkingを再レビュー可能
 - manifest読込後にworking/approved PNGをバイト比較
-- カードへ `working≠approved` / `working=approved` を表示
-- `変更ありだけ` filter
-- 差分件数 / 一致件数 / 判定失敗件数を一覧上部へ表示
-- Review queueの `次の変更あり` でchanged workingへ直接移動
+- `working≠approved` / `working=approved` 表示
+- changed-only filter
+- Review queueの `次の変更あり`
 - review decisionをworking画像fingerprintへ紐付け
-- working画像変更後の旧判定はstaleとして保持しつつ未判定扱い
-- v1 localStorage review stateをv2へ互換移行
-- 再レビュー時に旧stale recordをhistoryへ保存
-- 640版を開いてもreview/approval/revisionは自動変更しない
+- stale判定履歴保持
 
-既存のrepository browser/IIFEスコープ不整合も修正済み。
-
-主要commit:
-
-```text
-2fa26888e86cfb458b4ee9e324f58a313f669560  approved/working source UX + scope fix
-4615624dc8f1b369ee83a91807547a0d307bcf13  working/approved diff display + changed-only filter
-9aaebdaf67f6fb10425856937dbd074cd358f596  next changed review navigation
-91fc4800d88d4d7bd5a8ccd31dea2e30ff1585ce  40 monster 640 derivatives
-81c69f5e3e9ddf991b56f451ba4b4aac88f3851b  editor 640 source integration
-```
-
-### 2.5 CLI status scan
-
-```text
-e8714117a0a37c1258a6b3120866df49e7011e6f  Add monster revision status command
-d074d627fee4332ed0b87384ccf962b0b9dbbefb  Test monster revision status command
-```
-
-`status` は40体のworking/current approvedをread-onlyで検査し、`changed_count` / `unchanged_count` と各個体SHA-256を返す。
-
-### 2.6 640 derivative build
-
-```bash
-node scripts/build-monster-640.mjs
-node --test test/monster-large-assets.test.mjs
-```
-
-- 48×48は13倍nearest-neighborで624×624にし、640透明canvas中央配置
-- 64×64は10倍で640×640
-- large manifestへsource revision / source SHA-256 / output SHA-256を記録
-- large setは新しいapproval revisionではない
+**rendered640はまだeditor sourceへ統合しない。まず40/40 asset完成を優先。**
 
 ---
 
@@ -233,19 +279,7 @@ Track C runtime基準:
 0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-PR #38はTrack Cコードを変更していないため、前回確認したhardening gapは継続。
-
-実装済み:
-
-- legacy grid / manifest tileset dual consumer
-- stable ID → atlas rect rendering
-- slicer / row-major / compact / power-of-two packing
-- chip pixel editor / history / selection / transforms / repeat preview
-- duplicate / tile PNG export / multi-select arrange
-- map usage count + usage情報がある場合のreferenced delete拒否
-- deterministic ZIP bundle
-- animation validation / CRUD / preview / gameplay frame resolution
-- explicit bitmask-4 autotile rule / gameplay brush
+PR #38はTrack Cコードを変更していないため、hardening gapは継続。
 
 未完 / hardening対象:
 
@@ -260,6 +294,8 @@ PR #38はTrack Cコードを変更していないため、前回確認したhard
 
 次は **post-PR37 spec-gap hardening**。C0〜C7を再実装しない。
 
+---
+
 ## 4. tests / CI
 
 恒久workflow:
@@ -268,7 +304,7 @@ PR #38はTrack Cコードを変更していないため、前回確認したhard
 .github/workflows/node-tests.yml
 ```
 
-push / PR to master:
+基本:
 
 ```bash
 node test/p0-static-check.mjs
@@ -276,46 +312,61 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster主要tests:
+直近確認:
 
 ```text
-test/monster-assets.test.mjs
-test/monster-roster.test.mjs
-test/monster-approval.test.mjs
-test/monster-approved-set.test.mjs
-test/monster-review.test.mjs
-test/monster-review-data.test.mjs
-test/monster-candidate-sheet.test.mjs
-test/monster-revision.test.mjs
-test/monster-revision-cli.test.mjs
-test/monster-browser-source.test.mjs
-test/monster-diff-filter.test.mjs
-test/monster-large-assets.test.mjs
-test/monster-review-fingerprint.test.mjs
+run #111 33963398550 success  PR #38 merge後 / 116 tests pass
+run #126 34026542614 success  rendered画像リネーム後
+run #129 34032218833 success  rendered 19/40 manifest更新後
 ```
 
-確認済み:
+rendered 19/40 + manifest更新時の基準commit:
 
 ```text
-run #14 33836305903  success  browser source/revision UX後
-run #20 33836485215  success  status command/tests後
-run #29 33836841714  success  changed-only filter + diff test + one-time workflow cleanup後
-run #41 33837849084  success  640 derivative set/docs後
-run #83 33866068386  success  Track C1 merge後のmaster full CI
-run #96 33941657082  success  PR #36 merge後 / 89 tests pass / C2-C4 baseline
-run #105 33957628029 success  PR #37 merge後 / 105 tests pass / C5-C7主要機能
-run #111 33963398550 success  PR #38 merge後 / 116 tests pass / gameplay+visual actual apply
+e914c57a3afa11cb4d371b2a0907e6c838b9294f
 ```
-
-640 source integrationでは旧 `monster-approval.test.mjs` が2値source前提で一度fail。期待値を3値へ更新後、patch workflow内full Node testはsuccess。
-
-editorへのexact patchに使う一時workflow/scriptは適用後に必ず削除。恒久workflowは `node-tests.yml` のみ。
 
 ---
 
 ## 5. 次作業
 
-Track Aを続ける場合:
+### Track Bを今そのまま続ける場合 — 現在の直近作業
+
+**最優先は高精細rendered 640を40/40へ進めること。**
+
+次の5体:
+
+```text
+reed_serpent
+brass_wisp
+dusk_bandit
+horned_mole
+glass_bat
+```
+
+作業サイクル:
+
+```text
+approved sprite確認
+  ↓
+1体ずつ独立した高精細画像を生成
+  ↓
+ユーザーが rendered/640 へPNG upload
+  ↓
+正式IDへrename
+  ↓
+rendered manifest更新
+  ↓
+CI確認
+  ↓
+次バッチ
+```
+
+40/40完了までは、このループを優先する。
+
+詳細: `doc/monster-rendered-640.md`
+
+### Track Aへ切り替える場合
 
 1. **visual map/cell JSON v2 non-destructive round-trip**
 2. editor visual DTOのpure serialize/parse/validate
@@ -325,14 +376,7 @@ Track Aを続ける場合:
 6. TOOL / Undo / selectionは非永続
 7. semantic round-trip / regression tests
 
-Track Bを続ける場合:
-
-1. revision approveと640派生再生成の連携整理
-2. 実修正個体だけr002+へ進める
-3. r002+採用後に640版再生成
-4. 必要時だけ新ID/roster追加
-
-Track Cを続ける場合:
+### Track Cへ切り替える場合
 
 1. **post-PR37 spec-gap hardening**
 2. stable ID allocator永続化 / deleted ID非再利用
@@ -344,6 +388,6 @@ Track Cを続ける場合:
 
 切替:
 
+- `monster` / `640` / `rendered` / `revision` / `review` → Track B
 - `tileset` / `atlas` / `map chip` → Track C
 - `unified` / `import` / `visual map/cell` → Track A
-- monster / 640 / revision / review → Track B
