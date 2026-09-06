@@ -1,0 +1,64 @@
+{
+  "format": "dq1editor-monster-rendered-assets",
+  "version": 1,
+  "role": "from-scratch-high-detail-640",
+  "target_size": [640, 640],
+  "output_format": "webp",
+  "source_policy": "current approved monster identity used as visual reference",
+  "generation_policy": "redrawn/generated from scratch at high detail; not a pixel-art upscale",
+  "legacy_large_set_preserved": true,
+  "legacy_large_manifest": "assets/monsters/large/manifest.json",
+  "count": 5,
+  "entries": [
+    {
+      "id": "rust_squire",
+      "source_path": "assets/monsters/approved/rust_squire.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/rust_squire.png",
+      "path": "assets/monsters/rendered/640/rust_squire.webp",
+      "size": [640, 640],
+      "sha256": "1d6fff1d1f3164916d4bc781a3da1f20020555f90de4b856645c2e2210f9c473",
+      "status": "generated"
+    },
+    {
+      "id": "bone_crow",
+      "source_path": "assets/monsters/approved/bone_crow.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/bone_crow.png",
+      "path": "assets/monsters/rendered/640/bone_crow.webp",
+      "size": [640, 640],
+      "sha256": "377155da6061c070cc1f627499571f4320171a9050687773f3ec0bf5fecf4507",
+      "status": "generated"
+    },
+    {
+      "id": "grave_hound",
+      "source_path": "assets/monsters/approved/grave_hound.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/grave_hound.png",
+      "path": "assets/monsters/rendered/640/grave_hound.webp",
+      "size": [640, 640],
+      "sha256": "082cb21ef541e7acab81289594249da57f04626c84b1c1975b93c0ca59d672b0",
+      "status": "generated"
+    },
+    {
+      "id": "mask_raider",
+      "source_path": "assets/monsters/approved/mask_raider.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/mask_raider.png",
+      "path": "assets/monsters/rendered/640/mask_raider.webp",
+      "size": [640, 640],
+      "sha256": "044afb48ac5f1d5d1501ecb8a7dd6972e294ac8789cdf59883b2b1c119e27182",
+      "status": "generated"
+    },
+    {
+      "id": "thorn_wyrm",
+      "source_path": "assets/monsters/approved/thorn_wyrm.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/thorn_wyrm.png",
+      "path": "assets/monsters/rendered/640/thorn_wyrm.webp",
+      "size": [640, 640],
+      "sha256": "bd5fe8a7679eb2092c0a68a23668d657a00d74d7f690a15848529182b44a45be",
+      "status": "generated"
+    }
+  ]
+}
