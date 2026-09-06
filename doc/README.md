@@ -1,6 +1,6 @@
 # DQ1Editor documentation
 
-最終更新: 2026-09-05 (JST)
+最終更新: 2026-09-06 (JST)
 対象: `master`
 
 この `doc/` は、現行実装・進捗・作業引継ぎ・monster asset pipeline・unified editor開発方針を整理するためのドキュメントです。
@@ -27,6 +27,7 @@
 - [monster-asset-pipeline.md](./monster-asset-pipeline.md) — monster生成→格納→レビュー→修正→approved候補までの半自動運用
 - [monster-roster.md](./monster-roster.md) — 40体 / 5 batchのproduction roster
 - [monster-review-2026-09-04.md](./monster-review-2026-09-04.md) — 40体一次レビューの履歴（当時のneeds-edit/holdを含む。現在は40体すべて正式採用済み）
+- [monster-rendered-640.md](./monster-rendered-640.md) — **最初から高精細生成する640版の正本。現在19/40、残り21体、次バッチと投入手順**
 
 ## 現在の3トラック
 
@@ -61,17 +62,45 @@ visual map/cell JSON v2 non-destructive round-trip   ← 次
 
 ### B. monster asset pipeline
 
-現在:
+正式pixel-art側:
 
 - production roster 40
 - approved 40 / 40
 - rejected 0
 - current revision r001 × 40
-- 640×640派生版 40 / 40
+- `large/640` 単純派生版 40 / 40
 - Monsters browser: approved / working / large640切替
 - working/approved差分表示 + changed-only filter
 - Review queue fingerprint対応
 - revision status / plan / approve CLI
+
+高精細生成側:
+
+```text
+assets/monsters/rendered/640/
+assets/monsters/rendered/manifest.json
+```
+
+現在:
+
+```text
+rendered high-detail 19 / 40
+remaining            21
+```
+
+次に生成する5体:
+
+```text
+reed_serpent
+brass_wisp
+dusk_bandit
+horned_mole
+glass_bat
+```
+
+**1体 = 1画像。比較表・sprite sheet・複数体コラージュは禁止。**
+
+詳細手順・残り全IDは [monster-rendered-640.md](./monster-rendered-640.md) を正本とする。
 
 一次レビュー時のhold/needs-editは履歴として保持するが、現在は全40体正式採用済み。
 
@@ -92,13 +121,13 @@ Codex指示: [codex-track-c-instructions.md](./codex-track-c-instructions.md)
 
 ## runtime / CI基準
 
-overall master:
+monster rendered 19/40 + manifest更新後のmaster:
 
 ```text
-9cda49dfb94180c327fc1f98c45cdd48fc695a6c
+e914c57a3afa11cb4d371b2a0907e6c838b9294f
 ```
 
-Node tests workflow run #111 (`33963398550`) success。**116 tests pass**。
+Node tests workflow run #129 (`34032218833`) success。
 
 Track C runtimeはPR #37の `0f959dc57a8054a36a87af0c42dd3d875ab15005`。PR #38はTrack A apply実装を追加し、Track Cコード自体は変更していない。
 
@@ -167,10 +196,14 @@ read-only unified preview / import inspection UI。
 
 ### `assets/monsters/`
 
-- `manifest.json`: generated / approved素材の正本
+- `manifest.json`: generated / approved pixel-art素材の正本
 - `roster.json`: 40体production roster
-- `generated/`: 未採用素材
-- `approved/`: ユーザー採用済みのみ
+- `generated/`: working source
+- `approved/`: current accepted pixel-art
+- `revisions/`: immutable approval snapshots
+- `large/640/`: approved pixel-artの決定的拡大
+- `rendered/640/`: 最初から高精細生成した別系統
+- `rendered/manifest.json`: 高精細生成版の進捗正本
 - `reviews/`: 機械可読レビュー
 
 ## PNG integrity
@@ -189,8 +222,6 @@ node --test test/*.test.mjs
 git diff --check
 ```
 
-monster一次レビュー後の確認では全Node test 34件がpassした。
-
 ## 重要な境界
 
 - `index.html` と `editor.html` はまだ全面統合しない
@@ -200,6 +231,8 @@ monster一次レビュー後の確認では全Node test 34件がpassした。
 - gameplayとvisualを互いから推測しない
 - monster review履歴とmanifest `approved` を混同しない
 - monster 40体は全採用済み。旧hold/needs-editは履歴
+- `large/640` と `rendered/640` を混同しない
+- rendered追加はapproved revision昇格ではない
 - Track Cではtile IDとatlas物理位置を混同しない
 
-詳細は [HANDOFF.md](./HANDOFF.md) を参照する。
+詳細は [HANDOFF.md](./HANDOFF.md) と [monster-rendered-640.md](./monster-rendered-640.md) を参照する。
