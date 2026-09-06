@@ -3,62 +3,29 @@
   "version": 1,
   "role": "from-scratch-high-detail-640",
   "target_size": [640, 640],
-  "output_format": "webp",
+  "output_format": "mixed-png-webp",
   "source_policy": "current approved monster identity used as visual reference",
   "generation_policy": "redrawn/generated from scratch at high detail; not a pixel-art upscale",
   "legacy_large_set_preserved": true,
   "legacy_large_manifest": "assets/monsters/large/manifest.json",
-  "count": 5,
+  "count": 13,
   "entries": [
-    {
-      "id": "rust_squire",
-      "source_path": "assets/monsters/approved/rust_squire.png",
-      "source_revision": 1,
-      "source_revision_path": "assets/monsters/revisions/r001/rust_squire.png",
-      "path": "assets/monsters/rendered/640/rust_squire.webp",
-      "size": [640, 640],
-      "sha256": "1d6fff1d1f3164916d4bc781a3da1f20020555f90de4b856645c2e2210f9c473",
-      "status": "generated"
-    },
-    {
-      "id": "bone_crow",
-      "source_path": "assets/monsters/approved/bone_crow.png",
-      "source_revision": 1,
-      "source_revision_path": "assets/monsters/revisions/r001/bone_crow.png",
-      "path": "assets/monsters/rendered/640/bone_crow.webp",
-      "size": [640, 640],
-      "sha256": "377155da6061c070cc1f627499571f4320171a9050687773f3ec0bf5fecf4507",
-      "status": "generated"
-    },
-    {
-      "id": "grave_hound",
-      "source_path": "assets/monsters/approved/grave_hound.png",
-      "source_revision": 1,
-      "source_revision_path": "assets/monsters/revisions/r001/grave_hound.png",
-      "path": "assets/monsters/rendered/640/grave_hound.webp",
-      "size": [640, 640],
-      "sha256": "082cb21ef541e7acab81289594249da57f04626c84b1c1975b93c0ca59d672b0",
-      "status": "generated"
-    },
-    {
-      "id": "mask_raider",
-      "source_path": "assets/monsters/approved/mask_raider.png",
-      "source_revision": 1,
-      "source_revision_path": "assets/monsters/revisions/r001/mask_raider.png",
-      "path": "assets/monsters/rendered/640/mask_raider.webp",
-      "size": [640, 640],
-      "sha256": "044afb48ac5f1d5d1501ecb8a7dd6972e294ac8789cdf59883b2b1c119e27182",
-      "status": "generated"
-    },
-    {
-      "id": "thorn_wyrm",
-      "source_path": "assets/monsters/approved/thorn_wyrm.png",
-      "source_revision": 1,
-      "source_revision_path": "assets/monsters/revisions/r001/thorn_wyrm.png",
-      "path": "assets/monsters/rendered/640/thorn_wyrm.webp",
-      "size": [640, 640],
-      "sha256": "bd5fe8a7679eb2092c0a68a23668d657a00d74d7f690a15848529182b44a45be",
-      "status": "generated"
-    }
+    {"id":"rust_squire","source_path":"assets/monsters/approved/rust_squire.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/rust_squire.png","path":"assets/monsters/rendered/640/rust_squire.png","size":[640,640],"status":"generated"},
+    {"id":"bone_crow","source_path":"assets/monsters/approved/bone_crow.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/bone_crow.png","path":"assets/monsters/rendered/640/bone_crow.png","size":[640,640],"status":"generated"},
+    {"id":"grave_hound","source_path":"assets/monsters/approved/grave_hound.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/grave_hound.png","path":"assets/monsters/rendered/640/grave_hound.png","size":[640,640],"status":"generated"},
+    {"id":"mask_raider","source_path":"assets/monsters/approved/mask_raider.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/mask_raider.png","path":"assets/monsters/rendered/640/mask_raider.png","size":[640,640],"status":"generated"},
+    {"id":"thorn_wyrm","source_path":"assets/monsters/approved/thorn_wyrm.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/thorn_wyrm.png","path":"assets/monsters/rendered/640/thorn_wyrm.png","size":[640,640],"status":"generated"},
+    {"id":"moss_blob","source_path":"assets/monsters/approved/moss_blob.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/moss_blob.png","path":"assets/monsters/rendered/640/moss_blob.png","size":[640,640],"status":"generated"},
+    {"id":"iron_toad","source_path":"assets/monsters/approved/iron_toad.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/iron_toad.png","path":"assets/monsters/rendered/640/iron_toad.png","size":[640,640],"status":"generated"},
+    {"id":"mire_crab","source_path":"assets/monsters/approved/mire_crab.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/mire_crab.png","path":"assets/monsters/rendered/640/mire_crab.png","size":[640,640],"status":"generated"},
+    {"id":"ember_moth","source_path":"assets/monsters/approved/ember_moth.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/ember_moth.png","path":"assets/monsters/rendered/640/ember_moth.png","size":[640,640],"status":"generated"},
+    {"id":"thorn_pod","source_path":"assets/monsters/approved/thorn_pod.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/thorn_pod.png","path":"assets/monsters/rendered/640/thorn_pod.png","size":[640,640],"status":"generated"},
+    {"id":"cave_gnawer","source_path":"assets/monsters/approved/cave_gnawer.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/cave_gnawer.png","path":"assets/monsters/rendered/640/cave_gnawer.png","size":[640,640],"status":"generated"},
+    {"id":"mud_lizard","source_path":"assets/monsters/approved/mud_lizard.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/mud_lizard.png","path":"assets/monsters/rendered/640/mud_lizard.png","size":[640,640],"status":"generated"},
+    {"id":"crystal_imp","source_path":"assets/monsters/approved/crystal_imp.png","source_revision":1,"source_revision_path":"assets/monsters/revisions/r001/crystal_imp.png","path":"assets/monsters/rendered/640/crystal_imp.png","size":[640,640],"status":"generated"}
+  ],
+  "extras": [
+    {"path":"assets/monsters/rendered/640/ember_imp_variant.png","status":"unassigned"},
+    {"path":"assets/monsters/rendered/640/plague_moth_shaman.png","status":"unassigned"}
   ]
 }
