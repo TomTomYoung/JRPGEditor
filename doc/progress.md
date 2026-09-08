@@ -1,24 +1,24 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-09-06 (JST)
+最終更新: 2026-09-08 (JST)
 対象ブランチ: `master`
 
 ## 0. 引継ぎ入口
 
-最初に `doc/HANDOFF.md` を読む。
+最初に `doc/HANDOFF.md` を読みます。
 
-現在は3トラック並行:
+現在のcode track:
 
 - Track A: unified editor
 - Track B: monster asset pipeline
 - Track C: tileset / map chip / atlas editor
 
-直前作業は **Track Bの高精細rendered 640生成**。
+加えて、monster素材が完成したため **content-production素材制作フェーズ** を開始できます。
 
-rendered 640専用正本:
+素材制作正本:
 
 ```text
-doc/monster-rendered-640.md
+doc/asset-production-plan.md
 ```
 
 ---
@@ -58,10 +58,12 @@ visual map/cell JSON v2 non-destructive round-trip   ← 次
 
 次:
 
-1. P0 gameplay unified import apply（完了）
-2. P1 visual unified import apply（完了）
-3. **P2 visual map/cell JSON v2 non-destructive round-trip（次）**
-4. P3 unified import/export UX整理・入口統合
+1. visual map/cell JSON v2 non-destructive round-trip
+2. editor visual DTOのpure serialize/parse/validate
+3. map/cell v2 save/load UI
+4. legacy v1 backward compatibility
+5. CELL layer metadata/current-layer round-trip
+6. unified import/export UX整理
 
 ---
 
@@ -78,16 +80,35 @@ r002+                 0
 large/640            40 / 40
 ```
 
-`eclipse_titan` もユーザー明示判断で採用済み。以前のholdはreview履歴として保存。
+### 2.2 high-detail rendered状態
+
+```text
+rendered high-detail  40 / 40  完了
+remaining              0
+```
 
 正本:
 
 ```text
-assets/monsters/manifest.json
-assets/monsters/approvals/approval-2026-09-04.json
+assets/monsters/rendered/manifest.json
+doc/monster-rendered-640.md
 ```
 
-### 2.2 asset層
+最終manifest:
+
+```text
+count = 40
+```
+
+最終manifest更新commit:
+
+```text
+55e775af4a2255c6dac0c7b9dc2c7b6d31b23eef
+```
+
+Node tests workflow run #139 (`34226508045`) success。
+
+asset層:
 
 ```text
 generated/<batch>/<id>.png
@@ -100,109 +121,24 @@ revisions/rNNN/<id>.png
   = immutable accepted snapshot
 
 large/640/<id>.png
-  = current approved pixel-artから決定的に生成する640×640派生素材
+  = approved pixel-artからの決定的640派生
 
 rendered/640/<id>.png
-  = approved spriteをidentity referenceに、最初から高精細で描き起こした別系統
+  = approved spriteをidentity referenceに最初から高精細生成した別系統
 ```
 
-**`large/640` と `rendered/640` は別物。互いに上書きしない。**
+`large/640` と `rendered/640` は別物です。
 
-### 2.3 rendered 640 高精細生成版
-
-正本:
-
-```text
-assets/monsters/rendered/manifest.json
-doc/monster-rendered-640.md
-```
-
-現在:
-
-```text
-rendered 19 / 40
-remaining 21
-```
-
-登録済み19体:
-
-```text
-moss_blob
-ember_moth
-thorn_pod
-cave_gnawer
-rust_squire
-bone_crow
-mud_lizard
-crystal_imp
-lantern_slug
-storm_gnat
-root_jackal
-quarry_beetle
-ash_monk
-grave_mushroom
-mire_crab
-grave_hound
-iron_toad
-mask_raider
-thorn_wyrm
-```
-
-**次の生成バッチ:**
-
-```text
-1. reed_serpent
-2. brass_wisp
-3. dusk_bandit
-4. horned_mole
-5. glass_bat
-```
-
-この5体完了後は `24 / 40`。
-
-その次:
-
-```text
-root_witch
-kiln_golem
-frost_spore
-gale_harpy
-crypt_warden
-```
-
-残り全21体と順序は `doc/monster-rendered-640.md` を参照。
-
-生成ルール:
-
-- `assets/monsters/approved/<id>.png` をidentity referenceとする
-- 1体 = 1独立画像
-- 1:1正方形
-- 高精細に最初から描き起こす
-- 比較表 / sprite sheet / 複数体コラージュは禁止
-- 画像内へmonster名・ファイル名・カードUIを書かない
-- generated image追加はapproved revision昇格ではない
-
-GitHub運用:
-
-1. ユーザーが `assets/monsters/rendered/640/` へPNGを追加
-2. 一時名 `ChatGPT Image ...png` でも可
-3. 最新commitの追加画像だけ確認
-4. 生成順とmonster IDを照合
-5. blobを保持して `<id>.png` へrename
-6. 元の一時pathを削除
-7. `assets/monsters/rendered/manifest.json` のentry/countを更新
-8. CI確認
-
-roster未割当のextras:
+roster未割当extras:
 
 ```text
 ember_imp_variant.png
 plague_moth_shaman.png
 ```
 
-勝手に既存IDへ割り当てない。
+勝手にproduction IDへ割り当てません。
 
-### 2.4 revision基盤
+### 2.3 revision基盤
 
 ```text
 src/monster-revision.mjs
@@ -210,57 +146,23 @@ scripts/monster-revision.mjs
 doc/monster-revision-workflow.md
 ```
 
-全個体差分:
+ユーザーが新版を明示採用した個体だけr002+へ進めます。
 
-```bash
-node scripts/monster-revision.mjs status
-node scripts/monster-revision.mjs status --changed-only
+rendered差し替えとpixel-art revision昇格は別処理です。
+
+### 2.4 editor source UX
+
+現在のMonsters browser source:
+
+```text
+approved
+working/generated
+large640
 ```
 
-1体plan:
+`rendered640` はまだsource selectorへ統合していません。
 
-```bash
-node scripts/monster-revision.mjs plan <id>
-```
-
-ユーザー採用後だけ:
-
-```bash
-node scripts/monster-revision.mjs approve <id> --user-approved --note "..."
-```
-
-安全条件:
-
-- SHA-256でworking/current比較
-- current approved == current revision archiveを要求
-- unchanged assetはrevisionを進めない
-- `--user-approved` 必須
-- next revision上書き拒否
-- revisionは1段だけ進める
-- old revision保持
-- approved更新後はlarge/640を再ビルドする
-
-### 2.5 editor source/revision/diff UX
-
-`editor.html` Monsters browser:
-
-- `現在採用版` / `作業版 generated` / `640版` の3ソース切替
-- approvedは `approved_path`
-- workingは `path`
-- 640版は `assets/monsters/large/640/<id>.png`
-- `current/approved · rNNN` 表示
-- `working/generated` 表示
-- `large/640 · from approved rNNN` 表示
-- workspace metadataに revision/source provenance保持
-- approved済み個体もReview queueでworkingを再レビュー可能
-- manifest読込後にworking/approved PNGをバイト比較
-- `working≠approved` / `working=approved` 表示
-- changed-only filter
-- Review queueの `次の変更あり`
-- review decisionをworking画像fingerprintへ紐付け
-- stale判定履歴保持
-
-**rendered640はまだeditor sourceへ統合しない。まず40/40 asset完成を優先。**
+monster asset自体は40/40完成しているため、rendered selector統合は必要になった時点で別実装します。
 
 ---
 
@@ -279,12 +181,10 @@ Track C runtime基準:
 0f959dc57a8054a36a87af0c42dd3d875ab15005
 ```
 
-PR #38はTrack Cコードを変更していないため、hardening gapは継続。
-
 未完 / hardening対象:
 
+- stable ID allocator永続化 / deleted ID非再利用
 - blank tile add
-- deleted ID非再利用の永続保証
 - usage/reference state unknown時のdelete拒否
 - 複数map横断のreference safety境界
 - atlas drag move
@@ -292,11 +192,76 @@ PR #38はTrack Cコードを変更していないため、hardening gapは継続
 - slicer高度optionの一部
 - browser smoke/E2E
 
-次は **post-PR37 spec-gap hardening**。C0〜C7を再実装しない。
+次は **post-PR37 spec-gap hardening**。C0〜C7を再実装しません。
 
 ---
 
-## 4. tests / CI
+## 4. 素材制作フェーズ — 新しい直近content task
+
+monster 40体が完成したため、次のvisual bottleneckはmap chipです。
+
+正本:
+
+```text
+doc/asset-production-plan.md
+```
+
+現在 `assets/` はmonster中心で、map / character / object / UI素材はほぼ未着手です。
+
+次に作る順:
+
+```text
+1. overworld minimal tileset
+2. overworld shoreline autotile + water animation
+3. town minimal tileset
+4. interior minimal tileset
+5. castle minimal tileset
+6. dungeon minimal tileset
+7. hero 4方向×2歩行frame
+8. NPC minimum 4 archetype
+9. chest / sign / door / stairs / shop / inn / healer object
+10. terrain/floor/wall variation
+11. UI minimum set
+12. battle backgrounds / effects
+```
+
+### 4.1 最優先map chip
+
+Overworld P0:
+
+```text
+grass
+forest
+desert
+mountain
+water
+swamp
+bridge_horizontal
+bridge_vertical
+town_entrance
+castle_entrance
+cave_entrance
+barrier
+```
+
+Track C manifest仕様例に合わせ、最初のlogical tile sizeは `16×16` を基準にします。
+
+water shorelineはbitmask-4 16 pattern、waterは3〜4frame animationを優先します。
+
+### 4.2 その次のtileset
+
+```text
+town
+castle
+dungeon
+interior
+```
+
+P0完了条件は、overworld / town / castle / dungeon / interiorの5種をplaceholderなしで最低1 mapずつ作れることです。
+
+---
+
+## 5. tests / CI
 
 恒久workflow:
 
@@ -317,77 +282,43 @@ git diff --check
 ```text
 run #111 33963398550 success  PR #38 merge後 / 116 tests pass
 run #126 34026542614 success  rendered画像リネーム後
-run #129 34032218833 success  rendered 19/40 manifest更新後
-```
-
-rendered 19/40 + manifest更新時の基準commit:
-
-```text
-e914c57a3afa11cb4d371b2a0907e6c838b9294f
+run #129 34032218833 success  rendered 19/40時点
+run #139 34226508045 success  rendered 40/40 manifest完成
 ```
 
 ---
 
-## 5. 次作業
+## 6. 次作業
 
-### Track Bを今そのまま続ける場合 — 現在の直近作業
+### 素材を作る場合 — 現在の推奨
 
-**最優先は高精細rendered 640を40/40へ進めること。**
+**overworldの16×16 map chip setを最初に作ります。**
 
-次の5体:
-
-```text
-reed_serpent
-brass_wisp
-dusk_bandit
-horned_mole
-glass_bat
-```
-
-作業サイクル:
+詳細:
 
 ```text
-approved sprite確認
-  ↓
-1体ずつ独立した高精細画像を生成
-  ↓
-ユーザーが rendered/640 へPNG upload
-  ↓
-正式IDへrename
-  ↓
-rendered manifest更新
-  ↓
-CI確認
-  ↓
-次バッチ
+doc/asset-production-plan.md
 ```
 
-40/40完了までは、このループを優先する。
-
-詳細: `doc/monster-rendered-640.md`
+素材は1 chip = 1 source PNGを基本にし、Track Cでmanifest / atlasへpackします。
 
 ### Track Aへ切り替える場合
 
-1. **visual map/cell JSON v2 non-destructive round-trip**
-2. editor visual DTOのpure serialize/parse/validate
-3. map/cell v2 save/load UI
-4. legacy v1 backward compatibility
-5. CELL layer metadata/current-layer round-trip
-6. TOOL / Undo / selectionは非永続
-7. semantic round-trip / regression tests
+visual map/cell JSON v2 non-destructive round-tripを進めます。
 
-### Track Cへ切り替える場合
+### Track C codeへ切り替える場合
 
-1. **post-PR37 spec-gap hardening**
-2. stable ID allocator永続化 / deleted ID非再利用
-3. blank add
-4. unknown-reference delete拒否
-5. atlas drag / resize / row-column append
-6. lifecycle / round-trip tests
-7. browser smoke/E2E
+post-PR37 spec-gap hardeningを進めます。
+
+### Track Bへ戻る場合
+
+monster新版の明示差し替えが発生した個体だけrevision workflowを使います。
 
 切替:
 
-- `monster` / `640` / `rendered` / `revision` / `review` → Track B
-- `tileset` / `atlas` / `map chip` → Track C
-- `unified` / `import` / `visual map/cell` → Track A
+```text
+map chip / tileset素材制作 → doc/asset-production-plan.md
+tileset editor code         → Track C
+unified / import            → Track A
+monster revision            → Track B
+```
