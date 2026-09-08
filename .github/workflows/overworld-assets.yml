@@ -1,0 +1,91 @@
+name: Produce overworld candidate
+
+on:
+  push:
+    branches: [content/overworld-20260908]
+    paths:
+      - scripts/overworld-art.mjs
+      - scripts/overworld-png.mjs
+      - scripts/build-overworld.mjs
+      - scripts/verify-overworld.mjs
+      - test/overworld-assets.test.mjs
+      - .github/workflows/overworld-assets.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: overworld-candidate
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/content/overworld-20260908'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Produce with hash-verified AIPaint core
+        run: node scripts/build-overworld.mjs
+      - name: Replay every source and project using the same core
+        run: node scripts/verify-overworld.mjs --replay
+      - name: Existing and new tests
+        run: |
+          node test/p0-static-check.mjs
+          node --test test/*.test.mjs
+          git diff --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overworld-r001
+          path: assets/tilesets/overworld/
+          if-no-files-found: error
+          retention-days: 7
+
+  store:
+    needs: render
+    if: github.ref == 'refs/heads/content/overworld-20260908'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: overworld-r001
+          path: incoming-overworld
+      - name: Revalidate without executing artifact code
+        run: node scripts/verify-overworld.mjs incoming-overworld
+      - name: Store only this candidate directory; reject branch races
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+          BRANCH: content/overworld-20260908
+        run: |
+          set -eu
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          ACTUAL=$(git -c "http.extraheader=$AUTH" ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          test "$ACTUAL" = "$EXPECTED_SHA" || { echo 'Branch advanced; refuse overwrite'; exit 1; }
+          mkdir -p assets/tilesets/overworld
+          cp -R incoming-overworld/. assets/tilesets/overworld/
+          git add -- assets/tilesets/overworld
+          git diff --cached --check
+          if git diff --cached --quiet; then echo 'Identical candidate is already stored'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'assets: render overworld r001 with pinned AIPaint core'
+          git -c "http.extraheader=$AUTH" push origin "HEAD:refs/heads/$BRANCH"
+          echo "Stored candidate commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
