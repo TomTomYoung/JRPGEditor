@@ -1,6 +1,6 @@
 # Monster rendered 640 — 高精細生成版
 
-最終更新: 2026-09-06 (JST)
+最終更新: 2026-09-08 (JST)
 対象: `master`
 
 この文書は、monsterの **最初から高精細で生成する640版** の進捗と次作業の正本です。
@@ -46,10 +46,10 @@ production roster:
 rendered登録済み:
 
 ```text
-19 / 40
+31 / 40
 ```
 
-登録済み19体:
+登録済み31体:
 
 ```text
 moss_blob
@@ -66,32 +66,29 @@ root_jackal
 quarry_beetle
 ash_monk
 grave_mushroom
-mire_crab
-grave_hound
-iron_toad
-mask_raider
-thorn_wyrm
-```
-
-未完21体:
-
-```text
-reed_serpent
 brass_wisp
-
 dusk_bandit
 horned_mole
+mire_crab
 glass_bat
 root_witch
+grave_hound
 kiln_golem
 frost_spore
-
+iron_toad
 gale_harpy
+mask_raider
 crypt_warden
 salt_drake
 mirror_ooze
 ember_knight
+thorn_wyrm
+```
 
+未完9体:
+
+```text
+reed_serpent
 moon_horn_beast
 storm_idol
 void_mantis
@@ -104,29 +101,28 @@ eclipse_titan
 
 ## 3. 次にやること
 
-次の生成バッチはこの5体です。
+最優先は `reed_serpent` です。
+
+`reed_serpent` は高精細画像自体は会話内で生成済みですが、現時点のGitHub `assets/monsters/rendered/640/` には正式登録されていません。画像をGitHubへ置いたら `reed_serpent.png` へrenameし、manifestを `32 / 40` に更新します。
+
+その後はbatch-005をroster順に進めます。
 
 ```text
-1. reed_serpent
-2. brass_wisp
-3. dusk_bandit
-4. horned_mole
-5. glass_bat
+1. moon_horn_beast
+2. storm_idol
+3. void_mantis
+4. grave_oracle
+5. lava_boar
+6. crystal_wing
+7. marsh_colossus
+8. eclipse_titan
 ```
 
-この5体を完了したら rendered は `24 / 40` になります。
-
-その次:
+最終目標:
 
 ```text
-root_witch
-kiln_golem
-frost_spore
-gale_harpy
-crypt_warden
+rendered 40 / 40
 ```
-
-以後もroster順を基本に未生成だけを進めます。
 
 ## 4. 生成ルール
 
@@ -151,7 +147,7 @@ assets/monsters/approved/<id>.png
 - 1体 = 1画像ファイル
 - 1:1の正方形画像
 - 単体monsterを主役にする
-- 背景はmonsterを判別しやすいdark fantasy / dungeon系を基本とする
+- 背景はmonsterを判別しやすいlight neutral / clean concept art系を基本とする
 
 禁止:
 
@@ -172,17 +168,7 @@ assets/monsters/approved/<id>.png
 
 です。
 
-たとえば5体なら5ファイルを作ります。
-
-```text
-reed_serpent.png
-brass_wisp.png
-dusk_bandit.png
-horned_mole.png
-glass_bat.png
-```
-
-1枚の画像へ5体を並べてはいけません。
+1枚の画像へ複数体を並べてはいけません。
 
 生成器が前monsterの参照に固着した場合は、誤生成を続けず中断します。別monsterへ切り替わったことを確認できない状態で連続生成しません。
 
@@ -210,6 +196,23 @@ assets/monsters/rendered/640/
 
 ```text
 assets/monsters/rendered/640/<monster_id>.png
+```
+
+2026-09-08には一括追加された12枚を以下へrename済み:
+
+```text
+brass_wisp.png
+dusk_bandit.png
+horned_mole.png
+glass_bat.png
+root_witch.png
+kiln_golem.png
+frost_spore.png
+gale_harpy.png
+crypt_warden.png
+salt_drake.png
+mirror_ooze.png
+ember_knight.png
 ```
 
 ## 7. manifest entry
