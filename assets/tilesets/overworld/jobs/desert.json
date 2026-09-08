@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "paint-job/1",
+  "jobId": "ow-desert-r001",
+  "idempotencyKey": "ow-desert-r001",
+  "rendererProfile": "pixel-v0.1",
+  "source": {
+    "kind": "blank",
+    "documentId": "ow-desert",
+    "width": 16,
+    "height": 16,
+    "mode": "pixel",
+    "background": "transparent",
+    "colorSpace": "srgb"
+  },
+  "batches": [
+    {
+      "batchId": "draw-r001",
+      "expectedRevision": 0,
+      "commands": [
+        {
+          "type": "layer.add",
+          "id": "ground",
+          "name": "ground"
+        },
+        {
+          "type": "shape.rect",
+          "layerId": "ground",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "fill": "#C4A36AFF"
+        },
+        {
+          "type": "layer.add",
+          "id": "dunes",
+          "name": "dunes"
+        },
+        {
+          "type": "pixel.setMany",
+          "layerId": "dunes",
+          "pixels": [
+            {
+              "x": 2,
+              "y": 5,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 3,
+              "y": 5,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 5,
+              "y": 5,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 1,
+              "y": 6,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 2,
+              "y": 6,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 3,
+              "y": 6,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 6,
+              "y": 4,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 8,
+              "y": 11,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 7,
+              "y": 12,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 8,
+              "y": 12,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 9,
+              "y": 12,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 12,
+              "y": 10,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 12,
+              "y": 13,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "color": "#E0C489FF"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "assetId": "desert",
+    "revisionId": "r001",
+    "publishMode": "pull_request",
+    "reviewStatus": "candidate"
+  },
+  "checks": {
+    "width": 16,
+    "height": 16,
+    "requireTransparency": false,
+    "maxOpaqueColors": 20
+  }
+}

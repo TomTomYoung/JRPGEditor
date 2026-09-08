@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "paint-job/1",
+  "jobId": "ow-swamp-r001",
+  "idempotencyKey": "ow-swamp-r001",
+  "rendererProfile": "pixel-v0.1",
+  "source": {
+    "kind": "blank",
+    "documentId": "ow-swamp",
+    "width": 16,
+    "height": 16,
+    "mode": "pixel",
+    "background": "transparent",
+    "colorSpace": "srgb"
+  },
+  "batches": [
+    {
+      "batchId": "draw-r001",
+      "expectedRevision": 0,
+      "commands": [
+        {
+          "type": "layer.add",
+          "id": "ground",
+          "name": "ground"
+        },
+        {
+          "type": "shape.rect",
+          "layerId": "ground",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "fill": "#4B5C4BFF"
+        },
+        {
+          "type": "layer.add",
+          "id": "pools",
+          "name": "pools"
+        },
+        {
+          "type": "pixel.setMany",
+          "layerId": "pools",
+          "pixels": [
+            {
+              "x": 3,
+              "y": 2,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 2,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 7,
+              "y": 2,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 3,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 7,
+              "y": 3,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 8,
+              "y": 3,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 3,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 12,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 13,
+              "y": 4,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 11,
+              "y": 5,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 12,
+              "y": 5,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 13,
+              "y": 5,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 14,
+              "y": 5,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 7,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 8,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 9,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 10,
+              "y": 7,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 8,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 8,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 9,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 10,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 7,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 8,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 9,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 10,
+              "y": 9,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 2,
+              "y": 11,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 3,
+              "y": 11,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 11,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 11,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 1,
+              "y": 12,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 2,
+              "y": 12,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 3,
+              "y": 12,
+              "color": "#28527AFF"
+            },
+            {
+              "x": 4,
+              "y": 12,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 12,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 6,
+              "y": 12,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 2,
+              "y": 13,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 3,
+              "y": 13,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 4,
+              "y": 13,
+              "color": "#3C5555FF"
+            },
+            {
+              "x": 5,
+              "y": 13,
+              "color": "#3C5555FF"
+            }
+          ]
+        },
+        {
+          "type": "layer.add",
+          "id": "reeds",
+          "name": "reeds"
+        },
+        {
+          "type": "pixel.setMany",
+          "layerId": "reeds",
+          "pixels": [
+            {
+              "x": 3,
+              "y": 5,
+              "color": "#697951FF"
+            },
+            {
+              "x": 3,
+              "y": 4,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 5,
+              "y": 4,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 12,
+              "y": 10,
+              "color": "#697951FF"
+            },
+            {
+              "x": 12,
+              "y": 9,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 14,
+              "y": 9,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 13,
+              "y": 10,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 8,
+              "y": 13,
+              "color": "#697951FF"
+            },
+            {
+              "x": 8,
+              "y": 12,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 10,
+              "y": 12,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 9,
+              "y": 13,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "color": "#697951FF"
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "color": "#697951FF"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "assetId": "swamp",
+    "revisionId": "r001",
+    "publishMode": "pull_request",
+    "reviewStatus": "candidate"
+  },
+  "checks": {
+    "width": 16,
+    "height": 16,
+    "requireTransparency": false,
+    "maxOpaqueColors": 20
+  }
+}
