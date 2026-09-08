@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "paint-job/1",
+  "jobId": "ow-desert_variant_02-r001",
+  "idempotencyKey": "ow-desert_variant_02-r001",
+  "rendererProfile": "pixel-v0.1",
+  "source": {
+    "kind": "blank",
+    "documentId": "ow-desert_variant_02",
+    "width": 16,
+    "height": 16,
+    "mode": "pixel",
+    "background": "transparent",
+    "colorSpace": "srgb"
+  },
+  "batches": [
+    {
+      "batchId": "draw-r001",
+      "expectedRevision": 0,
+      "commands": [
+        {
+          "type": "layer.add",
+          "id": "ground",
+          "name": "ground"
+        },
+        {
+          "type": "shape.rect",
+          "layerId": "ground",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "fill": "#C4A36AFF"
+        },
+        {
+          "type": "layer.add",
+          "id": "dunes",
+          "name": "dunes"
+        },
+        {
+          "type": "pixel.setMany",
+          "layerId": "dunes",
+          "pixels": [
+            {
+              "x": 1,
+              "y": 3,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 4,
+              "y": 3,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 1,
+              "y": 4,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 9,
+              "y": 9,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 10,
+              "y": 9,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 11,
+              "y": 9,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 12,
+              "y": 9,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 8,
+              "y": 10,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 13,
+              "y": 8,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 3,
+              "y": 12,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 4,
+              "y": 12,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 5,
+              "y": 12,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 6,
+              "y": 12,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 2,
+              "y": 13,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 3,
+              "y": 13,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 4,
+              "y": 13,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 7,
+              "y": 11,
+              "color": "#E0C489FF"
+            },
+            {
+              "x": 12,
+              "y": 13,
+              "color": "#A78A5BFF"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "color": "#E0C489FF"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "assetId": "desert_variant_02",
+    "revisionId": "r001",
+    "publishMode": "pull_request",
+    "reviewStatus": "candidate"
+  },
+  "checks": {
+    "width": 16,
+    "height": 16,
+    "requireTransparency": false,
+    "maxOpaqueColors": 20
+  }
+}

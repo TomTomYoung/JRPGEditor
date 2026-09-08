@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "paint-job/1",
+  "jobId": "ow-grass_variant_02-r001",
+  "idempotencyKey": "ow-grass_variant_02-r001",
+  "rendererProfile": "pixel-v0.1",
+  "source": {
+    "kind": "blank",
+    "documentId": "ow-grass_variant_02",
+    "width": 16,
+    "height": 16,
+    "mode": "pixel",
+    "background": "transparent",
+    "colorSpace": "srgb"
+  },
+  "batches": [
+    {
+      "batchId": "draw-r001",
+      "expectedRevision": 0,
+      "commands": [
+        {
+          "type": "layer.add",
+          "id": "ground",
+          "name": "ground"
+        },
+        {
+          "type": "shape.rect",
+          "layerId": "ground",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "fill": "#587C43FF"
+        },
+        {
+          "type": "layer.add",
+          "id": "grass-marks",
+          "name": "grass-marks"
+        },
+        {
+          "type": "pixel.setMany",
+          "layerId": "grass-marks",
+          "pixels": [
+            {
+              "x": 11,
+              "y": 5,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 12,
+              "y": 6,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 13,
+              "y": 5,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 5,
+              "y": 11,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 6,
+              "y": 12,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 7,
+              "y": 11,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 4,
+              "y": 3,
+              "color": "#4D703BFF"
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "color": "#71944FFF"
+            },
+            {
+              "x": 9,
+              "y": 8,
+              "color": "#8BA563FF"
+            },
+            {
+              "x": 9,
+              "y": 9,
+              "color": "#71944FFF"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output": {
+    "assetId": "grass_variant_02",
+    "revisionId": "r001",
+    "publishMode": "pull_request",
+    "reviewStatus": "candidate"
+  },
+  "checks": {
+    "width": 16,
+    "height": 16,
+    "requireTransparency": false,
+    "maxOpaqueColors": 20
+  }
+}

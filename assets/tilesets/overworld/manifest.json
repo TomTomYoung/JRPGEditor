@@ -1,0 +1,2467 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld",
+  "name": "Overworld / Moss & Stone r001",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 96,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass",
+      "tags": [
+        "overworld",
+        "grass"
+      ],
+      "group": "terrain",
+      "note": "草原",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/grass.png",
+        "project": "projects/grass.paint.json",
+        "job": "jobs/grass.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "grass"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "forest",
+      "tags": [
+        "overworld",
+        "forest"
+      ],
+      "group": "terrain",
+      "note": "針葉樹の森",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/forest.png",
+        "project": "projects/forest.paint.json",
+        "job": "jobs/forest.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "forest"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "desert",
+      "tags": [
+        "overworld",
+        "desert"
+      ],
+      "group": "terrain",
+      "note": "砂漠",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/desert.png",
+        "project": "projects/desert.paint.json",
+        "job": "jobs/desert.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "desert"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "mountain",
+      "tags": [
+        "overworld",
+        "mountain"
+      ],
+      "group": "terrain",
+      "note": "岩山",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/mountain.png",
+        "project": "projects/mountain.paint.json",
+        "job": "jobs/mountain.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "mountain"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "water",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "terrain",
+      "note": "水面 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/water.png",
+        "project": "projects/water.paint.json",
+        "job": "jobs/water.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "swamp",
+      "tags": [
+        "overworld",
+        "swamp"
+      ],
+      "group": "terrain",
+      "note": "沼 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/swamp.png",
+        "project": "projects/swamp.paint.json",
+        "job": "jobs/swamp.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "swamp"
+      },
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "bridge_horizontal",
+      "tags": [
+        "overworld",
+        "bridge"
+      ],
+      "group": "structure",
+      "note": "横橋",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/bridge_horizontal.png",
+        "project": "projects/bridge_horizontal.paint.json",
+        "job": "jobs/bridge_horizontal.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "bridge"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "bridge_vertical",
+      "tags": [
+        "overworld",
+        "bridge"
+      ],
+      "group": "structure",
+      "note": "縦橋",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/bridge_vertical.png",
+        "project": "projects/bridge_vertical.paint.json",
+        "job": "jobs/bridge_vertical.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "bridge"
+      },
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "town_entrance",
+      "tags": [
+        "overworld",
+        "town"
+      ],
+      "group": "landmark",
+      "note": "町の入口",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/town_entrance.png",
+        "project": "projects/town_entrance.paint.json",
+        "job": "jobs/town_entrance.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "town"
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "castle_entrance",
+      "tags": [
+        "overworld",
+        "castle"
+      ],
+      "group": "landmark",
+      "note": "城の入口",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/castle_entrance.png",
+        "project": "projects/castle_entrance.paint.json",
+        "job": "jobs/castle_entrance.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "castle"
+      },
+      "rect": {
+        "x": 144,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "cave_entrance",
+      "tags": [
+        "overworld",
+        "cave"
+      ],
+      "group": "landmark",
+      "note": "洞窟の入口",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/cave_entrance.png",
+        "project": "projects/cave_entrance.paint.json",
+        "job": "jobs/cave_entrance.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "cave"
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "barrier",
+      "tags": [
+        "overworld",
+        "barrier"
+      ],
+      "group": "terrain",
+      "note": "結界",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/barrier.png",
+        "project": "projects/barrier.paint.json",
+        "job": "jobs/barrier.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "barrier"
+      },
+      "rect": {
+        "x": 176,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "grass_variant_01",
+      "tags": [
+        "overworld",
+        "grass"
+      ],
+      "group": "terrain",
+      "note": "草原 差分1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/grass_variant_01.png",
+        "project": "projects/grass_variant_01.paint.json",
+        "job": "jobs/grass_variant_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "grass"
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "grass_variant_02",
+      "tags": [
+        "overworld",
+        "grass"
+      ],
+      "group": "terrain",
+      "note": "草原 差分2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/grass_variant_02.png",
+        "project": "projects/grass_variant_02.paint.json",
+        "job": "jobs/grass_variant_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "grass"
+      },
+      "rect": {
+        "x": 208,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "forest_variant_01",
+      "tags": [
+        "overworld",
+        "forest"
+      ],
+      "group": "terrain",
+      "note": "明るい森",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/forest_variant_01.png",
+        "project": "projects/forest_variant_01.paint.json",
+        "job": "jobs/forest_variant_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "forest"
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "forest_variant_02",
+      "tags": [
+        "overworld",
+        "forest"
+      ],
+      "group": "terrain",
+      "note": "広葉樹の森",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/forest_variant_02.png",
+        "project": "projects/forest_variant_02.paint.json",
+        "job": "jobs/forest_variant_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "forest"
+      },
+      "rect": {
+        "x": 240,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 16,
+      "name": "desert_variant_01",
+      "tags": [
+        "overworld",
+        "desert"
+      ],
+      "group": "terrain",
+      "note": "砂漠 差分1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/desert_variant_01.png",
+        "project": "projects/desert_variant_01.paint.json",
+        "job": "jobs/desert_variant_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "desert"
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 17,
+      "name": "desert_variant_02",
+      "tags": [
+        "overworld",
+        "desert"
+      ],
+      "group": "terrain",
+      "note": "砂漠 差分2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/desert_variant_02.png",
+        "project": "projects/desert_variant_02.paint.json",
+        "job": "jobs/desert_variant_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "desert"
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 18,
+      "name": "mountain_variant_01",
+      "tags": [
+        "overworld",
+        "mountain"
+      ],
+      "group": "terrain",
+      "note": "山 差分1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/mountain_variant_01.png",
+        "project": "projects/mountain_variant_01.paint.json",
+        "job": "jobs/mountain_variant_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "mountain"
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 19,
+      "name": "mountain_variant_02",
+      "tags": [
+        "overworld",
+        "mountain"
+      ],
+      "group": "terrain",
+      "note": "山 差分2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/mountain_variant_02.png",
+        "project": "projects/mountain_variant_02.paint.json",
+        "job": "jobs/mountain_variant_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "mountain"
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 20,
+      "name": "mountain_variant_03",
+      "tags": [
+        "overworld",
+        "mountain"
+      ],
+      "group": "terrain",
+      "note": "山 差分3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/mountain_variant_03.png",
+        "project": "projects/mountain_variant_03.paint.json",
+        "job": "jobs/mountain_variant_03.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "mountain"
+      },
+      "rect": {
+        "x": 64,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 21,
+      "name": "water_frame_01",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "animation",
+      "note": "水面 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/water_frame_01.png",
+        "project": "projects/water_frame_01.paint.json",
+        "job": "jobs/water_frame_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 80,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 22,
+      "name": "water_frame_02",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "animation",
+      "note": "水面 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/water_frame_02.png",
+        "project": "projects/water_frame_02.paint.json",
+        "job": "jobs/water_frame_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 96,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 23,
+      "name": "water_frame_03",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "animation",
+      "note": "水面 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/water_frame_03.png",
+        "project": "projects/water_frame_03.paint.json",
+        "job": "jobs/water_frame_03.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 112,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 24,
+      "name": "swamp_frame_01",
+      "tags": [
+        "overworld",
+        "swamp"
+      ],
+      "group": "animation",
+      "note": "沼 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/swamp_frame_01.png",
+        "project": "projects/swamp_frame_01.paint.json",
+        "job": "jobs/swamp_frame_01.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "swamp"
+      },
+      "rect": {
+        "x": 128,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 25,
+      "name": "swamp_frame_02",
+      "tags": [
+        "overworld",
+        "swamp"
+      ],
+      "group": "animation",
+      "note": "沼 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/swamp_frame_02.png",
+        "project": "projects/swamp_frame_02.paint.json",
+        "job": "jobs/swamp_frame_02.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "swamp"
+      },
+      "rect": {
+        "x": 144,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 100,
+      "name": "shore_00_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 0 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_00_f0.png",
+        "project": "projects/shore_00_f0.paint.json",
+        "job": "jobs/shore_00_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 160,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 101,
+      "name": "shore_00_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 0 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_00_f1.png",
+        "project": "projects/shore_00_f1.paint.json",
+        "job": "jobs/shore_00_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 176,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 102,
+      "name": "shore_00_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 0 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_00_f2.png",
+        "project": "projects/shore_00_f2.paint.json",
+        "job": "jobs/shore_00_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 192,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 103,
+      "name": "shore_00_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 0 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_00_f3.png",
+        "project": "projects/shore_00_f3.paint.json",
+        "job": "jobs/shore_00_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 208,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 104,
+      "name": "shore_01_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 1 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_01_f0.png",
+        "project": "projects/shore_01_f0.paint.json",
+        "job": "jobs/shore_01_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 224,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 105,
+      "name": "shore_01_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 1 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_01_f1.png",
+        "project": "projects/shore_01_f1.paint.json",
+        "job": "jobs/shore_01_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 240,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 106,
+      "name": "shore_01_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 1 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_01_f2.png",
+        "project": "projects/shore_01_f2.paint.json",
+        "job": "jobs/shore_01_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 107,
+      "name": "shore_01_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 1 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_01_f3.png",
+        "project": "projects/shore_01_f3.paint.json",
+        "job": "jobs/shore_01_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 108,
+      "name": "shore_02_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 2 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_02_f0.png",
+        "project": "projects/shore_02_f0.paint.json",
+        "job": "jobs/shore_02_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 109,
+      "name": "shore_02_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 2 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_02_f1.png",
+        "project": "projects/shore_02_f1.paint.json",
+        "job": "jobs/shore_02_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 110,
+      "name": "shore_02_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 2 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_02_f2.png",
+        "project": "projects/shore_02_f2.paint.json",
+        "job": "jobs/shore_02_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 111,
+      "name": "shore_02_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 2 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_02_f3.png",
+        "project": "projects/shore_02_f3.paint.json",
+        "job": "jobs/shore_02_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 80,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 112,
+      "name": "shore_03_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 3 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_03_f0.png",
+        "project": "projects/shore_03_f0.paint.json",
+        "job": "jobs/shore_03_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 113,
+      "name": "shore_03_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 3 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_03_f1.png",
+        "project": "projects/shore_03_f1.paint.json",
+        "job": "jobs/shore_03_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 112,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 114,
+      "name": "shore_03_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 3 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_03_f2.png",
+        "project": "projects/shore_03_f2.paint.json",
+        "job": "jobs/shore_03_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 115,
+      "name": "shore_03_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 3 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_03_f3.png",
+        "project": "projects/shore_03_f3.paint.json",
+        "job": "jobs/shore_03_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 144,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 116,
+      "name": "shore_04_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 4 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_04_f0.png",
+        "project": "projects/shore_04_f0.paint.json",
+        "job": "jobs/shore_04_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 117,
+      "name": "shore_04_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 4 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_04_f1.png",
+        "project": "projects/shore_04_f1.paint.json",
+        "job": "jobs/shore_04_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 176,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 118,
+      "name": "shore_04_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 4 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_04_f2.png",
+        "project": "projects/shore_04_f2.paint.json",
+        "job": "jobs/shore_04_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 119,
+      "name": "shore_04_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 4 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_04_f3.png",
+        "project": "projects/shore_04_f3.paint.json",
+        "job": "jobs/shore_04_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 208,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 120,
+      "name": "shore_05_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 5 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_05_f0.png",
+        "project": "projects/shore_05_f0.paint.json",
+        "job": "jobs/shore_05_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 121,
+      "name": "shore_05_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 5 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_05_f1.png",
+        "project": "projects/shore_05_f1.paint.json",
+        "job": "jobs/shore_05_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 240,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 122,
+      "name": "shore_05_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 5 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_05_f2.png",
+        "project": "projects/shore_05_f2.paint.json",
+        "job": "jobs/shore_05_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 123,
+      "name": "shore_05_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 5 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_05_f3.png",
+        "project": "projects/shore_05_f3.paint.json",
+        "job": "jobs/shore_05_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 124,
+      "name": "shore_06_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 6 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_06_f0.png",
+        "project": "projects/shore_06_f0.paint.json",
+        "job": "jobs/shore_06_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 125,
+      "name": "shore_06_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 6 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_06_f1.png",
+        "project": "projects/shore_06_f1.paint.json",
+        "job": "jobs/shore_06_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 126,
+      "name": "shore_06_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 6 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_06_f2.png",
+        "project": "projects/shore_06_f2.paint.json",
+        "job": "jobs/shore_06_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 64,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 127,
+      "name": "shore_06_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 6 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_06_f3.png",
+        "project": "projects/shore_06_f3.paint.json",
+        "job": "jobs/shore_06_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 80,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 128,
+      "name": "shore_07_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 7 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_07_f0.png",
+        "project": "projects/shore_07_f0.paint.json",
+        "job": "jobs/shore_07_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 129,
+      "name": "shore_07_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 7 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_07_f1.png",
+        "project": "projects/shore_07_f1.paint.json",
+        "job": "jobs/shore_07_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 112,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 130,
+      "name": "shore_07_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 7 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_07_f2.png",
+        "project": "projects/shore_07_f2.paint.json",
+        "job": "jobs/shore_07_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 128,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 131,
+      "name": "shore_07_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 7 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_07_f3.png",
+        "project": "projects/shore_07_f3.paint.json",
+        "job": "jobs/shore_07_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 144,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 132,
+      "name": "shore_08_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 8 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_08_f0.png",
+        "project": "projects/shore_08_f0.paint.json",
+        "job": "jobs/shore_08_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 160,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 133,
+      "name": "shore_08_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 8 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_08_f1.png",
+        "project": "projects/shore_08_f1.paint.json",
+        "job": "jobs/shore_08_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 176,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 134,
+      "name": "shore_08_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 8 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_08_f2.png",
+        "project": "projects/shore_08_f2.paint.json",
+        "job": "jobs/shore_08_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 192,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 135,
+      "name": "shore_08_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 8 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_08_f3.png",
+        "project": "projects/shore_08_f3.paint.json",
+        "job": "jobs/shore_08_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 208,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 136,
+      "name": "shore_09_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 9 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_09_f0.png",
+        "project": "projects/shore_09_f0.paint.json",
+        "job": "jobs/shore_09_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 224,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 137,
+      "name": "shore_09_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 9 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_09_f1.png",
+        "project": "projects/shore_09_f1.paint.json",
+        "job": "jobs/shore_09_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 240,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 138,
+      "name": "shore_09_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 9 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_09_f2.png",
+        "project": "projects/shore_09_f2.paint.json",
+        "job": "jobs/shore_09_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 139,
+      "name": "shore_09_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 9 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_09_f3.png",
+        "project": "projects/shore_09_f3.paint.json",
+        "job": "jobs/shore_09_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 16,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 140,
+      "name": "shore_10_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 10 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_10_f0.png",
+        "project": "projects/shore_10_f0.paint.json",
+        "job": "jobs/shore_10_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 141,
+      "name": "shore_10_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 10 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_10_f1.png",
+        "project": "projects/shore_10_f1.paint.json",
+        "job": "jobs/shore_10_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 48,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 142,
+      "name": "shore_10_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 10 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_10_f2.png",
+        "project": "projects/shore_10_f2.paint.json",
+        "job": "jobs/shore_10_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 143,
+      "name": "shore_10_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 10 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_10_f3.png",
+        "project": "projects/shore_10_f3.paint.json",
+        "job": "jobs/shore_10_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 80,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 144,
+      "name": "shore_11_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 11 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_11_f0.png",
+        "project": "projects/shore_11_f0.paint.json",
+        "job": "jobs/shore_11_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 145,
+      "name": "shore_11_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 11 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_11_f1.png",
+        "project": "projects/shore_11_f1.paint.json",
+        "job": "jobs/shore_11_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 112,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 146,
+      "name": "shore_11_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 11 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_11_f2.png",
+        "project": "projects/shore_11_f2.paint.json",
+        "job": "jobs/shore_11_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 147,
+      "name": "shore_11_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 11 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_11_f3.png",
+        "project": "projects/shore_11_f3.paint.json",
+        "job": "jobs/shore_11_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 144,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 148,
+      "name": "shore_12_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 12 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_12_f0.png",
+        "project": "projects/shore_12_f0.paint.json",
+        "job": "jobs/shore_12_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 149,
+      "name": "shore_12_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 12 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_12_f1.png",
+        "project": "projects/shore_12_f1.paint.json",
+        "job": "jobs/shore_12_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 176,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 150,
+      "name": "shore_12_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 12 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_12_f2.png",
+        "project": "projects/shore_12_f2.paint.json",
+        "job": "jobs/shore_12_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 151,
+      "name": "shore_12_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 12 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_12_f3.png",
+        "project": "projects/shore_12_f3.paint.json",
+        "job": "jobs/shore_12_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 208,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 152,
+      "name": "shore_13_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 13 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_13_f0.png",
+        "project": "projects/shore_13_f0.paint.json",
+        "job": "jobs/shore_13_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 153,
+      "name": "shore_13_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 13 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_13_f1.png",
+        "project": "projects/shore_13_f1.paint.json",
+        "job": "jobs/shore_13_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 240,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 154,
+      "name": "shore_13_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 13 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_13_f2.png",
+        "project": "projects/shore_13_f2.paint.json",
+        "job": "jobs/shore_13_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 155,
+      "name": "shore_13_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 13 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_13_f3.png",
+        "project": "projects/shore_13_f3.paint.json",
+        "job": "jobs/shore_13_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 16,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 156,
+      "name": "shore_14_f0",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 14 / 0",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_14_f0.png",
+        "project": "projects/shore_14_f0.paint.json",
+        "job": "jobs/shore_14_f0.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 32,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 157,
+      "name": "shore_14_f1",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 14 / 1",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_14_f1.png",
+        "project": "projects/shore_14_f1.paint.json",
+        "job": "jobs/shore_14_f1.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 48,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 158,
+      "name": "shore_14_f2",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 14 / 2",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_14_f2.png",
+        "project": "projects/shore_14_f2.paint.json",
+        "job": "jobs/shore_14_f2.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 64,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 159,
+      "name": "shore_14_f3",
+      "tags": [
+        "overworld",
+        "water"
+      ],
+      "group": "shoreline",
+      "note": "水際 14 / 3",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/shore_14_f3.png",
+        "project": "projects/shore_14_f3.paint.json",
+        "job": "jobs/shore_14_f3.json"
+      },
+      "suggested_gameplay": {
+        "terrain": "water"
+      },
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "water-0",
+      "frames": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-1",
+      "frames": [
+        104,
+        105,
+        106,
+        107
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-2",
+      "frames": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-3",
+      "frames": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-4",
+      "frames": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-5",
+      "frames": [
+        120,
+        121,
+        122,
+        123
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-6",
+      "frames": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-7",
+      "frames": [
+        128,
+        129,
+        130,
+        131
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-8",
+      "frames": [
+        132,
+        133,
+        134,
+        135
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-9",
+      "frames": [
+        136,
+        137,
+        138,
+        139
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-10",
+      "frames": [
+        140,
+        141,
+        142,
+        143
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-11",
+      "frames": [
+        144,
+        145,
+        146,
+        147
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-12",
+      "frames": [
+        148,
+        149,
+        150,
+        151
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-13",
+      "frames": [
+        152,
+        153,
+        154,
+        155
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-14",
+      "frames": [
+        156,
+        157,
+        158,
+        159
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-15",
+      "frames": [
+        4,
+        21,
+        22,
+        23
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "swamp",
+      "frames": [
+        5,
+        24,
+        25
+      ],
+      "durations_ms": [
+        260,
+        260,
+        260
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [
+    {
+      "id": "water-edge",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 104,
+        "2": 108,
+        "3": 112,
+        "4": 116,
+        "5": 120,
+        "6": 124,
+        "7": 128,
+        "8": 132,
+        "9": 136,
+        "10": 140,
+        "11": 144,
+        "12": 148,
+        "13": 152,
+        "14": 156,
+        "15": 4
+      }
+    }
+  ],
+  "groups": []
+}

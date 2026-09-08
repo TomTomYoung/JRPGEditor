@@ -1,0 +1,38 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-r001",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 86,
+  "tile_size": 16,
+  "base": 12,
+  "variants": 9,
+  "extra_animation_frames": 5,
+  "shoreline_extra_frames": 60,
+  "water_shapes": 16,
+  "water_frames_per_shape": 4,
+  "swamp_frames": 3,
+  "producer": {
+    "name": "AIPaint PaintCore",
+    "version": "0.1.0",
+    "repo": "TomTomYoung/AIPaint",
+    "commit": "8d72e54f6c3a794084167faaa7cefdd936597949",
+    "core_blob": "fa403774d1da0500d4c5af4927c465f242f65e12",
+    "execution": "Node.js headless shared core; not a live browser tab"
+  },
+  "atlas_compiler": [
+    "src/tileset-packer.mjs",
+    "src/tileset-atlas.mjs"
+  ],
+  "verification": {
+    "project_roundtrip": true,
+    "png_rgba_roundtrip": true
+  },
+  "limitations": [
+    "Four-neighbor shoreline does not encode diagonal inner corners.",
+    "Only overworld content in this batch.",
+    "No existing gameplay map, passability, event or monster changed.",
+    "This is a scoped batch producer, not a general GitHub Publisher."
+  ]
+}
