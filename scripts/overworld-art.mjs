@@ -82,7 +82,7 @@ function mountain(variant) {
 }
 function water(d,frame=0) {
   d.layer('water','water').layer('ripples');
-  for(const [x,y] of [[2,3],[6,8],[3,12]]) {
+  for(const [x,y] of [[3,3],[6,8],[3,12]]) {
     const offset=[0,1,0,-1][frame];
     d.rect(x+offset,y,3,1,'wave').dot(x+offset-1,y+1,'waterDark');
     if(frame===1||frame===2)d.dot(x+offset+3,y,'wave');
