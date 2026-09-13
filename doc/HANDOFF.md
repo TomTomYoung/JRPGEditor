@@ -1,6 +1,6 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-09-08 (JST)
+最終更新: 2026-09-13 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
@@ -16,6 +16,16 @@ doc/progress.md
 ```text
 doc/asset-production-plan.md
 ```
+
+---
+
+## 素材制作方式の原則
+
+特別な指示がない限り、ゲーム内で使用するvisual assetはGitHubの[AIPaint](https://github.com/TomTomYoung/AIPaint)を用いてドット絵として制作します。
+
+対象にはmap chip、character、NPC、object、UI icon、effect、monsterの新規素材と差し替え素材を含みます。
+
+制作時は使用したAIPaintのcommit SHAを記録し、可能な場合は再編集用projectと再生成用jobも保存します。高精細画、イラスト、写真調、他ツールなど別方式へ切り替えるのは、ユーザーが個別に指定した場合に限ります。担当者の判断だけで制作方式を変更しません。
 
 ---
 
