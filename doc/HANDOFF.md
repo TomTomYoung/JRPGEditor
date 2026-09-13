@@ -336,6 +336,10 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ## 9. 次に何をするか
 
+2026-09-13に、`doc/TODO.md`の「デフォルトマップ読込」を完了しました。`index.html`の「デフォルトマップ読込」から、repository内のoverworld Manifest、Atlas、30×20 gameplay mapをatomicに読み込めます。
+
+2026-09-13に、5画面のGUI分類・操作対象・state・feedback・危険操作を`doc/gui-inventory.md`へ棚卸ししました。次のGUI改善では、この文書の対象境界と優先順位を基準にします。
+
 ユーザーが素材制作を続ける場合:
 
 ```text

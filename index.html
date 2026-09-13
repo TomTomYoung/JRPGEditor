@@ -52,6 +52,7 @@
     <label class="btn">
       マップ読み込み (YAML/JSON) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
     </label>
+    <button class="btn primary" id="loadDefaultMapBtn">デフォルトマップ読込</button>
     <button class="btn primary" id="exportYamlBtn">YAML書き出し</button>
     <button class="btn" id="exportJsonBtn">JSON書き出し</button>
     <button class="btn" id="exportUnifiedJsonBtn">統合JSON書き出し</button>
@@ -959,6 +960,43 @@ function syncStateToForm(){
   D("mapHeight").value = state.map.height;
   try{ D("encounter_tables").value = JSON.stringify(state.map.encounter_tables, null, 2); }catch{ }
 }
+
+/* =======================
+   リポジトリ内デフォルト素材のatomic読込
+   ======================= */
+function decodeAtlasBlob(blob){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(blob),image=new Image();
+    image.onload=()=>resolve({image,url,width:image.naturalWidth||image.width,height:image.naturalHeight||image.height});
+    image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Atlas画像のdecodeに失敗しました"))};
+    image.src=url;
+  });
+}
+
+D("loadDefaultMapBtn").addEventListener("click",async()=>{
+  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="デフォルトマップ読込中…";
+  let bundle=null;
+  try{
+    const [{loadDefaultGameplayBundle},{resolveAnimationFrame},{applyAutotileBrush}]=await Promise.all([
+      import("./src/default-gameplay-assets.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")
+    ]);
+    bundle=await loadDefaultGameplayBundle({decodeAtlas:decodeAtlasBlob,validateMap:state.validators.mapValidate});
+    const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
+    state.map=map;
+    state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
+      mode:"manifest",manifest,manifestUrl:urls.manifest,tilesById:new Map(manifest.tiles.map(tile=>[tile.id,tile])),
+      resolveAnimatedId:(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id},
+      applyAutotile:(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y)};
+    if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
+    state.ui.selectedCell=null;state.ui.currentTileId=manifest.tiles[0]?.id??-1;
+    D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
+    D("autotileBrush").replaceChildren(new Option("Autotile rule", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
+    syncStateToForm();renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();showValidation(true,null);
+  }catch(error){
+    if(bundle?.atlas?.url)URL.revokeObjectURL(bundle.atlas.url);
+    showValidation(false,[{instancePath:"/default-assets",message:error.message}]);
+  }finally{button.disabled=false;button.textContent="デフォルトマップ読込"}
+});
 
 /* =======================
    読み込み（YAML/JSON）
