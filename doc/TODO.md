@@ -7,6 +7,19 @@
 
 優先度: 高
 
+状態: **完了（2026-09-13）**
+
+実装:
+
+```
+assets/maps/default-overworld.json
+src/default-gameplay-assets.mjs
+index.html #loadDefaultMapBtn
+test/default-gameplay-assets.test.mjs
+```
+
+Manifest、Atlas、gameplay mapの取得・decode・schema／参照／寸法検証がすべて成功した後だけeditor stateへ反映する。URLは`document.baseURI`を基準に解決するため、ローカル配信とGitHub Pagesのサブパス配信に対応する。
+
 ### 現状
 
 起動時のマップは16×12の空マップです。
@@ -95,6 +108,10 @@ assets/maps/default-overworld.json
 ## 現行GUIの分類と操作対象の棚卸し
 
 優先度: 高
+
+状態: **完了（2026-09-13）**
+
+成果物: `doc/gui-inventory.md`
 
 ### 目的
 

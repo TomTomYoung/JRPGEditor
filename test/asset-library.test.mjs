@@ -31,3 +31,11 @@ test('asset library: approved monsters never silently fall back to working paths
 test('asset library: editor links keep subpath and stable ID including zero',()=>{const u=new URL(editorLink('overworld',0,root));assert.equal(u.pathname,'/DQ1Editor/tileset.html');assert.equal(u.searchParams.get('tile'),'0');assert.throws(()=>editorLink('overworld',-1,root));});
 test('asset library: catalogue registers real repository files',()=>{for(const c of catalog.collections){for(const key of ['manifest','sample','production'])if(c[key])assert(fs.existsSync(new URL('../'+c[key],import.meta.url)),c[key]);}});
 test('asset library: no inline JavaScript or embedded atlas data in manager page',()=>{const text=fs.readFileSync(new URL('../assets.html',import.meta.url),'utf8');assert.match(text,/asset-library-browser.mjs/);assert(!/data:image\//.test(text));assert(!/<script>/.test(text));});
+
+test('asset library: collection switches capture a request-local abort signal and reject stale commits',()=>{
+  const text=fs.readFileSync(new URL('../src/asset-library-browser.mjs',import.meta.url),'utf8');
+  assert.match(text,/const request=collectionRequests\.begin\(\)/);
+  assert.match(text,/loadCollection\(collection,request\.signal\);if\(!request\.isCurrent\(\)\)return/);
+  assert.ok((text.match(/if\(!request\.isCurrent\(\)\)return/g)||[]).length>=2,'load and fingerprint phases must both reject stale requests');
+  assert.match(text,/b\.onclick=\(\)=>guarded\(\(\)=>requestCollection\(c\)\)/);
+});

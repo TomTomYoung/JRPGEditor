@@ -336,6 +336,12 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ## 9. 次に何をするか
 
+2026-09-13に、`doc/TODO.md`の「デフォルトマップ読込」を完了しました。`index.html`の「デフォルトマップ読込」から、repository内のoverworld Manifest、Atlas、30×20 gameplay mapをatomicに読み込めます。
+
+2026-09-13に、5画面のGUI分類・操作対象・state・feedback・危険操作を`doc/gui-inventory.md`へ棚卸ししました。次のGUI改善では、この文書の対象境界と優先順位を基準にします。
+
+2026-09-13に、素材管理画面でcollectionを素早く切り替えた際、先に開始した非同期読込が後の選択を上書きし得る競合を修正しました。`src/latest-request.mjs`が各操作のrequest-localな`AbortSignal`と世代を同期的に確定し、load後とfingerprint後の両方でstale requestを破棄します。browser回帰テストのclick selectorは、状態を示す`body[data-collection]`とbuttonを混同しないよう`#collections`内へ限定します。回帰テストは`python test/asset-library-browser.py`です。
+
 ユーザーが素材制作を続ける場合:
 
 ```text

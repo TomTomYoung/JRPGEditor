@@ -1,9 +1,11 @@
 import {REVIEW_FORMAT, REVIEW_LABELS, filterAssets, reviewKey, reviewState, validateReviews, mergeReviews, editorLink} from './asset-library-model.mjs';
 import {APP_ROOT, readCatalog, loadCollection, readImage, tileCanvas, fingerprint, saveJSON, saveURL, saveCanvas} from './asset-library-io.mjs';
 import {resolveAnimationFrame} from './tileset-animation.mjs';
+import {createLatestRequestCoordinator} from './latest-request.mjs';
 const $=id=>document.getElementById(id);
 const storageKey=`dq1editor:asset-reviews:v1:${new URL(APP_ROOT).pathname}`;
-let catalog=null,bundle=null,selected=null,selectionCanvas=null,selectionFingerprint=null,selectionSerial=0,loadSerial=0,abort=null;
+let catalog=null,bundle=null,selected=null,selectionCanvas=null,selectionFingerprint=null,selectionSerial=0;
+const collectionRequests=createLatestRequestCoordinator();
 let reviewData={format:REVIEW_FORMAT,version:1,records:[]},storageLocked=false,reviewDirty=false;
 let fingerprints=new Map(),tiles=new Map(),visibleItems=[],galleryDrawables=[],maskDrawables=[];
 let elapsed=0,lastTick=0,raf=0,lastPaint=0,frameOverride=null;
@@ -31,12 +33,15 @@ function disableSelection(){
   $('reviewForm').disabled=true;$('editTile').hidden=true;$('selectedTitle').textContent='素材を選択してください';$('selectedMeta').textContent='';$('metadata').textContent='';$('assetTags').replaceChildren();$('animationSection').hidden=true;
   for(const id of ['selectedCanvas','repeatCanvas'])$(id).getContext('2d').clearRect(0,0,$(id).width,$(id).height);
 }
-async function switchCollection(collection){
-  if(!allowDiscard())return;
-  const serial=++loadSerial;abort?.abort();abort=new AbortController();
+function requestCollection(collection){
+  if(!allowDiscard())return Promise.resolve(false);
+  const request=collectionRequests.begin();
+  return switchCollection(collection,request);
+}
+async function switchCollection(collection,request){
   notice(`${collection.name} を読み込んでいます…`);error('');$('gallery').classList.add('loading');$('reviewForm').disabled=true;
   try{
-    const next=await loadCollection(collection,abort.signal);if(serial!==loadSerial)return;
+    const next=await loadCollection(collection,request.signal);if(!request.isCurrent())return;
     const nextTiles=new Map(),nextFingerprints=new Map();
     let hashWarning='';
     if(collection.kind==='tileset'){
@@ -45,7 +50,7 @@ async function switchCollection(collection){
       try{await Promise.all(next.items.map(async item=>nextFingerprints.set(String(item.id),await fingerprint(nextTiles.get(String(item.id))))));}
       catch(e){hashWarning=e.message;}
     }
-    if(serial!==loadSerial)return;
+    if(!request.isCurrent())return;
     stopAnimation();elapsed=0;frameOverride=null;disableSelection();bundle=next;tiles=nextTiles;fingerprints=nextFingerprints;
     $('collectionTitle').textContent=collection.name;$('collectionKind').textContent=collection.kind==='tileset'?'TILESET / MAP CHIPS':'MONSTERS / CURRENT IMAGES';
     $('collectionInfo').textContent=collection.kind==='tileset'?`${next.manifest.name} · 元データ: ${collection.manifest}`:`元データ: ${collection.manifest} · 採用済みは approved_path を表示します`;
@@ -66,8 +71,8 @@ async function switchCollection(collection){
     notice(hashWarning||`${next.items.length}件を読み込みました。閲覧と個人メモは、元の素材やゲームデータを変更しません。`);
     if(next.items.length)await selectItem(next.items[0],true);
     startAnimation();
-  }catch(e){if(serial===loadSerial&&e.name!=='AbortError'){error(`${collection.name} の読み込みに失敗しました。${bundle?'直前のコレクションを表示しています。':''}\n${e.message}`);notice('読み込み未完了です。再読み込みで再試行できます。');}}
-  finally{if(serial===loadSerial){$('gallery').classList.remove('loading');$('reviewForm').disabled=!selectionFingerprint;}}
+  }catch(e){if(request.isCurrent()&&e.name!=='AbortError'){error(`${collection.name} の読み込みに失敗しました。${bundle?'直前のコレクションを表示しています。':''}\n${e.message}`);notice('読み込み未完了です。再読み込みで再試行できます。');}}
+  finally{if(request.isCurrent()){$('gallery').classList.remove('loading');$('reviewForm').disabled=!selectionFingerprint;}}
 }
 function filters(){return{query:$('search').value,group:$('group').value,mode:$('mode').value,review:$('reviewFilter').value,favorites:$('favoritesOnly').checked,records:reviewData.records,fingerprints,collectionId:bundle.collection.id};}
 function makeCard(item,caption=null){
@@ -183,7 +188,7 @@ $('background').onchange=()=>document.querySelectorAll('.inspector .preview').fo
 document.addEventListener('visibilitychange',startAnimation);
 async function boot(){
   if(!allowDiscard())return;const next=await readCatalog();catalog=next;
-  $('collections').replaceChildren(...catalog.collections.map(c=>{const b=el('button',c.name);b.dataset.collection=c.id;b.append(el('small',c.kind==='tileset'?'MAP CHIPS / ATLAS':'MONSTER SPRITES'));b.onclick=()=>guarded(()=>switchCollection(c));return b;}));
-  const requested=new URL(location.href).searchParams.get('collection');const found=catalog.collections.find(c=>c.id===(requested||bundle?.collection.id))||catalog.collections[0];await switchCollection(found);
+  $('collections').replaceChildren(...catalog.collections.map(c=>{const b=el('button',c.name);b.dataset.collection=c.id;b.append(el('small',c.kind==='tileset'?'MAP CHIPS / ATLAS':'MONSTER SPRITES'));b.onclick=()=>guarded(()=>requestCollection(c));return b;}));
+  const requested=new URL(location.href).searchParams.get('collection');const found=catalog.collections.find(c=>c.id===(requested||bundle?.collection.id))||catalog.collections[0];await requestCollection(found);
 }
 $('reload').onclick=()=>guarded(boot);readStorage();guarded(boot);

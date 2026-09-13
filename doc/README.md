@@ -27,6 +27,7 @@
 - [HANDOFF.md](./HANDOFF.md) — 作業引継ぎ入口
 - [progress.md](./progress.md) — 現在の到達点、完了済み、残課題、優先順位
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `tileset.html` / unified / monster browser現行仕様
+- [gui-inventory.md](./gui-inventory.md) — 全5画面のGUI階層、操作対象、state、feedback、危険操作の棚卸し
 - [asset-production-plan.md](./asset-production-plan.md) — **ゲーム用visual asset制作計画。最優先はoverworld map chip**
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル
 - [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md) — Track C: map chip / tileset / atlas editor仕様
