@@ -1,6 +1,6 @@
 # DQ1Editor 素材制作計画
 
-最終更新: 2026-09-08 (JST)
+最終更新: 2026-09-13 (JST)
 対象: `master`
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
@@ -24,7 +24,17 @@ UI / effect                     未着手
 
 ## 1. 基本方針
 
-### 1.1 最初は16×16を基準にする
+### 1.1 標準制作ツールと表現形式
+
+特別な指示がない限り、visual assetはGitHubの[AIPaint](https://github.com/TomTomYoung/AIPaint)を用いてドット絵として制作します。
+
+この原則はmap chip、character、NPC、object、UI icon、effect、monsterの新規素材と差し替え素材に適用します。
+
+制作時は使用したAIPaintのcommit SHAを記録します。可能な場合は再編集用projectと再生成用jobをsource PNGとともに保存し、同じ入力から制作経路を追跡できるようにします。
+
+高精細画、イラスト、写真調、他ツールなど別方式を使用するのは、ユーザーがその素材について個別に指定した場合に限ります。明示指示がない状態で、制作担当者の判断だけにより別方式へ切り替えません。
+
+### 1.2 最初は16×16を基準にする
 
 Track Cのtileset manifest仕様例に合わせ、P0のmap chipは以下を基準とします。
 
@@ -34,7 +44,7 @@ logical tile size = 16 × 16
 
 将来32×32等の別tilesetを作ることは妨げませんが、最初のplayable setは16×16で統一します。
 
-### 1.2 tile IDとatlas位置を分離する
+### 1.3 tile IDとatlas位置を分離する
 
 Track Cの既存原則を維持します。
 
@@ -47,13 +57,13 @@ map cell.tile_id
 
 atlasの並べ替え・repackでtile IDを変更しません。
 
-### 1.3 visualとgameplay semanticsを混同しない
+### 1.4 visualとgameplay semanticsを混同しない
 
 画像からterrain / passableを推測しません。
 
 manifestへ `suggested_gameplay` を持たせる場合も、map cellへは明示適用だけを許可します。
 
-### 1.4 sourceとcompiled atlasを分ける
+### 1.5 sourceとcompiled atlasを分ける
 
 推奨構成:
 
