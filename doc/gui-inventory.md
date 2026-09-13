@@ -295,6 +295,8 @@ body content
 | personal memo | `#reviewForm`, `#favorite`, `#reviewStatus`, `#reviewNote`, `#saveReview`, `#reviewState` | selected image fingerprint review | save buttonでlocal reviewをcommit。画像更新時はstale表示 |
 | metadata | `#metadata` | selected ASSET | read-only raw metadata |
 
+collection切替はlast-request-winsである。click時に世代番号とrequest-localな`AbortController`を確定し、非同期load/fingerprintが完了した時点で世代が古ければDOM、URL、`bundle`へ適用しない。
+
 ### 6.3 不明確・危険な箇所
 
 - 「素材管理」という画面名はrepositoryを更新する印象を与えるが、実際の変更は個人review/local storageだけ。
