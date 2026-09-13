@@ -142,7 +142,7 @@ class AssetLibraryTests(unittest.TestCase):
         self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),432)
         self.page.screenshot(path=str(OUT/'mobile.png'),full_page=True)
     def test_17_rapid_collection_switch_does_not_apply_old_response(self):
-        self.open();self.page.evaluate("document.querySelector('[data-collection=monsters]').click();document.querySelector('[data-collection=overworld]').click()")
+        self.open();self.page.evaluate("document.querySelector('#collections [data-collection=monsters]').click();document.querySelector('#collections [data-collection=overworld]').click()")
         expect(self.page.locator('body')).to_have_attribute('data-collection','overworld');self.page.wait_for_timeout(800);expect(self.page.locator('body')).to_have_attribute('data-collection','overworld')
         expect(self.cards()).to_have_count(36);self.assertFalse(self.errors)
 
