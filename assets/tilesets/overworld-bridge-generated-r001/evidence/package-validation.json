@@ -1,0 +1,605 @@
+{
+  "passed": true,
+  "base_master": "7c6de64ff512e99ea482120fac6460051601830e",
+  "new_endpoints": 4,
+  "generated_originals": 2,
+  "connection_adjusted_middle": 1,
+  "reused_context_tiles": 9,
+  "resolutions": [
+    32,
+    16
+  ],
+  "source_pngs": 28,
+  "decoded_pngs": 70,
+  "images": [
+    {
+      "path": "evidence/bridge_end_e-changed-pixels-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "04566287df6a42ee6df2f9f0c7c5279e02e39bde59b7de6db44ed1dfd169fbc7"
+    },
+    {
+      "path": "evidence/bridge_end_e-raw-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f7af59797f0a099676c5d3513b6b10d705b6b1dcb9b92b0b86adb21e38e80b13"
+    },
+    {
+      "path": "evidence/bridge_end_n-changed-pixels-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "9b090e61453b8ad3079564881efa384c69fdb793169e7d5dcd77844fe3c163ea"
+    },
+    {
+      "path": "evidence/bridge_end_n-raw-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f51610190c9ec9be0dfc6383ad46d1efbe8a4f5fa85b81f164e6bbaa4d5faa89"
+    },
+    {
+      "path": "evidence/bridge_end_s-changed-pixels-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d869d821775549561b7dc1c5cfd33c5880288298109317fcb970143e2deda3c6"
+    },
+    {
+      "path": "evidence/bridge_end_s-raw-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8f54aafba7be6b6bfe7b4c3afbf3c8e339b8e47693c86d7722e00821d1d151ea"
+    },
+    {
+      "path": "evidence/bridge_end_w-changed-pixels-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "49312cd6ee0e06c52d22edfa74c5321a4d40a0700b5282b6f48ff79f7265923f"
+    },
+    {
+      "path": "evidence/bridge_end_w-raw-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8d1000314cd2482ba922957ac2c7578c8ae7147c919b3013a09e664730441974"
+    },
+    {
+      "path": "evidence/bridge_horizontal-before-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "95bea2637463bf4febc751491045d5a9d072678cd310622373b0c7d93d77b0cf"
+    },
+    {
+      "path": "evidence/bridge_horizontal-before-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4673e8810bfcc6371c509dac37a25f4b85ec1dfdd5f327eab1c88d9226d0cb88"
+    },
+    {
+      "path": "evidence/contact-sheet.png",
+      "size": [
+        1000,
+        610
+      ],
+      "sha256": "5e1111f26ba83f54a22b0d77873eda681657ff761b9c7e025bd4dd5368a00719"
+    },
+    {
+      "path": "evidence/editor-16.png",
+      "size": [
+        1500,
+        1116
+      ],
+      "sha256": "29b609fb01b5a991f77de8f3638fe46b8acd0c5ad400a1dfd4d68849a551f97a"
+    },
+    {
+      "path": "evidence/editor-32.png",
+      "size": [
+        1500,
+        1116
+      ],
+      "sha256": "f19593343c3824aaa4c21cfc259489165bff0faed84c6dd749528f73e88a32c0"
+    },
+    {
+      "path": "evidence/library-16-mobile.png",
+      "size": [
+        390,
+        4953
+      ],
+      "sha256": "64c8707e36ef8cc300d4e8db8020a00d54225c0d8c3905dd84f92f24260149d1"
+    },
+    {
+      "path": "evidence/library-16.png",
+      "size": [
+        1500,
+        2270
+      ],
+      "sha256": "d65f0e73a07de35a8fc71af0caabca75e67cedb1f665970763c9c86ce6e5e6e5"
+    },
+    {
+      "path": "evidence/library-32.png",
+      "size": [
+        1500,
+        2270
+      ],
+      "sha256": "ecde9524ce4a4802dc9132bc3340ad66523106326a76c747000e4cd378c0ff63"
+    },
+    {
+      "path": "evidence/sample-map-16-preview.png",
+      "size": [
+        1392,
+        1104
+      ],
+      "sha256": "360e72e027878ff94b2ce08d35513b7cc0f1c282a808eea7872db4d8a8349982"
+    },
+    {
+      "path": "evidence/sample-map-32-preview.png",
+      "size": [
+        1856,
+        1472
+      ],
+      "sha256": "ca55f25a31c5ab236242e06660d2ab26f9040e82dea0b83cbb494ca4dc15074b"
+    },
+    {
+      "path": "generated-16/atlas.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "5314ed6edc86b88b6f5ddd61a3d4473ed1cd2297dfe1e98a5424d39600cc3a2a"
+    },
+    {
+      "path": "generated-16/sample-map.png",
+      "size": [
+        464,
+        368
+      ],
+      "sha256": "4f3aada45610b8436ac135b47a7eb5dced0136778b48edd8c34ed888bdefa944"
+    },
+    {
+      "path": "generated-16/source/bridge_end_e.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "486a44eb9df383252ba22afb6e65b77b17ca7125e217dc408685e2774dd6e367"
+    },
+    {
+      "path": "generated-16/source/bridge_end_n.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "eb4630ac818c7446b381b727424a072bcb9027365d9bc2193d54e58e6b1724de"
+    },
+    {
+      "path": "generated-16/source/bridge_end_s.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "79eb0cb7c68d930e31aebb48c250a0b9e22db1a41124595844be6088f0217bbd"
+    },
+    {
+      "path": "generated-16/source/bridge_end_w.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "7cd845f024c2338adb7e4546576927c56f42bda68212900a1570b5f871d65922"
+    },
+    {
+      "path": "generated-16/source/bridge_horizontal_connected.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "f9fd88e9d9bd035678c86274b68e0223fdbb881e76390c25ceb8c4c9d3a5ade2"
+    },
+    {
+      "path": "generated-16/source/bridge_vertical.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "b61d686d5f45310f5ef51f77169e74ee50ea8592fefe95164b2b3db6d6c53994"
+    },
+    {
+      "path": "generated-16/source/grass_context.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "generated-16/source/path_horizontal.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "546fe80f93fa981f59e542b1c6fa8b8bb536e4e9e1059fae894659d40c96f70e"
+    },
+    {
+      "path": "generated-16/source/path_vertical.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "f802fbfbc44b296571724225fe1c10251df302a59fae4239e62740e991c709ad"
+    },
+    {
+      "path": "generated-16/source/shore_e.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "generated-16/source/shore_n.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "generated-16/source/shore_s.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "generated-16/source/shore_w.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "generated-16/source/water.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "generated-32/atlas.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "dfc7ab7a917b60b6f173915e39f304122394a273742b2243f8693f9b51b385c5"
+    },
+    {
+      "path": "generated-32/sample-map.png",
+      "size": [
+        928,
+        736
+      ],
+      "sha256": "146025ffa3469c78d10a53caa0c25ecc383440b47884c0a1770d98cbe66fd73a"
+    },
+    {
+      "path": "generated-32/source/bridge_end_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "253812af05ccdb4eef3349d22e3d14c986164eebc88348f555e092e3d399e190"
+    },
+    {
+      "path": "generated-32/source/bridge_end_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "154e49adb25b87bd515741ee0d181733204e0e179891f81e6fcc1a5b3b4f44fa"
+    },
+    {
+      "path": "generated-32/source/bridge_end_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "b2b1c84a5b043a542c1134dde59493e8e6fe950f5dc3e3594b54676352407a7f"
+    },
+    {
+      "path": "generated-32/source/bridge_end_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0ea5e65d6b629d48a3c14028515834ea4b825551241ac5c9b2ce662650dc454a"
+    },
+    {
+      "path": "generated-32/source/bridge_horizontal_connected.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ce4278b0261a26b53d48a72ffceca324b803ca0e70422464020e68f66d5a99cf"
+    },
+    {
+      "path": "generated-32/source/bridge_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "generated-32/source/grass_context.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "generated-32/source/path_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69"
+    },
+    {
+      "path": "generated-32/source/path_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7"
+    },
+    {
+      "path": "generated-32/source/shore_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "generated-32/source/shore_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "generated-32/source/shore_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "generated-32/source/shore_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "generated-32/source/water.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "masks/bridge_end_e-generated-corridor-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "937060cd868ef4665ea86707111260f6ab9855465395d6eb58fd8589bcf270c0"
+    },
+    {
+      "path": "masks/bridge_end_n-generated-corridor-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "b3bd7f888f3f5d1cae09748dc9ad7e62db2e03b91e5c8995a7c700af862e208c"
+    },
+    {
+      "path": "masks/bridge_end_s-generated-corridor-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "20d87e2acbc9573fc87777148464e70f59dce2081296e2dfc1241ba15cc1c3e2"
+    },
+    {
+      "path": "masks/bridge_end_w-generated-corridor-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "56138fce1aeb6b6fcaede8add3a4ae2903a33724cdff7d9fea29ba0f07f40325"
+    },
+    {
+      "path": "source/generated/bridge_end_n.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "dd51c81b6d13ce3abe557c67dce04c9fffe2997836978247e60986acb1f7724d"
+    },
+    {
+      "path": "source/generated/bridge_end_w.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "8cd1a534d792a21a220b299973a73eb01387aee28c00b6f4cd52c002a612a44b"
+    },
+    {
+      "path": "source/reference/bridge-horizontal-crop-reference.png",
+      "size": [
+        311,
+        322
+      ],
+      "sha256": "36625ef18c37aec0e5043b78176569e74153e2e170fb5f53d8d99f08aba9cc58"
+    },
+    {
+      "path": "source/reference/bridge-reference-review.png",
+      "size": [
+        1280,
+        360
+      ],
+      "sha256": "a1bba8f3587b3cef78f2baebdaf19cc284be6e3a5b3cdc276a77b3c6c1b76fca"
+    },
+    {
+      "path": "source/reference/bridge-vertical-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0fc1b9cbd883858938fe0765074cd954305bf37fffd38f94220232cc90bdd52c"
+    },
+    {
+      "path": "source/reference/bridge_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4673e8810bfcc6371c509dac37a25f4b85ec1dfdd5f327eab1c88d9226d0cb88"
+    },
+    {
+      "path": "source/reference/bridge_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "source/reference/comparison-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "path": "source/reference/grass_context.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "source/reference/path_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69"
+    },
+    {
+      "path": "source/reference/path_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7"
+    },
+    {
+      "path": "source/reference/shore_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "source/reference/shore_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "source/reference/shore_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "source/reference/shore_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "source/reference/water.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    }
+  ],
+  "local_base_files_checked": 916,
+  "protected_files_unchanged": 910,
+  "intentional_existing_file_changes": [
+    "assets/catalog.json",
+    "doc/HANDOFF.md",
+    "doc/asset-missing-list.md",
+    "doc/asset-production-plan.md",
+    "doc/progress.md",
+    "test/asset-library.test.mjs"
+  ],
+  "prior_asset_batches_unchanged": true,
+  "default_map_unchanged": true,
+  "palette_byte_identical": true,
+  "relative_links_verified": 11,
+  "connection_pixel_comparisons": 53952,
+  "local_node_tests": {
+    "tests": 111,
+    "pass": 111,
+    "fail": 0,
+    "scope": "available non-monster subset; full repository verified in PR CI"
+  },
+  "browser_collections": 2,
+  "browser_errors": [],
+  "browser_http_errors": [],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  }
+}

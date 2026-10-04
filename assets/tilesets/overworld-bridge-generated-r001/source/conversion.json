@@ -1,0 +1,272 @@
+{
+  "format": "dq1editor-bridge-source",
+  "version": 1,
+  "base_master": "7c6de64ff512e99ea482120fac6460051601830e",
+  "images": {
+    "bridge_end_n.png": {
+      "path": "generated/bridge_end_n.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "dd51c81b6d13ce3abe557c67dce04c9fffe2997836978247e60986acb1f7724d",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "bridge_end_w.png": {
+      "path": "generated/bridge_end_w.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "8cd1a534d792a21a220b299973a73eb01387aee28c00b6f4cd52c002a612a44b",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "bridge_vertical.png": {
+      "path": "reference/bridge_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4",
+      "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/generated-32/source/bridge_vertical.png"
+    },
+    "bridge_horizontal.png": {
+      "path": "reference/bridge_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4673e8810bfcc6371c509dac37a25f4b85ec1dfdd5f327eab1c88d9226d0cb88",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/bridge_horizontal.png"
+    },
+    "bridge-vertical-original.png": {
+      "path": "reference/bridge-vertical-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0fc1b9cbd883858938fe0765074cd954305bf37fffd38f94220232cc90bdd52c",
+      "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/bridge_vertical.png"
+    },
+    "comparison-atlas.png": {
+      "path": "reference/comparison-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png"
+    },
+    "path_vertical.png": {
+      "path": "reference/path_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7",
+      "reused_from_repository_path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_vertical.png"
+    },
+    "path_horizontal.png": {
+      "path": "reference/path_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69",
+      "reused_from_repository_path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_horizontal.png"
+    },
+    "grass_context.png": {
+      "path": "reference/grass_context.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png"
+    },
+    "water.png": {
+      "path": "reference/water.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/water.png"
+    },
+    "shore_n.png": {
+      "path": "reference/shore_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_14_f0.png"
+    },
+    "shore_e.png": {
+      "path": "reference/shore_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_13_f0.png"
+    },
+    "shore_s.png": {
+      "path": "reference/shore_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_11_f0.png"
+    },
+    "shore_w.png": {
+      "path": "reference/shore_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_07_f0.png"
+    },
+    "bridge-horizontal-crop-reference.png": {
+      "path": "reference/bridge-horizontal-crop-reference.png",
+      "size": [
+        311,
+        322
+      ],
+      "sha256": "36625ef18c37aec0e5043b78176569e74153e2e170fb5f53d8d99f08aba9cc58"
+    },
+    "bridge-reference-review.png": {
+      "path": "reference/bridge-reference-review.png",
+      "size": [
+        1280,
+        360
+      ],
+      "sha256": "a1bba8f3587b3cef78f2baebdaf19cc284be6e3a5b3cdc276a77b3c6c1b76fca"
+    }
+  },
+  "filter": "BOX",
+  "master_size": 32,
+  "derived_size": 16,
+  "palette": "../palette.json",
+  "distance": "sum squared RGB; first palette entry on tie",
+  "dither": false,
+  "generated_calls": 2,
+  "reference_board": {
+    "columns": [
+      "bridge_vertical",
+      "bridge_horizontal",
+      "path_vertical",
+      "shore_n"
+    ],
+    "zoom": 8,
+    "tile_position_y": 40,
+    "column_step": 320
+  },
+  "horizontal_original_crop": [
+    943,
+    932,
+    1254,
+    1254
+  ],
+  "horizontal_middle_adjustment": "At each y average RGB of original x=0,1,30,31 with integer floor; quantize; assign to both outer2 columns. This fixes the existing 16px left/right mismatch.",
+  "corridors": {
+    "bridge_end_n": [
+      {
+        "y": [
+          0,
+          4
+        ],
+        "source_x": [
+          12,
+          20
+        ],
+        "target_x": [
+          10,
+          22
+        ]
+      },
+      {
+        "y": [
+          4,
+          32
+        ],
+        "source_x": [
+          9,
+          22
+        ],
+        "target_x": [
+          6,
+          26
+        ]
+      }
+    ],
+    "bridge_end_w": [
+      {
+        "x": [
+          0,
+          6
+        ],
+        "source_y": [
+          12,
+          17
+        ],
+        "target_y": [
+          10,
+          22
+        ]
+      },
+      {
+        "x": [
+          6,
+          11
+        ],
+        "source_y": [
+          9,
+          21
+        ],
+        "target_y": [
+          9,
+          22
+        ]
+      },
+      {
+        "x": [
+          11,
+          32
+        ],
+        "source_y": [
+          10,
+          21
+        ],
+        "target_y": [
+          10,
+          21
+        ]
+      }
+    ]
+  },
+  "corridor_resample": "Half-open ranges. Nearest center mapping floor((i+0.5)*source_length/target_length). Copy these generated pixels onto the corresponding archived static shore tile.",
+  "opposites": {
+    "bridge_end_s": "flip north generated corridor vertically, replace outside corridor with south shore",
+    "bridge_end_e": "flip west generated corridor horizontally, replace outside corridor with east shore"
+  },
+  "edge_binding": "After corridor composition, land outer2 rows/columns copy adjoining road outer2 in reverse depth order; bridge outer2 copy adjoining middle outer2 in reverse depth order. The other edges remain the archived shore. All 16px images are BOX32 then same palette.",
+  "sample_river_widths": [
+    3,
+    5,
+    7
+  ],
+  "scope": "straight banks; static water f0; separated fixtures; candidate only; no gameplay apply"
+}
