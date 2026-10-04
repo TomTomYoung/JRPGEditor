@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "checkCount": 49,
+  "checks": [
+    {
+      "name": "grass_a entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "grass_a equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "grass_b entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "grass_b equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "dirt entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "dirt equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "water entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "water equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "tree entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "tree equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "forest entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "forest equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "rock entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "rock equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "mountain entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "mountain equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "path_vertical entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "path_vertical equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "path_horizontal entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "path_horizontal equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "path_corner_ne entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "path_corner_ne equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "path_cross entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "path_cross equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "cottage entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "cottage equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "castle entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "castle equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "cave entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "cave equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "bridge_horizontal entirely opaque",
+      "passed": true
+    },
+    {
+      "name": "bridge_horizontal equals atlas region",
+      "passed": true
+    },
+    {
+      "name": "grass_a north/south repeat seam",
+      "passed": true
+    },
+    {
+      "name": "grass_a east/west repeat seam",
+      "passed": true
+    },
+    {
+      "name": "grass_b north/south repeat seam",
+      "passed": true
+    },
+    {
+      "name": "grass_b east/west repeat seam",
+      "passed": true
+    },
+    {
+      "name": "dirt north/south repeat seam",
+      "passed": true
+    },
+    {
+      "name": "dirt east/west repeat seam",
+      "passed": true
+    },
+    {
+      "name": "water north/south repeat seam",
+      "passed": true
+    },
+    {
+      "name": "water east/west repeat seam",
+      "passed": true
+    },
+    {
+      "name": "path_vertical north = vertical south",
+      "passed": true
+    },
+    {
+      "name": "path_corner_ne north = vertical south",
+      "passed": true
+    },
+    {
+      "name": "path_cross north = vertical south",
+      "passed": true
+    },
+    {
+      "name": "path_horizontal east = horizontal west",
+      "passed": true
+    },
+    {
+      "name": "path_corner_ne east = horizontal west",
+      "passed": true
+    },
+    {
+      "name": "path_cross east = horizontal west",
+      "passed": true
+    },
+    {
+      "name": "path_cross south = vertical north",
+      "passed": true
+    },
+    {
+      "name": "path_cross west = horizontal east",
+      "passed": true
+    },
+    {
+      "name": "atlas contains exactly agreed 16 colors",
+      "passed": true
+    }
+  ],
+  "palette": [
+    "#568447",
+    "#C6A16A",
+    "#39738B",
+    "#63A7AF",
+    "#E0C48B",
+    "#7CA35B",
+    "#947B53",
+    "#3E5945",
+    "#6B604E",
+    "#33433F",
+    "#A8BC70",
+    "#455A66",
+    "#E7D9AC",
+    "#92A0A0",
+    "#66818A",
+    "#202D36"
+  ],
+  "note": "This validates tile dimensions, AIPaint composition, colors, opacity, and specified repeat/path edges. Shorelines and all autotile variants are outside this comparison sample."
+}

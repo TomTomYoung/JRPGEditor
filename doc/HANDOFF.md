@@ -1,6 +1,6 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-09-13 (JST)
+最終更新: 2026-10-04 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
@@ -21,11 +21,15 @@ doc/asset-production-plan.md
 
 ## 素材制作方式の原則
 
-特別な指示がない限り、ゲーム内で使用するvisual assetはGitHubの[AIPaint](https://github.com/TomTomYoung/AIPaint)を用いてドット絵として制作します。
+2026-10-04のユーザー指示により、今後の主な制作方式は「画像生成 → ドット化」です。生成原画を対象寸法へ縮小・減色して仕上げ、必要な画素修正や接続調整にはAIPaintも使います。
 
 対象にはmap chip、character、NPC、object、UI icon、effect、monsterの新規素材と差し替え素材を含みます。
 
-制作時は使用したAIPaintのcommit SHAを記録し、可能な場合は再編集用projectと再生成用jobも保存します。高精細画、イラスト、写真調、他ツールなど別方式へ切り替えるのは、ユーザーが個別に指定した場合に限ります。担当者の判断だけで制作方式を変更しません。
+生成原画、英語プロンプトと日本語訳、切り出し・縮小・減色設定、パレット、変換スクリプト、個別PNG、Manifest/Atlas、検証結果を保持します。AIPaintで作成・修正した場合はcommit SHA、編集原稿、描画ジョブも残します。
+
+今回の比較で作成した生成版とAIPaint直接作画版は両方保持します。保存先は `assets/tilesets/method-comparison-r001/` です。32px原稿と同じ方法で縮小した16px派生を区別します。方式の選択は素材個別の正式採用や既存マップの切替とは別で、比較バッチはcandidateです。
+
+比較・再制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md)、現在の不足は [asset-missing-list.md](./asset-missing-list.md) を参照します。旧AIPaint r001の86枚を未制作として数え直しません。
 
 ---
 
@@ -197,7 +201,7 @@ doc/tileset-atlas-editor-spec.md
 
 ## 5. content-production — 現在の推奨作業
 
-monster素材は完成したため、次のvisual bottleneckはmap chipです。
+monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在の素材作業は生成版の不足補完と、町・室内・城・ダンジョンの制作です。
 
 正本:
 
@@ -205,13 +209,13 @@ monster素材は完成したため、次のvisual bottleneckはmap chipです。
 doc/asset-production-plan.md
 ```
 
-**次に作るべき素材:**
+次に作るべき素材:
 
 ```text
-overworld 16×16 tileset
+生成版overworldの不足地形・接続・アニメーション
 ```
 
-最低構成:
+旧AIPaint r001に収録済みの最低構成:
 
 ```text
 grass
@@ -231,8 +235,8 @@ barrier
 次:
 
 ```text
-water shoreline autotile
-water animation
+生成版の水際16形状と水面・沼アニメーション（旧AIPaint版はあり）
+生成版の道・橋・地形境界の追加接続
 town tileset
 interior tileset
 castle tileset
@@ -244,12 +248,13 @@ UI / effect
 battle backgrounds
 ```
 
-map chipは1 chip = 1 source PNGを基本にし、Track Cでmanifest / atlasへpackします。
+map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
 推奨asset構成:
 
 ```text
 assets/tilesets/overworld/
+assets/tilesets/method-comparison-r001/
 assets/tilesets/town/
 assets/tilesets/castle/
 assets/tilesets/dungeon/
@@ -336,6 +341,8 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ## 9. 次に何をするか
 
+2026-10-04に、画像生成からのドット化とAIPaint直接作画を16種類・32px/16pxで比較しました。ユーザーの指示は、比較と各方式の作り方をdocへ格納すること、両方式の今回分を保持すること、今後の主な制作方式を画像生成からのドット化とすること、不足素材を一覧化することです。[比較記録](./map-chip-method-comparison.md) と [不足台帳](./asset-missing-list.md) を引き継ぎます。
+
 2026-09-13に、`doc/TODO.md`の「デフォルトマップ読込」を完了しました。`index.html`の「デフォルトマップ読込」から、repository内のoverworld Manifest、Atlas、30×20 gameplay mapをatomicに読み込めます。
 
 2026-09-13に、5画面のGUI分類・操作対象・state・feedback・危険操作を`doc/gui-inventory.md`へ棚卸ししました。次のGUI改善では、この文書の対象境界と優先順位を基準にします。
@@ -345,8 +352,10 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 ユーザーが素材制作を続ける場合:
 
 ```text
-doc/asset-production-plan.md
-→ overworld minimal tilesetから開始
+doc/asset-missing-list.md
+→ 生成版フィールドの不足から制作
+→ 町・室内・城・ダンジョンへ展開
+制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 
 code実装へ戻る場合:

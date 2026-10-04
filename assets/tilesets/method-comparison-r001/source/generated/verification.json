@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "checks": {
+    "preserved_file_hashes": 54,
+    "recomputed_rgba_images": 36,
+    "sample_map_layouts": 2
+  },
+  "collections": {
+    "method-generated-32": {
+      "tiles": 16,
+      "tile_size": 32,
+      "derived_from_32px": false,
+      "palette_limit": 16,
+      "used_colors": 15,
+      "opaque": true,
+      "atlas_png_sha256": "b19942bd9e73c956ea27137902ac2175efb888db2c2f286c9d6184f11ed2f9aa"
+    },
+    "method-generated-16": {
+      "tiles": 16,
+      "tile_size": 16,
+      "derived_from_32px": true,
+      "palette_limit": 16,
+      "used_colors": 13,
+      "opaque": true,
+      "atlas_png_sha256": "c6c5678b4c0e1bc8369bf5c7f60b9c64151fb40da8366d2043869279d970aee1"
+    }
+  },
+  "runtime": {
+    "Pillow": "12.3.0",
+    "NumPy": "2.3.5"
+  },
+  "mode": "verify",
+  "written": false,
+  "command": "python assets/tilesets/method-comparison-r001/scripts/reproduce_generated.py",
+  "overwrite_guards": [
+    {
+      "case": "inside_saved_batch",
+      "rejected": true,
+      "message": "Verification/reproduction failed: --output must be outside the saved comparison batch"
+    },
+    {
+      "case": "existing_output_directory",
+      "rejected": true,
+      "message": "Verification/reproduction failed: --output must be a new directory; existing paths are never replaced"
+    }
+  ],
+  "archived_pngs_unchanged": 40,
+  "repository_validation": {
+    "validateTileset": "passed both collections",
+    "normalizeCollection": "passed both collections",
+    "validateSample": "passed 100 cells per collection",
+    "safe_local_source_references": {
+      "method-generated-32": 80,
+      "method-generated-16": 80
+    },
+    "candidate_status_preserved": true
+  }
+}

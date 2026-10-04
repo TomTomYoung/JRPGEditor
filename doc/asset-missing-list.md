@@ -1,0 +1,636 @@
+# 不足素材一覧
+
+更新日: 2026-10-04
+
+この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
+
+調査の基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、今回保存する比較素材の4つの Manifest です。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
+
+## 1. 現在ある素材と、数え方
+
+### 1.1 既存のフィールド素材
+
+[overworld Manifest](../assets/tilesets/overworld/manifest.json)には、16×16ピクセルのチップが86枚あります。source PNG、AIPaint原稿、描画ジョブもそれぞれ86件です。Atlasは256×96ピクセルです。
+
+[production.json](../assets/tilesets/overworld/production.json)の状態は `candidate`、`user_approved: false` です。候補として存在する素材であり、未制作には数えません。新しい標準方式へ変更しただけでは、この86枚の差し替えが完了したことにもなりません。
+
+```text
+既存の基本12種
+grass
+forest
+desert
+mountain
+water
+swamp
+bridge_horizontal
+bridge_vertical
+town_entrance
+castle_entrance
+cave_entrance
+barrier
+
+既存の地形差分9種
+grass_variant_01
+grass_variant_02
+forest_variant_01
+forest_variant_02
+desert_variant_01
+desert_variant_02
+mountain_variant_01
+mountain_variant_02
+mountain_variant_03
+
+既存の追加アニメーション5枚
+water_frame_01
+water_frame_02
+water_frame_03
+swamp_frame_01
+swamp_frame_02
+
+既存の水際追加60枚
+shore_00_f0 〜 shore_14_f3
+15形状それぞれに f0 / f1 / f2 / f3
+```
+
+水の4近傍16形状には、既存の全面水 `water / water_frame_01 / water_frame_02 / water_frame_03` を共用しています。水際60枚と全面水4枚で64枚です。水16定義と沼1定義、合計17件のアニメーションがあります。4近傍では表せない斜め方向の内角は、この完了範囲に含みません。
+
+既存セットの草原は3種、森は3種、砂漠は3種、山は4種です。制作計画の各最低数を既に満たしているため、旧セットに対してこれらを一から不足扱いしません。
+
+### 1.2 今回保存した比較素材
+
+保存先は `assets/tilesets/method-comparison-r001/` です。4セットは同じ題材と数値IDの対応を持ちます。
+
+```text
+generated-32/    画像生成 → ドット化、32px
+generated-16/    generated-32 からの16px派生
+aipaint-32/      AIPaintで直接作画、32px
+aipaint-16/      aipaint-32 からの16px派生
+
+各セット16チップ
+32px版Atlas = 128×128
+16px版Atlas = 64×64
+各セット animations = 0件
+各セット autotiles  = 0件
+```
+
+```text
+0   grass_a
+1   grass_b
+2   dirt
+3   water
+4   tree
+5   forest
+6   rock
+7   mountain
+8   path_vertical
+9   path_horizontal
+10  path_corner_ne
+11  path_cross
+12  cottage
+13  castle
+14  cave
+15  bridge_horizontal
+```
+
+2方式で同じ16題材を制作し、それぞれ32pxと16pxを保存しています。4セットで原寸チップPNGは64枚ありますが、64種類の地形や建物を制作したという意味ではありません。16px版は両方式とも32px版の派生であり、16px専用に描き直した原稿ではありません。
+
+この16題材は比較候補として扱います。水際、歩行アニメーション、町の建築部材が揃ったセットにはなっていません。`cottage` 1枚は家の完成図であり、`house_wall / house_roof / house_door` などの部材一式を制作したことにはなりません。`castle` 1枚も城内用の床・壁・玉座の代わりには数えません。
+
+### 1.3 モンスターは既存素材として維持します
+
+[モンスターManifest](../assets/monsters/manifest.json)では40体すべてが `approved`、現行revisionは1です。[高精細Manifest](../assets/monsters/rendered/manifest.json)にも対応する40体が登録されています。approved由来のlarge/640も40体あります。
+
+```text
+monster pixel-art approved    40体
+monster large/640             40体分の派生
+monster rendered high-detail  40体
+```
+
+これらは同じ40体の表現違いです。未制作一覧へ戻したり、新標準への変更だけを理由に再生成対象としたりしません。高精細ディレクトリ内の未割当extrasや別ファイルを、本編用モンスターの不足・追加体数に混ぜません。
+
+### 1.4 不足の状態を区別します
+
+1. 未制作: 基準masterに、対象セットまたは素材の登録と実ファイルがありません。町・室内・城内・ダンジョン用セット、歩行キャラクターなどが該当します。
+2. 新方式で未制作: 旧AIPaint版にはありますが、画像生成 → ドット化のセットにはまだありません。砂漠、沼、縦橋、結界、水際などが該当します。
+3. 比較候補のみ: 今回の16題材です。用途や接続条件を確定してから、正式なセットへ収録します。
+4. 形状・フレーム不足: 代表画像はありますが、角、分岐、端部、接続先、動作差分が揃っていません。
+5. 任意の追加: 最小構成の完成には必須ではない装飾、表情、天候などです。
+
+以下の `セット名/素材名` は制作台帳上の素材キーです。未制作分の数値 `tile_id` はまだ割り当てません。既存セットの数値IDを振り直す指示でもありません。コードブロックの `{…}` は展開する方向やフレームの範囲を示します。
+
+## 2. 最優先: 新標準のフィールド素材を一組にします
+
+### 2.1 基本地形と入口
+
+今回の生成版16題材には、次の4素材がありません。旧overworldには存在するため、新方式での不足です。
+
+```text
+overworld_generated/desert
+overworld_generated/swamp
+overworld_generated/bridge_vertical
+overworld_generated/barrier
+```
+
+入口は次の対応を確定する必要があります。見た目が似ていることだけで、既存の用途へ自動的に割り当てません。
+
+```text
+overworld_generated/town_entrance
+  比較候補 cottage を入口記号として使うか、町専用の図案を作るか未決定
+
+overworld_generated/castle_entrance
+  比較候補 castle を流用できるか、16pxでの判別と用途を確認
+
+overworld_generated/cave_entrance
+  比較候補 cave を流用できるか、16pxでの判別と用途を確認
+```
+
+生成版の草原、森、山、水、横橋も、存在する比較候補を起点にします。既存候補の読みやすさや繰り返しが不足する場合は、そのキーの改版として記録します。
+
+### 2.2 水面と水際
+
+旧AIPaint版は16形状×4フレームが揃っています。新しい生成版には静止した `water` 1枚だけがあり、水際とアニメーション定義はまだありません。
+
+新方式でも当面は、既存エディターが扱う4近傍16形状を基準にします。北1、東2、南4、西8で、その方向に水が隣接する場合にビットを立てます。
+
+```text
+overworld_generated/shore_00_f{0,1,2,3}
+overworld_generated/shore_01_f{0,1,2,3}
+overworld_generated/shore_02_f{0,1,2,3}
+overworld_generated/shore_03_f{0,1,2,3}
+overworld_generated/shore_04_f{0,1,2,3}
+overworld_generated/shore_05_f{0,1,2,3}
+overworld_generated/shore_06_f{0,1,2,3}
+overworld_generated/shore_07_f{0,1,2,3}
+overworld_generated/shore_08_f{0,1,2,3}
+overworld_generated/shore_09_f{0,1,2,3}
+overworld_generated/shore_10_f{0,1,2,3}
+overworld_generated/shore_11_f{0,1,2,3}
+overworld_generated/shore_12_f{0,1,2,3}
+overworld_generated/shore_13_f{0,1,2,3}
+overworld_generated/shore_14_f{0,1,2,3}
+
+全面水、mask 15に共用
+overworld_generated/water
+overworld_generated/water_frame_01
+overworld_generated/water_frame_02
+overworld_generated/water_frame_03
+```
+
+必要枠は64枚です。比較候補の `water` をf0として採用できれば、新たに必要な画素画像は残り63枚です。候補の水面を改版する場合は、その1枚の差し替えも含みます。これは新方式一組の数量であり、旧64枚が消えたという意味ではありません。
+
+同じ時刻の隣接辺がつながり、各フレームでも岸の位置が動かないことを確認します。Manifestには水際の `autotiles` 1定義と、水の16形状それぞれの `animations` 定義を付けます。斜めの内角まで必要になった場合は47タイル方式などを別途検討し、16形状で全配置を保証したとは記録しません。
+
+沼はまず静止画を含む3フレームを目安にします。
+
+```text
+overworld_generated/swamp
+overworld_generated/swamp_frame_01
+overworld_generated/swamp_frame_02
+```
+
+旧版の沼3枚を新方式の完成数には足しません。制作計画が許容する2〜4フレームの範囲で変更する場合は、採用フレーム数をManifestへ記録します。
+
+### 2.3 道の角、分岐、端
+
+比較素材には、名前上は縦、横、北東の角、十字の4形状があります。4近傍16状態を揃える場合、次の12形状が不足します。角のsuffixは道が出ていく方向を表します。
+
+```text
+overworld_generated/path_isolated    mask 00
+
+overworld_generated/path_end_n       mask 01
+overworld_generated/path_end_e       mask 02
+overworld_generated/path_end_s       mask 04
+overworld_generated/path_end_w       mask 08
+
+overworld_generated/path_corner_se   mask 06
+overworld_generated/path_corner_nw   mask 09
+overworld_generated/path_corner_sw   mask 12
+
+overworld_generated/path_t_nes       mask 07
+overworld_generated/path_t_new       mask 11
+overworld_generated/path_t_nsw       mask 13
+overworld_generated/path_t_esw       mask 14
+```
+
+```text
+比較候補にある4形状
+path_corner_ne   mask 03
+path_vertical    mask 05
+path_horizontal  mask 10
+path_cross       mask 15
+```
+
+これは形状の枠数です。画像がその向きに見えるだけで接続合格とせず、道幅、中心位置、左右の縁、境界色が隣のチップとつながることを確認します。回転・反転で作る場合も、影や斜面の照明を回したままでよいか確認し、完成した16形状を登録します。
+
+### 2.4 橋の中間部と端部
+
+比較候補には横橋があり、旧overworldには横橋と縦橋があります。橋の端部を示す専用キーは、どちらにも揃っていません。
+
+```text
+overworld_generated/bridge_horizontal    比較候補あり
+overworld_generated/bridge_vertical      新方式で未制作
+
+overworld_generated/bridge_end_w         西岸に接続する端
+overworld_generated/bridge_end_e         東岸に接続する端
+overworld_generated/bridge_end_n         北岸に接続する端
+overworld_generated/bridge_end_s         南岸に接続する端
+```
+
+中間部2方向と端部4方向を基本枠とします。1マス幅の川を独立した橋チップで渡す構成にする場合は、両岸を同時に表す次の2種も追加候補です。
+
+```text
+overworld_generated/bridge_single_horizontal
+overworld_generated/bridge_single_vertical
+```
+
+川幅、岸の厚さ、道との接続幅が未確定なので、橋の最終PNG総数は固定しません。橋の上下を水面アニメーションにする場合は、橋が静止したまま水だけが動く構成を決めてからフレーム数を算出します。
+
+### 2.5 地形どうしの境界
+
+比較版の `grass_a / grass_b / dirt / water` は、地面本体の候補です。異なる地形の間を埋める接続チップ一式はまだありません。最初は次の組合せを優先します。
+
+```text
+overworld_generated/transition_grass_dirt
+overworld_generated/transition_grass_desert
+overworld_generated/transition_grass_swamp
+overworld_generated/transition_grass_water
+```
+
+`transition_grass_water` は水際セットと同じ対象です。別に64枚を発注しません。1組の静止した境界を4近傍で表すなら16状態が基準になりますが、全面の地面2状態を既存チップへ共用できる場合は、追加画像を最大14状態に減らせます。
+
+草原と森、草原と山の境界は、森・山を独立した記号として置くか、連続した地形面としてつなぐかで必要部材が変わります。次を未確定項目として残し、一律に16枚ずつ必要とは数えません。
+
+```text
+overworld_generated/transition_grass_forest
+overworld_generated/transition_grass_mountain
+```
+
+同種の3×3繰り返し、草原AとBの混在、異種の境界、角、道から橋への接続を、それぞれ配置サンプルで確認します。
+
+## 3. P0: 町・室内・城内・ダンジョン
+
+基準masterには、以下4セットのsource、Manifest、Atlasがありません。今回の比較用の家・城・洞窟の絵は入口や記号の候補であり、これらの部材セットは未制作です。
+
+制作計画の最低項目は町18、室内13、城内12、ダンジョン9、合計52項目です。この52は素材の設計項目数です。壁・屋根の形状展開、共用素材、複数マスの家具、アニメーションによってPNG枚数が変わるため、未制作PNGの総枚数としては使いません。
+
+### 3.1 町: 最低18項目
+
+```text
+town/grass
+town/dirt_road
+town/stone_road
+town/water
+town/bridge
+town/house_wall
+town/house_roof
+town/house_roof_edge
+town/house_door_closed
+town/house_door_open
+town/fence
+town/tree
+town/flower
+town/well
+town/sign
+town/shop_sign
+town/inn_sign
+town/healer_sign
+```
+
+道は必要な分岐・角・端の形状を、壁・屋根は建物の幅と高さを変えて組める辺・角・中央を揃えます。水を置く町では水際16状態が必要です。フィールドの水を共用する場合は、配色と縮尺を確認して参照先を明記します。
+
+追加候補は次の6項目です。
+
+```text
+town/barrel
+town/crate
+town/lamp
+town/bench
+town/small_garden
+town/stone_border
+```
+
+### 3.2 室内: 最低13項目
+
+```text
+interior/wood_floor
+interior/stone_floor
+interior/wall
+interior/wall_edge
+interior/counter
+interior/shelf
+interior/table
+interior/chair
+interior/bed
+interior/fireplace
+interior/door_closed
+interior/door_open
+interior/rug
+```
+
+室内壁は4近傍16状態を優先します。`wall / wall_edge` の代表2画像だけで壁セット完成とはしません。家具の占有マス数は、16pxでの人物との大きさを見て確定します。暖炉を動かす場合は、炎の3〜4フレームを用意します。
+
+追加候補は次の7項目です。
+
+```text
+interior/cupboard
+interior/pot
+interior/barrel
+interior/crate
+interior/bookshelf
+interior/window
+interior/plant
+```
+
+### 3.3 城内: 最低12項目
+
+```text
+castle/stone_floor
+castle/stone_floor_variant
+castle/wall
+castle/wall_edge
+castle/pillar
+castle/door_closed
+castle/door_open
+castle/stairs_up
+castle/stairs_down
+castle/throne
+castle/carpet
+castle/railing
+```
+
+城壁は4近傍16状態を優先します。柱、玉座、手すり、絨毯の端や角は、最初に作る城内マップの形状から必要数を確定します。
+
+追加候補は次の5項目です。
+
+```text
+castle/brazier
+castle/banner
+castle/statue
+castle/window
+castle/bookshelf
+```
+
+### 3.4 ダンジョン: 最低9項目
+
+```text
+dungeon/dungeon_floor
+dungeon/dungeon_floor_variant
+dungeon/wall
+dungeon/wall_edge
+dungeon/door_closed
+dungeon/door_open
+dungeon/stairs_up
+dungeon/stairs_down
+dungeon/barrier
+```
+
+壁は4近傍16状態を優先します。通路と部屋の入口、凹凸、行き止まりを同じ壁系で組めることを確認します。
+
+追加候補は次の7項目です。
+
+```text
+dungeon/pit
+dungeon/crack
+dungeon/rubble
+dungeon/pillar
+dungeon/water_pool
+dungeon/moss_floor
+dungeon/bones
+```
+
+4地域の追加候補は合計25項目です。最初から全てを必須化せず、最低1マップずつ作れる段階を先に目指します。
+
+## 4. P0: 主人公とNPC
+
+### 4.1 主人公
+
+歩行画像は未制作です。最低構成は4方向×2歩行フレーム、8フレームです。
+
+```text
+characters/hero_down_0
+characters/hero_down_1
+characters/hero_left_0
+characters/hero_left_1
+characters/hero_right_0
+characters/hero_right_1
+characters/hero_up_0
+characters/hero_up_1
+```
+
+向きと足運び以外で体格、服、装備、顔、影の位置が変わらないようにします。画像生成 → ドット化では、各方向を同じキャラクターの連続原稿として作り、ドット化後の輪郭位置も揃えます。
+
+### 4.2 移動するNPCの最小4系統
+
+```text
+characters/villager_{down,left,right,up}_{0,1}
+characters/soldier_guard_{down,left,right,up}_{0,1}
+characters/merchant_{down,left,right,up}_{0,1}
+characters/priest_healer_{down,left,right,up}_{0,1}
+```
+
+1系統8フレームで、最小4系統は32フレームです。主人公と合わせた最小歩行枠は40フレームになります。
+
+`villager` は村人系の制作枠です。制作計画の `villager_male` または `villager_female` の最初の原稿を割り当てる場合、汎用村人をさらに別の必須素材として重複発注しません。
+
+村人の別意匠や追加職種は、次の系統です。採用した系統ごとに同じ4方向×2フレームを用意します。
+
+```text
+characters/villager_male
+characters/villager_female
+characters/elder
+characters/mage
+characters/child
+```
+
+### 4.3 静止・特殊NPC
+
+```text
+characters/king
+characters/princess
+characters/innkeeper
+characters/shopkeeper
+characters/quest_npc
+```
+
+未制作です。最初は各1〜4方向の静止画で開始できます。移動NPCの原稿を役割に割り当てて共用するか、専用人物を描くかで追加数が変わるため、固定の総フレーム数は設けません。
+
+主人公の待機、攻撃、道具使用、被弾は後続です。
+
+```text
+characters/hero_idle
+characters/hero_attack
+characters/hero_item_use
+characters/hero_hurt
+```
+
+## 5. P0: マップ上の物体とイベント表示
+
+物体用の独立セットは未制作です。静止状態の最低キーは次の12項目です。
+
+```text
+objects/chest_closed
+objects/chest_open
+objects/sign_generic
+objects/door_closed
+objects/door_open
+objects/stairs_up
+objects/stairs_down
+objects/warp_marker
+objects/shop_sign
+objects/inn_sign
+objects/healer_sign
+objects/quest_object_generic
+```
+
+町の店舗看板や各地域のドア・階段と同じ絵を共用する場合、用途ごとの参照を明記し、同じPNGを別の未制作素材として二重集計しません。開閉する宝箱とドアは、最低でも閉・開の2状態を必要とします。開く途中のアニメーションは別枠です。
+
+`npc` は人物素材を、`boss` は既存モンスター画像または専用マップ用記号を参照できます。モンスター40体をボス表示用として新規制作し直す必要はありません。`quest_flag` は状態データであり、全フラグに固有画像が必須という意味ではありません。
+
+## 6. P1: 形状、動作、地形差分の追加
+
+### 6.1 壁・道のオートタイル
+
+```text
+castle/wall_mask_{00..15}
+dungeon/wall_mask_{00..15}
+interior/wall_mask_{00..15}
+town/road_mask_{00..15}
+```
+
+城内・ダンジョン・室内の壁は各16状態を基準にします。町の道は、必要な道種ごとに16状態を採用するかを決めます。第3節の `wall / wall_edge` や `dirt_road / stone_road` を展開する対象なので、別物として最低52項目へ単純加算しません。
+
+### 6.2 動く物体
+
+```text
+castle/brazier_f{0..2} または f{0..3}
+objects/torch_f{0..2} または f{0..3}
+interior/fireplace_f{0..2} または f{0..3}
+effects/warp_f{0..3} 〜 f{0..7}
+```
+
+篝火・たいまつ・暖炉は各3〜4フレーム、ワープは4〜8フレームが制作計画の範囲です。マップ用warpと戦闘・演出用warpを共用するなら、後のeffect一覧と重複発注しません。
+
+### 6.3 同じ地形の見た目違い
+
+制作計画の数は基本画像を含む総数です。新方式の比較候補をそのまま採用する場合の目安を記します。
+
+```text
+grass              目標3〜5種 / 生成版候補2種 / 追加1〜3種
+forest             目標2〜4種 / 生成版候補1種 / 追加1〜3種
+desert             目標2〜3種 / 生成版候補0種 / 新規2〜3種
+mountain           目標3〜5種 / 生成版候補1種 / 追加2〜4種
+stone_floor        目標2〜4種 / 地域ごとの基本床と差分を含めて数える
+wood_floor         目標2〜3種 / interior基本床1種を含めて数える
+dungeon_floor      目標3〜5種 / 基本床とvariantの2項目を含めて数える
+wall_damage
+wall_moss
+```
+
+単独の `tree` を森林地形の差分1種として、`rock` を山地形の差分1種として自動計上しません。壁の損傷・苔は全16形状へ展開するか、上に重ねる素材にするかで必要数が変わります。
+
+## 7. P2: UI素材
+
+UI用セットは未制作です。最低5項目を用意します。
+
+```text
+ui/window_frame_9slice
+ui/cursor
+ui/menu_arrow_up
+ui/menu_arrow_down
+ui/selection_marker
+```
+
+`window_frame_9slice` は9領域を持つウィンドウ枠1系統です。1枚のシートか9枚の分割PNGかでファイル数が変わります。カーソルの点滅などは、最初の静止表示を確立した後に追加します。
+
+状態アイコンは次の6項目です。
+
+```text
+ui/status_poison
+ui/status_sleep
+ui/status_silence
+ui/status_curse
+ui/status_buff
+ui/status_debuff
+```
+
+道具・武器・防具アイコンは、実際の品目一覧と表示方式を決めてから必要数を算出します。現時点では総数を記入しません。
+
+## 8. P2: 戦闘背景とエフェクト
+
+### 8.1 戦闘背景
+
+7場面が未制作です。
+
+```text
+battle/backgrounds/field
+battle/backgrounds/forest
+battle/backgrounds/desert
+battle/backgrounds/mountain
+battle/backgrounds/swamp
+battle/backgrounds/cave_dungeon
+battle/backgrounds/castle_interior
+```
+
+モンスター本体が完成していても、背景の完成数には加えません。画像寸法は戦闘画面の表示領域を確認してから決めます。
+
+### 8.2 エフェクト
+
+制作計画の10系統が未制作です。
+
+```text
+effects/physical_hit または effects/slash
+effects/fire
+effects/ice
+effects/lightning
+effects/heal
+effects/poison
+effects/buff
+effects/debuff
+effects/warp
+effects/level_up
+```
+
+通常は1系統3〜6フレームの小セットから始めます。`warp` は第6節の4〜8フレームを優先し、同じ演出を使う場合は一組を共用します。打撃と斬撃を両方必要にする場合は、1系統の代替案から2系統へ増やしたことを台帳へ反映します。
+
+## 9. P3: 任意の仕上げ
+
+以下は未制作ですが、P0/P1の完成前に必須化しません。
+
+```text
+effects/weather_rain
+effects/weather_snow
+effects/weather_fog
+effects/screen_vignette
+effects/water_reflection
+objects/animated_flag
+objects/animated_torch
+objects/special_quest_object
+battle/boss_arena_decoration
+illustration/opening_key_visual
+illustration/ending_key_visual
+characters/portrait_dialogue
+```
+
+`animated_torch` は第6節のたいまつと同じ用途であれば共用します。人物の立ち絵・表情は登場人数と演出に依存するため、全員分の必要枚数は未確定です。
+
+## 10. 次に制作する順番と完了の記録
+
+1. 新方式の基本不足である砂漠・沼・縦橋・結界を補い、町・城・洞窟の入口用途を決めます。
+2. 水際16形状×4フレーム、道の残り12形状、橋の端部、草原と土などの境界を制作し、比較候補と合わせて一つのフィールドセットにします。
+3. 町、室内、城内、ダンジョンの最低部材を順に作り、それぞれ1枚のマップで配置を確認します。
+4. 主人公8歩行フレームと、NPC最小4系統32歩行フレームを制作します。
+5. 宝箱、看板、ドア、階段、サービス表示を揃え、地域セットとの共用関係を確定します。
+6. 地形差分と壁の拡張、動く炎やワープを追加します。
+7. UI、戦闘背景、戦闘エフェクトを追加し、その後に任意の仕上げへ進みます。
+
+画像ファイルが存在したら制作済み候補として記録します。実用セットの完了は、原稿と変換条件が追跡でき、必要な形状・フレームが揃い、ManifestとAtlasが検証を通り、原寸または整数倍の配置で読めることを確認した段階で記録します。正式採用と旧素材の差し替えは、対象キーと実際の参照変更を別に記録します。
+
+この一覧から、未制作PNGの全体総数は確定しません。確定しているのは、旧フィールド86枚、今回の16題材×2方式×2解像度、4地域最低52項目と追加候補25項目、最小歩行40フレームなどです。地形の形状展開、共有物体、複数マス部材、追加NPCによる重複や増分を確定してから、次の制作バッチごとに実枚数を算出します。
+
+## 11. 棚卸しの根拠
+
+1. [旧フィールドManifest](../assets/tilesets/overworld/manifest.json)、[制作状態](../assets/tilesets/overworld/production.json)、[86枚の制作記録](./overworld-tileset-r001.md)。
+2. [今回の制作方式比較](./map-chip-method-comparison.md)と `assets/tilesets/method-comparison-r001/` 直下の4セットのManifest。
+3. [既存モンスターManifest](../assets/monsters/manifest.json)、[高精細Manifest](../assets/monsters/rendered/manifest.json)。
+4. [素材制作計画](./asset-production-plan.md)の地域、キャラクター、物体、UI、背景、エフェクトの各項目。
+5. 基準masterのGit treeでは、`assets/tilesets/town/`、`interior/`、`castle/`、`dungeon/`、`assets/characters/`、`assets/objects/`、`assets/ui/`、`assets/effects/`、`assets/battle/backgrounds/` に素材ファイルがないことを確認しました。比較セットの別保存を、これらの地域別セットの完成としては扱っていません。

@@ -1,0 +1,700 @@
+{
+  "date": "2026-10-04",
+  "base_repository": "TomTomYoung/DQ1Editor",
+  "base_commit": "3d212212a34a56c23da5891fe30d7f975a389bfd",
+  "counting_policy": "Concepts, designs, resolution derivatives and PNG/frame counts are separate. No total missing PNG count is claimed.",
+  "old_overworld": {
+    "manifest_tiles": 86,
+    "source_files": 86,
+    "project_files": 86,
+    "job_files": 86,
+    "status": "candidate",
+    "user_approved": false,
+    "animations": 17,
+    "autotiles": 1,
+    "water_shapes": 16,
+    "water_frames_per_shape": 4,
+    "water_unique_frames": 64,
+    "swamp_frames": 3,
+    "tiles": [
+      {
+        "id": 0,
+        "name": "grass"
+      },
+      {
+        "id": 1,
+        "name": "forest"
+      },
+      {
+        "id": 2,
+        "name": "desert"
+      },
+      {
+        "id": 3,
+        "name": "mountain"
+      },
+      {
+        "id": 4,
+        "name": "water"
+      },
+      {
+        "id": 5,
+        "name": "swamp"
+      },
+      {
+        "id": 6,
+        "name": "bridge_horizontal"
+      },
+      {
+        "id": 7,
+        "name": "bridge_vertical"
+      },
+      {
+        "id": 8,
+        "name": "town_entrance"
+      },
+      {
+        "id": 9,
+        "name": "castle_entrance"
+      },
+      {
+        "id": 10,
+        "name": "cave_entrance"
+      },
+      {
+        "id": 11,
+        "name": "barrier"
+      },
+      {
+        "id": 12,
+        "name": "grass_variant_01"
+      },
+      {
+        "id": 13,
+        "name": "grass_variant_02"
+      },
+      {
+        "id": 14,
+        "name": "forest_variant_01"
+      },
+      {
+        "id": 15,
+        "name": "forest_variant_02"
+      },
+      {
+        "id": 16,
+        "name": "desert_variant_01"
+      },
+      {
+        "id": 17,
+        "name": "desert_variant_02"
+      },
+      {
+        "id": 18,
+        "name": "mountain_variant_01"
+      },
+      {
+        "id": 19,
+        "name": "mountain_variant_02"
+      },
+      {
+        "id": 20,
+        "name": "mountain_variant_03"
+      },
+      {
+        "id": 21,
+        "name": "water_frame_01"
+      },
+      {
+        "id": 22,
+        "name": "water_frame_02"
+      },
+      {
+        "id": 23,
+        "name": "water_frame_03"
+      },
+      {
+        "id": 24,
+        "name": "swamp_frame_01"
+      },
+      {
+        "id": 25,
+        "name": "swamp_frame_02"
+      },
+      {
+        "id": 100,
+        "name": "shore_00_f0"
+      },
+      {
+        "id": 101,
+        "name": "shore_00_f1"
+      },
+      {
+        "id": 102,
+        "name": "shore_00_f2"
+      },
+      {
+        "id": 103,
+        "name": "shore_00_f3"
+      },
+      {
+        "id": 104,
+        "name": "shore_01_f0"
+      },
+      {
+        "id": 105,
+        "name": "shore_01_f1"
+      },
+      {
+        "id": 106,
+        "name": "shore_01_f2"
+      },
+      {
+        "id": 107,
+        "name": "shore_01_f3"
+      },
+      {
+        "id": 108,
+        "name": "shore_02_f0"
+      },
+      {
+        "id": 109,
+        "name": "shore_02_f1"
+      },
+      {
+        "id": 110,
+        "name": "shore_02_f2"
+      },
+      {
+        "id": 111,
+        "name": "shore_02_f3"
+      },
+      {
+        "id": 112,
+        "name": "shore_03_f0"
+      },
+      {
+        "id": 113,
+        "name": "shore_03_f1"
+      },
+      {
+        "id": 114,
+        "name": "shore_03_f2"
+      },
+      {
+        "id": 115,
+        "name": "shore_03_f3"
+      },
+      {
+        "id": 116,
+        "name": "shore_04_f0"
+      },
+      {
+        "id": 117,
+        "name": "shore_04_f1"
+      },
+      {
+        "id": 118,
+        "name": "shore_04_f2"
+      },
+      {
+        "id": 119,
+        "name": "shore_04_f3"
+      },
+      {
+        "id": 120,
+        "name": "shore_05_f0"
+      },
+      {
+        "id": 121,
+        "name": "shore_05_f1"
+      },
+      {
+        "id": 122,
+        "name": "shore_05_f2"
+      },
+      {
+        "id": 123,
+        "name": "shore_05_f3"
+      },
+      {
+        "id": 124,
+        "name": "shore_06_f0"
+      },
+      {
+        "id": 125,
+        "name": "shore_06_f1"
+      },
+      {
+        "id": 126,
+        "name": "shore_06_f2"
+      },
+      {
+        "id": 127,
+        "name": "shore_06_f3"
+      },
+      {
+        "id": 128,
+        "name": "shore_07_f0"
+      },
+      {
+        "id": 129,
+        "name": "shore_07_f1"
+      },
+      {
+        "id": 130,
+        "name": "shore_07_f2"
+      },
+      {
+        "id": 131,
+        "name": "shore_07_f3"
+      },
+      {
+        "id": 132,
+        "name": "shore_08_f0"
+      },
+      {
+        "id": 133,
+        "name": "shore_08_f1"
+      },
+      {
+        "id": 134,
+        "name": "shore_08_f2"
+      },
+      {
+        "id": 135,
+        "name": "shore_08_f3"
+      },
+      {
+        "id": 136,
+        "name": "shore_09_f0"
+      },
+      {
+        "id": 137,
+        "name": "shore_09_f1"
+      },
+      {
+        "id": 138,
+        "name": "shore_09_f2"
+      },
+      {
+        "id": 139,
+        "name": "shore_09_f3"
+      },
+      {
+        "id": 140,
+        "name": "shore_10_f0"
+      },
+      {
+        "id": 141,
+        "name": "shore_10_f1"
+      },
+      {
+        "id": 142,
+        "name": "shore_10_f2"
+      },
+      {
+        "id": 143,
+        "name": "shore_10_f3"
+      },
+      {
+        "id": 144,
+        "name": "shore_11_f0"
+      },
+      {
+        "id": 145,
+        "name": "shore_11_f1"
+      },
+      {
+        "id": 146,
+        "name": "shore_11_f2"
+      },
+      {
+        "id": 147,
+        "name": "shore_11_f3"
+      },
+      {
+        "id": 148,
+        "name": "shore_12_f0"
+      },
+      {
+        "id": 149,
+        "name": "shore_12_f1"
+      },
+      {
+        "id": 150,
+        "name": "shore_12_f2"
+      },
+      {
+        "id": 151,
+        "name": "shore_12_f3"
+      },
+      {
+        "id": 152,
+        "name": "shore_13_f0"
+      },
+      {
+        "id": 153,
+        "name": "shore_13_f1"
+      },
+      {
+        "id": 154,
+        "name": "shore_13_f2"
+      },
+      {
+        "id": 155,
+        "name": "shore_13_f3"
+      },
+      {
+        "id": 156,
+        "name": "shore_14_f0"
+      },
+      {
+        "id": 157,
+        "name": "shore_14_f1"
+      },
+      {
+        "id": 158,
+        "name": "shore_14_f2"
+      },
+      {
+        "id": 159,
+        "name": "shore_14_f3"
+      }
+    ]
+  },
+  "monster_production": {
+    "approved_count": 40,
+    "approved_revisions": [
+      1
+    ],
+    "approved_png_count": 40,
+    "large640_png_count": 40,
+    "rendered_manifest_count": 40,
+    "rendered_entries": 40,
+    "rendered_missing_referenced_files": [],
+    "unassigned_extras": [
+      {
+        "path": "assets/monsters/rendered/640/ember_imp_variant.png",
+        "status": "unassigned"
+      },
+      {
+        "path": "assets/monsters/rendered/640/plague_moth_shaman.png",
+        "status": "unassigned"
+      }
+    ],
+    "not_missing": true
+  },
+  "comparison_sets": [
+    {
+      "source_manifest_path": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison/generated/32px/manifest.json",
+      "proposed_repository_path": "assets/tilesets/method-comparison-r001/sets/generated-32/manifest.json",
+      "sha256_at_inventory": "d923199c12494a13bf442b3812cf3f81f2170a1d6752298e134ba14677ec8303",
+      "tileset_id_at_inventory": "comparison-generated-32",
+      "tiles": 16,
+      "tile_dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "names": [
+        "grass_a",
+        "grass_b",
+        "dirt",
+        "water",
+        "tree",
+        "forest",
+        "rock",
+        "mountain",
+        "path_vertical",
+        "path_horizontal",
+        "path_corner_ne",
+        "path_cross",
+        "cottage",
+        "castle",
+        "cave",
+        "bridge_horizontal"
+      ],
+      "animations": 0,
+      "autotiles": 0,
+      "state": "comparison-candidate"
+    },
+    {
+      "source_manifest_path": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison/generated/16px/manifest.json",
+      "proposed_repository_path": "assets/tilesets/method-comparison-r001/sets/generated-16/manifest.json",
+      "sha256_at_inventory": "9357289c4c1716913a7cdf82e1a60c7ccf33e703f4271c229cbcc01b46876555",
+      "tileset_id_at_inventory": "comparison-generated-16",
+      "tiles": 16,
+      "tile_dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "names": [
+        "grass_a",
+        "grass_b",
+        "dirt",
+        "water",
+        "tree",
+        "forest",
+        "rock",
+        "mountain",
+        "path_vertical",
+        "path_horizontal",
+        "path_corner_ne",
+        "path_cross",
+        "cottage",
+        "castle",
+        "cave",
+        "bridge_horizontal"
+      ],
+      "animations": 0,
+      "autotiles": 0,
+      "state": "comparison-candidate"
+    },
+    {
+      "source_manifest_path": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison/aipaint/32px/manifest.json",
+      "proposed_repository_path": "assets/tilesets/method-comparison-r001/sets/aipaint-32/manifest.json",
+      "sha256_at_inventory": "e6bb53c33ef1a20da56c9afd8c000fc5d234e6fbec8b511c587c043357d910e7",
+      "tileset_id_at_inventory": "comparison-aipaint-32",
+      "tiles": 16,
+      "tile_dimensions": {
+        "width": 32,
+        "height": 32
+      },
+      "names": [
+        "grass_a",
+        "grass_b",
+        "dirt",
+        "water",
+        "tree",
+        "forest",
+        "rock",
+        "mountain",
+        "path_vertical",
+        "path_horizontal",
+        "path_corner_ne",
+        "path_cross",
+        "cottage",
+        "castle",
+        "cave",
+        "bridge_horizontal"
+      ],
+      "animations": 0,
+      "autotiles": 0,
+      "state": "comparison-candidate"
+    },
+    {
+      "source_manifest_path": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison/aipaint/16px/manifest.json",
+      "proposed_repository_path": "assets/tilesets/method-comparison-r001/sets/aipaint-16/manifest.json",
+      "sha256_at_inventory": "bc9fb6ec08c2cafea3ecd8065b635ff15b50fa77a9385c6ffd179e420df97d06",
+      "tileset_id_at_inventory": "comparison-aipaint-16",
+      "tiles": 16,
+      "tile_dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "names": [
+        "grass_a",
+        "grass_b",
+        "dirt",
+        "water",
+        "tree",
+        "forest",
+        "rock",
+        "mountain",
+        "path_vertical",
+        "path_horizontal",
+        "path_corner_ne",
+        "path_cross",
+        "cottage",
+        "castle",
+        "cave",
+        "bridge_horizontal"
+      ],
+      "animations": 0,
+      "autotiles": 0,
+      "state": "comparison-candidate"
+    }
+  ],
+  "base_tree_unproduced_roots": {
+    "assets/tilesets/town/": 0,
+    "assets/tilesets/castle/": 0,
+    "assets/tilesets/interior/": 0,
+    "assets/tilesets/dungeon/": 0,
+    "assets/characters/": 0,
+    "assets/objects/": 0,
+    "assets/ui/": 0,
+    "assets/effects/": 0,
+    "assets/battle/backgrounds/": 0
+  },
+  "regional_minimum": {
+    "town": {
+      "count": 18,
+      "keys": [
+        "town/grass",
+        "town/dirt_road",
+        "town/stone_road",
+        "town/water",
+        "town/bridge",
+        "town/house_wall",
+        "town/house_roof",
+        "town/house_roof_edge",
+        "town/house_door_closed",
+        "town/house_door_open",
+        "town/fence",
+        "town/tree",
+        "town/flower",
+        "town/well",
+        "town/sign",
+        "town/shop_sign",
+        "town/inn_sign",
+        "town/healer_sign"
+      ]
+    },
+    "interior": {
+      "count": 13,
+      "keys": [
+        "interior/wood_floor",
+        "interior/stone_floor",
+        "interior/wall",
+        "interior/wall_edge",
+        "interior/counter",
+        "interior/shelf",
+        "interior/table",
+        "interior/chair",
+        "interior/bed",
+        "interior/fireplace",
+        "interior/door_closed",
+        "interior/door_open",
+        "interior/rug"
+      ]
+    },
+    "castle": {
+      "count": 12,
+      "keys": [
+        "castle/stone_floor",
+        "castle/stone_floor_variant",
+        "castle/wall",
+        "castle/wall_edge",
+        "castle/pillar",
+        "castle/door_closed",
+        "castle/door_open",
+        "castle/stairs_up",
+        "castle/stairs_down",
+        "castle/throne",
+        "castle/carpet",
+        "castle/railing"
+      ]
+    },
+    "dungeon": {
+      "count": 9,
+      "keys": [
+        "dungeon/dungeon_floor",
+        "dungeon/dungeon_floor_variant",
+        "dungeon/wall",
+        "dungeon/wall_edge",
+        "dungeon/door_closed",
+        "dungeon/door_open",
+        "dungeon/stairs_up",
+        "dungeon/stairs_down",
+        "dungeon/barrier"
+      ]
+    }
+  },
+  "regional_optional": {
+    "town": {
+      "count": 6,
+      "keys": [
+        "town/barrel",
+        "town/crate",
+        "town/lamp",
+        "town/bench",
+        "town/small_garden",
+        "town/stone_border"
+      ]
+    },
+    "interior": {
+      "count": 7,
+      "keys": [
+        "interior/cupboard",
+        "interior/pot",
+        "interior/barrel",
+        "interior/crate",
+        "interior/bookshelf",
+        "interior/window",
+        "interior/plant"
+      ]
+    },
+    "castle": {
+      "count": 5,
+      "keys": [
+        "castle/brazier",
+        "castle/banner",
+        "castle/statue",
+        "castle/window",
+        "castle/bookshelf"
+      ]
+    },
+    "dungeon": {
+      "count": 7,
+      "keys": [
+        "dungeon/pit",
+        "dungeon/crack",
+        "dungeon/rubble",
+        "dungeon/pillar",
+        "dungeon/water_pool",
+        "dungeon/moss_floor",
+        "dungeon/bones"
+      ]
+    }
+  },
+  "regional_minimum_count": 52,
+  "regional_optional_count": 25,
+  "walking_minimum": {
+    "hero": 8,
+    "npc_archetypes": 4,
+    "npc_frames_each": 8,
+    "npc_frames": 32,
+    "total_frames": 40
+  },
+  "new_standard_gaps": {
+    "basic_missing_names": [
+      "desert",
+      "swamp",
+      "bridge_vertical",
+      "barrier"
+    ],
+    "entrance_mapping_pending": [
+      "town_entrance",
+      "castle_entrance",
+      "cave_entrance"
+    ],
+    "road_existing_names": [
+      "path_vertical",
+      "path_horizontal",
+      "path_corner_ne",
+      "path_cross"
+    ],
+    "road_missing_names": [
+      "path_isolated",
+      "path_end_n",
+      "path_end_e",
+      "path_end_s",
+      "path_end_w",
+      "path_corner_se",
+      "path_corner_nw",
+      "path_corner_sw",
+      "path_t_nes",
+      "path_t_new",
+      "path_t_nsw",
+      "path_t_esw"
+    ],
+    "water_slots_total": 64,
+    "water_new_pixels_if_current_frame_accepted": 63,
+    "bridge_end_missing_names": [
+      "bridge_end_w",
+      "bridge_end_e",
+      "bridge_end_n",
+      "bridge_end_s"
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "format": "dq1editor-source-preservation",
+  "version": 1,
+  "scope": "generated comparison artwork and original inputs",
+  "source_root_at_capture": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison",
+  "destination_base": "assets/tilesets/method-comparison-r001",
+  "policy": "PNG, prompt, extraction, palette and sample-map originals are preserved byte-for-byte. Active collection manifests adapt IDs and safe local paths; their original manifests are archived without changes.",
+  "records": [
+    {
+      "source": "generated/16px/atlas.png",
+      "destination": "generated-16/atlas.png",
+      "bytes": 2144,
+      "sha256": "c6c5678b4c0e1bc8369bf5c7f60b9c64151fb40da8366d2043869279d970aee1"
+    },
+    {
+      "source": "generated/16px/bridge_horizontal.png",
+      "destination": "generated-16/source/bridge_horizontal.png",
+      "bytes": 213,
+      "sha256": "95bea2637463bf4febc751491045d5a9d072678cd310622373b0c7d93d77b0cf"
+    },
+    {
+      "source": "generated/16px/castle.png",
+      "destination": "generated-16/source/castle.png",
+      "bytes": 354,
+      "sha256": "4923cb05264b91a10eacf299b0e3d8fd85cad5acd102e3f34efc713f342341fd"
+    },
+    {
+      "source": "generated/16px/cave.png",
+      "destination": "generated-16/source/cave.png",
+      "bytes": 417,
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    },
+    {
+      "source": "generated/16px/cottage.png",
+      "destination": "generated-16/source/cottage.png",
+      "bytes": 280,
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    },
+    {
+      "source": "generated/16px/dirt.png",
+      "destination": "generated-16/source/dirt.png",
+      "bytes": 110,
+      "sha256": "d4a35522e6860ae88a30749ce5807cad13194bc6eb143ccd8ba572cf171cbdbb"
+    },
+    {
+      "source": "generated/16px/forest.png",
+      "destination": "generated-16/source/forest.png",
+      "bytes": 356,
+      "sha256": "b185a7e6b0ef7369d71c57447adb9bbdeedfec19e1ba14f48a1650403f0c0c1e"
+    },
+    {
+      "source": "generated/16px/grass_a.png",
+      "destination": "generated-16/source/grass_a.png",
+      "bytes": 86,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "source": "generated/16px/grass_b.png",
+      "destination": "generated-16/source/grass_b.png",
+      "bytes": 86,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "source": "generated/16px/manifest.json",
+      "destination": "source/generated/historical-manifest-16.json",
+      "bytes": 6654,
+      "sha256": "9357289c4c1716913a7cdf82e1a60c7ccf33e703f4271c229cbcc01b46876555"
+    },
+    {
+      "source": "generated/16px/mountain.png",
+      "destination": "generated-16/source/mountain.png",
+      "bytes": 392,
+      "sha256": "d426308a863d3b0a328b99c555236e65d04871ce17db33f5e2ceae5b005831bc"
+    },
+    {
+      "source": "generated/16px/path_corner_ne.png",
+      "destination": "generated-16/source/path_corner_ne.png",
+      "bytes": 210,
+      "sha256": "b4ee9e4a621c3fc0a1ed85d2d27986469a680b5ac385c0d4da9cf2d3a08a249a"
+    },
+    {
+      "source": "generated/16px/path_cross.png",
+      "destination": "generated-16/source/path_cross.png",
+      "bytes": 205,
+      "sha256": "5139272f7f80fcc4c084f622d1d7d453b6b6cd2b1b30c793539095e4c52a806d"
+    },
+    {
+      "source": "generated/16px/path_horizontal.png",
+      "destination": "generated-16/source/path_horizontal.png",
+      "bytes": 160,
+      "sha256": "a00c6f858dbb7522d3075f39e8ea790d2b70e04382eb55df5a21a1d29cf5190a"
+    },
+    {
+      "source": "generated/16px/path_vertical.png",
+      "destination": "generated-16/source/path_vertical.png",
+      "bytes": 172,
+      "sha256": "c2f1e3c565f2b1645bf309156f1c114fa3e3220ebda0b03560abec4d06c86024"
+    },
+    {
+      "source": "generated/16px/rock.png",
+      "destination": "generated-16/source/rock.png",
+      "bytes": 370,
+      "sha256": "02aa2ba17aa976b0c6e435aa296e38c9b9a4ddbf3d5d38a7ab989731730e320d"
+    },
+    {
+      "source": "generated/16px/sample-map.json",
+      "destination": "generated-16/sample-map.json",
+      "bytes": 6116,
+      "sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00"
+    },
+    {
+      "source": "generated/16px/sample-map.png",
+      "destination": "generated-16/sample-map.png",
+      "bytes": 4191,
+      "sha256": "c978d59df18e0b022973bc9d9271abc0b87dbe54ed6a45c4d635d4c430b18ad4"
+    },
+    {
+      "source": "generated/16px/tree.png",
+      "destination": "generated-16/source/tree.png",
+      "bytes": 331,
+      "sha256": "0ae4120b68609b23edc7eba5c858648673ae08eba53b34dfa6b67289663a10b0"
+    },
+    {
+      "source": "generated/16px/water.png",
+      "destination": "generated-16/source/water.png",
+      "bytes": 86,
+      "sha256": "8e090b873ed939afbb70ffffd7ce5f466fd73e5a61f65ab4226d9b5da190465e"
+    },
+    {
+      "source": "generated/32px/atlas.png",
+      "destination": "generated-32/atlas.png",
+      "bytes": 5968,
+      "sha256": "b19942bd9e73c956ea27137902ac2175efb888db2c2f286c9d6184f11ed2f9aa"
+    },
+    {
+      "source": "generated/32px/bridge_horizontal.png",
+      "destination": "generated-32/source/bridge_horizontal.png",
+      "bytes": 383,
+      "sha256": "4673e8810bfcc6371c509dac37a25f4b85ec1dfdd5f327eab1c88d9226d0cb88"
+    },
+    {
+      "source": "generated/32px/castle.png",
+      "destination": "generated-32/source/castle.png",
+      "bytes": 820,
+      "sha256": "85530d90e274a1c4e5054c5d201773d1ebd8201afc9505ee17bc4540a128ee6d"
+    },
+    {
+      "source": "generated/32px/cave.png",
+      "destination": "generated-32/source/cave.png",
+      "bytes": 935,
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "source": "generated/32px/cottage.png",
+      "destination": "generated-32/source/cottage.png",
+      "bytes": 688,
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "source": "generated/32px/dirt.png",
+      "destination": "generated-32/source/dirt.png",
+      "bytes": 284,
+      "sha256": "1898d7eae609a91cd7c0bd3c37429bfdd3270f0e901af781f6defa8a9911d713"
+    },
+    {
+      "source": "generated/32px/forest.png",
+      "destination": "generated-32/source/forest.png",
+      "bytes": 796,
+      "sha256": "56dc1ae9eeeaac6757dc663fce2eb97c67c49de4fdf335f45f62239b6a369f88"
+    },
+    {
+      "source": "generated/32px/grass_a.png",
+      "destination": "generated-32/source/grass_a.png",
+      "bytes": 135,
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "source": "generated/32px/grass_b.png",
+      "destination": "generated-32/source/grass_b.png",
+      "bytes": 266,
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "source": "generated/32px/manifest.json",
+      "destination": "source/generated/historical-manifest-32.json",
+      "bytes": 6656,
+      "sha256": "d923199c12494a13bf442b3812cf3f81f2170a1d6752298e134ba14677ec8303"
+    },
+    {
+      "source": "generated/32px/mountain.png",
+      "destination": "generated-32/source/mountain.png",
+      "bytes": 1000,
+      "sha256": "d45767b0353038f80465ea9152a838ba610a329a018fdfb742ed96b9c9200f5b"
+    },
+    {
+      "source": "generated/32px/path_corner_ne.png",
+      "destination": "generated-32/source/path_corner_ne.png",
+      "bytes": 443,
+      "sha256": "d2e47e223a418f1c358cfc53b2a05ec1803f78e81962c36b6cb7f98483c4a83c"
+    },
+    {
+      "source": "generated/32px/path_cross.png",
+      "destination": "generated-32/source/path_cross.png",
+      "bytes": 481,
+      "sha256": "5f3f8a0af8a34b5df72ac709f885e3a214492348eaa7c08d7ebb1525a5db0efd"
+    },
+    {
+      "source": "generated/32px/path_horizontal.png",
+      "destination": "generated-32/source/path_horizontal.png",
+      "bytes": 354,
+      "sha256": "849ee990bfb91cb7eb8d32355e4d45aad095ecc04771ab50c271402ae8a8e50b"
+    },
+    {
+      "source": "generated/32px/path_vertical.png",
+      "destination": "generated-32/source/path_vertical.png",
+      "bytes": 404,
+      "sha256": "f714acbf5fac0a9f7e6d581489f79172323a470c290d8de83adb928efcc7cb90"
+    },
+    {
+      "source": "generated/32px/rock.png",
+      "destination": "generated-32/source/rock.png",
+      "bytes": 796,
+      "sha256": "b56edb04c33bdba8c86879a0b86664b9e06b41623d56caeabb41152c9cadb24b"
+    },
+    {
+      "source": "generated/32px/sample-map.json",
+      "destination": "generated-32/sample-map.json",
+      "bytes": 6116,
+      "sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00"
+    },
+    {
+      "source": "generated/32px/sample-map.png",
+      "destination": "generated-32/sample-map.png",
+      "bytes": 15665,
+      "sha256": "06da2489b7edd6d939d391f433e8de321741e2655846c9aa53f65f0a08e09108"
+    },
+    {
+      "source": "generated/32px/tree.png",
+      "destination": "generated-32/source/tree.png",
+      "bytes": 650,
+      "sha256": "4a00aba0c724fd0a230faaed9620d7dfc3b240c8c11adf62ad73db9ae8df2000"
+    },
+    {
+      "source": "generated/32px/water.png",
+      "destination": "generated-32/source/water.png",
+      "bytes": 108,
+      "sha256": "5bbab14b159dc807a6682ac350ecf49aa6244fa857f80801da204ab1a627d466"
+    },
+    {
+      "source": "generated/extraction.json",
+      "destination": "source/generated/extraction.json",
+      "bytes": 2222,
+      "sha256": "916789d7b644aa1e8b411107f416e40d276d64f1e22a5c9b91d480a7af311072"
+    },
+    {
+      "source": "generated/extraction.json",
+      "destination": "generated-32/original/extraction.json",
+      "bytes": 2222,
+      "sha256": "916789d7b644aa1e8b411107f416e40d276d64f1e22a5c9b91d480a7af311072"
+    },
+    {
+      "source": "generated/extraction.json",
+      "destination": "generated-16/original/extraction.json",
+      "bytes": 2222,
+      "sha256": "916789d7b644aa1e8b411107f416e40d276d64f1e22a5c9b91d480a7af311072"
+    },
+    {
+      "source": "generated/preview-32.png",
+      "destination": "source/generated/preview-32.png",
+      "bytes": 13443,
+      "sha256": "dea4689c9454c68ac7c10671f6d35de5aff708715c479b4cd84a93b879899566"
+    },
+    {
+      "source": "generated/source-atlas.png",
+      "destination": "source/generated/source-atlas.png",
+      "bytes": 2260837,
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "source": "generated/source-atlas.png",
+      "destination": "generated-32/original/source-atlas.png",
+      "bytes": 2260837,
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "source": "generated/source-atlas.png",
+      "destination": "generated-16/original/source-atlas.png",
+      "bytes": 2260837,
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "source": "palette.json",
+      "destination": "source/generated/palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "source": "palette.json",
+      "destination": "generated-32/original/palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "source": "palette.json",
+      "destination": "generated-16/original/palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "source": "prompt.txt",
+      "destination": "source/generated/prompt.txt",
+      "bytes": 4495,
+      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+    },
+    {
+      "source": "prompt.txt",
+      "destination": "generated-32/original/prompt.txt",
+      "bytes": 4495,
+      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+    },
+    {
+      "source": "prompt.txt",
+      "destination": "generated-16/original/prompt.txt",
+      "bytes": 4495,
+      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+    },
+    {
+      "source": "sample-map-layout.json",
+      "destination": "source/generated/sample-map-layout.json",
+      "bytes": 1354,
+      "sha256": "d33a264224b5b7e8c4f2eee21c951d530aad1b555c453eb8905958bd54ac3f26"
+    }
+  ]
+}

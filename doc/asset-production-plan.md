@@ -1,6 +1,6 @@
 # DQ1Editor 素材制作計画
 
-最終更新: 2026-09-13 (JST)
+最終更新: 2026-10-04 (JST)
 対象: `master`
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
@@ -12,13 +12,15 @@ monster pixel-art approved      40 / 40
 monster large/640               40 / 40
 monster rendered high-detail    40 / 40
 
-map chip / tileset asset        ほぼ未着手
+overworld AIPaint r001          86枚 / 16px / candidate
+method comparison r001         同じ16種類 × 2方式 × 2寸法 / candidate
+town / castle / interior / dungeon tileset  未制作
 character sprite                未着手
 map object / event sprite       未着手
 UI / effect                     未着手
 ```
 
-現状 `assets/` 配下は実質monster中心です。次のcontent bottleneckはmap chip / tilesetです。
+フィールド用の旧86枚は実在し、水際・アニメーションもあります。2026-10-04の比較素材は生成版とAIPaint直接作画版を両方保持します。次は新しい標準方式による不足形状の補完と、町・室内・城・ダンジョンの制作です。現在の不足は [asset-missing-list.md](./asset-missing-list.md)、今回の比較と制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md) に記録します。
 
 ---
 
@@ -26,13 +28,15 @@ UI / effect                     未着手
 
 ### 1.1 標準制作ツールと表現形式
 
-特別な指示がない限り、visual assetはGitHubの[AIPaint](https://github.com/TomTomYoung/AIPaint)を用いてドット絵として制作します。
+2026-10-04のユーザー指示により、このプロジェクトの今後の主な制作方式を「画像生成 → ドット化」に変更します。原画を生成し、対象チップ寸法へ縮小し、セットごとに決めたパレットへ減色して、ゲーム用の画素画像に仕上げます。
 
 この原則はmap chip、character、NPC、object、UI icon、effect、monsterの新規素材と差し替え素材に適用します。
 
-制作時は使用したAIPaintのcommit SHAを記録します。可能な場合は再編集用projectと再生成用jobをsource PNGとともに保存し、同じ入力から制作経路を追跡できるようにします。
+生成原画、英語プロンプトと日本語訳、切り出し座標、縮小・減色設定、パレット、変換スクリプト、個別PNG、Manifest、Atlas、配置見本、検証結果を保存します。ドット化後の輪郭・接続・色の修正には[AIPaint](https://github.com/TomTomYoung/AIPaint)を使えます。AIPaintを使った場合はcommit SHAと編集原稿・描画ジョブも保持します。
 
-高精細画、イラスト、写真調、他ツールなど別方式を使用するのは、ユーザーがその素材について個別に指定した場合に限ります。明示指示がない状態で、制作担当者の判断だけにより別方式へ切り替えません。
+今回の生成版とAIPaint直接作画版は、比較記録としてどちらも残します。制作方式の選択を、各素材の正式採用や既存マップの自動差し替えとして扱いません。既存のAIPaint86枚と採用済みmonsterも保持し、新版が必要な場合は用途に対応する別版として制作します。
+
+比較バッチは `assets/tilesets/method-comparison-r001/` です。生成は1回、AIPaintは初稿確認後に森林と岩を修正した試作なので、この比較を両方式の上限性能とはみなしません。今回の固定16色で消えた水面の模様などは、次の原画・パレット・減色設定で改善する対象です。
 
 ### 1.2 最初は16×16を基準にする
 
@@ -42,7 +46,7 @@ Track Cのtileset manifest仕様例に合わせ、P0のmap chipは以下を基�
 logical tile size = 16 × 16
 ```
 
-将来32×32等の別tilesetを作ることは妨げませんが、最初のplayable setは16×16で統一します。
+既存フィールドのlogical tile sizeは16×16です。今回の比較は32×32原稿と16×16派生の両方を保存します。制作方式の変更だけで、既存マップの寸法や既定tilesetを変更しません。新しいセットの寸法は用途ごとに明示します。
 
 ### 1.3 tile IDとatlas位置を分離する
 
@@ -142,7 +146,7 @@ autotile優先:
 water / shoreline  bitmask-4 16 pattern
 ```
 
-最初に1セットだけ作るなら、**overworldが最優先**です。
+この最低構成・差分・水際16形状×4フレームは旧AIPaint r001に収録済みです。生成版16種類では砂漠、沼、縦橋、結界、町入口の用途確定、水際・動き・道の追加接続が残っています。素材自体の未制作と、生成版への移行未完を区別して [不足台帳](./asset-missing-list.md) を参照します。
 
 ### 2.2 Town tileset
 
@@ -402,7 +406,7 @@ Track Cではanimationとexplicit bitmask-4 autotileが実装済みなので、�
 優先autotile:
 
 ```text
-water shoreline       16 pattern
+water shoreline       16 pattern（旧AIPaint版あり、生成版を追加制作）
 castle wall           16 pattern
 dungeon wall          16 pattern
 interior wall         16 pattern
@@ -531,8 +535,8 @@ portrait / dialogue face
 次の順で作ると、途中段階からeditor上で実用確認できます。
 
 ```text
-1. overworld minimal tileset
-2. overworld shoreline autotile + water animation
+1. 生成版overworldの不足地形・用途・道と橋の接続を補完
+2. 生成版overworldの水際16形状と水面・沼アニメーション
 3. town minimal tileset
 4. interior minimal tileset
 5. castle minimal tileset
@@ -546,7 +550,7 @@ portrait / dialogue face
 13. polish asset
 ```
 
-**次に実際に作るべき素材は `overworld` map chip setです。**
+次に実際に作る対象は、生成版フィールドの不足素材です。旧86枚を制作済みとして扱い、新方式の不足と完全な未制作を [asset-missing-list.md](./asset-missing-list.md) に分けて記録します。町・室内・城・ダンジョンの最低構成へ順に進みます。
 
 ---
 

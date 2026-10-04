@@ -1,0 +1,43 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "method-comparison-r001",
+  "collection_id": "method-generated-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 16,
+  "tile_size": 32,
+  "purpose": "production-method-comparison",
+  "producer": {
+    "name": "Image generation and deterministic pixel conversion",
+    "execution": "Existing image-generation original, cropped and converted with Pillow and NumPy"
+  },
+  "method": "image-generation-to-pixels",
+  "method_selected_by_user": true,
+  "user_selection_scope": "production_method_only",
+  "selection_note": "ユーザーが選択したのは画像生成→ドット化の制作方式です。比較見本の画像自体は未承認です。",
+  "derived": false,
+  "master_collection_id": "method-generated-32",
+  "pipeline": [
+    "image-generation",
+    "recorded crop",
+    "BOX32",
+    "nearest16palette"
+  ],
+  "source_original": "original/source-atlas.png",
+  "prompt": "original/prompt.txt",
+  "extraction": "original/extraction.json",
+  "palette": "original/palette.json",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "palette_limit": 16,
+  "dither": false,
+  "manual_art_corrections": false,
+  "image_preservation": "All saved PNG files are byte-for-byte copies of the comparison deliverable.",
+  "limitations": [
+    "16種類の比較見本です。",
+    "海岸線・全方向の地形接続・アニメーションは含みません。"
+  ]
+}

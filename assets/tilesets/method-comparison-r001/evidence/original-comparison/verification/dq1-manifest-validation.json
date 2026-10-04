@@ -1,0 +1,81 @@
+{
+  "validator_repo": "TomTomYoung/DQ1Editor",
+  "validator_commit": "3d212212a34a56c23da5891fe30d7f975a389bfd",
+  "checked_at": "2026-10-04T01:16:39.149Z",
+  "scope": "Manifest parse, validate, serialize roundtrip, atlas PNG dimensions, preview-map data. Browser import and gameplay integration are not tested.",
+  "results": [
+    {
+      "path": "output/dq1-comparison/generated/32px/manifest.json",
+      "sha256": "d923199c12494a13bf442b3812cf3f81f2170a1d6752298e134ba14677ec8303",
+      "errors": [],
+      "tiles": 16,
+      "parse_ok": true,
+      "serialize_roundtrip_ok": true,
+      "atlas_dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "atlas_dimensions_match": true,
+      "preview_sample_ok": true,
+      "preview_sample_path": "output/dq1-comparison/generated/32px/sample-map.json",
+      "preview_sample_sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00",
+      "preview_sample_cells": 100,
+      "pass": true
+    },
+    {
+      "path": "output/dq1-comparison/generated/16px/manifest.json",
+      "sha256": "9357289c4c1716913a7cdf82e1a60c7ccf33e703f4271c229cbcc01b46876555",
+      "errors": [],
+      "tiles": 16,
+      "parse_ok": true,
+      "serialize_roundtrip_ok": true,
+      "atlas_dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "atlas_dimensions_match": true,
+      "preview_sample_ok": true,
+      "preview_sample_path": "output/dq1-comparison/generated/16px/sample-map.json",
+      "preview_sample_sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00",
+      "preview_sample_cells": 100,
+      "pass": true
+    },
+    {
+      "path": "output/dq1-comparison/aipaint/32px/manifest.json",
+      "sha256": "e6bb53c33ef1a20da56c9afd8c000fc5d234e6fbec8b511c587c043357d910e7",
+      "errors": [],
+      "tiles": 16,
+      "parse_ok": true,
+      "serialize_roundtrip_ok": true,
+      "atlas_dimensions": {
+        "width": 128,
+        "height": 128
+      },
+      "atlas_dimensions_match": true,
+      "preview_sample_ok": true,
+      "preview_sample_path": "output/dq1-comparison/aipaint/32px/sample-map.json",
+      "preview_sample_sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00",
+      "preview_sample_cells": 100,
+      "pass": true
+    },
+    {
+      "path": "output/dq1-comparison/aipaint/16px/manifest.json",
+      "sha256": "bc9fb6ec08c2cafea3ecd8065b635ff15b50fa77a9385c6ffd179e420df97d06",
+      "errors": [],
+      "tiles": 16,
+      "parse_ok": true,
+      "serialize_roundtrip_ok": true,
+      "atlas_dimensions": {
+        "width": 64,
+        "height": 64
+      },
+      "atlas_dimensions_match": true,
+      "preview_sample_ok": true,
+      "preview_sample_path": "output/dq1-comparison/aipaint/16px/sample-map.json",
+      "preview_sample_sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00",
+      "preview_sample_cells": 100,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

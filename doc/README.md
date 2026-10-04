@@ -1,6 +1,6 @@
 # DQ1Editor documentation
 
-最終更新: 2026-09-08 (JST)
+最終更新: 2026-10-04 (JST)
 対象: `master`
 
 この `doc/` は、現行実装・進捗・作業引継ぎ・monster asset pipeline・tileset / map chip・unified editor開発方針を整理するドキュメントです。
@@ -20,6 +20,8 @@
 
 を参照します。
 
+2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
+
 ---
 
 ## ドキュメント一覧
@@ -28,7 +30,9 @@
 - [progress.md](./progress.md) — 現在の到達点、完了済み、残課題、優先順位
 - [current-spec.md](./current-spec.md) — `index.html` / `editor.html` / `tileset.html` / unified / monster browser現行仕様
 - [gui-inventory.md](./gui-inventory.md) — 全5画面のGUI階層、操作対象、state、feedback、危険操作の棚卸し
-- [asset-production-plan.md](./asset-production-plan.md) — **ゲーム用visual asset制作計画。最優先はoverworld map chip**
+- [asset-production-plan.md](./asset-production-plan.md) — ゲーム用素材の制作方針と順序
+- [map-chip-method-comparison.md](./map-chip-method-comparison.md) — 生成からのドット化とAIPaint直接作画の比較・再制作手順
+- [asset-missing-list.md](./asset-missing-list.md) — 既存素材・新方式の不足・未制作素材の台帳
 - [unified-editor-design.md](./unified-editor-design.md) — gameplay / visual統合データモデル
 - [tileset-atlas-editor-spec.md](./tileset-atlas-editor-spec.md) — Track C: map chip / tileset / atlas editor仕様
 - [codex-track-c-instructions.md](./codex-track-c-instructions.md) — Track C hardening指示
@@ -96,17 +100,15 @@ browser smoke/E2E
 
 ## 次のcontent-production
 
-現在 `assets/` はmonster中心です。
+旧AIPaintフィールド16px素材は86枚、水際とアニメーションまであります。今回の比較16種類は2方式・2寸法の4セットとして、[method-comparison-r001](../assets/tilesets/method-comparison-r001/) に保持します。
 
-次に作るvisual assetはmap chipです。
-
-最初の推奨:
+次の制作対象:
 
 ```text
-overworld 16×16 tileset
+生成版overworldの不足地形・道と橋の接続・水際・アニメーション
 ```
 
-最低構成:
+旧AIPaintフィールドにある最低構成:
 
 ```text
 grass
@@ -126,8 +128,8 @@ barrier
 その後:
 
 ```text
-water shoreline autotile
-water animation
+生成版の水際と水面・沼アニメーション
+生成版の追加道路形状・橋端部・地形境界
 town tileset
 interior tileset
 castle tileset
@@ -139,7 +141,7 @@ UI / effect
 battle backgrounds
 ```
 
-詳細は [asset-production-plan.md](./asset-production-plan.md) を正本とします。
+制作方針は [asset-production-plan.md](./asset-production-plan.md)、現在の具体的な欠落は [asset-missing-list.md](./asset-missing-list.md) を正本とします。
 
 ---
 
