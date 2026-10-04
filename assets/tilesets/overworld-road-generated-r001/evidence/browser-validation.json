@@ -1,0 +1,790 @@
+{
+  "date": "2026-10-04",
+  "browser": "133.0.6943.0",
+  "results": [
+    {
+      "collection": "overworld-road-generated-r001-32",
+      "tiles": 17,
+      "road_shapes": 16,
+      "new_topology": 12,
+      "connection_adjusted_existing": 4,
+      "sample_dimensions": [
+        768,
+        512
+      ],
+      "autotile_masks": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 0,
+          "filename": "overworld-road-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 1,
+          "filename": "overworld-road-generated-r001-32-1.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 6,
+          "filename": "overworld-road-generated-r001-32-6.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 14,
+          "filename": "overworld-road-generated-r001-32-14.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "path_isolated",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "original_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17,
+      "selected_png_pixel_checks": 16,
+      "repeat_png_pixel_checks": 16,
+      "sample_png_pixels_match": true
+    },
+    {
+      "collection": "overworld-road-generated-r001-16",
+      "tiles": 17,
+      "road_shapes": 16,
+      "new_topology": 12,
+      "connection_adjusted_existing": 4,
+      "sample_dimensions": [
+        384,
+        256
+      ],
+      "autotile_masks": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 0,
+          "filename": "overworld-road-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 1,
+          "filename": "overworld-road-generated-r001-16-1.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 6,
+          "filename": "overworld-road-generated-r001-16-6.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 14,
+          "filename": "overworld-road-generated-r001-16-14.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "path_isolated",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_isolated",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_n",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_e",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_ne",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_s",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_vertical",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_se",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nes",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_end_w",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_nw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_horizontal",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_new",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_corner_sw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_nsw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_t_esw",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "path_cross",
+          "field": "comparison_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "original_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17,
+      "selected_png_pixel_checks": 16,
+      "repeat_png_pixel_checks": 16,
+      "sample_png_pixels_match": true
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "17 source images per collection via HTTP; representative PNG downloads 0/1/6/14; all16 mask selections and selected/repeat PNG pixel checks; full sample PNG pixel comparison; editor transfer; no gameplay apply"
+}

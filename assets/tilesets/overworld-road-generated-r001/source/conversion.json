@@ -1,0 +1,170 @@
+{
+  "format": "dq1editor-road-source",
+  "version": 1,
+  "base_master": "fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19",
+  "images": {
+    "path_vertical.png": {
+      "path": "reference/path_vertical.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f714acbf5fac0a9f7e6d581489f79172323a470c290d8de83adb928efcc7cb90",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/path_vertical.png"
+    },
+    "path_horizontal.png": {
+      "path": "reference/path_horizontal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "849ee990bfb91cb7eb8d32355e4d45aad095ecc04771ab50c271402ae8a8e50b",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/path_horizontal.png"
+    },
+    "path_corner_ne.png": {
+      "path": "reference/path_corner_ne.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d2e47e223a418f1c358cfc53b2a05ec1803f78e81962c36b6cb7f98483c4a83c",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/path_corner_ne.png"
+    },
+    "path_cross.png": {
+      "path": "reference/path_cross.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5f3f8a0af8a34b5df72ac709f885e3a214492348eaa7c08d7ebb1525a5db0efd",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/path_cross.png"
+    },
+    "grass_a.png": {
+      "path": "reference/grass_a.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png"
+    },
+    "comparison-atlas.png": {
+      "path": "reference/comparison-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png"
+    },
+    "path_isolated.png": {
+      "path": "generated/path_isolated.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "662714ffb8f9c03234e14be6ff4b038f9080ed2562a309115afb2efcaa15dadb"
+    },
+    "path_end_n.png": {
+      "path": "generated/path_end_n.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "00943f2fcbb6bceee1bd773e0272d043d9e0295c061aa15ef5d9031dbede714b"
+    },
+    "path_t_nes.png": {
+      "path": "generated/path_t_nes.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "49c76b8b1d1ff9f33b999b9895f76b72f2a17101be3f8ab935f909b1ec9c0e90"
+    }
+  },
+  "filter": "BOX",
+  "master_size": 32,
+  "derived_size": 16,
+  "palette": "../palette.json",
+  "distance": "sum squared RGB; first entry tie",
+  "dither": false,
+  "open_port": {
+    "core_x_inclusive": [
+      11,
+      20
+    ],
+    "core_color": "#C6A16A",
+    "border_x": [
+      10,
+      21
+    ],
+    "border_color": "#947B53",
+    "grass_color": "#568447",
+    "edge_rows": 2
+  },
+  "port_warp": {
+    "depth": 8,
+    "road_palette_indices": [
+      6,
+      7,
+      8,
+      9,
+      15
+    ],
+    "algorithm": "Each open edge is rotated to north. For rows d=0..7 detect min/max soil x; interpolate target bounds towards 11..20 by (8-d)/8; inverse piecewise linear resample using anchors 0,lo,hi,31 and round half up. Then fix outer2 rows to the shared profile. All closed edges outer2 rows are grass."
+  },
+  "rotation": "clockwise multiples of 90 degrees after normalizing canonical bases",
+  "bits": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "new_shape_masks": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14
+  ],
+  "connection_adjusted_existing_masks": [
+    3,
+    5,
+    10,
+    15
+  ],
+  "base_sources": {
+    "0": "path_isolated.png",
+    "1": "path_end_n.png",
+    "3": "path_corner_ne.png",
+    "5": "path_vertical.png",
+    "7": "path_t_nes.png",
+    "10": "path_horizontal.png",
+    "15": "path_cross.png"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in generation with visual reference",
+  "date": "2026-10-04",
+  "new_calls": 3,
+  "input_role": "comparison-atlas.png: visual style reference, third-row paths",
+  "outputs": [
+    {
+      "name": "path_isolated",
+      "english": "prompts/path_isolated.en.txt",
+      "japanese": "prompts/path_isolated.ja.txt",
+      "image": "generated/path_isolated.png"
+    },
+    {
+      "name": "path_end_n",
+      "english": "prompts/path_end_n.en.txt",
+      "japanese": "prompts/path_end_n.ja.txt",
+      "image": "generated/path_end_n.png"
+    },
+    {
+      "name": "path_t_nes",
+      "english": "prompts/path_t_nes.en.txt",
+      "japanese": "prompts/path_t_nes.ja.txt",
+      "image": "generated/path_t_nes.png"
+    }
+  ],
+  "aipaint_used": false,
+  "note": "Three generated bases plus four archived generated comparison bases; recorded connection normalization and rotations yield 16 shapes. Twelve new topology slots and four connection-adjusted variants; comparison originals remain unchanged."
+}
