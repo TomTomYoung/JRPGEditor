@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-04",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "16px native and integer zoom preserve the transition between dirt, timber and shore in all4 bank orientations.",
+    "Small entrance posts and wood grain are simplified after BOX reduction and shared16 quantization.",
+    "Existing vertical and horizontal bridge designs differ in width and timber tone; each endpoint matches its own orientation.",
+    "Six independent fixtures show3/5/7-tile river widths including both bank tiles, with1/3/5 middle tiles.",
+    "Compared source PNG pixels with gallery selected/repeat canvases and the sample canvas."
+  ],
+  "limitations": [
+    "Straight banks and static f0 only; single-tile bridges and corner banks deferred.",
+    "Bridge-underwater animation deferred; endpoint3x3 repetition is not a valid placement.",
+    "The horizontal middle uses the new8-pixel connection correction; original comparison assets remain untouched.",
+    "Mirrored endpoints share wood grain; repeated middles share texture. Old middle tiles have less wave texture alongside the bridge.",
+    "Grass gutter214 adjacency pairs per resolution are presentation separators, excluded from fixture continuity assertions."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "sample-map-16-preview.png",
+    "library-16.png"
+  ]
+}

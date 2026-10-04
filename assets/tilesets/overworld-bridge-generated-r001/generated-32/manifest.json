@@ -1,0 +1,409 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-bridge-generated-r001-32",
+  "name": "橋端部4方向 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 128,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "bridge_end_n",
+      "note": "新規橋端部",
+      "tags": [
+        "candidate",
+        "generated",
+        "bridge-end"
+      ],
+      "group": "ends",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/generated/bridge_end_n.png",
+        "transform": "identity",
+        "shore_context_id": 8,
+        "prompts_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "bridge_end_e",
+      "note": "新規橋端部",
+      "tags": [
+        "candidate",
+        "generated",
+        "bridge-end"
+      ],
+      "group": "ends",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/generated/bridge_end_w.png",
+        "transform": "flip_horizontal",
+        "shore_context_id": 9,
+        "prompts_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "bridge_end_s",
+      "note": "新規橋端部",
+      "tags": [
+        "candidate",
+        "generated",
+        "bridge-end"
+      ],
+      "group": "ends",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/generated/bridge_end_n.png",
+        "transform": "flip_vertical",
+        "shore_context_id": 10,
+        "prompts_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "bridge_end_w",
+      "note": "新規橋端部",
+      "tags": [
+        "candidate",
+        "generated",
+        "bridge-end"
+      ],
+      "group": "ends",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/generated/bridge_end_w.png",
+        "transform": "identity",
+        "shore_context_id": 11,
+        "prompts_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "bridge_vertical",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "middle",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_vertical.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-generated-r001/generated-32/source/bridge_vertical.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "bridge_horizontal_connected",
+      "note": "横橋の接続調整版",
+      "tags": [
+        "candidate",
+        "generated",
+        "adjusted-middle"
+      ],
+      "group": "middle",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_horizontal_connected.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/bridge_horizontal.png",
+        "reused_support_only": false,
+        "connection_adjusted": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "path_vertical",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_vertical.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_vertical.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "path_horizontal",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_horizontal.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_horizontal.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 8,
+      "name": "shore_n",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_14_f0.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 9,
+      "name": "shore_e",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_13_f0.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "shore_s",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_11_f0.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "shore_w",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_07_f0.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "water",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/water.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/water.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "grass_context",
+      "note": "既存配置補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_context.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-bridge-generated-r001/source/conversion.json",
+        "original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png",
+        "reused_support_only": true,
+        "connection_adjusted": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "ends",
+      "name": "橋端部4方向"
+    },
+    {
+      "id": "middle",
+      "name": "橋の中間部"
+    },
+    {
+      "id": "context",
+      "name": "配置用の既存素材"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-recorded-corridor-composition-and-edge-binding",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

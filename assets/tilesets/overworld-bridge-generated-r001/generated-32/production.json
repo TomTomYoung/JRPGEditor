@@ -1,0 +1,26 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-bridge-generated-r001",
+  "collection_id": "overworld-bridge-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 14,
+  "new_endpoints": 4,
+  "generated_originals": 2,
+  "adjusted_existing_middle": 1,
+  "reused_context_tiles": 9,
+  "tile_size": 32,
+  "derived": false,
+  "master_collection_id": "overworld-bridge-generated-r001-32",
+  "method": "image-generation-to-pixels-recorded-corridor-composition-and-edge-binding",
+  "dither": false,
+  "manual_aipaint_used": false,
+  "limitations": [
+    "静止f0、直線の岸との接続。橋下の水アニメーションは後続。",
+    "川幅は両岸を含む3/5/7マスで検証。1マスで両岸を兼ねる橋、斜め岸・角の岸は後続。",
+    "横橋中間部は今回の接続調整版を使用。旧比較版16pxとの任意混在を保証しません。",
+    "縦横の橋は異なる既存意匠。端部の反転派生は同じ模様を共有。",
+    "candidate。既存マップへ自動採用しません。"
+  ]
+}
