@@ -209,10 +209,20 @@ monster40体と旧フィールド16px素材86枚は制作済みです。フィ�
 doc/asset-production-plan.md
 ```
 
+直近の完了:
+
+```text
+overworld-generated-r001: desert / swamp / bridge_vertical / barrier
+32px原稿4枚 + 16px派生4枚、独立2コレクション、candidate
+原画4枚・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
+```
+
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) です。素材管理から両寸法の4チップを開き、PNG取得と編集画面への受渡しを確認しました。縦橋は中間部です。橋端部・沼アニメーション・正式採用・既存マップへの適用は未実施です。
+
 次に作るべき素材:
 
 ```text
-生成版overworldの不足地形・接続・アニメーション
+生成版overworldの水際64枠、道路の残り12形状、橋端部、沼追加2フレーム
 ```
 
 旧AIPaint r001に収録済みの最低構成:
@@ -249,6 +259,8 @@ battle backgrounds
 ```
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
+
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、旧overworldとmonstersを含めて合計8コレクションです。
 
 推奨asset構成:
 
@@ -353,7 +365,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ```text
 doc/asset-missing-list.md
-→ 生成版フィールドの不足から制作
+→ 生成補完r001の4種は制作済みcandidate。水際・残りの道・橋端部・沼フレームを次バッチへ
 → 町・室内・城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```

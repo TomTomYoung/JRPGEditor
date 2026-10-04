@@ -1,0 +1,76 @@
+// Actual HTTP + Chromium, using the repository app and its modules.
+// Run from any directory: node path/to/verify_browser.cjs
+// Requires Playwright; set NODE_PATH or CODEX_PRIMARY_RUNTIME_NODE_MODULES.
+// Set DQ1_CHROMIUM to an installed Chromium executable when needed.
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const assert = require('node:assert/strict');
+const {chromium} = require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES ? process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright' : 'playwright');
+const batch = path.resolve(__dirname, '..');
+const root = path.resolve(batch, '../../..');
+const evidence = path.join(batch, 'evidence');
+const mime = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.css':'text/css','.png':'image/png'};
+const errors = [], badResponses = [];
+const server = http.createServer((req,res)=>{
+  const u = new URL(req.url,'http://localhost');
+  if (!u.pathname.startsWith('/DQ1Editor/')) {res.writeHead(404).end();return;}
+  const file = path.resolve(root, decodeURIComponent(u.pathname.slice('/DQ1Editor/'.length)));
+  if (!file.startsWith(root+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(fs.readFileSync(file));
+});
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base = `http://127.0.0.1:${server.address().port}/DQ1Editor/`;
+  const executable = process.env.DQ1_CHROMIUM;
+  const browser = await chromium.launch({headless:true,...(executable?{executablePath:executable}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
+  const context = await browser.newContext({viewport:{width:1500,height:1080},deviceScaleFactor:1,acceptDownloads:true});
+  const results = [];
+  try {
+    const page=await context.newPage();
+    page.on('pageerror',e=>errors.push(String(e)));
+    page.on('response',r=>{if(r.status()>=400)badResponses.push({url:r.url(),status:r.status()});});
+    for (const size of [32,16]) {
+      const id=`overworld-generated-r001-${size}`;
+      await page.goto(base+`assets.html?collection=${id}`);
+      await page.waitForFunction(id=>document.body.dataset.ready==='true' && document.body.dataset.collection===id,id);
+      assert.equal(await page.locator('#gallery button.asset').count(),4);
+      assert.equal(await page.locator('#sampleCanvas').getAttribute('width'),String(size*8));
+      assert.match(await page.locator('#sourceStatus').innerText(),/candidate/);
+      const paths=[];
+      for (let i=0;i<4;i++) {
+        await page.locator(`#gallery button.asset[data-id="${i}"]`).click();
+        await page.waitForFunction(()=>!document.getElementById('savePNG').disabled);
+        const downloadPromise=page.waitForEvent('download');
+        await page.locator('#savePNG').click();
+        const download=await downloadPromise;
+        assert.equal(await download.failure(),null);
+        paths.push(download.suggestedFilename());
+      }
+      const collection=JSON.parse(fs.readFileSync(path.join(root,'assets/catalog.json'))).collections.find(c=>c.id===id);
+      const manifest=JSON.parse(fs.readFileSync(path.join(root,collection.manifest)));
+      const requests=[];
+      for(const tile of manifest.tiles) {
+        for(const key of ['path','original_repository_path','prompt_repository_path','prompt_ja_repository_path']) {
+          const url=key==='path'?new URL(tile.source.path,new URL(collection.manifest,base)).href:base+tile.source[key];
+          const response=await page.request.get(url);assert.equal(response.status(),200);requests.push({tile:tile.name,field:key,status:200});
+        }
+      }
+      await page.screenshot({path:path.join(evidence,`library-${size}.png`),fullPage:true});
+      const popupPromise=context.waitForEvent('page');
+      await page.locator('#editTile').click();
+      const editor=await popupPromise;
+      editor.on('pageerror',e=>errors.push(String(e)));
+      await editor.waitForFunction(()=>document.querySelectorAll('#tileLibrary button').length===4);
+      assert.match(editor.url(),new RegExp('asset='+id));
+      await editor.screenshot({path:path.join(evidence,`editor-${size}.png`),fullPage:true});
+      await editor.close();
+      results.push({collection:id,tiles:4,sample_dimensions:[size*8,size*8],status:'candidate',png_downloads:paths,source_requests:requests,editor_tiles:4});
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:path.join(evidence,'library-16-mobile.png'),fullPage:true});
+    assert.deepEqual(errors,[]);assert.deepEqual(badResponses,[]);
+    fs.writeFileSync(path.join(evidence,'browser-validation.json'),JSON.stringify({date:'2026-10-04',browser:await browser.version(),results,page_errors:errors,bad_responses:badResponses,scope:'candidate library, sources, PNG downloads and editor transfer; no gameplay apply'},null,2)+'\n');
+    console.log(JSON.stringify({passed:true,collections:results.length,page_errors:errors,bad_responses:badResponses}));
+  } finally {await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

@@ -1,0 +1,176 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-generated-r001-16",
+  "name": "生成フィールド補完 / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "desert",
+      "note": "砂漠",
+      "group": "overworld",
+      "tags": [
+        "candidate",
+        "generated",
+        "desert"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/desert.png",
+        "original_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/desert.png",
+        "prompt_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/desert.en.txt",
+        "prompt_ja_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/desert.ja.txt",
+        "derived": true,
+        "edge_adjustment": "opposite-pair-2px-v1",
+        "manual_art_corrections": false,
+        "derived_from": {
+          "tileset_id": "overworld-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "swamp",
+      "note": "沼",
+      "group": "overworld",
+      "tags": [
+        "candidate",
+        "generated",
+        "swamp"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp.png",
+        "original_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/swamp.png",
+        "prompt_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/swamp.en.txt",
+        "prompt_ja_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/swamp.ja.txt",
+        "derived": true,
+        "edge_adjustment": "opposite-pair-2px-v1",
+        "manual_art_corrections": false,
+        "derived_from": {
+          "tileset_id": "overworld-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "bridge_vertical",
+      "note": "縦橋・中間部",
+      "group": "overworld",
+      "tags": [
+        "candidate",
+        "generated",
+        "bridge_vertical"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_vertical.png",
+        "original_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/bridge_vertical.png",
+        "prompt_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/bridge_vertical.en.txt",
+        "prompt_ja_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/bridge_vertical.ja.txt",
+        "derived": true,
+        "edge_adjustment": "opposite-pair-2px-v1",
+        "manual_art_corrections": false,
+        "derived_from": {
+          "tileset_id": "overworld-generated-r001-32",
+          "tile_id": 2,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "barrier",
+      "note": "結界",
+      "group": "overworld",
+      "tags": [
+        "candidate",
+        "generated",
+        "barrier"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/barrier.png",
+        "original_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+        "prompt_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/barrier.en.txt",
+        "prompt_ja_repository_path": "assets/tilesets/overworld-generated-r001/source/prompts/barrier.ja.txt",
+        "derived": true,
+        "edge_adjustment": "opposite-pair-2px-v1",
+        "manual_art_corrections": false,
+        "derived_from": {
+          "tileset_id": "overworld-generated-r001-32",
+          "tile_id": 3,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "overworld",
+      "name": "フィールド補完"
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "provenance": {
+    "method": "image-generation-to-pixels",
+    "status": "candidate",
+    "user_approved": false,
+    "derived": true,
+    "master_tileset_id": "overworld-generated-r001-32",
+    "batch": "overworld-generated-r001"
+  }
+}

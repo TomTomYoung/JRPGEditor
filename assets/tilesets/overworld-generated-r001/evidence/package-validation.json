@@ -1,0 +1,316 @@
+{
+  "base_commit": "245533d517f977969574d231945f9c9791179d88",
+  "scope": "Locally present base files plus the new candidate package. Remote commit is built on the full master tree.",
+  "existing_files_checked": 438,
+  "existing_comparison_files_byte_identical": 343,
+  "unexpected_base_changes": [],
+  "png_files_decoded": 32,
+  "original_hashes_verified_by_reproducer": true,
+  "rgba_reproduction_passed": true,
+  "candidate_both_sizes": true,
+  "existing_default_map_files_changed": false,
+  "checks": {
+    "static_html_js": "passed",
+    "available_non_monster_node_tests": 111,
+    "manifest_validation": "passed, two collections",
+    "browser_validation": "passed, two collections, 8 PNG downloads, no page/HTTP errors",
+    "diff_check": "passed"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2617,
+      "sha256": "3cb270341dae8d32f0ee3ff735a8112f20bda6299955bf09899c86a1d9bc6fdc"
+    },
+    {
+      "path": "catalog-entries.json",
+      "bytes": 795,
+      "sha256": "a21bd811786efad9b5e7fcdca76dd58b831506dca46d9ff464a0186b78e25fdd"
+    },
+    {
+      "path": "evidence/barrier-repeat-16.png",
+      "bytes": 627,
+      "sha256": "dadd880a507a88de44e1909952c0a1f28d7b7850e6eb63cec7d8e9c2658a3580"
+    },
+    {
+      "path": "evidence/bridge_vertical-repeat-16.png",
+      "bytes": 340,
+      "sha256": "3d591583380ac27aaf5868b80e269d66288f7fe3c4307cae88d98170816b8cc6"
+    },
+    {
+      "path": "evidence/browser-validation.json",
+      "bytes": 4850,
+      "sha256": "00cfbf5da59371020e53de080500fd30a59394ee856d556804f1211b1c5ed2cf"
+    },
+    {
+      "path": "evidence/contact-sheet.png",
+      "bytes": 35407,
+      "sha256": "50657cd301238ac2e3b60015d1955dcc321fd090e200b93b4a0d1a941c05c165"
+    },
+    {
+      "path": "evidence/desert-repeat-16.png",
+      "bytes": 258,
+      "sha256": "a5560d14cdd2c8f830f2e6cfedd57fb0c9cc41c3d92927e6e5d425a6d1d92925"
+    },
+    {
+      "path": "evidence/editor-16.png",
+      "bytes": 139834,
+      "sha256": "48e5a018e1fd0702b36e242c23cd8807a8bb95ff5341b33022f96e00665cb8ca"
+    },
+    {
+      "path": "evidence/editor-32.png",
+      "bytes": 144573,
+      "sha256": "a201c75cfa34d87bf164030732d79da4c09950bd21ed421f782f71e13f237a7a"
+    },
+    {
+      "path": "evidence/existing-context-16.png",
+      "bytes": 1716,
+      "sha256": "7386821b83a3645c2adfc12dd955c8fd1b9df0d371df18da63b52e0a6a3c4603"
+    },
+    {
+      "path": "evidence/existing-context-preview.png",
+      "bytes": 5688,
+      "sha256": "d974f979ab34a85a1798f5f089127ded97b92f2a53c4255899488ab197b62cf3"
+    },
+    {
+      "path": "evidence/inventory.json",
+      "bytes": 627,
+      "sha256": "c59725b9421fbbff5b42a179c8bd7b207b07516f3f5ac54ee7c0a2a20faff60e"
+    },
+    {
+      "path": "evidence/library-16-mobile.png",
+      "bytes": 226263,
+      "sha256": "8e747e659a9069c8b1b208469481cc9f45be227907d53460f63b1a8e9336009e"
+    },
+    {
+      "path": "evidence/library-16.png",
+      "bytes": 243644,
+      "sha256": "663b6bd1601eb5a75eb4d3c1912855015c66ae00c3e4ec130872f5089e100c7f"
+    },
+    {
+      "path": "evidence/library-32.png",
+      "bytes": 258165,
+      "sha256": "2edf25b2faba7e2204a4f5895d70019a66852dd324dbe4727d12eef940d72e52"
+    },
+    {
+      "path": "evidence/manifest-validation.json",
+      "bytes": 434,
+      "sha256": "75798b158e188b8fee4080131c9d13584611fdf8666f46e15f6e4de70d744f67"
+    },
+    {
+      "path": "evidence/node-tests.log",
+      "bytes": 8803,
+      "sha256": "cf124588be5991551fd190cd431beaf885495b422e5dfce8f76f2ca0ca8b17f1"
+    },
+    {
+      "path": "evidence/pixel-validation.json",
+      "bytes": 34991,
+      "sha256": "36f510353b1535ef06e51165a4a7407dadff5f8c914e957f9afa6703f279830d"
+    },
+    {
+      "path": "evidence/pre-edge-32/barrier.png",
+      "bytes": 984,
+      "sha256": "b2d23efec264a00dc27b62a5fff55da877e624320020cd87068625434e6a34d4"
+    },
+    {
+      "path": "evidence/pre-edge-32/bridge_vertical.png",
+      "bytes": 493,
+      "sha256": "7ab58ccbc4a6092f1e58125262bcec16fcc2e41a61a80c80d935dec9034ff162"
+    },
+    {
+      "path": "evidence/pre-edge-32/desert.png",
+      "bytes": 279,
+      "sha256": "0a26353415f24d6188644416eb9d860eccde530e7d1f059267409343387b0c20"
+    },
+    {
+      "path": "evidence/pre-edge-32/swamp.png",
+      "bytes": 759,
+      "sha256": "24f3182eb26fa627b73d669ff3fe2b5da3483eb996410c26ede34177d06f8ae8"
+    },
+    {
+      "path": "evidence/swamp-repeat-16.png",
+      "bytes": 405,
+      "sha256": "5e53b931c98bd6c2936a20c38987cc19eb527393ce433db2f9703f4f8110cf0d"
+    },
+    {
+      "path": "generated-16/atlas.png",
+      "bytes": 970,
+      "sha256": "4af83fe8d064004ac2e15d0e8060e3ddc0fae5a3ff5f5743fcce7152561c6eb1"
+    },
+    {
+      "path": "generated-16/manifest.json",
+      "bytes": 4847,
+      "sha256": "bd7f6ff2e1d68f67a3127675196e292720f2e579b64ec88b447524e2a0226b4f"
+    },
+    {
+      "path": "generated-16/production.json",
+      "bytes": 1236,
+      "sha256": "986c952b725be9ea89e019f8985ea8273c53b8aa501d68c8822b6a2a69890c8c"
+    },
+    {
+      "path": "generated-16/sample-map.json",
+      "bytes": 4053,
+      "sha256": "7549b84bd052e9d4e16b7c615b16d7452974f2e5c92715ab14f939f4adfd7ba2"
+    },
+    {
+      "path": "generated-16/sample-map.png",
+      "bytes": 2003,
+      "sha256": "136361d3ff3fda15a11d1a1aadda1701d2d365a6b2a067df40b7b654b34a159c"
+    },
+    {
+      "path": "generated-16/source/barrier.png",
+      "bytes": 510,
+      "sha256": "5e2d07f0269fa0386520be2a221a8555eeca95030300618965e2cd2ec2428a4d"
+    },
+    {
+      "path": "generated-16/source/bridge_vertical.png",
+      "bytes": 225,
+      "sha256": "b61d686d5f45310f5ef51f77169e74ee50ea8592fefe95164b2b3db6d6c53994"
+    },
+    {
+      "path": "generated-16/source/desert.png",
+      "bytes": 175,
+      "sha256": "0e4c314f114614f993de757fb8540689a090db3cfc2ff59e7b8d2219382cb67e"
+    },
+    {
+      "path": "generated-16/source/swamp.png",
+      "bytes": 285,
+      "sha256": "dfb3b47fe451b76daa96ba16728f07416442d5b98a81e893f3b3d94d13d04627"
+    },
+    {
+      "path": "generated-32/atlas.png",
+      "bytes": 2349,
+      "sha256": "7cde7532e2d741fbc75f3f990aaf12fb9bc096c6e24188cd2a611024ea8a51c0"
+    },
+    {
+      "path": "generated-32/manifest.json",
+      "bytes": 4061,
+      "sha256": "fbc0552f4b13b7fde9f105ec6bf3d3a0c24db9babc224aee75f2be92785ba6fb"
+    },
+    {
+      "path": "generated-32/production.json",
+      "bytes": 1167,
+      "sha256": "120fe598bbc241dcd2db42dd575434e8cbd349f3ca00d57de5fae9bd73b308b4"
+    },
+    {
+      "path": "generated-32/sample-map.json",
+      "bytes": 4053,
+      "sha256": "7549b84bd052e9d4e16b7c615b16d7452974f2e5c92715ab14f939f4adfd7ba2"
+    },
+    {
+      "path": "generated-32/sample-map.png",
+      "bytes": 7122,
+      "sha256": "0ae0b222c5ee06d4e8d5d213c91fca6d9a12624b01c0d18b4cfb9ce6b36f220f"
+    },
+    {
+      "path": "generated-32/source/barrier.png",
+      "bytes": 968,
+      "sha256": "f749a5c7c5ed5aabd582b69167beb415e06a36b2ca488e1a67f13dda48e6dd6d"
+    },
+    {
+      "path": "generated-32/source/bridge_vertical.png",
+      "bytes": 478,
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "generated-32/source/desert.png",
+      "bytes": 278,
+      "sha256": "c0430eaedfafc2ebdc42fcf6f987f2c3a40a3de483b6b24a2e8781399d1ad7c8"
+    },
+    {
+      "path": "generated-32/source/swamp.png",
+      "bytes": 742,
+      "sha256": "98d44c8ffc5d4e5a9384ea5acb348d054efe4b32251033590225a8870d3a2353"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "bytes": 13761,
+      "sha256": "78df3062b90fb9c9ccb7d277eb8122fac26a74f3331312592f36ab09820dc71e"
+    },
+    {
+      "path": "scripts/verify_browser.cjs",
+      "bytes": 5275,
+      "sha256": "8c1e676f64e4abe3734e621b7e44eae726db2083e8475bfdd9f4470cb4533885"
+    },
+    {
+      "path": "scripts/verify_manifest.mjs",
+      "bytes": 1767,
+      "sha256": "7db78dda149488fb2ec12e0d8661523c5bfdc24397ab859c13f5480e93a0aaec"
+    },
+    {
+      "path": "source/extraction.json",
+      "bytes": 1939,
+      "sha256": "ffc1e67cbeaf36a1c95ea36dce69404a067eaf632f7a43aa446a847ecada4d66"
+    },
+    {
+      "path": "source/generated/barrier.png",
+      "bytes": 1317987,
+      "sha256": "fe8d4a643ac3a24965d4648a06691a8849f0a9fa7a8cf7d1df6068b43210d0bd"
+    },
+    {
+      "path": "source/generated/bridge_vertical.png",
+      "bytes": 1297628,
+      "sha256": "0fc1b9cbd883858938fe0765074cd954305bf37fffd38f94220232cc90bdd52c"
+    },
+    {
+      "path": "source/generated/desert.png",
+      "bytes": 1144192,
+      "sha256": "4d9b4189fd9b4251efe58e430b59149a6464893531747e1bd4c0dbc91746240d"
+    },
+    {
+      "path": "source/generated/swamp.png",
+      "bytes": 1697651,
+      "sha256": "fd222e312e3364bec888fb73fae2c70c9bfed5270562ebc09902630c97a2041e"
+    },
+    {
+      "path": "source/generation.json",
+      "bytes": 622,
+      "sha256": "4a8dfdb5a7b3959ec73b72301e492c6e1e017969f149dcadc478a8c653c9eb5c"
+    },
+    {
+      "path": "source/prompts/barrier.en.txt",
+      "bytes": 1598,
+      "sha256": "4107c1d750feab402d263dbb3ff2317e74804fd2d7dba028b37dcf84e3c4b7b0"
+    },
+    {
+      "path": "source/prompts/barrier.ja.txt",
+      "bytes": 1581,
+      "sha256": "32e4111014c564dcce958a91e5c649e009a3e0511ac79c144800f34cac861eb0"
+    },
+    {
+      "path": "source/prompts/bridge_vertical.en.txt",
+      "bytes": 1650,
+      "sha256": "65a99f10236070f713c6f396b569a66784e3fd572e7b61e005b5d413bf8a7e24"
+    },
+    {
+      "path": "source/prompts/bridge_vertical.ja.txt",
+      "bytes": 1513,
+      "sha256": "1bd9b0a470fc3c892a61d1bbfc434b19df64b489aad2b41295b77ae42ff093ee"
+    },
+    {
+      "path": "source/prompts/desert.en.txt",
+      "bytes": 1346,
+      "sha256": "33e2dc3bd6518fbcd3115561dcbcff06d0e90855e2fe8d43d1f59c5b689fce7f"
+    },
+    {
+      "path": "source/prompts/desert.ja.txt",
+      "bytes": 1362,
+      "sha256": "ec149552800bdfaa68bb6e6d1cb3b82a8bd58dcde3a7e2225864ca618d44ec66"
+    },
+    {
+      "path": "source/prompts/swamp.en.txt",
+      "bytes": 1398,
+      "sha256": "e46e042ed72ce20205b4dcd44a49757f852cc294ae36c3cf7b1990b6aadc701f"
+    },
+    {
+      "path": "source/prompts/swamp.ja.txt",
+      "bytes": 1399,
+      "sha256": "9d0af73f9491404864bd94318bc6c1522e06613c13a3c862309c81790f7c948c"
+    }
+  ]
+}
