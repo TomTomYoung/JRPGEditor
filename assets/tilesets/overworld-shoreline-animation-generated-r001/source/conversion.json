@@ -1,0 +1,118 @@
+{
+  "format": "dq1editor-water-animation-source",
+  "version": 1,
+  "base_master": "2f2fef86c7f2593e54073fa8d9373c235d7ceeec",
+  "static_batch": "assets/tilesets/overworld-shoreline-generated-r001",
+  "images": {
+    "water-f0-original.png": {
+      "path": "reference/water-f0-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "648759641351c3c83dc652d2a491ac2d0ce5a8d0ad84570ee3a7bb0ec3ceb494",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png"
+    },
+    "water-f0-32.png": {
+      "path": "reference/water-f0-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/evidence/water-component-32.png"
+    },
+    "shore-strip-32x8.png": {
+      "path": "reference/shore-strip-32x8.png",
+      "size": [
+        32,
+        8
+      ],
+      "sha256": "31ab7698b43ffbce1fbc9ea070b5ba931a89b6052d2f7efb207fc9d0be49ebd4",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/evidence/shore-strip-component-32x8.png"
+    },
+    "grass-32.png": {
+      "path": "reference/grass-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/reference/grass_a-32.png"
+    },
+    "water-f1.png": {
+      "path": "generated/water-f1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "b68e4c794d693fc61eb76e7ff2b2e056b78d3c7f14fa7b68929637540b728f7c",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "water-f2.png": {
+      "path": "generated/water-f2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "55c5f9dae34f385506edf6e4a16bcf6a72095fd6313e752e75ac96098042becf",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "water-f3.png": {
+      "path": "generated/water-f3.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "9fcdf1f6d45ebc9ab5798fc65eb9b7ee0e50bc2c501d3e0699cf2c04149b49ce",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "master_size": 32,
+  "derived_size": 16,
+  "resize": "BOX",
+  "palette": "../palette.json",
+  "distance": "sum squared RGB; first entry wins ties",
+  "dither": false,
+  "water_edge_band_px": 2,
+  "water_edge_color": "#39738B",
+  "shore_depth_px": 8,
+  "direction_bits": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "corner_rule": "nearest closed edge; ties north east south west",
+  "edge_transforms": {
+    "north": "strip[y,x]",
+    "east": "strip[31-x,y]",
+    "south": "strip[31-y,x]",
+    "west": "strip[x,y]"
+  },
+  "duration_ms": [
+    180,
+    180,
+    180,
+    180
+  ],
+  "loop": true,
+  "id_rule": "f0 mask 0..15; grass 16; f1..3 = 17 + (frame-1)*16 + mask",
+  "f0_policy": "pixel-identical to static batch at both sizes",
+  "animation_region": "only deep water (distance >= 8 from all closed edges); outer 2px water border normalized before composition"
+}

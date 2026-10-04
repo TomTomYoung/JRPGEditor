@@ -1,0 +1,1840 @@
+{
+  "format": "dq1editor-water-animation-validation",
+  "version": 1,
+  "runtime": {
+    "pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "new_frames_per_size": 48,
+  "reused_static_frames_per_size": 16,
+  "water_shapes": 16,
+  "frames_per_shape": 4,
+  "duration_ms": [
+    180,
+    180,
+    180,
+    180
+  ],
+  "cycle_ms": 720,
+  "images": [
+    {
+      "path": "generated-32/source/shore_00_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "1d7d607e6706956201e6853cce0c4afc8ac9a3b8d32bf1fe42b1d99716b779c8"
+    },
+    {
+      "path": "generated-32/source/shore_01_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "2f497706926a7034979dd822148d94256d8dac66ec693bb02571bc69319c2d86"
+    },
+    {
+      "path": "generated-32/source/shore_02_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "50346a977c0b5517189a15449e4e7731644f7bf9c8001b901795c9461ab33231"
+    },
+    {
+      "path": "generated-32/source/shore_03_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "f9c80b0b31f12b6c94935c994720af12c898a0e02015ad4e0f25b071fd698129"
+    },
+    {
+      "path": "generated-32/source/shore_04_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "4ddf496b045340c310201543c0c6dc4293d5ec35fa5cbaeff658371dc11cc5b1"
+    },
+    {
+      "path": "generated-32/source/shore_05_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "237b84631b70ef9c9b79c2d24a0dac9188d1e564903b59e26dd398555896da76"
+    },
+    {
+      "path": "generated-32/source/shore_06_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "e69edb09d8a3cdad28b614b4877a0fedc03186c919f067935bf12887d027fdb8"
+    },
+    {
+      "path": "generated-32/source/shore_07_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "4e1415cb2a76eeb3e1845c5b6abed2d9cf539f69ff12f1d637d2015a776db25d"
+    },
+    {
+      "path": "generated-32/source/shore_08_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "fc8a333dbccba2e99108f5b0206e738bb3d316366c8388fb84b1add6790348ef"
+    },
+    {
+      "path": "generated-32/source/shore_09_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "b3defd539fe790bee0fdc256d550c01c0f4701dc345d2ea3458342a2570c6536"
+    },
+    {
+      "path": "generated-32/source/shore_10_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "246c6ffacd9f7d922785a6e6cc11b3970db041d3235e94d9d798839584ad92b9"
+    },
+    {
+      "path": "generated-32/source/shore_11_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "afda1e275d81178443600ab2c8710448003354a8bb627ad103f3e41010ec48fc"
+    },
+    {
+      "path": "generated-32/source/shore_12_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "3fc7743a73320486c727c36af7077e2896ae347925ebec16b1954933b58c40fe"
+    },
+    {
+      "path": "generated-32/source/shore_13_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "68b1332b1bbc745f72125d9c9d25222e0b9e5eca1f9d733d144169433604485e"
+    },
+    {
+      "path": "generated-32/source/shore_14_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "cae51802dea9f8a0acaf0407ac43d9544290d1f614a4f22c34c61860696ef4a6"
+    },
+    {
+      "path": "generated-32/source/water.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "493ae9bd0656e29f4c84e1d6985a4f4f44237f5022057930ae8247de17cf89c4"
+    },
+    {
+      "path": "generated-32/source/grass_context.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "ad211ad6431d346c5021bf09dc739a37046df4a30719d3437a7d094c42041d4f"
+    },
+    {
+      "path": "generated-32/source/shore_00_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "3064fca3611ba418f2b8b86db6f20a049d82eefa27ab664e8ac9dacc26293774"
+    },
+    {
+      "path": "generated-32/source/shore_01_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "6e5be7d2add955baaa6dd1e5bc085d8323d7be679c16d41276fb3589c0e2e3b8"
+    },
+    {
+      "path": "generated-32/source/shore_02_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "002f94749525951b1bf863ba45c5f7397667de49676134954f03b8f0de680059"
+    },
+    {
+      "path": "generated-32/source/shore_03_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "a1332936795ca224943e7d2e5ff9856802362675e6706b9d95d4da4a540e1097"
+    },
+    {
+      "path": "generated-32/source/shore_04_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "9d5f18cd1bea7ea8773de8a67a89923843e254fe36f6dc2fb033becc30640320"
+    },
+    {
+      "path": "generated-32/source/shore_05_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "1583bd01ac6e830cb5c67801b8f555327f078fbcc4cdee26296ff6451352c69c"
+    },
+    {
+      "path": "generated-32/source/shore_06_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "f65d17b112eb56121185dc032accf6344e66f5d10a85d16e833507edc917fe4c"
+    },
+    {
+      "path": "generated-32/source/shore_07_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "38d00099c34c1d0da98a71d436b86e9432f2f8cf068f4d57eb22228858dbe9c2"
+    },
+    {
+      "path": "generated-32/source/shore_08_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "89aba6f1dcaf59aa7b4a0dbdb15d3c456735faa8429761bf48e5a60817479476"
+    },
+    {
+      "path": "generated-32/source/shore_09_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "20c5bbaa8e14b4afd821998a52d04833533b3b61b0f9fe3c61df863d653cfe31"
+    },
+    {
+      "path": "generated-32/source/shore_10_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "ceefa6e355df25ead234395a1d6df62151ce9a9f637dd702eb00d3a4acb21584"
+    },
+    {
+      "path": "generated-32/source/shore_11_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "6c17da46cc0ea8af599c24e399230ef7f15b9f0265c85f3ac6e9685711aa023b"
+    },
+    {
+      "path": "generated-32/source/shore_12_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "1f629a93e2af08530b097f196ec34c0939b0d0d00770f2f55fea3ca271c0362b"
+    },
+    {
+      "path": "generated-32/source/shore_13_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "4a1631d0bb172ccd1c41c181abc0b59381f9944d57b75e8a296d8eb722803253"
+    },
+    {
+      "path": "generated-32/source/shore_14_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "8eb8f40b8f0d69f045cb92a17d2874e4f8ec148e550e2ff02587df95fee1eaa2"
+    },
+    {
+      "path": "generated-32/source/water_frame_01.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "6f4beeb2c3895f292f6e889a4ed8d8d3b94d39efef2a0cba1212abb6bed6e404"
+    },
+    {
+      "path": "generated-32/source/shore_00_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "1b53c9798d3161ff254f739a8a041af77200bc429967c4002ae03681774c4e35"
+    },
+    {
+      "path": "generated-32/source/shore_01_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "9d9bbb441dd3ff4809d53f1d21fc12fd8f5775af9537feac83161f0fbf86abe4"
+    },
+    {
+      "path": "generated-32/source/shore_02_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "82ddebde1e7d8a56f195bf6a2257fe7900f8144d3c6062e91b10927ac6d63f57"
+    },
+    {
+      "path": "generated-32/source/shore_03_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "c0075cabe1d9aec635231dadd77b9216cc49974a40e6dde89a3285f065af7693"
+    },
+    {
+      "path": "generated-32/source/shore_04_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "946203b92fbf3c7f5755ddeb4617d5da45238db0aefa2e27276d1843a77ab651"
+    },
+    {
+      "path": "generated-32/source/shore_05_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "42b0916309fac364e9978a1c99ffa0cd2509ff305ddc7f39e71b13e3157a7aaa"
+    },
+    {
+      "path": "generated-32/source/shore_06_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "5b84500f7191ab4e76d46af8efde0cce91db5d7d91c983068333f1429bc2f3da"
+    },
+    {
+      "path": "generated-32/source/shore_07_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "a3ca48a2760a955daa2a1becd7fabbcae03c7a6e4ca09e661c9ee5033c3ad713"
+    },
+    {
+      "path": "generated-32/source/shore_08_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "5d20c31db8e02e6c34ec61f353f71deedb81eb6586bd67eefebe30f1ce40f5ed"
+    },
+    {
+      "path": "generated-32/source/shore_09_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "991f72021d8439940efdf4d47fe80dcdd0ecec3089631fdf69fe147a823e5995"
+    },
+    {
+      "path": "generated-32/source/shore_10_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "c4c917813f78dc86bc413a615aaf052024081de4a91405b936feb418f79cff9f"
+    },
+    {
+      "path": "generated-32/source/shore_11_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "0791761a005dd0b8b5de23214e63b084bbefd8b5ccfae910f012eea896415b1a"
+    },
+    {
+      "path": "generated-32/source/shore_12_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "59d1190d0de3895d67ac6b23a82110cb767ed835d06e8c1a2eca035282662db2"
+    },
+    {
+      "path": "generated-32/source/shore_13_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "a6860c7ffa5407e2f3b9814738ed5dac9fac8ae5549252cc8354732d6f1d9e73"
+    },
+    {
+      "path": "generated-32/source/shore_14_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "31913cc3aea11d4c30441cbcadd56c041df2821706597b439b9f3c52d76f7045"
+    },
+    {
+      "path": "generated-32/source/water_frame_02.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "e991214cdfa13f8cf8e00b8a22aa0f1a78301f8b7b0fc217e6ad7eb2583d35ff"
+    },
+    {
+      "path": "generated-32/source/shore_00_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "66e51770831c6f33c37ba70b2cc539e3bd29908671cefd4fdc4887da7d35efe0"
+    },
+    {
+      "path": "generated-32/source/shore_01_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "cc4c7f20fd43b87c19d0bd730d0d288e1baf8a2bbc4dc7cee4cb4a2a7273798e"
+    },
+    {
+      "path": "generated-32/source/shore_02_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "adf9c6ff0155d30d3c503add2c6d4809c36c42238bb3ba5b8e778c02c13979b9"
+    },
+    {
+      "path": "generated-32/source/shore_03_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "b30eff47ebf027dc4263e1c239a5b6de8445c81d4713b4254583da8ac8ed7ad5"
+    },
+    {
+      "path": "generated-32/source/shore_04_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "25617c10f3819f8f4a12d07f56ed315814ddab852a92e7989acac8c2b279132c"
+    },
+    {
+      "path": "generated-32/source/shore_05_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "7fe114c26c826e6d5fbd2c7ee7f05e247c9a2b2ef5b21e9b31efcb9aa97c763a"
+    },
+    {
+      "path": "generated-32/source/shore_06_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "bf73b0626238fd637d91b20f690b4ca4be7cf9cdfe95a7d5fd5dc8eeba185256"
+    },
+    {
+      "path": "generated-32/source/shore_07_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "99c4cfbe21fc38c3e4987fbf211d2fbc213c310bd0947bbe69b220dfa210f73e"
+    },
+    {
+      "path": "generated-32/source/shore_08_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "fc62c57d5c80f9a539fbe7cd0e30e56bf7218b63bb344c8aee9412b8a3375557"
+    },
+    {
+      "path": "generated-32/source/shore_09_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "2f281ff58f8f0cf3696d74c109f5e569f2dc6869f401911c85f36e43b71afde2"
+    },
+    {
+      "path": "generated-32/source/shore_10_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "25b8d05df0730f0953d98ab1c827f6180afdd7dd92bf7cd620503101e391ef88"
+    },
+    {
+      "path": "generated-32/source/shore_11_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "78bf5140f85cc0e3da23daef3806f693634f02d4535791f629d37e666a1fca86"
+    },
+    {
+      "path": "generated-32/source/shore_12_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "3927d964e7e63b612227ba3aab34dded520b8d4cd6e9a2c5c8fd4a79d481534a"
+    },
+    {
+      "path": "generated-32/source/shore_13_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "9f31462a567442634226e647fbe694b675a77980388602c4bd4ae6e327592834"
+    },
+    {
+      "path": "generated-32/source/shore_14_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "f0bf9763687290566d651ae238dafbb7aa3a75626f9c9e8136134ca227120a70"
+    },
+    {
+      "path": "generated-32/source/water_frame_03.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "763ad2ed4d79f097bfa37f7061b1acda1010ff800e7c1d8a86c495c4581abd1b"
+    },
+    {
+      "path": "generated-16/source/shore_00_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "ce20b10dfd89ce6598a81b138b99523316fbc67d6d928753ec2540139e847d78"
+    },
+    {
+      "path": "generated-16/source/shore_01_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "914d340432bc574df5251b603e44347f4a1814c9e2550ea4076b247a5aac9c43"
+    },
+    {
+      "path": "generated-16/source/shore_02_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "71880115fc6bc924d85e83fd4c89f1a0d056ed50611ac953ce9829191c46b821"
+    },
+    {
+      "path": "generated-16/source/shore_03_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "64bea7cf07dd389de4883f576ef9318002e6bf4c71058e3fbf6c319dfc2a6aad"
+    },
+    {
+      "path": "generated-16/source/shore_04_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "0e11c850daef14ee1f6f44fa0613f69c8b2b4a3fdd5e71015131c882fe47556e"
+    },
+    {
+      "path": "generated-16/source/shore_05_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "d8fe2434e6cf9ceca4a55fb1c7fd9ce8e40511235f6577c95e36b651812c2831"
+    },
+    {
+      "path": "generated-16/source/shore_06_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "e96ae49e690ad11d828cf4b758c5a846242daac45e86df72e2903003d85dfa51"
+    },
+    {
+      "path": "generated-16/source/shore_07_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "0bdb3bcc0d279070cb13d11a8f17efc3bb804d98b6c97e95fa12dea3d3115db8"
+    },
+    {
+      "path": "generated-16/source/shore_08_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "2e458e7d0329dc4a6a0fe7a12376e55fdb460cac92c873a10d795f0397233651"
+    },
+    {
+      "path": "generated-16/source/shore_09_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "8ad2f11eed278a5766d7a0d1d9fc011102bd12dc14ff43d21658c5b7d05bb90d"
+    },
+    {
+      "path": "generated-16/source/shore_10_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "0f1e7495522f8b123c6503dd083bc84b77ccafd150e7fd7313a2e970835be280"
+    },
+    {
+      "path": "generated-16/source/shore_11_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "cb7d6deba26dc9881aad71c7380dca8de3233d7ce4042490ac8a86c19b556ff8"
+    },
+    {
+      "path": "generated-16/source/shore_12_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "c7b7e1f710ca0d7e9b225f273c90543c75769644708a0ef6e67b947aae3f4fef"
+    },
+    {
+      "path": "generated-16/source/shore_13_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "584a619d2c174bbc0c3cd4c0bf7cb706e2866b4ed53d64ac7aab9a381851c6ed"
+    },
+    {
+      "path": "generated-16/source/shore_14_f0.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "dfc1eaf714f184ce445fa037d4e004fb891a8b12ca741f1d68d52f2b0b7e1935"
+    },
+    {
+      "path": "generated-16/source/water.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "7a8111297a79e194751030a975f7383a69a73b1028c6729a3feb4a54bee486d5"
+    },
+    {
+      "path": "generated-16/source/grass_context.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 1,
+      "opaque": true,
+      "rgba_sha256": "870406cf85a72b133e4bb217e1bf4959c106b685c4be2389baef3c93a545d97e"
+    },
+    {
+      "path": "generated-16/source/shore_00_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "e17b47449c9ed87bf7cfb929a343bc6bf8272abd009dff99b7e86975989c6d2f"
+    },
+    {
+      "path": "generated-16/source/shore_01_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "6f65c3f7e3061712179c97c5cd0987372cc4ad9dba357603a45781272adfde12"
+    },
+    {
+      "path": "generated-16/source/shore_02_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "98433f05a7fc0e194e76d89b95a070d3a9c543a5886f09b6afb952c2056bfbf2"
+    },
+    {
+      "path": "generated-16/source/shore_03_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "aedb4aa60a83481a5b8cb1aff327de9d3b351111cbde301b8752aad5d4790b8a"
+    },
+    {
+      "path": "generated-16/source/shore_04_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "b469971390b7dbbc75b218667cccd01039c217fd0b749a391a35bad088e2c726"
+    },
+    {
+      "path": "generated-16/source/shore_05_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "39dbd6b22f713d8ff1e8f62cfd83683b41ade5e36ea17b494aac988cdb7f40ed"
+    },
+    {
+      "path": "generated-16/source/shore_06_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "f983e6427a6913834e4e0eaf4ad1ae1d0c1dcdc85d0221697d5a6e006b6c99d2"
+    },
+    {
+      "path": "generated-16/source/shore_07_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "9f036d6a3c5f9775a3e00dd9dd45500606043cd9bb216e9ef283ac0dac10ec13"
+    },
+    {
+      "path": "generated-16/source/shore_08_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "6947ac3f9c12240340e520fb2b16915edf389a6621a2318c8d06160ae9eb38b5"
+    },
+    {
+      "path": "generated-16/source/shore_09_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "4238febed5d1148e20e319ff8ec86b6a088bb6de7168a5d110e96924785aa67f"
+    },
+    {
+      "path": "generated-16/source/shore_10_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "e7b4320c3e28b379f69d2e5b59c642dcd5952cc1256c16685f4ac8ef809a7318"
+    },
+    {
+      "path": "generated-16/source/shore_11_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "00ce8cf5b553cdd0d49a6078e2374c38a9974a46e1f29dd9265b1c9cf08528ee"
+    },
+    {
+      "path": "generated-16/source/shore_12_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "ef7c3b7a2dbb1e02ecef94356bb4223f9b1f5a71289b2973672e2f2a5f8f43d7"
+    },
+    {
+      "path": "generated-16/source/shore_13_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "ca860f88fe6dc098aef3905c7505dbb6725995a7ae9b4e652e08ba6f69167cf5"
+    },
+    {
+      "path": "generated-16/source/shore_14_f1.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "3433b7338e8271c90f9510b63aeaafafa54bf0c7551a6f525bf5393d6ff3661a"
+    },
+    {
+      "path": "generated-16/source/water_frame_01.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "cafbd7eae003e8476391f457e276054aa990dcf78abf0c0931181b17196aada3"
+    },
+    {
+      "path": "generated-16/source/shore_00_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "9b71a62beb0d5b2e06b914e92c5977c8f3313681b9c268e73eb00770a40ca38d"
+    },
+    {
+      "path": "generated-16/source/shore_01_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "3675f8fa44b497ebf6e619122c3363e59e1bc6d666a2205ba0ae7d5f5838d591"
+    },
+    {
+      "path": "generated-16/source/shore_02_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "6ff10fd203d41c0098bebd8e87a4785107c059f435aa884f50c66f3ec05b116a"
+    },
+    {
+      "path": "generated-16/source/shore_03_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "fbc241f8f44e64c47375106d6c298739f2eeb3c96b85975be0ae2c5507dc1711"
+    },
+    {
+      "path": "generated-16/source/shore_04_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "a1f9b0c35519874cbce3b53c3b7b9c4207bca2929f58b338b73d58a8762ad4d6"
+    },
+    {
+      "path": "generated-16/source/shore_05_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "212a6ecb67ecf12f7b3274da83b8b2115de77311df2a290161724dcd4505498d"
+    },
+    {
+      "path": "generated-16/source/shore_06_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "f0672cac049c9c1854940ab65a95bd455ce2b82d6f107bb4b8f6152f99bb3a0c"
+    },
+    {
+      "path": "generated-16/source/shore_07_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "c4e36f558cf71ea8b4c518a454347a67866a3f34a44e4daaf3bae0081133a838"
+    },
+    {
+      "path": "generated-16/source/shore_08_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "711782e1e60e9aab77abfd7539e150f2d79f97222a2a1fcab20cc392d1a0c40d"
+    },
+    {
+      "path": "generated-16/source/shore_09_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "92d44f1d69034664d567dffece01435b3e8968c45d0fd53b11c38149d661cd45"
+    },
+    {
+      "path": "generated-16/source/shore_10_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "30236a1f8f7f1d41ba7baac3cd18f00b4e26eac2af6de41011816aabf34e444c"
+    },
+    {
+      "path": "generated-16/source/shore_11_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "fa3431e6ca64357c187ff9476f3d80899d255a582c35edc870ee9ebba00326e4"
+    },
+    {
+      "path": "generated-16/source/shore_12_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "7fdd5eee290abbeb99bb10192f57b4052b5d0da6c6d977d4b25c72dbccfc515c"
+    },
+    {
+      "path": "generated-16/source/shore_13_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "ff131650d42e6b979874310668485e0f10803aa98addc262a7c73f419f48889c"
+    },
+    {
+      "path": "generated-16/source/shore_14_f2.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "opaque": true,
+      "rgba_sha256": "210657b25196bf7128743569787bb3416b76abcc104936d241639d344624c120"
+    },
+    {
+      "path": "generated-16/source/water_frame_02.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 2,
+      "opaque": true,
+      "rgba_sha256": "2830244e3aea5c7291719250e6fed51c6a1ef6d4f3cba5981cda625fed58a654"
+    },
+    {
+      "path": "generated-16/source/shore_00_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "1be3210674ca8ed28c3cfc05fc1e90a41e1659965119e8e30ef2147aa65a1d1d"
+    },
+    {
+      "path": "generated-16/source/shore_01_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "348d7252b35324a838173b911ed0773a4026e808750c75d862482ccd93d26d79"
+    },
+    {
+      "path": "generated-16/source/shore_02_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "0fe62b72a7fa26ad1728b9054f022b21b5992481b4ffb0838c53828e6f28e08a"
+    },
+    {
+      "path": "generated-16/source/shore_03_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "fd9754bfa9356483ba2f9b5176916b4da0f9be32b2eec3fddd3def45067fb222"
+    },
+    {
+      "path": "generated-16/source/shore_04_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "902143930ecea05ab4ae7202616cab6117d117c4d7f5ba49c7d00481e2230271"
+    },
+    {
+      "path": "generated-16/source/shore_05_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "3c7a63c10998723017237d614610b88b55ef4a05a26f954cb4454ba3f978f115"
+    },
+    {
+      "path": "generated-16/source/shore_06_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "88b6bd3f648779b0bbe0c0a2753d26035e750c109cfa4921c834314e9dde7908"
+    },
+    {
+      "path": "generated-16/source/shore_07_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "d3b665e4d786bb198ba83ccf826536f640fbb2a6203ab3eb69d8045cf09af467"
+    },
+    {
+      "path": "generated-16/source/shore_08_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "8b215d33bc3ab84ae2fc890fb4177ed6fbf8e72447776f65e76e7a2ef86c8b03"
+    },
+    {
+      "path": "generated-16/source/shore_09_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "263097e78c505ac33fdf5431ccf2d88752f6599c849655dedaef2b4cac6aab34"
+    },
+    {
+      "path": "generated-16/source/shore_10_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "b975522c89f55036ad10b70b099277c98f7750483820a398033dd5236abcc762"
+    },
+    {
+      "path": "generated-16/source/shore_11_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "94bdd2510758d5ff34a8a712318587f1d922b253d614698407f8a335ebb19dba"
+    },
+    {
+      "path": "generated-16/source/shore_12_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "b872e083cbe81bb5813d2628f4602c612b77e8e7f2b3c812d20330aee4bb8526"
+    },
+    {
+      "path": "generated-16/source/shore_13_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "e75a95a9ceaa3e30ee861cebf2c3d14c43dae5b58010bce4eab56f9b41bbc9cb"
+    },
+    {
+      "path": "generated-16/source/shore_14_f3.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 9,
+      "opaque": true,
+      "rgba_sha256": "e2fe8ac3d27d9695cc948815e9c86b8b896b35fdb6fc97ace1a1061f0c78feef"
+    },
+    {
+      "path": "generated-16/source/water_frame_03.png",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 3,
+      "opaque": true,
+      "rgba_sha256": "f80039897203a7ff76d8e288026f7c2a728ad06220bedacea8ffa692c1aa5d76"
+    }
+  ],
+  "adjustments": [
+    {
+      "frame": 1,
+      "changed_pixels": 0,
+      "pixels": []
+    },
+    {
+      "frame": 2,
+      "changed_pixels": 0,
+      "pixels": []
+    },
+    {
+      "frame": 3,
+      "changed_pixels": 0,
+      "pixels": []
+    }
+  ],
+  "temporal": [
+    {
+      "size": 32,
+      "mask": 0,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 768,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        35,
+        54,
+        30,
+        53
+      ],
+      "wrap_to_largest_internal_ratio": 0.981
+    },
+    {
+      "size": 16,
+      "mask": 0,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 192,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        14,
+        20,
+        10,
+        22
+      ],
+      "wrap_to_largest_internal_ratio": 1.1
+    },
+    {
+      "size": 32,
+      "mask": 1,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 640,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        35,
+        54,
+        30,
+        53
+      ],
+      "wrap_to_largest_internal_ratio": 0.981
+    },
+    {
+      "size": 16,
+      "mask": 1,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 160,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        14,
+        20,
+        10,
+        22
+      ],
+      "wrap_to_largest_internal_ratio": 1.1
+    },
+    {
+      "size": 32,
+      "mask": 2,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 640,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        45,
+        72,
+        36,
+        59
+      ],
+      "wrap_to_largest_internal_ratio": 0.819
+    },
+    {
+      "size": 16,
+      "mask": 2,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 160,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        17,
+        28,
+        13,
+        24
+      ],
+      "wrap_to_largest_internal_ratio": 0.857
+    },
+    {
+      "size": 32,
+      "mask": 3,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 448,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        45,
+        72,
+        36,
+        59
+      ],
+      "wrap_to_largest_internal_ratio": 0.819
+    },
+    {
+      "size": 16,
+      "mask": 3,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 112,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        17,
+        28,
+        13,
+        24
+      ],
+      "wrap_to_largest_internal_ratio": 0.857
+    },
+    {
+      "size": 32,
+      "mask": 4,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 640,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        35,
+        56,
+        32,
+        53
+      ],
+      "wrap_to_largest_internal_ratio": 0.946
+    },
+    {
+      "size": 16,
+      "mask": 4,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 160,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        14,
+        20,
+        10,
+        22
+      ],
+      "wrap_to_largest_internal_ratio": 1.1
+    },
+    {
+      "size": 32,
+      "mask": 5,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 512,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        35,
+        56,
+        32,
+        53
+      ],
+      "wrap_to_largest_internal_ratio": 0.946
+    },
+    {
+      "size": 16,
+      "mask": 5,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 128,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        14,
+        20,
+        10,
+        22
+      ],
+      "wrap_to_largest_internal_ratio": 1.1
+    },
+    {
+      "size": 32,
+      "mask": 6,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 448,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        45,
+        76,
+        40,
+        59
+      ],
+      "wrap_to_largest_internal_ratio": 0.776
+    },
+    {
+      "size": 16,
+      "mask": 6,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 112,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        17,
+        28,
+        13,
+        24
+      ],
+      "wrap_to_largest_internal_ratio": 0.857
+    },
+    {
+      "size": 32,
+      "mask": 7,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 256,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        45,
+        76,
+        40,
+        59
+      ],
+      "wrap_to_largest_internal_ratio": 0.776
+    },
+    {
+      "size": 16,
+      "mask": 7,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 64,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        17,
+        28,
+        13,
+        24
+      ],
+      "wrap_to_largest_internal_ratio": 0.857
+    },
+    {
+      "size": 32,
+      "mask": 8,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 640,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        42,
+        61,
+        46,
+        63
+      ],
+      "wrap_to_largest_internal_ratio": 1.033
+    },
+    {
+      "size": 16,
+      "mask": 8,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 160,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        16,
+        22,
+        14,
+        26
+      ],
+      "wrap_to_largest_internal_ratio": 1.182
+    },
+    {
+      "size": 32,
+      "mask": 9,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 448,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        42,
+        61,
+        46,
+        63
+      ],
+      "wrap_to_largest_internal_ratio": 1.033
+    },
+    {
+      "size": 16,
+      "mask": 9,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 112,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        16,
+        22,
+        14,
+        26
+      ],
+      "wrap_to_largest_internal_ratio": 1.182
+    },
+    {
+      "size": 32,
+      "mask": 10,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 512,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        52,
+        79,
+        52,
+        69
+      ],
+      "wrap_to_largest_internal_ratio": 0.873
+    },
+    {
+      "size": 16,
+      "mask": 10,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 128,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        19,
+        30,
+        17,
+        28
+      ],
+      "wrap_to_largest_internal_ratio": 0.933
+    },
+    {
+      "size": 32,
+      "mask": 11,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 256,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        52,
+        79,
+        52,
+        69
+      ],
+      "wrap_to_largest_internal_ratio": 0.873
+    },
+    {
+      "size": 16,
+      "mask": 11,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 64,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        19,
+        30,
+        17,
+        28
+      ],
+      "wrap_to_largest_internal_ratio": 0.933
+    },
+    {
+      "size": 32,
+      "mask": 12,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 448,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        42,
+        63,
+        48,
+        63
+      ],
+      "wrap_to_largest_internal_ratio": 1.0
+    },
+    {
+      "size": 16,
+      "mask": 12,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 112,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        16,
+        22,
+        14,
+        26
+      ],
+      "wrap_to_largest_internal_ratio": 1.182
+    },
+    {
+      "size": 32,
+      "mask": 13,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 256,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        42,
+        63,
+        48,
+        63
+      ],
+      "wrap_to_largest_internal_ratio": 1.0
+    },
+    {
+      "size": 16,
+      "mask": 13,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 64,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        16,
+        22,
+        14,
+        26
+      ],
+      "wrap_to_largest_internal_ratio": 1.182
+    },
+    {
+      "size": 32,
+      "mask": 14,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 256,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        52,
+        83,
+        56,
+        69
+      ],
+      "wrap_to_largest_internal_ratio": 0.831
+    },
+    {
+      "size": 16,
+      "mask": 14,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 64,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        19,
+        30,
+        17,
+        28
+      ],
+      "wrap_to_largest_internal_ratio": 0.933
+    },
+    {
+      "size": 32,
+      "mask": 15,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 0,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        52,
+        83,
+        56,
+        69
+      ],
+      "wrap_to_largest_internal_ratio": 0.831
+    },
+    {
+      "size": 16,
+      "mask": 15,
+      "unique_frames": 4,
+      "fixed_bank_pixels": 0,
+      "bank_changes": 0,
+      "edge_changes": 0,
+      "transition_changed_pixels_f0_f1_f2_f3_f0": [
+        19,
+        30,
+        17,
+        28
+      ],
+      "wrap_to_largest_internal_ratio": 0.933
+    }
+  ],
+  "edges": [
+    {
+      "size": 32,
+      "frame_pairs": 16,
+      "central_lane_pixels": 32768,
+      "same_corner_full_edge_pixels": 16384,
+      "closed_land_edge_pixels": 4096,
+      "known_different_corner_context_mismatch_pairs": 1536,
+      "scope": "All phase pairs; central lanes for all compatible shapes; full edge only with equal corner context. 4-neighbor diagonal limitation retained."
+    },
+    {
+      "size": 16,
+      "frame_pairs": 16,
+      "central_lane_pixels": 16384,
+      "same_corner_full_edge_pixels": 8192,
+      "closed_land_edge_pixels": 2048,
+      "known_different_corner_context_mismatch_pairs": 1536,
+      "scope": "All phase pairs; central lanes for all compatible shapes; full edge only with equal corner context. 4-neighbor diagonal limitation retained."
+    }
+  ]
+}

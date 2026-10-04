@@ -1,0 +1,33 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-shoreline-animation-generated-r001",
+  "collection_id": "overworld-shoreline-animation-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 65,
+  "water_shapes": 16,
+  "water_frames": 64,
+  "new_frames": 48,
+  "reused_static_frames": 16,
+  "reused_context_tiles": 1,
+  "tile_size": 32,
+  "derived": false,
+  "master_collection_id": "overworld-shoreline-animation-generated-r001-32",
+  "method": "image-generation-to-pixels-and-fixed-bank-composition",
+  "manual_aipaint_used": false,
+  "dither": false,
+  "pipeline": [
+    "three built-in edits of archived f0 water original",
+    "full-image BOX32",
+    "nearest common16 palette",
+    "outer2px water normalization",
+    "fixed archived bank and deep-water masks"
+  ],
+  "limitations": [
+    "4近傍の斜め内角制約は静止版と同じ。",
+    "全タイルで同じ位相の水面が反復し、ランダム位相や流向はありません。",
+    "表示65枚のうちf0の16枚と草地1枚は再利用です。",
+    "candidate。正式採用や既存マップへの自動適用は行いません。"
+  ]
+}

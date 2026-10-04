@@ -1,0 +1,655 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-32",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 65,
+      "new_frames": 48,
+      "reused_static_frames": 16,
+      "reused_grass": 1,
+      "representatives": 17,
+      "animation_filter": 16,
+      "animations": 16,
+      "timing": [
+        {
+          "animation": "generated-water-00",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-01",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-02",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-03",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-04",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-05",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-06",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-07",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-08",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-09",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-10",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-11",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-12",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-13",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-14",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-15",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        }
+      ],
+      "autotile_masks_exercised": 16,
+      "sample_cells": 360,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    },
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-16",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 65,
+      "new_frames": 48,
+      "reused_static_frames": 16,
+      "reused_grass": 1,
+      "representatives": 17,
+      "animation_filter": 16,
+      "animations": 16,
+      "timing": [
+        {
+          "animation": "generated-water-00",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-01",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-02",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-03",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-04",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-05",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-06",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-07",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-08",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-09",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-10",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-11",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-12",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-13",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-14",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        },
+        {
+          "animation": "generated-water-15",
+          "boundary_times_ms": [
+            0,
+            179,
+            180,
+            359,
+            360,
+            539,
+            540,
+            719,
+            720,
+            899,
+            900,
+            1440,
+            1000000
+          ],
+          "passed": true
+        }
+      ],
+      "autotile_masks_exercised": 16,
+      "sample_cells": 360,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    }
+  ]
+}
