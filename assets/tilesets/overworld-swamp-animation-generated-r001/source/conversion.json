@@ -1,0 +1,358 @@
+{
+  "format": "dq1editor-swamp-animation-source",
+  "version": 1,
+  "base_master": "e93ef9f25959839a55d793f943c99735b9b023ad",
+  "static_batch": "assets/tilesets/overworld-generated-r001",
+  "images": {
+    "swamp-f1.png": {
+      "path": "generated/swamp-f1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "178e8ee83aa93a384729b885f9f96e484d274523c5ade861ea7786604af887b3",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "swamp-f2.png": {
+      "path": "generated/swamp-f2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "a52ecc8fd056370aba9dfc230d31518c7bc3c29be417e9b3ad59462c6213fbed",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "swamp-f0-original.png": {
+      "path": "reference/swamp-f0-original.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fd222e312e3364bec888fb73fae2c70c9bfed5270562ebc09902630c97a2041e",
+      "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/source/generated/swamp.png"
+    },
+    "swamp-f0-32.png": {
+      "path": "reference/swamp-f0-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "98d44c8ffc5d4e5a9384ea5acb348d054efe4b32251033590225a8870d3a2353",
+      "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/generated-32/source/swamp.png"
+    },
+    "swamp-f0-16.png": {
+      "path": "reference/swamp-f0-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "dfb3b47fe451b76daa96ba16728f07416442d5b98a81e893f3b3d94d13d04627",
+      "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/generated-16/source/swamp.png"
+    }
+  },
+  "generated_calls": 2,
+  "filter": "BOX",
+  "master_size": 32,
+  "derived_size": 16,
+  "palette": "../palette.json",
+  "distance": "sum squared RGB; first palette entry on tie",
+  "dither": false,
+  "duration_ms": [
+    300,
+    300,
+    300
+  ],
+  "frame_order": [
+    "swamp",
+    "swamp_frame_01",
+    "swamp_frame_02"
+  ],
+  "mask": {
+    "basin_polygons_xy32": [
+      [
+        [
+          10,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      [
+        [
+          26,
+          10
+        ],
+        [
+          29,
+          12
+        ],
+        [
+          29,
+          15
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          27,
+          18
+        ],
+        [
+          24,
+          17
+        ],
+        [
+          23,
+          15
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          23,
+          12
+        ]
+      ],
+      [
+        [
+          14,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          27,
+          22
+        ],
+        [
+          29,
+          26
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          13,
+          22
+        ]
+      ]
+    ],
+    "water_palette_indices": [
+      1,
+      10
+    ],
+    "require_all_four_pixels": false,
+    "edge_width_32": 2,
+    "active_cells_xy16": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        13,
+        13
+      ]
+    ],
+    "rule": "Require all4 pixel centers inside polygon and the16px f0 color to be water. Expand to32px then intersect with32px f0 water colors. Copy generated pixels only when quantized color is also water; otherwise retain f0."
+  },
+  "composition": "Quantize new original after full-image BOX32. Copy only pixels whose f0 and generated colors are water palette indices1 or10, inside the fixed32 mask. Keep every other f0 pixel. BOX complete32 to16 and requantize; no16-only edits.",
+  "source_f0_reproduction": "Full-image BOX32 and common16 quantization; average opposite outer2 columns then opposite outer2 rows with integer floor and requantize, matching original extraction.",
+  "scope": "same-swamp repetition at all phase combinations; f0 preserved; terrain transitions and phase randomization deferred"
+}

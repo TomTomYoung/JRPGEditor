@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-04",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "The dark swamp appearance and pale reed/soil clusters preserve the archived f0.",
+    "16px motion is subdued reflection flicker, with4/6/6 changed pixels per transition.",
+    "All3 pools retain at least1 changed pixel at16px across the loop; 32px retains more detail.",
+    "Fixed soil/vegetation palette pixels and every boundary remain unchanged in both dimensions.",
+    "The return from f2 to f0 has no larger changed-pixel count than the largest internal transition.",
+    "Selected/repeat canvases and timed sample canvases match the source PNGs; the editor displays all3 frames."
+  ],
+  "limitations": [
+    "Fine ripple shapes in the generated originals are reduced by the common16 palette and fixed mask.",
+    "Same texture and synchronized phase repeat across the9x7 sample; phase randomization is deferred.",
+    "Grass/swamp and other terrain transitions are not part of this batch."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "sample-map-16-loop.gif",
+    "library-16.png"
+  ]
+}
