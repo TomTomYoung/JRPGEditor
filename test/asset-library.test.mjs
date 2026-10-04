@@ -9,7 +9,7 @@ const manifest=read(collection.manifest),production=read(collection.production),
 const bundle=()=>normalizeCollection(collection,manifest,{root,production});
 const entry=(change={})=>({collection:'overworld',id:0,status:'keep',favorite:true,note:'岸との接続を確認',fingerprint:'a'.repeat(64),updatedAt:'2026-09-09T00:00:00.000Z',...change});
 const reviews=(records=[])=>({format:REVIEW_FORMAT,version:1,records});
-test('asset library: catalogue resolves inside project subpath',()=>{assert.equal(validateCatalog(catalog,root).collections.length,8);assert.equal(assetURL('atlas.png',new URL('assets/tilesets/overworld/',root),root),root+'assets/tilesets/overworld/atlas.png');});
+test('asset library: catalogue resolves inside project subpath',()=>{assert.equal(validateCatalog(catalog,root).collections.length,10);assert.equal(assetURL('atlas.png',new URL('assets/tilesets/overworld/',root),root),root+'assets/tilesets/overworld/atlas.png');});
 test('asset library: rejects external URLs and all traversal forms',()=>{for(const p of ['https://evil.test/a.png','//evil.test/a.png','../a.png','%2e%2e/a.png','assets/../../a.png','assets\\a.png','/assets/a.png','assets/a.png?token=x','assets/a.png#x'])assert.throws(()=>assetURL(p,root,root),p);});
 test('asset library: duplicate or unknown catalogue kind rejected',()=>{const c=structuredClone(catalog);c.collections.push(c.collections[0]);assert.throws(()=>validateCatalog(c,root));c.collections=[{...collection,kind:'scripts'}];assert.throws(()=>validateCatalog(c,root));});
 test('asset library: repository data is not mutated',()=>{const before=JSON.stringify([manifest,production]);const b=bundle();b.items[0].metadata.name='edited';assert.equal(JSON.stringify([manifest,production]),before);});

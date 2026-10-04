@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-shoreline-generated-r001-32",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 17,
+      "new_water_shapes": 16,
+      "autotile_masks_exercised": 16,
+      "sample_cells": 360,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    },
+    {
+      "collection": "overworld-shoreline-generated-r001-16",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 17,
+      "new_water_shapes": 16,
+      "autotile_masks_exercised": 16,
+      "sample_cells": 360,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-shoreline-generated-r001-32",
+  "name": "生成水際16形状 / 静止f0 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 160,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "shore_00_f0",
+      "note": "水際 00 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_00_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 0,
+        "frame": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "shore_01_f0",
+      "note": "水際 01 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_01_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 1,
+        "frame": 0
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "shore_02_f0",
+      "note": "水際 02 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_02_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 2,
+        "frame": 0
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "shore_03_f0",
+      "note": "水際 03 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_03_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 3,
+        "frame": 0
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "shore_04_f0",
+      "note": "水際 04 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_04_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 4,
+        "frame": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "shore_05_f0",
+      "note": "水際 05 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_05_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 5,
+        "frame": 0
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "shore_06_f0",
+      "note": "水際 06 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_06_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 6,
+        "frame": 0
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "shore_07_f0",
+      "note": "水際 07 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_07_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 7,
+        "frame": 0
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 8,
+      "name": "shore_08_f0",
+      "note": "水際 08 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_08_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 8,
+        "frame": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 9,
+      "name": "shore_09_f0",
+      "note": "水際 09 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_09_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 9,
+        "frame": 0
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "shore_10_f0",
+      "note": "水際 10 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_10_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 10,
+        "frame": 0
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "shore_11_f0",
+      "note": "水際 11 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_11_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 11,
+        "frame": 0
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "shore_12_f0",
+      "note": "水際 12 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_12_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 12,
+        "frame": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "shore_13_f0",
+      "note": "水際 13 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_13_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 13,
+        "frame": 0
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "shore_14_f0",
+      "note": "水際 14 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_14_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 14,
+        "frame": 0
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "water",
+      "note": "水面 / 静止f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "shoreline"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/water.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/water-v2.png",
+        "shore_original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/generated/north_shore.png",
+        "mask": 15,
+        "frame": 0
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "grass_context",
+      "note": "草地 / 既存比較版の表示補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_context.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/conversion.json",
+        "composition": "source strip transformed over generated water; nearest closed edge",
+        "reused_support_only": true,
+        "original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [
+    {
+      "id": "generated-water-edge",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "water",
+      "name": "水際・水面"
+    },
+    {
+      "id": "context",
+      "name": "配置用の既存草地"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-and-recorded-composition",
+    "status": "candidate",
+    "user_approved": false,
+    "frame": "f0 only"
+  }
+}

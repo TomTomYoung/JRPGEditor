@@ -1,0 +1,82 @@
+{
+  "format": "dq1editor-shoreline-source",
+  "version": 1,
+  "images": {
+    "water": {
+      "path": "generated/water.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "1fca724063c396fbb8538b476608f2baf1cfce6b65481a1897d451bc8a3b6608"
+    },
+    "water-v2": {
+      "path": "generated/water-v2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "648759641351c3c83dc652d2a491ac2d0ce5a8d0ad84570ee3a7bb0ec3ceb494"
+    },
+    "north_shore": {
+      "path": "generated/north_shore.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "00490ca2a586ed20b5974aea559c0178e0cc4055bbea829c3e605ded3f24beb3"
+    },
+    "grass_a-32": {
+      "path": "reference/grass_a-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "source_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png",
+      "reused_support_only": true
+    }
+  },
+  "water_crop": [
+    0,
+    0,
+    1254,
+    1254
+  ],
+  "shore_crop": [
+    0,
+    220,
+    1254,
+    500
+  ],
+  "shore_resize": [
+    32,
+    8
+  ],
+  "master_size": 32,
+  "derived_size": 16,
+  "filter": "BOX",
+  "palette": "../palette.json",
+  "dither": false,
+  "distance": "sum squared RGB; tie uses first palette entry",
+  "water_edge_band_px": 2,
+  "shore_grass_rows_px": 2,
+  "shore_tangent_wrap_columns_px": 2,
+  "direction_bits": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "edge_transforms": {
+    "north": "strip[y,x]",
+    "east": "strip[31-x,y]",
+    "south": "strip[31-y,x]",
+    "west": "strip[x,y]"
+  },
+  "corner_rule": "nearest closed edge, ties north/east/south/west",
+  "shore_depth_px": 8,
+  "mask_15": "full water",
+  "water_texture": "generated/water-v2.png",
+  "rejected_draft": "generated/water.png: ripple shapes too weak at 16px"
+}

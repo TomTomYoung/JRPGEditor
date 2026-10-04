@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-04",
+  "tool": "built-in image_gen.imagegen",
+  "model": "tool-managed, explicit identifier not exposed",
+  "new_source_calls": 2,
+  "targeted_edit_calls": 1,
+  "originals_preserved": true,
+  "transparent_background": false,
+  "accepted_sources": [
+    "generated/north_shore.png",
+    "generated/water-v2.png"
+  ],
+  "draft_source": "generated/water.png",
+  "water_edit_reference": "generated/water.png",
+  "draft_reason": "16pxで波が点状となったため、同じ原画の波を太くした版を生成しました。",
+  "method": "generated components -> recorded crop/BOX/palette conversion -> recorded rotations/reflections and topology composition",
+  "manual_aipaint_used": false,
+  "note": "16形状を独立に16回生成したものではありません。原画2系統から接続を固定して展開します。"
+}

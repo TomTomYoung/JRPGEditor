@@ -1,0 +1,31 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-shoreline-generated-r001",
+  "collection_id": "overworld-shoreline-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 17,
+  "new_water_shapes": 16,
+  "reused_context_tiles": 1,
+  "tile_size": 32,
+  "derived": false,
+  "master_collection_id": "overworld-shoreline-generated-r001-32",
+  "method": "image-generation-to-pixels-and-recorded-composition",
+  "pipeline": [
+    "generate water + north shore",
+    "recorded crops",
+    "BOX32 water / BOX32x8 shore",
+    "nearest shared16 palette",
+    "recorded edge normalization",
+    "nearest closed edge composition with rotations/reflections"
+  ],
+  "dither": false,
+  "manual_aipaint_used": false,
+  "limitations": [
+    "静止f0の16形状です。残り48フレームは未制作です。",
+    "4近傍中央接続を検証。斜め内角や任意の角文脈で全辺が一致する47タイル方式ではありません。",
+    "grass_contextは配置用の既存素材です。新しい地形制作数へ足しません。",
+    "候補です。既定マップへ自動適用しません。"
+  ]
+}
