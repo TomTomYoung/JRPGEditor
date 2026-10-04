@@ -1,0 +1,26 @@
+{
+  "base_commit": "245533d517f977969574d231945f9c9791179d88",
+  "batch": "overworld-generated-r001",
+  "subjects": [
+    "desert",
+    "swamp",
+    "bridge_vertical",
+    "barrier"
+  ],
+  "subjects_count": 4,
+  "originals_count": 4,
+  "master32_chips": 4,
+  "derived16_chips": 4,
+  "new_collections": 2,
+  "total_catalog_collections": 8,
+  "status": "candidate",
+  "user_approved": false,
+  "auto_apply": false,
+  "next_missing": {
+    "water_and_shore_slots": 64,
+    "additional_water_if_existing_f0_is_kept": 63,
+    "swamp_additional_frames": 2,
+    "path_additional_shapes": 12,
+    "bridge_endpoint_directions": 4
+  }
+}
