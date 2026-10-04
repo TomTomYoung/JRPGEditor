@@ -32,6 +32,10 @@ from PIL import Image
 
 BATCH = Path(__file__).resolve().parents[1]
 SOURCE = BATCH / "source" / "generated"
+NORMALIZED_PROMPT_DESTINATIONS = frozenset({
+    "source/generated/prompt.txt", "generated-32/original/prompt.txt",
+    "generated-16/original/prompt.txt",
+})
 
 
 def read_json(path: Path):
@@ -53,6 +57,42 @@ def local_path(base: Path, value: str) -> Path:
     if not path.is_relative_to(base.resolve()):
         raise ValueError(f"Asset resolves outside its collection: {value!r}")
     return path
+
+
+
+def verify_preserved_record(record, original=None):
+    """Check exact bytes, or the one explicitly permitted prompt normalization."""
+    destination = record["destination"]
+    payload = local_path(BATCH, destination).read_bytes()
+    if (hashlib.sha256(payload).hexdigest() != record["sha256"]
+            or len(payload) != record["bytes"]):
+        raise ValueError(f"Saved file bytes changed: {destination}")
+    mode = record.get("preservation", "byte-identical")
+    if destination not in NORMALIZED_PROMPT_DESTINATIONS:
+        if mode != "byte-identical":
+            raise ValueError(f"Unexpected normalization: {destination}")
+        if original is not None and payload != local_path(original, record["source"]).read_bytes():
+            raise ValueError(f"Original source bytes differ: {record['source']}")
+        return "byte-identical"
+    if (mode != "normalized-text" or record["source"] != "prompt.txt"
+            or record.get("normalization") != "trailing-lf-run-to-one"
+            or record.get("original_archive") != "source/generated/prompt-original.json"):
+        raise ValueError(f"Missing or unsupported prompt normalization: {destination}")
+    archive = read_json(local_path(BATCH, record["original_archive"]))
+    if (archive.get("format") != "dq1editor-original-text" or archive.get("version") != 1
+            or archive.get("encoding") != "utf-8" or archive.get("source") != "prompt.txt"
+            or not isinstance(archive.get("text"), str)):
+        raise ValueError("Invalid original prompt archive")
+    restored = archive["text"].encode("utf-8")
+    if (len(restored) != record["original_bytes"] or archive["bytes"] != len(restored)
+            or hashlib.sha256(restored).hexdigest() != record["original_sha256"]
+            or archive["sha256"] != record["original_sha256"]):
+        raise ValueError("Original prompt archive does not restore the recorded bytes")
+    if not restored.endswith(b"\n") or payload != restored.rstrip(b"\n") + b"\n":
+        raise ValueError(f"Prompt changes exceed final LF normalization: {destination}")
+    if original is not None and restored != local_path(original, record["source"]).read_bytes():
+        raise ValueError("Restored prompt differs from the original source")
+    return "normalized-text"
 
 
 def quantize(image: Image.Image, size: int, palette: np.ndarray) -> Image.Image:
@@ -119,11 +159,15 @@ def rebuild():
 def verify(outputs, names, palette, expected_cells, original_size):
     preserved = read_json(SOURCE / "preservation.json")
     copy_checks = 0
+    normalized_prompts = set()
     for record in preserved["records"]:
-        path = local_path(BATCH, record["destination"])
-        if sha256(path) != record["sha256"] or path.stat().st_size != record["bytes"]:
-            raise ValueError(f"Preserved original bytes changed: {record['destination']}")
-        copy_checks += 1
+        mode = verify_preserved_record(record)
+        if mode == "byte-identical":
+            copy_checks += 1
+        else:
+            normalized_prompts.add(record["destination"])
+    if normalized_prompts != NORMALIZED_PROMPT_DESTINATIONS:
+        raise ValueError("All three readable prompt copies must be checked")
 
     palette_set = {tuple(color) for color in palette.tolist()}
     image_checks = 0
@@ -172,8 +216,10 @@ def verify(outputs, names, palette, expected_cells, original_size):
         }
     return {
         "status": "ok", "source_size": list(original_size),
-        "checks": {"preserved_file_hashes": copy_checks, "recomputed_rgba_images": image_checks,
-                   "sample_map_layouts": len(outputs)},
+        "checks": {"preserved_file_hashes": copy_checks,
+                   "normalized_text_copies": len(normalized_prompts), "original_text_archives": 1,
+                   "preservation_records_checked": len(preserved["records"]),
+                   "recomputed_rgba_images": image_checks, "sample_map_layouts": len(outputs)},
         "collections": collections, "runtime": {"Pillow": PIL.__version__, "NumPy": np.__version__},
     }
 
@@ -195,6 +241,9 @@ def export_new(output: Path, outputs):
         for name in ("manifest.json", "production.json", "sample-map.json"):
             shutil.copy2(BATCH / f"generated-{size}" / name, folder / name)
         shutil.copytree(BATCH / f"generated-{size}" / "original", folder / "original")
+    prompt_archive = output / "source" / "generated" / "prompt-original.json"
+    prompt_archive.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(SOURCE / "prompt-original.json", prompt_archive)
     return output
 
 

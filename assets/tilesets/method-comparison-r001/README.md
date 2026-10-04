@@ -35,6 +35,8 @@
 
 [source/generated](source/generated/) に生成原画、英語プロンプトと日本語訳、切り出し矩形、パレットを保存しています。切り出し矩形は当時の比較に使った座標を固定しており、再実行時に検出し直しません。
 
+可読用の3つの `prompt.txt` は、Gitの書式検査に合わせて末尾のLF2個を1個へ整えています。本文と内部の空白は変更していません。末尾改行まで含む元のUTF-8文字列は [prompt-original.json](source/generated/prompt-original.json) の `text` に可逆保存し、元の4,495バイトとSHA-256を照合します。可読用TXTは4,494バイトです。
+
 32px版は各矩形をBOX平均縮小してから、RGB距離が最も近い共通パレット色へ変換します。16px版は32px版から同じBOX平均縮小と減色を行います。ディザや手直しは加えていません。
 
 リポジトリのルートから、PillowとNumPyを使って次を実行できます。既定動作は読み取りと照合です。
@@ -78,6 +80,6 @@ python assets/tilesets/method-comparison-r001/scripts/verify_package.py
 node assets/tilesets/method-comparison-r001/scripts/verify_aipaint_jobs.mjs --aipaint-root /path/to/AIPaint
 ```
 
-[evidence/aipaint-and-comparison-preservation.json](evidence/aipaint-and-comparison-preservation.json) と [source/generated/preservation.json](source/generated/preservation.json) に保存元と保存先の対応、バイト数、SHA-256を記録しています。
+[evidence/aipaint-and-comparison-preservation.json](evidence/aipaint-and-comparison-preservation.json) と [source/generated/preservation.json](source/generated/preservation.json) に保存元と保存先の対応、バイト数、SHA-256を記録しています。 314件の対応のうち311件は元ファイルとバイト単位で一致し、3件は上記のプロンプト末尾LFだけを正規化しています。正規化した3件も検査対象であり、元文字列の復元・元ハッシュ・正規化結果・保存先ハッシュをすべて照合します。
 
 [source/historical](source/historical/) と [source/aipaint/historical](source/aipaint/historical/) は、最初の制作に使ったスクリプトの記録です。新しい保存配置で使う検証・生成原画変換は `scripts/` に分けています。旧スクリプトの当時の配置、依存関係、役割は各フォルダの説明を参照してください。

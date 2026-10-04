@@ -13,6 +13,7 @@ import json
 import re
 import numpy as np
 from PIL import Image
+from reproduce_generated import verify_preserved_record, NORMALIZED_PROMPT_DESTINATIONS
 
 BATCH = Path(__file__).resolve().parents[1]
 COLLECTIONS = ['generated-32', 'generated-16', 'aipaint-32', 'aipaint-16']
@@ -120,18 +121,24 @@ def check(original=None):
         native.append(tile)
     ledgers=[BATCH/'evidence/aipaint-and-comparison-preservation.json',BATCH/'source/generated/preservation.json']
     byte_records=0
+    total_records=0
+    normalized_prompts=set()
     for ledger_path in ledgers:
         ledger=read(ledger_path)
         for r in ledger['records']:
-            dest=safe(BATCH,r['destination'])
-            payload=dest.read_bytes()
-            require(digest(payload)==r['sha256'] and len(payload)==r['bytes'],f'Preserved bytes differ: {r["destination"]}')
-            if original:
-                require(payload==(original/r['source']).read_bytes(),f'Original source bytes differ: {r["source"]}')
-            byte_records+=1
+            safe(BATCH,r['destination'])
+            mode=verify_preserved_record(r,original)
+            if mode=='byte-identical':
+                byte_records+=1
+            else:
+                normalized_prompts.add(r['destination'])
+            total_records+=1
+    require(normalized_prompts==NORMALIZED_PROMPT_DESTINATIONS,'All three readable prompt copies must be checked')
     return {'format':'dq1editor-comparison-package-validation','version':1,'passed':True,'read_only':True,
             'collections':summaries,'derived16_matches_common_algorithm':True,'native_aipaint_png_projects_checked':len(native),
             'native_png_rgba_matches_replay_manifest':True,'preserved_byte_records_checked':byte_records,
+            'normalized_text_records_checked':len(normalized_prompts),'original_text_archives_checked':1,
+            'preservation_records_checked':total_records,
             'original_directory_compared':bool(original),'comparison_art_was_redrawn':False}
 
 

@@ -4,7 +4,7 @@
   "scope": "generated comparison artwork and original inputs",
   "source_root_at_capture": "/workspace/scratch/20221e7c3fc1/output/dq1-comparison",
   "destination_base": "assets/tilesets/method-comparison-r001",
-  "policy": "PNG, prompt, extraction, palette and sample-map originals are preserved byte-for-byte. Active collection manifests adapt IDs and safe local paths; their original manifests are archived without changes.",
+  "policy": "PNG, extraction, palette, sample-map and historical manifest originals remain byte-identical. The three readable prompt.txt copies normalize only the final LF run to one LF. The original UTF-8 prompt, including every trailing LF, is preserved reversibly in source/generated/prompt-original.json and checked against its original byte count and SHA-256.",
   "records": [
     {
       "source": "generated/16px/atlas.png",
@@ -309,20 +309,35 @@
     {
       "source": "prompt.txt",
       "destination": "source/generated/prompt.txt",
-      "bytes": 4495,
-      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+      "bytes": 4494,
+      "sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688",
+      "preservation": "normalized-text",
+      "original_bytes": 4495,
+      "original_sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db",
+      "original_archive": "source/generated/prompt-original.json",
+      "normalization": "trailing-lf-run-to-one"
     },
     {
       "source": "prompt.txt",
       "destination": "generated-32/original/prompt.txt",
-      "bytes": 4495,
-      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+      "bytes": 4494,
+      "sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688",
+      "preservation": "normalized-text",
+      "original_bytes": 4495,
+      "original_sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db",
+      "original_archive": "source/generated/prompt-original.json",
+      "normalization": "trailing-lf-run-to-one"
     },
     {
       "source": "prompt.txt",
       "destination": "generated-16/original/prompt.txt",
-      "bytes": 4495,
-      "sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db"
+      "bytes": 4494,
+      "sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688",
+      "preservation": "normalized-text",
+      "original_bytes": 4495,
+      "original_sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db",
+      "original_archive": "source/generated/prompt-original.json",
+      "normalization": "trailing-lf-run-to-one"
     },
     {
       "source": "sample-map-layout.json",
@@ -330,5 +345,11 @@
       "bytes": 1354,
       "sha256": "d33a264224b5b7e8c4f2eee21c951d530aad1b555c453eb8905958bd54ac3f26"
     }
-  ]
+  ],
+  "summary": {
+    "byte_identical_records": 51,
+    "normalized_text_records": 3,
+    "original_text_archives": 1,
+    "normalization_reason": "git show --check rejects an extra blank line at EOF; prompt wording and internal whitespace are unchanged"
+  }
 }

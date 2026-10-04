@@ -5,7 +5,10 @@
     1254
   ],
   "checks": {
-    "preserved_file_hashes": 54,
+    "preserved_file_hashes": 51,
+    "normalized_text_copies": 3,
+    "original_text_archives": 1,
+    "preservation_records_checked": 54,
     "recomputed_rgba_images": 36,
     "sample_map_layouts": 2
   },
@@ -58,5 +61,33 @@
       "method-generated-16": 80
     },
     "candidate_status_preserved": true
+  },
+  "prompt_normalization": {
+    "rule": "trailing-lf-run-to-one",
+    "reason": "git show --check: new blank line at EOF",
+    "original_archive": "source/generated/prompt-original.json",
+    "original_bytes": 4495,
+    "original_sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db",
+    "readable_copy_bytes": 4494,
+    "readable_copy_sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688",
+    "copies_checked": 3,
+    "original_source_bytes_match": true,
+    "negative_checks": [
+      {
+        "case": "altered_original_archive_text",
+        "rejected": true,
+        "message": "Original prompt archive does not restore the recorded bytes"
+      },
+      {
+        "case": "normalization_metadata_removed",
+        "rejected": true,
+        "message": "Missing or unsupported prompt normalization: source/generated/prompt.txt"
+      },
+      {
+        "case": "normalized_copy_hash_mismatch",
+        "rejected": true,
+        "message": "Saved file bytes changed: source/generated/prompt.txt"
+      }
+    ]
   }
 }
