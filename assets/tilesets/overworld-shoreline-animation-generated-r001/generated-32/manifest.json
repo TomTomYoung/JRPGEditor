@@ -1,0 +1,2152 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-shoreline-animation-generated-r001-32",
+  "name": "生成水際16形状 × 4フレーム / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 288,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "shore_00_f0",
+      "note": "水系 00 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_00_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 0,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_00_f0.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "shore_01_f0",
+      "note": "水系 01 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_01_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 1,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_01_f0.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "shore_02_f0",
+      "note": "水系 02 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_02_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 2,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_02_f0.png"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "shore_03_f0",
+      "note": "水系 03 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_03_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 3,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_03_f0.png"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "shore_04_f0",
+      "note": "水系 04 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_04_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 4,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_04_f0.png"
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "shore_05_f0",
+      "note": "水系 05 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_05_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 5,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_05_f0.png"
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "shore_06_f0",
+      "note": "水系 06 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_06_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 6,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_06_f0.png"
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "shore_07_f0",
+      "note": "水系 07 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_07_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 7,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_07_f0.png"
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 8,
+      "name": "shore_08_f0",
+      "note": "水系 08 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_08_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 8,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_08_f0.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 9,
+      "name": "shore_09_f0",
+      "note": "水系 09 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_09_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 9,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_09_f0.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "shore_10_f0",
+      "note": "水系 10 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_10_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 10,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_10_f0.png"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "shore_11_f0",
+      "note": "水系 11 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_11_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 11,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_11_f0.png"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "shore_12_f0",
+      "note": "水系 12 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_12_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 12,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_12_f0.png"
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "shore_13_f0",
+      "note": "水系 13 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_13_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 13,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_13_f0.png"
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "shore_14_f0",
+      "note": "水系 14 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_14_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 14,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_14_f0.png"
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "water",
+      "note": "水系 15 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/water.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 15,
+        "frame": 0,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/water-f0-original.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank",
+        "reused_from_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/water.png"
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "grass_context",
+      "note": "草地 / 既存表示補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_context.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "reused_support_only": true,
+        "original_repository_path": "assets/tilesets/overworld-shoreline-generated-r001/source/reference/grass_a-32.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 17,
+      "name": "shore_00_f1",
+      "note": "水系 00 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_00_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 0,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 18,
+      "name": "shore_01_f1",
+      "note": "水系 01 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_01_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 1,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 19,
+      "name": "shore_02_f1",
+      "note": "水系 02 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_02_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 2,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 20,
+      "name": "shore_03_f1",
+      "note": "水系 03 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_03_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 3,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 21,
+      "name": "shore_04_f1",
+      "note": "水系 04 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_04_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 4,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 22,
+      "name": "shore_05_f1",
+      "note": "水系 05 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_05_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 5,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 23,
+      "name": "shore_06_f1",
+      "note": "水系 06 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_06_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 6,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 24,
+      "name": "shore_07_f1",
+      "note": "水系 07 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_07_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 7,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 25,
+      "name": "shore_08_f1",
+      "note": "水系 08 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_08_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 8,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 26,
+      "name": "shore_09_f1",
+      "note": "水系 09 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_09_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 9,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 27,
+      "name": "shore_10_f1",
+      "note": "水系 10 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_10_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 10,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 28,
+      "name": "shore_11_f1",
+      "note": "水系 11 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_11_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 11,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 29,
+      "name": "shore_12_f1",
+      "note": "水系 12 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_12_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 12,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 30,
+      "name": "shore_13_f1",
+      "note": "水系 13 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_13_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 13,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 31,
+      "name": "shore_14_f1",
+      "note": "水系 14 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_14_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 14,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 32,
+      "name": "water_frame_01",
+      "note": "水系 15 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/water_frame_01.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 15,
+        "frame": 1,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f1.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 33,
+      "name": "shore_00_f2",
+      "note": "水系 00 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_00_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 0,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 34,
+      "name": "shore_01_f2",
+      "note": "水系 01 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_01_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 1,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 35,
+      "name": "shore_02_f2",
+      "note": "水系 02 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_02_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 2,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 36,
+      "name": "shore_03_f2",
+      "note": "水系 03 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_03_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 3,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 37,
+      "name": "shore_04_f2",
+      "note": "水系 04 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_04_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 4,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 38,
+      "name": "shore_05_f2",
+      "note": "水系 05 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_05_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 5,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 39,
+      "name": "shore_06_f2",
+      "note": "水系 06 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_06_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 6,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 40,
+      "name": "shore_07_f2",
+      "note": "水系 07 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_07_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 7,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 41,
+      "name": "shore_08_f2",
+      "note": "水系 08 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_08_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 8,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 42,
+      "name": "shore_09_f2",
+      "note": "水系 09 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_09_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 9,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 43,
+      "name": "shore_10_f2",
+      "note": "水系 10 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_10_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 10,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 44,
+      "name": "shore_11_f2",
+      "note": "水系 11 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_11_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 11,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 45,
+      "name": "shore_12_f2",
+      "note": "水系 12 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_12_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 12,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 46,
+      "name": "shore_13_f2",
+      "note": "水系 13 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_13_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 13,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 47,
+      "name": "shore_14_f2",
+      "note": "水系 14 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_14_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 14,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 48,
+      "name": "water_frame_02",
+      "note": "水系 15 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/water_frame_02.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 15,
+        "frame": 2,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f2.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 49,
+      "name": "shore_00_f3",
+      "note": "水系 00 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_00_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 0,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 50,
+      "name": "shore_01_f3",
+      "note": "水系 01 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_01_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 1,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 51,
+      "name": "shore_02_f3",
+      "note": "水系 02 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_02_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 2,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 52,
+      "name": "shore_03_f3",
+      "note": "水系 03 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_03_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 3,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 53,
+      "name": "shore_04_f3",
+      "note": "水系 04 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_04_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 4,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 54,
+      "name": "shore_05_f3",
+      "note": "水系 05 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_05_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 5,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 55,
+      "name": "shore_06_f3",
+      "note": "水系 06 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_06_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 6,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 56,
+      "name": "shore_07_f3",
+      "note": "水系 07 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_07_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 7,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 57,
+      "name": "shore_08_f3",
+      "note": "水系 08 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_08_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 8,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 32,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 58,
+      "name": "shore_09_f3",
+      "note": "水系 09 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_09_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 9,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 64,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 59,
+      "name": "shore_10_f3",
+      "note": "水系 10 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_10_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 10,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 96,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 60,
+      "name": "shore_11_f3",
+      "note": "水系 11 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_11_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 11,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 128,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 61,
+      "name": "shore_12_f3",
+      "note": "水系 12 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_12_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 12,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 160,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 62,
+      "name": "shore_13_f3",
+      "note": "水系 13 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_13_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 13,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 192,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 63,
+      "name": "shore_14_f3",
+      "note": "水系 14 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/shore_14_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 14,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 224,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 64,
+      "name": "water_frame_03",
+      "note": "水系 15 / f3",
+      "tags": [
+        "candidate",
+        "generated",
+        "water-animation"
+      ],
+      "group": "water",
+      "source": {
+        "kind": "generated",
+        "path": "source/water_frame_03.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/conversion.json",
+        "mask": 15,
+        "frame": 3,
+        "water_original_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/generated/water-f3.png",
+        "fixed_bank_repository_path": "assets/tilesets/overworld-shoreline-animation-generated-r001/source/reference/shore-strip-32x8.png",
+        "composition": "generated water in archived deep-water mask; fixed bank"
+      },
+      "rect": {
+        "x": 0,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "generated-water-00",
+      "frames": [
+        0,
+        17,
+        33,
+        49
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-01",
+      "frames": [
+        1,
+        18,
+        34,
+        50
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-02",
+      "frames": [
+        2,
+        19,
+        35,
+        51
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-03",
+      "frames": [
+        3,
+        20,
+        36,
+        52
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-04",
+      "frames": [
+        4,
+        21,
+        37,
+        53
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-05",
+      "frames": [
+        5,
+        22,
+        38,
+        54
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-06",
+      "frames": [
+        6,
+        23,
+        39,
+        55
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-07",
+      "frames": [
+        7,
+        24,
+        40,
+        56
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-08",
+      "frames": [
+        8,
+        25,
+        41,
+        57
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-09",
+      "frames": [
+        9,
+        26,
+        42,
+        58
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-10",
+      "frames": [
+        10,
+        27,
+        43,
+        59
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-11",
+      "frames": [
+        11,
+        28,
+        44,
+        60
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-12",
+      "frames": [
+        12,
+        29,
+        45,
+        61
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-13",
+      "frames": [
+        13,
+        30,
+        46,
+        62
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-14",
+      "frames": [
+        14,
+        31,
+        47,
+        63
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "generated-water-15",
+      "frames": [
+        15,
+        32,
+        48,
+        64
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [
+    {
+      "id": "generated-water-edge",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "water",
+      "name": "水際・水面アニメーション"
+    },
+    {
+      "id": "context",
+      "name": "配置用の既存草地"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-and-fixed-bank-composition",
+    "status": "candidate",
+    "user_approved": false,
+    "frames": "f0..f3",
+    "static_f0_pixel_preserved": true
+  }
+}

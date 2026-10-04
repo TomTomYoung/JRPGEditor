@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-04",
+  "review_type": "production review, not user approval",
+  "status": "candidate",
+  "contact_sheets": "all16x4 at native size and nearest integer zoom (32x3,16x6)",
+  "observations": [
+    "Water, bank and grass remain distinguishable at 16px.",
+    "All shapes retain visible wave differences across four phases.",
+    "Phase2 reads as a straighter horizontal highlight at 16px; the effect includes shimmer, not rigid translation.",
+    "Banks and outer edges remain fixed in the archived frames.",
+    "Repeated wave motifs and synchronized phase are visible in lake and river samples."
+  ],
+  "known_limitations": [
+    "4-neighbor diagonal inner corners retain the static-set limitation.",
+    "390px viewport: document411px due to long batch status label."
+  ],
+  "user_approved": false
+}

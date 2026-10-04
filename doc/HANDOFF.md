@@ -214,18 +214,21 @@ doc/asset-production-plan.md
 ```text
 overworld-generated-r001: desert / swamp / bridge_vertical / barrier（PR #43 merged）
 32px原稿4枚 + 16px派生4枚、独立2コレクション、candidate
-overworld-shoreline-generated-r001: 水際15形状 + 全面水1形状の静止f0
+overworld-shoreline-generated-r001: 水際15形状 + 全面水1形状の静止f0（PR #44 merged）
 32px/16pxの2コレクション、4近傍autotile各1定義、animations 0件
 各コレクションの表示17枚 = 新規水系16枚 + 既存草地の表示補助1枚
+overworld-shoreline-animation-generated-r001: f1〜f3の48枠を追加し、16形状×4フレームが揃った
+32px/16pxの独立2コレクション、各65枚 = 水系64枚 + 既存草地1枚
+各16アニメーション、180ms×4、candidate、f0と岸は静止版から維持
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
-詳細は [生成フィールド補完r001](./overworld-generated-r001.md) と [生成水際r001](./overworld-shoreline-generated-r001.md) です。水際は中央の通水接続と、同じ角文脈での全辺接続を検査済みです。斜め内角の制約は記録に残しています。素材管理から両寸法の4チップを開き、PNG取得と編集画面への受渡しを確認しました。縦橋は中間部です。橋端部・沼アニメーション・正式採用・既存マップへの適用は未実施です。
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。素材管理から両寸法の4チップを開き、PNG取得と編集画面への受渡しを確認しました。縦橋は中間部です。橋端部・沼アニメーション・正式採用・既存マップへの適用は未実施です。
 
 次に作るべき素材:
 
 ```text
-生成版水際の残り48フレーム（f1〜f3）、道路の残り12形状、橋端部、沼追加2フレーム
+道路の残り12形状、橋端部、沼追加2フレーム
 ```
 
 旧AIPaint r001に収録済みの最低構成:
@@ -248,7 +251,7 @@ barrier
 次:
 
 ```text
-生成版の水際静止16形状はあり。残り48フレームと沼追加2フレーム
+生成版水際16形状×4フレームはcandidateで制作済み。沼追加2フレームは未制作
 生成版の道・橋・地形境界の追加接続
 town tileset
 interior tileset
@@ -263,7 +266,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` も追加し、旧overworldとmonstersを含めて合計10コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計12コレクションです。
 
 推奨asset構成:
 
@@ -368,8 +371,8 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ```text
 doc/asset-missing-list.md
-→ 生成補完4種と水際静止16形状は制作済みcandidate
-→ 水際の残り48フレーム・残りの道・橋端部・沼フレームを次バッチへ
+→ 生成補完4種と水際16形状×4フレームは制作済みcandidate
+→ 道路の残り12形状・橋端部・沼追加2フレームを次バッチへ
 → 町・室内・城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```

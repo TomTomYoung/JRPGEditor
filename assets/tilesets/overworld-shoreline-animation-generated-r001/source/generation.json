@@ -1,0 +1,30 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in edit",
+  "date": "2026-10-04",
+  "new_calls": 3,
+  "aipaint_used": false,
+  "input_role": "edit target: accepted f0 original, reused byte-for-byte",
+  "edit_target": "reference/water-f0-original.png",
+  "prompts": [
+    {
+      "frame": 1,
+      "english": "prompts/water-f1.en.txt",
+      "japanese": "prompts/water-f1.ja.txt",
+      "output": "generated/water-f1.png"
+    },
+    {
+      "frame": 2,
+      "english": "prompts/water-f2.en.txt",
+      "japanese": "prompts/water-f2.ja.txt",
+      "output": "generated/water-f2.png"
+    },
+    {
+      "frame": 3,
+      "english": "prompts/water-f3.en.txt",
+      "japanese": "prompts/water-f3.ja.txt",
+      "output": "generated/water-f3.png"
+    }
+  ],
+  "note": "Three generated water phases are reduced, palette-mapped and composed into 16 fixed-bank shapes; this is 3 edits, not 48 independent generations. Requested displacement is approximate; saved outputs are authoritative."
+}

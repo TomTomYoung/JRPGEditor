@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-04",
+  "browser": "133.0.6943.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-32",
+      "tiles": 65,
+      "representatives": 17,
+      "animation_filter": 16,
+      "animations": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "overworld-shoreline-animation-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 32,
+          "filename": "overworld-shoreline-animation-generated-r001-32-32.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 48,
+          "filename": "overworld-shoreline-animation-generated-r001-32-48.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 64,
+          "filename": "overworld-shoreline-animation-generated-r001-32-64.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_png_http_reads": 65,
+      "unique_provenance_and_source_urls": 88,
+      "manual_frame_pixel_checks": 64,
+      "repeat_pixel_checks": 64,
+      "autotile_masks": 16,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "samples": 20,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 65,
+      "editor_animations": 16,
+      "editor_distinct_played_frames": 4
+    },
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-16",
+      "tiles": 65,
+      "representatives": 17,
+      "animation_filter": 16,
+      "animations": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "overworld-shoreline-animation-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 32,
+          "filename": "overworld-shoreline-animation-generated-r001-16-32.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 48,
+          "filename": "overworld-shoreline-animation-generated-r001-16-48.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 64,
+          "filename": "overworld-shoreline-animation-generated-r001-16-64.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_png_http_reads": 65,
+      "unique_provenance_and_source_urls": 88,
+      "manual_frame_pixel_checks": 64,
+      "repeat_pixel_checks": 64,
+      "autotile_masks": 16,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "samples": 27,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 65,
+      "editor_animations": 16,
+      "editor_distinct_played_frames": 4
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 411,
+    "horizontal_overflow_px": 21,
+    "overflow_elements": [
+      {
+        "id": "sourceStatus",
+        "right": 411
+      },
+      {
+        "id": "sampleCanvas",
+        "right": 401
+      }
+    ]
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "Real HTTP app: all65 sources; 4 representative PNG downloads per size; all16x4 manual frames and repeat pixels; timed playback and sample pixels; editor playback; no gameplay apply. Mobile layout width recorded, not asserted to have no overflow."
+}
