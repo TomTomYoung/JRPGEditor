@@ -1,0 +1,87 @@
+{
+  "source": "AIPaint browser paintAgent.runJob/exportImage/exportProject",
+  "sourceCommit": "489da171e1eff45092831c32ad9e4740cb84d029",
+  "browser": "133.0.6943.0",
+  "jobId": "dq1-grass_a-v001",
+  "status": "rendered",
+  "githubStored": false,
+  "checks": {
+    "passed": true,
+    "width": 32,
+    "height": 32,
+    "hasTransparency": false,
+    "visibleRGBColors": 3
+  },
+  "renderer": {
+    "version": "0.1.0",
+    "apiVersion": "paint-agent/0.1",
+    "projectVersion": "paint-project/0.1",
+    "rendererProfile": "pixel-v0.1",
+    "modes": [
+      "pixel"
+    ],
+    "commands": [
+      "layer.add",
+      "layer.remove",
+      "layer.reorder",
+      "layer.setProperties",
+      "pixel.set",
+      "pixel.setMany",
+      "brush.stroke",
+      "eraser.stroke",
+      "shape.line",
+      "shape.rect",
+      "shape.ellipse",
+      "fill.bucket",
+      "color.replace"
+    ],
+    "limits": {
+      "dimension": 1024,
+      "layers": 16,
+      "pixels": 4194304,
+      "commands": 1000,
+      "points": 2048,
+      "historyBytes": 33554432,
+      "historyEntries": 50,
+      "receipts": 2000,
+      "receiptChars": 4000000,
+      "work": 20000000
+    },
+    "webMCPRegistered": false,
+    "githubPublishing": false,
+    "transfer": "browser-blob",
+    "buildId": "0.1.0"
+  },
+  "jobSHA256": "a9d0eba7075d4438023173a87011ed1f1f44130fd47ab48d9e3c7bbae2c7836c",
+  "rgbaSHA256": "62d8efe1e3484ad751a1b6311cf05c3df282b74969523e59d744de8a097f9a3a",
+  "files": {
+    "image.png": {
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    "preview-6x.png": {
+      "bytes": 1415,
+      "sha256": "a1380caa66139a67b50af4adb3330e5ae85aefcc76cb2709f0be136c06cfd427"
+    },
+    "project.paint.json": {
+      "bytes": 22732,
+      "sha256": "f649bf524bf3b6ef26bbe75034cad101ec5f6113a53041369b153b175069d957"
+    },
+    "layers/ground.png": {
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    "layers/shadow.png": {
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    "layers/forms.png": {
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    "layers/detail.png": {
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    }
+  }
+}

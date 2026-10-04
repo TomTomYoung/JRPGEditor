@@ -1,0 +1,36 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "method-comparison-r001",
+  "collection_id": "method-aipaint-32",
+  "status": "candidate",
+  "user_approved": false,
+  "asset_acceptance": "unreviewed",
+  "retained_for_comparison": true,
+  "tiles": 16,
+  "tile_size": 32,
+  "native_tile_size": 32,
+  "derived": false,
+  "producer": {
+    "name": "AIPaint Pixel Core",
+    "version": "0.1.0",
+    "repository": "TomTomYoung/AIPaint",
+    "commit": "489da171e1eff45092831c32ad9e4740cb84d029",
+    "execution": "AIPaint Web app paintAgent.runJob, exportImage, exportProject via local Chromium; original native master is 32px"
+  },
+  "conversion": {
+    "resize": "none (native 32px)",
+    "quantization": "native shared 16-color palette",
+    "dither": false,
+    "manual_art_corrections_after_comparison": false
+  },
+  "workflow_decision": {
+    "future_standard": "image-generation-then-pixel-conversion",
+    "scope": "The selected future production method does not approve individual images in this comparison."
+  },
+  "limitations": [
+    "Comparison candidate only; each image awaits review.",
+    "No shoreline/autotile/animation variants in this 16-tile sample.",
+    "No gameplay map or passability is changed."
+  ]
+}

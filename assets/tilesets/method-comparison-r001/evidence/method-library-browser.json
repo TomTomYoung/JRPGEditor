@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-10-04T01:38:17.745Z",
+  "scope": "Four new collections in real asset manager and chip editor over local HTTP project subpath",
+  "collections": [
+    {
+      "collection": "method-generated-32",
+      "tiles": 16,
+      "sample_dimensions": [
+        320,
+        320
+      ],
+      "source_refs": {
+        "path": {
+          "status": 200
+        }
+      },
+      "chip_editor_handoff": true,
+      "png_download": true
+    },
+    {
+      "collection": "method-generated-16",
+      "tiles": 16,
+      "sample_dimensions": [
+        160,
+        160
+      ],
+      "source_refs": {
+        "path": {
+          "status": 200
+        }
+      },
+      "chip_editor_handoff": true,
+      "png_download": true
+    },
+    {
+      "collection": "method-aipaint-32",
+      "tiles": 16,
+      "sample_dimensions": [
+        320,
+        320
+      ],
+      "source_refs": {
+        "path": {
+          "status": 200
+        },
+        "project": {
+          "status": 200,
+          "width": 32,
+          "height": 32
+        },
+        "job": {
+          "status": 200
+        }
+      },
+      "chip_editor_handoff": true,
+      "png_download": true
+    },
+    {
+      "collection": "method-aipaint-16",
+      "tiles": 16,
+      "sample_dimensions": [
+        160,
+        160
+      ],
+      "source_refs": {
+        "path": {
+          "status": 200
+        },
+        "project": {
+          "status": 200,
+          "width": 32,
+          "height": 32
+        },
+        "job": {
+          "status": 200
+        }
+      },
+      "chip_editor_handoff": true,
+      "png_download": true
+    }
+  ],
+  "page_errors": [],
+  "pass": true
+}

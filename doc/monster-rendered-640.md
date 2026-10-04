@@ -186,7 +186,7 @@ monster高精細化は完了しました。
 doc/asset-production-plan.md
 ```
 
-次に実際に作るべき素材は **overworldのmap chip / tileset** です。
+2026-10-04時点では旧AIPaintのoverworld86枚も制作済みです。今後は画像生成からドット化する方式を主とし、[不足素材一覧](./asset-missing-list.md) の生成版フィールド不足から進めます。
 
 その後、town / interior / castle / dungeon、hero、NPC、event object、UI / effectへ進みます。
 

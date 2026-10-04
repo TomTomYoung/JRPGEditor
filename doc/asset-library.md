@@ -2,6 +2,8 @@
 
 作成日: 2026-09-09。対象ベース: `1c26fe02cfd4f1bf96704bb8249236bc90ea6681`。
 
+更新日: 2026-10-04。
+
 ## 入口と役割
 
 `assets.html` はDQ1Editorに追加する素材管理画面です。以前の単独プレビューHTMLを埋め込む方式ではなく、`assets/catalog.json` と既存のmanifest・PNGを読み込みます。素材の追加時にHTMLへ画像を埋め直す必要はありません。
@@ -21,6 +23,10 @@ python -m http.server 8000
 モンスターは既存の `assets/monsters/manifest.json` を読み込みます。採用済みの項目は `approved_path` を使用します。採用済みなのにそのパスがない場合、作業画像へ黙って切り替えずエラーにします。大きな派生画像と高精細rendered画像は今回の一覧へ混ぜていません。
 
 未制作の町・城・室内などを、存在する素材として表示しません。新しいtilesetを用意したらcatalogへ登録します。
+
+2026-10-04の比較素材は、`method-generated-32`、`method-generated-16`、`method-aipaint-32`、`method-aipaint-16` の4collectionです。各16種類で、32pxが原稿寸法、16pxは同じ変換条件で作った派生です。生成版とAIPaint版を両方保持し、PNG・アトラス・配置見本をこの画面から確認できます。AIPaint版の16pxから取り出せる原稿とジョブは、metadataに明示した32px masterです。
+
+保存先は `assets/tilesets/method-comparison-r001/`、制作方法と比較は [map-chip-method-comparison.md](./map-chip-method-comparison.md) にあります。比較用の家・城・洞窟アイコンは、町や城内部の独立tilesetが完成したことを意味しません。
 
 ## 表示・検索・確認
 
@@ -90,10 +96,10 @@ python test/asset-library-browser.py
 
 `asset-library.yml` は作業ブランチへのpushで、既存全体のNodeテストと実ブラウザ試験を実行する設定です。読み取り権限のみで、画像生成・素材保存・自動マージはしません。
 
-現時点ではGitHubへのコード保存がツールの安全確認で止まったため、Actionsの実行は未成立です。手元のブラウザーもHTTPページ遷移を管理ポリシーで拒否したため、上記17件を成功扱いにしていません。
+初回作成時はGitHub保存と実HTTP試験が未完でした。その後PR40・PR41が反映され、2026-09-13の [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/34741235129) でプロジェクトのサブパスを使うHTTP Chromium結合試験が成功しています。これは全エディターの全操作のE2E完了を意味しません。
 
 ## 次の担当者への引き継ぎ
 
-まず作業ブランチへファイルを反映し、Asset library testsの全体テストとHTTPブラウザー試験の結果を確認してください。失敗した場合は実行ログに基づいて修正します。成功前に「結合確認済み」「PR完成」と記録しないでください。
+素材collectionを追加する場合は、ManifestとAtlasだけでなく、PNG・原稿・ジョブの参照を `assetURL` のパス規則で確認します。`../` を含む参照は利用できないため、各セット内に原稿・ジョブの実ファイルを置きます。制作方式を切り替えても既存の比較記録と個人メモのcollection IDは保持します。
 
 特に確認する対象は、別タブのエディターへの受け渡し、実ストレージの保存と再読込、ダウンロード、モンスター40体、モバイルレイアウト、カタログの再読み込み中の操作です。今回の素材PNG・gameplayデータ・承認記録は変更対象外です。

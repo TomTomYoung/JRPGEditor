@@ -1,0 +1,1569 @@
+{
+  "format": "dq1editor-byte-preservation",
+  "version": 1,
+  "source_root_description": "Previously delivered output/dq1-comparison",
+  "matched_files": 260,
+  "all_bytes_preserved": true,
+  "records": [
+    {
+      "source": "palette.json",
+      "destination": "palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "source": "sample-map-layout.json",
+      "destination": "sample-map-layout.json",
+      "bytes": 1354,
+      "sha256": "d33a264224b5b7e8c4f2eee21c951d530aad1b555c453eb8905958bd54ac3f26"
+    },
+    {
+      "source": "DQ1-tiles-32px-comparison.png",
+      "destination": "comparison/DQ1-tiles-32px-comparison.png",
+      "bytes": 81997,
+      "sha256": "60bde790db769aba44b54a8417ab262f8eab36a00dbd1cf1d329f10de8f964d0"
+    },
+    {
+      "source": "DQ1-tiles-16px-comparison.png",
+      "destination": "comparison/DQ1-tiles-16px-comparison.png",
+      "bytes": 74219,
+      "sha256": "8f8be76c877d3fe728c3997d11916a2691a0a755b98bee3ed001fcb5fce1471a"
+    },
+    {
+      "source": "DQ1-map-32px-comparison.png",
+      "destination": "comparison/DQ1-map-32px-comparison.png",
+      "bytes": 88917,
+      "sha256": "84a916593da106473ec4014b1ce6683e7b3202efb2f19a87d4c69e4a9cdd1f04"
+    },
+    {
+      "source": "DQ1-map-16px-comparison.png",
+      "destination": "comparison/DQ1-map-16px-comparison.png",
+      "bytes": 71811,
+      "sha256": "6f6cb095b748b496d89dbd61e45dbe7f2e8b1faa69ad9cad793e91f646e77133"
+    },
+    {
+      "source": "DQ1-repeat-comparison.png",
+      "destination": "comparison/DQ1-repeat-comparison.png",
+      "bytes": 44962,
+      "sha256": "04af257e75f2606131fec72af53907612ccf01460924bd9035ec61b83c9761e1"
+    },
+    {
+      "source": "DQ1-mapchip-comparison.html",
+      "destination": "comparison/DQ1-mapchip-comparison.html",
+      "bytes": 103156,
+      "sha256": "cceb2eb2c145c963b092e548f4105db9382625c43603aa6dbf1a88195625f456"
+    },
+    {
+      "source": "validation.json",
+      "destination": "evidence/original-comparison/validation.json",
+      "bytes": 979,
+      "sha256": "cb024163f86cc59c72b5576c830f0cd0bc9ab7a11731aaf5ede370c0122bab55"
+    },
+    {
+      "source": "verification/comparison-preview-check.json",
+      "destination": "evidence/original-comparison/verification/comparison-preview-check.json",
+      "bytes": 188,
+      "sha256": "cb7c8f92258c87937a34f0b0947325a5faccca3c73128adeebef6cae33c50b04"
+    },
+    {
+      "source": "verification/dq1-manifest-validation.json",
+      "destination": "evidence/original-comparison/verification/dq1-manifest-validation.json",
+      "bytes": 2962,
+      "sha256": "f0396dfee8f7c40e378bc4565de18c04140ab7314a32dc7c364ab5185d454e8a"
+    },
+    {
+      "source": "build_comparison.py",
+      "destination": "source/historical/build_comparison.py",
+      "bytes": 16123,
+      "sha256": "0d6933b233545a588f016358f7d027ca08bc100e0b0e116ff8b096f009a2e61a"
+    },
+    {
+      "source": "aipaint/aipaint-ui.png",
+      "destination": "evidence/aipaint-ui.png",
+      "bytes": 212049,
+      "sha256": "fed9dd22f964eeeb326cbe243bd56057842686e73cb3e22ff43a25c678c1e365"
+    },
+    {
+      "source": "aipaint/validation.json",
+      "destination": "source/aipaint/validation.json",
+      "bytes": 4441,
+      "sha256": "5393e14d02dd8e3b86bfe3f310c7ff6c2523a669fe689c66b4d67d3401d13b57"
+    },
+    {
+      "source": "aipaint/tileset.json",
+      "destination": "source/aipaint/tileset.json",
+      "bytes": 2859,
+      "sha256": "d3a1b21f4a684199354b5bf9a209a929c11bb7d0ae6551f6f61454b6c6d852b2"
+    },
+    {
+      "source": "aipaint/source/build_tiles.mjs",
+      "destination": "source/aipaint/historical/build_tiles.mjs",
+      "bytes": 13807,
+      "sha256": "150e5b4936d4b2fa787662ece14d0780ccefe9d5f7d2768ca30d010ad8592d3c"
+    },
+    {
+      "source": "aipaint/source/check_tiles.mjs",
+      "destination": "source/aipaint/historical/check_tiles.mjs",
+      "bytes": 2580,
+      "sha256": "266f887929551c57f859aac103eb1c45ed14001a0eacf534be595b8a43aa1a3d"
+    },
+    {
+      "source": "aipaint/source/render_jobs.cjs",
+      "destination": "source/aipaint/historical/render_jobs.cjs",
+      "bytes": 4788,
+      "sha256": "746961de3aa04e9deb58b97f41af6b247c37d2111acc8bd6d884948d0b0493f9"
+    },
+    {
+      "source": "aipaint/grass_a/preview-6x.png",
+      "destination": "aipaint-32/originals/grass_a/preview-6x.png",
+      "bytes": 1415,
+      "sha256": "a1380caa66139a67b50af4adb3330e5ae85aefcc76cb2709f0be136c06cfd427"
+    },
+    {
+      "source": "aipaint/grass_a/image.png",
+      "destination": "aipaint-32/originals/grass_a/image.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/grass_a/manifest.json",
+      "destination": "aipaint-32/originals/grass_a/manifest.json",
+      "bytes": 2416,
+      "sha256": "c31c68c1428e01fc8377378ebef954fb0523c2ee09b10d038390fc6eb8a0c01e"
+    },
+    {
+      "source": "aipaint/grass_a/project.paint.json",
+      "destination": "aipaint-32/originals/grass_a/project.paint.json",
+      "bytes": 22732,
+      "sha256": "f649bf524bf3b6ef26bbe75034cad101ec5f6113a53041369b153b175069d957"
+    },
+    {
+      "source": "aipaint/grass_a/layers/detail.png",
+      "destination": "aipaint-32/originals/grass_a/layers/detail.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_a/layers/shadow.png",
+      "destination": "aipaint-32/originals/grass_a/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_a/layers/forms.png",
+      "destination": "aipaint-32/originals/grass_a/layers/forms.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_a/layers/ground.png",
+      "destination": "aipaint-32/originals/grass_a/layers/ground.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/grass_b/preview-6x.png",
+      "destination": "aipaint-32/originals/grass_b/preview-6x.png",
+      "bytes": 1577,
+      "sha256": "e544b618165989378de0222630e5808d22510a525e35d7ebf6422046fe9c3cd2"
+    },
+    {
+      "source": "aipaint/grass_b/image.png",
+      "destination": "aipaint-32/originals/grass_b/image.png",
+      "bytes": 229,
+      "sha256": "0f748b30756b6229d140152a910f9077d52dc0c477b544192a8b95744d56361f"
+    },
+    {
+      "source": "aipaint/grass_b/manifest.json",
+      "destination": "aipaint-32/originals/grass_b/manifest.json",
+      "bytes": 2416,
+      "sha256": "826aa9134db8b2130a55d8f8b30c8593a2af46a472ff77da2721c95bd7d052a2"
+    },
+    {
+      "source": "aipaint/grass_b/project.paint.json",
+      "destination": "aipaint-32/originals/grass_b/project.paint.json",
+      "bytes": 22732,
+      "sha256": "eb668483687917f5e69f4e33531bd5286349abe639d4c095cefc9075c10651ae"
+    },
+    {
+      "source": "aipaint/grass_b/layers/detail.png",
+      "destination": "aipaint-32/originals/grass_b/layers/detail.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_b/layers/shadow.png",
+      "destination": "aipaint-32/originals/grass_b/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_b/layers/forms.png",
+      "destination": "aipaint-32/originals/grass_b/layers/forms.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/grass_b/layers/ground.png",
+      "destination": "aipaint-32/originals/grass_b/layers/ground.png",
+      "bytes": 229,
+      "sha256": "0f748b30756b6229d140152a910f9077d52dc0c477b544192a8b95744d56361f"
+    },
+    {
+      "source": "aipaint/dirt/preview-6x.png",
+      "destination": "aipaint-32/originals/dirt/preview-6x.png",
+      "bytes": 1556,
+      "sha256": "a1a690c7e44d25bd138e77c61a5d0a28e6e83552bbfea3a0c3ece43b036bacef"
+    },
+    {
+      "source": "aipaint/dirt/image.png",
+      "destination": "aipaint-32/originals/dirt/image.png",
+      "bytes": 264,
+      "sha256": "28513bbfcde4e88fc7e263687cba421df8f95c8b10e208819fe5a3345fe08d06"
+    },
+    {
+      "source": "aipaint/dirt/manifest.json",
+      "destination": "aipaint-32/originals/dirt/manifest.json",
+      "bytes": 2413,
+      "sha256": "2887cfa091d4489c9f7abbfe5e3e381165678c831cc782037dbc65c8ba99c25f"
+    },
+    {
+      "source": "aipaint/dirt/project.paint.json",
+      "destination": "aipaint-32/originals/dirt/project.paint.json",
+      "bytes": 22729,
+      "sha256": "c5895b7cd354edfe2e8fbc19dfda7d7c4ffb96abe8de4046ade214f1dfaa3970"
+    },
+    {
+      "source": "aipaint/dirt/layers/detail.png",
+      "destination": "aipaint-32/originals/dirt/layers/detail.png",
+      "bytes": 266,
+      "sha256": "3f0f33a3abc7ac755d02d0ff000705bd68e05a5c72ad22407883d2415b98933f"
+    },
+    {
+      "source": "aipaint/dirt/layers/shadow.png",
+      "destination": "aipaint-32/originals/dirt/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/dirt/layers/forms.png",
+      "destination": "aipaint-32/originals/dirt/layers/forms.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/dirt/layers/ground.png",
+      "destination": "aipaint-32/originals/dirt/layers/ground.png",
+      "bytes": 121,
+      "sha256": "6e75ab08ea6ca629a95e8f0b08e3b9820f0fd78db0c59dfab531c55a5c4f06d9"
+    },
+    {
+      "source": "aipaint/water/preview-6x.png",
+      "destination": "aipaint-32/originals/water/preview-6x.png",
+      "bytes": 1675,
+      "sha256": "8ba7e6e55273fd2e71d832ff3ca301b654d40359df88d0a28d16810f9f59b8bd"
+    },
+    {
+      "source": "aipaint/water/image.png",
+      "destination": "aipaint-32/originals/water/image.png",
+      "bytes": 253,
+      "sha256": "779ef2f4de00ed82a1d493671fb18d9fae7ca979e5bb48542c0e27ff19ad6804"
+    },
+    {
+      "source": "aipaint/water/manifest.json",
+      "destination": "aipaint-32/originals/water/manifest.json",
+      "bytes": 2414,
+      "sha256": "81e9c3adbbc21226a94bc3e213aa9b59509446d2266cab6b45d1ce96819bca67"
+    },
+    {
+      "source": "aipaint/water/project.paint.json",
+      "destination": "aipaint-32/originals/water/project.paint.json",
+      "bytes": 22730,
+      "sha256": "3812130355ee3bc7f89fca000f58586b0e814184b172f86cd78ef52198c4520f"
+    },
+    {
+      "source": "aipaint/water/layers/detail.png",
+      "destination": "aipaint-32/originals/water/layers/detail.png",
+      "bytes": 245,
+      "sha256": "020317072581684cf0abb71899d9f7ffff884040e4878cf4e39c82bdc409075b"
+    },
+    {
+      "source": "aipaint/water/layers/shadow.png",
+      "destination": "aipaint-32/originals/water/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/water/layers/forms.png",
+      "destination": "aipaint-32/originals/water/layers/forms.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/water/layers/ground.png",
+      "destination": "aipaint-32/originals/water/layers/ground.png",
+      "bytes": 121,
+      "sha256": "7b0a74a6efc5d347869b2c4b7e40614dfed65d737eca0b923109a35cbdf29e94"
+    },
+    {
+      "source": "aipaint/tree/preview-6x.png",
+      "destination": "aipaint-32/originals/tree/preview-6x.png",
+      "bytes": 2338,
+      "sha256": "673bb13e4a89b9e5389a5ddcae55a3d74b4f385c423feda79794ecef93a1b6c2"
+    },
+    {
+      "source": "aipaint/tree/image.png",
+      "destination": "aipaint-32/originals/tree/image.png",
+      "bytes": 528,
+      "sha256": "48b9e577d2b6e3f59f380ec2bb488052726b9aac8a2bb9c3f55c8eac04b68097"
+    },
+    {
+      "source": "aipaint/tree/manifest.json",
+      "destination": "aipaint-32/originals/tree/manifest.json",
+      "bytes": 2413,
+      "sha256": "6d9fc039b083babfd4bdc71087e34ae03a3f02f2f291a2ce24c7af9bad4094f8"
+    },
+    {
+      "source": "aipaint/tree/project.paint.json",
+      "destination": "aipaint-32/originals/tree/project.paint.json",
+      "bytes": 22729,
+      "sha256": "60e9a48ae9fc0bba613d49b270cc754b18778aeab54610f276403e91f05ccd94"
+    },
+    {
+      "source": "aipaint/tree/layers/detail.png",
+      "destination": "aipaint-32/originals/tree/layers/detail.png",
+      "bytes": 257,
+      "sha256": "23d8db96708e67d889034780cadc5affa99bdc4ade3b3721ce170052c2b57853"
+    },
+    {
+      "source": "aipaint/tree/layers/shadow.png",
+      "destination": "aipaint-32/originals/tree/layers/shadow.png",
+      "bytes": 174,
+      "sha256": "c70796fa458654c8d3b7e74610b59ee29c4a6da6a89f7b9a7e149ffd5821e2d6"
+    },
+    {
+      "source": "aipaint/tree/layers/forms.png",
+      "destination": "aipaint-32/originals/tree/layers/forms.png",
+      "bytes": 402,
+      "sha256": "46c76f02a83bb13c513775f7970d249dc0cc64c4b75494dab744e2625e874709"
+    },
+    {
+      "source": "aipaint/tree/layers/ground.png",
+      "destination": "aipaint-32/originals/tree/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/forest/preview-6x.png",
+      "destination": "aipaint-32/originals/forest/preview-6x.png",
+      "bytes": 2602,
+      "sha256": "ffd12eab49854694dd48b6bc3309d8e1c36187ec1e940bc585a55f6656e92542"
+    },
+    {
+      "source": "aipaint/forest/image.png",
+      "destination": "aipaint-32/originals/forest/image.png",
+      "bytes": 532,
+      "sha256": "01e5b8e3b81aec9a48c879c2d6c58d64d4490f3e1e706811aec953243ecec075"
+    },
+    {
+      "source": "aipaint/forest/manifest.json",
+      "destination": "aipaint-32/originals/forest/manifest.json",
+      "bytes": 2415,
+      "sha256": "0dae443950e491efe647dfc59d5b27120149513aa575932d2d6518cab8e594c1"
+    },
+    {
+      "source": "aipaint/forest/project.paint.json",
+      "destination": "aipaint-32/originals/forest/project.paint.json",
+      "bytes": 22731,
+      "sha256": "7212f0d1a226f360f05fc0f79837003b58a3c5284e2f8a6ed07198177d5a23eb"
+    },
+    {
+      "source": "aipaint/forest/layers/detail.png",
+      "destination": "aipaint-32/originals/forest/layers/detail.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/forest/layers/shadow.png",
+      "destination": "aipaint-32/originals/forest/layers/shadow.png",
+      "bytes": 169,
+      "sha256": "264e13791eeea9fe592c13466ed524686bea096baef2e75984fd4efb28710ccd"
+    },
+    {
+      "source": "aipaint/forest/layers/forms.png",
+      "destination": "aipaint-32/originals/forest/layers/forms.png",
+      "bytes": 483,
+      "sha256": "e16f39478b77fc265de9b35e69e9b57f95ce49bd07640634e6bcd11f4c557b5d"
+    },
+    {
+      "source": "aipaint/forest/layers/ground.png",
+      "destination": "aipaint-32/originals/forest/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/rock/preview-6x.png",
+      "destination": "aipaint-32/originals/rock/preview-6x.png",
+      "bytes": 2355,
+      "sha256": "b62cb76411cf34b1b945eb118034906f3cea2d1143068cd7a05202049e2c3406"
+    },
+    {
+      "source": "aipaint/rock/image.png",
+      "destination": "aipaint-32/originals/rock/image.png",
+      "bytes": 544,
+      "sha256": "7d60c0dc5f91442ac4084be4207580382e8dd0e1ce1d62af52b156c5b0e3fc14"
+    },
+    {
+      "source": "aipaint/rock/manifest.json",
+      "destination": "aipaint-32/originals/rock/manifest.json",
+      "bytes": 2413,
+      "sha256": "4dbb3a524641661955e844882036e269f1e18df338ea9dbdf1173865e60fccad"
+    },
+    {
+      "source": "aipaint/rock/project.paint.json",
+      "destination": "aipaint-32/originals/rock/project.paint.json",
+      "bytes": 22729,
+      "sha256": "e20d6488c68a173cf17b98af6ec7bae1a3feb652042b05a99390ce61f0179059"
+    },
+    {
+      "source": "aipaint/rock/layers/detail.png",
+      "destination": "aipaint-32/originals/rock/layers/detail.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/rock/layers/shadow.png",
+      "destination": "aipaint-32/originals/rock/layers/shadow.png",
+      "bytes": 164,
+      "sha256": "18db115186bf7c74f444c3322d64d21df88f3c1b5db6cf9e2ee655ab1f168f1e"
+    },
+    {
+      "source": "aipaint/rock/layers/forms.png",
+      "destination": "aipaint-32/originals/rock/layers/forms.png",
+      "bytes": 478,
+      "sha256": "759bc6386194969f26a6d08ea5ce74e3ce69dd7d66e61e676132740919932fe1"
+    },
+    {
+      "source": "aipaint/rock/layers/ground.png",
+      "destination": "aipaint-32/originals/rock/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/mountain/preview-6x.png",
+      "destination": "aipaint-32/originals/mountain/preview-6x.png",
+      "bytes": 2511,
+      "sha256": "8861a934320465e9d90f1c03330e3a9bf0ee645c57d1ef4f38366dfc816f022e"
+    },
+    {
+      "source": "aipaint/mountain/image.png",
+      "destination": "aipaint-32/originals/mountain/image.png",
+      "bytes": 579,
+      "sha256": "e96f2e2acb9eb95d9c0c47e47bef23badecb69ef9d7af00be3cbc1f1143370e1"
+    },
+    {
+      "source": "aipaint/mountain/manifest.json",
+      "destination": "aipaint-32/originals/mountain/manifest.json",
+      "bytes": 2417,
+      "sha256": "fb2b89fb8f1334b7b84cbe2c4c93a4866839b5f7178aa24df1d558a38f6598dc"
+    },
+    {
+      "source": "aipaint/mountain/project.paint.json",
+      "destination": "aipaint-32/originals/mountain/project.paint.json",
+      "bytes": 22733,
+      "sha256": "d1bb86f05083f3205e829342709def1fad410fa31a8ff09df9e6060fcae2e00b"
+    },
+    {
+      "source": "aipaint/mountain/layers/detail.png",
+      "destination": "aipaint-32/originals/mountain/layers/detail.png",
+      "bytes": 306,
+      "sha256": "6aa24cec42236ac2554a1daca3d0d65ce58250cc815f277e3921a20609b6cc46"
+    },
+    {
+      "source": "aipaint/mountain/layers/shadow.png",
+      "destination": "aipaint-32/originals/mountain/layers/shadow.png",
+      "bytes": 169,
+      "sha256": "264e13791eeea9fe592c13466ed524686bea096baef2e75984fd4efb28710ccd"
+    },
+    {
+      "source": "aipaint/mountain/layers/forms.png",
+      "destination": "aipaint-32/originals/mountain/layers/forms.png",
+      "bytes": 403,
+      "sha256": "f2cc0501d41f300a25fc65d88a19d8564f9c85f975c41f55827847ad37c115a6"
+    },
+    {
+      "source": "aipaint/mountain/layers/ground.png",
+      "destination": "aipaint-32/originals/mountain/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/path_vertical/preview-6x.png",
+      "destination": "aipaint-32/originals/path_vertical/preview-6x.png",
+      "bytes": 2004,
+      "sha256": "c9a12ed9b74d0723433c321ff5479fd004d7ba4b906998e75cd45a0f5eac93c4"
+    },
+    {
+      "source": "aipaint/path_vertical/image.png",
+      "destination": "aipaint-32/originals/path_vertical/image.png",
+      "bytes": 252,
+      "sha256": "3271aa660103777a8f98baaab017da93e12bfee958710db638c2decad92861c0"
+    },
+    {
+      "source": "aipaint/path_vertical/manifest.json",
+      "destination": "aipaint-32/originals/path_vertical/manifest.json",
+      "bytes": 2422,
+      "sha256": "962511cb0b92b7ca878a93aa8ec4014f9d9568324d72bb0f60954c63b29bdbe0"
+    },
+    {
+      "source": "aipaint/path_vertical/project.paint.json",
+      "destination": "aipaint-32/originals/path_vertical/project.paint.json",
+      "bytes": 22738,
+      "sha256": "db82fc1a02d726f1a459e49b70b6f064e1ba4c89860031c767a4884030016063"
+    },
+    {
+      "source": "aipaint/path_vertical/layers/detail.png",
+      "destination": "aipaint-32/originals/path_vertical/layers/detail.png",
+      "bytes": 169,
+      "sha256": "910225ad18f6114be355813f80af57882c03864a1d11834923ce2e11c1845887"
+    },
+    {
+      "source": "aipaint/path_vertical/layers/shadow.png",
+      "destination": "aipaint-32/originals/path_vertical/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/path_vertical/layers/forms.png",
+      "destination": "aipaint-32/originals/path_vertical/layers/forms.png",
+      "bytes": 148,
+      "sha256": "714acfb9c87ca9abdd1eaf8bdefad39b7366b1b6e6ba115ae3363a0cc6ff04d3"
+    },
+    {
+      "source": "aipaint/path_vertical/layers/ground.png",
+      "destination": "aipaint-32/originals/path_vertical/layers/ground.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/path_horizontal/preview-6x.png",
+      "destination": "aipaint-32/originals/path_horizontal/preview-6x.png",
+      "bytes": 1516,
+      "sha256": "9093db3cf86041a584e22777e6cc52c82a288057460fc7b52a7d81fc9d9cbc39"
+    },
+    {
+      "source": "aipaint/path_horizontal/image.png",
+      "destination": "aipaint-32/originals/path_horizontal/image.png",
+      "bytes": 239,
+      "sha256": "f4ec61a26cfe0216714ebe4774c2b49c15f406b5fb7213558c97e6e9372e90fa"
+    },
+    {
+      "source": "aipaint/path_horizontal/manifest.json",
+      "destination": "aipaint-32/originals/path_horizontal/manifest.json",
+      "bytes": 2424,
+      "sha256": "707c38267e606e3bd29c398d0acb85d255a9c53ecfc35dde8d2a70dc783b92ef"
+    },
+    {
+      "source": "aipaint/path_horizontal/project.paint.json",
+      "destination": "aipaint-32/originals/path_horizontal/project.paint.json",
+      "bytes": 22740,
+      "sha256": "d054d63a90c271e0bf58c6d2a1887460270b8b69c979c2b1f2493fe1305f2bf6"
+    },
+    {
+      "source": "aipaint/path_horizontal/layers/detail.png",
+      "destination": "aipaint-32/originals/path_horizontal/layers/detail.png",
+      "bytes": 178,
+      "sha256": "fbee83685c7f0d091c200ed9603652b49ebb35bc004273320c8b282309329fad"
+    },
+    {
+      "source": "aipaint/path_horizontal/layers/shadow.png",
+      "destination": "aipaint-32/originals/path_horizontal/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/path_horizontal/layers/forms.png",
+      "destination": "aipaint-32/originals/path_horizontal/layers/forms.png",
+      "bytes": 144,
+      "sha256": "26477332b281e5730bec8f621c96b8beabd2e14f6c94331c79dd50a67aec398c"
+    },
+    {
+      "source": "aipaint/path_horizontal/layers/ground.png",
+      "destination": "aipaint-32/originals/path_horizontal/layers/ground.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/path_corner_ne/preview-6x.png",
+      "destination": "aipaint-32/originals/path_corner_ne/preview-6x.png",
+      "bytes": 1897,
+      "sha256": "4c0947f55f78fd0e6e4279d56e225247f14eb1ab2fdcdb3903f960661c1f673e"
+    },
+    {
+      "source": "aipaint/path_corner_ne/image.png",
+      "destination": "aipaint-32/originals/path_corner_ne/image.png",
+      "bytes": 314,
+      "sha256": "6b1fe315aef92897f75e981a4e09ae472ba1f3912c1ab7b3697a199b41ac21a3"
+    },
+    {
+      "source": "aipaint/path_corner_ne/manifest.json",
+      "destination": "aipaint-32/originals/path_corner_ne/manifest.json",
+      "bytes": 2423,
+      "sha256": "a9af7533c84d2817d0400ce12e2b29efd7d6c4f4a7dc6cdbf1a40702cbc70062"
+    },
+    {
+      "source": "aipaint/path_corner_ne/project.paint.json",
+      "destination": "aipaint-32/originals/path_corner_ne/project.paint.json",
+      "bytes": 22739,
+      "sha256": "219562a014a7bc0f90f577719c3e6020af511ecbc879cd1d1036129458aef2ca"
+    },
+    {
+      "source": "aipaint/path_corner_ne/layers/detail.png",
+      "destination": "aipaint-32/originals/path_corner_ne/layers/detail.png",
+      "bytes": 204,
+      "sha256": "ffa73ba2c7e52b213feacda3cbc1e8fdf04254e5266a6c945a40cbbe91b2ba65"
+    },
+    {
+      "source": "aipaint/path_corner_ne/layers/shadow.png",
+      "destination": "aipaint-32/originals/path_corner_ne/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/path_corner_ne/layers/forms.png",
+      "destination": "aipaint-32/originals/path_corner_ne/layers/forms.png",
+      "bytes": 170,
+      "sha256": "c127148898c73357878e2d34b0faccae113a09b939ea914677434dbc8dd684a4"
+    },
+    {
+      "source": "aipaint/path_corner_ne/layers/ground.png",
+      "destination": "aipaint-32/originals/path_corner_ne/layers/ground.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/path_cross/preview-6x.png",
+      "destination": "aipaint-32/originals/path_cross/preview-6x.png",
+      "bytes": 2000,
+      "sha256": "b037cf5f4e2d8a6746be004039d29b9687264b79c1907cfdf82d176f84d68b5a"
+    },
+    {
+      "source": "aipaint/path_cross/image.png",
+      "destination": "aipaint-32/originals/path_cross/image.png",
+      "bytes": 280,
+      "sha256": "3f99b98096970dd45177c7aa0211de6231f12eea852986b7a8ecf8844a094d4c"
+    },
+    {
+      "source": "aipaint/path_cross/manifest.json",
+      "destination": "aipaint-32/originals/path_cross/manifest.json",
+      "bytes": 2419,
+      "sha256": "16f5201ccd653364b004cab6280017149fa317a5e281a44a37ae7c9aacc2fe44"
+    },
+    {
+      "source": "aipaint/path_cross/project.paint.json",
+      "destination": "aipaint-32/originals/path_cross/project.paint.json",
+      "bytes": 22735,
+      "sha256": "cfcba85e0c6163378f57baba5007ce6040f2c262675b65d150ead9b9c2ccf10f"
+    },
+    {
+      "source": "aipaint/path_cross/layers/detail.png",
+      "destination": "aipaint-32/originals/path_cross/layers/detail.png",
+      "bytes": 213,
+      "sha256": "bd07c3f65368154782215d38227b263b296490e53e75eb50487d05f28c044c7e"
+    },
+    {
+      "source": "aipaint/path_cross/layers/shadow.png",
+      "destination": "aipaint-32/originals/path_cross/layers/shadow.png",
+      "bytes": 115,
+      "sha256": "7321df0404f38cef1642d0fa7d237fe41f504ff0d56d85cd83f6db51ebf63464"
+    },
+    {
+      "source": "aipaint/path_cross/layers/forms.png",
+      "destination": "aipaint-32/originals/path_cross/layers/forms.png",
+      "bytes": 177,
+      "sha256": "af7e79d4a5bdf60ebb2d813af866d7fd834c7e03b7737d9db16f9e22f1571f30"
+    },
+    {
+      "source": "aipaint/path_cross/layers/ground.png",
+      "destination": "aipaint-32/originals/path_cross/layers/ground.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/cottage/preview-6x.png",
+      "destination": "aipaint-32/originals/cottage/preview-6x.png",
+      "bytes": 2363,
+      "sha256": "9ceeeeda85f3607cef1c66cb47e5e83b354693ef1ec23c08121dc56d5231cddb"
+    },
+    {
+      "source": "aipaint/cottage/image.png",
+      "destination": "aipaint-32/originals/cottage/image.png",
+      "bytes": 547,
+      "sha256": "0cd07b614663b268ccbc4850031f7edc90b8246647e51e8168133e05fe175857"
+    },
+    {
+      "source": "aipaint/cottage/manifest.json",
+      "destination": "aipaint-32/originals/cottage/manifest.json",
+      "bytes": 2417,
+      "sha256": "09e602e6a75acd93ca97a1ad2589696b79db34d8e26fd5a00e62de830bb96c8c"
+    },
+    {
+      "source": "aipaint/cottage/project.paint.json",
+      "destination": "aipaint-32/originals/cottage/project.paint.json",
+      "bytes": 22732,
+      "sha256": "a91642099f909d0a385e90c31972525d06b4b030c8897be51b9fd98cccc26ed6"
+    },
+    {
+      "source": "aipaint/cottage/layers/detail.png",
+      "destination": "aipaint-32/originals/cottage/layers/detail.png",
+      "bytes": 309,
+      "sha256": "5e58143bb4c4199b689f805c8365a645d441eddd27d61771b5a09d9b5fc5f325"
+    },
+    {
+      "source": "aipaint/cottage/layers/shadow.png",
+      "destination": "aipaint-32/originals/cottage/layers/shadow.png",
+      "bytes": 168,
+      "sha256": "0677ee4d95ce5a659937ab9b7d07e0f25330dd8f67a6d947aaea6b3a4345226e"
+    },
+    {
+      "source": "aipaint/cottage/layers/forms.png",
+      "destination": "aipaint-32/originals/cottage/layers/forms.png",
+      "bytes": 380,
+      "sha256": "cb919b9ef70c56d5e2890ce401ebc5b7b4eee05355bb77b04fe59404819bae3b"
+    },
+    {
+      "source": "aipaint/cottage/layers/ground.png",
+      "destination": "aipaint-32/originals/cottage/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/castle/preview-6x.png",
+      "destination": "aipaint-32/originals/castle/preview-6x.png",
+      "bytes": 2620,
+      "sha256": "0cbf90104a4b55baa6e07f6b3e7c0f54a5e4baeadd91c37c869642b048c2d18a"
+    },
+    {
+      "source": "aipaint/castle/image.png",
+      "destination": "aipaint-32/originals/castle/image.png",
+      "bytes": 621,
+      "sha256": "4c794c84774f893c92e55542fe9dd46c187700e9e81e74e2ce55d5ceb7e77a40"
+    },
+    {
+      "source": "aipaint/castle/manifest.json",
+      "destination": "aipaint-32/originals/castle/manifest.json",
+      "bytes": 2416,
+      "sha256": "a98ea31b9fb7c6fd323297779bd4ce15a3c7c17c555ec2d3fcc6761804f13157"
+    },
+    {
+      "source": "aipaint/castle/project.paint.json",
+      "destination": "aipaint-32/originals/castle/project.paint.json",
+      "bytes": 22731,
+      "sha256": "3c5ff5e4c488e11856a63bb46de5b6b9267eaca6927bbf32ce76c3cab4fad48e"
+    },
+    {
+      "source": "aipaint/castle/layers/detail.png",
+      "destination": "aipaint-32/originals/castle/layers/detail.png",
+      "bytes": 294,
+      "sha256": "ca06d6ce5b15fdb8575b02ed2bf001304f2a6df50b680081fc74a28066401b51"
+    },
+    {
+      "source": "aipaint/castle/layers/shadow.png",
+      "destination": "aipaint-32/originals/castle/layers/shadow.png",
+      "bytes": 158,
+      "sha256": "284ff9dc5aa6a3ad3e516a809e7619fce3b9ddddd7b70881fd0a688b85b76588"
+    },
+    {
+      "source": "aipaint/castle/layers/forms.png",
+      "destination": "aipaint-32/originals/castle/layers/forms.png",
+      "bytes": 466,
+      "sha256": "2713a42f76cad5bbd9a504bfe8737992a8b3188dd19013364180a45d2b903cbf"
+    },
+    {
+      "source": "aipaint/castle/layers/ground.png",
+      "destination": "aipaint-32/originals/castle/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/cave/preview-6x.png",
+      "destination": "aipaint-32/originals/cave/preview-6x.png",
+      "bytes": 2454,
+      "sha256": "4a69f2888f39524c8596f708407649f60155a39b3c23ea0a49a559fd52cf798c"
+    },
+    {
+      "source": "aipaint/cave/image.png",
+      "destination": "aipaint-32/originals/cave/image.png",
+      "bytes": 595,
+      "sha256": "0b70b2237ed5ba3b02d6f740c4e4752d53cd0b9b2e37b67e35f2ed7cc9250be5"
+    },
+    {
+      "source": "aipaint/cave/manifest.json",
+      "destination": "aipaint-32/originals/cave/manifest.json",
+      "bytes": 2414,
+      "sha256": "098ca4c8abb4a19c424e7d353b775ffdd335b34ec584aa5f74a346138bad8300"
+    },
+    {
+      "source": "aipaint/cave/project.paint.json",
+      "destination": "aipaint-32/originals/cave/project.paint.json",
+      "bytes": 22729,
+      "sha256": "2f2d718cb842f86ff56bc4299fa358357f4ec908718c57c8fcf93fb22e1b003a"
+    },
+    {
+      "source": "aipaint/cave/layers/detail.png",
+      "destination": "aipaint-32/originals/cave/layers/detail.png",
+      "bytes": 276,
+      "sha256": "69364957ecb153eecbce65eae020cc12a2a03a509c9b99d49edb8946f61fe972"
+    },
+    {
+      "source": "aipaint/cave/layers/shadow.png",
+      "destination": "aipaint-32/originals/cave/layers/shadow.png",
+      "bytes": 161,
+      "sha256": "1de41011df4754a2f9acfd541ded6b59f61dac0bbdd94b23d995803f39aa3036"
+    },
+    {
+      "source": "aipaint/cave/layers/forms.png",
+      "destination": "aipaint-32/originals/cave/layers/forms.png",
+      "bytes": 457,
+      "sha256": "2814300527d13822453e58e0541b4c5debd7e26ddf15f61be491d677fad44f43"
+    },
+    {
+      "source": "aipaint/cave/layers/ground.png",
+      "destination": "aipaint-32/originals/cave/layers/ground.png",
+      "bytes": 178,
+      "sha256": "714967194bcf3c925c9eb88a7859483cafd27aac295766f50d2473f2e7e8f8b7"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/preview-6x.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/preview-6x.png",
+      "bytes": 2296,
+      "sha256": "b1e5b1cb3bf43e0a704b4d746e69b241fa182d10a41e031eb6ced537db70bb47"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/image.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/image.png",
+      "bytes": 374,
+      "sha256": "4973773ebe9207beed8b7ca16dd45a9a8538d9f94e9c754b2a4d93ecb0990ae5"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/manifest.json",
+      "destination": "aipaint-32/originals/bridge_horizontal/manifest.json",
+      "bytes": 2426,
+      "sha256": "febbfcf20aed8e1b9d47f29b51710671a2cd4ff807e330ea4f48c0a42dbf2495"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/project.paint.json",
+      "destination": "aipaint-32/originals/bridge_horizontal/project.paint.json",
+      "bytes": 22742,
+      "sha256": "b0026dbbc55bdfa41f78fb34383461af5bed4b61bb6e4e228dfb3ab8f4c2738c"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/layers/detail.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/layers/detail.png",
+      "bytes": 239,
+      "sha256": "7cf6c42165afa9c36396d5477be60ce236471543bf33d278474e12023efc3928"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/layers/shadow.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/layers/shadow.png",
+      "bytes": 130,
+      "sha256": "6de3a5f9916192df9cab2fc9114bef09d99d0932d374d8f3674138580da52a91"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/layers/forms.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/layers/forms.png",
+      "bytes": 172,
+      "sha256": "4c222dfebceacc1719264a3e2678ea6d1bccb6e3f9d64708b344d05f66023fae"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/layers/ground.png",
+      "destination": "aipaint-32/originals/bridge_horizontal/layers/ground.png",
+      "bytes": 253,
+      "sha256": "779ef2f4de00ed82a1d493671fb18d9fae7ca979e5bb48542c0e27ff19ad6804"
+    },
+    {
+      "source": "aipaint/atlas/preview-6x.png",
+      "destination": "aipaint-32/originals/atlas/preview-6x.png",
+      "bytes": 32011,
+      "sha256": "731f9cf91dfa86be126a87f4af9e798a583f1280cf8831a251870c42fdc575ee"
+    },
+    {
+      "source": "aipaint/atlas/image.png",
+      "destination": "aipaint-32/originals/atlas/image.png",
+      "bytes": 4150,
+      "sha256": "a9e741f3a60005a5d5035cf31e8a2981c07fb5debac5f1ed9273385c506f55bd"
+    },
+    {
+      "source": "aipaint/atlas/manifest.json",
+      "destination": "aipaint-32/originals/atlas/manifest.json",
+      "bytes": 2423,
+      "sha256": "16585f5f8796002cda8ba9f1f6cb7bdf00f2a65c451f1bdac4cb66a51d9b7ffd"
+    },
+    {
+      "source": "aipaint/atlas/project.paint.json",
+      "destination": "aipaint-32/originals/atlas/project.paint.json",
+      "bytes": 350412,
+      "sha256": "69c846ab43ac4a8f016e276557f984fbe9652c76b791dc0e99e33df67c0b59bb"
+    },
+    {
+      "source": "aipaint/atlas/layers/detail.png",
+      "destination": "aipaint-32/originals/atlas/layers/detail.png",
+      "bytes": 1913,
+      "sha256": "d57ca7fc5499583132363efe9c7eb2367dd6859c3187ae4b8943a41a4fadf93e"
+    },
+    {
+      "source": "aipaint/atlas/layers/shadow.png",
+      "destination": "aipaint-32/originals/atlas/layers/shadow.png",
+      "bytes": 905,
+      "sha256": "55c8b54d1b012cc95e437a506567b22af431340be285dc973654a0d69b598861"
+    },
+    {
+      "source": "aipaint/atlas/layers/forms.png",
+      "destination": "aipaint-32/originals/atlas/layers/forms.png",
+      "bytes": 2811,
+      "sha256": "97ee7407b403147027b8d8d68de778aec2e8f649b7a156398f1a78d6e8528d88"
+    },
+    {
+      "source": "aipaint/atlas/layers/ground.png",
+      "destination": "aipaint-32/originals/atlas/layers/ground.png",
+      "bytes": 1327,
+      "sha256": "ae975815ad714863c68186b2411f170b35e60ed28d1bf0a7893ab7b8db8f9895"
+    },
+    {
+      "source": "aipaint/jobs/path_cross.job.json",
+      "destination": "aipaint-32/jobs/path_cross.job.json",
+      "bytes": 6434,
+      "sha256": "54562880141f0e55fd9747f95bb92bcff26e95d45547a5b454395a6660f701c8"
+    },
+    {
+      "source": "aipaint/jobs/dirt.job.json",
+      "destination": "aipaint-32/jobs/dirt.job.json",
+      "bytes": 3557,
+      "sha256": "af117bbcc45b6ab8a6a49437546ef71991f56efadb40e09a5e5e109f6ffd1b70"
+    },
+    {
+      "source": "aipaint/jobs/castle.job.json",
+      "destination": "aipaint-32/jobs/castle.job.json",
+      "bytes": 14071,
+      "sha256": "ad18f5e8ea764e6d1beb9c9a78706569daf916b44257b9753516b11dfac90728"
+    },
+    {
+      "source": "aipaint/jobs/forest.job.json",
+      "destination": "aipaint-32/jobs/forest.job.json",
+      "bytes": 31865,
+      "sha256": "c56e88ab84117925065aa725ab6148adb8bb2439128f57e98f68dd3e08e7b630"
+    },
+    {
+      "source": "aipaint/jobs/path_horizontal.job.json",
+      "destination": "aipaint-32/jobs/path_horizontal.job.json",
+      "bytes": 4794,
+      "sha256": "c286ca217f4a7547a165af3cba393d4d9824916feb3d2b5dad45ee0bf14475d9"
+    },
+    {
+      "source": "aipaint/jobs/bridge_horizontal.job.json",
+      "destination": "aipaint-32/jobs/bridge_horizontal.job.json",
+      "bytes": 12881,
+      "sha256": "a17959f43e209685539faada596f295491619bbae3103c6559db3a2f59c7ad1b"
+    },
+    {
+      "source": "aipaint/jobs/cave.job.json",
+      "destination": "aipaint-32/jobs/cave.job.json",
+      "bytes": 23728,
+      "sha256": "d6261cb3d56d392203f76442e5beeaa77d8e287114d974b8dd3c9c7af62cd53f"
+    },
+    {
+      "source": "aipaint/jobs/water.job.json",
+      "destination": "aipaint-32/jobs/water.job.json",
+      "bytes": 3834,
+      "sha256": "b2c3e0d8cc0366904de757692ad30abfc3d6a9c8090ecd1abbafe1cd372e6147"
+    },
+    {
+      "source": "aipaint/jobs/tree.job.json",
+      "destination": "aipaint-32/jobs/tree.job.json",
+      "bytes": 19185,
+      "sha256": "7fc56a144fb444e4858b2f6c9036e4555932f6109bef269ab260aadfb1ef123b"
+    },
+    {
+      "source": "aipaint/jobs/atlas.job.json",
+      "destination": "aipaint-32/jobs/atlas.job.json",
+      "bytes": 190474,
+      "sha256": "83a24f6489a7b453f8cb1086e20572a029e8cb90411b40a70fb7cb273c87b4f7"
+    },
+    {
+      "source": "aipaint/jobs/grass_a.job.json",
+      "destination": "aipaint-32/jobs/grass_a.job.json",
+      "bytes": 3511,
+      "sha256": "a9d0eba7075d4438023173a87011ed1f1f44130fd47ab48d9e3c7bbae2c7836c"
+    },
+    {
+      "source": "aipaint/jobs/mountain.job.json",
+      "destination": "aipaint-32/jobs/mountain.job.json",
+      "bytes": 29675,
+      "sha256": "5884fd62070c7cb67ed5d944e01d4e5195f32e30605d6d3575f804c4f8b4733c"
+    },
+    {
+      "source": "aipaint/jobs/cottage.job.json",
+      "destination": "aipaint-32/jobs/cottage.job.json",
+      "bytes": 14439,
+      "sha256": "160d6d84134750c4719ae2c004fbc830324a311ce46273a7cfeb7e83d3ca8881"
+    },
+    {
+      "source": "aipaint/jobs/path_vertical.job.json",
+      "destination": "aipaint-32/jobs/path_vertical.job.json",
+      "bytes": 4783,
+      "sha256": "a1bb77af8865e39f5512d1ec2aa082c82536d2dfdfb8ee1a3d09d37e5977aa10"
+    },
+    {
+      "source": "aipaint/jobs/rock.job.json",
+      "destination": "aipaint-32/jobs/rock.job.json",
+      "bytes": 24338,
+      "sha256": "8e5b8d5693afec05e400f96ab58579b25d1ca247c786120fa157f2b8e60f234d"
+    },
+    {
+      "source": "aipaint/jobs/grass_b.job.json",
+      "destination": "aipaint-32/jobs/grass_b.job.json",
+      "bytes": 3513,
+      "sha256": "42ace414740b9eb46c3b0bb13981d4a6f8067d04ff56d133fbe03803e751a644"
+    },
+    {
+      "source": "aipaint/jobs/path_corner_ne.job.json",
+      "destination": "aipaint-32/jobs/path_corner_ne.job.json",
+      "bytes": 5607,
+      "sha256": "17117bd348642580596b85b5bf801628832da878955cc716527ac975879ee991"
+    },
+    {
+      "source": "aipaint/32px/grass_a.png",
+      "destination": "aipaint-32/source/grass_a.png",
+      "bytes": 211,
+      "sha256": "3004fe68523188c2c43b97b809266265c668408d5b4f4dfcf2ada9475455abc0"
+    },
+    {
+      "source": "aipaint/32px/grass_b.png",
+      "destination": "aipaint-32/source/grass_b.png",
+      "bytes": 215,
+      "sha256": "9bd8d6e7ab829694f0b0ecbfeb9dbc0c21bea12a09bfec8022dc9898cf7829ae"
+    },
+    {
+      "source": "aipaint/32px/dirt.png",
+      "destination": "aipaint-32/source/dirt.png",
+      "bytes": 261,
+      "sha256": "c19556cfc3f907e1c0e747d6cf509e4d9bbc604909ac669d3cdd67d4d18e388c"
+    },
+    {
+      "source": "aipaint/32px/water.png",
+      "destination": "aipaint-32/source/water.png",
+      "bytes": 225,
+      "sha256": "0f1976527b233a9ada21165d241aa7183ce3e0d8f40c67844fdaceae230e449d"
+    },
+    {
+      "source": "aipaint/32px/tree.png",
+      "destination": "aipaint-32/source/tree.png",
+      "bytes": 511,
+      "sha256": "677e39bf0f06dd2d659e11426c4fe3ec200c1b22c026fd29adc3450064f04bec"
+    },
+    {
+      "source": "aipaint/32px/forest.png",
+      "destination": "aipaint-32/source/forest.png",
+      "bytes": 515,
+      "sha256": "5a96c5761f58ca11e5668d596f5ab26319e3cf65c179262225e3fbfca2350bb9"
+    },
+    {
+      "source": "aipaint/32px/rock.png",
+      "destination": "aipaint-32/source/rock.png",
+      "bytes": 564,
+      "sha256": "8927dd1a77f4a943daa39dcdfe275783d2d770e27849cfc3a7fcfb138af2c29b"
+    },
+    {
+      "source": "aipaint/32px/mountain.png",
+      "destination": "aipaint-32/source/mountain.png",
+      "bytes": 542,
+      "sha256": "d5471f6c4fcb6667d442d31c166e1aa98f8c643be8ea6e5c41ca02187fc28bae"
+    },
+    {
+      "source": "aipaint/32px/path_vertical.png",
+      "destination": "aipaint-32/source/path_vertical.png",
+      "bytes": 249,
+      "sha256": "dd06eb90d5aaee70aa65593ee5ffd2fa54f55804dacc8915dfddfb2c0d81f210"
+    },
+    {
+      "source": "aipaint/32px/path_horizontal.png",
+      "destination": "aipaint-32/source/path_horizontal.png",
+      "bytes": 254,
+      "sha256": "1dbeb1cc96d43ead00e7265e21649c837fd51efdbc63f2627959aee368461bed"
+    },
+    {
+      "source": "aipaint/32px/path_corner_ne.png",
+      "destination": "aipaint-32/source/path_corner_ne.png",
+      "bytes": 299,
+      "sha256": "a2fdc582cdacec940bbe3cd1ee96cf26c17c1c2484bcad2056d6e03428f9227a"
+    },
+    {
+      "source": "aipaint/32px/path_cross.png",
+      "destination": "aipaint-32/source/path_cross.png",
+      "bytes": 297,
+      "sha256": "76f3a5cabb3883bc4d46f6b8aadc2f5356f1e098c21ebe815be1962256266666"
+    },
+    {
+      "source": "aipaint/32px/cottage.png",
+      "destination": "aipaint-32/source/cottage.png",
+      "bytes": 572,
+      "sha256": "5ac91c2ef86bd4b867c24adcb313da659c6a007646ce4b2dd17d1c1c6519a3e0"
+    },
+    {
+      "source": "aipaint/32px/castle.png",
+      "destination": "aipaint-32/source/castle.png",
+      "bytes": 593,
+      "sha256": "5c4e8d3112d43160a567d5c400140335f1811ced578ed79697efc2597cfddd31"
+    },
+    {
+      "source": "aipaint/32px/cave.png",
+      "destination": "aipaint-32/source/cave.png",
+      "bytes": 562,
+      "sha256": "db43627d3c498e9bad518a8c740693bbe44176a1b2344785a2a502aed51d2f41"
+    },
+    {
+      "source": "aipaint/32px/bridge_horizontal.png",
+      "destination": "aipaint-32/source/bridge_horizontal.png",
+      "bytes": 364,
+      "sha256": "144f38310d791f1a56f3b9e1870b20fc41b7feca769800120b5536d1987a1739"
+    },
+    {
+      "source": "aipaint/32px/atlas.png",
+      "destination": "aipaint-32/atlas.png",
+      "bytes": 3801,
+      "sha256": "7b0441a1dde8a55c1c8da7427f078b463de6b7d8230d344704f7744e037c509c"
+    },
+    {
+      "source": "aipaint/32px/sample-map.png",
+      "destination": "aipaint-32/sample-map.png",
+      "bytes": 11134,
+      "sha256": "b35451c91aa0c25050be77f57640118d78eb9d359506912dcc1c546aa3f39aa6"
+    },
+    {
+      "source": "aipaint/32px/sample-map.json",
+      "destination": "aipaint-32/sample-map.json",
+      "bytes": 6116,
+      "sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00"
+    },
+    {
+      "source": "aipaint/16px/grass_a.png",
+      "destination": "aipaint-16/source/grass_a.png",
+      "bytes": 119,
+      "sha256": "a91514f4f58a44e201e5076c2818e1424689a3670d341b951ad5edf62922bf49"
+    },
+    {
+      "source": "aipaint/16px/grass_b.png",
+      "destination": "aipaint-16/source/grass_b.png",
+      "bytes": 120,
+      "sha256": "0805b01382769c38d85d98da7a0a219a249ada764503a3ad3c2e0dcf9e8a2b65"
+    },
+    {
+      "source": "aipaint/16px/dirt.png",
+      "destination": "aipaint-16/source/dirt.png",
+      "bytes": 146,
+      "sha256": "0817a7ce93af4fbfba901bf5aa15dcab77810c3b08cbb6605d0a912b12f9fca2"
+    },
+    {
+      "source": "aipaint/16px/water.png",
+      "destination": "aipaint-16/source/water.png",
+      "bytes": 154,
+      "sha256": "4644f6ab722ec15f909f4f5bd4efb968e6f3387cc413c4a11266c910d6d78986"
+    },
+    {
+      "source": "aipaint/16px/tree.png",
+      "destination": "aipaint-16/source/tree.png",
+      "bytes": 348,
+      "sha256": "bd515427f1d44a89edfa18d5eaa508abcdcbe29e7a8639438d12a3b01969d69f"
+    },
+    {
+      "source": "aipaint/16px/forest.png",
+      "destination": "aipaint-16/source/forest.png",
+      "bytes": 380,
+      "sha256": "d71e120b3615da7adf24959f4dca1b9c569b6adc28bf4004de7b54d065e301d2"
+    },
+    {
+      "source": "aipaint/16px/rock.png",
+      "destination": "aipaint-16/source/rock.png",
+      "bytes": 370,
+      "sha256": "43ff8a5f2c4122908a56aafa0587d5efc96001116ee6cc1c407e5ac045bdc194"
+    },
+    {
+      "source": "aipaint/16px/mountain.png",
+      "destination": "aipaint-16/source/mountain.png",
+      "bytes": 320,
+      "sha256": "3b9346047a2d875aeb3e9bed275ad6a98f04de31465f0847af4f62b9ff774966"
+    },
+    {
+      "source": "aipaint/16px/path_vertical.png",
+      "destination": "aipaint-16/source/path_vertical.png",
+      "bytes": 129,
+      "sha256": "628d49592f7cfa609599eb760a9df8e7ea44d8722e9fa4a4f22efbfeb8bb2c7e"
+    },
+    {
+      "source": "aipaint/16px/path_horizontal.png",
+      "destination": "aipaint-16/source/path_horizontal.png",
+      "bytes": 137,
+      "sha256": "1b7920bfbe3313bc205fec99877ff953144eab2a68818f148724845d2efd6644"
+    },
+    {
+      "source": "aipaint/16px/path_corner_ne.png",
+      "destination": "aipaint-16/source/path_corner_ne.png",
+      "bytes": 167,
+      "sha256": "848ca9ca2b87bb2088b50cdd099ed2668f5f1ef34bb4ba916b854dbb99638096"
+    },
+    {
+      "source": "aipaint/16px/path_cross.png",
+      "destination": "aipaint-16/source/path_cross.png",
+      "bytes": 164,
+      "sha256": "a7345b2f0d7c1535d881fcbeae8e0afa559ead8a96896a95945ab3378586c330"
+    },
+    {
+      "source": "aipaint/16px/cottage.png",
+      "destination": "aipaint-16/source/cottage.png",
+      "bytes": 390,
+      "sha256": "b41f3670ac11b30c9810d0b2b482046de3e16b36f9a4ca4ba0ebc3073cc8e16d"
+    },
+    {
+      "source": "aipaint/16px/castle.png",
+      "destination": "aipaint-16/source/castle.png",
+      "bytes": 449,
+      "sha256": "ad6bc0fe4791b4225fb2982b1cbf61279801fbd5946a115e2480f6b09d5a694d"
+    },
+    {
+      "source": "aipaint/16px/cave.png",
+      "destination": "aipaint-16/source/cave.png",
+      "bytes": 396,
+      "sha256": "3d1d23adc150997bd8499c88e102babfb6b79a5bd335bdb6378388f6bfcd0f5b"
+    },
+    {
+      "source": "aipaint/16px/bridge_horizontal.png",
+      "destination": "aipaint-16/source/bridge_horizontal.png",
+      "bytes": 252,
+      "sha256": "e175f6cc04dfe8bda04d8402d7d90fb28bb2cdac95fe6029fbc5cf57fb69c26b"
+    },
+    {
+      "source": "aipaint/16px/atlas.png",
+      "destination": "aipaint-16/atlas.png",
+      "bytes": 2265,
+      "sha256": "f9738799f096098430d11d24c9bbaae290b05e7badbd26c3375b640a1b28f8ec"
+    },
+    {
+      "source": "aipaint/16px/sample-map.png",
+      "destination": "aipaint-16/sample-map.png",
+      "bytes": 4797,
+      "sha256": "0554293f540edfcd7bb5f0901d1edc1a0233df114c911fa7daf13c40e99ca13f"
+    },
+    {
+      "source": "aipaint/16px/sample-map.json",
+      "destination": "aipaint-16/sample-map.json",
+      "bytes": 6116,
+      "sha256": "23680f89b5c66c704d3b6664872c05e5959a0ff0b2543bdd0bdff538d2660f00"
+    },
+    {
+      "source": "aipaint/grass_a/project.paint.json",
+      "destination": "aipaint-16/master32/projects/grass_a.paint.json",
+      "bytes": 22732,
+      "sha256": "f649bf524bf3b6ef26bbe75034cad101ec5f6113a53041369b153b175069d957"
+    },
+    {
+      "source": "aipaint/grass_a/image.png",
+      "destination": "aipaint-16/master32/source/grass_a.png",
+      "bytes": 213,
+      "sha256": "b8b10c4c06ebfd8284761fe29442fa08c9506349ea25a964b9db24d9a81c4698"
+    },
+    {
+      "source": "aipaint/jobs/grass_a.job.json",
+      "destination": "aipaint-16/master32/jobs/grass_a.job.json",
+      "bytes": 3511,
+      "sha256": "a9d0eba7075d4438023173a87011ed1f1f44130fd47ab48d9e3c7bbae2c7836c"
+    },
+    {
+      "source": "aipaint/grass_b/project.paint.json",
+      "destination": "aipaint-16/master32/projects/grass_b.paint.json",
+      "bytes": 22732,
+      "sha256": "eb668483687917f5e69f4e33531bd5286349abe639d4c095cefc9075c10651ae"
+    },
+    {
+      "source": "aipaint/grass_b/image.png",
+      "destination": "aipaint-16/master32/source/grass_b.png",
+      "bytes": 229,
+      "sha256": "0f748b30756b6229d140152a910f9077d52dc0c477b544192a8b95744d56361f"
+    },
+    {
+      "source": "aipaint/jobs/grass_b.job.json",
+      "destination": "aipaint-16/master32/jobs/grass_b.job.json",
+      "bytes": 3513,
+      "sha256": "42ace414740b9eb46c3b0bb13981d4a6f8067d04ff56d133fbe03803e751a644"
+    },
+    {
+      "source": "aipaint/dirt/project.paint.json",
+      "destination": "aipaint-16/master32/projects/dirt.paint.json",
+      "bytes": 22729,
+      "sha256": "c5895b7cd354edfe2e8fbc19dfda7d7c4ffb96abe8de4046ade214f1dfaa3970"
+    },
+    {
+      "source": "aipaint/dirt/image.png",
+      "destination": "aipaint-16/master32/source/dirt.png",
+      "bytes": 264,
+      "sha256": "28513bbfcde4e88fc7e263687cba421df8f95c8b10e208819fe5a3345fe08d06"
+    },
+    {
+      "source": "aipaint/jobs/dirt.job.json",
+      "destination": "aipaint-16/master32/jobs/dirt.job.json",
+      "bytes": 3557,
+      "sha256": "af117bbcc45b6ab8a6a49437546ef71991f56efadb40e09a5e5e109f6ffd1b70"
+    },
+    {
+      "source": "aipaint/water/project.paint.json",
+      "destination": "aipaint-16/master32/projects/water.paint.json",
+      "bytes": 22730,
+      "sha256": "3812130355ee3bc7f89fca000f58586b0e814184b172f86cd78ef52198c4520f"
+    },
+    {
+      "source": "aipaint/water/image.png",
+      "destination": "aipaint-16/master32/source/water.png",
+      "bytes": 253,
+      "sha256": "779ef2f4de00ed82a1d493671fb18d9fae7ca979e5bb48542c0e27ff19ad6804"
+    },
+    {
+      "source": "aipaint/jobs/water.job.json",
+      "destination": "aipaint-16/master32/jobs/water.job.json",
+      "bytes": 3834,
+      "sha256": "b2c3e0d8cc0366904de757692ad30abfc3d6a9c8090ecd1abbafe1cd372e6147"
+    },
+    {
+      "source": "aipaint/tree/project.paint.json",
+      "destination": "aipaint-16/master32/projects/tree.paint.json",
+      "bytes": 22729,
+      "sha256": "60e9a48ae9fc0bba613d49b270cc754b18778aeab54610f276403e91f05ccd94"
+    },
+    {
+      "source": "aipaint/tree/image.png",
+      "destination": "aipaint-16/master32/source/tree.png",
+      "bytes": 528,
+      "sha256": "48b9e577d2b6e3f59f380ec2bb488052726b9aac8a2bb9c3f55c8eac04b68097"
+    },
+    {
+      "source": "aipaint/jobs/tree.job.json",
+      "destination": "aipaint-16/master32/jobs/tree.job.json",
+      "bytes": 19185,
+      "sha256": "7fc56a144fb444e4858b2f6c9036e4555932f6109bef269ab260aadfb1ef123b"
+    },
+    {
+      "source": "aipaint/forest/project.paint.json",
+      "destination": "aipaint-16/master32/projects/forest.paint.json",
+      "bytes": 22731,
+      "sha256": "7212f0d1a226f360f05fc0f79837003b58a3c5284e2f8a6ed07198177d5a23eb"
+    },
+    {
+      "source": "aipaint/forest/image.png",
+      "destination": "aipaint-16/master32/source/forest.png",
+      "bytes": 532,
+      "sha256": "01e5b8e3b81aec9a48c879c2d6c58d64d4490f3e1e706811aec953243ecec075"
+    },
+    {
+      "source": "aipaint/jobs/forest.job.json",
+      "destination": "aipaint-16/master32/jobs/forest.job.json",
+      "bytes": 31865,
+      "sha256": "c56e88ab84117925065aa725ab6148adb8bb2439128f57e98f68dd3e08e7b630"
+    },
+    {
+      "source": "aipaint/rock/project.paint.json",
+      "destination": "aipaint-16/master32/projects/rock.paint.json",
+      "bytes": 22729,
+      "sha256": "e20d6488c68a173cf17b98af6ec7bae1a3feb652042b05a99390ce61f0179059"
+    },
+    {
+      "source": "aipaint/rock/image.png",
+      "destination": "aipaint-16/master32/source/rock.png",
+      "bytes": 544,
+      "sha256": "7d60c0dc5f91442ac4084be4207580382e8dd0e1ce1d62af52b156c5b0e3fc14"
+    },
+    {
+      "source": "aipaint/jobs/rock.job.json",
+      "destination": "aipaint-16/master32/jobs/rock.job.json",
+      "bytes": 24338,
+      "sha256": "8e5b8d5693afec05e400f96ab58579b25d1ca247c786120fa157f2b8e60f234d"
+    },
+    {
+      "source": "aipaint/mountain/project.paint.json",
+      "destination": "aipaint-16/master32/projects/mountain.paint.json",
+      "bytes": 22733,
+      "sha256": "d1bb86f05083f3205e829342709def1fad410fa31a8ff09df9e6060fcae2e00b"
+    },
+    {
+      "source": "aipaint/mountain/image.png",
+      "destination": "aipaint-16/master32/source/mountain.png",
+      "bytes": 579,
+      "sha256": "e96f2e2acb9eb95d9c0c47e47bef23badecb69ef9d7af00be3cbc1f1143370e1"
+    },
+    {
+      "source": "aipaint/jobs/mountain.job.json",
+      "destination": "aipaint-16/master32/jobs/mountain.job.json",
+      "bytes": 29675,
+      "sha256": "5884fd62070c7cb67ed5d944e01d4e5195f32e30605d6d3575f804c4f8b4733c"
+    },
+    {
+      "source": "aipaint/path_vertical/project.paint.json",
+      "destination": "aipaint-16/master32/projects/path_vertical.paint.json",
+      "bytes": 22738,
+      "sha256": "db82fc1a02d726f1a459e49b70b6f064e1ba4c89860031c767a4884030016063"
+    },
+    {
+      "source": "aipaint/path_vertical/image.png",
+      "destination": "aipaint-16/master32/source/path_vertical.png",
+      "bytes": 252,
+      "sha256": "3271aa660103777a8f98baaab017da93e12bfee958710db638c2decad92861c0"
+    },
+    {
+      "source": "aipaint/jobs/path_vertical.job.json",
+      "destination": "aipaint-16/master32/jobs/path_vertical.job.json",
+      "bytes": 4783,
+      "sha256": "a1bb77af8865e39f5512d1ec2aa082c82536d2dfdfb8ee1a3d09d37e5977aa10"
+    },
+    {
+      "source": "aipaint/path_horizontal/project.paint.json",
+      "destination": "aipaint-16/master32/projects/path_horizontal.paint.json",
+      "bytes": 22740,
+      "sha256": "d054d63a90c271e0bf58c6d2a1887460270b8b69c979c2b1f2493fe1305f2bf6"
+    },
+    {
+      "source": "aipaint/path_horizontal/image.png",
+      "destination": "aipaint-16/master32/source/path_horizontal.png",
+      "bytes": 239,
+      "sha256": "f4ec61a26cfe0216714ebe4774c2b49c15f406b5fb7213558c97e6e9372e90fa"
+    },
+    {
+      "source": "aipaint/jobs/path_horizontal.job.json",
+      "destination": "aipaint-16/master32/jobs/path_horizontal.job.json",
+      "bytes": 4794,
+      "sha256": "c286ca217f4a7547a165af3cba393d4d9824916feb3d2b5dad45ee0bf14475d9"
+    },
+    {
+      "source": "aipaint/path_corner_ne/project.paint.json",
+      "destination": "aipaint-16/master32/projects/path_corner_ne.paint.json",
+      "bytes": 22739,
+      "sha256": "219562a014a7bc0f90f577719c3e6020af511ecbc879cd1d1036129458aef2ca"
+    },
+    {
+      "source": "aipaint/path_corner_ne/image.png",
+      "destination": "aipaint-16/master32/source/path_corner_ne.png",
+      "bytes": 314,
+      "sha256": "6b1fe315aef92897f75e981a4e09ae472ba1f3912c1ab7b3697a199b41ac21a3"
+    },
+    {
+      "source": "aipaint/jobs/path_corner_ne.job.json",
+      "destination": "aipaint-16/master32/jobs/path_corner_ne.job.json",
+      "bytes": 5607,
+      "sha256": "17117bd348642580596b85b5bf801628832da878955cc716527ac975879ee991"
+    },
+    {
+      "source": "aipaint/path_cross/project.paint.json",
+      "destination": "aipaint-16/master32/projects/path_cross.paint.json",
+      "bytes": 22735,
+      "sha256": "cfcba85e0c6163378f57baba5007ce6040f2c262675b65d150ead9b9c2ccf10f"
+    },
+    {
+      "source": "aipaint/path_cross/image.png",
+      "destination": "aipaint-16/master32/source/path_cross.png",
+      "bytes": 280,
+      "sha256": "3f99b98096970dd45177c7aa0211de6231f12eea852986b7a8ecf8844a094d4c"
+    },
+    {
+      "source": "aipaint/jobs/path_cross.job.json",
+      "destination": "aipaint-16/master32/jobs/path_cross.job.json",
+      "bytes": 6434,
+      "sha256": "54562880141f0e55fd9747f95bb92bcff26e95d45547a5b454395a6660f701c8"
+    },
+    {
+      "source": "aipaint/cottage/project.paint.json",
+      "destination": "aipaint-16/master32/projects/cottage.paint.json",
+      "bytes": 22732,
+      "sha256": "a91642099f909d0a385e90c31972525d06b4b030c8897be51b9fd98cccc26ed6"
+    },
+    {
+      "source": "aipaint/cottage/image.png",
+      "destination": "aipaint-16/master32/source/cottage.png",
+      "bytes": 547,
+      "sha256": "0cd07b614663b268ccbc4850031f7edc90b8246647e51e8168133e05fe175857"
+    },
+    {
+      "source": "aipaint/jobs/cottage.job.json",
+      "destination": "aipaint-16/master32/jobs/cottage.job.json",
+      "bytes": 14439,
+      "sha256": "160d6d84134750c4719ae2c004fbc830324a311ce46273a7cfeb7e83d3ca8881"
+    },
+    {
+      "source": "aipaint/castle/project.paint.json",
+      "destination": "aipaint-16/master32/projects/castle.paint.json",
+      "bytes": 22731,
+      "sha256": "3c5ff5e4c488e11856a63bb46de5b6b9267eaca6927bbf32ce76c3cab4fad48e"
+    },
+    {
+      "source": "aipaint/castle/image.png",
+      "destination": "aipaint-16/master32/source/castle.png",
+      "bytes": 621,
+      "sha256": "4c794c84774f893c92e55542fe9dd46c187700e9e81e74e2ce55d5ceb7e77a40"
+    },
+    {
+      "source": "aipaint/jobs/castle.job.json",
+      "destination": "aipaint-16/master32/jobs/castle.job.json",
+      "bytes": 14071,
+      "sha256": "ad18f5e8ea764e6d1beb9c9a78706569daf916b44257b9753516b11dfac90728"
+    },
+    {
+      "source": "aipaint/cave/project.paint.json",
+      "destination": "aipaint-16/master32/projects/cave.paint.json",
+      "bytes": 22729,
+      "sha256": "2f2d718cb842f86ff56bc4299fa358357f4ec908718c57c8fcf93fb22e1b003a"
+    },
+    {
+      "source": "aipaint/cave/image.png",
+      "destination": "aipaint-16/master32/source/cave.png",
+      "bytes": 595,
+      "sha256": "0b70b2237ed5ba3b02d6f740c4e4752d53cd0b9b2e37b67e35f2ed7cc9250be5"
+    },
+    {
+      "source": "aipaint/jobs/cave.job.json",
+      "destination": "aipaint-16/master32/jobs/cave.job.json",
+      "bytes": 23728,
+      "sha256": "d6261cb3d56d392203f76442e5beeaa77d8e287114d974b8dd3c9c7af62cd53f"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/project.paint.json",
+      "destination": "aipaint-16/master32/projects/bridge_horizontal.paint.json",
+      "bytes": 22742,
+      "sha256": "b0026dbbc55bdfa41f78fb34383461af5bed4b61bb6e4e228dfb3ab8f4c2738c"
+    },
+    {
+      "source": "aipaint/bridge_horizontal/image.png",
+      "destination": "aipaint-16/master32/source/bridge_horizontal.png",
+      "bytes": 374,
+      "sha256": "4973773ebe9207beed8b7ca16dd45a9a8538d9f94e9c754b2a4d93ecb0990ae5"
+    },
+    {
+      "source": "aipaint/jobs/bridge_horizontal.job.json",
+      "destination": "aipaint-16/master32/jobs/bridge_horizontal.job.json",
+      "bytes": 12881,
+      "sha256": "a17959f43e209685539faada596f295491619bbae3103c6559db3a2f59c7ad1b"
+    },
+    {
+      "source": "aipaint/atlas/project.paint.json",
+      "destination": "aipaint-16/master32/projects/atlas.paint.json",
+      "bytes": 350412,
+      "sha256": "69c846ab43ac4a8f016e276557f984fbe9652c76b791dc0e99e33df67c0b59bb"
+    },
+    {
+      "source": "aipaint/atlas/image.png",
+      "destination": "aipaint-16/master32/source/atlas.png",
+      "bytes": 4150,
+      "sha256": "a9e741f3a60005a5d5035cf31e8a2981c07fb5debac5f1ed9273385c506f55bd"
+    },
+    {
+      "source": "aipaint/jobs/atlas.job.json",
+      "destination": "aipaint-16/master32/jobs/atlas.job.json",
+      "bytes": 190474,
+      "sha256": "83a24f6489a7b453f8cb1086e20572a029e8cb90411b40a70fb7cb273c87b4f7"
+    }
+  ]
+}

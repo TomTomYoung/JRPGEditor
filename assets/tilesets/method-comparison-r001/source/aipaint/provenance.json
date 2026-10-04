@@ -1,0 +1,20 @@
+{
+  "format": "dq1editor-comparison-provenance",
+  "version": 1,
+  "repository": "https://github.com/TomTomYoung/AIPaint",
+  "commit": "489da171e1eff45092831c32ad9e4740cb84d029",
+  "native_tile_size": 32,
+  "native_atlas_size": [
+    128,
+    128
+  ],
+  "native_output_root_from_batch": "aipaint-32/originals",
+  "native_jobs_root_from_batch": "aipaint-32/jobs",
+  "ui_evidence_from_batch": "evidence/aipaint-ui.png",
+  "historical_scripts": [
+    "build_tiles.mjs",
+    "render_jobs.cjs",
+    "check_tiles.mjs"
+  ],
+  "note": "Jobs and project pixels are preserved. Collection PNGs may be losslessly re-encoded comparison copies; native browser PNG bytes are retained in originals. The standalone producer is not integrated into DQ1Editor."
+}

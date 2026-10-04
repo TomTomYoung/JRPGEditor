@@ -1,0 +1,487 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "method-aipaint-32",
+  "name": "B AIPaint / 32px原稿",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 128,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "草地A",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/grass_a.png",
+        "project": "originals/grass_a/project.paint.json",
+        "job": "jobs/grass_a.job.json",
+        "original": "originals/grass_a/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "草地B",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/grass_b.png",
+        "project": "originals/grass_b/project.paint.json",
+        "job": "jobs/grass_b.job.json",
+        "original": "originals/grass_b/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "dirt",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "土",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/dirt.png",
+        "project": "originals/dirt/project.paint.json",
+        "job": "jobs/dirt.job.json",
+        "original": "originals/dirt/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "water",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "水面",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/water.png",
+        "project": "originals/water/project.paint.json",
+        "job": "jobs/water.job.json",
+        "original": "originals/water/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "tree",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "木",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/tree.png",
+        "project": "originals/tree/project.paint.json",
+        "job": "jobs/tree.job.json",
+        "original": "originals/tree/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "forest",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "森",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/forest.png",
+        "project": "originals/forest/project.paint.json",
+        "job": "jobs/forest.job.json",
+        "original": "originals/forest/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "rock",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "岩",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/rock.png",
+        "project": "originals/rock/project.paint.json",
+        "job": "jobs/rock.job.json",
+        "original": "originals/rock/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "mountain",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "山",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/mountain.png",
+        "project": "originals/mountain/project.paint.json",
+        "job": "jobs/mountain.job.json",
+        "original": "originals/mountain/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 8,
+      "name": "path_vertical",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "縦道",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/path_vertical.png",
+        "project": "originals/path_vertical/project.paint.json",
+        "job": "jobs/path_vertical.job.json",
+        "original": "originals/path_vertical/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 9,
+      "name": "path_horizontal",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "横道",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/path_horizontal.png",
+        "project": "originals/path_horizontal/project.paint.json",
+        "job": "jobs/path_horizontal.job.json",
+        "original": "originals/path_horizontal/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "path_corner_ne",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "曲がり角",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/path_corner_ne.png",
+        "project": "originals/path_corner_ne/project.paint.json",
+        "job": "jobs/path_corner_ne.job.json",
+        "original": "originals/path_corner_ne/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "path_cross",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "十字路",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/path_cross.png",
+        "project": "originals/path_cross/project.paint.json",
+        "job": "jobs/path_cross.job.json",
+        "original": "originals/path_cross/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "cottage",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "家",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/cottage.png",
+        "project": "originals/cottage/project.paint.json",
+        "job": "jobs/cottage.job.json",
+        "original": "originals/cottage/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "castle",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "城",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/castle.png",
+        "project": "originals/castle/project.paint.json",
+        "job": "jobs/castle.job.json",
+        "original": "originals/castle/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "cave",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "洞窟",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/cave.png",
+        "project": "originals/cave/project.paint.json",
+        "job": "jobs/cave.job.json",
+        "original": "originals/cave/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "bridge_horizontal",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "native-32"
+      ],
+      "group": "trial",
+      "note": "橋",
+      "source": {
+        "kind": "aipaint",
+        "path": "source/bridge_horizontal.png",
+        "project": "originals/bridge_horizontal/project.paint.json",
+        "job": "jobs/bridge_horizontal.job.json",
+        "original": "originals/bridge_horizontal/image.png",
+        "native_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "note": "32pxのAIPaint原稿から描画した画素です。source PNGは比較用に再符号化した同一画素、originalはブラウザのPNG出力です。"
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}

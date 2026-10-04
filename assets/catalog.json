@@ -2,7 +2,51 @@
   "format": "dq1editor-asset-catalog",
   "version": 1,
   "collections": [
-    {"id":"overworld","name":"フィールド / Moss & Stone","kind":"tileset","manifest":"assets/tilesets/overworld/manifest.json","production":"assets/tilesets/overworld/production.json","sample":"assets/tilesets/overworld/sample-map.json"},
-    {"id":"monsters","name":"モンスター / 現行素材","kind":"monsters","manifest":"assets/monsters/manifest.json"}
+    {
+      "id": "overworld",
+      "name": "フィールド / Moss & Stone",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld/manifest.json",
+      "production": "assets/tilesets/overworld/production.json",
+      "sample": "assets/tilesets/overworld/sample-map.json"
+    },
+    {
+      "id": "monsters",
+      "name": "モンスター / 現行素材",
+      "kind": "monsters",
+      "manifest": "assets/monsters/manifest.json"
+    },
+    {
+      "id": "method-generated-32",
+      "name": "比較 / 生成→ドット化 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/generated-32/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "method-generated-16",
+      "name": "比較 / 生成→ドット化 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/generated-16/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "method-aipaint-32",
+      "name": "比較 / AIPaint直接作画 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-32/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/aipaint-32/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/aipaint-32/sample-map.json"
+    },
+    {
+      "id": "method-aipaint-16",
+      "name": "比較 / AIPaint直接作画 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-16/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/aipaint-16/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/aipaint-16/sample-map.json"
+    }
   ]
 }

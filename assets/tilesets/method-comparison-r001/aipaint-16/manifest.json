@@ -1,0 +1,583 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "method-aipaint-16",
+  "name": "B AIPaint / 16px・32px原稿から縮小",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 64,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "草地A",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/grass_a.png",
+        "project": "master32/projects/grass_a.paint.json",
+        "job": "master32/jobs/grass_a.job.json",
+        "master_image": "master32/source/grass_a.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "草地B",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/grass_b.png",
+        "project": "master32/projects/grass_b.paint.json",
+        "job": "master32/jobs/grass_b.job.json",
+        "master_image": "master32/source/grass_b.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "dirt",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "土",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/dirt.png",
+        "project": "master32/projects/dirt.paint.json",
+        "job": "master32/jobs/dirt.job.json",
+        "master_image": "master32/source/dirt.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "water",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "水面",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/water.png",
+        "project": "master32/projects/water.paint.json",
+        "job": "master32/jobs/water.job.json",
+        "master_image": "master32/source/water.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "tree",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "木",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/tree.png",
+        "project": "master32/projects/tree.paint.json",
+        "job": "master32/jobs/tree.job.json",
+        "master_image": "master32/source/tree.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "forest",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "森",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/forest.png",
+        "project": "master32/projects/forest.paint.json",
+        "job": "master32/jobs/forest.job.json",
+        "master_image": "master32/source/forest.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "rock",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "岩",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/rock.png",
+        "project": "master32/projects/rock.paint.json",
+        "job": "master32/jobs/rock.job.json",
+        "master_image": "master32/source/rock.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "mountain",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "山",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/mountain.png",
+        "project": "master32/projects/mountain.paint.json",
+        "job": "master32/jobs/mountain.job.json",
+        "master_image": "master32/source/mountain.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "path_vertical",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "縦道",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/path_vertical.png",
+        "project": "master32/projects/path_vertical.paint.json",
+        "job": "master32/jobs/path_vertical.job.json",
+        "master_image": "master32/source/path_vertical.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "path_horizontal",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "横道",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/path_horizontal.png",
+        "project": "master32/projects/path_horizontal.paint.json",
+        "job": "master32/jobs/path_horizontal.job.json",
+        "master_image": "master32/source/path_horizontal.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "path_corner_ne",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "曲がり角",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/path_corner_ne.png",
+        "project": "master32/projects/path_corner_ne.paint.json",
+        "job": "master32/jobs/path_corner_ne.job.json",
+        "master_image": "master32/source/path_corner_ne.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "path_cross",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "十字路",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/path_cross.png",
+        "project": "master32/projects/path_cross.paint.json",
+        "job": "master32/jobs/path_cross.job.json",
+        "master_image": "master32/source/path_cross.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "cottage",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "家",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/cottage.png",
+        "project": "master32/projects/cottage.paint.json",
+        "job": "master32/jobs/cottage.job.json",
+        "master_image": "master32/source/cottage.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "castle",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "城",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/castle.png",
+        "project": "master32/projects/castle.paint.json",
+        "job": "master32/jobs/castle.job.json",
+        "master_image": "master32/source/castle.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "cave",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "洞窟",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/cave.png",
+        "project": "master32/projects/cave.paint.json",
+        "job": "master32/jobs/cave.job.json",
+        "master_image": "master32/source/cave.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "bridge_horizontal",
+      "tags": [
+        "comparison",
+        "aipaint",
+        "derived-16"
+      ],
+      "group": "trial",
+      "note": "橋",
+      "source": {
+        "kind": "aipaint-derived",
+        "path": "source/bridge_horizontal.png",
+        "project": "master32/projects/bridge_horizontal.paint.json",
+        "job": "master32/jobs/bridge_horizontal.job.json",
+        "master_image": "master32/source/bridge_horizontal.png",
+        "master_tile_size": {
+          "width": 32,
+          "height": 32
+        },
+        "derived": true,
+        "derivation": {
+          "resize": "BOX area average",
+          "quantization": "nearest RGB in shared 16-color palette",
+          "dither": false
+        },
+        "note": "32px原稿から平均縮小・共通16色への最近色減色で作成した16px版です。原稿とジョブのリンク先は32pxマスターです。16pxで直接作画した原稿ではありません。"
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}

@@ -1,0 +1,12 @@
+{
+  "native_tile_size": 32,
+  "native_atlas_size": [
+    128,
+    128
+  ],
+  "purpose": "32px editable masters for the derived 16px collection",
+  "project_format": "paint-project/0.1",
+  "job_format": "paint-job/1",
+  "derived_pixels": "The collection source directory contains the derived 16px PNG files.",
+  "note": "These files reproduce native 32px pixels. The displayed 16px tiles are derived by BOX reduction and shared-palette nearest-color quantization."
+}

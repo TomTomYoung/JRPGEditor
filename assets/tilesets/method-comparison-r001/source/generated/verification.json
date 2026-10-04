@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "checks": {
+    "preserved_file_hashes": 51,
+    "normalized_text_copies": 3,
+    "original_text_archives": 1,
+    "preservation_records_checked": 54,
+    "recomputed_rgba_images": 36,
+    "sample_map_layouts": 2
+  },
+  "collections": {
+    "method-generated-32": {
+      "tiles": 16,
+      "tile_size": 32,
+      "derived_from_32px": false,
+      "palette_limit": 16,
+      "used_colors": 15,
+      "opaque": true,
+      "atlas_png_sha256": "b19942bd9e73c956ea27137902ac2175efb888db2c2f286c9d6184f11ed2f9aa"
+    },
+    "method-generated-16": {
+      "tiles": 16,
+      "tile_size": 16,
+      "derived_from_32px": true,
+      "palette_limit": 16,
+      "used_colors": 13,
+      "opaque": true,
+      "atlas_png_sha256": "c6c5678b4c0e1bc8369bf5c7f60b9c64151fb40da8366d2043869279d970aee1"
+    }
+  },
+  "runtime": {
+    "Pillow": "12.3.0",
+    "NumPy": "2.3.5"
+  },
+  "mode": "verify",
+  "written": false,
+  "command": "python assets/tilesets/method-comparison-r001/scripts/reproduce_generated.py",
+  "overwrite_guards": [
+    {
+      "case": "inside_saved_batch",
+      "rejected": true,
+      "message": "Verification/reproduction failed: --output must be outside the saved comparison batch"
+    },
+    {
+      "case": "existing_output_directory",
+      "rejected": true,
+      "message": "Verification/reproduction failed: --output must be a new directory; existing paths are never replaced"
+    }
+  ],
+  "archived_pngs_unchanged": 40,
+  "repository_validation": {
+    "validateTileset": "passed both collections",
+    "normalizeCollection": "passed both collections",
+    "validateSample": "passed 100 cells per collection",
+    "safe_local_source_references": {
+      "method-generated-32": 80,
+      "method-generated-16": 80
+    },
+    "candidate_status_preserved": true
+  },
+  "prompt_normalization": {
+    "rule": "trailing-lf-run-to-one",
+    "reason": "git show --check: new blank line at EOF",
+    "original_archive": "source/generated/prompt-original.json",
+    "original_bytes": 4495,
+    "original_sha256": "d6bbec3e30eb64a3c4ffdeb4e48a756f52fe6d9ec14b1c380876e2c061b599db",
+    "readable_copy_bytes": 4494,
+    "readable_copy_sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688",
+    "copies_checked": 3,
+    "original_source_bytes_match": true,
+    "negative_checks": [
+      {
+        "case": "altered_original_archive_text",
+        "rejected": true,
+        "message": "Original prompt archive does not restore the recorded bytes"
+      },
+      {
+        "case": "normalization_metadata_removed",
+        "rejected": true,
+        "message": "Missing or unsupported prompt normalization: source/generated/prompt.txt"
+      },
+      {
+        "case": "normalized_copy_hash_mismatch",
+        "rejected": true,
+        "message": "Saved file bytes changed: source/generated/prompt.txt"
+      }
+    ]
+  }
+}

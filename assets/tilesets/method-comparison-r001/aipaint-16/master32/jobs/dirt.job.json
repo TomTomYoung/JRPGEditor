@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "paint-job/1",
+  "jobId": "dq1-dirt-v001",
+  "idempotencyKey": "dq1-dirt-v001",
+  "rendererProfile": "pixel-v0.1",
+  "source": {
+    "kind": "blank",
+    "documentId": "dq1-dirt-v001",
+    "width": 32,
+    "height": 32,
+    "mode": "pixel",
+    "background": "transparent",
+    "colorSpace": "srgb"
+  },
+  "batches": [
+    {
+      "batchId": "dirt-draw-0",
+      "expectedRevision": 0,
+      "commands": [
+        {
+          "type": "layer.add",
+          "id": "ground",
+          "name": "地面"
+        },
+        {
+          "type": "layer.add",
+          "id": "shadow",
+          "name": "接地影"
+        },
+        {
+          "type": "layer.add",
+          "id": "forms",
+          "name": "地形と物体"
+        },
+        {
+          "type": "layer.add",
+          "id": "detail",
+          "name": "ハイライトと細部"
+        },
+        {
+          "type": "shape.rect",
+          "layerId": "ground",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 32,
+          "fill": "#C6A16AFF"
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 5,
+          "y": 4,
+          "x2": 10,
+          "y2": 4,
+          "color": "#E0C48BFF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 20,
+          "y": 8,
+          "x2": 23,
+          "y2": 8,
+          "color": "#E0C48BFF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 8,
+          "y": 18,
+          "x2": 12,
+          "y2": 18,
+          "color": "#E0C48BFF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 23,
+          "y": 25,
+          "x2": 27,
+          "y2": 25,
+          "color": "#E0C48BFF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 1,
+          "y": 27,
+          "x2": 4,
+          "y2": 27,
+          "color": "#E0C48BFF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 13,
+          "y": 9,
+          "x2": 16,
+          "y2": 9,
+          "color": "#947B53FF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 26,
+          "y": 15,
+          "x2": 28,
+          "y2": 15,
+          "color": "#947B53FF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 3,
+          "y": 22,
+          "x2": 6,
+          "y2": 22,
+          "color": "#947B53FF",
+          "size": 1
+        },
+        {
+          "type": "shape.line",
+          "layerId": "detail",
+          "x": 16,
+          "y": 29,
+          "x2": 20,
+          "y2": 29,
+          "color": "#947B53FF",
+          "size": 1
+        },
+        {
+          "type": "pixel.set",
+          "layerId": "detail",
+          "x": 7,
+          "y": 10,
+          "color": "#6B604EFF"
+        },
+        {
+          "type": "pixel.set",
+          "layerId": "detail",
+          "x": 21,
+          "y": 19,
+          "color": "#947B53FF"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "assetId": "dirt",
+    "revisionId": "v001",
+    "publishMode": "pull_request",
+    "reviewStatus": "candidate"
+  },
+  "checks": {
+    "width": 32,
+    "height": 32,
+    "requireTransparency": false,
+    "maxOpaqueColors": 16
+  }
+}

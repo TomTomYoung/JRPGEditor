@@ -1,0 +1,735 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "method-generated-16",
+  "name": "画像生成→ドット化 / 16px 比較見本（32pxから縮小）",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 64,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "草地A",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_a.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "草地B",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_b.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "dirt",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "土",
+      "source": {
+        "kind": "generated",
+        "path": "source/dirt.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 2,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "water",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "水面",
+      "source": {
+        "kind": "generated",
+        "path": "source/water.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 3,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "tree",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "木",
+      "source": {
+        "kind": "generated",
+        "path": "source/tree.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 4,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "forest",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "森",
+      "source": {
+        "kind": "generated",
+        "path": "source/forest.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 5,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "rock",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "岩",
+      "source": {
+        "kind": "generated",
+        "path": "source/rock.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 6,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "mountain",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "山",
+      "source": {
+        "kind": "generated",
+        "path": "source/mountain.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 7,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "path_vertical",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "縦道",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_vertical.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 8,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "path_horizontal",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "横道",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_horizontal.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 9,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "path_corner_ne",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "曲がり角",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_corner_ne.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "path_cross",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "十字路",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_cross.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 11,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "cottage",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "家",
+      "source": {
+        "kind": "generated",
+        "path": "source/cottage.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "castle",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "城",
+      "source": {
+        "kind": "generated",
+        "path": "source/castle.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 13,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "cave",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "洞窟",
+      "source": {
+        "kind": "generated",
+        "path": "source/cave.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 14,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "bridge_horizontal",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "橋",
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_horizontal.png",
+        "original": "original/source-atlas.png",
+        "extraction": "original/extraction.json",
+        "palette": "original/palette.json",
+        "prompt": "original/prompt.txt",
+        "pipeline": [
+          "image-generation",
+          "recorded crop",
+          "BOX resize to 32x32",
+          "nearest RGB in shared 16-color palette",
+          "BOX resize from 32x32 to 16x16",
+          "nearest RGB in the same 16-color palette"
+        ],
+        "derived": true,
+        "manual_art_corrections": false,
+        "note": "method-generated-32の同一チップをBOXで16pxへ縮小し、同じ16色パレットへ減色した派生版です。16px用の独立作画ではありません。",
+        "derived_from": {
+          "tileset_id": "method-generated-32",
+          "tile_id": 15,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [],
+  "provenance": {
+    "method": "image-generation-to-pixels",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "palette_size": 16,
+    "master_tileset_id": "method-generated-32",
+    "derived": true,
+    "pipeline": [
+      "image-generation",
+      "recorded crop",
+      "BOX32",
+      "nearest16palette",
+      "BOX16 from quantized 32px",
+      "same nearest16palette"
+    ],
+    "dither": false,
+    "manual_art_corrections": false,
+    "status": "candidate",
+    "user_approved": false,
+    "user_selection_scope": "production_method_only",
+    "selection_note": "画像生成→ドット化という制作方式の選択です。この見本画像の採用・承認を意味しません。"
+  }
+}

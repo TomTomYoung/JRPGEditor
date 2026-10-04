@@ -1,0 +1,173 @@
+{
+  "tileWidth": 32,
+  "tileHeight": 32,
+  "columns": 4,
+  "rows": 4,
+  "palette": [
+    "#202D36",
+    "#33433F",
+    "#3E5945",
+    "#568447",
+    "#7CA35B",
+    "#A8BC70",
+    "#6B604E",
+    "#947B53",
+    "#C6A16A",
+    "#E0C48B",
+    "#455A66",
+    "#66818A",
+    "#92A0A0",
+    "#39738B",
+    "#63A7AF",
+    "#E7D9AC"
+  ],
+  "sourceRepository": "https://github.com/TomTomYoung/AIPaint",
+  "sourceCommit": "489da171e1eff45092831c32ad9e4740cb84d029",
+  "renderer": "AIPaint Pixel Core 0.1.0, browser paintAgent",
+  "tiles": [
+    {
+      "id": "grass_a",
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "commands": 12
+    },
+    {
+      "id": "grass_b",
+      "index": 1,
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "commands": 12
+    },
+    {
+      "id": "dirt",
+      "index": 2,
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "commands": 12
+    },
+    {
+      "id": "water",
+      "index": 3,
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "commands": 15
+    },
+    {
+      "id": "tree",
+      "index": 4,
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32,
+      "commands": 86
+    },
+    {
+      "id": "forest",
+      "index": 5,
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32,
+      "commands": 146
+    },
+    {
+      "id": "rock",
+      "index": 6,
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32,
+      "commands": 110
+    },
+    {
+      "id": "mountain",
+      "index": 7,
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32,
+      "commands": 135
+    },
+    {
+      "id": "path_vertical",
+      "index": 8,
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32,
+      "commands": 18
+    },
+    {
+      "id": "path_horizontal",
+      "index": 9,
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32,
+      "commands": 18
+    },
+    {
+      "id": "path_corner_ne",
+      "index": 10,
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32,
+      "commands": 22
+    },
+    {
+      "id": "path_cross",
+      "index": 11,
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32,
+      "commands": 26
+    },
+    {
+      "id": "cottage",
+      "index": 12,
+      "x": 0,
+      "y": 96,
+      "width": 32,
+      "height": 32,
+      "commands": 67
+    },
+    {
+      "id": "castle",
+      "index": 13,
+      "x": 32,
+      "y": 96,
+      "width": 32,
+      "height": 32,
+      "commands": 64
+    },
+    {
+      "id": "cave",
+      "index": 14,
+      "x": 64,
+      "y": 96,
+      "width": 32,
+      "height": 32,
+      "commands": 107
+    },
+    {
+      "id": "bridge_horizontal",
+      "index": 15,
+      "x": 96,
+      "y": 96,
+      "width": 32,
+      "height": 32,
+      "commands": 59
+    }
+  ]
+}

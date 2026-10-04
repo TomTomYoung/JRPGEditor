@@ -1,0 +1,359 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "comparison-generated-16",
+  "name": "A  画像生成 → ドット化 / 16px trial",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 64,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "草地A",
+      "source": {
+        "kind": "generated",
+        "path": "grass_a.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "草地B",
+      "source": {
+        "kind": "generated",
+        "path": "grass_b.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "dirt",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "土",
+      "source": {
+        "kind": "generated",
+        "path": "dirt.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "water",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "水面",
+      "source": {
+        "kind": "generated",
+        "path": "water.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "tree",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "木",
+      "source": {
+        "kind": "generated",
+        "path": "tree.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "forest",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "森",
+      "source": {
+        "kind": "generated",
+        "path": "forest.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "rock",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "岩",
+      "source": {
+        "kind": "generated",
+        "path": "rock.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "mountain",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "山",
+      "source": {
+        "kind": "generated",
+        "path": "mountain.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "path_vertical",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "縦道",
+      "source": {
+        "kind": "generated",
+        "path": "path_vertical.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "path_horizontal",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "横道",
+      "source": {
+        "kind": "generated",
+        "path": "path_horizontal.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "path_corner_ne",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "曲がり角",
+      "source": {
+        "kind": "generated",
+        "path": "path_corner_ne.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "path_cross",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "十字路",
+      "source": {
+        "kind": "generated",
+        "path": "path_cross.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "cottage",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "家",
+      "source": {
+        "kind": "generated",
+        "path": "cottage.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "castle",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "城",
+      "source": {
+        "kind": "generated",
+        "path": "castle.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "cave",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "洞窟",
+      "source": {
+        "kind": "generated",
+        "path": "cave.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "bridge_horizontal",
+      "tags": [
+        "comparison",
+        "generated"
+      ],
+      "group": "trial",
+      "note": "橋",
+      "source": {
+        "kind": "generated",
+        "path": "bridge_horizontal.png",
+        "original": "../source-atlas.png"
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}

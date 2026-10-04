@@ -1,0 +1,61 @@
+{
+  "format": "dq1editor-comparison-package-validation",
+  "version": 1,
+  "passed": true,
+  "read_only": true,
+  "collections": [
+    {
+      "collection": "generated-32",
+      "tile_size": 32,
+      "tiles": 16,
+      "opaque": true,
+      "colors": 15,
+      "atlas_matches_individuals": true,
+      "sample_matches_layout": true,
+      "source_references_are_safe_and_exist": true,
+      "status": "candidate"
+    },
+    {
+      "collection": "generated-16",
+      "tile_size": 16,
+      "tiles": 16,
+      "opaque": true,
+      "colors": 13,
+      "atlas_matches_individuals": true,
+      "sample_matches_layout": true,
+      "source_references_are_safe_and_exist": true,
+      "status": "candidate"
+    },
+    {
+      "collection": "aipaint-32",
+      "tile_size": 32,
+      "tiles": 16,
+      "opaque": true,
+      "colors": 16,
+      "atlas_matches_individuals": true,
+      "sample_matches_layout": true,
+      "source_references_are_safe_and_exist": true,
+      "status": "candidate"
+    },
+    {
+      "collection": "aipaint-16",
+      "tile_size": 16,
+      "tiles": 16,
+      "opaque": true,
+      "colors": 15,
+      "atlas_matches_individuals": true,
+      "sample_matches_layout": true,
+      "source_references_are_safe_and_exist": true,
+      "status": "candidate"
+    }
+  ],
+  "derived16_matches_common_algorithm": true,
+  "native_aipaint_png_projects_checked": 17,
+  "native_png_rgba_matches_replay_manifest": true,
+  "preserved_byte_records_checked": 311,
+  "normalized_text_records_checked": 3,
+  "original_text_archives_checked": 1,
+  "preservation_records_checked": 314,
+  "original_directory_compared": true,
+  "comparison_art_was_redrawn": false
+}

@@ -1,6 +1,6 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-09-08 (JST)
+最終更新: 2026-10-04 (JST)
 対象ブランチ: `master`
 
 ## 0. 引継ぎ入口
@@ -206,13 +206,17 @@ monster 40体が完成したため、次のvisual bottleneckはmap chipです。
 doc/asset-production-plan.md
 ```
 
-現在 `assets/` はmonster中心で、map / character / object / UI素材はほぼ未着手です。
+旧フィールド `overworld` は16×16pxが86枚あり、水際16形状×4フレームと沼3フレームも含みます。素材管理はPR40、30×20デフォルトマップの一括読込はPR41まで反映済みです。
+
+2026-10-04に、同じ16種類を画像生成からドット化する方法とAIPaint直接作画で比較し、両方式の32px版と16px派生を `assets/tilesets/method-comparison-r001/` に保存します。今後の主な制作方式はユーザー指示により画像生成からのドット化です。比較素材は4collectionから選択できます。
+
+比較と各方式の制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md)、素材別の残件は [asset-missing-list.md](./asset-missing-list.md) を参照します。旧86枚と比較4セットはいずれもcandidateで、制作方式の決定は正式採用やゲーム内切替を意味しません。
 
 次に作る順:
 
 ```text
-1. overworld minimal tileset
-2. overworld shoreline autotile + water animation
+1. 生成版overworldの不足地形・用途・道と橋の接続を補完
+2. 生成版の水際・水面・沼アニメーション（旧AIPaint版は制作済み）
 3. town minimal tileset
 4. interior minimal tileset
 5. castle minimal tileset
@@ -227,7 +231,7 @@ doc/asset-production-plan.md
 
 ### 4.1 最優先map chip
 
-Overworld P0:
+旧AIPaint版にあるOverworld P0の基本地形:
 
 ```text
 grass
@@ -244,9 +248,9 @@ cave_entrance
 barrier
 ```
 
-Track C manifest仕様例に合わせ、最初のlogical tile sizeは `16×16` を基準にします。
+既存フィールドのlogical tile sizeは `16×16` です。比較32px版の保存だけで既存寸法を切り替えません。
 
-water shorelineはbitmask-4 16 pattern、waterは3〜4frame animationを優先します。
+生成版の水際はbitmask-4 16形状、水面・沼のフレーム追加を優先します。新方式では未完成ですが、旧AIPaint86枚には水際と水面の4フレーム、沼3フレームがあります。
 
 ### 4.2 その次のtileset
 
@@ -284,6 +288,8 @@ run #111 33963398550 success  PR #38 merge後 / 116 tests pass
 run #126 34026542614 success  rendered画像リネーム後
 run #129 34032218833 success  rendered 19/40時点
 run #139 34226508045 success  rendered 40/40 manifest完成
+34741281603 success  2026-09-13 master Node/static checks
+34741235129 success  2026-09-13 Asset library HTTP Chromium integration
 ```
 
 ---
@@ -292,7 +298,7 @@ run #139 34226508045 success  rendered 40/40 manifest完成
 
 ### 素材を作る場合 — 現在の推奨
 
-**overworldの16×16 map chip setを最初に作ります。**
+画像生成からドット化する方式で、[不足台帳](./asset-missing-list.md) の生成版フィールド不足を補います。その後、まだ独立した素材セットのない町・室内・城・ダンジョンへ進みます。既存の86枚を未制作としてやり直しません。
 
 詳細:
 
