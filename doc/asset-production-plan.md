@@ -15,6 +15,7 @@ monster rendered high-detail    40 / 40
 overworld AIPaint r001          86枚 / 16px / candidate
 method comparison r001         同じ16種類 × 2方式 × 2寸法 / candidate
 overworld generated r001        不足4種 × 32px原稿/16px派生 / candidate
+shoreline generated r001        静止16形状 × 32px/16px / candidate / 残り48フレーム
 town / castle / interior / dungeon tileset  未制作
 character sprite                未着手
 map object / event sprite       未着手
@@ -147,7 +148,7 @@ autotile優先:
 water / shoreline  bitmask-4 16 pattern
 ```
 
-この最低構成・差分・水際16形状×4フレームは旧AIPaint r001に収録済みです。比較の生成版16種類に不足していた砂漠・沼静止画・縦橋中間部・結界は、生成補完r001の候補として追加しました。町入口の用途確定、水際・動き・道と橋の追加接続は残っています。素材自体の未制作と、生成版への移行未完を区別して [不足台帳](./asset-missing-list.md) を参照します。
+この最低構成・差分・水際16形状×4フレームは旧AIPaint r001に収録済みです。比較の生成版16種類に不足していた砂漠・沼静止画・縦橋中間部・結界は、生成補完r001の候補として追加しました。水際の静止16形状も生成候補r001に追加しました。町入口の用途確定、水際f1〜f3の48枚、沼の動き、道と橋の追加接続は残っています。素材自体の未制作と、生成版への移行未完を区別して [不足台帳](./asset-missing-list.md) を参照します。
 
 ### 2.2 Town tileset
 
@@ -407,7 +408,7 @@ Track Cではanimationとexplicit bitmask-4 autotileが実装済みなので、�
 優先autotile:
 
 ```text
-water shoreline       16 pattern（旧AIPaint版あり、生成版を追加制作）
+water shoreline       16 pattern（旧版あり。生成版も静止f0の16形状あり、残り48フレーム）
 castle wall           16 pattern
 dungeon wall          16 pattern
 interior wall         16 pattern
@@ -537,7 +538,7 @@ portrait / dialogue face
 
 ```text
 1. 生成版overworldの不足地形4種はr001 candidate制作済み。用途・道と橋の接続を補完
-2. 生成版overworldの水際16形状と水面・沼アニメーション
+2. 生成版水際の静止16形状は制作済み。水面f1〜f3の48枚と沼追加2枚を制作
 3. town minimal tileset
 4. interior minimal tileset
 5. castle minimal tileset
@@ -551,7 +552,7 @@ portrait / dialogue face
 13. polish asset
 ```
 
-生成版の砂漠・沼静止画・縦橋中間部・結界は、[生成フィールド補完r001](./overworld-generated-r001.md)として制作し、素材管理へ32px/16pxの独立2コレクションを登録しました。全種の反復辺、橋の上下と水面辺、パレット、Manifest、実ブラウザでの表示・編集画面への受渡しを確認済みです。全8枚はcandidateで、既存マップへ自動採用していません。次に実際に作る対象は、水際64枠、道路の残り12形状、橋端部、沼の追加2フレームなどの生成版フィールド不足素材です。旧86枚を制作済みとして扱い、新方式の不足と完全な未制作を [asset-missing-list.md](./asset-missing-list.md) に分けて記録します。町・室内・城・ダンジョンの最低構成へ順に進みます。
+生成版の砂漠・沼静止画・縦橋中間部・結界は、[生成フィールド補完r001](./overworld-generated-r001.md)として制作し、素材管理へ32px/16pxの独立2コレクションを登録しました。全種の反復辺、橋の上下と水面辺、パレット、Manifest、実ブラウザでの表示・編集画面への受渡しを確認済みです。全8枚はcandidateで、既存マップへ自動採用していません。[生成水際r001](./overworld-shoreline-generated-r001.md)で静止16形状と各寸法の4近傍autotileを追加し、原画2系統からの変換・接続・実ブラウザ検証を保存しました。表示補助の草地は既存素材の再利用です。次に実際に作る対象は、水際の残り48フレーム、道路の残り12形状、橋端部、沼の追加2フレームです。旧86枚を制作済みとして扱い、新方式の不足と完全な未制作を [asset-missing-list.md](./asset-missing-list.md) に分けて記録します。町・室内・城・ダンジョンの最低構成へ順に進みます。
 
 ---
 

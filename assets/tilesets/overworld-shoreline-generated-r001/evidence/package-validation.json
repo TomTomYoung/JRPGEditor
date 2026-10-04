@@ -1,0 +1,493 @@
+{
+  "base_commit": "4ef931b59de3365dc691bacd98d3986fdf9bd437",
+  "scope": "Locally present base files and new candidate package; remote tree retains all other master files.",
+  "existing_files_checked": 499,
+  "comparison_files_preserved": 343,
+  "previous_four_tile_batch_files_preserved": 60,
+  "unexpected_base_changes": [],
+  "existing_map_changed": false,
+  "png_files_decoded": 70,
+  "reused_grass_matches_comparison_both_sizes": true,
+  "source_sha_and_rgba_reproduction": "passed",
+  "manifest_and_actual_autotile_brush": "passed",
+  "browser": "passed, 34 source PNG HTTP reads, 8 representative downloads, 32 mask selections, 2 editor transfers",
+  "non_monster_local_node_tests": 111,
+  "static_html_js": "passed",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3038,
+      "sha256": "be3e27890c6fc7ead6d83a461ec05683860437e1e73b0d0a6c8dcae3d3518bc3"
+    },
+    {
+      "path": "catalog-entries.json",
+      "bytes": 861,
+      "sha256": "5dd489d6f6b54d5ab6dcba3a99de2779d62908f3889153da9817a811607c8eb5"
+    },
+    {
+      "path": "evidence/browser-validation.json",
+      "bytes": 18903,
+      "sha256": "d44dbc162c194c5ec3f71dd06026b67dd297dd90d0cd0eabda12b27990dc92da"
+    },
+    {
+      "path": "evidence/contact-sheet.png",
+      "bytes": 35225,
+      "sha256": "2217f3b5a0ffa11d76468328710df482dcdc681bc95f14e4d3965264da9c0b9b"
+    },
+    {
+      "path": "evidence/editor-16.png",
+      "bytes": 157973,
+      "sha256": "37eaebedbac590441801d0fc9a1eff524066c5bd23e55a33fcd1c1f2723deaa8"
+    },
+    {
+      "path": "evidence/editor-32.png",
+      "bytes": 167349,
+      "sha256": "f4fefef73d846d9c61bd10c07ca50186f77c1e62d6f95ce9de69568f77c746a9"
+    },
+    {
+      "path": "evidence/four-neighbor-inner-corner-limit.png",
+      "bytes": 1780,
+      "sha256": "5412defdbebbde5f9d2cbc1afc745d0e3145e0932f2a7373ea48efc8b4d31dfd"
+    },
+    {
+      "path": "evidence/inventory.json",
+      "bytes": 594,
+      "sha256": "cf5ffe660f12069175d1bab4045bbe150b17f3da990ce2715ad5ec15f7ab2b35"
+    },
+    {
+      "path": "evidence/library-16-mobile.png",
+      "bytes": 308254,
+      "sha256": "3b3ac0ae62a48ec24fe58b32825307853b7e9e6e613e096e105e9705904c5228"
+    },
+    {
+      "path": "evidence/library-16.png",
+      "bytes": 323000,
+      "sha256": "8f53a9f6af107239e44361ed69de026dc47730f41f1f45dde526c0755b05097a"
+    },
+    {
+      "path": "evidence/library-32.png",
+      "bytes": 338464,
+      "sha256": "4d178f02c27b78444746793ae1b591591e9230a3f62886bad9d43ce256f813e3"
+    },
+    {
+      "path": "evidence/manifest-validation.json",
+      "bytes": 768,
+      "sha256": "ce2a9246b62b18ff68c454e008042d5ab9b0d4aa7bf4c1bd1a9695ee9f02395a"
+    },
+    {
+      "path": "evidence/node-tests.log",
+      "bytes": 8802,
+      "sha256": "39ab7005c32d312e6913eb6f3340a5746a40c96972b3c569a5ca69feb1a6211a"
+    },
+    {
+      "path": "evidence/pixel-validation.json",
+      "bytes": 15858,
+      "sha256": "c9a2e8b15598032147af8ea4512aff5622f894fb591e4d617189e355a7cd5bce"
+    },
+    {
+      "path": "evidence/sample-map-16-preview.png",
+      "bytes": 12691,
+      "sha256": "199bc8669c32962259e445df2dbfbb353dedd7de8ac488ed118aa06c555c4fdf"
+    },
+    {
+      "path": "evidence/shore-strip-component-32x8.png",
+      "bytes": 294,
+      "sha256": "31ab7698b43ffbce1fbc9ea070b5ba931a89b6052d2f7efb207fc9d0be49ebd4"
+    },
+    {
+      "path": "evidence/shore-strip-pre-edge-32x8.png",
+      "bytes": 276,
+      "sha256": "b39cdc8270c634fa505f768c48e11036f399c37f93ab73ab1d566bba200c89e5"
+    },
+    {
+      "path": "evidence/water-component-32.png",
+      "bytes": 209,
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "evidence/water-pre-edge-32.png",
+      "bytes": 209,
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "generated-16/atlas.png",
+      "bytes": 1019,
+      "sha256": "b02b1a9d00e48ddee26670bc558d0fb80156509b8bb863439f0edff9937d5479"
+    },
+    {
+      "path": "generated-16/manifest.json",
+      "bytes": 20201,
+      "sha256": "3dca12fa3ddaea1627284ede5b10d4708abc3f126de2d8b704221106984d7faf"
+    },
+    {
+      "path": "generated-16/production.json",
+      "bytes": 1222,
+      "sha256": "fc93d127eb8d9c334c44fabb1928c8f2a9211c70feb13202a4039b241f57b186"
+    },
+    {
+      "path": "generated-16/sample-map.json",
+      "bytes": 22487,
+      "sha256": "d6fce0d107f3f67c9b066e0dc805bb0aab8a94ef4cb7307e82c068b8d54e0002"
+    },
+    {
+      "path": "generated-16/sample-map.png",
+      "bytes": 4794,
+      "sha256": "483275cf8cb5a910a959f556b9977ca40cddc9e054037b6e346ff9f815b1d886"
+    },
+    {
+      "path": "generated-16/source/grass_context.png",
+      "bytes": 86,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "generated-16/source/shore_00_f0.png",
+      "bytes": 345,
+      "sha256": "15e02c5c7e89661f043e5bc7aac94ca3aafcc492131d0c6313ccd848867b35c1"
+    },
+    {
+      "path": "generated-16/source/shore_01_f0.png",
+      "bytes": 343,
+      "sha256": "619a6ef7c41706cd50dbe21b9f22bb44b7f9e567d02d795e01dc190881b496b3"
+    },
+    {
+      "path": "generated-16/source/shore_02_f0.png",
+      "bytes": 321,
+      "sha256": "ddccc5859ac5d113ed410fdf1fffe4edbba41c3b37cf2e1ae820e1201d69ddb6"
+    },
+    {
+      "path": "generated-16/source/shore_03_f0.png",
+      "bytes": 299,
+      "sha256": "16ae7b600da1029c86af6c9a230c63409614d6297330d3e8c21ce4247829be3b"
+    },
+    {
+      "path": "generated-16/source/shore_04_f0.png",
+      "bytes": 318,
+      "sha256": "91ec3f2d5cac07c544035760403948328895c15171ffd332f4116c2c3e0127af"
+    },
+    {
+      "path": "generated-16/source/shore_05_f0.png",
+      "bytes": 298,
+      "sha256": "1eef9fe2522644deb9af62001643202bd9b496d0b750046397a41eb1c405e3ac"
+    },
+    {
+      "path": "generated-16/source/shore_06_f0.png",
+      "bytes": 288,
+      "sha256": "7ad084941ac081facc809682189562b041689a4f9465fa08bb80f972c34575f4"
+    },
+    {
+      "path": "generated-16/source/shore_07_f0.png",
+      "bytes": 241,
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "generated-16/source/shore_08_f0.png",
+      "bytes": 346,
+      "sha256": "6bf81c56f35dbf864029a7a335fb9941b723596ae82792c06ceb706709029629"
+    },
+    {
+      "path": "generated-16/source/shore_09_f0.png",
+      "bytes": 311,
+      "sha256": "24378cc789602b37539cfac62bef020fe18349cca08640c5e278b712781760ae"
+    },
+    {
+      "path": "generated-16/source/shore_10_f0.png",
+      "bytes": 301,
+      "sha256": "e2905fa1e1dc29725bde078e9d276edca5777420c74fda67f5934883788eaae2"
+    },
+    {
+      "path": "generated-16/source/shore_11_f0.png",
+      "bytes": 233,
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "generated-16/source/shore_12_f0.png",
+      "bytes": 302,
+      "sha256": "1573f6c60616b775a0a6ba9f2ebd4ea5fcc125e68eddf1c347632b90c9054f7e"
+    },
+    {
+      "path": "generated-16/source/shore_13_f0.png",
+      "bytes": 249,
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "generated-16/source/shore_14_f0.png",
+      "bytes": 261,
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "generated-16/source/water.png",
+      "bytes": 153,
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "generated-32/atlas.png",
+      "bytes": 2283,
+      "sha256": "8f12ec901a94a3092edec3b3940f5d8633c7646d184a9f96054a3b10ad1f702d"
+    },
+    {
+      "path": "generated-32/manifest.json",
+      "bytes": 16678,
+      "sha256": "c4c480531013d558c15518c5673cf6c0fa050638266a27ab752737b0f2f16e03"
+    },
+    {
+      "path": "generated-32/production.json",
+      "bytes": 1165,
+      "sha256": "590c8cd7a052aa97d2d6aa854a860c269e1f93c7165e133fca3a26c341becb14"
+    },
+    {
+      "path": "generated-32/sample-map.json",
+      "bytes": 22487,
+      "sha256": "d6fce0d107f3f67c9b066e0dc805bb0aab8a94ef4cb7307e82c068b8d54e0002"
+    },
+    {
+      "path": "generated-32/sample-map.png",
+      "bytes": 15947,
+      "sha256": "00a060093c9806633a315ba05c46b80ee0769e518f64a60b2b5dd53834c8db4e"
+    },
+    {
+      "path": "generated-32/source/grass_context.png",
+      "bytes": 135,
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "generated-32/source/shore_00_f0.png",
+      "bytes": 706,
+      "sha256": "a751aa7e4d2885b5a690ba4dbfb504fef7daba3a73f1e7b6cb9d30d295e6f862"
+    },
+    {
+      "path": "generated-32/source/shore_01_f0.png",
+      "bytes": 668,
+      "sha256": "83c560173cf2867f9bdab135da595bb8b035f249149b82eea3c3559c2bf82714"
+    },
+    {
+      "path": "generated-32/source/shore_02_f0.png",
+      "bytes": 600,
+      "sha256": "2711120a1ef15a691c3f88df6ec60857c465acb8530eb24c1e4ac69d7c5b1202"
+    },
+    {
+      "path": "generated-32/source/shore_03_f0.png",
+      "bytes": 537,
+      "sha256": "08b29b6bf229024982e23980795b35fb983c21ae9ccc93aec123bd19b2b3e8b0"
+    },
+    {
+      "path": "generated-32/source/shore_04_f0.png",
+      "bytes": 655,
+      "sha256": "0e308099120578001b77649518e72d41a6551d74c63e6a34ce17af716a313579"
+    },
+    {
+      "path": "generated-32/source/shore_05_f0.png",
+      "bytes": 563,
+      "sha256": "b0ee91f62efd0204599d5eea149919a584b4caa93a1668cdf7f8cb07f4d7cdfa"
+    },
+    {
+      "path": "generated-32/source/shore_06_f0.png",
+      "bytes": 538,
+      "sha256": "592ad1e4878bcf04119cc6098695af5e6985b3d6a8194511fe50371a4217d930"
+    },
+    {
+      "path": "generated-32/source/shore_07_f0.png",
+      "bytes": 417,
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "generated-32/source/shore_08_f0.png",
+      "bytes": 642,
+      "sha256": "171a84634f05929eef9fdbc290d3109ad3e814f9305dd57bd915107425ffdc92"
+    },
+    {
+      "path": "generated-32/source/shore_09_f0.png",
+      "bytes": 584,
+      "sha256": "ff18a52f97e87ece8738943edf3a9e9448eb17e0020c6e4d0479cce91f1d5e9d"
+    },
+    {
+      "path": "generated-32/source/shore_10_f0.png",
+      "bytes": 491,
+      "sha256": "7602897664455bf77cc4185155d4014bb67c101cc42ed62961ccc221521cd867"
+    },
+    {
+      "path": "generated-32/source/shore_11_f0.png",
+      "bytes": 396,
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "generated-32/source/shore_12_f0.png",
+      "bytes": 567,
+      "sha256": "eb7a8e9ea81e2bb46e6f9b09a71c5dc538929d8155b3d146a6f03eb29e08cb33"
+    },
+    {
+      "path": "generated-32/source/shore_13_f0.png",
+      "bytes": 433,
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "generated-32/source/shore_14_f0.png",
+      "bytes": 421,
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "generated-32/source/water.png",
+      "bytes": 209,
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "masks/shore_00_deep-water-32.png",
+      "bytes": 90,
+      "sha256": "270cd8f92ff15886f8ff1e82ed0f57f6d0d547c0e849671e12147b1f941698a0"
+    },
+    {
+      "path": "masks/shore_01_deep-water-32.png",
+      "bytes": 88,
+      "sha256": "7f8ff6066f732956042f38f11c0b47c6e99c543050cc8e253e580d4bab085b53"
+    },
+    {
+      "path": "masks/shore_02_deep-water-32.png",
+      "bytes": 90,
+      "sha256": "dd44f8dc33abf1e2a7cefa4487a01c2c18373d2f54f8de524eca5f53fbb2abdc"
+    },
+    {
+      "path": "masks/shore_03_deep-water-32.png",
+      "bytes": 85,
+      "sha256": "e234590c0d19d03cee0f064186cd190965cf66536aab41a433e33c35472f088a"
+    },
+    {
+      "path": "masks/shore_04_deep-water-32.png",
+      "bytes": 89,
+      "sha256": "c85d538c07dbe0ac44dddc4b9a85ed3c4277c2df4d4ca24d0866e7f41f0c22b2"
+    },
+    {
+      "path": "masks/shore_05_deep-water-32.png",
+      "bytes": 87,
+      "sha256": "f6fc90398595f392f1065ba77f35763221d9f5e0a524aadb859a801a1ffca3e9"
+    },
+    {
+      "path": "masks/shore_06_deep-water-32.png",
+      "bytes": 89,
+      "sha256": "84282b0d853f24ecbd16e18cfe160f5007b635f0fbbede2df1a92c7d71c30314"
+    },
+    {
+      "path": "masks/shore_07_deep-water-32.png",
+      "bytes": 84,
+      "sha256": "168b3819b8ee0d021c7e4969b76bcab9d815cb624c12261d6788bed85b9ce47e"
+    },
+    {
+      "path": "masks/shore_08_deep-water-32.png",
+      "bytes": 90,
+      "sha256": "8781cbc6c99de94798043944641061f33a7344c8bb7041e0e507d39c0b4a4a91"
+    },
+    {
+      "path": "masks/shore_09_deep-water-32.png",
+      "bytes": 87,
+      "sha256": "ca44b2c5f89507d329045718eefe1719e15b25e42ef15514bedd923dd9766c7e"
+    },
+    {
+      "path": "masks/shore_10_deep-water-32.png",
+      "bytes": 88,
+      "sha256": "fe1c9de775eca4072f72381347991272456f707d1d0d91d0e1cba1d504b254b4"
+    },
+    {
+      "path": "masks/shore_11_deep-water-32.png",
+      "bytes": 83,
+      "sha256": "5f63211e2d7bdd21804eebb567549eb704076df8677f3e30b0b69ebdc1efd4cb"
+    },
+    {
+      "path": "masks/shore_12_deep-water-32.png",
+      "bytes": 89,
+      "sha256": "77a6da72e20af5596de3f5ec252e7321ba7ffd49dc59d1380601ced084b08517"
+    },
+    {
+      "path": "masks/shore_13_deep-water-32.png",
+      "bytes": 86,
+      "sha256": "dc0deede4970afc49799a30410cdfd4e9b36480fed78240a4aaa93551fe90981"
+    },
+    {
+      "path": "masks/shore_14_deep-water-32.png",
+      "bytes": 87,
+      "sha256": "e3dd02afba0c30e2f40177b5fc083521f3e48b32f4b23aba939496543fde786c"
+    },
+    {
+      "path": "masks/shore_15_deep-water-32.png",
+      "bytes": 82,
+      "sha256": "e7bdc527afd649f51950b4524b0c15aecaf7f484448a6cdfcdc2ecd9bba0f5a7"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 276,
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "bytes": 14870,
+      "sha256": "3356ff9f67f6c28907edc5192692982d3d6bf09a0b934da0046d8b52ae27d295"
+    },
+    {
+      "path": "scripts/verify_browser.cjs",
+      "bytes": 6064,
+      "sha256": "ca5ed4dc9d11d9f9db2e59498b895d48e968a2acd7b814ae7a9daeb62796cee2"
+    },
+    {
+      "path": "scripts/verify_manifest.mjs",
+      "bytes": 2966,
+      "sha256": "34b93e2293f3efbb796fabe86d028181fccaf58b168f1a27fe4ec392f0f10bc6"
+    },
+    {
+      "path": "source/conversion.json",
+      "bytes": 1906,
+      "sha256": "8c128220559014f5a2ccf0f974dcad0e0be51c6f1049de2aa42b1d26f306e97a"
+    },
+    {
+      "path": "source/generated/north_shore.png",
+      "bytes": 1016561,
+      "sha256": "00490ca2a586ed20b5974aea559c0178e0cc4055bbea829c3e605ded3f24beb3"
+    },
+    {
+      "path": "source/generated/water-v2.png",
+      "bytes": 922075,
+      "sha256": "648759641351c3c83dc652d2a491ac2d0ce5a8d0ad84570ee3a7bb0ec3ceb494"
+    },
+    {
+      "path": "source/generated/water.png",
+      "bytes": 919101,
+      "sha256": "1fca724063c396fbb8538b476608f2baf1cfce6b65481a1897d451bc8a3b6608"
+    },
+    {
+      "path": "source/generation.json",
+      "bytes": 856,
+      "sha256": "27302288070cf068964f5f432c7c3e67045dfee3c135c763d895461edbc99454"
+    },
+    {
+      "path": "source/prompts/north_shore.en.txt",
+      "bytes": 1539,
+      "sha256": "0803a90b5d0b45c799017df0a8ee071d9fe3cc84fc2879f2bf4ff42ed33673d8"
+    },
+    {
+      "path": "source/prompts/north_shore.ja.txt",
+      "bytes": 1427,
+      "sha256": "dae1bc0baf1b1269259d7af0a7f25a4f63d9e0a417abbef4ab9201430162b255"
+    },
+    {
+      "path": "source/prompts/water-v2.en.txt",
+      "bytes": 782,
+      "sha256": "cada415fd71059df064a20e8d321f60aa83ff9f20479a43f4d56216f9ba1673c"
+    },
+    {
+      "path": "source/prompts/water-v2.ja.txt",
+      "bytes": 814,
+      "sha256": "ebbefc8a94475010b5ddc7500f5440e27ce6adc2a6c32927b3b284683bf8360c"
+    },
+    {
+      "path": "source/prompts/water.en.txt",
+      "bytes": 1280,
+      "sha256": "47f5a15cb890c771783547b09e167c70e66c116a2c71315ffaf93347c1b00c50"
+    },
+    {
+      "path": "source/prompts/water.ja.txt",
+      "bytes": 1244,
+      "sha256": "74246c7fc5273559653b38b045e053e28ff44c76c9ad108923d8ae36b611c815"
+    },
+    {
+      "path": "source/reference/grass_a-32.png",
+      "bytes": 135,
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "date": "2026-10-04",
+  "browser": "133.0.6943.0",
+  "results": [
+    {
+      "collection": "overworld-shoreline-generated-r001-32",
+      "tiles": 17,
+      "new_water_shapes": 16,
+      "sample_dimensions": [
+        768,
+        480
+      ],
+      "autotile_masks": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 0,
+          "filename": "overworld-shoreline-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 5,
+          "filename": "overworld-shoreline-generated-r001-32-5.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 10,
+          "filename": "overworld-shoreline-generated-r001-32-10.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 15,
+          "filename": "overworld-shoreline-generated-r001-32-15.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "shore_00_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "original_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17
+    },
+    {
+      "collection": "overworld-shoreline-generated-r001-16",
+      "tiles": 17,
+      "new_water_shapes": 16,
+      "sample_dimensions": [
+        384,
+        240
+      ],
+      "autotile_masks": 16,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 0,
+          "filename": "overworld-shoreline-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 5,
+          "filename": "overworld-shoreline-generated-r001-16-5.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 10,
+          "filename": "overworld-shoreline-generated-r001-16-10.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 15,
+          "filename": "overworld-shoreline-generated-r001-16-15.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "shore_00_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_00_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_01_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_02_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_03_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_04_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_05_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_06_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_07_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_08_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_09_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_10_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_11_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_12_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_13_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "shore_14_f0",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "water_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "water",
+          "field": "shore_original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_context",
+          "field": "original_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17
+    }
+  ],
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "17 source images per collection via HTTP; representative PNG downloads 0/5/10/15; all16 mask selections; editor transfer; no gameplay apply"
+}

@@ -212,17 +212,20 @@ doc/asset-production-plan.md
 直近の完了:
 
 ```text
-overworld-generated-r001: desert / swamp / bridge_vertical / barrier
+overworld-generated-r001: desert / swamp / bridge_vertical / barrier（PR #43 merged）
 32px原稿4枚 + 16px派生4枚、独立2コレクション、candidate
-原画4枚・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
+overworld-shoreline-generated-r001: 水際15形状 + 全面水1形状の静止f0
+32px/16pxの2コレクション、4近傍autotile各1定義、animations 0件
+各コレクションの表示17枚 = 新規水系16枚 + 既存草地の表示補助1枚
+各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
-詳細は [生成フィールド補完r001](./overworld-generated-r001.md) です。素材管理から両寸法の4チップを開き、PNG取得と編集画面への受渡しを確認しました。縦橋は中間部です。橋端部・沼アニメーション・正式採用・既存マップへの適用は未実施です。
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) と [生成水際r001](./overworld-shoreline-generated-r001.md) です。水際は中央の通水接続と、同じ角文脈での全辺接続を検査済みです。斜め内角の制約は記録に残しています。素材管理から両寸法の4チップを開き、PNG取得と編集画面への受渡しを確認しました。縦橋は中間部です。橋端部・沼アニメーション・正式採用・既存マップへの適用は未実施です。
 
 次に作るべき素材:
 
 ```text
-生成版overworldの水際64枠、道路の残り12形状、橋端部、沼追加2フレーム
+生成版水際の残り48フレーム（f1〜f3）、道路の残り12形状、橋端部、沼追加2フレーム
 ```
 
 旧AIPaint r001に収録済みの最低構成:
@@ -245,7 +248,7 @@ barrier
 次:
 
 ```text
-生成版の水際16形状と水面・沼アニメーション（旧AIPaint版はあり）
+生成版の水際静止16形状はあり。残り48フレームと沼追加2フレーム
 生成版の道・橋・地形境界の追加接続
 town tileset
 interior tileset
@@ -260,7 +263,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、旧overworldとmonstersを含めて合計8コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` も追加し、旧overworldとmonstersを含めて合計10コレクションです。
 
 推奨asset構成:
 
@@ -365,7 +368,8 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 
 ```text
 doc/asset-missing-list.md
-→ 生成補完r001の4種は制作済みcandidate。水際・残りの道・橋端部・沼フレームを次バッチへ
+→ 生成補完4種と水際静止16形状は制作済みcandidate
+→ 水際の残り48フレーム・残りの道・橋端部・沼フレームを次バッチへ
 → 町・室内・城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
