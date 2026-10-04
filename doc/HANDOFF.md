@@ -223,19 +223,22 @@ overworld-shoreline-animation-generated-r001: f1〜f3の48枠を追加し、16�
 overworld-road-generated-r001: 不足12形状 + 比較版4形状の接続調整版 = 道路16形状（PR #46 merged）
 32px/16pxの独立2コレクション、各17枚 = 道路16枚 + 既存草地1枚
 各4近傍autotile 1定義、candidate、比較版4形状は元のまま保持
-overworld-bridge-generated-r001: 橋端部N/E/S/Wの4方向、直線岸と道への静止f0接続
+overworld-bridge-generated-r001: 橋端部N/E/S/Wの4方向、直線岸と道への静止f0接続（PR #47 merged）
 32px/16pxの独立2コレクション、各14枚 = 新規端部4 + 横橋接続調整1 + 既存補助9
 原画2枚から反転派生、川幅3/5/7マス、animations/autotiles 0、candidate
-素材管理は合計16コレクション
+overworld-swamp-animation-generated-r001: 沼f1/f2を追加、f0を含む3フレーム
+32px/16pxの独立2コレクション、各3枚 = f0再利用1 + 追加2、candidate
+各300msの900msループ、animations 1・autotiles 0、土・草・外周固定
+素材管理は合計18コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
-詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)、[生成道路r001](./overworld-road-generated-r001.md)、[生成橋端部r001](./overworld-bridge-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。道路はセット内の全接続辺と画像上の出口方向を検査し、全16形状を含む配置見本と素材管理での表示を確認しました。比較版道路4枚との混在接続は保証しません。生成補完4チップも両寸法でPNG取得と編集画面への受渡しを確認済みです。橋端部4方向は直線岸・静止f0で制作済みです。道路の対応出口と既存縦橋、接続調整した横橋の両寸法の辺を検査し、川幅3/5/7マスの配置を確認しました。比較版横橋は保持し、連続配置には今回の調整版を使います。沼アニメーション、角の岸、1マス橋、橋下の水アニメーション、正式採用・既存マップへの適用は未実施です。
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)、[生成道路r001](./overworld-road-generated-r001.md)、[生成橋端部r001](./overworld-bridge-generated-r001.md)、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。道路はセット内の全接続辺と画像上の出口方向を検査し、全16形状を含む配置見本と素材管理での表示を確認しました。比較版道路4枚との混在接続は保証しません。生成補完4チップも両寸法でPNG取得と編集画面への受渡しを確認済みです。橋端部4方向は直線岸・静止f0で制作済みです。道路の対応出口と既存縦橋、接続調整した横橋の両寸法の辺を検査し、川幅3/5/7マスの配置を確認しました。比較版横橋は保持し、連続配置には今回の調整版を使います。沼はf0を保持して追加2フレームを制作し、3コマ再生を素材管理・編集画面で確認しました。16pxで各遷移4〜6画素が変化し、全位相の反復辺は一致します。異種地形境界、角の岸、1マス橋、橋下の水アニメーション、正式採用・既存マップへの適用は未実施です。
 
 次に作るべき素材:
 
 ```text
-沼追加2フレーム
+草原と土の境界（最初の地形接続バッチ）
 ```
 
 旧AIPaint r001に収録済みの最低構成:
@@ -258,7 +261,7 @@ barrier
 次:
 
 ```text
-生成版水際16形状×4フレームはcandidateで制作済み。沼追加2フレームは未制作
+生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土・砂漠・沼の境界を順に制作
 生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
 town tileset
 interior tileset
@@ -273,7 +276,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。旧overworldとmonstersを含めて合計16コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計18コレクションです。
 
 推奨asset構成:
 
@@ -379,7 +382,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 ```text
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
-→ 沼追加2フレームを次バッチへ。橋端部4方向と直線岸・道の接続はcandidate制作済み
+→ 草原と土の境界を次バッチへ。沼3フレーム・橋端部4方向と直線岸・道の接続はcandidate制作済み
 → 町・室内・城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```

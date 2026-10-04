@@ -1,0 +1,29 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-swamp-animation-generated-r001",
+  "collection_id": "overworld-swamp-animation-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 3,
+  "new_frames": 2,
+  "reused_static_frames": 1,
+  "tile_size": 16,
+  "derived": true,
+  "master_collection_id": "overworld-swamp-animation-generated-r001-32",
+  "method": "image-generation-to-pixels-and-fixed-soil-water-mask",
+  "dither": false,
+  "manual_aipaint_used": false,
+  "pipeline": [
+    "two built-in edits of archived f0",
+    "full-image BOX32 and shared16 palette",
+    "recorded water-only mask; archived f0 elsewhere",
+    "complete32 BOX16 and same palette"
+  ],
+  "limitations": [
+    "固定16色の暗い沼。波紋の変化は小さく、色調と地形の判別は既存f0を引き継ぎます。",
+    "生成原画の変化すべては採用せず、記録した水面マスク内の水色だけを使用します。",
+    "同じ模様・位相が反復します。ランダム位相・沼と草地の境界は後続。",
+    "candidate。既存マップへ自動採用しません。"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-04",
+  "browser": "133.0.6943.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-swamp-animation-generated-r001-32",
+      "tiles": 3,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "overworld-swamp-animation-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "overworld-swamp-animation-generated-r001-32-1.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "overworld-swamp-animation-generated-r001-32-2.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_png_http_reads": 3,
+      "unique_provenance_and_source_urls": 10,
+      "manual_frame_pixel_checks": 3,
+      "repeat_pixel_checks": 3,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2
+        ],
+        "samples": 36,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 3,
+      "editor_animations": 1,
+      "editor_distinct_played_frames": 3
+    },
+    {
+      "collection": "overworld-swamp-animation-generated-r001-16",
+      "tiles": 3,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "overworld-swamp-animation-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "overworld-swamp-animation-generated-r001-16-1.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "overworld-swamp-animation-generated-r001-16-2.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_png_http_reads": 3,
+      "unique_provenance_and_source_urls": 10,
+      "manual_frame_pixel_checks": 3,
+      "repeat_pixel_checks": 3,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2
+        ],
+        "samples": 37,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 3,
+      "editor_animations": 1,
+      "editor_distinct_played_frames": 3
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0,
+    "overflow_elements": [
+      {
+        "id": "sampleCanvas",
+        "right": 401
+      }
+    ]
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "Real HTTP app: all3 source PNGs downloaded per size; all3 manual frames and repeat pixels; timed playback and sample pixels; editor playback; no gameplay apply. Mobile layout width recorded, not asserted to have no overflow."
+}

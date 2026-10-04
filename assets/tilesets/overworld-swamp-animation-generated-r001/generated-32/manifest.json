@@ -1,0 +1,131 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-swamp-animation-generated-r001-32",
+  "name": "沼3フレーム / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 96,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "swamp",
+      "note": "沼 / f0 / 既存静止画",
+      "tags": [
+        "candidate",
+        "generated",
+        "swamp-animation"
+      ],
+      "group": "swamp",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/reference/swamp-f0-original.png",
+        "conversion_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/prompts.md",
+        "editable_mask_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/masks/swamp-editable-32.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-generated-r001/generated-32/source/swamp.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "swamp_frame_01",
+      "note": "沼 / f1 / 追加位相",
+      "tags": [
+        "candidate",
+        "generated",
+        "swamp-animation"
+      ],
+      "group": "swamp",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp_frame_01.png",
+        "derived": false,
+        "frame": 1,
+        "original_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/generated/swamp-f1.png",
+        "conversion_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/prompts.md",
+        "editable_mask_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/masks/swamp-editable-32.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "swamp_frame_02",
+      "note": "沼 / f2 / 追加位相",
+      "tags": [
+        "candidate",
+        "generated",
+        "swamp-animation"
+      ],
+      "group": "swamp",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp_frame_02.png",
+        "derived": false,
+        "frame": 2,
+        "original_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/generated/swamp-f2.png",
+        "conversion_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/source/prompts.md",
+        "editable_mask_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/masks/swamp-editable-32.png"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "generated-swamp",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "swamp",
+      "name": "沼アニメーション"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-and-fixed-soil-water-mask",
+    "status": "candidate",
+    "user_approved": false,
+    "static_f0_pixel_preserved": true
+  }
+}

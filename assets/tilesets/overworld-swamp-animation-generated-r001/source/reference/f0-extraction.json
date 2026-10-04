@@ -1,0 +1,85 @@
+{
+  "format": "dq1editor-generated-extraction",
+  "version": 1,
+  "images": {
+    "barrier": {
+      "path": "generated/barrier.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "fe8d4a643ac3a24965d4648a06691a8849f0a9fa7a8cf7d1df6068b43210d0bd"
+    },
+    "bridge_vertical": {
+      "path": "generated/bridge_vertical.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "0fc1b9cbd883858938fe0765074cd954305bf37fffd38f94220232cc90bdd52c"
+    },
+    "desert": {
+      "path": "generated/desert.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "4d9b4189fd9b4251efe58e430b59149a6464893531747e1bd4c0dbc91746240d"
+    },
+    "swamp": {
+      "path": "generated/swamp.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "fd222e312e3364bec888fb73fae2c70c9bfed5270562ebc09902630c97a2041e"
+    }
+  },
+  "resize": {
+    "master": 32,
+    "derived": 16,
+    "filter": "Pillow Image.Resampling.BOX",
+    "derived_input": "edge-adjusted quantized 32px"
+  },
+  "quantization": {
+    "palette": "../palette.json",
+    "distance": "sum of squared RGB differences",
+    "tie_break": "first listed palette color",
+    "dither": false
+  },
+  "edge_adjustment": {
+    "method": "opposite-pair-2px-v1",
+    "band_px_at_32": 2,
+    "order": [
+      "left/right paired columns, offsets 0 then 1",
+      "top/bottom paired rows, offsets 0 then 1",
+      "bridge left/right outer two columns set to #39738B"
+    ],
+    "pair_average": "floor((a+b)/2), requantize in the same palette",
+    "scope": "boundary bands only; generated interior unchanged"
+  }
+}

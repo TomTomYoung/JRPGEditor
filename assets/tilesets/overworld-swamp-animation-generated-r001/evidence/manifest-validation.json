@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-swamp-animation-generated-r001-32",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 3,
+      "new_frames": 2,
+      "reused_f0": 1,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "timing": {
+        "animation": "generated-swamp",
+        "boundary_times_ms": [
+          0,
+          299,
+          300,
+          599,
+          600,
+          899,
+          900,
+          1199,
+          1200,
+          1800,
+          1000000
+        ],
+        "passed": true
+      },
+      "sample_cells": 63,
+      "autotiles": 0,
+      "candidate": true
+    },
+    {
+      "collection": "overworld-swamp-animation-generated-r001-16",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 3,
+      "new_frames": 2,
+      "reused_f0": 1,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "timing": {
+        "animation": "generated-swamp",
+        "boundary_times_ms": [
+          0,
+          299,
+          300,
+          599,
+          600,
+          899,
+          900,
+          1199,
+          1200,
+          1800,
+          1000000
+        ],
+        "passed": true
+      },
+      "sample_cells": 63,
+      "autotiles": 0,
+      "candidate": true
+    }
+  ]
+}
