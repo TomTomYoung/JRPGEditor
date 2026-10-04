@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-04",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "At native and integer zoom, 16px isolated, end, corner, tee and cross shapes remain distinguishable.",
+    "All16 shapes appear in the24x16 road-network preview.",
+    "Generated surface colors match the shared palette; grass support is pixel-identical to the comparison version.",
+    "Some small pebbles disappear after reduction; rotations share the same ground marks.",
+    "Correct reciprocal exits join; arbitrary mismatched exits are not a valid road arrangement."
+  ],
+  "limitations": [
+    "The original comparison4 are kept as history; mixed adjacency with those originals is not guaranteed.",
+    "Bridge ends and road-to-bridge transitions are still missing."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "comparison-adjustments.png",
+    "sample-map-16-preview.png",
+    "library-16.png"
+  ]
+}

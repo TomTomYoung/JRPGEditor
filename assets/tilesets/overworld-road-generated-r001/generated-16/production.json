@@ -1,0 +1,33 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-road-generated-r001",
+  "collection_id": "overworld-road-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 17,
+  "road_shapes": 16,
+  "new_topology_shapes": 12,
+  "connection_adjusted_existing_shapes": 4,
+  "reused_context_tiles": 1,
+  "tile_size": 16,
+  "derived": true,
+  "master_collection_id": "overworld-road-generated-r001-32",
+  "method": "image-generation-to-pixels-recorded-port-normalization-and-rotation",
+  "dither": false,
+  "manual_aipaint_used": false,
+  "pipeline": [
+    "three generated canonical bases",
+    "full-image BOX32 and nearest shared16 palette",
+    "four archived comparison bases",
+    "recorded eight-row port warp and two-row common edge",
+    "recorded clockwise rotations",
+    "BOX16 from adjusted32 and same palette"
+  ],
+  "limitations": [
+    "比較版4形状との混在接続は保証しません。道路の接続はこの16形状セット内で確認しています。",
+    "回転形状は同じ地表模様を共有します。",
+    "橋端部・町の敷地・異種地形境界は後続です。",
+    "candidate。既存マップへ自動適用しません。"
+  ]
+}

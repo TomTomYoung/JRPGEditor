@@ -1,0 +1,565 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-road-generated-r001-32",
+  "name": "生成道路16形状 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 160,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "path_isolated",
+      "note": "道 00 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_isolated.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 0,
+        "clockwise_degrees": 0,
+        "source_image": "path_isolated.png",
+        "mask": 0,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_isolated.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "path_end_n",
+      "note": "道 01 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_end_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 1,
+        "clockwise_degrees": 0,
+        "source_image": "path_end_n.png",
+        "mask": 1,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_end_n.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "path_end_e",
+      "note": "道 02 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_end_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 1,
+        "clockwise_degrees": 90,
+        "source_image": "path_end_n.png",
+        "mask": 2,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_end_n.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "path_corner_ne",
+      "note": "道 03 / 接続調整版",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_corner_ne.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 3,
+        "clockwise_degrees": 0,
+        "source_image": "path_corner_ne.png",
+        "mask": 3,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_corner_ne.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "path_end_s",
+      "note": "道 04 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_end_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 1,
+        "clockwise_degrees": 180,
+        "source_image": "path_end_n.png",
+        "mask": 4,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_end_n.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "path_vertical",
+      "note": "道 05 / 接続調整版",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_vertical.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 5,
+        "clockwise_degrees": 0,
+        "source_image": "path_vertical.png",
+        "mask": 5,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_vertical.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "path_corner_se",
+      "note": "道 06 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_corner_se.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 3,
+        "clockwise_degrees": 90,
+        "source_image": "path_corner_ne.png",
+        "mask": 6,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_corner_ne.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "path_t_nes",
+      "note": "道 07 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_t_nes.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 7,
+        "clockwise_degrees": 0,
+        "source_image": "path_t_nes.png",
+        "mask": 7,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_t_nes.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 8,
+      "name": "path_end_w",
+      "note": "道 08 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_end_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 1,
+        "clockwise_degrees": 270,
+        "source_image": "path_end_n.png",
+        "mask": 8,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_end_n.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 9,
+      "name": "path_corner_nw",
+      "note": "道 09 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_corner_nw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 3,
+        "clockwise_degrees": 270,
+        "source_image": "path_corner_ne.png",
+        "mask": 9,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_corner_ne.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "path_horizontal",
+      "note": "道 10 / 接続調整版",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_horizontal.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 10,
+        "clockwise_degrees": 0,
+        "source_image": "path_horizontal.png",
+        "mask": 10,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_horizontal.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "path_t_new",
+      "note": "道 11 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_t_new.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 7,
+        "clockwise_degrees": 270,
+        "source_image": "path_t_nes.png",
+        "mask": 11,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_t_nes.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "path_corner_sw",
+      "note": "道 12 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_corner_sw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 3,
+        "clockwise_degrees": 180,
+        "source_image": "path_corner_ne.png",
+        "mask": 12,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_corner_ne.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "path_t_nsw",
+      "note": "道 13 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_t_nsw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 7,
+        "clockwise_degrees": 180,
+        "source_image": "path_t_nes.png",
+        "mask": 13,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_t_nes.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "path_t_esw",
+      "note": "道 14 / 新規形状",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_t_esw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 7,
+        "clockwise_degrees": 90,
+        "source_image": "path_t_nes.png",
+        "mask": 14,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/generated/path_t_nes.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "path_cross",
+      "note": "道 15 / 接続調整版",
+      "tags": [
+        "candidate",
+        "generated",
+        "road"
+      ],
+      "group": "road",
+      "source": {
+        "kind": "generated",
+        "path": "source/path_cross.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "base_mask": 15,
+        "clockwise_degrees": 0,
+        "source_image": "path_cross.png",
+        "mask": 15,
+        "original_repository_path": "assets/tilesets/overworld-road-generated-r001/source/reference/path_cross.png",
+        "comparison_original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png",
+        "new_topology_slot": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "grass_context",
+      "note": "草地 / 既存表示補助",
+      "tags": [
+        "candidate",
+        "generated",
+        "reused-context"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_context.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/overworld-road-generated-r001/source/conversion.json",
+        "reused_support_only": true,
+        "original_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [
+    {
+      "id": "generated-road",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "road",
+      "name": "土道"
+    },
+    {
+      "id": "context",
+      "name": "配置用の既存草地"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-recorded-port-normalization-and-rotation",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

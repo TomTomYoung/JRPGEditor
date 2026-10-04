@@ -1,0 +1,5 @@
+Use case: stylized-concept
+Asset type: one square top-down overworld dirt-path tile source for a 32px master and a 16px derivative.
+Input image: visual reference only. Match the grass and dirt paths in the third row of the reference atlas.
+Draw a single centered tile filling the square. Use restrained, semi-real game terrain with flat two-to-three-layer color shapes, muted moss-green grass near #568447 and warm ochre dirt near #C6A16A, with sparse small marks near #947B53. Keep the ground level, the road width near one third of the tile width, and balanced even illumination suitable for rotating the tile. Grass extends to every edge except the explicitly connected road exits. The composition contains only the ground and the requested path shape.
+Path shape: a three-way junction with road exits at the exact centers of the top, right, and bottom edges. A straight vertical path connects top to bottom through the center, and a horizontal branch connects the center to the right edge. All three arms have the same one-third-tile width and meet as one continuous dirt area. The left edge remains continuous grass.

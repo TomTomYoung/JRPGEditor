@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-road-generated-r001-32",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 17,
+      "road_shapes": 16,
+      "new_topology": 12,
+      "connection_adjusted_existing": 4,
+      "autotile_masks_exercised": 16,
+      "sample_cells": 384,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    },
+    {
+      "collection": "overworld-road-generated-r001-16",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 17,
+      "road_shapes": 16,
+      "new_topology": 12,
+      "connection_adjusted_existing": 4,
+      "autotile_masks_exercised": 16,
+      "sample_cells": 384,
+      "brush_sample_insertion_orders": [
+        "forward",
+        "reverse"
+      ],
+      "candidate": true
+    }
+  ]
+}
