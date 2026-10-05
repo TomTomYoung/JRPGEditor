@@ -2,7 +2,7 @@
 
 作成日: 2026-09-09。対象ベース: `1c26fe02cfd4f1bf96704bb8249236bc90ea6681`。
 
-更新日: 2026-10-05 (JST)。PR #49マージ後のmaster `d28c50c2b4648184f9e83139501916bc7041a0d0` を確認しました。
+更新日: 2026-10-05 (JST)。PR #50マージ後のmaster `cde31d9523f29c125cfc00814f5f84b001f60d0e` を確認しました。
 
 ## 入口と役割
 
@@ -18,7 +18,7 @@ python -m http.server 8000
 
 ## 現在のコレクション
 
-`assets/catalog.json` の登録は20コレクションです。旧overworldとmonstersの2つ、比較4つ、生成補完の7バッチ×32px/16pxの14個で構成します。コレクション間で同じ素材を再利用しているため、登録枚数の単純合計を新作の種類数にはしません。
+`assets/catalog.json` の登録は22コレクションです。旧overworldとmonstersの2つ、比較4つ、生成補完の8バッチ×32px/16pxの16個で構成します。コレクション間で同じ素材を再利用しているため、登録枚数の単純合計を新作の種類数にはしません。
 
 フィールドは既存の86チップを読み込みます。代表チップは36件、全フレームは86件、アニメーション定義は17件です。基本地形・差分・水際の代表形状が代表表示に含まれます。数値をHTMLに固定しているのではなく、実際のmanifestから集計します。
 
@@ -47,9 +47,11 @@ overworld-swamp-animation-generated-r001
   3枚: 沼f0再利用 + f1/f2、animations 1
 overworld-grass-dirt-generated-r001
   17枚: 草／土境界14形状 + 全面土接続調整1 + 既存草地2
+overworld-grass-desert-generated-r001
+  17枚: 草／砂漠境界14形状 + 全面砂漠接続調整1 + 既存草地2
 ```
 
-記載のないanimations・autotilesは0件です。全バッチをcandidateとして保持し、既存マップへ自動適用していません。静止水際とアニメーション版は独立して比較できます。橋は直線岸・静止f0用、草／土境界は四隅指定の手動配置用です。現行のN/E/S/W自動接続と四隅指定は別方式です。
+記載のないanimations・autotilesは0件です。全バッチをcandidateとして保持し、既存マップへ自動適用していません。静止水際とアニメーション版は独立して比較できます。橋は直線岸・静止f0用、草／土・草／砂漠境界は四隅指定の手動配置用です。現行のN/E/S/W自動接続と四隅指定は別方式です。
 
 各バッチの制作・検証記録には [docの制作済み一覧](./README.md#次のcontent-production) から移動できます。原画・英日プロンプト・変換条件・個別PNG・Manifest/Atlas・配置見本を追跡できます。
 
@@ -123,7 +125,9 @@ python test/asset-library-browser.py
 
 初回作成時はGitHub保存と実HTTP試験が未完でした。その後PR40・PR41が反映され、2026-09-13の [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/34741235129) でプロジェクトのサブパスを使うHTTP Chromium結合試験が成功しています。これは全エディターの全操作のE2E完了を意味しません。
 
-直近のPR #49では、head `6680152af7aebbff5b8cc7d230c9b695697c2485` の [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。草／土バッチ固有の確認では、全34枚の選択・反復Canvasと配置CanvasのPNG画素一致、基準形状と全面土のPNG取得、チップ編集への各17枚の受け渡しを検証しました。詳細は [草／土境界の検証記録](./overworld-grass-dirt-generated-r001.md) にあります。
+前回の素材バッチPR #49では、head `6680152af7aebbff5b8cc7d230c9b695697c2485` の [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。草／土バッチ固有の確認では、全34枚の選択・反復Canvasと配置CanvasのPNG画素一致、基準形状と全面土のPNG取得、チップ編集への各17枚の受け渡しを検証しました。詳細は [草／土境界の検証記録](./overworld-grass-dirt-generated-r001.md) にあります。
+
+今回の草／砂漠バッチでは、全34枚の選択・反復Canvasと配置Canvasの画素一致、代表10PNGの取得、チップ編集への各17枚の受け渡しを実HTTP・Chromiumで確認しました。390px幅の横はみ出しは0pxです。詳細は [草／砂漠境界の制作・検証記録](./overworld-grass-desert-generated-r001.md) を参照してください。
 
 ## 次の担当者への引き継ぎ
 
