@@ -22,7 +22,7 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-05に [PR #50](https://github.com/TomTomYoung/DQ1Editor/pull/50) のmaster反映を確認しました。確認基準は `cde31d9523f29c125cfc00814f5f84b001f60d0e` です。今回の草／砂漠境界まで制作済みcandidateとして保存し、素材管理は22コレクションです。次の制作対象は草原と沼の境界です。マージは素材の正式採用や既存マップへの適用を意味しません。
+2026-10-05に [PR #51](https://github.com/TomTomYoung/DQ1Editor/pull/51) のmaster反映を確認しました。確認基準は `b0896f3a134b94ec5c26c5cc5706c4b5a0143c3b` です。今回の草／沼静止境界まで制作済みcandidateとして保存し、素材管理は24コレクションです。次の制作対象は草／沼境界の水面アニメーションです。マージは素材の正式採用や既存マップへの適用を意味しません。
 
 ---
 
@@ -104,14 +104,14 @@ browser smoke/E2E
 
 旧AIPaintフィールド16px素材は86枚、水際とアニメーションまであります。今回の比較16種類は2方式・2寸法の4セットとして、[method-comparison-r001](../assets/tilesets/method-comparison-r001/) に保持します。
 
-生成版で制作済みの範囲は、[基本4種](./overworld-generated-r001.md)、[水際の静止16形状](./overworld-shoreline-generated-r001.md)、[水際16形状×4フレーム](./overworld-shoreline-animation-generated-r001.md)、[道路16形状](./overworld-road-generated-r001.md)、[橋端部4方向](./overworld-bridge-generated-r001.md)、[沼3フレーム](./overworld-swamp-animation-generated-r001.md)、[草／土境界14形状](./overworld-grass-dirt-generated-r001.md)、[草／砂漠境界14形状](./overworld-grass-desert-generated-r001.md)です。各バッチに32px原稿・16px派生、原画、英日プロンプト、変換・検証記録を保持しています。
+生成版で制作済みの範囲は、[基本4種](./overworld-generated-r001.md)、[水際の静止16形状](./overworld-shoreline-generated-r001.md)、[水際16形状×4フレーム](./overworld-shoreline-animation-generated-r001.md)、[道路16形状](./overworld-road-generated-r001.md)、[橋端部4方向](./overworld-bridge-generated-r001.md)、[沼3フレーム](./overworld-swamp-animation-generated-r001.md)、[草／土境界14形状](./overworld-grass-dirt-generated-r001.md)、[草／砂漠境界14形状](./overworld-grass-desert-generated-r001.md)、[草／沼静止境界14形状](./overworld-grass-swamp-generated-r001.md)です。各バッチに32px原稿・16px派生、原画、英日プロンプト、変換・検証記録を保持しています。
 
-橋端部は直線岸・静止f0用です。草／土・草／砂漠境界は四隅の材質を指定する手動配置用で、現行のN/E/S/W自動接続ブラシへは登録していません。詳しい制約と各コレクションの内訳は [素材管理画面](./asset-library.md) と各制作記録を参照してください。
+橋端部は直線岸・静止f0用です。草／土・草／砂漠・草／沼静止境界は四隅の材質を指定する手動配置用で、現行のN/E/S/W自動接続ブラシへは登録していません。詳しい制約と各コレクションの内訳は [素材管理画面](./asset-library.md) と各制作記録を参照してください。
 
 次の制作対象:
 
 ```text
-草原と沼の静止f0境界（生成 → ドット化、32px原稿・16px派生、candidate）
+草／沼境界の追加位相f1/f2（生成 → ドット化、固定マスク維持、32px原稿・16px派生、candidate）
 ```
 
 旧AIPaintフィールドにある最低構成:
@@ -134,7 +134,6 @@ barrier
 その後:
 
 ```text
-草／沼境界の水面アニメーションへの展開
 町・城・洞窟の入口用途の整理、生成版フィールドセットの統合
 town tileset
 interior tileset
@@ -196,7 +195,7 @@ read-only unified preview / migration inspection。
 
 ### `assets.html`
 
-22コレクションの検索、原稿・PNG・Atlas・配置見本の確認、アニメーション再生、個人メモ、チップ編集画面への受け渡しを行います。[素材管理画面](./asset-library.md) に登録内容と検証範囲を記載しています。
+24コレクションの検索、原稿・PNG・Atlas・配置見本の確認、アニメーション再生、個人メモ、チップ編集画面への受け渡しを行います。[素材管理画面](./asset-library.md) に登録内容と検証範囲を記載しています。
 
 ---
 

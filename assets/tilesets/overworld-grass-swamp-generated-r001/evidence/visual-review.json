@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-05",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "All16 corner states remain distinguishable at16px.",
+    "Masks5/10 keep separate swamp lobes and connected grass through center.",
+    "Dark swamp remains distinct from green grass, tan dirt and blue water in16px comparison.",
+    "All compatible full edges and24x18 sample align in both resolutions.",
+    "Full swamp border changes162 pixels at32 and36 at16; interiors and archived original batches retained.",
+    "GrassA/B retain source pixels and collapse to the same16px pixels.",
+    "Conservative water masks stay within visible pool interiors and exclude grass, mud, reeds and all outer edges; mask1 has only3 editable pixels at16.",
+    "Final browser screenshots show correct Japanese swamp collection names,17 tiles each, sample, editor handoff and390px layout."
+  ],
+  "limitations": [
+    "Four generated bases are rotated, sharing texture motifs and orientation.",
+    "Swamp pool motifs repeat; matching outer edges do not make pools continuous across tiles.",
+    "Manual shared-corner placement; existing cardinal bitmask-4 brush is not used.",
+    "Mismatched corner labels and single-tile repeated mixed boundaries are not guaranteed to connect.",
+    "Water/fixed masks prepare future phases; boundary f1/f2 and loops are not complete.",
+    "Small16px pool masks must be checked for visible distinct phases in the next batch.",
+    "Three-material junctions,corner brush and gameplay adoption remain deferred."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "sample-map-16-preview.png",
+    "source-adjustments.png",
+    "material-comparison-16.png",
+    "water-mask-review.png",
+    "library-16.png"
+  ],
+  "environment": "Existing isolated Chromium133 and Japanese font runtime reused; no application changes."
+}

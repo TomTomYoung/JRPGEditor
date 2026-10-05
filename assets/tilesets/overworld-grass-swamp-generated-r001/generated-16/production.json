@@ -1,0 +1,35 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-grass-swamp-generated-r001",
+  "collection_id": "overworld-grass-swamp-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 17,
+  "new_boundary_shapes": 14,
+  "connection_adjusted_existing_shapes": 1,
+  "reused_context_tiles": 2,
+  "tile_size": 16,
+  "derived": true,
+  "master_collection_id": "overworld-grass-swamp-generated-r001-32",
+  "method": "image-generation-to-pixels-recorded-corner-normalization-and-rotation",
+  "dither": false,
+  "manual_aipaint_used": false,
+  "generated_calls": 4,
+  "pipeline": [
+    "four generated canonical corner bases",
+    "full-image BOX32 and nearest shared16 palette",
+    "recorded eight-row edge warp and two-row shared edge",
+    "recorded clockwise rotations",
+    "existing generated swamp outer2 adjustment; grassA/B unchanged",
+    "BOX16 from adjusted32 and same palette"
+  ],
+  "limitations": [
+    "四隅の材質が一致する辺を手動で組み合わせます。既存のN/E/S/W自動接続ブラシとは異なります。",
+    "対角mask5/10は沼を分離、中央の草を接続する1方式です。",
+    "水面・固定マスクは後続工程の準備です。このバッチは静止f0のみです。",
+    "回転形状は地表模様を共有します。",
+    "生成補完r001の32px沼との混在接続は保証せず、連続した沼にはswamp_connectedを使います。",
+    "candidate。既存マップへ自動適用しません。"
+  ]
+}
