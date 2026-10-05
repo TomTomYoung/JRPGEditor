@@ -1,0 +1,171 @@
+{
+  "source_size": [
+    1254,
+    1254
+  ],
+  "detected_x": [
+    0,
+    313,
+    627,
+    941,
+    1254
+  ],
+  "detected_y": [
+    0,
+    312,
+    627,
+    930,
+    1254
+  ],
+  "separator_crop_pixels": 2,
+  "resize": "BOX area average",
+  "quantization": "nearest RGB in shared 16-color palette",
+  "dither": false,
+  "manual_art_corrections": false,
+  "crops": [
+    {
+      "id": "grass_a",
+      "box_xyxy": [
+        0,
+        0,
+        311,
+        310
+      ]
+    },
+    {
+      "id": "grass_b",
+      "box_xyxy": [
+        315,
+        0,
+        625,
+        310
+      ]
+    },
+    {
+      "id": "dirt",
+      "box_xyxy": [
+        629,
+        0,
+        939,
+        310
+      ]
+    },
+    {
+      "id": "water",
+      "box_xyxy": [
+        943,
+        0,
+        1254,
+        310
+      ]
+    },
+    {
+      "id": "tree",
+      "box_xyxy": [
+        0,
+        314,
+        311,
+        625
+      ]
+    },
+    {
+      "id": "forest",
+      "box_xyxy": [
+        315,
+        314,
+        625,
+        625
+      ]
+    },
+    {
+      "id": "rock",
+      "box_xyxy": [
+        629,
+        314,
+        939,
+        625
+      ]
+    },
+    {
+      "id": "mountain",
+      "box_xyxy": [
+        943,
+        314,
+        1254,
+        625
+      ]
+    },
+    {
+      "id": "path_vertical",
+      "box_xyxy": [
+        0,
+        629,
+        311,
+        928
+      ]
+    },
+    {
+      "id": "path_horizontal",
+      "box_xyxy": [
+        315,
+        629,
+        625,
+        928
+      ]
+    },
+    {
+      "id": "path_corner_ne",
+      "box_xyxy": [
+        629,
+        629,
+        939,
+        928
+      ]
+    },
+    {
+      "id": "path_cross",
+      "box_xyxy": [
+        943,
+        629,
+        1254,
+        928
+      ]
+    },
+    {
+      "id": "cottage",
+      "box_xyxy": [
+        0,
+        932,
+        311,
+        1254
+      ]
+    },
+    {
+      "id": "castle",
+      "box_xyxy": [
+        315,
+        932,
+        625,
+        1254
+      ]
+    },
+    {
+      "id": "cave",
+      "box_xyxy": [
+        629,
+        932,
+        939,
+        1254
+      ]
+    },
+    {
+      "id": "bridge_horizontal",
+      "box_xyxy": [
+        943,
+        932,
+        1254,
+        1254
+      ]
+    }
+  ]
+}

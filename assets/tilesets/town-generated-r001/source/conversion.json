@@ -1,0 +1,1244 @@
+{
+  "version": 1,
+  "base_master": "2159c239ed720726a97a4d7836fc1e7ff4284e36",
+  "method": "archived image generation -> BOX32 -> shared16 palette -> deterministic modular composition -> BOX16 -> shared16 palette",
+  "generation_tool": "built-in image_gen.imagegen",
+  "generation_calls": 14,
+  "generation_model": "not exposed by tool",
+  "sources": {
+    "door-closed": {
+      "path": "source/generated/door-closed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "74445122d3725c7fd88194d63c0430deaa31467f00adf277a5191cc20791a1e3",
+      "english_prompt": "source/prompts/door-closed.en.txt",
+      "japanese_prompt": "source/prompts/door-closed.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "door-open": {
+      "path": "source/generated/door-open.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "dd1d6e9a4c3bcf4d70c9c1d395f6285bc5bf1e18bf11391815bb9b03db929f5f",
+      "english_prompt": "source/prompts/door-open.en.txt",
+      "japanese_prompt": "source/prompts/door-open.ja.txt",
+      "input_image": "source/generated/door-closed.png"
+    },
+    "fence-horizontal": {
+      "path": "source/generated/fence-horizontal.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "bbf36740564b92f107f815cb3613913a377f2ccd808bd93763e7367c8b6989d1",
+      "english_prompt": "source/prompts/fence-horizontal.en.txt",
+      "japanese_prompt": "source/prompts/fence-horizontal.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "flower": {
+      "path": "source/generated/flower.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "8dfcd9a139ada9bb607905fcd85172ef169542e9b0983bae329bdf1039cc1b2f",
+      "english_prompt": "source/prompts/flower.en.txt",
+      "japanese_prompt": "source/prompts/flower.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "healer-sign": {
+      "path": "source/generated/healer-sign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "04099c36f0c7e4c73fe672a72847dc067bdc80f832f21c3bb5294c06dc4be0f0",
+      "english_prompt": "source/prompts/healer-sign.en.txt",
+      "japanese_prompt": "source/prompts/healer-sign.ja.txt",
+      "input_image": "source/generated/sign.png"
+    },
+    "house-roof": {
+      "path": "source/generated/house-roof.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "9b64efd24dcd4d8b99643accaea692124db4d2b15ce9c84e034978cf757e7afc",
+      "english_prompt": "source/prompts/house-roof.en.txt",
+      "japanese_prompt": "source/prompts/house-roof.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "house-wall": {
+      "path": "source/generated/house-wall.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "b8675ae90f5c211abc5abfcaff010a8542069b6fb893360ed1611630a2df7d69",
+      "english_prompt": "source/prompts/house-wall.en.txt",
+      "japanese_prompt": "source/prompts/house-wall.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "inn-sign": {
+      "path": "source/generated/inn-sign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "501ac528c4d0a73673d82eac0b2cbbaf06420d227ab7c3d8c331172de7dd3f5a",
+      "english_prompt": "source/prompts/inn-sign.en.txt",
+      "japanese_prompt": "source/prompts/inn-sign.ja.txt",
+      "input_image": "source/generated/sign.png"
+    },
+    "shop-sign": {
+      "path": "source/generated/shop-sign-r002.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "38dbc49c36eb5d8230ac6b53b2b2742a3a437eb6f52ed083d739b0c5638c1254",
+      "english_prompt": "source/prompts/shop-sign-r002.en.txt",
+      "japanese_prompt": "source/prompts/shop-sign-r002.ja.txt",
+      "input_image": "source/generated/sign.png",
+      "selected": true
+    },
+    "sign": {
+      "path": "source/generated/sign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "85e3559e1fca128db3577ba43af3df13f410c7eb04957557f50c03c94e6472dd",
+      "english_prompt": "source/prompts/sign.en.txt",
+      "japanese_prompt": "source/prompts/sign.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "stone-paving": {
+      "path": "source/generated/stone-paving.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "bca1923f510a8badbabbec87d37da850875219df8ca8cb40a325003b7108b33b",
+      "english_prompt": "source/prompts/stone-paving.en.txt",
+      "japanese_prompt": "source/prompts/stone-paving.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "well": {
+      "path": "source/generated/well.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "ec4de3f85836c95c34c9ffb7d207496ba755cbac580df3b84c7ff2edf3d34a1a",
+      "english_prompt": "source/prompts/well.en.txt",
+      "japanese_prompt": "source/prompts/well.ja.txt",
+      "input_image": "source/reference/style-atlas.png"
+    },
+    "house-window": {
+      "path": "source/generated/house-window.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "48f6c175cdbf78a018588410ebbdbe7c8df0fc66e9b6b77cb49f52985d3b6a85",
+      "english_prompt": "source/prompts/house-window.en.txt",
+      "japanese_prompt": "source/prompts/house-window.ja.txt",
+      "input_image": "source/generated/house-wall.png"
+    },
+    "shop-sign-initial": {
+      "path": "source/generated/shop-sign.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fbee522caccb2bdc901cfa43bbe54db2445beb651786f36be49411e5716ffba7",
+      "english_prompt": "source/prompts/shop-sign.en.txt",
+      "japanese_prompt": "source/prompts/shop-sign.ja.txt",
+      "input_image": "source/generated/sign.png",
+      "selected": false,
+      "reason": "coin outside bag produced a boot-like silhouette on the tiny symbol grid; retained initial"
+    }
+  },
+  "upstream_batch": "assets/tilesets/overworld-integrated-generated-r001",
+  "reused_ids": [
+    0,
+    1,
+    4,
+    13,
+    14,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    40,
+    41,
+    42,
+    43,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
+  ],
+  "dependencies": [
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "sha256": "1d5f542e2393ba9a6186794f826b15f33c2455f66e3f628ae89b88d3170489c3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_b.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/tree.png",
+      "sha256": "4a00aba0c724fd0a230faaed9620d7dfc3b240c8c11adf62ad73db9ae8df2000"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_horizontal_connected.png",
+      "sha256": "ce4278b0261a26b53d48a72ffceca324b803ca0e70422464020e68f66d5a99cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_vertical.png",
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_00.png",
+      "sha256": "07bb3dff164902d913b639bd88d9db185f6f8425637536d65a17ca3dc7aa99e0"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_01.png",
+      "sha256": "76d120c07c565b959cd8a544ace83c4b3ad75614e2af75559ea7e2b828c8da73"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_02.png",
+      "sha256": "c31dc6d601ab7623ee6e77b590ca2244d1e3bb0920a17ee74e9a65dff5add87a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_03.png",
+      "sha256": "d24994dd178b9382582b09fb80ced2fe45e7d67879d1c59b1c23a79db0261612"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_04.png",
+      "sha256": "6bb7b13dec02e363a1383f9d51be42710551ce8b7d21716f2c702ca66f8a957e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_05.png",
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_06.png",
+      "sha256": "03f0d274dca71a16e1530dfc3896c1cc628708815f09ad96b682f950b74ab258"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_07.png",
+      "sha256": "44aaada306085685d856a8253fdc7942e427e323e79736cffec8b7bae86da87c"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_08.png",
+      "sha256": "99419c51eb3ea0c2e2b578fe0e0bfef8584ed7052a3e3fb260df9736209a97bb"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_09.png",
+      "sha256": "565d8642ec858f4b08b673f108c10e00dd7c27883da6a6ca6ad5fe9eda07ec21"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_10.png",
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_11.png",
+      "sha256": "cf086a2ecac1a2f1ecedbfbedb924586162f0ea53ae57e99ca3ec98a9bbf44cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_12.png",
+      "sha256": "583407068758e028ddbe2c2c17e2d7e1d1fb6149ba042545a0b2cac0a46bb32d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_13.png",
+      "sha256": "d7b9c882512c38df9868b9c62489ab5834a2f801e8470d87fec69f9bec3a5652"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_14.png",
+      "sha256": "2f69710b29eb94bb3bb1774be82c586e5cc9235c57653ef1781c7861f8fed68a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_15.png",
+      "sha256": "31fcc5423df5aa565c26e2068d419aff87bac74acce6eea02c8fce4c1f6de8e2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_n.png",
+      "sha256": "154e49adb25b87bd515741ee0d181733204e0e179891f81e6fcc1a5b3b4f44fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_e.png",
+      "sha256": "253812af05ccdb4eef3349d22e3d14c986164eebc88348f555e092e3d399e190"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_s.png",
+      "sha256": "b2b1c84a5b043a542c1134dde59493e8e6fe950f5dc3e3594b54676352407a7f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_w.png",
+      "sha256": "0ea5e65d6b629d48a3c14028515834ea4b825551241ac5c9b2ce662650dc454a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f0.png",
+      "sha256": "a751aa7e4d2885b5a690ba4dbfb504fef7daba3a73f1e7b6cb9d30d295e6f862"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f0.png",
+      "sha256": "83c560173cf2867f9bdab135da595bb8b035f249149b82eea3c3559c2bf82714"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f0.png",
+      "sha256": "2711120a1ef15a691c3f88df6ec60857c465acb8530eb24c1e4ac69d7c5b1202"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f0.png",
+      "sha256": "08b29b6bf229024982e23980795b35fb983c21ae9ccc93aec123bd19b2b3e8b0"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f0.png",
+      "sha256": "0e308099120578001b77649518e72d41a6551d74c63e6a34ce17af716a313579"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f0.png",
+      "sha256": "b0ee91f62efd0204599d5eea149919a584b4caa93a1668cdf7f8cb07f4d7cdfa"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f0.png",
+      "sha256": "592ad1e4878bcf04119cc6098695af5e6985b3d6a8194511fe50371a4217d930"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f0.png",
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f0.png",
+      "sha256": "171a84634f05929eef9fdbc290d3109ad3e814f9305dd57bd915107425ffdc92"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f0.png",
+      "sha256": "ff18a52f97e87ece8738943edf3a9e9448eb17e0020c6e4d0479cce91f1d5e9d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f0.png",
+      "sha256": "7602897664455bf77cc4185155d4014bb67c101cc42ed62961ccc221521cd867"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f0.png",
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f0.png",
+      "sha256": "eb7a8e9ea81e2bb46e6f9b09a71c5dc538929d8155b3d146a6f03eb29e08cb33"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f0.png",
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f0.png",
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f0.png",
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f1.png",
+      "sha256": "ec78f97327d7b5d8f52c001a1ebefcd50dce1a8c6fbeb9efadd01bde854078b9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f1.png",
+      "sha256": "920501033b5fef77ff27b9e862696d4afa83d020906f8f8903006daa76f31ab1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f1.png",
+      "sha256": "b4376140cccc792e2d7b4a391b10a3f3223f1d53e3cf1cfc3b4e90780aea903f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f1.png",
+      "sha256": "fe35648e2272207ff17ee246179bed2d62077fe26341d0d2ce0f49c16ffe12df"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f1.png",
+      "sha256": "bfa5ac40e3cef9ce9dc63303438827a8dc67c1c492eced63aa8e8ef014726fea"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f1.png",
+      "sha256": "59ec22f6b50f0ad0b48ee19a096d4087bcbeec7a92a8f134154188bd7aed4d35"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f1.png",
+      "sha256": "f17b1ba8f2153ba612a476e7b2279487e6a206819e90f9e4984983e00c3e1e46"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f1.png",
+      "sha256": "a22a5c6b60012bf4f496837c63b5e4aa8af00dd05daeb07980996b7c0a4b2b0e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f1.png",
+      "sha256": "9762f73342bc18f4cd46a1d1e0158eff8661ead3aaa28694655c488a246f04e1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f1.png",
+      "sha256": "77ea23fe7dbdf25a1a8a425fa81fe8298b23cd101ff9aa798bfc8d0067e03926"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f1.png",
+      "sha256": "f47371c8cea5f1c30e4d18f9abde4306d0d804081277860dbc6af43e7f028e7a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f1.png",
+      "sha256": "8fe72c354ebef9fd4a611af47189d35ad29eb4a759a72f0edfd4555ea9da03d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f1.png",
+      "sha256": "f7474ae772a27495c22ee6c3423cbaaf943b70f0eef05ddf76c17f25b8732cf3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f1.png",
+      "sha256": "194b64c9d28c93605e0380a5429d98c6244f8714e4daa7b2c92172e5fca89eb2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f1.png",
+      "sha256": "eefe13546cd9515e1be1b61e398b9d6b3e5a700fe79ae1c09b06d5cec3a5d38d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f1.png",
+      "sha256": "ebda807d1da714a88d54ed2404a1d56734a080e35223dc263c373abc12cc8a45"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f2.png",
+      "sha256": "f13503bd18fb27497a28dee6d1bba01b756209550543868f08ae623578e90863"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f2.png",
+      "sha256": "0dd349718c28ec7799196f57af8abd7b5374b3014bdc901afdf59403b978f959"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f2.png",
+      "sha256": "a7278ebb1c6dd94185a07265b50bd9a36ab267326984edd4556aa6856eee5747"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f2.png",
+      "sha256": "d59e902926c19e3aa5a1f153ff2a00e39211dc8203a213d48d98624320824623"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f2.png",
+      "sha256": "2a5bd37416d89538f99a924a23246e1d7823759d846f84bf7842cfe43cbbb899"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f2.png",
+      "sha256": "48df852a6eb3bbad0dfbfddd38ff22102ad571f51b6afb19c98f06c674f1d0a1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f2.png",
+      "sha256": "61f027bfd0ac45df6e3933350d525f1baa917844082ee07ac89130a343bba021"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f2.png",
+      "sha256": "d13477152480efb12a3c2840b8afc4345b65e3c0d53221c37f11b9b2dc1c92f2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f2.png",
+      "sha256": "918b10d14afa0c7123c235160eeb26c07d45c9e380e78e982baf2b02d425eb41"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f2.png",
+      "sha256": "0994c7e5b3a6fb73fedbd9b7f96baa907e47b853895cd0c223a12247f5a58c60"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f2.png",
+      "sha256": "153a1873e5154bb013c210f06069dda6cfb4e216bf53781dc950dba7e751e718"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f2.png",
+      "sha256": "bc31935718d82739dcef104b9b8e2841627a5e46b71e24b500b5bf9a2e9a3c66"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f2.png",
+      "sha256": "5030b67f7f39627e9438dc472af9536ccea17a8724d21c6ef39c61c851a8abe1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f2.png",
+      "sha256": "3a7ec97f8cea56efc14e24f4cac37c7c7f1b381c29d8f28e46237100fbc59ccd"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f2.png",
+      "sha256": "d5a5001a2ea566c37bab0545f09f46930c468dea2e958f664d8c2804bc0e52a5"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f2.png",
+      "sha256": "fab4fb721bae1c07ea869e3d29f770d7cac3b559e7dd9a50dbd9ac80a483a53d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f3.png",
+      "sha256": "39c72d6555c24577acb7cda185c54478052fa12f2df18c97eac7378d6e3086ba"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f3.png",
+      "sha256": "74cf64bf7181ef1a3149fe5db4f8cfbb1df500626981fd81695fd8b2a0467ad9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f3.png",
+      "sha256": "8297c8e8eec28c7de368fc921293a7672610d5bd3054ba4df57d9c794ef96cde"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f3.png",
+      "sha256": "b4bbe1939b555f0a210fb14c5f1dfe64bd3e2ea7e4424864976b937399375e85"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f3.png",
+      "sha256": "0fefa1cd64b85d81ef85152a9090c13a313e58bf1b10f3a289199f854f52a867"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f3.png",
+      "sha256": "da5dce5973c39c6ef91c647beed6256989e73645f9bc15d74620e30a55ab398f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f3.png",
+      "sha256": "d85d775b7434abf5b7e6b6f582d83d607037bd8781a4b3b8d49082bb863056d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f3.png",
+      "sha256": "6798be81868849f45541c7dc55882e78f6bde51509d7195a1c4bbff3b7686263"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f3.png",
+      "sha256": "4b6b805c38ee08a347fbdb7e32f99296a982c8ab4801d7325ac608a79373268e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f3.png",
+      "sha256": "a71cbdb0fc457e20e94141810ae2906453fedac6b96472cacacad75e6d18109d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f3.png",
+      "sha256": "85409d9d74b9591d8f31485d40555ed0edf53cb5546abaa1e46a6c7947c5f5c5"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f3.png",
+      "sha256": "a69340a1c02d37ff05b84f6f83e8bf3b18fc1d75d5662601833e3a00c53eb97c"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f3.png",
+      "sha256": "6b23230d8f458530689e9267722b8d28e1aed8bb515fb206b44f845e0e9188f1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f3.png",
+      "sha256": "ad5fdd738ce59d5c1d0e45bd7bcf332c7bbe941a5fde4bfd218b0acca62825d8"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f3.png",
+      "sha256": "ddf0e545b7682e4ef2403fbfae06844f2eaf586518cec342b9c048bbdd05052b"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f3.png",
+      "sha256": "94aaaac428f7dc5c5c3c9919734a6005d752b3e8bd7ca45bfa0e53dd5346be35"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "sha256": "bfe091c075baf973cd7af45617c459c061a31fa246e0a28db09855f94858caac"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_b.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/tree.png",
+      "sha256": "0ae4120b68609b23edc7eba5c858648673ae08eba53b34dfa6b67289663a10b0"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_horizontal_connected.png",
+      "sha256": "f9fd88e9d9bd035678c86274b68e0223fdbb881e76390c25ceb8c4c9d3a5ade2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_vertical.png",
+      "sha256": "b61d686d5f45310f5ef51f77169e74ee50ea8592fefe95164b2b3db6d6c53994"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_00.png",
+      "sha256": "c21d1598fc0ca820515fb74e5b0471404e976ecd388a9665acbfd16b78794873"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_01.png",
+      "sha256": "835a04a37813e9be0ccca3b9e65fe28fe8ea31b15ff94c3982ec2082cee9cdaa"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_02.png",
+      "sha256": "b86c7bd40ed231cbbad7914e88f81d318076a41573d7fdcd35d53eb037c84fb9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_03.png",
+      "sha256": "6ed8016bedd9a97f3b6eb7f694a6c8de92cc9e68b001feafdfb70dd4382ff54f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_04.png",
+      "sha256": "82d408fce90f708c28ae0c32763491d5f2d721204ebe60416eccfc5095b889a6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_05.png",
+      "sha256": "f802fbfbc44b296571724225fe1c10251df302a59fae4239e62740e991c709ad"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_06.png",
+      "sha256": "caa652e59709e377b82419b9f36d82bebb75c9dc00334ceaddfe4e4116d786e5"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_07.png",
+      "sha256": "ad65b2cf7a16cd85ef52bacf3c7a53988865c469ccc29ce08ab6a107f9d054bd"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_08.png",
+      "sha256": "74de6627704daea508574b3eb061413c429134452cf35ebeee1ba6d8afcd3bdf"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_09.png",
+      "sha256": "0265a0895be1fbe698b3687a32c7d6f0a64b9079b3ca4e055312b4b049d9e2f0"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_10.png",
+      "sha256": "546fe80f93fa981f59e542b1c6fa8b8bb536e4e9e1059fae894659d40c96f70e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_11.png",
+      "sha256": "b2fa1bd961dcad5fcfe261c2fa374902cf025e75cb348424c9b19a927d39c2d3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_12.png",
+      "sha256": "753a6f3170c37f6b680feb59dbc8ae7bfa144bd8dcc8a929a68ad61d09e94631"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_13.png",
+      "sha256": "91aad6abcdb7d7684425e81a21b812ba51a43a42275a52d39a3daebf39752499"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_14.png",
+      "sha256": "eea39142ed7f055962c2b290d1ee01ca7dddb432928ee98d6736c974e274bbe4"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/road_15.png",
+      "sha256": "f0166e972d0ad40ff613009bcd22bc8501367ec8d16db8432a8054f28affb1e9"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_end_n.png",
+      "sha256": "eb4630ac818c7446b381b727424a072bcb9027365d9bc2193d54e58e6b1724de"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_end_e.png",
+      "sha256": "486a44eb9df383252ba22afb6e65b77b17ca7125e217dc408685e2774dd6e367"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_end_s.png",
+      "sha256": "79eb0cb7c68d930e31aebb48c250a0b9e22db1a41124595844be6088f0217bbd"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/bridge_end_w.png",
+      "sha256": "7cd845f024c2338adb7e4546576927c56f42bda68212900a1570b5f871d65922"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_00_f0.png",
+      "sha256": "15e02c5c7e89661f043e5bc7aac94ca3aafcc492131d0c6313ccd848867b35c1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_01_f0.png",
+      "sha256": "619a6ef7c41706cd50dbe21b9f22bb44b7f9e567d02d795e01dc190881b496b3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_02_f0.png",
+      "sha256": "ddccc5859ac5d113ed410fdf1fffe4edbba41c3b37cf2e1ae820e1201d69ddb6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_03_f0.png",
+      "sha256": "16ae7b600da1029c86af6c9a230c63409614d6297330d3e8c21ce4247829be3b"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_04_f0.png",
+      "sha256": "91ec3f2d5cac07c544035760403948328895c15171ffd332f4116c2c3e0127af"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_05_f0.png",
+      "sha256": "1eef9fe2522644deb9af62001643202bd9b496d0b750046397a41eb1c405e3ac"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_06_f0.png",
+      "sha256": "7ad084941ac081facc809682189562b041689a4f9465fa08bb80f972c34575f4"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_07_f0.png",
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_08_f0.png",
+      "sha256": "6bf81c56f35dbf864029a7a335fb9941b723596ae82792c06ceb706709029629"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_09_f0.png",
+      "sha256": "24378cc789602b37539cfac62bef020fe18349cca08640c5e278b712781760ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_10_f0.png",
+      "sha256": "e2905fa1e1dc29725bde078e9d276edca5777420c74fda67f5934883788eaae2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_11_f0.png",
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_12_f0.png",
+      "sha256": "1573f6c60616b775a0a6ba9f2ebd4ea5fcc125e68eddf1c347632b90c9054f7e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_13_f0.png",
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_14_f0.png",
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_15_f0.png",
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_00_f1.png",
+      "sha256": "290b1485f846aba1b2629bc4bb0eb82451cc3b262bc366a14c42e0ec39dd5afc"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_01_f1.png",
+      "sha256": "9eda4522fc889c33a9e9be5b1da89f553c6314430b508526aafebc8d4e6778e3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_02_f1.png",
+      "sha256": "c2f383290ab79862aba7c290339bdb241344df954b7f4f1f311549badea3962d"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_03_f1.png",
+      "sha256": "da200643125dd61796a128e241b178bcabb148873d8148f79a5e4d7fc3897218"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_04_f1.png",
+      "sha256": "08ece4fb6d452e1814618e1bdcc375d39f25f0f8b64ae5bb98e2be149055b43e"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_05_f1.png",
+      "sha256": "6dbc531df69ab430ab29757b47f7a700488fa5b14f48b4ae6e90ec83c741a17c"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_06_f1.png",
+      "sha256": "231c35628fc9d119c6dd1f6a4c39e4569f3a8b01aefc039679157cd8f99b5a37"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_07_f1.png",
+      "sha256": "8404a1f5cf0ae1915090e9a6bd92132561347594274933761197b67f99c4ad7a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_08_f1.png",
+      "sha256": "43978f2a90fef22866d0d701ff90fca04b754dc7eac1db18a0706550b7b175ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_09_f1.png",
+      "sha256": "1535f8de43812b6ae96af3760510333361ef093b715d859bf03a055a62bcc8a6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_10_f1.png",
+      "sha256": "68792ca3152e725d6f5dc942e118a3f4c3988fdc89f2b90cf87bc895fcfdeb69"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_11_f1.png",
+      "sha256": "11d22b12f1ab21c8cd4b0bbdeb5c85d612b22e58c63fac371900fab8baa68284"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_12_f1.png",
+      "sha256": "86efeaa210089f6ff74c337168c93cc162ff03021e098e693d7ef0ab9292ce29"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_13_f1.png",
+      "sha256": "95ecccfaa92438565ab77ce8cb8b157ba78aa11e7ebecf2f8af86cabe94d7cfc"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_14_f1.png",
+      "sha256": "45d8397d5bd1c3bcf555b63939827d05ab4a83668f65d26f1fbff198fdcae3a8"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_15_f1.png",
+      "sha256": "d7f1b4fb036d4a370b7a27e85d47aed7ae323ff6c31d60013359d6085a0b6075"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_00_f2.png",
+      "sha256": "85a0c2a1d062dac256c696e6b8feb2b4370d23c0d4d075c8c5ec8290748e6d7b"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_01_f2.png",
+      "sha256": "4579b5c76e2494f12d80989e9e8f802ec2cb229001d6bc6529c2f6d24c21e3d0"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_02_f2.png",
+      "sha256": "d55024c96c63d5bdaa5f8dbda5db7c3f546e1c8883b3036ea36d201f26471e24"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_03_f2.png",
+      "sha256": "8c8751e8d872ea91aa5b7c3980455eb1ea6f5063429dc4cfe126a64ed4a8c176"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_04_f2.png",
+      "sha256": "d072fb7b883d903a98e362c90dbeabd925667cfe8bb3145d1d66bc4941ae281a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_05_f2.png",
+      "sha256": "2e5ae0e7ca3f25860eb3a4674de0aa75ae8bba00e7a1e617211ebe01f7db6071"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_06_f2.png",
+      "sha256": "f2aa38000c0a870a0f79b640e54368eac2732a4b5de24d6732b618901a725e2a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_07_f2.png",
+      "sha256": "fe7e69b7d52e99b409ff41d5cdf450aa6c6bc28cda2539d5c89433e5a42216b2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_08_f2.png",
+      "sha256": "5356b5c4b2c1d9f458a1800df59b703b46358b56cba274b98f4dfb27c8018ba7"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_09_f2.png",
+      "sha256": "f26bc421eb4053f665ef87fcc28c272c06b94cfeacb1894378a0f3225458decf"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_10_f2.png",
+      "sha256": "198f04458e9bbfcc4e08dcd8c09fa039b41bfde73575377b0cab7787780e4df1"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_11_f2.png",
+      "sha256": "bc0bf906f4d11220873cbbab7867ff36c2d84f484dc8ce317452bd05815e9423"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_12_f2.png",
+      "sha256": "157f641a8e788fe1bd25ebfb487f4573d5188670aa3cc6db73312ed878dc6a8f"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_13_f2.png",
+      "sha256": "ad72682499409a9884dfb102001f3a6780380fb900c70989989ffdd47924bf75"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_14_f2.png",
+      "sha256": "40309c0998eccf0a00d900f43ac6ee05ffd1f86a12890d5bb5c8aa81fac2d637"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_15_f2.png",
+      "sha256": "4442623c83fc847198dcc754294e34c8df240c8d1874ad834fbda13b0517c9e7"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_00_f3.png",
+      "sha256": "b18ee7124feacc52ef39400d83538c6178bafaeef284c08ec2b1257501280a8a"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_01_f3.png",
+      "sha256": "2ee7f6221fa415b7566e9643b24e110d4e139d52bb7d10752b8f50ef2c29ca94"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_02_f3.png",
+      "sha256": "73f6ab57a47e4987276f942f5158b59fe3ce60c54b8eb6d3fc6127bb674355a7"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_03_f3.png",
+      "sha256": "296d44d7636aa1c2853733d52c8227980eadc0252599199c71d49655396db1c6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_04_f3.png",
+      "sha256": "ef7b1d8ca2c549105a755a0440c82fa8816bf555634536b05177b8e23184cdb5"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_05_f3.png",
+      "sha256": "48f2803d8afdfefe4ebef3add68e128f5684be41a6e7766eeba31339a7bdcae6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_06_f3.png",
+      "sha256": "c794b76a1545721b62634386569d6d723dc6863a43bc60b996af30ff336a8cc4"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_07_f3.png",
+      "sha256": "90301cc1da05c1f273e0526eac570ed86517ddfc8cb4ef199e1e0c1e6688f489"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_08_f3.png",
+      "sha256": "dca0072c52383a72f3d7d4d12f6549be830da3b75ff3c7e2a9274af78fa07a93"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_09_f3.png",
+      "sha256": "b17627ac9a037c46aa3e33f7d802e2c6deeb02265b5afff176360205ac6ccfe6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_10_f3.png",
+      "sha256": "fc2c0e82525102c993d79e359f89873dc9537b9aa750e7ae6447a727cd6d8089"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_11_f3.png",
+      "sha256": "b64c8c6ccbb27a2534268210e928346eaf557255e3ce0298599e10411392a2ab"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_12_f3.png",
+      "sha256": "775041354dd3e47ffbfa98d1d55b6685b2ac94f18e94e06950fae3daf20cb538"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_13_f3.png",
+      "sha256": "896adbbfddb14deb21e0006da905740551ed98418344ac28ab276006a3e65279"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_14_f3.png",
+      "sha256": "cb17ee00c54be325fc4b747757de27e252153db97dfb67d18f785670ea0124a2"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/water_15_f3.png",
+      "sha256": "d2e9ef727a890647bc401f9eacb2ca6d0a91f239b84f3971703c7cdada3aa50c"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/palette.json",
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/reference/style-atlas.png",
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/door-closed.en.txt",
+      "sha256": "32ee511af5a95da81b744d904d92f9b210800cea1e01c549a1fda3b7c037c690"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/door-closed.ja.txt",
+      "sha256": "54ef59f01e46f9cc77f1ba2a6e32a5aab687bc07d7a8113272840e71c5ef4d4d"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/door-open.en.txt",
+      "sha256": "1f063a92e5e85d520d4e99fbb61cc5bce320fc8cd2aa3819b0bc56c13a43c9cd"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/door-open.ja.txt",
+      "sha256": "88fbb61682f10a50a5bf76ba1759a2fd97b4385d2e91446f82e45178fe9e6422"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/fence-horizontal.en.txt",
+      "sha256": "36aefbb1bcfef0c1088794406b2311188ac4c808ab6ce25b6c8c3ea2300d331b"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/fence-horizontal.ja.txt",
+      "sha256": "a9279d1f279b5c51e653623e0dfd803720e8073ee7fb0520c9dde2c0cd986e50"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/flower.en.txt",
+      "sha256": "b413d01a9af4ba20f807ca94878608d5430c3680a75682a79f26284889634a3b"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/flower.ja.txt",
+      "sha256": "6f9fddafaae271add53349f9a53a9eb5994c6213d174cc070ee377caad5c545d"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/healer-sign.en.txt",
+      "sha256": "8ac17c264d88dbf2a632f6690607459fd8a37138c563eb076a514002bc89f729"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/healer-sign.ja.txt",
+      "sha256": "e36eeca18f99204e557ace78b59092d40070acd288d5de32f7392320afe937df"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-roof.en.txt",
+      "sha256": "f5afdf86ab3e3f8c22ea2ddbc636c1f5f12e7dad30891d4637ed620af69d1187"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-roof.ja.txt",
+      "sha256": "5d70c66cbb60ded69171a98dc76d6ec135c952f6666208d2bb19341bf003a4b7"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-wall.en.txt",
+      "sha256": "7f154532ed344ff4c77b426c77a82b18f0974efea4deb590f77eca31de30a21c"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-wall.ja.txt",
+      "sha256": "e3a47fc3b56f67db4ab2bdfa847fda09982e3021f988282e8f3928d968404826"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/inn-sign.en.txt",
+      "sha256": "be8454fad7a1e4e61002484bec827749d33e96fccf7674fc4a04e92e87186970"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/inn-sign.ja.txt",
+      "sha256": "a7cfb0a75410b495911ed7777e03f24dc4bc203192baa3986f3ece01d75437d5"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/shop-sign.en.txt",
+      "sha256": "298d1bf8d7370f1d7262d43159cb85c03384fed6a408724c9663088aac83b656"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/shop-sign.ja.txt",
+      "sha256": "cbf63f40b1dac2302245946d64b026d6e3ca9420111b6c3d56ff5bb6d270891a"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/sign.en.txt",
+      "sha256": "c38fa3dfe66a9a3161ae2ac742c8bc7528f07a6641e24c80c28659a52f15436d"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/sign.ja.txt",
+      "sha256": "198519ade7dfc0afda0b421e2f8e7713decd440885bb7bbef7335d3037eb9b76"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/stone-paving.en.txt",
+      "sha256": "f95b76c3fd27e2256c9c09c337f413c9945fea6629fd604e50b2ff2d912d045a"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/stone-paving.ja.txt",
+      "sha256": "360660d70f17ac1b677c597bb77e02999187f19a5353af912c69aa7ab6c19fec"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/well.en.txt",
+      "sha256": "70e1865975dba1402ae2260fc76e9e30632d307eb4f72af724371b927849548e"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/well.ja.txt",
+      "sha256": "17a9c7ba94ba416c757cbfc9b9edc675ed61a0fbfa1f6df042ebace41443d6fe"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/door-closed.png",
+      "sha256": "74445122d3725c7fd88194d63c0430deaa31467f00adf277a5191cc20791a1e3"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/door-open.png",
+      "sha256": "dd1d6e9a4c3bcf4d70c9c1d395f6285bc5bf1e18bf11391815bb9b03db929f5f"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+      "sha256": "bbf36740564b92f107f815cb3613913a377f2ccd808bd93763e7367c8b6989d1"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/flower.png",
+      "sha256": "8dfcd9a139ada9bb607905fcd85172ef169542e9b0983bae329bdf1039cc1b2f"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/healer-sign.png",
+      "sha256": "04099c36f0c7e4c73fe672a72847dc067bdc80f832f21c3bb5294c06dc4be0f0"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+      "sha256": "9b64efd24dcd4d8b99643accaea692124db4d2b15ce9c84e034978cf757e7afc"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+      "sha256": "b8675ae90f5c211abc5abfcaff010a8542069b6fb893360ed1611630a2df7d69"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/inn-sign.png",
+      "sha256": "501ac528c4d0a73673d82eac0b2cbbaf06420d227ab7c3d8c331172de7dd3f5a"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/shop-sign.png",
+      "sha256": "fbee522caccb2bdc901cfa43bbe54db2445beb651786f36be49411e5716ffba7"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/sign.png",
+      "sha256": "85e3559e1fca128db3577ba43af3df13f410c7eb04957557f50c03c94e6472dd"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+      "sha256": "bca1923f510a8badbabbec87d37da850875219df8ca8cb40a325003b7108b33b"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/well.png",
+      "sha256": "ec4de3f85836c95c34c9ffb7d207496ba755cbac580df3b84c7ff2edf3d34a1a"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+      "sha256": "48f6c175cdbf78a018588410ebbdbe7c8df0fc66e9b6b77cb49f52985d3b6a85"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-window.en.txt",
+      "sha256": "54481bc36d2275c56fa956e850bc95c076176f45980585d6b8f7b37eaf1e88d5"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/house-window.ja.txt",
+      "sha256": "541c40e58cc8af22ed8dae9645fb955bc05d65a030a822548bcb8d486a564ec4"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/reference/comparison-extraction.json",
+      "sha256": "916789d7b644aa1e8b411107f416e40d276d64f1e22a5c9b91d480a7af311072"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/shop-sign-r002.png",
+      "sha256": "38dbc49c36eb5d8230ac6b53b2b2742a3a437eb6f52ed083d739b0c5638c1254"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/shop-sign-r002.en.txt",
+      "sha256": "43f1cc94bb082d3efb63bc29c8f250372b33efefcb6acb95f4df1b0b868ab784"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/source/prompts/shop-sign-r002.ja.txt",
+      "sha256": "d0c03d3ce72822801f213a20a249dbd7f3f60cde2774ee7eda91d838b1e08d61"
+    }
+  ],
+  "opaque": true,
+  "dither": false,
+  "manual_aipaint_used": false,
+  "edge_width_32": 2,
+  "door_edit_box_32": [
+    8,
+    4,
+    24,
+    30
+  ],
+  "sign_edit_box_32": [
+    7,
+    8,
+    25,
+    18
+  ],
+  "road_material_palette_indices": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "building_min_width": 3,
+  "building_min_roof_rows": 2,
+  "building_min_wall_rows": 2,
+  "note": "New collections only. Original assets, maps and approvals retained. Shapes and exact pixel adjustments are recorded by reproduce.py.",
+  "tree_source": {
+    "path": "source/reference/style-atlas.png",
+    "upstream_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+    "crop_xyxy": [
+      0,
+      314,
+      311,
+      625
+    ],
+    "master_size": [
+      64,
+      64
+    ],
+    "subtiles": [
+      390,
+      391,
+      392,
+      393
+    ],
+    "internal_seam_band": [
+      30,
+      34
+    ]
+  },
+  "window_edit_box_32": [
+    4,
+    4,
+    28,
+    28
+  ],
+  "symbol_processing": {
+    "raw_board_box_fraction": [
+      0.21875,
+      0.25,
+      0.78125,
+      0.5625
+    ],
+    "bright_rgb_min_exclusive": [
+      180,
+      150,
+      100
+    ],
+    "mask_resize": "BOX area -> coverage >= 0.45",
+    "maximum_symbol_grid": [
+      8,
+      5
+    ],
+    "master_expansion": 2,
+    "master_board_box": [
+      8,
+      8,
+      24,
+      18
+    ],
+    "foreground_palette_index": 15,
+    "background_palette_index": 6
+  }
+}

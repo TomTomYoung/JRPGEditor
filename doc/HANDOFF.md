@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-最新確認: [PR #54](https://github.com/TomTomYoung/DQ1Editor/pull/54) は2026-10-05 (JST) にmasterへマージ済みです。確認基準commitは `d79bfd0e6793c80cc63afca3fa97e6d583228c84` です。生成版フィールドを32px原稿・16px派生の独立candidateへ統合しました。各172枚、代表94枚、31アニメーション、2種類の4近傍autotileを持ちます。344PNG中341枚は元ファイルと同一で、森と山の外周調整だけを別派生として記録しました。出典とID対応、全位相の接続、素材管理と編集画面を検証し、素材管理は30コレクションです。次はtownの最低部材です。マージと正式採用は別で、既存マップ切替は未実施です。
+2026-10-05に [PR #55](https://github.com/TomTomYoung/DQ1Editor/pull/55) のmaster反映を確認しました。確認基準は `2159c239ed720726a97a4d7836fc1e7ff4284e36` です。町の最低18用途を、32px原稿・16px派生の独立candidateとして制作しました。各158枚、代表110枚、水16アニメーション、4種類の4近傍autotileを持ちます。各89枚を生成フィールド統合から再利用し、残り69枠は新規生成からの展開65枠と既存原画の木の再処理4枠です。素材管理は32コレクションです。 詳細は [町の最低部材r001](./town-generated-r001.md) を参照します。次はinteriorの最低13用途です。町の追加装飾、建物の自動接続ブラシ、通行・入場・サービス処理、正式採用・既存マップ切替は別工程です。
 
 詳細進捗:
 
@@ -249,7 +249,10 @@ overworld-entrance-generated-r001: 町・城・洞窟の入口3種、民家と�
 overworld-integrated-generated-r001: 32px/16px各172枚、代表94、animations31、autotiles2
 元PNG341/344をバイト再利用、森・山の外周調整を保存、保証対象2,112,384画素一致
 静止橋と隣接水全4位相を確認。出典344件・重複対応55件・旧候補保持13件
-素材管理は合計30コレクション
+town-generated-r001: 32px/16px各158枚、代表110、animations16、autotiles4
+町の18用途、矩形建物の手動組み立て、扉2状態、2×2の木、土道・石道・柵
+生成14回/選択13原画、178PNG再利用、1,492,560画素の接続検査
+素材管理は合計32コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
@@ -258,10 +261,10 @@ overworld-integrated-generated-r001: 32px/16px各172枚、代表94、animations3
 次に作るべき素材:
 
 ```text
-townの最低部材（用途18キーを形状展開し、建物を組み立てた町内配置で確認）
+interiorの最低部材（用途13キー、床・壁・家具・暖炉・敷物・開閉扉を室内配置で確認）
 ```
 
-次バッチの制作範囲・保存物・検証条件は [制作計画10.6](./asset-production-plan.md#106-次バッチ-townの最低部材) を参照します。フィールド統合のID・保証範囲・原稿の出典は [生成フィールド統合r001](./overworld-integrated-generated-r001.md) にあります。townの建築部材、通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作範囲は [制作計画10.7](./asset-production-plan.md#107-次バッチ-interiorの最低部材) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -283,9 +286,9 @@ barrier
 次:
 
 ```text
-生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。次はtownの最低部材
+生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途もcandidate制作済み。次はinteriorの最低13用途
 生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
-town tileset
+town tilesetの追加装飾・正式採用は残課題
 interior tileset
 castle tileset
 dungeon tileset
@@ -298,7 +301,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計30コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計32コレクションです。
 
 推奨asset構成:
 

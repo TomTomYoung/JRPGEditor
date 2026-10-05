@@ -1,0 +1,5048 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "town-generated-r001-32",
+  "name": "町の最低部材 / 生成 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 512,
+    "height": 320,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "note": "草地A",
+      "group": "ground",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_a.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 0,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "note": "草地B",
+      "group": "ground",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_b.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_b.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 1,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "tree_small_reference",
+      "note": "比較保持の1マス木。町の主木はID390〜393。",
+      "group": "comparison",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/tree_small_reference.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/tree.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 4,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "bridge_horizontal_connected",
+      "note": "横橋の接続調整版",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_horizontal_connected.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_horizontal_connected.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 13,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "bridge_vertical",
+      "note": "既存配置補助",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_vertical.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_vertical.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 14,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 20,
+      "name": "road_00",
+      "note": "道 00 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_00.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_00.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 20,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 21,
+      "name": "road_01",
+      "note": "道 01 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_01.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_01.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 21,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 22,
+      "name": "road_02",
+      "note": "道 02 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_02.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_02.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 22,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 23,
+      "name": "road_03",
+      "note": "道 03 / 接続調整版",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_03.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_03.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 23,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 24,
+      "name": "road_04",
+      "note": "道 04 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_04.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_04.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 24,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 25,
+      "name": "road_05",
+      "note": "道 05 / 接続調整版",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_05.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_05.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 25,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 26,
+      "name": "road_06",
+      "note": "道 06 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_06.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_06.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 26,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 27,
+      "name": "road_07",
+      "note": "道 07 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_07.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_07.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 27,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 384,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 28,
+      "name": "road_08",
+      "note": "道 08 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_08.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_08.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 28,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 416,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 29,
+      "name": "road_09",
+      "note": "道 09 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_09.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_09.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 29,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 448,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 30,
+      "name": "road_10",
+      "note": "道 10 / 接続調整版",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_10.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_10.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 30,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 480,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 31,
+      "name": "road_11",
+      "note": "道 11 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_11.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_11.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 31,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 32,
+      "name": "road_12",
+      "note": "道 12 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_12.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_12.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 32,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 33,
+      "name": "road_13",
+      "note": "道 13 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_13.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_13.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 33,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 34,
+      "name": "road_14",
+      "note": "道 14 / 新規形状",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_14.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_14.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 34,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 35,
+      "name": "road_15",
+      "note": "道 15 / 接続調整版",
+      "group": "road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/road_15.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/road_15.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 35,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 40,
+      "name": "bridge_end_n",
+      "note": "新規橋端部",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_n.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 40,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 41,
+      "name": "bridge_end_e",
+      "note": "新規橋端部",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_e.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 41,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 42,
+      "name": "bridge_end_s",
+      "note": "新規橋端部",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_s.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 42,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 43,
+      "name": "bridge_end_w",
+      "note": "新規橋端部",
+      "group": "bridge",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bridge_end_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/bridge_end_w.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 43,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 100,
+      "name": "water_00_f0",
+      "note": "水系 00 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_00_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 100,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 101,
+      "name": "water_01_f0",
+      "note": "水系 01 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_01_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 101,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 102,
+      "name": "water_02_f0",
+      "note": "水系 02 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_02_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 102,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 103,
+      "name": "water_03_f0",
+      "note": "水系 03 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_03_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 103,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 384,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 104,
+      "name": "water_04_f0",
+      "note": "水系 04 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_04_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 104,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 416,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 105,
+      "name": "water_05_f0",
+      "note": "水系 05 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_05_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 105,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 448,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 106,
+      "name": "water_06_f0",
+      "note": "水系 06 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_06_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 106,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 480,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 107,
+      "name": "water_07_f0",
+      "note": "水系 07 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_07_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 107,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 108,
+      "name": "water_08_f0",
+      "note": "水系 08 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_08_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 108,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 109,
+      "name": "water_09_f0",
+      "note": "水系 09 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_09_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 109,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 110,
+      "name": "water_10_f0",
+      "note": "水系 10 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_10_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 110,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 111,
+      "name": "water_11_f0",
+      "note": "水系 11 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_11_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 111,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 112,
+      "name": "water_12_f0",
+      "note": "水系 12 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_12_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 112,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 113,
+      "name": "water_13_f0",
+      "note": "水系 13 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_13_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 113,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 114,
+      "name": "water_14_f0",
+      "note": "水系 14 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_14_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 114,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 115,
+      "name": "water_15_f0",
+      "note": "水系 15 / f0",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_15_f0.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f0.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 115,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 116,
+      "name": "water_00_f1",
+      "note": "水系 00 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_00_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 116,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 117,
+      "name": "water_01_f1",
+      "note": "水系 01 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_01_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 117,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 118,
+      "name": "water_02_f1",
+      "note": "水系 02 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_02_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 118,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 119,
+      "name": "water_03_f1",
+      "note": "水系 03 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_03_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 119,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 384,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 120,
+      "name": "water_04_f1",
+      "note": "水系 04 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_04_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 120,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 416,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 121,
+      "name": "water_05_f1",
+      "note": "水系 05 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_05_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 121,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 448,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 122,
+      "name": "water_06_f1",
+      "note": "水系 06 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_06_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 122,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 480,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 123,
+      "name": "water_07_f1",
+      "note": "水系 07 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_07_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 123,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 124,
+      "name": "water_08_f1",
+      "note": "水系 08 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_08_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 124,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 125,
+      "name": "water_09_f1",
+      "note": "水系 09 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_09_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 125,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 126,
+      "name": "water_10_f1",
+      "note": "水系 10 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_10_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 126,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 127,
+      "name": "water_11_f1",
+      "note": "水系 11 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_11_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 127,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 128,
+      "name": "water_12_f1",
+      "note": "水系 12 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_12_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 128,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 129,
+      "name": "water_13_f1",
+      "note": "水系 13 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_13_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 129,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 130,
+      "name": "water_14_f1",
+      "note": "水系 14 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_14_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 130,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 131,
+      "name": "water_15_f1",
+      "note": "水系 15 / f1",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_15_f1.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f1.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 131,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 132,
+      "name": "water_00_f2",
+      "note": "水系 00 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_00_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 132,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 133,
+      "name": "water_01_f2",
+      "note": "水系 01 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_01_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 133,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 134,
+      "name": "water_02_f2",
+      "note": "水系 02 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_02_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 134,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 135,
+      "name": "water_03_f2",
+      "note": "水系 03 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_03_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 135,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 384,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 136,
+      "name": "water_04_f2",
+      "note": "水系 04 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_04_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 136,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 416,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 137,
+      "name": "water_05_f2",
+      "note": "水系 05 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_05_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 137,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 448,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 138,
+      "name": "water_06_f2",
+      "note": "水系 06 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_06_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 138,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 480,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 139,
+      "name": "water_07_f2",
+      "note": "水系 07 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_07_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 139,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 140,
+      "name": "water_08_f2",
+      "note": "水系 08 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_08_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 140,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 141,
+      "name": "water_09_f2",
+      "note": "水系 09 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_09_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 141,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 142,
+      "name": "water_10_f2",
+      "note": "水系 10 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_10_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 142,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 143,
+      "name": "water_11_f2",
+      "note": "水系 11 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_11_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 143,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 144,
+      "name": "water_12_f2",
+      "note": "水系 12 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_12_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 144,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 145,
+      "name": "water_13_f2",
+      "note": "水系 13 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_13_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 145,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 146,
+      "name": "water_14_f2",
+      "note": "水系 14 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_14_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 146,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 147,
+      "name": "water_15_f2",
+      "note": "水系 15 / f2",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_15_f2.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f2.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 147,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 148,
+      "name": "water_00_f3",
+      "note": "水系 00 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_00_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_00_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 148,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 149,
+      "name": "water_01_f3",
+      "note": "水系 01 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_01_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_01_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 149,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 150,
+      "name": "water_02_f3",
+      "note": "水系 02 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_02_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_02_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 150,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 151,
+      "name": "water_03_f3",
+      "note": "水系 03 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_03_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_03_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 151,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 384,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 152,
+      "name": "water_04_f3",
+      "note": "水系 04 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_04_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_04_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 152,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 416,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 153,
+      "name": "water_05_f3",
+      "note": "水系 05 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_05_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_05_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 153,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 448,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 154,
+      "name": "water_06_f3",
+      "note": "水系 06 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_06_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_06_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 154,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 480,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 155,
+      "name": "water_07_f3",
+      "note": "水系 07 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_07_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_07_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 155,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 156,
+      "name": "water_08_f3",
+      "note": "水系 08 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_08_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_08_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 156,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 157,
+      "name": "water_09_f3",
+      "note": "水系 09 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_09_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_09_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 157,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 158,
+      "name": "water_10_f3",
+      "note": "水系 10 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_10_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_10_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 158,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 159,
+      "name": "water_11_f3",
+      "note": "水系 11 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_11_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_11_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 159,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 160,
+      "name": "water_12_f3",
+      "note": "水系 12 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_12_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_12_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 160,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 161,
+      "name": "water_13_f3",
+      "note": "水系 13 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_13_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_13_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 161,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 162,
+      "name": "water_14_f3",
+      "note": "水系 14 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_14_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_14_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 162,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 163,
+      "name": "water_15_f3",
+      "note": "水系 15 / f3",
+      "group": "water",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/water_15_f3.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "upstream_manifest_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+        "upstream_png_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/water_15_f3.png",
+        "upstream_collection": "overworld-integrated-generated-r001-32",
+        "upstream_id": 163,
+        "new_image_generation": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 200,
+      "name": "stone_road_00",
+      "note": "stone_road_00",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_00.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 201,
+      "name": "stone_road_01",
+      "note": "stone_road_01",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_01.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 202,
+      "name": "stone_road_02",
+      "note": "stone_road_02",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_02.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 203,
+      "name": "stone_road_03",
+      "note": "stone_road_03",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_03.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 384,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 204,
+      "name": "stone_road_04",
+      "note": "stone_road_04",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_04.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 416,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 205,
+      "name": "stone_road_05",
+      "note": "stone_road_05",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_05.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 448,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 206,
+      "name": "stone_road_06",
+      "note": "stone_road_06",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_06.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 480,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 207,
+      "name": "stone_road_07",
+      "note": "stone_road_07",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_07.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 208,
+      "name": "stone_road_08",
+      "note": "stone_road_08",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_08.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 209,
+      "name": "stone_road_09",
+      "note": "stone_road_09",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_09.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 210,
+      "name": "stone_road_10",
+      "note": "stone_road_10",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_10.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 211,
+      "name": "stone_road_11",
+      "note": "stone_road_11",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_11.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 212,
+      "name": "stone_road_12",
+      "note": "stone_road_12",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_12.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 213,
+      "name": "stone_road_13",
+      "note": "stone_road_13",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_13.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 214,
+      "name": "stone_road_14",
+      "note": "stone_road_14",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_14.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 215,
+      "name": "stone_road_15",
+      "note": "stone_road_15",
+      "group": "stone-road",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_road_15.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated paving within archived dirt-road mask; 2px canonical stone ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 216,
+      "name": "dirt_n_stone_s",
+      "note": "dirt_n_stone_s",
+      "group": "road-transition",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/dirt_n_stone_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "half dirt/half stone straight path; clockwise rotation 0",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 217,
+      "name": "dirt_e_stone_w",
+      "note": "dirt_e_stone_w",
+      "group": "road-transition",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/dirt_e_stone_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "half dirt/half stone straight path; clockwise rotation 90",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 218,
+      "name": "dirt_s_stone_n",
+      "note": "dirt_s_stone_n",
+      "group": "road-transition",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/dirt_s_stone_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "half dirt/half stone straight path; clockwise rotation 180",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 219,
+      "name": "dirt_w_stone_e",
+      "note": "dirt_w_stone_e",
+      "group": "road-transition",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/dirt_w_stone_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/stone-paving.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "half dirt/half stone straight path; clockwise rotation 270",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 384,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 300,
+      "name": "house_wall_nw",
+      "note": "house_wall_nw",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_nw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade nw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 416,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 301,
+      "name": "house_wall_n",
+      "note": "house_wall_n",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade n; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 448,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 302,
+      "name": "house_wall_ne",
+      "note": "house_wall_ne",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_ne.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade ne; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 480,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 303,
+      "name": "house_wall_w",
+      "note": "house_wall_w",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade w; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 304,
+      "name": "house_wall_center",
+      "note": "house_wall_center",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_center.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade center; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 305,
+      "name": "house_wall_e",
+      "note": "house_wall_e",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade e; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 306,
+      "name": "house_wall_sw",
+      "note": "house_wall_sw",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_sw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade sw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 307,
+      "name": "house_wall_s",
+      "note": "house_wall_s",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade s; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 308,
+      "name": "house_wall_se",
+      "note": "house_wall_se",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_se.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade se; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 309,
+      "name": "house_window_top",
+      "note": "house_window_top",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_top.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 310,
+      "name": "house_window_middle",
+      "note": "house_window_middle",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_middle.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 311,
+      "name": "house_window_bottom",
+      "note": "house_window_bottom",
+      "group": "house-wall",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_bottom.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 320,
+      "name": "house_roof_nw",
+      "note": "house_roof_nw",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_nw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof nw; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 321,
+      "name": "house_roof_n",
+      "note": "house_roof_n",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof n; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 322,
+      "name": "house_roof_ne",
+      "note": "house_roof_ne",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_ne.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof ne; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 323,
+      "name": "house_roof_w",
+      "note": "house_roof_w",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof w; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 384,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 324,
+      "name": "house_roof_center",
+      "note": "house_roof_center",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_center.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof center; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 416,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 325,
+      "name": "house_roof_e",
+      "note": "house_roof_e",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof e; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 448,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 326,
+      "name": "house_roof_sw",
+      "note": "house_roof_sw",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_sw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof sw; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 480,
+        "y": 224,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 327,
+      "name": "house_roof_s",
+      "note": "house_roof_s",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof s; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 328,
+      "name": "house_roof_se",
+      "note": "house_roof_se",
+      "group": "house-roof",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_roof_se.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-roof.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice roof se; grass outside upper/sides, lower eave joins facade",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 340,
+      "name": "house_door_closed",
+      "note": "house_door_closed",
+      "group": "door",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_door_closed.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/door-closed.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "wall-bottom center seam profile; closed state",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 341,
+      "name": "house_door_open",
+      "note": "house_door_open",
+      "group": "door",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/house_door_open.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/door-open.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated open aperture only; all other closed-state pixels fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 360,
+      "name": "fence_00",
+      "note": "fence_00",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_00.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 361,
+      "name": "fence_01",
+      "note": "fence_01",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_01.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 362,
+      "name": "fence_02",
+      "note": "fence_02",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_02.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 363,
+      "name": "fence_03",
+      "note": "fence_03",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_03.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 364,
+      "name": "fence_04",
+      "note": "fence_04",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_04.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 365,
+      "name": "fence_05",
+      "note": "fence_05",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_05.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 366,
+      "name": "fence_06",
+      "note": "fence_06",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_06.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 367,
+      "name": "fence_07",
+      "note": "fence_07",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_07.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 368,
+      "name": "fence_08",
+      "note": "fence_08",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_08.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 384,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 369,
+      "name": "fence_09",
+      "note": "fence_09",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_09.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 416,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 370,
+      "name": "fence_10",
+      "note": "fence_10",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_10.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 448,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 371,
+      "name": "fence_11",
+      "note": "fence_11",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_11.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 480,
+        "y": 256,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 372,
+      "name": "fence_12",
+      "note": "fence_12",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_12.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 373,
+      "name": "fence_13",
+      "note": "fence_13",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_13.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 374,
+      "name": "fence_14",
+      "note": "fence_14",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_14.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 375,
+      "name": "fence_15",
+      "note": "fence_15",
+      "group": "fence",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fence_15.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/fence-horizontal.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "central upright post plus rotated generated rail arms; continuous rail cores and canonical 2px ports",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 380,
+      "name": "flower",
+      "note": "flower",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/flower.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/flower.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "outer2 grass",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 381,
+      "name": "well",
+      "note": "well",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/well.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/well.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "outer2 grass",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 382,
+      "name": "sign",
+      "note": "sign",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/sign.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/sign.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated symbol mask separately sampled at 8x5 maximum and expanded2 into32px master; board frame/post fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 383,
+      "name": "shop_sign",
+      "note": "shop_sign",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shop_sign.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/shop-sign-r002.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated symbol mask separately sampled at 8x5 maximum and expanded2 into32px master; board frame/post fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 384,
+      "name": "inn_sign",
+      "note": "inn_sign",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/inn_sign.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/inn-sign.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated symbol mask separately sampled at 8x5 maximum and expanded2 into32px master; board frame/post fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 385,
+      "name": "healer_sign",
+      "note": "healer_sign",
+      "group": "town-object",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/healer_sign.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/healer-sign.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "generated symbol mask separately sampled at 8x5 maximum and expanded2 into32px master; board frame/post fixed",
+        "new_image_generation": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 390,
+      "name": "town_tree_nw",
+      "note": "town_tree_nw",
+      "group": "tree",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/town_tree_nw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/reference/style-atlas.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "comparison raw tree crop -> BOX64/palette -> outer and internal2px seams -> four32px cells",
+        "new_image_generation": false,
+        "upstream_original_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+        "extraction_repository_path": "assets/tilesets/town-generated-r001/source/reference/comparison-extraction.json"
+      },
+      "rect": {
+        "x": 320,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 391,
+      "name": "town_tree_ne",
+      "note": "town_tree_ne",
+      "group": "tree",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/town_tree_ne.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/reference/style-atlas.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "comparison raw tree crop -> BOX64/palette -> outer and internal2px seams -> four32px cells",
+        "new_image_generation": false,
+        "upstream_original_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+        "extraction_repository_path": "assets/tilesets/town-generated-r001/source/reference/comparison-extraction.json"
+      },
+      "rect": {
+        "x": 352,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 392,
+      "name": "town_tree_sw",
+      "note": "town_tree_sw",
+      "group": "tree",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/town_tree_sw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/reference/style-atlas.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "comparison raw tree crop -> BOX64/palette -> outer and internal2px seams -> four32px cells",
+        "new_image_generation": false,
+        "upstream_original_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+        "extraction_repository_path": "assets/tilesets/town-generated-r001/source/reference/comparison-extraction.json"
+      },
+      "rect": {
+        "x": 384,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 393,
+      "name": "town_tree_se",
+      "note": "town_tree_se",
+      "group": "tree",
+      "tags": [
+        "candidate",
+        "town",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/town_tree_se.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/reference/style-atlas.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "comparison raw tree crop -> BOX64/palette -> outer and internal2px seams -> four32px cells",
+        "new_image_generation": false,
+        "upstream_original_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+        "extraction_repository_path": "assets/tilesets/town-generated-r001/source/reference/comparison-extraction.json"
+      },
+      "rect": {
+        "x": 416,
+        "y": 288,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "water-00",
+      "frames": [
+        100,
+        116,
+        132,
+        148
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-01",
+      "frames": [
+        101,
+        117,
+        133,
+        149
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-02",
+      "frames": [
+        102,
+        118,
+        134,
+        150
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-03",
+      "frames": [
+        103,
+        119,
+        135,
+        151
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-04",
+      "frames": [
+        104,
+        120,
+        136,
+        152
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-05",
+      "frames": [
+        105,
+        121,
+        137,
+        153
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-06",
+      "frames": [
+        106,
+        122,
+        138,
+        154
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-07",
+      "frames": [
+        107,
+        123,
+        139,
+        155
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-08",
+      "frames": [
+        108,
+        124,
+        140,
+        156
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-09",
+      "frames": [
+        109,
+        125,
+        141,
+        157
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-10",
+      "frames": [
+        110,
+        126,
+        142,
+        158
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-11",
+      "frames": [
+        111,
+        127,
+        143,
+        159
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-12",
+      "frames": [
+        112,
+        128,
+        144,
+        160
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-13",
+      "frames": [
+        113,
+        129,
+        145,
+        161
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-14",
+      "frames": [
+        114,
+        130,
+        146,
+        162
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "water-15",
+      "frames": [
+        115,
+        131,
+        147,
+        163
+      ],
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [
+    {
+      "id": "town-water",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 101,
+        "2": 102,
+        "3": 103,
+        "4": 104,
+        "5": 105,
+        "6": 106,
+        "7": 107,
+        "8": 108,
+        "9": 109,
+        "10": 110,
+        "11": 111,
+        "12": 112,
+        "13": 113,
+        "14": 114,
+        "15": 115
+      }
+    },
+    {
+      "id": "town-dirt-road",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 20,
+        "1": 21,
+        "2": 22,
+        "3": 23,
+        "4": 24,
+        "5": 25,
+        "6": 26,
+        "7": 27,
+        "8": 28,
+        "9": 29,
+        "10": 30,
+        "11": 31,
+        "12": 32,
+        "13": 33,
+        "14": 34,
+        "15": 35
+      }
+    },
+    {
+      "id": "town-stone-road",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 200,
+        "1": 201,
+        "2": 202,
+        "3": 203,
+        "4": 204,
+        "5": 205,
+        "6": 206,
+        "7": 207,
+        "8": 208,
+        "9": 209,
+        "10": 210,
+        "11": 211,
+        "12": 212,
+        "13": 213,
+        "14": 214,
+        "15": 215
+      }
+    },
+    {
+      "id": "town-fence",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 360,
+        "1": 361,
+        "2": 362,
+        "3": 363,
+        "4": 364,
+        "5": 365,
+        "6": 366,
+        "7": 367,
+        "8": 368,
+        "9": 369,
+        "10": 370,
+        "11": 371,
+        "12": 372,
+        "13": 373,
+        "14": 374,
+        "15": 375
+      }
+    }
+  ],
+  "groups": []
+}
