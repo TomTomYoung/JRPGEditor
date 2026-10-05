@@ -1,0 +1,986 @@
+{
+  "date": "2026-10-05",
+  "browser": "133.0.6943.0",
+  "results": [
+    {
+      "collection": "overworld-grass-swamp-generated-r001-32",
+      "tiles": 17,
+      "new_boundary_shapes": 14,
+      "connection_adjusted_existing": 1,
+      "reused_grass": 2,
+      "sample_dimensions": [
+        768,
+        576
+      ],
+      "autotile_masks": 0,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 1,
+          "filename": "overworld-grass-swamp-generated-r001-32-1.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 3,
+          "filename": "overworld-grass-swamp-generated-r001-32-3.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 5,
+          "filename": "overworld-grass-swamp-generated-r001-32-5.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 7,
+          "filename": "overworld-grass-swamp-generated-r001-32-7.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 15,
+          "filename": "overworld-grass-swamp-generated-r001-32-15.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "grass_a",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17,
+      "selected_png_pixel_checks": 17,
+      "repeat_png_pixel_checks": 17,
+      "sample_png_pixels_match": true
+    },
+    {
+      "collection": "overworld-grass-swamp-generated-r001-16",
+      "tiles": 17,
+      "new_boundary_shapes": 14,
+      "connection_adjusted_existing": 1,
+      "reused_grass": 2,
+      "sample_dimensions": [
+        384,
+        288
+      ],
+      "autotile_masks": 0,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 1,
+          "filename": "overworld-grass-swamp-generated-r001-16-1.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 3,
+          "filename": "overworld-grass-swamp-generated-r001-16-3.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 5,
+          "filename": "overworld-grass-swamp-generated-r001-16-5.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 7,
+          "filename": "overworld-grass-swamp-generated-r001-16-7.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 15,
+          "filename": "overworld-grass-swamp-generated-r001-16-15.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "grass_a",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_01",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_02",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_03",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_04",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_05",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_06",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_07",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_08",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_09",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_10",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_11",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_12",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_13",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_swamp_14",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "swamp_connected",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "editable_mask_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b_context",
+          "field": "fixed_mask_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 17,
+      "selected_png_pixel_checks": 17,
+      "repeat_png_pixel_checks": 17,
+      "sample_png_pixels_match": true
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "17 source images per collection via HTTP; representative PNG downloads1/3/5/7/15; all17 tile selections and selected/repeat PNG pixel checks; full sample PNG pixel comparison; editor transfer; manual corner-mask placement; repeated preview pixel fidelity does not imply self-tiling for mixed boundaries; no gameplay apply"
+}
