@@ -1,0 +1,31 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "town-generated-r001",
+  "collection_id": "town-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 158,
+  "representatives": 110,
+  "animations": 16,
+  "autotiles": 4,
+  "minimum_role_keys": 18,
+  "new_or_reprocessed_slots": 69,
+  "reused_slots": 89,
+  "generation_calls": 14,
+  "selected_new_originals": 13,
+  "retained_initials": 1,
+  "method": "archived image generation -> BOX32 -> shared16 palette -> deterministic modular composition -> BOX16 -> shared16 palette",
+  "master_collection_id": "town-generated-r001-32",
+  "manual_aipaint_used": false,
+  "dither": false,
+  "limitations": [
+    "矩形建物の南向き正面を手動で組みます。壁・屋根の自動ブラシは含みません。",
+    "開閉扉は画像の2状態です。通行・イベント・入場・店・宿・治療の処理は設定していません。",
+    "水際は既存4近傍方式。異なる角文脈の全辺接続は保証しません。",
+    "橋は静止画像。直線岸の隣接水4位相と接続します。角の岸・1マス両岸橋・橋下水アニメーションは別工程です。",
+    "部材と配置の確認用candidate。町の完成マップ・城内・室内tileset・正式採用は別工程です。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reviewer": "assistant",
+  "user_approved": false,
+  "status": "candidate",
+  "inspected": [
+    "evidence/doors-and-services.png",
+    "evidence/building-assembly.png",
+    "evidence/sample-16-f0.png",
+    "evidence/library-16.png",
+    "evidence/editor-16.png",
+    "evidence/library-16-mobile.png"
+  ],
+  "observations": [
+    "16px doors remain visibly closed/open; outer frame fixed.",
+    "Five rectangular modular buildings and two road materials are distinguishable.",
+    "The original one-cell tree felt too small; the primary town tree was reprocessed into2x2 cells, while ID4 remains a comparison.",
+    "Generated sign glyphs were separately sampled into32px masters; the first shop bag was regenerated after the5x8 reduction lost its silhouette. Symbols remain a visual review item.",
+    "The sample map is a sparse visual fixture, with no gameplay or service settings.",
+    "The editor atlas labels overlap at low zoom. Mobile page overflow is0, while its long collection list and sample internal canvas extent remain existing UI limitations."
+  ],
+  "limitations": [
+    "Only rectangular south-facing buildings and explicit door states.",
+    "Water corner-context and static bridge limits inherited from upstream.",
+    "No claim of final art approval or finished playable town."
+  ]
+}

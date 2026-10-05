@@ -2,7 +2,7 @@
 
 制作日: 2026-10-05 (JST)。基準masterはPR #54マージ後の `d79bfd0e6793c80cc63afca3fa97e6d583228c84` です。
 
-制作済みの生成candidateを [overworld-integrated-generated-r001](../assets/tilesets/overworld-integrated-generated-r001/README.md) にまとめました。32px原稿と16px派生を独立した2コレクションへ登録し、素材管理は30コレクションです。各172枚、代表94枚、31アニメーション、2種類の4近傍autotileを持ちます。既存collection・旧マップ・承認状態は保持し、統合版も `candidate`、`user_approved: false` です。
+制作済みの生成candidateを [overworld-integrated-generated-r001](../assets/tilesets/overworld-integrated-generated-r001/README.md) にまとめました。32px原稿と16px派生を独立した2コレクションへ登録し、この時点で素材管理は30コレクションでした。各172枚、代表94枚、31アニメーション、2種類の4近傍autotileを持ちます。既存collection・旧マップ・承認状態は保持し、統合版も `candidate`、`user_approved: false` です。
 
 ## 選択元とID
 
@@ -60,7 +60,7 @@
 
 チップ編集画面へ各172枚・31アニメーション・2自動接続定義を渡し、全定義のIDと時間を照合しました。実時間の再生は全面水と対角沼を各寸法で確認しています。ページ例外・HTTPエラー0、390px幅のページ全体の横はみ出し0pxです。配置Canvasには内部表示領域内のはみ出しがあり、Canvas全体の収まりとは区別します。既存編集画面のAtlasは低倍率でラベルが重なるため、拡大または左側一覧を使います。[browser-validation.json](../assets/tilesets/overworld-integrated-generated-r001/evidence/browser-validation.json) に観測範囲を記録しています。
 
-Manifestの検証・serialize/parse一致、全出典ID、元animation/autotileとの対応、時間境界、四隅配置360セル、候補状態を確認しました。ローカル非monster範囲のNode111テストと静的チェックも成功しています。全リポジトリのNodeテストと素材管理CIは、このPRの対象commitと結果を対応させて記録します。
+Manifestの検証・serialize/parse一致、全出典ID、元animation/autotileとの対応、時間境界、四隅配置360セル、候補状態を確認しました。ローカル非monster範囲のNode111テストと静的チェックも成功しています。PR #55のhead `1a2bef7ec02c213d9536068eccbb7cf9eb74468c` で [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37302091836)（149件）と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37302091915)（Node149件・ブラウザー17件）が成功しました。PR #55はmaster `2159c239ed720726a97a4d7836fc1e7ff4284e36` へマージ済みです。
 
 ```sh
 python assets/tilesets/overworld-integrated-generated-r001/scripts/reproduce.py
@@ -68,4 +68,4 @@ node assets/tilesets/overworld-integrated-generated-r001/scripts/verify_manifest
 DQ1_CHROMIUM=/path/to/chromium node assets/tilesets/overworld-integrated-generated-r001/scripts/verify_browser.cjs
 ```
 
-再現スクリプトは既定で読取検証し、`--output` ではバッチ外の新しいディレクトリへだけ出力します。保存済みの完成PNGから統合を再現するもので、画像生成を再実行しません。次は [townの最低部材](./asset-production-plan.md#106-次バッチ-townの最低部材) です。統合candidateの制作と、正式採用・既存マップ切替は別工程です。
+再現スクリプトは既定で読取検証し、`--output` ではバッチ外の新しいディレクトリへだけ出力します。保存済みの完成PNGから統合を再現するもので、画像生成を再実行しません。後続の [townの最低部材](./town-generated-r001.md) もcandidate制作済みです。統合candidateの制作と、正式採用・既存マップ切替は別工程です。
