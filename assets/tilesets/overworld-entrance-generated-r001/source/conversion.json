@@ -1,0 +1,92 @@
+{
+  "base_master": "91ad5072c0a81c470c4db51528528038501f75e3",
+  "original_sha256": "62f6c489c01a2f2d56539014387cbdadbb19115072cf6f14cfab95d3dfae833d",
+  "crop_xyxy": [
+    0,
+    0,
+    1254,
+    1254
+  ],
+  "source_size": [
+    1254,
+    1254
+  ],
+  "resize": "Pillow BOX",
+  "quantization": "nearest squared RGB distance; first palette color wins ties",
+  "palette_colors": 16,
+  "dither": false,
+  "castle_adjustment": "set outer two rows and columns of existing32 to palette3; derive16 from adjusted32",
+  "town_adjustment": "none",
+  "cave_adjustment": "none; byte-identical reuse",
+  "derived16": "BOX from finished32, same palette",
+  "dependencies": [
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/palette.json",
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/source/generated/extraction.json",
+      "sha256": "916789d7b644aa1e8b411107f416e40d276d64f1e22a5c9b91d480a7af311072"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/source/generated/prompt.txt",
+      "sha256": "012ed3200330d23878c0051630d4f26a221a2d28b6c9192a30300a03bc5d2688"
+    },
+    {
+      "repository_path": "assets/tilesets/overworld/manifest.json",
+      "sha256": "a83c6ce79060997b2d9e2fa33ec48a77aa3221cf3844773e6b96018356cdcde5"
+    },
+    {
+      "repository_path": "assets/tilesets/overworld/atlas.png",
+      "sha256": "d5e00f9c63ad3b7b0c77032d3d8995e6a21829baacfb8e4eeff44732ee4c21f9"
+    },
+    {
+      "repository_path": "scripts/overworld-art.mjs",
+      "sha256": "e497eb94182bd8133cff53605af7b322cc7852bf7c7622626eda709f60069010"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_b.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/cottage.png",
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/castle.png",
+      "sha256": "85530d90e274a1c4e5054c5d201773d1ebd8201afc9505ee17bc4540a128ee6d"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/cave.png",
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_b.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/cottage.png",
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/castle.png",
+      "sha256": "4923cb05264b91a10eacf299b0e3d8fd85cad5acd102e3f34efc713f342341fd"
+    },
+    {
+      "repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/cave.png",
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    }
+  ]
+}

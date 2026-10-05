@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-最新確認: [PR #52](https://github.com/TomTomYoung/DQ1Editor/pull/52) は2026-10-05 (JST) にmasterへマージ済みです。確認基準commitは `a4c2f7e72b49ad57d63c04abcad79554a4691327` です。今回の草／沼境界アニメーションまでcandidateとして保存し、素材管理は26コレクションです。次は町・城・洞窟の入口用途を整理します。マージと素材の正式採用は別で、生成版への既存マップ切替は未実施です。
+最新確認: [PR #53](https://github.com/TomTomYoung/DQ1Editor/pull/53) は2026-10-05 (JST) にmasterへマージ済みです。確認基準commitは `91ad5072c0a81c470c4db51528528038501f75e3` です。町・城・洞窟の入口候補を整理しました。町は3棟の新規生成、城は比較版の草地外周だけ調整、洞窟は比較版を再利用しています。32px・16px各6枚は入口3枚・草地A/B・比較用の民家です。独立2コレクションを加え、素材管理は28コレクションです。次は生成版フィールドの統合です。マージと正式採用は別で、既存マップ切替は未実施です。
 
 詳細進捗:
 
@@ -243,19 +243,22 @@ overworld-grass-swamp-generated-r001: 草／沼静止境界14形状 + 全面沼�
 overworld-grass-swamp-animation-generated-r001: 境界追加28 + 全面沼位相調整2 + 静止再利用17
 32px/16pxの独立2コレクション、各47枚、15ループ、300ms×3コマ、candidate
 f0と水面・固定マスクを保持、全位相412,704画素の辺照合、autotiles 0
-素材管理は合計26コレクション
+overworld-entrance-generated-r001: 町・城・洞窟の入口3種、民家との用途を整理
+32px/16pxの独立2コレクション、各6枚 = 入口3 + 草地A/B + 比較民家
+町の新原画1、城の外周32px7画素/16px1画素調整、洞窟・草・民家は再利用
+素材管理は合計28コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
-詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)、[生成道路r001](./overworld-road-generated-r001.md)、[生成橋端部r001](./overworld-bridge-generated-r001.md)、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)、[生成草／砂漠境界r001](./overworld-grass-desert-generated-r001.md)、[生成草／沼静止境界r001](./overworld-grass-swamp-generated-r001.md)、[生成草／沼境界アニメーションr001](./overworld-grass-swamp-animation-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。道路はセット内の全接続辺と画像上の出口方向を検査し、全16形状を含む配置見本と素材管理での表示を確認しました。比較版道路4枚との混在接続は保証しません。生成補完4チップも両寸法でPNG取得と編集画面への受渡しを確認済みです。橋端部4方向は直線岸・静止f0で制作済みです。道路の対応出口と既存縦橋、接続調整した横橋の両寸法の辺を検査し、川幅3/5/7マスの配置を確認しました。比較版横橋は保持し、連続配置には今回の調整版を使います。沼はf0を保持して追加2フレームを制作し、3コマ再生を素材管理・編集画面で確認しました。16pxで各遷移4〜6画素が変化し、全位相の反復辺は一致します。草／土の境界14形状は四隅の材質で接続します。全対応辺と24×18の配置を両寸法で確認しました。対角mask5/10の土は分離し、中央の草は接続します。全面土は比較版外周2pxを調整した別候補です。現行N/E/S/Wブラシへは登録せず、手動配置用としています。草／沼静止境界も14形状を制作し、対角の沼2領域・草地1領域と全対応辺を検証しました。草／沼境界14形状と全面沼も3コマ化し、全位相の接続と固定領域0変化、素材管理・編集画面での再生を確認しました。corner型自動ブラシ、角の岸、1マス橋、橋下の水アニメーション、正式採用・既存マップへの適用は未実施です。
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)、[生成道路r001](./overworld-road-generated-r001.md)、[生成橋端部r001](./overworld-bridge-generated-r001.md)、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)、[生成草／砂漠境界r001](./overworld-grass-desert-generated-r001.md)、[生成草／沼静止境界r001](./overworld-grass-swamp-generated-r001.md)、[生成草／沼境界アニメーションr001](./overworld-grass-swamp-animation-generated-r001.md)、[生成町・城・洞窟入口r001](./overworld-entrance-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。道路はセット内の全接続辺と画像上の出口方向を検査し、全16形状を含む配置見本と素材管理での表示を確認しました。比較版道路4枚との混在接続は保証しません。生成補完4チップも両寸法でPNG取得と編集画面への受渡しを確認済みです。橋端部4方向は直線岸・静止f0で制作済みです。道路の対応出口と既存縦橋、接続調整した横橋の両寸法の辺を検査し、川幅3/5/7マスの配置を確認しました。比較版横橋は保持し、連続配置には今回の調整版を使います。沼はf0を保持して追加2フレームを制作し、3コマ再生を素材管理・編集画面で確認しました。16pxで各遷移4〜6画素が変化し、全位相の反復辺は一致します。草／土の境界14形状は四隅の材質で接続します。全対応辺と24×18の配置を両寸法で確認しました。対角mask5/10の土は分離し、中央の草は接続します。全面土は比較版外周2pxを調整した別候補です。現行N/E/S/Wブラシへは登録せず、手動配置用としています。草／沼静止境界も14形状を制作し、対角の沼2領域・草地1領域と全対応辺を検証しました。草／沼境界14形状と全面沼も3コマ化し、全位相の接続と固定領域0変化、素材管理・編集画面での再生を確認しました。corner型自動ブラシ、角の岸、1マス橋、橋下の水アニメーション、正式採用・既存マップへの適用は未実施です。
 
 次に作るべき素材:
 
 ```text
-町・城・洞窟の入口用途の整理（cottage/castle/caveの16px判別と用途確認）
+生成版フィールドの統合（出典・ID対応・寸法別Manifest/Atlas・配置の検証）
 ```
 
-次バッチの制作範囲・保存物・検証条件は [制作計画10.4](./asset-production-plan.md#104-次バッチ-町城洞窟の入口用途の整理) を参照します。草／沼境界の追加位相は今回のcandidateとして制作済みです。静止f0、水面・固定マスク、草・泥・葦・外周は保持しています。入口用途は、比較候補が存在することと用途確定・採用を分けて確認します。
+次バッチの制作範囲・保存物・検証条件は [制作計画10.5](./asset-production-plan.md#105-次バッチ-生成版フィールドの統合) を参照します。入口3種の候補は [生成町・城・洞窟入口r001](./overworld-entrance-generated-r001.md) とusage-map.jsonに整理済みです。内部の町・城・ダンジョン部材、通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -277,7 +280,7 @@ barrier
 次:
 
 ```text
-生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。次は町・城・洞窟の入口用途の整理
+生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。次は生成版フィールドの統合
 生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
 town tileset
 interior tileset
@@ -292,7 +295,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計26コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計28コレクションです。
 
 推奨asset構成:
 
@@ -400,7 +403,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 ```text
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
-→ 町・城・洞窟の入口用途を次バッチへ。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
+→ 生成版フィールドの統合を次バッチへ。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
 → 町・室内・城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```

@@ -1,0 +1,317 @@
+{
+  "passed": true,
+  "runtime": {
+    "pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "original_calls": 1,
+  "new_town_per_size": 1,
+  "castle_adjusted_per_size": 1,
+  "byte_reused_per_size": 4,
+  "images": [
+    {
+      "name": "grass_a",
+      "size": 32,
+      "colors": 2,
+      "opaque": true,
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "name": "grass_b",
+      "size": 32,
+      "colors": 4,
+      "opaque": true,
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "name": "town_entrance",
+      "size": 32,
+      "colors": 10,
+      "opaque": true,
+      "sha256": "ac0040627b19bdb8883e349dc7cc21a2abff2d47334fcdccb22640fe63813a00"
+    },
+    {
+      "name": "castle_entrance",
+      "size": 32,
+      "colors": 9,
+      "opaque": true,
+      "sha256": "29285cbe5cce66e0a652facfbba2d771573c4a07b5b41d0c3e4c78a2621b7fb4"
+    },
+    {
+      "name": "cave_entrance",
+      "size": 32,
+      "colors": 9,
+      "opaque": true,
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "name": "cottage",
+      "size": 32,
+      "colors": 11,
+      "opaque": true,
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "name": "grass_a",
+      "size": 16,
+      "colors": 1,
+      "opaque": true,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "name": "grass_b",
+      "size": 16,
+      "colors": 1,
+      "opaque": true,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "name": "town_entrance",
+      "size": 16,
+      "colors": 6,
+      "opaque": true,
+      "sha256": "0a2ce86824de328a8050c1f8b82a54860125b64c875cd4e0cc0a8de193d2a488"
+    },
+    {
+      "name": "castle_entrance",
+      "size": 16,
+      "colors": 7,
+      "opaque": true,
+      "sha256": "fc91fbd9113618ea0c92475e5d43680a91f0206eeb97c2b64a5f2411d8bf75ac"
+    },
+    {
+      "name": "cave_entrance",
+      "size": 16,
+      "colors": 9,
+      "opaque": true,
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    },
+    {
+      "name": "cottage",
+      "size": 16,
+      "colors": 8,
+      "opaque": true,
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    }
+  ],
+  "reused": [
+    {
+      "name": "grass_a",
+      "size": 32,
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "byte_identical": true
+    },
+    {
+      "name": "grass_b",
+      "size": 32,
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb",
+      "byte_identical": true
+    },
+    {
+      "name": "cave_entrance",
+      "size": 32,
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e",
+      "byte_identical": true
+    },
+    {
+      "name": "cottage",
+      "size": 32,
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18",
+      "byte_identical": true
+    },
+    {
+      "name": "grass_a",
+      "size": 16,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+      "byte_identical": true
+    },
+    {
+      "name": "grass_b",
+      "size": 16,
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+      "byte_identical": true
+    },
+    {
+      "name": "cave_entrance",
+      "size": 16,
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c",
+      "byte_identical": true
+    },
+    {
+      "name": "cottage",
+      "size": 16,
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee",
+      "byte_identical": true
+    }
+  ],
+  "castle_changes": [
+    {
+      "size": 32,
+      "count": 7,
+      "pixels": [
+        {
+          "x": 30,
+          "y": 14,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 30,
+          "y": 15,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 30,
+          "y": 16,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 30,
+          "y": 17,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 1,
+          "y": 18,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        },
+        {
+          "x": 30,
+          "y": 18,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "count": 1,
+      "pixels": [
+        {
+          "x": 15,
+          "y": 7,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            86,
+            132,
+            71,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "size": 32,
+      "oriented_pairs": 144,
+      "pixel_comparisons": 4608,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "oriented_pairs": 144,
+      "pixel_comparisons": 2304,
+      "mismatches": 0
+    }
+  ],
+  "sample_edges": [
+    {
+      "size": 32,
+      "adjacencies": 448,
+      "pixel_comparisons": 14336,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "adjacencies": 448,
+      "pixel_comparisons": 7168,
+      "mismatches": 0
+    }
+  ]
+}

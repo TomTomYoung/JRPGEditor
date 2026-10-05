@@ -1,0 +1,283 @@
+{
+  "passed": true,
+  "base_master": "91ad5072c0a81c470c4db51528528038501f75e3",
+  "new_generation_calls": 1,
+  "collections_added": 2,
+  "catalog_collections": 28,
+  "tiles_per_size": 6,
+  "entrances_per_size": 3,
+  "support_comparison_per_size": 3,
+  "source_pngs": 12,
+  "decoded_pngs": 28,
+  "pngs": [
+    {
+      "path": "evidence/contact-sheet.png",
+      "size": [
+        980,
+        840
+      ],
+      "sha256": "cc0ed4cefcfe7bd49533803e86ad0790ef810ebccf6bc5b4e09186adaf415b42"
+    },
+    {
+      "path": "evidence/editor-16.png",
+      "size": [
+        1500,
+        1119
+      ],
+      "sha256": "aa46f2fac618e43878af9a3740ae313097716784a16b483932822e43b91f0fd5"
+    },
+    {
+      "path": "evidence/editor-32.png",
+      "size": [
+        1500,
+        1119
+      ],
+      "sha256": "09da9bba0b03930f19dbed3351326231ba8cb357648df224299e438b1966e0a3"
+    },
+    {
+      "path": "evidence/entrances-16-zoom.png",
+      "size": [
+        768,
+        192
+      ],
+      "sha256": "8fd1c1586b36b3fb27caf3ea730b35943538b647b2e8efc466d76899c513af31"
+    },
+    {
+      "path": "evidence/entrances-16.png",
+      "size": [
+        64,
+        16
+      ],
+      "sha256": "23da363906a84406697cf8ca0be39be582884d71a42e401c8179ad6ca66b7735"
+    },
+    {
+      "path": "evidence/entrances-32-zoom.png",
+      "size": [
+        768,
+        192
+      ],
+      "sha256": "dfc08eb93a2a84c08477a30b543ebe3fb2565cc5eb07bd66c4dd50ebab7e29c8"
+    },
+    {
+      "path": "evidence/entrances-32.png",
+      "size": [
+        128,
+        32
+      ],
+      "sha256": "ba305921677bab766bc576823ba9c3a2c614294a6ea903bad78f3d57d2e6618e"
+    },
+    {
+      "path": "evidence/library-16-mobile.png",
+      "size": [
+        390,
+        5115
+      ],
+      "sha256": "b4278a067b0dd2c366057d3f3b16db97204f4d7865f52db7101033ba38e4d225"
+    },
+    {
+      "path": "evidence/library-16.png",
+      "size": [
+        1500,
+        3454
+      ],
+      "sha256": "adabd2ca9e4f53261f965316af8b04d2416a5ba47685ac78b3071985c67497c7"
+    },
+    {
+      "path": "evidence/library-32.png",
+      "size": [
+        1500,
+        3454
+      ],
+      "sha256": "7edecb0d495156e99790e77dd428bdcb9936a2d1e3494e77977545955b48eac9"
+    },
+    {
+      "path": "generated-16/atlas.png",
+      "size": [
+        48,
+        32
+      ],
+      "sha256": "bff9ec5f56788d9e2935aef9d9683cc265042607051f26b1486a30560fe1db1e"
+    },
+    {
+      "path": "generated-16/sample-map.png",
+      "size": [
+        320,
+        192
+      ],
+      "sha256": "bb757dfd22e2f880de56b0d663ebc3a1ebc839f7f057bd68cb55ff0220cc3fbb"
+    },
+    {
+      "path": "generated-16/source/castle_entrance.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "fc91fbd9113618ea0c92475e5d43680a91f0206eeb97c2b64a5f2411d8bf75ac"
+    },
+    {
+      "path": "generated-16/source/cave_entrance.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    },
+    {
+      "path": "generated-16/source/cottage.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    },
+    {
+      "path": "generated-16/source/grass_a.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "generated-16/source/grass_b.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "generated-16/source/town_entrance.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "0a2ce86824de328a8050c1f8b82a54860125b64c875cd4e0cc0a8de193d2a488"
+    },
+    {
+      "path": "generated-32/atlas.png",
+      "size": [
+        96,
+        64
+      ],
+      "sha256": "72269b601d8f110de7e20cefdea5f5c40e549592db9ac29e5ddacf3e5999162d"
+    },
+    {
+      "path": "generated-32/sample-map.png",
+      "size": [
+        640,
+        384
+      ],
+      "sha256": "f348a323299c4bb0b1194cc9b33120cb3cd45c56ef89529ffd2402e142bb0319"
+    },
+    {
+      "path": "generated-32/source/castle_entrance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "29285cbe5cce66e0a652facfbba2d771573c4a07b5b41d0c3e4c78a2621b7fb4"
+    },
+    {
+      "path": "generated-32/source/cave_entrance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "path": "generated-32/source/cottage.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "path": "generated-32/source/grass_a.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "generated-32/source/grass_b.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "generated-32/source/town_entrance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ac0040627b19bdb8883e349dc7cc21a2abff2d47334fcdccb22640fe63813a00"
+    },
+    {
+      "path": "source/generated/town-entrance.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "62f6c489c01a2f2d56539014387cbdadbb19115072cf6f14cfab95d3dfae833d"
+    },
+    {
+      "path": "source/reference/comparison-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0"
+    }
+  ],
+  "new_town_per_size": 1,
+  "castle_adjusted_per_size": 1,
+  "byte_reused_per_size": 4,
+  "castle_changed_pixels": {
+    "32": 7,
+    "16": 1
+  },
+  "edge_pixel_comparisons": 28416,
+  "edge_mismatches": 0,
+  "local_node_tests": {
+    "tests": 111,
+    "pass": 111,
+    "fail": 0,
+    "scope": "available non-monster subset; complete tests in PR CI"
+  },
+  "browser_collections": 2,
+  "selected_png_checks": 12,
+  "repeat_png_checks": 12,
+  "sample_png_checks": 2,
+  "png_downloads": 8,
+  "editor_tiles_per_size": 6,
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "protected_local_files_unchanged": 1754,
+  "intentional_existing_file_changes": [
+    "assets/catalog.json",
+    "doc/HANDOFF.md",
+    "doc/README.md",
+    "doc/TODO.md",
+    "doc/asset-library.md",
+    "doc/asset-missing-list.md",
+    "doc/asset-production-plan.md",
+    "doc/overworld-grass-swamp-animation-generated-r001.md",
+    "doc/progress.md",
+    "test/asset-library.test.mjs"
+  ],
+  "relative_links_verified_locally": 166,
+  "remote_link_candidates": [
+    "assets/monsters/rendered/manifest.json",
+    "assets/monsters/rendered/manifest.json"
+  ],
+  "existing_maps_and_assets_unchanged": true
+}
