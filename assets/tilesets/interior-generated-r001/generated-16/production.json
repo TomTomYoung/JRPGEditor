@@ -1,0 +1,22 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "interior-generated-r001",
+  "collection_id": "interior-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 72,
+  "minimum_role_keys": 13,
+  "generation_calls": 12,
+  "method": "image generation -> archived RGBA -> BOX32 / shared16 palette -> modular composition / floor variants -> BOX16 / shared16 palette",
+  "animations": 0,
+  "autotiles": 0,
+  "manual_aipaint_used": false,
+  "limitations": [
+    "矩形室内の手動配置。扉は北壁用。",
+    "家具は木床・石床ごとの複数マス組み立て。",
+    "暖炉は静止画。扉は開閉画像で、通行・接触・遷移は未設定。"
+  ]
+}

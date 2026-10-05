@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "batch": "interior-generated-r001",
+  "base_commit": "959844f712e9e3f93421025031c0db99c29f1643",
+  "method": "image generation -> archived RGBA -> BOX32 / shared16 palette -> modular composition / floor variants -> BOX16 / shared16 palette",
+  "sources": {
+    "wood-floor": {
+      "path": "source/generated/wood-floor.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "d8d827fb051849b11a560efc4b8669839145bcdf5bd993df3402bb7f11e1226b",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/wood-floor.en.txt",
+      "japanese_prompt": "source/prompts/wood-floor.ja.txt",
+      "reference": null
+    },
+    "stone-floor": {
+      "path": "source/generated/stone-floor.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/stone-floor.en.txt",
+      "japanese_prompt": "source/prompts/stone-floor.ja.txt",
+      "reference": null
+    },
+    "wall": {
+      "path": "source/generated/wall.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "397497a5a612b3e5c701563a62e3d258af1bc06b722181b7920714adb0f37233",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/wall.en.txt",
+      "japanese_prompt": "source/prompts/wall.ja.txt",
+      "reference": null
+    },
+    "counter": {
+      "path": "source/generated/counter.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "c8542c517f4eb00cf10080a0ca562fe84e30445a2903d7ce7cd1dbf92e6a228a",
+      "crop": [
+        60,
+        206,
+        1477,
+        801
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/counter.en.txt",
+      "japanese_prompt": "source/prompts/counter.ja.txt",
+      "reference": null
+    },
+    "shelf": {
+      "path": "source/generated/shelf.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "37c9aa43bf25d7ad78978425f7d9e8153888b0f09009cbedc1002e7ccf8baa25",
+      "crop": [
+        144,
+        225,
+        1113,
+        1025
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/shelf.en.txt",
+      "japanese_prompt": "source/prompts/shelf.ja.txt",
+      "reference": null
+    },
+    "table": {
+      "path": "source/generated/table.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "53afe0eaa14311e0ac46c141fe52372a79c2d083eefb3f2e3474c088c6dd82b3",
+      "crop": [
+        95,
+        284,
+        1159,
+        965
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/table.en.txt",
+      "japanese_prompt": "source/prompts/table.ja.txt",
+      "reference": null
+    },
+    "chair": {
+      "path": "source/generated/chair.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fe7e1f63b2a893dd15e15300af021b6ce928c2f23543dbc3d8a77a48196a3db6",
+      "crop": [
+        200,
+        116,
+        1055,
+        1138
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/chair.en.txt",
+      "japanese_prompt": "source/prompts/chair.ja.txt",
+      "reference": null
+    },
+    "bed": {
+      "path": "source/generated/bed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "7e2904505576bcbb156c62e8055992f10d3f31033abb5ae3dbc366d6ca48f87b",
+      "crop": [
+        367,
+        66,
+        888,
+        1182
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/bed.en.txt",
+      "japanese_prompt": "source/prompts/bed.ja.txt",
+      "reference": null
+    },
+    "fireplace": {
+      "path": "source/generated/fireplace.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "6a5c6e99baf626ecf469ee3e2e1307740329825adb39a6c576120319214e0e49",
+      "crop": [
+        55,
+        126,
+        1201,
+        1078
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/fireplace.en.txt",
+      "japanese_prompt": "source/prompts/fireplace.ja.txt",
+      "reference": null
+    },
+    "rug": {
+      "path": "source/generated/rug.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "ff5c1c3e7d87bd200497ff04a58b00c02787fccc44c99ecfaf861d4f278d2c8c",
+      "crop": [
+        75,
+        165,
+        1465,
+        856
+      ],
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/rug.en.txt",
+      "japanese_prompt": "source/prompts/rug.ja.txt",
+      "reference": null
+    },
+    "door-closed": {
+      "path": "source/generated/door-closed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "214e94601b7e073d8a16c0349e58d3890fca97e07452b74a2c45d0df01a0f138",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/door-closed.en.txt",
+      "japanese_prompt": "source/prompts/door-closed.ja.txt",
+      "reference": null
+    },
+    "door-open": {
+      "path": "source/generated/door-open.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3fc1c64ba4daa72163ea3918ac6726b4e1d4d9062948ef0a80b9cd3e1d0351fe",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/door-open.en.txt",
+      "japanese_prompt": "source/prompts/door-open.ja.txt",
+      "reference": "source/generated/door-closed.png"
+    }
+  },
+  "alpha_threshold": 200,
+  "object_margin": 4,
+  "door_aperture_32": [
+    8,
+    4,
+    24,
+    28
+  ],
+  "furniture_cells": {
+    "counter": [
+      3,
+      1
+    ],
+    "shelf": [
+      2,
+      2
+    ],
+    "table": [
+      2,
+      2
+    ],
+    "chair": [
+      1,
+      1
+    ],
+    "bed": [
+      1,
+      2
+    ],
+    "fireplace": [
+      2,
+      2
+    ],
+    "rug": [
+      3,
+      2
+    ]
+  },
+  "palette_source": "assets/tilesets/town-generated-r001/palette.json",
+  "material_crops": {
+    "wood-floor": [
+      0,
+      0,
+      1254,
+      627
+    ],
+    "stone-floor": [
+      0,
+      0,
+      627,
+      627
+    ]
+  },
+  "tone_conversion": {
+    "material_preresize": [
+      256,
+      256
+    ],
+    "material_min_filter": 3,
+    "wood_contrast": 1.55,
+    "wood_center": 105,
+    "stone_wall_grayscale_contrast": 1.5,
+    "stone_wall_center": 125,
+    "furniture_door_contrast": 1.7,
+    "furniture_door_center": 138,
+    "wood_palette_indices": [
+      0,
+      6,
+      7,
+      8
+    ],
+    "stone_wall_palette_indices": [
+      0,
+      10,
+      11,
+      12,
+      15
+    ],
+    "master_method": "BOX32 followed by nearest RGB palette, 2px fixed seams; 16 derives from completed32 by BOX and same palette"
+  }
+}

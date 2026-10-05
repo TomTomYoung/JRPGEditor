@@ -1,0 +1,438 @@
+{
+  "rooms": [
+    {
+      "name": "bedroom",
+      "floor": "wood",
+      "origin": [
+        1,
+        1
+      ],
+      "width": 12,
+      "height": 12,
+      "door": [
+        7,
+        1
+      ]
+    },
+    {
+      "name": "shop",
+      "floor": "wood",
+      "origin": [
+        15,
+        1
+      ],
+      "width": 12,
+      "height": 12,
+      "door": [
+        21,
+        1
+      ]
+    },
+    {
+      "name": "hall",
+      "floor": "stone",
+      "origin": [
+        29,
+        1
+      ],
+      "width": 12,
+      "height": 15,
+      "door": [
+        35,
+        1
+      ]
+    },
+    {
+      "name": "small",
+      "floor": "stone",
+      "origin": [
+        1,
+        16
+      ],
+      "width": 9,
+      "height": 10,
+      "door": [
+        5,
+        16
+      ]
+    },
+    {
+      "name": "large",
+      "floor": "wood",
+      "origin": [
+        12,
+        16
+      ],
+      "width": 16,
+      "height": 10,
+      "door": [
+        20,
+        16
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "role": "bed",
+      "floor": "wood",
+      "origin": [
+        3,
+        3
+      ],
+      "grid": [
+        [
+          124
+        ],
+        [
+          125
+        ]
+      ]
+    },
+    {
+      "role": "bed",
+      "floor": "wood",
+      "origin": [
+        6,
+        3
+      ],
+      "grid": [
+        [
+          124
+        ],
+        [
+          125
+        ]
+      ]
+    },
+    {
+      "role": "shelf",
+      "floor": "wood",
+      "origin": [
+        9,
+        3
+      ],
+      "grid": [
+        [
+          106,
+          107
+        ],
+        [
+          108,
+          109
+        ]
+      ]
+    },
+    {
+      "role": "rug",
+      "floor": "wood",
+      "origin": [
+        4,
+        7
+      ],
+      "grid": [
+        [
+          136,
+          137,
+          138
+        ],
+        [
+          139,
+          140,
+          141
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "wood",
+      "origin": [
+        9,
+        8
+      ],
+      "grid": [
+        [
+          122
+        ]
+      ]
+    },
+    {
+      "role": "counter",
+      "floor": "wood",
+      "origin": [
+        18,
+        7
+      ],
+      "grid": [
+        [
+          100,
+          101,
+          101,
+          101,
+          102
+        ]
+      ]
+    },
+    {
+      "role": "shelf",
+      "floor": "wood",
+      "origin": [
+        17,
+        3
+      ],
+      "grid": [
+        [
+          106,
+          107
+        ],
+        [
+          108,
+          109
+        ]
+      ]
+    },
+    {
+      "role": "shelf",
+      "floor": "wood",
+      "origin": [
+        23,
+        3
+      ],
+      "grid": [
+        [
+          106,
+          107
+        ],
+        [
+          108,
+          109
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "wood",
+      "origin": [
+        20,
+        5
+      ],
+      "grid": [
+        [
+          122
+        ]
+      ]
+    },
+    {
+      "role": "fireplace",
+      "floor": "stone",
+      "origin": [
+        34,
+        3
+      ],
+      "grid": [
+        [
+          132,
+          133
+        ],
+        [
+          134,
+          135
+        ]
+      ]
+    },
+    {
+      "role": "rug",
+      "floor": "stone",
+      "origin": [
+        33,
+        7
+      ],
+      "grid": [
+        [
+          142,
+          143,
+          144
+        ],
+        [
+          145,
+          146,
+          147
+        ]
+      ]
+    },
+    {
+      "role": "table",
+      "floor": "stone",
+      "origin": [
+        34,
+        10
+      ],
+      "grid": [
+        [
+          118,
+          119
+        ],
+        [
+          120,
+          121
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "stone",
+      "origin": [
+        33,
+        10
+      ],
+      "grid": [
+        [
+          123
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "stone",
+      "origin": [
+        37,
+        10
+      ],
+      "grid": [
+        [
+          123
+        ]
+      ]
+    },
+    {
+      "role": "bed",
+      "floor": "stone",
+      "origin": [
+        3,
+        18
+      ],
+      "grid": [
+        [
+          126
+        ],
+        [
+          127
+        ]
+      ]
+    },
+    {
+      "role": "shelf",
+      "floor": "stone",
+      "origin": [
+        6,
+        18
+      ],
+      "grid": [
+        [
+          110,
+          111
+        ],
+        [
+          112,
+          113
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "stone",
+      "origin": [
+        6,
+        22
+      ],
+      "grid": [
+        [
+          123
+        ]
+      ]
+    },
+    {
+      "role": "counter",
+      "floor": "stone",
+      "origin": [
+        3,
+        22
+      ],
+      "grid": [
+        [
+          103,
+          104,
+          105
+        ]
+      ]
+    },
+    {
+      "role": "fireplace",
+      "floor": "wood",
+      "origin": [
+        23,
+        18
+      ],
+      "grid": [
+        [
+          128,
+          129
+        ],
+        [
+          130,
+          131
+        ]
+      ]
+    },
+    {
+      "role": "rug",
+      "floor": "wood",
+      "origin": [
+        14,
+        19
+      ],
+      "grid": [
+        [
+          136,
+          137,
+          138
+        ],
+        [
+          139,
+          140,
+          141
+        ]
+      ]
+    },
+    {
+      "role": "table",
+      "floor": "wood",
+      "origin": [
+        18,
+        20
+      ],
+      "grid": [
+        [
+          114,
+          115
+        ],
+        [
+          116,
+          117
+        ]
+      ]
+    },
+    {
+      "role": "chair",
+      "floor": "wood",
+      "origin": [
+        17,
+        20
+      ],
+      "grid": [
+        [
+          122
+        ]
+      ]
+    }
+  ]
+}
