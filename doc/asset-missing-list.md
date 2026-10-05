@@ -4,7 +4,7 @@
 
 この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
 
-初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
+初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。PR #48マージ後の master `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68` を基準に、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)で境界14形状と連続配置用の土派生を制作しました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
 
 ## 1. 現在ある素材と、数え方
 
@@ -250,16 +250,18 @@ overworld_generated/bridge_single_vertical
 
 ### 2.5 地形どうしの境界
 
-比較版の `grass_a / grass_b / dirt / water` は、地面本体の候補です。異なる地形の間を埋める接続チップ一式はまだありません。最初は次の組合せを優先します。
+比較版の `grass_a / grass_b / dirt / water` は、地面本体の候補です。草／土の境界14形状は [生成草／土境界r001](./overworld-grass-dirt-generated-r001.md) でcandidate制作済みです。各17枚は境界14枚・接続調整した全面土1枚・既存草地A/Bの2枚で、32px原稿と16px派生を独立2コレクションに登録しました。草／砂漠を次とし、その後に草／沼へ進みます。
 
 ```text
-overworld_generated/transition_grass_dirt
-overworld_generated/transition_grass_desert
-overworld_generated/transition_grass_swamp
-overworld_generated/transition_grass_water
+overworld_generated/transition_grass_dirt    candidate制作済み（境界14、全面2状態、草地B補助）
+overworld_generated/transition_grass_desert  未制作 / 次バッチ
+overworld_generated/transition_grass_swamp   未制作
+overworld_generated/transition_grass_water   水際セットとしてcandidate制作済み
 ```
 
-`transition_grass_water` は水際セットと同じ対象です。別に64枚を発注しません。1組の静止した境界を4近傍で表すなら16状態が基準になりますが、全面の地面2状態を既存チップへ共用できる場合は、追加画像を最大14状態に減らせます。
+`transition_grass_water` は水際セットと同じ対象です。別に64枚を発注しません。草／土は四隅の材質をNW1・NE2・SE4・SW8で表すcorner-maskの16状態です。0が全面草、15が全面土、1〜14が境界です。共有する角の材質が一致する辺は全画素が接続します。対角mask5/10は土領域を分離し、中央の草を接続します。現行のN/E/S/W近傍を使うbitmask-4ブラシとは異なるため、autotilesは空で手動配置用です。自動cornerブラシの実装は後続とします。
+
+草地A/Bは既存画素を保持しています。土は比較版の外周2pxだけを揃えた別候補 `dirt_connected` を使い、比較版自体は保持しました。両寸法で16状態の領域接続と、全対応辺・草地B混在・24×18配置の46,368回の画素照合を確認しました。16pxでは草地A/Bが同一画素になります。
 
 草原と森、草原と山の境界は、森・山を独立した記号として置くか、連続した地形面としてつなぐかで必要部材が変わります。次を未確定項目として残し、一律に16枚ずつ必要とは数えません。
 
@@ -619,7 +621,7 @@ characters/portrait_dialogue
 ## 10. 次に制作する順番と完了の記録
 
 1. 砂漠・沼静止画・縦橋中間部・結界は生成補完r001として制作済みです。町・城・洞窟の入口用途を決めます。
-2. 水際16形状×4フレーム、道路16形状、橋端部4方向と道の接続、沼3フレームは生成候補として制作済みです。草原と土の境界を次バッチとし、草原と砂漠・沼などの境界を順に制作し、比較候補と合わせて一つのフィールドセットにします。
+2. 水際16形状×4フレーム、道路16形状、橋端部4方向と道の接続、沼3フレームは生成候補として制作済みです。草原と土の境界14形状も生成候補として制作済みです。草原と砂漠の境界を次バッチとし、その後に草原と沼の境界を制作し、比較候補と合わせて一つのフィールドセットにします。
 3. 町、室内、城内、ダンジョンの最低部材を順に作り、それぞれ1枚のマップで配置を確認します。
 4. 主人公8歩行フレームと、NPC最小4系統32歩行フレームを制作します。
 5. 宝箱、看板、ドア、階段、サービス表示を揃え、地域セットとの共用関係を確定します。
@@ -628,7 +630,7 @@ characters/portrait_dialogue
 
 画像ファイルが存在したら制作済み候補として記録します。実用セットの完了は、原稿と変換条件が追跡でき、必要な形状・フレームが揃い、ManifestとAtlasが検証を通り、原寸または整数倍の配置で読めることを確認した段階で記録します。正式採用と旧素材の差し替えは、対象キーと実際の参照変更を別に記録します。
 
-この一覧から、未制作PNGの全体総数は確定しません。確定しているのは、旧フィールド86枚、比較16題材×2方式×2解像度、生成補完4題材×2解像度、生成水際16形状×4フレーム×2解像度（静止版f0は再利用）、生成道路16形状×2解像度（新規形状枠12と接続調整版4）、生成橋端部4方向×2解像度と横橋接続調整派生、生成沼3フレーム×2解像度（f0再利用・追加2フレーム）、4地域最低52項目と追加候補25項目、最小歩行40フレームなどです。地形の形状展開、共有物体、複数マス部材、追加NPCによる重複や増分を確定してから、次の制作バッチごとに実枚数を算出します。
+この一覧から、未制作PNGの全体総数は確定しません。確定しているのは、旧フィールド86枚、比較16題材×2方式×2解像度、生成補完4題材×2解像度、生成水際16形状×4フレーム×2解像度（静止版f0は再利用）、生成道路16形状×2解像度（新規形状枠12と接続調整版4）、生成橋端部4方向×2解像度と横橋接続調整派生、生成沼3フレーム×2解像度（f0再利用・追加2フレーム）、生成草／土境界14形状×2解像度と全面土接続調整派生、4地域最低52項目と追加候補25項目、最小歩行40フレームなどです。地形の形状展開、共有物体、複数マス部材、追加NPCによる重複や増分を確定してから、次の制作バッチごとに実枚数を算出します。
 
 ## 11. 棚卸しの根拠
 
@@ -649,3 +651,5 @@ characters/portrait_dialogue
 追加根拠: [生成橋端部r001 制作・検証記録](./overworld-bridge-generated-r001.md)（4方向、道路・橋・直線岸接続、川幅3/5/7マス）。
 
 追加根拠: [生成沼アニメーションr001 制作・検証記録](./overworld-swamp-animation-generated-r001.md)（追加2フレーム、f0固定、900msループ、全位相の反復接続）。
+
+追加根拠: [生成草／土境界r001 制作・検証記録](./overworld-grass-dirt-generated-r001.md)（四隅16状態、境界14形状、手動配置、全対応辺の接続）。

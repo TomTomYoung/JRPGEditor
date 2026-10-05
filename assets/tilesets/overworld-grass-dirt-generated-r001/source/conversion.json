@@ -1,0 +1,246 @@
+{
+  "format": "dq1editor-grass-dirt-source",
+  "version": 1,
+  "base_master": "a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68",
+  "images": {
+    "grass-dirt-01.png": {
+      "path": "generated/grass-dirt-01.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "d3aba8a3814fc955762ba21072318fba2f981e3144877589cda1aa15f3164fd9",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass-dirt-03.png": {
+      "path": "generated/grass-dirt-03.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "2f03ebb7699941d562d8440f23349af845ea41bbe0e17e4a21ab2bdc25489694",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass-dirt-07.png": {
+      "path": "generated/grass-dirt-07.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "306704c38a1bf5db017af077916320f17fe49fb6f8b0eb9ec3e48920f227880c",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass-dirt-05.png": {
+      "path": "generated/grass-dirt-05.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "c843a4cdc68b671d16ae4742779ac8266de8d9c169a5a180da26a2d12e3a57ec",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_a-32.png": {
+      "path": "reference/grass_a-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png"
+    },
+    "grass_b-32.png": {
+      "path": "reference/grass_b-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_b.png"
+    },
+    "dirt-32.png": {
+      "path": "reference/dirt-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "1898d7eae609a91cd7c0bd3c37429bfdd3270f0e901af781f6defa8a9911d713",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/source/dirt.png"
+    },
+    "comparison-atlas.png": {
+      "path": "reference/comparison-atlas.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "315fc0c8451cec6279c54c201fb4d082405f7cc3bda39644d5f77c70887521c0",
+      "reused_from_repository_path": "assets/tilesets/method-comparison-r001/generated-32/original/source-atlas.png"
+    },
+    "grass_a-crop-reference.png": {
+      "path": "reference/grass_a-crop-reference.png",
+      "size": [
+        311,
+        310
+      ],
+      "sha256": "29e34507221ee0c7a702ac53c1b2a000799423afbc241603b3d514f31df62b9a"
+    },
+    "dirt-crop-reference.png": {
+      "path": "reference/dirt-crop-reference.png",
+      "size": [
+        310,
+        310
+      ],
+      "sha256": "e3afaa9a3d8e2765cba158b7bea717ab1a922cb8c4e829abbc4ac978dc913b00"
+    },
+    "dirt-reference-review.png": {
+      "path": "reference/dirt-reference-review.png",
+      "size": [
+        1100,
+        360
+      ],
+      "sha256": "f1d6a225068b5a8398eb18faf8747635b23b45b70b0d4c4ca66e5d15640be983"
+    }
+  },
+  "generated_calls": 4,
+  "filter": "BOX",
+  "master_size": 32,
+  "derived_size": 16,
+  "palette": "../palette.json",
+  "distance": "sum squared RGB; first palette entry on tie",
+  "dither": false,
+  "corner_bits": {
+    "northwest": 1,
+    "northeast": 2,
+    "southeast": 4,
+    "southwest": 8
+  },
+  "corner_value": "1=dirt, 0=grass",
+  "canonical_masks": [
+    1,
+    3,
+    7,
+    5
+  ],
+  "rotations_clockwise": {
+    "1": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "3": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "7": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "5": [
+      0,
+      90
+    ]
+  },
+  "reference_crops": {
+    "grass_a": [
+      0,
+      0,
+      311,
+      310
+    ],
+    "dirt": [
+      629,
+      0,
+      939,
+      310
+    ]
+  },
+  "soil_palette_indices": [
+    6,
+    7,
+    8,
+    9,
+    12,
+    15
+  ],
+  "edge_normalization": {
+    "depth": 2,
+    "mixed_edge_target_split": 16,
+    "grass_index": 3,
+    "dirt_index": 8,
+    "grass_to_dirt_profile_indices": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "opposite_transition": "reverse the grass-to-dirt profile",
+    "same_material_edge": "32 repetitions of the corresponding grass/dirt color"
+  },
+  "port_warp": {
+    "depth": 8,
+    "order": "north,east,south,west; rotate each edge to north",
+    "step_fit": "Choose split b=1..31 minimizing mismatch count to corner material step; ties prefer closest to16, then smaller b.",
+    "target_split": "round_half_up(b+(16-b)*(8-depth)/8)",
+    "mapping": "Inverse piecewise linear anchors [0,target_split-0.5,31] to [0,source_split-0.5,31], round_half_up nearest. Only mixed edges are warped. Then normalize outer2 rows of every edge."
+  },
+  "dirt_adjustment": "Existing comparison dirt32 interior retained; outer2 rows/columns set to palette8 for seamless full dirt. Original comparison unchanged.",
+  "layout_convention": "corner-mask-4; manual placement; not the existing center-cell cardinal bitmask-4 brush",
+  "diagonal_policy": "masks5/10 have disconnected dirt lobes and connected grass through center",
+  "sample_size": [
+    24,
+    18
+  ],
+  "scope": "shared corner labels ensure full matching edges; no gameplay adoption"
+}

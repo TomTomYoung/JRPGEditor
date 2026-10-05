@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-04",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "Convex, concave, straight and diagonal shapes remain distinguishable at16px.",
+    "Diagonal corner masks5/10 retain two separate dirt regions and connected grass through center.",
+    "All compatible full edges and the24x18 map align in both resolutions; no full-edge color mismatch.",
+    "Raw image7 meets the edges away from midpoint; the archived eight-row warp aligns its ports before the two-row edge normalization.",
+    "32px retains more small stones and turf detail;16px reduces them while preserving material regions.",
+    "The adjusted dirt changes7 border pixels at32px and0 pixels at16px.",
+    "GrassA/B are preserved from comparison assets; they are distinct at32px and identical at16px.",
+    "Both collection pages show17 tiles; selected/repeat and sample canvases match source pixels; editor receives17 tiles."
+  ],
+  "limitations": [
+    "Four canonical textures are rotated; the resulting shapes share rotated motifs.",
+    "Dirt stone texture repeats in large fields.",
+    "Manual shared-corner placement is required; existing cardinal bitmask-4 brush is not used.",
+    "Mixed boundary tiles need compatible corner labels; a repeated preview is not a guarantee of self-tiling.",
+    "Three-material junctions, grass/desert and grass/swamp are deferred."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "sample-map-16-preview.png",
+    "source-adjustments.png",
+    "library-16.png"
+  ],
+  "browser_attempt_note": "An initial all34-download stress attempt timed out waiting for a download. The completed scoped check downloads canonical shapes1/3/5/7 and adjusted dirt15 in each resolution, while retaining all34 canvas and source-path checks. No application code was changed."
+}
