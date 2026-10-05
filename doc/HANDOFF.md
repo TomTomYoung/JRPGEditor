@@ -1,9 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-04 (JST)
+最終更新: 2026-10-05 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
+
+最新確認: [PR #49](https://github.com/TomTomYoung/DQ1Editor/pull/49) は2026-10-05 (JST) にmasterへマージ済みです。確認基準commitは `d28c50c2b4648184f9e83139501916bc7041a0d0` です。草／土境界までcandidateとして保存され、素材管理は20コレクションです。次は草原と砂漠の境界を制作します。マージと素材の正式採用は別で、生成版への既存マップ切替は未実施です。
 
 詳細進捗:
 
@@ -229,7 +231,7 @@ overworld-bridge-generated-r001: 橋端部N/E/S/Wの4方向、直線岸と道へ
 overworld-swamp-animation-generated-r001: 沼f1/f2を追加、f0を含む3フレーム（PR #48 merged）
 32px/16pxの独立2コレクション、各3枚 = f0再利用1 + 追加2、candidate
 各300msの900msループ、animations 1・autotiles 0、土・草・外周固定
-overworld-grass-dirt-generated-r001: 草／土の境界14形状 + 全面土接続調整1 + 既存草地2
+overworld-grass-dirt-generated-r001: 草／土の境界14形状 + 全面土接続調整1 + 既存草地2（PR #49 merged）
 32px/16pxの独立2コレクション、各17枚、candidate、animations/autotiles 0
 NW1/NE2/SE4/SW8の四隅16状態。既存bitmask-4とは別の手動配置用
 素材管理は合計20コレクション
@@ -243,6 +245,8 @@ NW1/NE2/SE4/SW8の四隅16状態。既存bitmask-4とは別の手動配置用
 ```text
 草原と砂漠の境界（草／土の次バッチ）
 ```
+
+次バッチの制作範囲・保存物・検証条件は [制作計画10.1](./asset-production-plan.md#101-次バッチ-草原と砂漠の境界) を参照します。草／砂漠は未制作であり、今回のdoc整理で素材を追加した扱いにはしません。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -367,6 +371,8 @@ git diff --check
 ```
 
 monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
+
+直近の素材バッチPR #49では、head `6680152af7aebbff5b8cc7d230c9b695697c2485` の [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。バッチ固有の画素照合・実ブラウザ確認は [草／土境界の検証記録](./overworld-grass-dirt-generated-r001.md) を参照します。これらは記載したcommit・バッチの結果で、Track A/Cの残課題全体の検証完了を意味しません。
 
 ---
 

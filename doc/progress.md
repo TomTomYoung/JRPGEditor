@@ -1,7 +1,15 @@
 # DQ1Editor 開発進捗
 
-最終更新: 2026-10-04 (JST)
+最終更新: 2026-10-05 (JST)
 対象ブランチ: `master`
+
+## 2026-10-05 PR #49マージ確認とdocの同期
+
+[PR #49](https://github.com/TomTomYoung/DQ1Editor/pull/49) はmasterへマージ済みです。確認基準commitは `d28c50c2b4648184f9e83139501916bc7041a0d0`。草／土境界までの制作済みcandidate、素材管理20コレクション、次の草／砂漠境界をREADME・TODO・HANDOFF・不足一覧・制作計画・素材管理説明へ揃えました。今回の変更はdocのみです。
+
+PR #49のhead `6680152af7aebbff5b8cc7d230c9b695697c2485` では [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。制作記録にも結果へのリンクを追記しました。
+
+次は草原と砂漠の境界、その後は草原と沼の境界です。草／土は手動配置用で、corner型自動ブラシは未実装です。角の岸・1マス橋・橋下の水アニメーション、正式採用、生成版への既存マップ切替は未実施として残します。以降の制作日別記録にあるコレクション数や「次」は、その制作時点の履歴です。現在の作業順はこの節と [制作計画](./asset-production-plan.md) を参照してください。
 
 ## 2026-10-04 生成草／土境界14形状
 
