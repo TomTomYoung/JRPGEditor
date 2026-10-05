@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "base_master": "d79bfd0e6793c80cc63afca3fa97e6d583228c84",
+  "base_tree": "f9ef34a8393bb728a8f5b7e3106e31aed9f236ea",
+  "existing_files_modified": 10,
+  "upstream_dependency_blobs_match_master": 508,
+  "other_baseline_files_unchanged": true,
+  "local_existing_change_excluded": "assets/tilesets/overworld-grass-dirt-generated-r001/source/generated/grass-dirt-01.png",
+  "checks": {
+    "reproduction": true,
+    "manifests_and_source_ids": true,
+    "pixel_connections": 2112384,
+    "source_pngs": 344,
+    "browser_source_pixel_checks": 344,
+    "browser_repeat_pixel_checks": 344,
+    "browser_joint_states_per_size": 12,
+    "node_local_non_monster_tests": 111,
+    "static_check": true,
+    "markdown_links_checked": 180,
+    "markdown_anchors_checked": 5
+  },
+  "remote_ci": "Record final head and workflow results in this PR; full repository tests require remote monster assets."
+}

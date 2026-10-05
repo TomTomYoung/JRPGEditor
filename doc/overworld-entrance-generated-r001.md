@@ -44,7 +44,7 @@ Atlasは3列×2行、32px版96×64、16px版48×32です。空き枠はありま
 
 町入口を選択してチップ編集画面へ移り、各6枚の受け渡しを確認しました。素材管理のページ例外・HTTPエラーは0件、390px幅の横はみ出しは0pxです。[browser-validation.json](../assets/tilesets/overworld-entrance-generated-r001/evidence/browser-validation.json) と画面証跡を保持しています。アプリ本体の変更はありません。
 
-Manifestの検証・serialize/parseの一致、旧キーとの対応、候補状態、配置の全ID参照を確認しました。ローカルで利用可能な非monster範囲のNode111テストと静的チェックが成功しています。全リポジトリのNodeテストと素材管理CIは、このPRの対象commitと結果を対応させて記録します。
+Manifestの検証・serialize/parseの一致、旧キーとの対応、候補状態、配置の全ID参照を確認しました。ローカルで利用可能な非monster範囲のNode111テストと静的チェックが成功しています。PR #54のhead `9722dce3e3f9a3305166cbf13d275a7c53b06038` では [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37297629385) の149テストと [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37297629347) の実HTTPブラウザ17項目が成功しました。PR #54は2026-10-05 (JST) にmaster `d79bfd0e6793c80cc63afca3fa97e6d583228c84` へマージ済みです。
 
 ```sh
 python assets/tilesets/overworld-entrance-generated-r001/scripts/reproduce.py

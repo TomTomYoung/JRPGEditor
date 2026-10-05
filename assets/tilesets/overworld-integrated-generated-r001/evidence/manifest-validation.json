@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "overworld-integrated-generated-r001-32",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 172,
+      "representatives": 94,
+      "sample_cells": 1728,
+      "source_id_mapping": true,
+      "animation_frames_and_timings_match_upstream": 31,
+      "animation_boundary_checks": true,
+      "autotiles_match_upstream": 2,
+      "corner_fixture_cells_checked": 360,
+      "candidate": true,
+      "gameplay_not_applied": true
+    },
+    {
+      "collection": "overworld-integrated-generated-r001-16",
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "tiles": 172,
+      "representatives": 94,
+      "sample_cells": 1728,
+      "source_id_mapping": true,
+      "animation_frames_and_timings_match_upstream": 31,
+      "animation_boundary_checks": true,
+      "autotiles_match_upstream": 2,
+      "corner_fixture_cells_checked": 360,
+      "candidate": true,
+      "gameplay_not_applied": true
+    }
+  ]
+}
