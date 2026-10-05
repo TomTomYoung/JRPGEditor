@@ -1,0 +1,3436 @@
+{
+  "version": 1,
+  "base_master": "d79bfd0e6793c80cc63afca3fa97e6d583228c84",
+  "collections": {
+    "comparison": "method-comparison-r001",
+    "base": "overworld-generated-r001",
+    "shore_static": "overworld-shoreline-generated-r001",
+    "water": "overworld-shoreline-animation-generated-r001",
+    "road": "overworld-road-generated-r001",
+    "bridge": "overworld-bridge-generated-r001",
+    "swamp": "overworld-swamp-animation-generated-r001",
+    "dirt": "overworld-grass-dirt-generated-r001",
+    "desert": "overworld-grass-desert-generated-r001",
+    "swamp_static": "overworld-grass-swamp-generated-r001",
+    "swamp_edges": "overworld-grass-swamp-animation-generated-r001",
+    "entrance": "overworld-entrance-generated-r001"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "collection_key": "comparison",
+      "upstream_id": 0,
+      "name": "grass_a",
+      "group": "ground",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 1,
+      "collection_key": "comparison",
+      "upstream_id": 1,
+      "name": "grass_b",
+      "group": "ground",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 2,
+      "collection_key": "comparison",
+      "upstream_id": 5,
+      "name": "forest",
+      "group": "landscape",
+      "outer2_to_grass": true
+    },
+    {
+      "id": 3,
+      "collection_key": "comparison",
+      "upstream_id": 7,
+      "name": "mountain",
+      "group": "landscape",
+      "outer2_to_grass": true
+    },
+    {
+      "id": 4,
+      "collection_key": "comparison",
+      "upstream_id": 4,
+      "name": "tree",
+      "group": "landscape",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 5,
+      "collection_key": "comparison",
+      "upstream_id": 6,
+      "name": "rock",
+      "group": "landscape",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 6,
+      "collection_key": "dirt",
+      "upstream_id": 15,
+      "name": "dirt_connected",
+      "group": "ground",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 7,
+      "collection_key": "desert",
+      "upstream_id": 15,
+      "name": "desert_connected",
+      "group": "ground",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 8,
+      "collection_key": "entrance",
+      "upstream_id": 8,
+      "name": "town_entrance",
+      "group": "entrance",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 9,
+      "collection_key": "entrance",
+      "upstream_id": 9,
+      "name": "castle_entrance",
+      "group": "entrance",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 10,
+      "collection_key": "entrance",
+      "upstream_id": 10,
+      "name": "cave_entrance",
+      "group": "entrance",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 11,
+      "collection_key": "base",
+      "upstream_id": 3,
+      "name": "barrier",
+      "group": "ground",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 12,
+      "collection_key": "entrance",
+      "upstream_id": 12,
+      "name": "cottage",
+      "group": "landmark",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 13,
+      "collection_key": "bridge",
+      "upstream_id": 5,
+      "name": "bridge_horizontal_connected",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 14,
+      "collection_key": "bridge",
+      "upstream_id": 4,
+      "name": "bridge_vertical",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 20,
+      "collection_key": "road",
+      "upstream_id": 0,
+      "name": "road_00",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 21,
+      "collection_key": "road",
+      "upstream_id": 1,
+      "name": "road_01",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 22,
+      "collection_key": "road",
+      "upstream_id": 2,
+      "name": "road_02",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 23,
+      "collection_key": "road",
+      "upstream_id": 3,
+      "name": "road_03",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 24,
+      "collection_key": "road",
+      "upstream_id": 4,
+      "name": "road_04",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 25,
+      "collection_key": "road",
+      "upstream_id": 5,
+      "name": "road_05",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 26,
+      "collection_key": "road",
+      "upstream_id": 6,
+      "name": "road_06",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 27,
+      "collection_key": "road",
+      "upstream_id": 7,
+      "name": "road_07",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 28,
+      "collection_key": "road",
+      "upstream_id": 8,
+      "name": "road_08",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 29,
+      "collection_key": "road",
+      "upstream_id": 9,
+      "name": "road_09",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 30,
+      "collection_key": "road",
+      "upstream_id": 10,
+      "name": "road_10",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 31,
+      "collection_key": "road",
+      "upstream_id": 11,
+      "name": "road_11",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 32,
+      "collection_key": "road",
+      "upstream_id": 12,
+      "name": "road_12",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 33,
+      "collection_key": "road",
+      "upstream_id": 13,
+      "name": "road_13",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 34,
+      "collection_key": "road",
+      "upstream_id": 14,
+      "name": "road_14",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 35,
+      "collection_key": "road",
+      "upstream_id": 15,
+      "name": "road_15",
+      "group": "road",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 40,
+      "collection_key": "bridge",
+      "upstream_id": 0,
+      "name": "bridge_end_n",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 41,
+      "collection_key": "bridge",
+      "upstream_id": 1,
+      "name": "bridge_end_e",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 42,
+      "collection_key": "bridge",
+      "upstream_id": 2,
+      "name": "bridge_end_s",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 43,
+      "collection_key": "bridge",
+      "upstream_id": 3,
+      "name": "bridge_end_w",
+      "group": "bridge",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 100,
+      "collection_key": "water",
+      "upstream_id": 0,
+      "name": "water_00_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 101,
+      "collection_key": "water",
+      "upstream_id": 1,
+      "name": "water_01_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 102,
+      "collection_key": "water",
+      "upstream_id": 2,
+      "name": "water_02_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 103,
+      "collection_key": "water",
+      "upstream_id": 3,
+      "name": "water_03_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 104,
+      "collection_key": "water",
+      "upstream_id": 4,
+      "name": "water_04_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 105,
+      "collection_key": "water",
+      "upstream_id": 5,
+      "name": "water_05_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 106,
+      "collection_key": "water",
+      "upstream_id": 6,
+      "name": "water_06_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 107,
+      "collection_key": "water",
+      "upstream_id": 7,
+      "name": "water_07_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 108,
+      "collection_key": "water",
+      "upstream_id": 8,
+      "name": "water_08_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 109,
+      "collection_key": "water",
+      "upstream_id": 9,
+      "name": "water_09_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 110,
+      "collection_key": "water",
+      "upstream_id": 10,
+      "name": "water_10_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 111,
+      "collection_key": "water",
+      "upstream_id": 11,
+      "name": "water_11_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 112,
+      "collection_key": "water",
+      "upstream_id": 12,
+      "name": "water_12_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 113,
+      "collection_key": "water",
+      "upstream_id": 13,
+      "name": "water_13_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 114,
+      "collection_key": "water",
+      "upstream_id": 14,
+      "name": "water_14_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 115,
+      "collection_key": "water",
+      "upstream_id": 15,
+      "name": "water_15_f0",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 116,
+      "collection_key": "water",
+      "upstream_id": 17,
+      "name": "water_00_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 117,
+      "collection_key": "water",
+      "upstream_id": 18,
+      "name": "water_01_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 118,
+      "collection_key": "water",
+      "upstream_id": 19,
+      "name": "water_02_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 119,
+      "collection_key": "water",
+      "upstream_id": 20,
+      "name": "water_03_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 120,
+      "collection_key": "water",
+      "upstream_id": 21,
+      "name": "water_04_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 121,
+      "collection_key": "water",
+      "upstream_id": 22,
+      "name": "water_05_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 122,
+      "collection_key": "water",
+      "upstream_id": 23,
+      "name": "water_06_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 123,
+      "collection_key": "water",
+      "upstream_id": 24,
+      "name": "water_07_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 124,
+      "collection_key": "water",
+      "upstream_id": 25,
+      "name": "water_08_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 125,
+      "collection_key": "water",
+      "upstream_id": 26,
+      "name": "water_09_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 126,
+      "collection_key": "water",
+      "upstream_id": 27,
+      "name": "water_10_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 127,
+      "collection_key": "water",
+      "upstream_id": 28,
+      "name": "water_11_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 128,
+      "collection_key": "water",
+      "upstream_id": 29,
+      "name": "water_12_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 129,
+      "collection_key": "water",
+      "upstream_id": 30,
+      "name": "water_13_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 130,
+      "collection_key": "water",
+      "upstream_id": 31,
+      "name": "water_14_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 131,
+      "collection_key": "water",
+      "upstream_id": 32,
+      "name": "water_15_f1",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 132,
+      "collection_key": "water",
+      "upstream_id": 33,
+      "name": "water_00_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 133,
+      "collection_key": "water",
+      "upstream_id": 34,
+      "name": "water_01_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 134,
+      "collection_key": "water",
+      "upstream_id": 35,
+      "name": "water_02_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 135,
+      "collection_key": "water",
+      "upstream_id": 36,
+      "name": "water_03_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 136,
+      "collection_key": "water",
+      "upstream_id": 37,
+      "name": "water_04_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 137,
+      "collection_key": "water",
+      "upstream_id": 38,
+      "name": "water_05_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 138,
+      "collection_key": "water",
+      "upstream_id": 39,
+      "name": "water_06_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 139,
+      "collection_key": "water",
+      "upstream_id": 40,
+      "name": "water_07_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 140,
+      "collection_key": "water",
+      "upstream_id": 41,
+      "name": "water_08_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 141,
+      "collection_key": "water",
+      "upstream_id": 42,
+      "name": "water_09_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 142,
+      "collection_key": "water",
+      "upstream_id": 43,
+      "name": "water_10_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 143,
+      "collection_key": "water",
+      "upstream_id": 44,
+      "name": "water_11_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 144,
+      "collection_key": "water",
+      "upstream_id": 45,
+      "name": "water_12_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 145,
+      "collection_key": "water",
+      "upstream_id": 46,
+      "name": "water_13_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 146,
+      "collection_key": "water",
+      "upstream_id": 47,
+      "name": "water_14_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 147,
+      "collection_key": "water",
+      "upstream_id": 48,
+      "name": "water_15_f2",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 148,
+      "collection_key": "water",
+      "upstream_id": 49,
+      "name": "water_00_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 149,
+      "collection_key": "water",
+      "upstream_id": 50,
+      "name": "water_01_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 150,
+      "collection_key": "water",
+      "upstream_id": 51,
+      "name": "water_02_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 151,
+      "collection_key": "water",
+      "upstream_id": 52,
+      "name": "water_03_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 152,
+      "collection_key": "water",
+      "upstream_id": 53,
+      "name": "water_04_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 153,
+      "collection_key": "water",
+      "upstream_id": 54,
+      "name": "water_05_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 154,
+      "collection_key": "water",
+      "upstream_id": 55,
+      "name": "water_06_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 155,
+      "collection_key": "water",
+      "upstream_id": 56,
+      "name": "water_07_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 156,
+      "collection_key": "water",
+      "upstream_id": 57,
+      "name": "water_08_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 157,
+      "collection_key": "water",
+      "upstream_id": 58,
+      "name": "water_09_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 158,
+      "collection_key": "water",
+      "upstream_id": 59,
+      "name": "water_10_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 159,
+      "collection_key": "water",
+      "upstream_id": 60,
+      "name": "water_11_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 160,
+      "collection_key": "water",
+      "upstream_id": 61,
+      "name": "water_12_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 161,
+      "collection_key": "water",
+      "upstream_id": 62,
+      "name": "water_13_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 162,
+      "collection_key": "water",
+      "upstream_id": 63,
+      "name": "water_14_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 163,
+      "collection_key": "water",
+      "upstream_id": 64,
+      "name": "water_15_f3",
+      "group": "water",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 201,
+      "collection_key": "dirt",
+      "upstream_id": 1,
+      "name": "grass_dirt_01",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 202,
+      "collection_key": "dirt",
+      "upstream_id": 2,
+      "name": "grass_dirt_02",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 203,
+      "collection_key": "dirt",
+      "upstream_id": 3,
+      "name": "grass_dirt_03",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 204,
+      "collection_key": "dirt",
+      "upstream_id": 4,
+      "name": "grass_dirt_04",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 205,
+      "collection_key": "dirt",
+      "upstream_id": 5,
+      "name": "grass_dirt_05",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 206,
+      "collection_key": "dirt",
+      "upstream_id": 6,
+      "name": "grass_dirt_06",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 207,
+      "collection_key": "dirt",
+      "upstream_id": 7,
+      "name": "grass_dirt_07",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 208,
+      "collection_key": "dirt",
+      "upstream_id": 8,
+      "name": "grass_dirt_08",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 209,
+      "collection_key": "dirt",
+      "upstream_id": 9,
+      "name": "grass_dirt_09",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 210,
+      "collection_key": "dirt",
+      "upstream_id": 10,
+      "name": "grass_dirt_10",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 211,
+      "collection_key": "dirt",
+      "upstream_id": 11,
+      "name": "grass_dirt_11",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 212,
+      "collection_key": "dirt",
+      "upstream_id": 12,
+      "name": "grass_dirt_12",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 213,
+      "collection_key": "dirt",
+      "upstream_id": 13,
+      "name": "grass_dirt_13",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 214,
+      "collection_key": "dirt",
+      "upstream_id": 14,
+      "name": "grass_dirt_14",
+      "group": "grass-dirt",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 221,
+      "collection_key": "desert",
+      "upstream_id": 1,
+      "name": "grass_desert_01",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 222,
+      "collection_key": "desert",
+      "upstream_id": 2,
+      "name": "grass_desert_02",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 223,
+      "collection_key": "desert",
+      "upstream_id": 3,
+      "name": "grass_desert_03",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 224,
+      "collection_key": "desert",
+      "upstream_id": 4,
+      "name": "grass_desert_04",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 225,
+      "collection_key": "desert",
+      "upstream_id": 5,
+      "name": "grass_desert_05",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 226,
+      "collection_key": "desert",
+      "upstream_id": 6,
+      "name": "grass_desert_06",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 227,
+      "collection_key": "desert",
+      "upstream_id": 7,
+      "name": "grass_desert_07",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 228,
+      "collection_key": "desert",
+      "upstream_id": 8,
+      "name": "grass_desert_08",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 229,
+      "collection_key": "desert",
+      "upstream_id": 9,
+      "name": "grass_desert_09",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 230,
+      "collection_key": "desert",
+      "upstream_id": 10,
+      "name": "grass_desert_10",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 231,
+      "collection_key": "desert",
+      "upstream_id": 11,
+      "name": "grass_desert_11",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 232,
+      "collection_key": "desert",
+      "upstream_id": 12,
+      "name": "grass_desert_12",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 233,
+      "collection_key": "desert",
+      "upstream_id": 13,
+      "name": "grass_desert_13",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 234,
+      "collection_key": "desert",
+      "upstream_id": 14,
+      "name": "grass_desert_14",
+      "group": "grass-desert",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 300,
+      "collection_key": "swamp_edges",
+      "upstream_id": 1,
+      "name": "grass_swamp_01_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 301,
+      "collection_key": "swamp_edges",
+      "upstream_id": 2,
+      "name": "grass_swamp_02_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 302,
+      "collection_key": "swamp_edges",
+      "upstream_id": 3,
+      "name": "grass_swamp_03_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 303,
+      "collection_key": "swamp_edges",
+      "upstream_id": 4,
+      "name": "grass_swamp_04_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 304,
+      "collection_key": "swamp_edges",
+      "upstream_id": 5,
+      "name": "grass_swamp_05_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 305,
+      "collection_key": "swamp_edges",
+      "upstream_id": 6,
+      "name": "grass_swamp_06_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 306,
+      "collection_key": "swamp_edges",
+      "upstream_id": 7,
+      "name": "grass_swamp_07_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 307,
+      "collection_key": "swamp_edges",
+      "upstream_id": 8,
+      "name": "grass_swamp_08_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 308,
+      "collection_key": "swamp_edges",
+      "upstream_id": 9,
+      "name": "grass_swamp_09_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 309,
+      "collection_key": "swamp_edges",
+      "upstream_id": 10,
+      "name": "grass_swamp_10_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 310,
+      "collection_key": "swamp_edges",
+      "upstream_id": 11,
+      "name": "grass_swamp_11_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 311,
+      "collection_key": "swamp_edges",
+      "upstream_id": 12,
+      "name": "grass_swamp_12_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 312,
+      "collection_key": "swamp_edges",
+      "upstream_id": 13,
+      "name": "grass_swamp_13_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 313,
+      "collection_key": "swamp_edges",
+      "upstream_id": 14,
+      "name": "grass_swamp_14_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 314,
+      "collection_key": "swamp_edges",
+      "upstream_id": 15,
+      "name": "grass_swamp_15_f0",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 315,
+      "collection_key": "swamp_edges",
+      "upstream_id": 17,
+      "name": "grass_swamp_01_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 316,
+      "collection_key": "swamp_edges",
+      "upstream_id": 18,
+      "name": "grass_swamp_02_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 317,
+      "collection_key": "swamp_edges",
+      "upstream_id": 19,
+      "name": "grass_swamp_03_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 318,
+      "collection_key": "swamp_edges",
+      "upstream_id": 20,
+      "name": "grass_swamp_04_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 319,
+      "collection_key": "swamp_edges",
+      "upstream_id": 21,
+      "name": "grass_swamp_05_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 320,
+      "collection_key": "swamp_edges",
+      "upstream_id": 22,
+      "name": "grass_swamp_06_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 321,
+      "collection_key": "swamp_edges",
+      "upstream_id": 23,
+      "name": "grass_swamp_07_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 322,
+      "collection_key": "swamp_edges",
+      "upstream_id": 24,
+      "name": "grass_swamp_08_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 323,
+      "collection_key": "swamp_edges",
+      "upstream_id": 25,
+      "name": "grass_swamp_09_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 324,
+      "collection_key": "swamp_edges",
+      "upstream_id": 26,
+      "name": "grass_swamp_10_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 325,
+      "collection_key": "swamp_edges",
+      "upstream_id": 27,
+      "name": "grass_swamp_11_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 326,
+      "collection_key": "swamp_edges",
+      "upstream_id": 28,
+      "name": "grass_swamp_12_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 327,
+      "collection_key": "swamp_edges",
+      "upstream_id": 29,
+      "name": "grass_swamp_13_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 328,
+      "collection_key": "swamp_edges",
+      "upstream_id": 30,
+      "name": "grass_swamp_14_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 329,
+      "collection_key": "swamp_edges",
+      "upstream_id": 45,
+      "name": "grass_swamp_15_f1",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 330,
+      "collection_key": "swamp_edges",
+      "upstream_id": 31,
+      "name": "grass_swamp_01_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 331,
+      "collection_key": "swamp_edges",
+      "upstream_id": 32,
+      "name": "grass_swamp_02_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 332,
+      "collection_key": "swamp_edges",
+      "upstream_id": 33,
+      "name": "grass_swamp_03_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 333,
+      "collection_key": "swamp_edges",
+      "upstream_id": 34,
+      "name": "grass_swamp_04_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 334,
+      "collection_key": "swamp_edges",
+      "upstream_id": 35,
+      "name": "grass_swamp_05_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 335,
+      "collection_key": "swamp_edges",
+      "upstream_id": 36,
+      "name": "grass_swamp_06_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 336,
+      "collection_key": "swamp_edges",
+      "upstream_id": 37,
+      "name": "grass_swamp_07_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 337,
+      "collection_key": "swamp_edges",
+      "upstream_id": 38,
+      "name": "grass_swamp_08_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 338,
+      "collection_key": "swamp_edges",
+      "upstream_id": 39,
+      "name": "grass_swamp_09_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 339,
+      "collection_key": "swamp_edges",
+      "upstream_id": 40,
+      "name": "grass_swamp_10_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 340,
+      "collection_key": "swamp_edges",
+      "upstream_id": 41,
+      "name": "grass_swamp_11_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 341,
+      "collection_key": "swamp_edges",
+      "upstream_id": 42,
+      "name": "grass_swamp_12_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 342,
+      "collection_key": "swamp_edges",
+      "upstream_id": 43,
+      "name": "grass_swamp_13_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 343,
+      "collection_key": "swamp_edges",
+      "upstream_id": 44,
+      "name": "grass_swamp_14_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    },
+    {
+      "id": 344,
+      "collection_key": "swamp_edges",
+      "upstream_id": 46,
+      "name": "grass_swamp_15_f2",
+      "group": "grass-swamp",
+      "outer2_to_grass": false
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "sha256": "7fb9f4c5a95759567cdcd73626a545b9bc108b56adeb6ab258fdb1a0db7949b5"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/bridge_horizontal.png",
+      "sha256": "95bea2637463bf4febc751491045d5a9d072678cd310622373b0c7d93d77b0cf"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/castle.png",
+      "sha256": "4923cb05264b91a10eacf299b0e3d8fd85cad5acd102e3f34efc713f342341fd"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/cave.png",
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/cottage.png",
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/dirt.png",
+      "sha256": "d4a35522e6860ae88a30749ce5807cad13194bc6eb143ccd8ba572cf171cbdbb"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/forest.png",
+      "sha256": "b185a7e6b0ef7369d71c57447adb9bbdeedfec19e1ba14f48a1650403f0c0c1e"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_b.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/mountain.png",
+      "sha256": "d426308a863d3b0a328b99c555236e65d04871ce17db33f5e2ceae5b005831bc"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/path_corner_ne.png",
+      "sha256": "b4ee9e4a621c3fc0a1ed85d2d27986469a680b5ac385c0d4da9cf2d3a08a249a"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/path_cross.png",
+      "sha256": "5139272f7f80fcc4c084f622d1d7d453b6b6cd2b1b30c793539095e4c52a806d"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/path_horizontal.png",
+      "sha256": "a00c6f858dbb7522d3075f39e8ea790d2b70e04382eb55df5a21a1d29cf5190a"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/path_vertical.png",
+      "sha256": "c2f1e3c565f2b1645bf309156f1c114fa3e3220ebda0b03560abec4d06c86024"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/rock.png",
+      "sha256": "02aa2ba17aa976b0c6e435aa296e38c9b9a4ddbf3d5d38a7ab989731730e320d"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/tree.png",
+      "sha256": "0ae4120b68609b23edc7eba5c858648673ae08eba53b34dfa6b67289663a10b0"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/source/water.png",
+      "sha256": "8e090b873ed939afbb70ffffd7ce5f466fd73e5a61f65ab4226d9b5da190465e"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "sha256": "fd1595e2677ccf55d996ef8953cf0128a352433afd663ac4f7831839ad862b8b"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/bridge_horizontal.png",
+      "sha256": "4673e8810bfcc6371c509dac37a25f4b85ec1dfdd5f327eab1c88d9226d0cb88"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/castle.png",
+      "sha256": "85530d90e274a1c4e5054c5d201773d1ebd8201afc9505ee17bc4540a128ee6d"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/cave.png",
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/cottage.png",
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/dirt.png",
+      "sha256": "1898d7eae609a91cd7c0bd3c37429bfdd3270f0e901af781f6defa8a9911d713"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/forest.png",
+      "sha256": "56dc1ae9eeeaac6757dc663fce2eb97c67c49de4fdf335f45f62239b6a369f88"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/grass_b.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/mountain.png",
+      "sha256": "d45767b0353038f80465ea9152a838ba610a329a018fdfb742ed96b9c9200f5b"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/path_corner_ne.png",
+      "sha256": "d2e47e223a418f1c358cfc53b2a05ec1803f78e81962c36b6cb7f98483c4a83c"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/path_cross.png",
+      "sha256": "5f3f8a0af8a34b5df72ac709f885e3a214492348eaa7c08d7ebb1525a5db0efd"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/path_horizontal.png",
+      "sha256": "849ee990bfb91cb7eb8d32355e4d45aad095ecc04771ab50c271402ae8a8e50b"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/path_vertical.png",
+      "sha256": "f714acbf5fac0a9f7e6d581489f79172323a470c290d8de83adb928efcc7cb90"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/rock.png",
+      "sha256": "b56edb04c33bdba8c86879a0b86664b9e06b41623d56caeabb41152c9cadb24b"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/tree.png",
+      "sha256": "4a00aba0c724fd0a230faaed9620d7dfc3b240c8c11adf62ad73db9ae8df2000"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/source/water.png",
+      "sha256": "5bbab14b159dc807a6682ac350ecf49aa6244fa857f80801da204ab1a627d466"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/palette.json",
+      "sha256": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/manifest.json",
+      "sha256": "c56d6e99f895a1d1baf2024e2c3b9f4b6127185de4bd2be8eae26681d9eaa953"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_end_e.png",
+      "sha256": "486a44eb9df383252ba22afb6e65b77b17ca7125e217dc408685e2774dd6e367"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_end_n.png",
+      "sha256": "eb4630ac818c7446b381b727424a072bcb9027365d9bc2193d54e58e6b1724de"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_end_s.png",
+      "sha256": "79eb0cb7c68d930e31aebb48c250a0b9e22db1a41124595844be6088f0217bbd"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_end_w.png",
+      "sha256": "7cd845f024c2338adb7e4546576927c56f42bda68212900a1570b5f871d65922"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_horizontal_connected.png",
+      "sha256": "f9fd88e9d9bd035678c86274b68e0223fdbb881e76390c25ceb8c4c9d3a5ade2"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/bridge_vertical.png",
+      "sha256": "b61d686d5f45310f5ef51f77169e74ee50ea8592fefe95164b2b3db6d6c53994"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/grass_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/path_horizontal.png",
+      "sha256": "546fe80f93fa981f59e542b1c6fa8b8bb536e4e9e1059fae894659d40c96f70e"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/path_vertical.png",
+      "sha256": "f802fbfbc44b296571724225fe1c10251df302a59fae4239e62740e991c709ad"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/shore_e.png",
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/shore_n.png",
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/shore_s.png",
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/shore_w.png",
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/source/water.png",
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/manifest.json",
+      "sha256": "46d0b45c8441175378bac06de460a818c691a99351002b178dd34b35eb1d84c0"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_end_e.png",
+      "sha256": "253812af05ccdb4eef3349d22e3d14c986164eebc88348f555e092e3d399e190"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_end_n.png",
+      "sha256": "154e49adb25b87bd515741ee0d181733204e0e179891f81e6fcc1a5b3b4f44fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_end_s.png",
+      "sha256": "b2b1c84a5b043a542c1134dde59493e8e6fe950f5dc3e3594b54676352407a7f"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_end_w.png",
+      "sha256": "0ea5e65d6b629d48a3c14028515834ea4b825551241ac5c9b2ce662650dc454a"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_horizontal_connected.png",
+      "sha256": "ce4278b0261a26b53d48a72ffceca324b803ca0e70422464020e68f66d5a99cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/bridge_vertical.png",
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/grass_context.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/path_horizontal.png",
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/path_vertical.png",
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/shore_e.png",
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/shore_n.png",
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/shore_s.png",
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/shore_w.png",
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/source/water.png",
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/manifest.json",
+      "sha256": "ae7cfd14190218e738b01c31f61eac7ae62759d715ce9d4289102411062300fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/castle_entrance.png",
+      "sha256": "fc91fbd9113618ea0c92475e5d43680a91f0206eeb97c2b64a5f2411d8bf75ac"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/cave_entrance.png",
+      "sha256": "80051aa13db17f0b2f71e457ae1c109bef8dc51f4d37d5d4a0bbbbb8dc3dac9c"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/cottage.png",
+      "sha256": "c355a72771345f7f00e7f3985b07db667da7a2fc0dd2abe6221ead5e54dbf0ee"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/grass_b.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/source/town_entrance.png",
+      "sha256": "0a2ce86824de328a8050c1f8b82a54860125b64c875cd4e0cc0a8de193d2a488"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/manifest.json",
+      "sha256": "766308b4c0f60ed09893d9cf58b5362ac07f14ec6bc257e3c7460f8cd94f5369"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/castle_entrance.png",
+      "sha256": "29285cbe5cce66e0a652facfbba2d771573c4a07b5b41d0c3e4c78a2621b7fb4"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/cave_entrance.png",
+      "sha256": "35525301dccb95ac3b9c2928e76032cb8f6144a3b051ff81b87ad562bb44b85e"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/cottage.png",
+      "sha256": "dd5f39cc33a15dcd674fe353a534062beafc0598da050bfc048157943b46ef18"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/grass_b.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/source/town_entrance.png",
+      "sha256": "ac0040627b19bdb8883e349dc7cc21a2abff2d47334fcdccb22640fe63813a00"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/manifest.json",
+      "sha256": "bd7f6ff2e1d68f67a3127675196e292720f2e579b64ec88b447524e2a0226b4f"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/source/barrier.png",
+      "sha256": "5e2d07f0269fa0386520be2a221a8555eeca95030300618965e2cd2ec2428a4d"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/source/bridge_vertical.png",
+      "sha256": "b61d686d5f45310f5ef51f77169e74ee50ea8592fefe95164b2b3db6d6c53994"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/source/desert.png",
+      "sha256": "0e4c314f114614f993de757fb8540689a090db3cfc2ff59e7b8d2219382cb67e"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/source/swamp.png",
+      "sha256": "dfb3b47fe451b76daa96ba16728f07416442d5b98a81e893f3b3d94d13d04627"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/manifest.json",
+      "sha256": "fbc0552f4b13b7fde9f105ec6bf3d3a0c24db9babc224aee75f2be92785ba6fb"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/source/barrier.png",
+      "sha256": "f749a5c7c5ed5aabd582b69167beb415e06a36b2ca488e1a67f13dda48e6dd6d"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/source/bridge_vertical.png",
+      "sha256": "afdfe4d143933cc8d1d74dc1fe0abe8f8d313bf436348dbfb6a2b5ca49f4a5c4"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/source/desert.png",
+      "sha256": "c0430eaedfafc2ebdc42fcf6f987f2c3a40a3de483b6b24a2e8781399d1ad7c8"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/source/swamp.png",
+      "sha256": "98d44c8ffc5d4e5a9384ea5acb348d054efe4b32251033590225a8870d3a2353"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/corner-layout-rule.json",
+      "sha256": "664b070586a10ac5a0f426cea1cf1697d018431fdc4f31fe0a982a65553fcdb2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/manifest.json",
+      "sha256": "2176f7ab2bda331ef5a9794ac9829a25d1e2f015fba0e0986a5dba745c8f6a7e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/desert_connected.png",
+      "sha256": "0e4c314f114614f993de757fb8540689a090db3cfc2ff59e7b8d2219382cb67e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_b_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_01.png",
+      "sha256": "2e6d081e2a2ef03caaeef4dbda3c29a94e9bc3f5825391ef6f54addd92edb259"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_02.png",
+      "sha256": "f6616d41ac2ef419e1cf12f4c1ad4cd7a6210e730565f601f4cb219f60499d9b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_03.png",
+      "sha256": "1525ff47bf6bf2b5ef88c864709f7f2086b2723258701b09dd7ac71305781c61"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_04.png",
+      "sha256": "1a5f08be5a2650a1cf50bcd689503b2479ea4cdd83f07ab41fadc5c5a7f09acb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_05.png",
+      "sha256": "244be98881287f3b216a2dd71b3be7de12b43148f87e2604fc70258fc65a521f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_06.png",
+      "sha256": "325b36e031a1997761467aee579f63342275e13247c6c2ba4eb6b5cf93427339"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_07.png",
+      "sha256": "44475f06d1e30d26b00ea5906b48e49354ba83630efa016ff800031cc4cd9b9e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_08.png",
+      "sha256": "15d7fa4000fea84f6345c0fd8fcbfe2bc7cfcf7c301b2534f8847ee52069f33f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_09.png",
+      "sha256": "4eadbcb45db8aeade151e1c06a2b78fdc721477992981a70615a7573a37df0fc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_10.png",
+      "sha256": "d46910d969fc9de4a6a2c86caeed912a04cf6e45fdba3ee1c1279667b44c813a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_11.png",
+      "sha256": "069c6aa2326955b8c76ba14692f4dfb49c962d510a8b8e560e9e562a905d541c"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_12.png",
+      "sha256": "9720e1a118a5f5b6c61298b561f982dadfab8c5744b7bab9a15227d2891c3e81"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_13.png",
+      "sha256": "157d1ef83d06301a9aa7679618bd867f4f92272ab220698f02dee2356cd944b2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/source/grass_desert_14.png",
+      "sha256": "4fe9fd62a0e1bfaa6214ecb7c79bf8bd2a02e3ab63e0b291efda66f771a20e6f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/manifest.json",
+      "sha256": "a907eb8cf4ad866e9ccefe265f75ecfe7c988e5e72b50717c7d4b041ddd176e8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/desert_connected.png",
+      "sha256": "71f5a7f546e5deac4b04b4cd7fa26fb37a476971265ace83ba205f7d33dea143"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_b_context.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_01.png",
+      "sha256": "29cb1aba32606e597e69e2a6d85c5bbd084cfa685051dbfca32fa15a80294f1b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_02.png",
+      "sha256": "2ad8629f489882608c88db369dc7083047b1d33314cd458f71aa0c883c883577"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_03.png",
+      "sha256": "80d1edbd01f032bf2ac380bab0825417039de6dccffab98e258041ca8d349ec1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_04.png",
+      "sha256": "06c84d9d30b0bd8bff6a78c609c43190faa311f886313c25562197eebaacaa72"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_05.png",
+      "sha256": "798d39983a6e583cfc48e9038eb2895c9df19a4eda7d01be04c782b29a009d73"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_06.png",
+      "sha256": "d9b221615ec5fbf9b13d7e1f14250ce03f11fea2a41bb3412d06449e697de800"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_07.png",
+      "sha256": "5739a2e8a6ea960b5af1552bc85c7c2a41e00922a8b33719d813f4d751c21db5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_08.png",
+      "sha256": "e1834d2704090f2630cad33c82670b42b3f321e41a96dd91dc3506ca9ad7b052"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_09.png",
+      "sha256": "766e3298e112fea5d2fd0fea404ce9943fe6ebfe29c07eb0a8669837d25605f4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_10.png",
+      "sha256": "1f4c32580fed48f89640969601d0a9ba3720c264d5fdf67b4a2fb7eee8608589"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_11.png",
+      "sha256": "1620306b82635ec65466ce934ed99d529bbdcf1e4ff04a664c423fa3a606f6fe"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_12.png",
+      "sha256": "f49eab1f8aa347d1024fbed00b27e5c51239a3e29091fc38e6755389eba302ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_13.png",
+      "sha256": "edf10543bad94486ba14f89de52d73ee07ca8855c62de20dba6c4304dbd4d741"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/source/grass_desert_14.png",
+      "sha256": "68c39d48ab42a54e56e8d2d29d0efeb9918c5bbef58af51dbf1daf2bc4cb458b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/corner-layout-rule.json",
+      "sha256": "9415cd142ac565c901c6943fa7fc300fd3d36397ddc65db261ad4a5e3dfa84d3"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/manifest.json",
+      "sha256": "e3c7090491e83e00d6e739b09db52727ecea8f6ac462f66be21bff329edc8a22"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/dirt_connected.png",
+      "sha256": "d4a35522e6860ae88a30749ce5807cad13194bc6eb143ccd8ba572cf171cbdbb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_b_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_01.png",
+      "sha256": "cac5ebf428609c5cd4fb220387261af8db81932a397484ac0262392d9cc5c216"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_02.png",
+      "sha256": "aa21d3757892f2b9fb5cf3d5d0269eab9b53ffc2ddb9425bc986c278a45f4b3e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_03.png",
+      "sha256": "ff9479f0bcd136d1d21b22926f6474aa0ab37450d504b6ccbd23099b7d80e0c9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_04.png",
+      "sha256": "4a013e7a8560231761409c0d8aca68924509b89ee25946c712a3cc60cc6594dc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_05.png",
+      "sha256": "a147113f94885acdec95952839b23afffc16d90ac70e3b524f0f019c6a17450b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_06.png",
+      "sha256": "ac4124178b91e2fe999ebb7ba8b917a54d792e7481c932907ab0abc6a4941721"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_07.png",
+      "sha256": "3d083c1acd28f65650481f0b719ce4b001c61e38238785008c041a367e5e5017"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_08.png",
+      "sha256": "dbe1f70e2145ca8b56cfa4acaf75066872d3fa16d0055700475330f0eca06a62"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_09.png",
+      "sha256": "cdd7379b2f1fb433a64bb1199601eb17f856d42d28c46da7b82a81f38ca3d472"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_10.png",
+      "sha256": "ab7570c1f07cdef0cf7c221b5e2dc6a06a7ca233ab54c08940e50884b50b2752"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_11.png",
+      "sha256": "bafa52e49cea0793e02b726a9a24f92d4e959007b925c1de6492ff62c3e565bd"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_12.png",
+      "sha256": "6b5bcbadafea37c8a3ce69dffd54ba5875895632c5c1a1f49e2ea687753b3011"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_13.png",
+      "sha256": "c16fefda041c5ed8c2b1dc6072af025a183ab62673e5331eb4f0b3afd9583d7f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/source/grass_dirt_14.png",
+      "sha256": "ecab43f2467f3079dc585713b6be78a43a5fb0d350e047bd95e7129da4ee72cc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/manifest.json",
+      "sha256": "76e9444c8ea041ac7dfe0d9c26270b5df18fdfa23feac935dabc815b5c71f8d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/dirt_connected.png",
+      "sha256": "ef2e19a6b5ce96d388d68d10845080bc769b8355256d0a74f5633a82e1b1966d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_b_context.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_01.png",
+      "sha256": "39baa35f1ebe81c43ab481d6806a7723d874b22945f575cb91089c51dcd7e876"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_02.png",
+      "sha256": "32f7b4f1534349e804d53a224ee4b79e39c310143c68099a2ba8a0c595c6b7ed"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_03.png",
+      "sha256": "7b05c4c0bf70a27bc2235b3fd45d91e29ac8e7b2978af2421e90bd7893a98613"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_04.png",
+      "sha256": "953138f0dbc1115be2d603b2b4acd0a4a1ea7a5472c561ec5226ebd2c1f084c4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_05.png",
+      "sha256": "02b33a6e2b181ceafd65ca38b815dc7b9d2ed28cb9f4d77f3f5d24bfe657666f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_06.png",
+      "sha256": "f014755d126ac033752e11a6b159192fc8896148ff9940e5dce42800fdf5d538"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_07.png",
+      "sha256": "50de6aa5a9d9668138dc151ad044fda498dd30c4527668a4618768e3ba7055b7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_08.png",
+      "sha256": "301a17582e270e7d17efb3878f2602b28739c0695a5a98176ae85c25481ee6c6"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_09.png",
+      "sha256": "fbdd92f2148e381bc35abb1a9816a7c168f0b1cf3422d62acd656aa6f3a76aee"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_10.png",
+      "sha256": "fb81cf1759de5cef8efeb2cb45f54505e49bc2e925882ab623c4f512c239ab46"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_11.png",
+      "sha256": "6474e0d2daec7bc9fd453f4bd7a3bc4addf1690d88d7d36c2d92e4cf83713187"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_12.png",
+      "sha256": "5b535042992aab554a77874d814665c2ecd0a349b3b3a814f38ce27745919108"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_13.png",
+      "sha256": "9d0a950c0bacc3c2cf2de0ef6c0243b6f18272132f2b8bb43263e32a1e2ad216"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/source/grass_dirt_14.png",
+      "sha256": "2c62c5c5e50f7d84b83ca184508a74dc41a14d6a4667d0c3b3d6e1f4fdea55a0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/corner-layout-rule.json",
+      "sha256": "db4c1003f169e78fc9fa0dcd5266a12c154a8a09fd2ae706bdbee26779af4cbe"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/manifest.json",
+      "sha256": "924a207a74194993cdca68d0daf7ba1f7519ca8a12770c8dab9f329807b417d5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_b_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_01.png",
+      "sha256": "09457d22fa488da918b05cb559b9d719086f9ae3da9b54e9dd75b5462b121983"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_01_frame_01.png",
+      "sha256": "15a6be648399f9b4663b1774cc2629b31d6b2487c56b462efaf7488de7803253"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_01_frame_02.png",
+      "sha256": "b948044f113060fd07dbbab752e01d1e310d2f6a85054575e695d658b7f0d7fc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_02.png",
+      "sha256": "b9ec1f32a85756964ba9facad489535dcdf0653c50c8f6b5961408fc119d2961"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_02_frame_01.png",
+      "sha256": "31f5dd46eeb58e3c1a1a82f684506eb0ade2d3bf79604067bc33c61d765d72d1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_02_frame_02.png",
+      "sha256": "d3f13ad452c7f55e5da665fe142663713a85c6918fb7dc8ae938a2c7022965fc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_03.png",
+      "sha256": "a4fa87e3c3e6d453109a2e2eb035326429a8a8fedcea259803af5d7bdbac1945"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_03_frame_01.png",
+      "sha256": "dc3f3f6059f494efdd0b7f76924fa4f96cd8ce8f1f6e68f1d8c9c2aa89d33e1b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_03_frame_02.png",
+      "sha256": "49f2153896c9f9ae90cd2f9cc47c4b57b826189e88513e9687b3295e4429fa3e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_04.png",
+      "sha256": "76825bb5a87fb2a0e927909c484f229f72c7175aa0d2bc8a34dd69b6a9d8a5b7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_04_frame_01.png",
+      "sha256": "db8d003ae275198cdfdccede44ce20825c22c6d78efcac652e34f73ac4b17dd9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_04_frame_02.png",
+      "sha256": "0c69c3cf58c7739bfd790472fda01be1a5c636c15b120a4d015ccee46b508230"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_05.png",
+      "sha256": "df315990af1b71f1467843541ffbf456d4725c9bc45b9f05f70b44d904a538cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_05_frame_01.png",
+      "sha256": "0ce908f35ec4e767457c09cb95c0862a555a02a44b9a1b671e883f4d9808f779"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_05_frame_02.png",
+      "sha256": "529835f33b3963708d93c201a0655a7862c7b4103ab062a0d52d0fe73f13acfc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_06.png",
+      "sha256": "7fcbd6c4be1a976caec4c178692ba0fed5efb26a58eb456f5bde893ccf647855"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_06_frame_01.png",
+      "sha256": "d9a02fcaa8b040d032e55c6e1f97b66389f9f6baa884a056861f5d33b07b8f43"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_06_frame_02.png",
+      "sha256": "fea65634b9dbe00e5f6a6420fbd5949e28e76f533637ff0fdb458edf8f422c13"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_07.png",
+      "sha256": "8d067af8874ff3a70d64410dde6ed70b4b6c8465278aa277f42e35d50b5432ce"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_07_frame_01.png",
+      "sha256": "83d0f11d46d75ba9f152e96b13029c66ba463dc7e1f3e37d8a000d6498937d45"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_07_frame_02.png",
+      "sha256": "b9a3d8ab7af398a2558331c2070b4f5af945480a785dacd8d87d71f6e89426e5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_08.png",
+      "sha256": "1a942a75b5dfa3e7af981d80a2a0a2a5e85bc5d08a01b9a3984135abfd2e00e2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_08_frame_01.png",
+      "sha256": "96bf885bb6112ea107acd953814c40ba9e9b0585b120de25fde8e5f5707bbf8d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_08_frame_02.png",
+      "sha256": "6171a86019afde981608c2127edde6a5e70ffd550cb0467818d73d7a75ac2333"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_09.png",
+      "sha256": "152f49c1c2ab0c449956039c6779d548b1d7dd4d9685c7a7b7a97ee0b62e2dcf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_09_frame_01.png",
+      "sha256": "aae7dc3b3bd1f885a3084b1ee79a4c4c5b2556923f25dfae6de63538a0bf5a36"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_09_frame_02.png",
+      "sha256": "a6ad7907df92865c7c9fc8c4c776561caf4ff0bf595e8a29239e394f9abcec12"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_10.png",
+      "sha256": "72898dbee5b1fe1215e04b56580f900caec80e20bc3f2f9171d5ee6dfbc51e1f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_10_frame_01.png",
+      "sha256": "7decb53f9fc24272d43c0ec69e90c0d580ad67d8f8d5421eae34d00fb9ece960"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_10_frame_02.png",
+      "sha256": "e4d45fe8a09b7c5dc3245bbc36d1c58e197dfc4a8c448f24d0b4de2717a35f14"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_11.png",
+      "sha256": "c264a9581bbf1d6aeb5db92f2ec9fa8c6e7b8ad8a8afa17a1730d3a4218d3510"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_11_frame_01.png",
+      "sha256": "90d9f73a6472724349fb1efd9b30fee6c8ce82a9973d87724910aac9d609ebb8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_11_frame_02.png",
+      "sha256": "70ca7abcb1d124bdc069bc32fb2c07db9343291111df776bf64f651104a3a3ec"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_12.png",
+      "sha256": "0f6c9d49fad02ea2a6a3ac32b5e1c5639edbc6c6154962dbfe0432d7ab396a7b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_12_frame_01.png",
+      "sha256": "ffc83983be146c6d98ec28d38acd1f6b3b396b0c30b0781182a970ede8a87fa0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_12_frame_02.png",
+      "sha256": "f6ff92972c7cf6194452552810c4d5bb2eb8a71712667ac025197a2295cc0c41"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_13.png",
+      "sha256": "0d0c0d1b791a8f7b4041e5c4d3da11729cbae04813d63f713fc726b37428a92a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_13_frame_01.png",
+      "sha256": "393f990fd55cda23fd3a574b002fde0fde89f8498185b4d0c50065de8beca7af"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_13_frame_02.png",
+      "sha256": "fbeec78cc1cbf90aa6534e04e4eb6c91bc7221d57f07ddf7b7409b9ff2ac2a95"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_14.png",
+      "sha256": "9e43b9b2a7f319a400ee3ee991b26c583281ad948d3d2b5fb2d25f7022b2a1c9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_14_frame_01.png",
+      "sha256": "d3fa6dab0e3144a71c4af288f5433bd2143c3d4e6401c711fbb6f1408f89082a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/grass_swamp_14_frame_02.png",
+      "sha256": "36405a7a9192f7788d3d0130e5f1321de298f95b1afe5cf291173397f4fcc62b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/swamp_connected.png",
+      "sha256": "ee794525b1e3f8a8750fd76f1f64a55f4dec0313ac2a32ac097128aacfc84ff4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/swamp_connected_frame_01.png",
+      "sha256": "9e9d3396647d05c4bf347560d213e26d85629e83811ebef7d347c5a5a8bb47fd"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/source/swamp_connected_frame_02.png",
+      "sha256": "346444f569226243b897596c3f74fb281f86088330ba8062dddf27f24870a8c6"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/manifest.json",
+      "sha256": "53da52defff6c029e3809d9444ded005f84669d87c3bc656ab0f429c1ea90dc4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_b_context.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_01.png",
+      "sha256": "d08574cde7f9fd6b310b8ff04f1417c15563ae2b92f9c6192ec4dec413257cc1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_01_frame_01.png",
+      "sha256": "c45ce333207738210074e47285a707ddb6e2603f34b0e213873f093d9b200ffc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_01_frame_02.png",
+      "sha256": "c37eef01829adc43f60c90ec6a79d96b6cb8cb62f3cdcb5d2d5b9923a6177f20"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_02.png",
+      "sha256": "f94a52634331f77bf7950f0c3a9ddbe09b491a9e6f54c068cc622a013465208e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_02_frame_01.png",
+      "sha256": "90b15a7638da7d9793d5199f174fe4775466573c72a4789e1af5f8ac68b0f2a8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_02_frame_02.png",
+      "sha256": "ce4d80034f9e14dce9f596d8d22024640cb062bd134177d2e2bcb7b6cabff23e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_03.png",
+      "sha256": "b9653f337cb5a0095d54992c39c8b18ab8c8ab897439996be3d76294ba0d2408"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_03_frame_01.png",
+      "sha256": "0e3af1a9cbab9b380b9aa9cd92f959f0fe3d409dd1d36057c204c9580aec34e4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_03_frame_02.png",
+      "sha256": "9c0fb92959c9b59cb803667daa01f09d232a14396a2a5d710196aa7b652ab9b5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_04.png",
+      "sha256": "6fb30479cc0c17ac7b7dd85502d8f661b171397d0481082138c551f38346fccd"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_04_frame_01.png",
+      "sha256": "cdeae4b3385250696bb9dea96f86c730ddbe1fad5c542b6d8ba37d8152368c96"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_04_frame_02.png",
+      "sha256": "8c670c0173da842bea3aaa8c6095da6d649592ccdf9d9e8b7eb25ee695012b9c"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_05.png",
+      "sha256": "f09c4e8826b1677571a62863ee9d068302dab7273a81a06fde493ec15833e56b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_05_frame_01.png",
+      "sha256": "be237f139fbd888ba93e4a6bf110e77bc8580731dd6cc3f8fb5ce7e66d26d4bc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_05_frame_02.png",
+      "sha256": "d54fdde9b8c5ab7168858497ead51f4b5ce7e1de3fb2027348a5dc446373e0e4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_06.png",
+      "sha256": "256d57db8eefb5c379b60a98a57a047b27def7eecc474902f62df0f7a9615a04"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_06_frame_01.png",
+      "sha256": "de7a1cc14f7ac14de504597e2b7cd869de2919a7f6bcaa10bf8f95e4142d008e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_06_frame_02.png",
+      "sha256": "c52526be3fb81582ee7aa198647ff72db93dba30f2d196f28b08128b20d8a444"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_07.png",
+      "sha256": "3667b6ea198718fae14d581751a2e95f527f4a3280af828ff1204b5e3e76bbc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_07_frame_01.png",
+      "sha256": "6f41ece7f3fd51241821e22d6f6278481ab810199eb5b083898e5e0b19e13409"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_07_frame_02.png",
+      "sha256": "3317ee853e752e3477b5a62157a706d6b37ad6e386316e01ec9c371593039236"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_08.png",
+      "sha256": "d3437c064c237a41318ba6311a4382a4d7ee66e3ed987502e7bcaac8b970cb21"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_08_frame_01.png",
+      "sha256": "6c37e07ec1b1e4dcc4465d6919563580d108f4793b6369e87a4b128112384c51"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_08_frame_02.png",
+      "sha256": "cd4ffb07309dfddcf898621ee7bd8bace98e1c369a495acd4b769824c0b47537"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_09.png",
+      "sha256": "561fea12b3bb6f71ba771d4e38b71dbcf5e1a9d45ca4e885764ba032023db39d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_09_frame_01.png",
+      "sha256": "44c33b91fa249711c0becd88b9e5e869596f54624da229e75c1a356e012dabff"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_09_frame_02.png",
+      "sha256": "a6d4de910cd6cc1b31301a693c6213c2f8642ed021704c79229b57d4326cdb18"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_10.png",
+      "sha256": "e4e64057fa22b54014b23929ea7580a97d505158737930d9de166545c445e153"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_10_frame_01.png",
+      "sha256": "ec0809403e21a9491ae05865328fc61e7084052e3dac66bb7269dbc10e2aba25"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_10_frame_02.png",
+      "sha256": "54de7f5747b5d2b6984e1fe458c6dfe434e0cdd40b9f153444b683a8dcf836a4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_11.png",
+      "sha256": "36d2cb76e13b98aacd959d03132f21c00fa86b1a1490ec90d46722c3d2590fb0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_11_frame_01.png",
+      "sha256": "fe69ac833feeb8200d8a76d39a2b45ad861f6ef2002a9bc19e93b9cbe13eecc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_11_frame_02.png",
+      "sha256": "aa99ab42b33d4b2d0a1eac592e541270a5aeb0d47020fc2ec5e5ba3639737c91"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_12.png",
+      "sha256": "734dcbed1aa7622599a8f9c3e624efe35c7679a197f00837f98b1a8580a6d6db"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_12_frame_01.png",
+      "sha256": "4653047c956ff7126dc57b1c7774c8f2321b1685104399cb613504b6e33a96e6"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_12_frame_02.png",
+      "sha256": "d2ac77240fc61c14131d1c01e487ac381efa55d54379ec3d2d00011262c88b73"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_13.png",
+      "sha256": "c594c5a799adfb1790af9a2b77091b8187f8fa7c8b5803703613e5b200071191"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_13_frame_01.png",
+      "sha256": "3561eba65f254cba1deda91c23fe5fa9029eb38dd275ec6f79fee0d0c67f00ef"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_13_frame_02.png",
+      "sha256": "778f59b522e3f18d86ed4f8ad64fc6297f9437879e5be44f3f432f9a4b634bac"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_14.png",
+      "sha256": "290e7df03e9c74c71345a184461361a75a128752f02bf59713bcfc4c99d01979"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_14_frame_01.png",
+      "sha256": "b458e4e1e3e2a1f7be45aa53711f70f87ceddfb8415ebacd6198602a572b5e69"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/grass_swamp_14_frame_02.png",
+      "sha256": "2a074420b541c3e9543e1c449a2e08bfe7a8dbbf4dbcaa3d7e582907fe376570"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/swamp_connected.png",
+      "sha256": "29a2ad14ed04fbc4fe9ff27c2b9021f049e9ecfce5922bbb27f4b725751408cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/swamp_connected_frame_01.png",
+      "sha256": "a0f621ce8e3962dfb1b932dbcbd5fb98fbc55ed690de69ac7b4ad7db37a0166a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/source/swamp_connected_frame_02.png",
+      "sha256": "538323fda061b5fda1a832c7b9d39e879692fee08f000fa6627be5c6bd21517a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/manifest.json",
+      "sha256": "74540d4efa007e1936a37f959b6bdbc6620c3c0eaf4339f01cfb82bfdd5dcc57"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_b_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_01.png",
+      "sha256": "09457d22fa488da918b05cb559b9d719086f9ae3da9b54e9dd75b5462b121983"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_02.png",
+      "sha256": "b9ec1f32a85756964ba9facad489535dcdf0653c50c8f6b5961408fc119d2961"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_03.png",
+      "sha256": "a4fa87e3c3e6d453109a2e2eb035326429a8a8fedcea259803af5d7bdbac1945"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_04.png",
+      "sha256": "76825bb5a87fb2a0e927909c484f229f72c7175aa0d2bc8a34dd69b6a9d8a5b7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_05.png",
+      "sha256": "df315990af1b71f1467843541ffbf456d4725c9bc45b9f05f70b44d904a538cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_06.png",
+      "sha256": "7fcbd6c4be1a976caec4c178692ba0fed5efb26a58eb456f5bde893ccf647855"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_07.png",
+      "sha256": "8d067af8874ff3a70d64410dde6ed70b4b6c8465278aa277f42e35d50b5432ce"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_08.png",
+      "sha256": "1a942a75b5dfa3e7af981d80a2a0a2a5e85bc5d08a01b9a3984135abfd2e00e2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_09.png",
+      "sha256": "152f49c1c2ab0c449956039c6779d548b1d7dd4d9685c7a7b7a97ee0b62e2dcf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_10.png",
+      "sha256": "72898dbee5b1fe1215e04b56580f900caec80e20bc3f2f9171d5ee6dfbc51e1f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_11.png",
+      "sha256": "c264a9581bbf1d6aeb5db92f2ec9fa8c6e7b8ad8a8afa17a1730d3a4218d3510"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_12.png",
+      "sha256": "0f6c9d49fad02ea2a6a3ac32b5e1c5639edbc6c6154962dbfe0432d7ab396a7b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_13.png",
+      "sha256": "0d0c0d1b791a8f7b4041e5c4d3da11729cbae04813d63f713fc726b37428a92a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_14.png",
+      "sha256": "9e43b9b2a7f319a400ee3ee991b26c583281ad948d3d2b5fb2d25f7022b2a1c9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/swamp_connected.png",
+      "sha256": "ee794525b1e3f8a8750fd76f1f64a55f4dec0313ac2a32ac097128aacfc84ff4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/manifest.json",
+      "sha256": "2275e78a9e9190c4f86c8d8f693c50040a4e7739dfd1d6a03918783282f77323"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_b_context.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_01.png",
+      "sha256": "d08574cde7f9fd6b310b8ff04f1417c15563ae2b92f9c6192ec4dec413257cc1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_02.png",
+      "sha256": "f94a52634331f77bf7950f0c3a9ddbe09b491a9e6f54c068cc622a013465208e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_03.png",
+      "sha256": "b9653f337cb5a0095d54992c39c8b18ab8c8ab897439996be3d76294ba0d2408"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_04.png",
+      "sha256": "6fb30479cc0c17ac7b7dd85502d8f661b171397d0481082138c551f38346fccd"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_05.png",
+      "sha256": "f09c4e8826b1677571a62863ee9d068302dab7273a81a06fde493ec15833e56b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_06.png",
+      "sha256": "256d57db8eefb5c379b60a98a57a047b27def7eecc474902f62df0f7a9615a04"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_07.png",
+      "sha256": "3667b6ea198718fae14d581751a2e95f527f4a3280af828ff1204b5e3e76bbc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_08.png",
+      "sha256": "d3437c064c237a41318ba6311a4382a4d7ee66e3ed987502e7bcaac8b970cb21"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_09.png",
+      "sha256": "561fea12b3bb6f71ba771d4e38b71dbcf5e1a9d45ca4e885764ba032023db39d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_10.png",
+      "sha256": "e4e64057fa22b54014b23929ea7580a97d505158737930d9de166545c445e153"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_11.png",
+      "sha256": "36d2cb76e13b98aacd959d03132f21c00fa86b1a1490ec90d46722c3d2590fb0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_12.png",
+      "sha256": "734dcbed1aa7622599a8f9c3e624efe35c7679a197f00837f98b1a8580a6d6db"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_13.png",
+      "sha256": "c594c5a799adfb1790af9a2b77091b8187f8fa7c8b5803703613e5b200071191"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_14.png",
+      "sha256": "290e7df03e9c74c71345a184461361a75a128752f02bf59713bcfc4c99d01979"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/swamp_connected.png",
+      "sha256": "29a2ad14ed04fbc4fe9ff27c2b9021f049e9ecfce5922bbb27f4b725751408cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json",
+      "sha256": "9043fe3449c36d5cf33c312f48af3138dfd130692c96c5682e1c026bce9145e9"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/grass_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_corner_ne.png",
+      "sha256": "6ed8016bedd9a97f3b6eb7f694a6c8de92cc9e68b001feafdfb70dd4382ff54f"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_corner_nw.png",
+      "sha256": "0265a0895be1fbe698b3687a32c7d6f0a64b9079b3ca4e055312b4b049d9e2f0"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_corner_se.png",
+      "sha256": "caa652e59709e377b82419b9f36d82bebb75c9dc00334ceaddfe4e4116d786e5"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_corner_sw.png",
+      "sha256": "753a6f3170c37f6b680feb59dbc8ae7bfa144bd8dcc8a929a68ad61d09e94631"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_cross.png",
+      "sha256": "f0166e972d0ad40ff613009bcd22bc8501367ec8d16db8432a8054f28affb1e9"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_end_e.png",
+      "sha256": "b86c7bd40ed231cbbad7914e88f81d318076a41573d7fdcd35d53eb037c84fb9"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_end_n.png",
+      "sha256": "835a04a37813e9be0ccca3b9e65fe28fe8ea31b15ff94c3982ec2082cee9cdaa"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_end_s.png",
+      "sha256": "82d408fce90f708c28ae0c32763491d5f2d721204ebe60416eccfc5095b889a6"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_end_w.png",
+      "sha256": "74de6627704daea508574b3eb061413c429134452cf35ebeee1ba6d8afcd3bdf"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_horizontal.png",
+      "sha256": "546fe80f93fa981f59e542b1c6fa8b8bb536e4e9e1059fae894659d40c96f70e"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_isolated.png",
+      "sha256": "c21d1598fc0ca820515fb74e5b0471404e976ecd388a9665acbfd16b78794873"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_t_esw.png",
+      "sha256": "eea39142ed7f055962c2b290d1ee01ca7dddb432928ee98d6736c974e274bbe4"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_t_nes.png",
+      "sha256": "ad65b2cf7a16cd85ef52bacf3c7a53988865c469ccc29ce08ab6a107f9d054bd"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_t_new.png",
+      "sha256": "b2fa1bd961dcad5fcfe261c2fa374902cf025e75cb348424c9b19a927d39c2d3"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_t_nsw.png",
+      "sha256": "91aad6abcdb7d7684425e81a21b812ba51a43a42275a52d39a3daebf39752499"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/source/path_vertical.png",
+      "sha256": "f802fbfbc44b296571724225fe1c10251df302a59fae4239e62740e991c709ad"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/manifest.json",
+      "sha256": "1dca64f55a956548273299137e54cf70c88f6a3ab5b033a17a6ad4d54b9b80f9"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/grass_context.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_corner_ne.png",
+      "sha256": "d24994dd178b9382582b09fb80ced2fe45e7d67879d1c59b1c23a79db0261612"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_corner_nw.png",
+      "sha256": "565d8642ec858f4b08b673f108c10e00dd7c27883da6a6ca6ad5fe9eda07ec21"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_corner_se.png",
+      "sha256": "03f0d274dca71a16e1530dfc3896c1cc628708815f09ad96b682f950b74ab258"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_corner_sw.png",
+      "sha256": "583407068758e028ddbe2c2c17e2d7e1d1fb6149ba042545a0b2cac0a46bb32d"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_cross.png",
+      "sha256": "31fcc5423df5aa565c26e2068d419aff87bac74acce6eea02c8fce4c1f6de8e2"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_end_e.png",
+      "sha256": "c31dc6d601ab7623ee6e77b590ca2244d1e3bb0920a17ee74e9a65dff5add87a"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_end_n.png",
+      "sha256": "76d120c07c565b959cd8a544ace83c4b3ad75614e2af75559ea7e2b828c8da73"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_end_s.png",
+      "sha256": "6bb7b13dec02e363a1383f9d51be42710551ce8b7d21716f2c702ca66f8a957e"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_end_w.png",
+      "sha256": "99419c51eb3ea0c2e2b578fe0e0bfef8584ed7052a3e3fb260df9736209a97bb"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_horizontal.png",
+      "sha256": "27211b97c8324f135f4f00fc418c233f34a77fdefff48d0577bc000f1a595f69"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_isolated.png",
+      "sha256": "07bb3dff164902d913b639bd88d9db185f6f8425637536d65a17ca3dc7aa99e0"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_t_esw.png",
+      "sha256": "2f69710b29eb94bb3bb1774be82c586e5cc9235c57653ef1781c7861f8fed68a"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_t_nes.png",
+      "sha256": "44aaada306085685d856a8253fdc7942e427e323e79736cffec8b7bae86da87c"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_t_new.png",
+      "sha256": "cf086a2ecac1a2f1ecedbfbedb924586162f0ea53ae57e99ca3ec98a9bbf44cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_t_nsw.png",
+      "sha256": "d7b9c882512c38df9868b9c62489ab5834a2f801e8470d87fec69f9bec3a5652"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/source/path_vertical.png",
+      "sha256": "c30c7179f29c0ff10ac5bf3721eed76426589121e537f4c0ea4eaaf98fd429e7"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/manifest.json",
+      "sha256": "b9b550cdc1b0b2054530986bde1cb7490dabbe94a16a6941c5fa209768995f63"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/grass_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_00_f0.png",
+      "sha256": "15e02c5c7e89661f043e5bc7aac94ca3aafcc492131d0c6313ccd848867b35c1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_00_f1.png",
+      "sha256": "290b1485f846aba1b2629bc4bb0eb82451cc3b262bc366a14c42e0ec39dd5afc"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_00_f2.png",
+      "sha256": "85a0c2a1d062dac256c696e6b8feb2b4370d23c0d4d075c8c5ec8290748e6d7b"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_00_f3.png",
+      "sha256": "b18ee7124feacc52ef39400d83538c6178bafaeef284c08ec2b1257501280a8a"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_01_f0.png",
+      "sha256": "619a6ef7c41706cd50dbe21b9f22bb44b7f9e567d02d795e01dc190881b496b3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_01_f1.png",
+      "sha256": "9eda4522fc889c33a9e9be5b1da89f553c6314430b508526aafebc8d4e6778e3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_01_f2.png",
+      "sha256": "4579b5c76e2494f12d80989e9e8f802ec2cb229001d6bc6529c2f6d24c21e3d0"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_01_f3.png",
+      "sha256": "2ee7f6221fa415b7566e9643b24e110d4e139d52bb7d10752b8f50ef2c29ca94"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_02_f0.png",
+      "sha256": "ddccc5859ac5d113ed410fdf1fffe4edbba41c3b37cf2e1ae820e1201d69ddb6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_02_f1.png",
+      "sha256": "c2f383290ab79862aba7c290339bdb241344df954b7f4f1f311549badea3962d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_02_f2.png",
+      "sha256": "d55024c96c63d5bdaa5f8dbda5db7c3f546e1c8883b3036ea36d201f26471e24"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_02_f3.png",
+      "sha256": "73f6ab57a47e4987276f942f5158b59fe3ce60c54b8eb6d3fc6127bb674355a7"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_03_f0.png",
+      "sha256": "16ae7b600da1029c86af6c9a230c63409614d6297330d3e8c21ce4247829be3b"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_03_f1.png",
+      "sha256": "da200643125dd61796a128e241b178bcabb148873d8148f79a5e4d7fc3897218"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_03_f2.png",
+      "sha256": "8c8751e8d872ea91aa5b7c3980455eb1ea6f5063429dc4cfe126a64ed4a8c176"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_03_f3.png",
+      "sha256": "296d44d7636aa1c2853733d52c8227980eadc0252599199c71d49655396db1c6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_04_f0.png",
+      "sha256": "91ec3f2d5cac07c544035760403948328895c15171ffd332f4116c2c3e0127af"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_04_f1.png",
+      "sha256": "08ece4fb6d452e1814618e1bdcc375d39f25f0f8b64ae5bb98e2be149055b43e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_04_f2.png",
+      "sha256": "d072fb7b883d903a98e362c90dbeabd925667cfe8bb3145d1d66bc4941ae281a"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_04_f3.png",
+      "sha256": "ef7b1d8ca2c549105a755a0440c82fa8816bf555634536b05177b8e23184cdb5"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_05_f0.png",
+      "sha256": "1eef9fe2522644deb9af62001643202bd9b496d0b750046397a41eb1c405e3ac"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_05_f1.png",
+      "sha256": "6dbc531df69ab430ab29757b47f7a700488fa5b14f48b4ae6e90ec83c741a17c"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_05_f2.png",
+      "sha256": "2e5ae0e7ca3f25860eb3a4674de0aa75ae8bba00e7a1e617211ebe01f7db6071"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_05_f3.png",
+      "sha256": "48f2803d8afdfefe4ebef3add68e128f5684be41a6e7766eeba31339a7bdcae6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_06_f0.png",
+      "sha256": "7ad084941ac081facc809682189562b041689a4f9465fa08bb80f972c34575f4"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_06_f1.png",
+      "sha256": "231c35628fc9d119c6dd1f6a4c39e4569f3a8b01aefc039679157cd8f99b5a37"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_06_f2.png",
+      "sha256": "f2aa38000c0a870a0f79b640e54368eac2732a4b5de24d6732b618901a725e2a"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_06_f3.png",
+      "sha256": "c794b76a1545721b62634386569d6d723dc6863a43bc60b996af30ff336a8cc4"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_07_f0.png",
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_07_f1.png",
+      "sha256": "8404a1f5cf0ae1915090e9a6bd92132561347594274933761197b67f99c4ad7a"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_07_f2.png",
+      "sha256": "fe7e69b7d52e99b409ff41d5cdf450aa6c6bc28cda2539d5c89433e5a42216b2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_07_f3.png",
+      "sha256": "90301cc1da05c1f273e0526eac570ed86517ddfc8cb4ef199e1e0c1e6688f489"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_08_f0.png",
+      "sha256": "6bf81c56f35dbf864029a7a335fb9941b723596ae82792c06ceb706709029629"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_08_f1.png",
+      "sha256": "43978f2a90fef22866d0d701ff90fca04b754dc7eac1db18a0706550b7b175ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_08_f2.png",
+      "sha256": "5356b5c4b2c1d9f458a1800df59b703b46358b56cba274b98f4dfb27c8018ba7"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_08_f3.png",
+      "sha256": "dca0072c52383a72f3d7d4d12f6549be830da3b75ff3c7e2a9274af78fa07a93"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_09_f0.png",
+      "sha256": "24378cc789602b37539cfac62bef020fe18349cca08640c5e278b712781760ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_09_f1.png",
+      "sha256": "1535f8de43812b6ae96af3760510333361ef093b715d859bf03a055a62bcc8a6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_09_f2.png",
+      "sha256": "f26bc421eb4053f665ef87fcc28c272c06b94cfeacb1894378a0f3225458decf"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_09_f3.png",
+      "sha256": "b17627ac9a037c46aa3e33f7d802e2c6deeb02265b5afff176360205ac6ccfe6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_10_f0.png",
+      "sha256": "e2905fa1e1dc29725bde078e9d276edca5777420c74fda67f5934883788eaae2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_10_f1.png",
+      "sha256": "68792ca3152e725d6f5dc942e118a3f4c3988fdc89f2b90cf87bc895fcfdeb69"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_10_f2.png",
+      "sha256": "198f04458e9bbfcc4e08dcd8c09fa039b41bfde73575377b0cab7787780e4df1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_10_f3.png",
+      "sha256": "fc2c0e82525102c993d79e359f89873dc9537b9aa750e7ae6447a727cd6d8089"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_11_f0.png",
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_11_f1.png",
+      "sha256": "11d22b12f1ab21c8cd4b0bbdeb5c85d612b22e58c63fac371900fab8baa68284"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_11_f2.png",
+      "sha256": "bc0bf906f4d11220873cbbab7867ff36c2d84f484dc8ce317452bd05815e9423"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_11_f3.png",
+      "sha256": "b64c8c6ccbb27a2534268210e928346eaf557255e3ce0298599e10411392a2ab"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_12_f0.png",
+      "sha256": "1573f6c60616b775a0a6ba9f2ebd4ea5fcc125e68eddf1c347632b90c9054f7e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_12_f1.png",
+      "sha256": "86efeaa210089f6ff74c337168c93cc162ff03021e098e693d7ef0ab9292ce29"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_12_f2.png",
+      "sha256": "157f641a8e788fe1bd25ebfb487f4573d5188670aa3cc6db73312ed878dc6a8f"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_12_f3.png",
+      "sha256": "775041354dd3e47ffbfa98d1d55b6685b2ac94f18e94e06950fae3daf20cb538"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_13_f0.png",
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_13_f1.png",
+      "sha256": "95ecccfaa92438565ab77ce8cb8b157ba78aa11e7ebecf2f8af86cabe94d7cfc"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_13_f2.png",
+      "sha256": "ad72682499409a9884dfb102001f3a6780380fb900c70989989ffdd47924bf75"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_13_f3.png",
+      "sha256": "896adbbfddb14deb21e0006da905740551ed98418344ac28ab276006a3e65279"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_14_f0.png",
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_14_f1.png",
+      "sha256": "45d8397d5bd1c3bcf555b63939827d05ab4a83668f65d26f1fbff198fdcae3a8"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_14_f2.png",
+      "sha256": "40309c0998eccf0a00d900f43ac6ee05ffd1f86a12890d5bb5c8aa81fac2d637"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/shore_14_f3.png",
+      "sha256": "cb17ee00c54be325fc4b747757de27e252153db97dfb67d18f785670ea0124a2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/water.png",
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/water_frame_01.png",
+      "sha256": "d7f1b4fb036d4a370b7a27e85d47aed7ae323ff6c31d60013359d6085a0b6075"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/water_frame_02.png",
+      "sha256": "4442623c83fc847198dcc754294e34c8df240c8d1874ad834fbda13b0517c9e7"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/source/water_frame_03.png",
+      "sha256": "d2e9ef727a890647bc401f9eacb2ca6d0a91f239b84f3971703c7cdada3aa50c"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/manifest.json",
+      "sha256": "e9e2f6bd297d9a783e1c08b1940c0a8eec35dae98f8cf4126261c6dce4d58cdb"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/grass_context.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_00_f0.png",
+      "sha256": "a751aa7e4d2885b5a690ba4dbfb504fef7daba3a73f1e7b6cb9d30d295e6f862"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_00_f1.png",
+      "sha256": "ec78f97327d7b5d8f52c001a1ebefcd50dce1a8c6fbeb9efadd01bde854078b9"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_00_f2.png",
+      "sha256": "f13503bd18fb27497a28dee6d1bba01b756209550543868f08ae623578e90863"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_00_f3.png",
+      "sha256": "39c72d6555c24577acb7cda185c54478052fa12f2df18c97eac7378d6e3086ba"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_01_f0.png",
+      "sha256": "83c560173cf2867f9bdab135da595bb8b035f249149b82eea3c3559c2bf82714"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_01_f1.png",
+      "sha256": "920501033b5fef77ff27b9e862696d4afa83d020906f8f8903006daa76f31ab1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_01_f2.png",
+      "sha256": "0dd349718c28ec7799196f57af8abd7b5374b3014bdc901afdf59403b978f959"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_01_f3.png",
+      "sha256": "74cf64bf7181ef1a3149fe5db4f8cfbb1df500626981fd81695fd8b2a0467ad9"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_02_f0.png",
+      "sha256": "2711120a1ef15a691c3f88df6ec60857c465acb8530eb24c1e4ac69d7c5b1202"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_02_f1.png",
+      "sha256": "b4376140cccc792e2d7b4a391b10a3f3223f1d53e3cf1cfc3b4e90780aea903f"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_02_f2.png",
+      "sha256": "a7278ebb1c6dd94185a07265b50bd9a36ab267326984edd4556aa6856eee5747"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_02_f3.png",
+      "sha256": "8297c8e8eec28c7de368fc921293a7672610d5bd3054ba4df57d9c794ef96cde"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_03_f0.png",
+      "sha256": "08b29b6bf229024982e23980795b35fb983c21ae9ccc93aec123bd19b2b3e8b0"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_03_f1.png",
+      "sha256": "fe35648e2272207ff17ee246179bed2d62077fe26341d0d2ce0f49c16ffe12df"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_03_f2.png",
+      "sha256": "d59e902926c19e3aa5a1f153ff2a00e39211dc8203a213d48d98624320824623"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_03_f3.png",
+      "sha256": "b4bbe1939b555f0a210fb14c5f1dfe64bd3e2ea7e4424864976b937399375e85"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_04_f0.png",
+      "sha256": "0e308099120578001b77649518e72d41a6551d74c63e6a34ce17af716a313579"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_04_f1.png",
+      "sha256": "bfa5ac40e3cef9ce9dc63303438827a8dc67c1c492eced63aa8e8ef014726fea"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_04_f2.png",
+      "sha256": "2a5bd37416d89538f99a924a23246e1d7823759d846f84bf7842cfe43cbbb899"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_04_f3.png",
+      "sha256": "0fefa1cd64b85d81ef85152a9090c13a313e58bf1b10f3a289199f854f52a867"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_05_f0.png",
+      "sha256": "b0ee91f62efd0204599d5eea149919a584b4caa93a1668cdf7f8cb07f4d7cdfa"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_05_f1.png",
+      "sha256": "59ec22f6b50f0ad0b48ee19a096d4087bcbeec7a92a8f134154188bd7aed4d35"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_05_f2.png",
+      "sha256": "48df852a6eb3bbad0dfbfddd38ff22102ad571f51b6afb19c98f06c674f1d0a1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_05_f3.png",
+      "sha256": "da5dce5973c39c6ef91c647beed6256989e73645f9bc15d74620e30a55ab398f"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_06_f0.png",
+      "sha256": "592ad1e4878bcf04119cc6098695af5e6985b3d6a8194511fe50371a4217d930"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_06_f1.png",
+      "sha256": "f17b1ba8f2153ba612a476e7b2279487e6a206819e90f9e4984983e00c3e1e46"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_06_f2.png",
+      "sha256": "61f027bfd0ac45df6e3933350d525f1baa917844082ee07ac89130a343bba021"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_06_f3.png",
+      "sha256": "d85d775b7434abf5b7e6b6f582d83d607037bd8781a4b3b8d49082bb863056d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_07_f0.png",
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_07_f1.png",
+      "sha256": "a22a5c6b60012bf4f496837c63b5e4aa8af00dd05daeb07980996b7c0a4b2b0e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_07_f2.png",
+      "sha256": "d13477152480efb12a3c2840b8afc4345b65e3c0d53221c37f11b9b2dc1c92f2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_07_f3.png",
+      "sha256": "6798be81868849f45541c7dc55882e78f6bde51509d7195a1c4bbff3b7686263"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_08_f0.png",
+      "sha256": "171a84634f05929eef9fdbc290d3109ad3e814f9305dd57bd915107425ffdc92"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_08_f1.png",
+      "sha256": "9762f73342bc18f4cd46a1d1e0158eff8661ead3aaa28694655c488a246f04e1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_08_f2.png",
+      "sha256": "918b10d14afa0c7123c235160eeb26c07d45c9e380e78e982baf2b02d425eb41"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_08_f3.png",
+      "sha256": "4b6b805c38ee08a347fbdb7e32f99296a982c8ab4801d7325ac608a79373268e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_09_f0.png",
+      "sha256": "ff18a52f97e87ece8738943edf3a9e9448eb17e0020c6e4d0479cce91f1d5e9d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_09_f1.png",
+      "sha256": "77ea23fe7dbdf25a1a8a425fa81fe8298b23cd101ff9aa798bfc8d0067e03926"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_09_f2.png",
+      "sha256": "0994c7e5b3a6fb73fedbd9b7f96baa907e47b853895cd0c223a12247f5a58c60"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_09_f3.png",
+      "sha256": "a71cbdb0fc457e20e94141810ae2906453fedac6b96472cacacad75e6d18109d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_10_f0.png",
+      "sha256": "7602897664455bf77cc4185155d4014bb67c101cc42ed62961ccc221521cd867"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_10_f1.png",
+      "sha256": "f47371c8cea5f1c30e4d18f9abde4306d0d804081277860dbc6af43e7f028e7a"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_10_f2.png",
+      "sha256": "153a1873e5154bb013c210f06069dda6cfb4e216bf53781dc950dba7e751e718"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_10_f3.png",
+      "sha256": "85409d9d74b9591d8f31485d40555ed0edf53cb5546abaa1e46a6c7947c5f5c5"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_11_f0.png",
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_11_f1.png",
+      "sha256": "8fe72c354ebef9fd4a611af47189d35ad29eb4a759a72f0edfd4555ea9da03d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_11_f2.png",
+      "sha256": "bc31935718d82739dcef104b9b8e2841627a5e46b71e24b500b5bf9a2e9a3c66"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_11_f3.png",
+      "sha256": "a69340a1c02d37ff05b84f6f83e8bf3b18fc1d75d5662601833e3a00c53eb97c"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_12_f0.png",
+      "sha256": "eb7a8e9ea81e2bb46e6f9b09a71c5dc538929d8155b3d146a6f03eb29e08cb33"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_12_f1.png",
+      "sha256": "f7474ae772a27495c22ee6c3423cbaaf943b70f0eef05ddf76c17f25b8732cf3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_12_f2.png",
+      "sha256": "5030b67f7f39627e9438dc472af9536ccea17a8724d21c6ef39c61c851a8abe1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_12_f3.png",
+      "sha256": "6b23230d8f458530689e9267722b8d28e1aed8bb515fb206b44f845e0e9188f1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_13_f0.png",
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_13_f1.png",
+      "sha256": "194b64c9d28c93605e0380a5429d98c6244f8714e4daa7b2c92172e5fca89eb2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_13_f2.png",
+      "sha256": "3a7ec97f8cea56efc14e24f4cac37c7c7f1b381c29d8f28e46237100fbc59ccd"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_13_f3.png",
+      "sha256": "ad5fdd738ce59d5c1d0e45bd7bcf332c7bbe941a5fde4bfd218b0acca62825d8"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_14_f0.png",
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_14_f1.png",
+      "sha256": "eefe13546cd9515e1be1b61e398b9d6b3e5a700fe79ae1c09b06d5cec3a5d38d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_14_f2.png",
+      "sha256": "d5a5001a2ea566c37bab0545f09f46930c468dea2e958f664d8c2804bc0e52a5"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/shore_14_f3.png",
+      "sha256": "ddf0e545b7682e4ef2403fbfae06844f2eaf586518cec342b9c048bbdd05052b"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/water.png",
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/water_frame_01.png",
+      "sha256": "ebda807d1da714a88d54ed2404a1d56734a080e35223dc263c373abc12cc8a45"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/water_frame_02.png",
+      "sha256": "fab4fb721bae1c07ea869e3d29f770d7cac3b559e7dd9a50dbd9ac80a483a53d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/source/water_frame_03.png",
+      "sha256": "94aaaac428f7dc5c5c3c9919734a6005d752b3e8bd7ca45bfa0e53dd5346be35"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/manifest.json",
+      "sha256": "3dca12fa3ddaea1627284ede5b10d4708abc3f126de2d8b704221106984d7faf"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/grass_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_00_f0.png",
+      "sha256": "15e02c5c7e89661f043e5bc7aac94ca3aafcc492131d0c6313ccd848867b35c1"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_01_f0.png",
+      "sha256": "619a6ef7c41706cd50dbe21b9f22bb44b7f9e567d02d795e01dc190881b496b3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_02_f0.png",
+      "sha256": "ddccc5859ac5d113ed410fdf1fffe4edbba41c3b37cf2e1ae820e1201d69ddb6"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_03_f0.png",
+      "sha256": "16ae7b600da1029c86af6c9a230c63409614d6297330d3e8c21ce4247829be3b"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_04_f0.png",
+      "sha256": "91ec3f2d5cac07c544035760403948328895c15171ffd332f4116c2c3e0127af"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_05_f0.png",
+      "sha256": "1eef9fe2522644deb9af62001643202bd9b496d0b750046397a41eb1c405e3ac"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_06_f0.png",
+      "sha256": "7ad084941ac081facc809682189562b041689a4f9465fa08bb80f972c34575f4"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_07_f0.png",
+      "sha256": "4d65dc034544adfedd2fc803c5221cd8146721378e4e413bc5230d69e7a3529f"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_08_f0.png",
+      "sha256": "6bf81c56f35dbf864029a7a335fb9941b723596ae82792c06ceb706709029629"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_09_f0.png",
+      "sha256": "24378cc789602b37539cfac62bef020fe18349cca08640c5e278b712781760ae"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_10_f0.png",
+      "sha256": "e2905fa1e1dc29725bde078e9d276edca5777420c74fda67f5934883788eaae2"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_11_f0.png",
+      "sha256": "43b07f32537ab6192d0d26a9d4e5624fbcae7f6763a550671e3d0fceb1ebbfc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_12_f0.png",
+      "sha256": "1573f6c60616b775a0a6ba9f2ebd4ea5fcc125e68eddf1c347632b90c9054f7e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_13_f0.png",
+      "sha256": "c2d82fe68d3829b42c0b91a0b076b0e2ec6ae14c81d092dac989bce3e445d78e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/shore_14_f0.png",
+      "sha256": "90261b73c0a5feced3b926492ffb96980181e03ae56482d31c47bbec9dbcd9bc"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/source/water.png",
+      "sha256": "fc970eefda638e34d3da2490a20eeb29a6cf6319a50d2ad0f16eae532c1bd89e"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/manifest.json",
+      "sha256": "c4c480531013d558c15518c5673cf6c0fa050638266a27ab752737b0f2f16e03"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/grass_context.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_00_f0.png",
+      "sha256": "a751aa7e4d2885b5a690ba4dbfb504fef7daba3a73f1e7b6cb9d30d295e6f862"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_01_f0.png",
+      "sha256": "83c560173cf2867f9bdab135da595bb8b035f249149b82eea3c3559c2bf82714"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_02_f0.png",
+      "sha256": "2711120a1ef15a691c3f88df6ec60857c465acb8530eb24c1e4ac69d7c5b1202"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_03_f0.png",
+      "sha256": "08b29b6bf229024982e23980795b35fb983c21ae9ccc93aec123bd19b2b3e8b0"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_04_f0.png",
+      "sha256": "0e308099120578001b77649518e72d41a6551d74c63e6a34ce17af716a313579"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_05_f0.png",
+      "sha256": "b0ee91f62efd0204599d5eea149919a584b4caa93a1668cdf7f8cb07f4d7cdfa"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_06_f0.png",
+      "sha256": "592ad1e4878bcf04119cc6098695af5e6985b3d6a8194511fe50371a4217d930"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_07_f0.png",
+      "sha256": "0c9c05b069db594f0e10fbc6278c9af95c6c3df9788c0d0f7305827857aa9f0d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_08_f0.png",
+      "sha256": "171a84634f05929eef9fdbc290d3109ad3e814f9305dd57bd915107425ffdc92"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_09_f0.png",
+      "sha256": "ff18a52f97e87ece8738943edf3a9e9448eb17e0020c6e4d0479cce91f1d5e9d"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_10_f0.png",
+      "sha256": "7602897664455bf77cc4185155d4014bb67c101cc42ed62961ccc221521cd867"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_11_f0.png",
+      "sha256": "8c4982a2ce35f195350f1719500660aedccf8d49a3d9d6f43ce5c6d81df6d088"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_12_f0.png",
+      "sha256": "eb7a8e9ea81e2bb46e6f9b09a71c5dc538929d8155b3d146a6f03eb29e08cb33"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_13_f0.png",
+      "sha256": "c3bf7f36c4ad9fff094185825741cf6ae07714da569e158507f0f3e5f1457f40"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/shore_14_f0.png",
+      "sha256": "47ed55e9dc52e1549aacd410f0c21f04f5a56e6a2a6dd4c0a5846e2fc812abd3"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/source/water.png",
+      "sha256": "ed2e1d5fd5e05970fa9fb6415ce7647f2ee2f362c243ae8b058987c9aad480ec"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/manifest.json",
+      "sha256": "64643191fb6c15545de9d1a03cbd2434204444ee9a150bbac7ec330ff02f99fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/source/swamp.png",
+      "sha256": "dfb3b47fe451b76daa96ba16728f07416442d5b98a81e893f3b3d94d13d04627"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/source/swamp_frame_01.png",
+      "sha256": "4aa24e191dd44b5168221144905dd9aecb8b9d9f22cb75f99da6759070da36d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/source/swamp_frame_02.png",
+      "sha256": "9b2ae417984526dc6e8d72449ba614a914544b9a377702a99828d86b2956ba80"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/manifest.json",
+      "sha256": "ae5b0fdd8239128d9015068a030383014c7255ff85097dd06ffded7d672bf6a6"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp.png",
+      "sha256": "98d44c8ffc5d4e5a9384ea5acb348d054efe4b32251033590225a8870d3a2353"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_01.png",
+      "sha256": "972c9d23d7afaff47ebaf7b324da3b80491844159b5b1b309d7d4ef5adaf6ac1"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_02.png",
+      "sha256": "f2061a593053845d763b6c8e8c71cd60f97f94c6dc1b07c391a9315bde7f3bd4"
+    }
+  ],
+  "new_image_generation_calls": 0,
+  "method": "integrate archived generated candidates; byte reuse except recorded outer2 grass normalization of forest and mountain; BOX16 from adjusted32",
+  "deduplication": "both32 and16 RGBA plus compatible role; keep selected variant identities even if one size is identical",
+  "id_policy": "explicit immutable IDs; atlas order is independent; no existing-map migration",
+  "palette_limit": 16,
+  "dither": false
+}

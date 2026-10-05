@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-05",
+  "status": "candidate",
+  "reviewer": "assistant visual inspection; not user approval",
+  "user_approved": false,
+  "reviewed": [
+    "evidence/representatives-32.png",
+    "evidence/representatives-16.png",
+    "generated-16/sample-map.png",
+    "evidence/basic-adjustments.png",
+    "evidence/library-16.png",
+    "evidence/editor-16.png",
+    "evidence/library-16-mobile.png"
+  ],
+  "observations": [
+    "森の外周の葉・影31画素と山1画素を草へ調整。中央の意匠は保持。森16px4画素、山16px0画素。",
+    "16pxで入口3種、森、山、草／土／砂漠／沼の配置を判別できる。制作者の目視確認。",
+    "配置は直線岸と四隅境界の検証用。長方形の池と地形領域を分けた構成。プレイ用の地理やイベント設計ではない。",
+    "素材管理の一覧・Inspector・接続形状を確認。編集画面のAtlasは既存の低倍率表示ではIDと名前が重なる。拡大と左側の一覧で確認できる。",
+    "390px幅ではページ全体の横はみ出し0px。配置Canvasの右端は401pxで、内部表示領域内のはみ出しがある。ページ幅の検査とCanvas全体の収まりは別。"
+  ],
+  "pixel_validation": "Full source, canvas, animation and connection checks are recorded separately."
+}

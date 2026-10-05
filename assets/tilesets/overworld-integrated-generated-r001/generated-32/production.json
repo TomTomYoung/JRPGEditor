@@ -1,0 +1,29 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-integrated-generated-r001",
+  "collection_id": "overworld-integrated-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 172,
+  "representatives": 94,
+  "animations": 31,
+  "autotiles": 2,
+  "tile_size": 32,
+  "derived": false,
+  "master_collection_id": "overworld-integrated-generated-r001-32",
+  "method": "integration of archived image-generation-to-pixels candidates",
+  "new_generation_calls": 0,
+  "byte_reused_tiles": 170,
+  "changed_pixel_tiles": 2,
+  "manual_aipaint_used": false,
+  "dither": false,
+  "limitations": [
+    "candidate。既存マップと既定tilesetは変更していません。",
+    "水際と道路は4近傍、草／土・砂漠・沼は四隅指定の手動配置です。",
+    "水際の異なる角文脈では全辺接続を保証しません。",
+    "橋本体は静止。直線岸の隣接水4位相との辺接続を確認します。橋下の水アニメーションと角の岸は別工程です。",
+    "結界は単体・同種反復。草地との遷移部材は含みません。",
+    "町・城・洞窟の内部部材と入場遷移は別工程です。"
+  ]
+}
