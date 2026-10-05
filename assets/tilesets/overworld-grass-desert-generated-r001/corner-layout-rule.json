@@ -1,0 +1,35 @@
+{
+  "format": "dq1editor-corner-layout-reference",
+  "version": 1,
+  "corner_bits": {
+    "northwest": 1,
+    "northeast": 2,
+    "southeast": 4,
+    "southwest": 8
+  },
+  "material_1": "desert",
+  "material_0": "grass",
+  "mask_to_tile_id": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15
+  },
+  "grass_alternate_tile_id": 16,
+  "diagonal_policy": "masks5/10 have disconnected desert lobes and connected grass through center",
+  "placement": "manual; informational rule only",
+  "editor_autotile_supported": false,
+  "warning": "Existing bitmask-4 brush means center-cell N/E/S/W neighbors. Do not register this corner rule as that brush."
+}

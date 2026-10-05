@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-05",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "All16 corner states remain distinguishable at16px.",
+    "Masks5/10 retain disconnected sand lobes and connected grass through center.",
+    "Light golden sand and curved dune shadows distinguish desert from the darker flat dirt in the paired16px comparison.",
+    "All compatible full edges and24x18 sample align in both resolutions.",
+    "Full desert changes16 border pixels at32px and0 pixels at16px; its interior and original batch are retained.",
+    "GrassA/B retain source pixels and collapse to the same16px pixels.",
+    "Final browser screenshots show Japanese UI text,17 tiles per collection,correct sample,editor handoff and390px layout."
+  ],
+  "limitations": [
+    "Four generated bases are rotated, so dune directions rotate with them.",
+    "Dune motifs repeat across broad desert areas; full-edge color matching does not assert continuous dune curves.",
+    "Manual shared-corner placement; existing cardinal bitmask-4 brush is not used.",
+    "Mismatched corner labels and single-tile repeated mixed boundaries are not guaranteed to connect.",
+    "Grass/swamp,three-material junctions,corner brush and gameplay adoption remain deferred."
+  ],
+  "review_assets": [
+    "contact-sheet.png",
+    "sample-map-16-preview.png",
+    "source-adjustments.png",
+    "material-comparison-16.png",
+    "library-16.png"
+  ],
+  "environment": "Browser and Japanese font were provisioned separately; final run succeeded with no application changes. Details in browser-environment.json."
+}
