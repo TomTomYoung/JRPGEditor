@@ -2,6 +2,8 @@
 
 制作日: 2026-10-04 (JST)。基準master: `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68`（PR #48マージ後）。
 
+反映確認: 2026-10-05 (JST)、[PR #49](https://github.com/TomTomYoung/DQ1Editor/pull/49) はmasterへマージ済みです。merge commitは `d28c50c2b4648184f9e83139501916bc7041a0d0`。素材の状態は引き続きcandidateです。
+
 草原と土の境界14形状を画像生成からドット化しました。32px原稿と16px派生を独立したcandidateコレクションとして保持しています。既存マップへの自動採用、既定tilesetの変更、正式承認は行っていません。
 
 ## 収録と配置方式
@@ -52,7 +54,7 @@
 
 各寸法で4基準形状と全面土のID1/3/5/7/15をPNG取得しました。参照パスのHTTP読込、編集画面への17枚の受渡しを確認しています。ページ例外・HTTPエラーは0件、390px幅で文書全体の横はみ出しは0pxです。
 
-ローカルの非monster範囲のNodeテスト111件と静的チェックが通過しています。全リポジトリのCI結果はPRへ別途記録します。ブラウザ画面、検証JSON、ログ、全ファイルハッシュをevidenceへ保存しました。
+ローカルの非monster範囲のNodeテスト111件と静的チェックが通過しています。PR #49のhead `6680152af7aebbff5b8cc7d230c9b695697c2485` では全リポジトリのNode149テスト（149 pass / 0 fail）と素材管理CIも成功しました。[Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) を2026-10-05に再確認しています。ブラウザ画面、検証JSON、ログ、全ファイルハッシュをevidenceへ保存しました。
 
 ## 再現と次工程
 

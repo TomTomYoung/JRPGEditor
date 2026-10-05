@@ -2,7 +2,7 @@
 
 作成日: 2026-09-09。対象ベース: `1c26fe02cfd4f1bf96704bb8249236bc90ea6681`。
 
-更新日: 2026-10-04。
+更新日: 2026-10-05 (JST)。PR #49マージ後のmaster `d28c50c2b4648184f9e83139501916bc7041a0d0` を確認しました。
 
 ## 入口と役割
 
@@ -18,6 +18,8 @@ python -m http.server 8000
 
 ## 現在のコレクション
 
+`assets/catalog.json` の登録は20コレクションです。旧overworldとmonstersの2つ、比較4つ、生成補完の7バッチ×32px/16pxの14個で構成します。コレクション間で同じ素材を再利用しているため、登録枚数の単純合計を新作の種類数にはしません。
+
 フィールドは既存の86チップを読み込みます。代表チップは36件、全フレームは86件、アニメーション定義は17件です。基本地形・差分・水際の代表形状が代表表示に含まれます。数値をHTMLに固定しているのではなく、実際のmanifestから集計します。
 
 モンスターは既存の `assets/monsters/manifest.json` を読み込みます。採用済みの項目は `approved_path` を使用します。採用済みなのにそのパスがない場合、作業画像へ黙って切り替えずエラーにします。大きな派生画像と高精細rendered画像は今回の一覧へ混ぜていません。
@@ -27,6 +29,29 @@ python -m http.server 8000
 2026-10-04の比較素材は、`method-generated-32`、`method-generated-16`、`method-aipaint-32`、`method-aipaint-16` の4collectionです。各16種類で、32pxが原稿寸法、16pxは同じ変換条件で作った派生です。生成版とAIPaint版を両方保持し、PNG・アトラス・配置見本をこの画面から確認できます。AIPaint版の16pxから取り出せる原稿とジョブは、metadataに明示した32px masterです。
 
 保存先は `assets/tilesets/method-comparison-r001/`、制作方法と比較は [map-chip-method-comparison.md](./map-chip-method-comparison.md) にあります。比較用の家・城・洞窟アイコンは、町や城内部の独立tilesetが完成したことを意味しません。
+
+追加した生成バッチのIDは、以下の共通部分に `-32` または `-16` を付けます。枚数・定義数は各寸法のManifestあたりの値です。
+
+```text
+overworld-generated-r001
+  4枚: 砂漠・沼f0・縦橋中間部・結界
+overworld-shoreline-generated-r001
+  17枚: 水際・全面水16形状のf0 + 既存草地1、autotiles 1
+overworld-shoreline-animation-generated-r001
+  65枚: 水系16形状×4フレーム + 既存草地1、animations 16、autotiles 1
+overworld-road-generated-r001
+  17枚: 道路16形状 + 既存草地1、autotiles 1
+overworld-bridge-generated-r001
+  14枚: 端部4方向 + 横橋接続調整1 + 既存補助9
+overworld-swamp-animation-generated-r001
+  3枚: 沼f0再利用 + f1/f2、animations 1
+overworld-grass-dirt-generated-r001
+  17枚: 草／土境界14形状 + 全面土接続調整1 + 既存草地2
+```
+
+記載のないanimations・autotilesは0件です。全バッチをcandidateとして保持し、既存マップへ自動適用していません。静止水際とアニメーション版は独立して比較できます。橋は直線岸・静止f0用、草／土境界は四隅指定の手動配置用です。現行のN/E/S/W自動接続と四隅指定は別方式です。
+
+各バッチの制作・検証記録には [docの制作済み一覧](./README.md#次のcontent-production) から移動できます。原画・英日プロンプト・変換条件・個別PNG・Manifest/Atlas・配置見本を追跡できます。
 
 ## 表示・検索・確認
 
@@ -97,6 +122,8 @@ python test/asset-library-browser.py
 `asset-library.yml` は作業ブランチへのpushで、既存全体のNodeテストと実ブラウザ試験を実行する設定です。読み取り権限のみで、画像生成・素材保存・自動マージはしません。
 
 初回作成時はGitHub保存と実HTTP試験が未完でした。その後PR40・PR41が反映され、2026-09-13の [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/34741235129) でプロジェクトのサブパスを使うHTTP Chromium結合試験が成功しています。これは全エディターの全操作のE2E完了を意味しません。
+
+直近のPR #49では、head `6680152af7aebbff5b8cc7d230c9b695697c2485` の [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。草／土バッチ固有の確認では、全34枚の選択・反復Canvasと配置CanvasのPNG画素一致、基準形状と全面土のPNG取得、チップ編集への各17枚の受け渡しを検証しました。詳細は [草／土境界の検証記録](./overworld-grass-dirt-generated-r001.md) にあります。
 
 ## 次の担当者への引き継ぎ
 
