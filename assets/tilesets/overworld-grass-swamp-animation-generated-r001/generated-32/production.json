@@ -1,0 +1,35 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-grass-swamp-animation-generated-r001",
+  "collection_id": "overworld-grass-swamp-animation-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 47,
+  "new_boundary_frames": 28,
+  "connection_adjusted_existing_frames": 2,
+  "reused_static_frames": 17,
+  "logical_shapes": 17,
+  "animations": 15,
+  "tile_size": 32,
+  "derived": false,
+  "master_collection_id": "overworld-grass-swamp-animation-generated-r001-32",
+  "method": "image-generation-to-pixels-static-water-mask-and-recorded-warp",
+  "dither": false,
+  "manual_aipaint_used": false,
+  "pipeline": [
+    "eleven generated images; eight selected",
+    "BOX32 nearest shared16 colors",
+    "recorded static warp mappings",
+    "water-color gate inside unchanged archived editable32 mask",
+    "canonical rotation; static f0 retained",
+    "full-swamp phases reused inside static mask"
+  ],
+  "limitations": [
+    "四隅指定の手動配置。既存N/E/S/W自動ブラシとは別方式です。",
+    "同じ模様・位相が反復します。",
+    "16pxの小領域は1〜数画素の控えめな変化です。",
+    "全面沼は接続調整版です。元の沼アニメーションとの混在辺は保証しません。",
+    "candidate。既存マップへの適用は別工程です。"
+  ]
+}

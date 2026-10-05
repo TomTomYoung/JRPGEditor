@@ -1,0 +1,2000 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-grass-swamp-animation-generated-r001-16",
+  "name": "草／沼15ループ / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 96,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "note": "草／沼 mask00 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_a.png",
+        "corner_mask": 0,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_a-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_a-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_a.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_swamp_01",
+      "note": "草／沼 mask01 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_01.png",
+        "corner_mask": 1,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_01.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "grass_swamp_02",
+      "note": "草／沼 mask02 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_02.png",
+        "corner_mask": 2,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_02.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 2,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "grass_swamp_03",
+      "note": "草／沼 mask03 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_03.png",
+        "corner_mask": 3,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_03.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 3,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "grass_swamp_04",
+      "note": "草／沼 mask04 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_04.png",
+        "corner_mask": 4,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_04.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 4,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "grass_swamp_05",
+      "note": "草／沼 mask05 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_05.png",
+        "corner_mask": 5,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_05.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 5,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "grass_swamp_06",
+      "note": "草／沼 mask06 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_06.png",
+        "corner_mask": 6,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_06.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 6,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "grass_swamp_07",
+      "note": "草／沼 mask07 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_07.png",
+        "corner_mask": 7,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_07.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 7,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "grass_swamp_08",
+      "note": "草／沼 mask08 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_08.png",
+        "corner_mask": 8,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_08.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 8,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "grass_swamp_09",
+      "note": "草／沼 mask09 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_09.png",
+        "corner_mask": 9,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_09.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 9,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "grass_swamp_10",
+      "note": "草／沼 mask10 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_10.png",
+        "corner_mask": 10,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_10.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "grass_swamp_11",
+      "note": "草／沼 mask11 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_11.png",
+        "corner_mask": 11,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_11.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 11,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "grass_swamp_12",
+      "note": "草／沼 mask12 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_12.png",
+        "corner_mask": 12,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_12.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "grass_swamp_13",
+      "note": "草／沼 mask13 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_13.png",
+        "corner_mask": 13,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_13.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 13,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "grass_swamp_14",
+      "note": "草／沼 mask14 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_14.png",
+        "corner_mask": 14,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_14.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 14,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "swamp_connected",
+      "note": "草／沼 mask15 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp_connected.png",
+        "corner_mask": 15,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/swamp_connected.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 15,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 112,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 16,
+      "name": "grass_b_context",
+      "note": "草／沼 mask16 / f0",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_b_context.png",
+        "corner_mask": 0,
+        "frame": 0,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_b_context-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_b_context-fixed-16.png",
+        "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_b_context.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 16,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 17,
+      "name": "grass_swamp_01_frame_01",
+      "note": "草／沼 mask01 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_01_frame_01.png",
+        "corner_mask": 1,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 17,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 18,
+      "name": "grass_swamp_02_frame_01",
+      "note": "草／沼 mask02 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_02_frame_01.png",
+        "corner_mask": 2,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 18,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 19,
+      "name": "grass_swamp_03_frame_01",
+      "note": "草／沼 mask03 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_03_frame_01.png",
+        "corner_mask": 3,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 19,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 20,
+      "name": "grass_swamp_04_frame_01",
+      "note": "草／沼 mask04 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_04_frame_01.png",
+        "corner_mask": 4,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 20,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 21,
+      "name": "grass_swamp_05_frame_01",
+      "note": "草／沼 mask05 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_05_frame_01.png",
+        "corner_mask": 5,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-fixed-16.png",
+        "canonical_corner_mask": 5,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_05_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 21,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 22,
+      "name": "grass_swamp_06_frame_01",
+      "note": "草／沼 mask06 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_06_frame_01.png",
+        "corner_mask": 6,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 22,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 23,
+      "name": "grass_swamp_07_frame_01",
+      "note": "草／沼 mask07 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_07_frame_01.png",
+        "corner_mask": 7,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 23,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 112,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 24,
+      "name": "grass_swamp_08_frame_01",
+      "note": "草／沼 mask08 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_08_frame_01.png",
+        "corner_mask": 8,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 24,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 25,
+      "name": "grass_swamp_09_frame_01",
+      "note": "草／沼 mask09 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_09_frame_01.png",
+        "corner_mask": 9,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 25,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 26,
+      "name": "grass_swamp_10_frame_01",
+      "note": "草／沼 mask10 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_10_frame_01.png",
+        "corner_mask": 10,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-fixed-16.png",
+        "canonical_corner_mask": 5,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_05_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 26,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 27,
+      "name": "grass_swamp_11_frame_01",
+      "note": "草／沼 mask11 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_11_frame_01.png",
+        "corner_mask": 11,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 27,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 28,
+      "name": "grass_swamp_12_frame_01",
+      "note": "草／沼 mask12 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_12_frame_01.png",
+        "corner_mask": 12,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 28,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 29,
+      "name": "grass_swamp_13_frame_01",
+      "note": "草／沼 mask13 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_13_frame_01.png",
+        "corner_mask": 13,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 29,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 30,
+      "name": "grass_swamp_14_frame_01",
+      "note": "草／沼 mask14 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_14_frame_01.png",
+        "corner_mask": 14,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f1.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 30,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 31,
+      "name": "grass_swamp_01_frame_02",
+      "note": "草／沼 mask01 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_01_frame_02.png",
+        "corner_mask": 1,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_01-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 31,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 112,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 32,
+      "name": "grass_swamp_02_frame_02",
+      "note": "草／沼 mask02 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_02_frame_02.png",
+        "corner_mask": 2,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_02-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 32,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 33,
+      "name": "grass_swamp_03_frame_02",
+      "note": "草／沼 mask03 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_03_frame_02.png",
+        "corner_mask": 3,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_03-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 33,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 34,
+      "name": "grass_swamp_04_frame_02",
+      "note": "草／沼 mask04 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_04_frame_02.png",
+        "corner_mask": 4,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_04-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 34,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 35,
+      "name": "grass_swamp_05_frame_02",
+      "note": "草／沼 mask05 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_05_frame_02.png",
+        "corner_mask": 5,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_05-fixed-16.png",
+        "canonical_corner_mask": 5,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_05_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 35,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 36,
+      "name": "grass_swamp_06_frame_02",
+      "note": "草／沼 mask06 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_06_frame_02.png",
+        "corner_mask": 6,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_06-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 36,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 37,
+      "name": "grass_swamp_07_frame_02",
+      "note": "草／沼 mask07 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_07_frame_02.png",
+        "corner_mask": 7,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_07-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 0,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 37,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 38,
+      "name": "grass_swamp_08_frame_02",
+      "note": "草／沼 mask08 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_08_frame_02.png",
+        "corner_mask": 8,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_08-fixed-16.png",
+        "canonical_corner_mask": 1,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_01_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 38,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 39,
+      "name": "grass_swamp_09_frame_02",
+      "note": "草／沼 mask09 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_09_frame_02.png",
+        "corner_mask": 9,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_09-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 39,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 112,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 40,
+      "name": "grass_swamp_10_frame_02",
+      "note": "草／沼 mask10 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_10_frame_02.png",
+        "corner_mask": 10,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_10-fixed-16.png",
+        "canonical_corner_mask": 5,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_05_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 40,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 41,
+      "name": "grass_swamp_11_frame_02",
+      "note": "草／沼 mask11 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_11_frame_02.png",
+        "corner_mask": 11,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_11-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 270,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 41,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 42,
+      "name": "grass_swamp_12_frame_02",
+      "note": "草／沼 mask12 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_12_frame_02.png",
+        "corner_mask": 12,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_12-fixed-16.png",
+        "canonical_corner_mask": 3,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_03_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 42,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 43,
+      "name": "grass_swamp_13_frame_02",
+      "note": "草／沼 mask13 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_13_frame_02.png",
+        "corner_mask": 13,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_13-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 180,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 43,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 48,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 44,
+      "name": "grass_swamp_14_frame_02",
+      "note": "草／沼 mask14 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "boundary",
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_swamp_14_frame_02.png",
+        "corner_mask": 14,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/grass_swamp_14-fixed-16.png",
+        "canonical_corner_mask": 7,
+        "clockwise_degrees": 90,
+        "original_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/generated/grass_swamp_07_f2.png",
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 44,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 64,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 45,
+      "name": "swamp_connected_frame_01",
+      "note": "草／沼 mask15 / f1",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp_connected_frame_01.png",
+        "corner_mask": 15,
+        "frame": 1,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-fixed-16.png",
+        "original_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_01.png",
+        "connection_adjusted_existing": true,
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 45,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 46,
+      "name": "swamp_connected_frame_02",
+      "note": "草／沼 mask15 / f2",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass-swamp-animation"
+      ],
+      "group": "context",
+      "source": {
+        "kind": "generated",
+        "path": "source/swamp_connected_frame_02.png",
+        "corner_mask": 15,
+        "frame": 2,
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/source/conversion.json",
+        "editable_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-editable-16.png",
+        "fixed_mask_repository_path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/masks/swamp_connected-fixed-16.png",
+        "original_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_02.png",
+        "connection_adjusted_existing": true,
+        "derived_from": {
+          "tileset_id": "overworld-grass-swamp-animation-generated-r001-32",
+          "tile_id": 46,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 96,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "grass-swamp-01",
+      "frames": [
+        1,
+        17,
+        31
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-02",
+      "frames": [
+        2,
+        18,
+        32
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-03",
+      "frames": [
+        3,
+        19,
+        33
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-04",
+      "frames": [
+        4,
+        20,
+        34
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-05",
+      "frames": [
+        5,
+        21,
+        35
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-06",
+      "frames": [
+        6,
+        22,
+        36
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-07",
+      "frames": [
+        7,
+        23,
+        37
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-08",
+      "frames": [
+        8,
+        24,
+        38
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-09",
+      "frames": [
+        9,
+        25,
+        39
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-10",
+      "frames": [
+        10,
+        26,
+        40
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-11",
+      "frames": [
+        11,
+        27,
+        41
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-12",
+      "frames": [
+        12,
+        28,
+        42
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-13",
+      "frames": [
+        13,
+        29,
+        43
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-14",
+      "frames": [
+        14,
+        30,
+        44
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    },
+    {
+      "id": "grass-swamp-15",
+      "frames": [
+        15,
+        45,
+        46
+      ],
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "boundary",
+      "name": "草／沼境界アニメーション"
+    },
+    {
+      "id": "context",
+      "name": "全面沼と草地"
+    }
+  ],
+  "provenance": {
+    "method": "image-generation-to-pixels-static-water-mask-and-recorded-warp",
+    "status": "candidate",
+    "user_approved": false,
+    "static_f0_pixel_preserved": true,
+    "placement": "manual shared corner labels"
+  }
+}
