@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-05",
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "model": "not exposed by tool",
+  "calls": 1,
+  "selected": 1,
+  "intent": "new town symbol using reference style",
+  "reference_repository_path": "assets/tilesets/method-comparison-r001/source/generated/source-atlas.png",
+  "image": {
+    "path": "source/generated/town-entrance.png",
+    "tool_output": "exec-15fb05ba-e155-40b8-ae73-5f90a7a8c2c2.png",
+    "sha256": "62f6c489c01a2f2d56539014387cbdadbb19115072cf6f14cfab95d3dfae833d",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "prompts": {
+    "en": "source/prompts/town-entrance.en.txt",
+    "ja": "source/prompts/town-entrance.ja.txt"
+  },
+  "status": "candidate",
+  "user_approved": false
+}

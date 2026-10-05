@@ -1,0 +1,594 @@
+{
+  "date": "2026-10-05",
+  "browser": "133.0.6943.0",
+  "results": [
+    {
+      "collection": "overworld-entrance-generated-r001-32",
+      "tiles": 6,
+      "entrances": 3,
+      "new_town": 1,
+      "castle_edge_adjusted": 1,
+      "byte_reused": 4,
+      "sample_dimensions": [
+        640,
+        384
+      ],
+      "autotile_masks": 0,
+      "animations": 0,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 8,
+          "filename": "overworld-entrance-generated-r001-32-8.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 9,
+          "filename": "overworld-entrance-generated-r001-32-9.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 10,
+          "filename": "overworld-entrance-generated-r001-32-10.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "tile_id": 12,
+          "filename": "overworld-entrance-generated-r001-32-12.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "grass_a",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "prompt_ja_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "reused_source_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 6,
+      "selected_png_pixel_checks": 6,
+      "repeat_png_pixel_checks": 6,
+      "sample_png_pixels_match": true
+    },
+    {
+      "collection": "overworld-entrance-generated-r001-16",
+      "tiles": 6,
+      "entrances": 3,
+      "new_town": 1,
+      "castle_edge_adjusted": 1,
+      "byte_reused": 4,
+      "sample_dimensions": [
+        320,
+        192
+      ],
+      "autotile_masks": 0,
+      "animations": 0,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "tile_id": 8,
+          "filename": "overworld-entrance-generated-r001-16-8.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 9,
+          "filename": "overworld-entrance-generated-r001-16-9.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 10,
+          "filename": "overworld-entrance-generated-r001-16-10.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "tile_id": 12,
+          "filename": "overworld-entrance-generated-r001-16-12.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_requests": [
+        {
+          "tile": "grass_a",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_a",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "grass_b",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "town_entrance",
+          "field": "prompt_ja_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "castle_entrance",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cave_entrance",
+          "field": "reused_source_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "conversion_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "usage_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "palette_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "original_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "prompt_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "extraction_repository_path",
+          "status": 200
+        },
+        {
+          "tile": "cottage",
+          "field": "reused_source_repository_path",
+          "status": 200
+        }
+      ],
+      "editor_tiles": 6,
+      "selected_png_pixel_checks": 6,
+      "repeat_png_pixel_checks": 6,
+      "sample_png_pixels_match": true
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "All6 source images per collection and provenance URLs via HTTP; entrance3 and cottage PNG downloads; all6 selected/repeated PNG pixel checks; full sample PNG pixel comparison; all6 tiles transferred to editor; no gameplay or transition apply"
+}

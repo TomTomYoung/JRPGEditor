@@ -50,7 +50,7 @@ NW1・NE2・SE4・SW8の四隅指定で、1が沼、0が草地です。共有す
 
 ページ例外・HTTPエラーは0件、390px幅の横はみ出しは0pxです。[browser-validation.json](../assets/tilesets/overworld-grass-swamp-animation-generated-r001/evidence/browser-validation.json) と画面証跡を保存しています。初回は短時間に多数のPNGを取得する処理がタイムアウトしたため、検証スクリプトのクリック間隔を180msにして再実行し、全取得が成功しました。アプリ本体の変更はありません。
 
-ローカルの非monster範囲Node111テストと静的チェックは成功しています。全リポジトリNodeテスト・素材管理CIは、このPRで対象commitと結果を対応させて記録します。
+ローカルの非monster範囲Node111テストと静的チェックは成功しています。PR #53のhead `9fb3b1bd1032635a4187ec6cb2dddca9def312e9` では [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37289066959) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37289066599) が成功しました。全Node149テスト成功・失敗0、HTTP Chromium統合検証も成功しています。PR #53は2026-10-05 (JST) にmasterへマージ済みです。
 
 ```sh
 python assets/tilesets/overworld-grass-swamp-animation-generated-r001/scripts/reproduce.py

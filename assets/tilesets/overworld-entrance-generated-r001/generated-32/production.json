@@ -1,0 +1,32 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "overworld-entrance-generated-r001",
+  "collection_id": "overworld-entrance-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tiles": 6,
+  "entrances": 3,
+  "support_and_comparison": 3,
+  "tile_size": 32,
+  "method": "image-generation-to-pixels",
+  "derived": false,
+  "master_collection_id": "overworld-entrance-generated-r001-32",
+  "producer": {
+    "name": "Built-in image_gen + deterministic Pillow/NumPy conversion"
+  },
+  "generation_calls": 1,
+  "new_town": 1,
+  "castle_edge_adjusted": 1,
+  "byte_reused": 4,
+  "palette_limit": 16,
+  "dither": false,
+  "manual_art_corrections": false,
+  "source_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source",
+  "limitations": [
+    "ワールドマップの入口記号候補です。内部の町・城・ダンジョン部材は別です。",
+    "単独の民家は比較用です。町入口とは別の用途です。",
+    "草地上の1マス配置です。道路端部への直接接続は含みません。",
+    "通行・接触・遷移先・出現座標は設定していません。正式採用は別工程です。"
+  ]
+}

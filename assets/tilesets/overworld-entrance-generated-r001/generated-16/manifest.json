@@ -1,0 +1,273 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "overworld-entrance-generated-r001-16",
+  "name": "町・城・洞窟の入口 / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 48,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "note": "草地A",
+      "group": "support",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass_a",
+        "support"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_a.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-atlas.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-prompt.txt",
+        "extraction_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-extraction.json",
+        "reused_source_repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_a.png",
+        "byte_identical_reuse": true,
+        "edge_adjustment": "none",
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "note": "草地B",
+      "group": "support",
+      "tags": [
+        "candidate",
+        "generated",
+        "grass_b",
+        "support"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_b.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-atlas.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-prompt.txt",
+        "extraction_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-extraction.json",
+        "reused_source_repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/grass_b.png",
+        "byte_identical_reuse": true,
+        "edge_adjustment": "none",
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "town_entrance",
+      "note": "町の入口・3棟",
+      "group": "entrance",
+      "tags": [
+        "candidate",
+        "generated",
+        "town_entrance",
+        "入口"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/town_entrance.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/generated/town-entrance.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/prompts/town-entrance.en.txt",
+        "prompt_ja_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/prompts/town-entrance.ja.txt",
+        "pipeline": [
+          "full canvas",
+          "BOX32",
+          "nearest16palette",
+          "BOX16 from32",
+          "same nearest16palette"
+        ],
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 8,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "castle_entrance",
+      "note": "城の入口",
+      "group": "entrance",
+      "tags": [
+        "candidate",
+        "generated",
+        "castle_entrance",
+        "入口"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/castle_entrance.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-atlas.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-prompt.txt",
+        "extraction_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-extraction.json",
+        "reused_source_repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/castle.png",
+        "byte_identical_reuse": false,
+        "edge_adjustment": "outer2px32 to grass then BOX16",
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 9,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "cave_entrance",
+      "note": "洞窟の入口",
+      "group": "entrance",
+      "tags": [
+        "candidate",
+        "generated",
+        "cave_entrance",
+        "入口"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/cave_entrance.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-atlas.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-prompt.txt",
+        "extraction_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-extraction.json",
+        "reused_source_repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/cave.png",
+        "byte_identical_reuse": true,
+        "edge_adjustment": "none",
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "cottage",
+      "note": "民家・比較用",
+      "group": "comparison",
+      "tags": [
+        "candidate",
+        "generated",
+        "cottage",
+        "comparison"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/cottage.png",
+        "conversion_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/conversion.json",
+        "usage_repository_path": "assets/tilesets/overworld-entrance-generated-r001/usage-map.json",
+        "palette_repository_path": "assets/tilesets/overworld-entrance-generated-r001/palette.json",
+        "derived": true,
+        "manual_art_corrections": false,
+        "original_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-atlas.png",
+        "prompt_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-prompt.txt",
+        "extraction_repository_path": "assets/tilesets/overworld-entrance-generated-r001/source/reference/comparison-extraction.json",
+        "reused_source_repository_path": "assets/tilesets/method-comparison-r001/generated-16/source/cottage.png",
+        "byte_identical_reuse": true,
+        "edge_adjustment": "none",
+        "derived_from": {
+          "tileset_id": "overworld-entrance-generated-r001-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}
