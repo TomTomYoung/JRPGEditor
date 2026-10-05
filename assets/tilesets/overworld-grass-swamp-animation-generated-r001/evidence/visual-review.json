@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-05",
+  "status": "candidate",
+  "user_approved": false,
+  "observations": [
+    "All fifteen loops retain three distinct whole-tile states at32 and16.",
+    "Static f0, soil, grass, reeds and outer edges stay fixed.",
+    "Both diagonal pools and both inner-corner pools change during the loop at16.",
+    "Small16px corner and straight loops change1/2/1 pixels across f0-f1-f2-f0.",
+    "All phases retain dark swamp identity and the same corner topology.",
+    "Full sample and canonical GIFs replay with300ms frames and intact fixed banks.",
+    "Browser shows47 physical frames,17 representatives and15 animations per size; phase and sample pixels match PNGs."
+  ],
+  "limitations": [
+    "Motion is subtle at16px and shared across rotated motifs.",
+    "Each tile has three distinct phases; each individual pool is only guaranteed to change somewhere in the loop.",
+    "16px averaging can produce palette2 inside the water mask. Original ground pixels remain fixed.",
+    "All sample loops share phase; no random offsets are configured.",
+    "Pools repeat and are not continuous across tile borders.",
+    "Manual shared-corner placement; gameplay adoption and corner brush remain deferred."
+  ],
+  "assets": [
+    "contact-sheet.png",
+    "canonical-loops-16.gif",
+    "sample-map-16-loop.gif",
+    "library-16.png",
+    "editor-16.png"
+  ]
+}

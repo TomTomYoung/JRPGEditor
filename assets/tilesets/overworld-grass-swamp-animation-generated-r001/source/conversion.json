@@ -1,0 +1,703 @@
+{
+  "format": "dq1editor-grass-swamp-animation-source",
+  "version": 1,
+  "base_master": "a4c2f7e72b49ad57d63c04abcad79554a4691327",
+  "static_batch": "assets/tilesets/overworld-grass-swamp-generated-r001",
+  "full_swamp_animation_batch": "assets/tilesets/overworld-swamp-animation-generated-r001",
+  "images": {
+    "mask1-f0-original": {
+      "path": "source/reference/grass-swamp-01-f0-original.png",
+      "sha256": "e7f8a4f42e85cdcd1625587b21df2348da0dad2610c74a777b2f6980a8c23973",
+      "size": [
+        1254,
+        1254
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/generated/grass-swamp-01.png"
+    },
+    "grass_swamp_01_f1": {
+      "path": "source/generated/grass_swamp_01_f1.png",
+      "sha256": "c1cc27331128ae696a33a75392956051cefd2474730d60cb53cee2467a550cf4",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_01_f2": {
+      "path": "source/generated/grass_swamp_01_f2.png",
+      "sha256": "e7f05435cefd5de9b6ed8ca1b6670363798024f1c1c7092e1c03dd1aa13833bc",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "mask3-f0-original": {
+      "path": "source/reference/grass-swamp-03-f0-original.png",
+      "sha256": "287c352278b6aab815cdf3fc9b2cae8f5216cb67bf042963ee84f4ff56566623",
+      "size": [
+        1254,
+        1254
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/generated/grass-swamp-03.png"
+    },
+    "grass_swamp_03_f1": {
+      "path": "source/generated/grass_swamp_03_f1.png",
+      "sha256": "071a053a66e198f68965b661bf07f6c0fc0ab83b722e39bb63474e3292f995ed",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_03_f2": {
+      "path": "source/generated/grass_swamp_03_f2.png",
+      "sha256": "8b5381f2693c5e558973f8e5ed0b63c2c339dad6ffe169babd730c2af1a54114",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "mask7-f0-original": {
+      "path": "source/reference/grass-swamp-07-f0-original.png",
+      "sha256": "75a7fdd00ca0bfa90c9df8fbb5ad49a9ca3ed8d78ae9ba3e11d65fe1c39fe629",
+      "size": [
+        1254,
+        1254
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/generated/grass-swamp-07.png"
+    },
+    "grass_swamp_07_f1": {
+      "path": "source/generated/grass_swamp_07_f1.png",
+      "sha256": "3877cab232eb5c508bd17213a514039012102178ff9f4c5f7cff06d9b7050607",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_07_f2": {
+      "path": "source/generated/grass_swamp_07_f2.png",
+      "sha256": "8d2c58e1a2a844e0312fb4a0643660ded0eb4ca3fee2946d5f6eee3010c9acaf",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "mask5-f0-original": {
+      "path": "source/reference/grass-swamp-05-f0-original.png",
+      "sha256": "2586706c5de2bd04419869902618763a8d8ba7d95f9170ca50eb2966fe09e5e0",
+      "size": [
+        1254,
+        1254
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/generated/grass-swamp-05.png"
+    },
+    "grass_swamp_05_f1": {
+      "path": "source/generated/grass_swamp_05_f1.png",
+      "sha256": "9f6f9674eb72a2e7f4dc3092f4895aef9f104880d5a1fcbc44559ae48c802c97",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_05_f2": {
+      "path": "source/generated/grass_swamp_05_f2.png",
+      "sha256": "106d9506e255b2982f76b515ad78164cc03fcab33af784867bdfb693be78eb83",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_01_f1_initial": {
+      "path": "source/generated/grass_swamp_01_f1_initial.png",
+      "sha256": "aaea226856d94e03096a8cc089180204af2d933120cf342b40498408a0d7efa2",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "grass_swamp_03_f2_initial": {
+      "path": "source/generated/grass_swamp_03_f2_initial.png",
+      "sha256": "cd688d49c7ecbf25e0dee190dabb3da7bac6c24b1b85d684f74e612b05067573",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "full-swamp-f1-32": {
+      "path": "source/reference/full-swamp-f1-32.png",
+      "sha256": "972c9d23d7afaff47ebaf7b324da3b80491844159b5b1b309d7d4ef5adaf6ac1",
+      "size": [
+        32,
+        32
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_01.png"
+    },
+    "full-swamp-f2-32": {
+      "path": "source/reference/full-swamp-f2-32.png",
+      "sha256": "f2061a593053845d763b6c8e8c71cd60f97f94c6dc1b07c391a9315bde7f3bd4",
+      "size": [
+        32,
+        32
+      ],
+      "reused_from_repository_path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/source/swamp_frame_02.png"
+    },
+    "grass_swamp_05_f1_initial": {
+      "path": "source/generated/grass_swamp_05_f1_initial.png",
+      "sha256": "74cec4827f04d78d40a1d34c1503e6dd40906462ee1977d57b2425836c54d154",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "selected": {
+    "1:1": "grass_swamp_01_f1",
+    "1:2": "grass_swamp_01_f2",
+    "3:1": "grass_swamp_03_f1",
+    "3:2": "grass_swamp_03_f2",
+    "7:1": "grass_swamp_07_f1",
+    "7:2": "grass_swamp_07_f2",
+    "5:1": "grass_swamp_05_f1",
+    "5:2": "grass_swamp_05_f2"
+  },
+  "dependencies": [
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/scripts/reproduce.py",
+      "sha256": "9f6947859d11e28e113b42c1e5dbd16b3835edbb3089b85751870d6b34acb7d1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/conversion.json",
+      "sha256": "fa0baa07c6b55852315fd00f7acfaaea14231214486a8c817212fbe27f5956dc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/evidence/pixel-validation.json",
+      "sha256": "0327bd19617f7adbd2f24a0bf89dc97d0b86e379289296a9fe277343e3b5ec50"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/corner-layout-rule.json",
+      "sha256": "bb9b9f9b39c3937a5231c602a72917819e9a2c8622fb8b480294e2c8bc3a8640"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/source/sample-vertices.json",
+      "sha256": "db7900839d3cef8a58c5f3689d81b62f3c1cc1e1c51216f78233199fc9aa02e8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_09.png",
+      "sha256": "561fea12b3bb6f71ba771d4e38b71dbcf5e1a9d45ca4e885764ba032023db39d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_b_context.png",
+      "sha256": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_08.png",
+      "sha256": "d3437c064c237a41318ba6311a4382a4d7ee66e3ed987502e7bcaac8b970cb21"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_02.png",
+      "sha256": "f94a52634331f77bf7950f0c3a9ddbe09b491a9e6f54c068cc622a013465208e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_01.png",
+      "sha256": "d08574cde7f9fd6b310b8ff04f1417c15563ae2b92f9c6192ec4dec413257cc1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_14.png",
+      "sha256": "290e7df03e9c74c71345a184461361a75a128752f02bf59713bcfc4c99d01979"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/swamp_connected.png",
+      "sha256": "29a2ad14ed04fbc4fe9ff27c2b9021f049e9ecfce5922bbb27f4b725751408cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_05.png",
+      "sha256": "f09c4e8826b1677571a62863ee9d068302dab7273a81a06fde493ec15833e56b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_06.png",
+      "sha256": "256d57db8eefb5c379b60a98a57a047b27def7eecc474902f62df0f7a9615a04"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_13.png",
+      "sha256": "c594c5a799adfb1790af9a2b77091b8187f8fa7c8b5803703613e5b200071191"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_03.png",
+      "sha256": "b9653f337cb5a0095d54992c39c8b18ab8c8ab897439996be3d76294ba0d2408"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_07.png",
+      "sha256": "3667b6ea198718fae14d581751a2e95f527f4a3280af828ff1204b5e3e76bbc8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_12.png",
+      "sha256": "734dcbed1aa7622599a8f9c3e624efe35c7679a197f00837f98b1a8580a6d6db"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_a.png",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_10.png",
+      "sha256": "e4e64057fa22b54014b23929ea7580a97d505158737930d9de166545c445e153"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_04.png",
+      "sha256": "6fb30479cc0c17ac7b7dd85502d8f661b171397d0481082138c551f38346fccd"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/source/grass_swamp_11.png",
+      "sha256": "36d2cb76e13b98aacd959d03132f21c00fa86b1a1490ec90d46722c3d2590fb0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_09.png",
+      "sha256": "152f49c1c2ab0c449956039c6779d548b1d7dd4d9685c7a7b7a97ee0b62e2dcf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_b_context.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_08.png",
+      "sha256": "1a942a75b5dfa3e7af981d80a2a0a2a5e85bc5d08a01b9a3984135abfd2e00e2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_02.png",
+      "sha256": "b9ec1f32a85756964ba9facad489535dcdf0653c50c8f6b5961408fc119d2961"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_01.png",
+      "sha256": "09457d22fa488da918b05cb559b9d719086f9ae3da9b54e9dd75b5462b121983"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_14.png",
+      "sha256": "9e43b9b2a7f319a400ee3ee991b26c583281ad948d3d2b5fb2d25f7022b2a1c9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/swamp_connected.png",
+      "sha256": "ee794525b1e3f8a8750fd76f1f64a55f4dec0313ac2a32ac097128aacfc84ff4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_05.png",
+      "sha256": "df315990af1b71f1467843541ffbf456d4725c9bc45b9f05f70b44d904a538cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_06.png",
+      "sha256": "7fcbd6c4be1a976caec4c178692ba0fed5efb26a58eb456f5bde893ccf647855"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_13.png",
+      "sha256": "0d0c0d1b791a8f7b4041e5c4d3da11729cbae04813d63f713fc726b37428a92a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_03.png",
+      "sha256": "a4fa87e3c3e6d453109a2e2eb035326429a8a8fedcea259803af5d7bdbac1945"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_07.png",
+      "sha256": "8d067af8874ff3a70d64410dde6ed70b4b6c8465278aa277f42e35d50b5432ce"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_12.png",
+      "sha256": "0f6c9d49fad02ea2a6a3ac32b5e1c5639edbc6c6154962dbfe0432d7ab396a7b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_a.png",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_10.png",
+      "sha256": "72898dbee5b1fe1215e04b56580f900caec80e20bc3f2f9171d5ee6dfbc51e1f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_04.png",
+      "sha256": "76825bb5a87fb2a0e927909c484f229f72c7175aa0d2bc8a34dd69b6a9d8a5b7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/source/grass_swamp_11.png",
+      "sha256": "c264a9581bbf1d6aeb5db92f2ec9fa8c6e7b8ad8a8afa17a1730d3a4218d3510"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_01-fixed-32.png",
+      "sha256": "5132a34285247897d8b53193aa16dd8f3d8755dfce1f28d3a908c13d727ceae5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_a-fixed-16.png",
+      "sha256": "5305122b1999f04f37e6020e4e5ca500b155657555cf95035680183a0875c202"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_06-editable-16.png",
+      "sha256": "49e75a3805f2101ae0bbbd433839af584e96e3131b166f51cc91fddeadfa06b0"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_01-editable-32.png",
+      "sha256": "48439fefbc70205daaad2bb6b0671a28b1189550e6ab90c64631cbc4883371cf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/swamp_connected-editable-16.png",
+      "sha256": "d3e46ec35ecdbadb591e2487080d2f3eb2013f97c818abe6b9aae447777af8b2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_08-fixed-16.png",
+      "sha256": "71b4447e5f14e9ad1c09754f27ce8bb9181d6b0b2893891a8886df04dd6deec3"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_03-fixed-32.png",
+      "sha256": "7a239a604eda6a92d49fc8fa1b10d7df26af819ad73927c119ad0002a6caee02"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_03-editable-32.png",
+      "sha256": "24ca1c9e239960caee11412b890dcfc1f4922faacbcd8bc01e97139e575b16d1"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_04-editable-16.png",
+      "sha256": "a9128517b8ab1b64bda65598bc56cccdd6634046fd97d5d7a835ebc9a8aa0be2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_a-editable-32.png",
+      "sha256": "1237db9e0c3d396728f7f4077f62b6283118c08fbfdced1e99e33205c270bd27"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_11-editable-16.png",
+      "sha256": "ac60e4456891b35f9999962e58de265bd71a7a9ab880dfa8c5ca2bc50971badf"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_b_context-fixed-16.png",
+      "sha256": "5305122b1999f04f37e6020e4e5ca500b155657555cf95035680183a0875c202"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_08-editable-16.png",
+      "sha256": "9f02150768f8c260aa7f17a6fa78043b435a720c28cf1143878c8c590bea2ff2"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_11-fixed-16.png",
+      "sha256": "906fe5b3be5e54ae9b4f9b91c4a510705b2baa93f97fe90dc5bd7d5c11f892e9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_03-editable-16.png",
+      "sha256": "8a01eab8793a78ba394b57c78e1fd4ca93b146562c3a3af15049e3be90381dde"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_11-fixed-32.png",
+      "sha256": "92881014ae5d360f54a8272781b03c7924d4a278ca2de18cc73c729a74504655"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_04-editable-32.png",
+      "sha256": "d5e4c93f44209530508351d26c12f1e3476f915e8532c859a68a8eb490f5f053"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/swamp_connected-editable-32.png",
+      "sha256": "a4ad31090bbb01551a0d449de1abe791f5390991eaeb034ea171f17ebc9a464c"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/swamp_connected-fixed-16.png",
+      "sha256": "e88df2eff654679ce916a8d0ff34493d8f3da4f2f5d8f0f438a41784243138da"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_10-editable-16.png",
+      "sha256": "211df801da8cdc72744e2cb06fcb7fbbfeb9382e72ad678e6dbb8bed0c614343"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_04-fixed-16.png",
+      "sha256": "0ecffb0694a78547826d1517435fa408aa4feed5fbdf215580fd994faa36c52b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_02-editable-32.png",
+      "sha256": "b79c4b21eceab3c439f40d56177ef611b0241ecfdc2f6903c6580835239fd522"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_05-fixed-16.png",
+      "sha256": "a415275c72e341eb6d8870d61994334c36e8f1448f811b99bbd9be0141b28146"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_12-editable-16.png",
+      "sha256": "622a0351c0ed7809cf249295ce4c47d5aa4f47b4df44aef2d757bf61fc0bf431"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_05-editable-16.png",
+      "sha256": "96a4030f5e54c6fe3c1144fd54b6c5bcf3f2bc8019f8b7eec1ea89741e55c757"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_09-fixed-16.png",
+      "sha256": "9eeebff616da7ed2f8fbea71a7339c1f14a0ad30fedfad4a9ed54f2c820f7613"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_05-editable-32.png",
+      "sha256": "225567ded28c3b8ed65961f128ecdaef73e7033a75c85141c6b0e546a848ab4b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_10-editable-32.png",
+      "sha256": "3d54b1ca3e7dcae927660968307e381ae646b46aa25dcbe38183c3afde3c9236"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_02-editable-16.png",
+      "sha256": "f449d51e597e01857a6a7c7a6d146871e0b82707fcd7c82c506a8fefeb4ed9c6"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_10-fixed-32.png",
+      "sha256": "4e14f4d9ea132ae4ba2051380e6422dd015f524ebd5adc3764307272cd85fa20"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_10-fixed-16.png",
+      "sha256": "c62430f143d532fe0a1abdb056ff43fd6cde9ef884b0c7fe69bd56a06d71fe8a"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_14-fixed-32.png",
+      "sha256": "0ecc9fd457af6415c85ee7210e48588657652e7fa5e7bc143982edc21242403b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_13-fixed-32.png",
+      "sha256": "73f5439821dbfe7a1a3783c88183c5a103c46ae0a110f0745836e2a787867355"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_09-fixed-32.png",
+      "sha256": "983fe9650bd307ec5ea6ac833a0051b322eec392ef504b3476e43e0f4d09bca5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_b_context-editable-32.png",
+      "sha256": "1237db9e0c3d396728f7f4077f62b6283118c08fbfdced1e99e33205c270bd27"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_04-fixed-32.png",
+      "sha256": "7dab37e9d079fe8a8dfcdfeb1b25d3b190362fe6a90cf49533457f92bc24f356"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_07-editable-32.png",
+      "sha256": "4d8dcc5a60ce22ef40994965f4db99a50dddc753342a041ce00ba30cfe102fd4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_02-fixed-32.png",
+      "sha256": "ef9fec3f2a50d207d6e588a12e289d39be70da8125edd103326b55fbb2a32b82"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_13-fixed-16.png",
+      "sha256": "f4d0eed19bd26c20b62d580081e86a69a530a6eb1e35b83b9890203916fd5695"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_14-fixed-16.png",
+      "sha256": "7a97ed3530513d180801bee53dd52d1100cece931b3359ea8ef4fcba10bff20b"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_01-editable-16.png",
+      "sha256": "e23a5e69162536067ad898972ca59bb34d5fcec6d0ccf96c4d2489da19585052"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_03-fixed-16.png",
+      "sha256": "4d7431b5c5e461dbbe549b637d966b4e8e37017af8ab9b1e35d5ff1a2ad25db7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_07-fixed-16.png",
+      "sha256": "4fa82c0c98e94bbf369570bf1c8b25be209fc1c85515d133ecd58862246a73d4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_08-fixed-32.png",
+      "sha256": "7b2f9cb1a82509503bcb71d3abecfd0cbd7019cf50d1b0e9a9c357c039328af9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_12-fixed-32.png",
+      "sha256": "8af85a274e44b0dd861a1d53cb0e91e984f7a358c0311fafa88a01d0f3f24c50"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_13-editable-16.png",
+      "sha256": "1969d0c8e537fd8f8920b92fd4134c9603194de1bc82d9275f0e73f30d895281"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_08-editable-32.png",
+      "sha256": "437911ad21fc83d7ca8e843126dcaa46cc927e0720476a299ce0057326f26620"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/swamp_connected-fixed-32.png",
+      "sha256": "bc564ebfec4f30d4db8ae702df5495eee19db5d559e36faaa39f2f5e848739d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_12-fixed-16.png",
+      "sha256": "1033fc693782e369a74cdd0a87ac2272a8435db98d52957cc40857e934df93fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_b_context-editable-16.png",
+      "sha256": "3552bb8bf493ba63896f7abfb3ee3d899bf7312cd0b3d87691a639344b051238"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_09-editable-32.png",
+      "sha256": "08b51406cf602fb5edce44f710bcce556f6a90dc12f4fcd5667c3181c4f74c1f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_02-fixed-16.png",
+      "sha256": "5151717f3efdd14cf717c3b5348c5b44ea92e032af31e32aca724d453be38087"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_06-fixed-32.png",
+      "sha256": "d64a86dc3a5493c7ac863d283651074bc4c1c78b3c1e9bca68ecc9d24cd118fe"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_14-editable-32.png",
+      "sha256": "cbc5e46c44a9f09fd7e26bdecf9451b37ad02d34d64dadd50bcec205393a60be"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_07-fixed-32.png",
+      "sha256": "ff94433655e526f3a09e6008287ffbf9639dd5dc744636dbe47d6742bae7a9f8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_13-editable-32.png",
+      "sha256": "4699c4495ebba4fb8cad05f5ad543d2d06279462d7f1e8b8600a3a9fcada6977"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_a-editable-16.png",
+      "sha256": "3552bb8bf493ba63896f7abfb3ee3d899bf7312cd0b3d87691a639344b051238"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_12-editable-32.png",
+      "sha256": "265dc7697244efebff344da99c3253d86ae801404af1ff956ad2522366650118"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_a-fixed-32.png",
+      "sha256": "e7bdc527afd649f51950b4524b0c15aecaf7f484448a6cdfcdc2ecd9bba0f5a7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_01-fixed-16.png",
+      "sha256": "71db7b260c47a61d9b4ecce6b8a6b4591a4c15a74296594e3cfcdbdb7512faae"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_07-editable-16.png",
+      "sha256": "27b6c5a25a3f37c2c84e92e5828943aa63b9d690e207989cef0322971cc2c065"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_11-editable-32.png",
+      "sha256": "8cdb857278263377a838193196a6a9e954d6466df5bd4b1a2fe10e2c16946eea"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_b_context-fixed-32.png",
+      "sha256": "e7bdc527afd649f51950b4524b0c15aecaf7f484448a6cdfcdc2ecd9bba0f5a7"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_06-fixed-16.png",
+      "sha256": "9c2d83f9f4b9dd1bc4b530f6df0e72067d0dd6c74a5ca658e38b66c98dc70538"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_09-editable-16.png",
+      "sha256": "86c6b48756c47cbf0950a05722df00f5f8a0ba2f5ff4c26e63a8f1e78d4ad0cc"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_05-fixed-32.png",
+      "sha256": "2ea8758d4cff75d8f343c4443fb40ce9817b55125949b26821ee30f120a8dc1f"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_06-editable-32.png",
+      "sha256": "f1d9445749ab650897a91de26c0a773b93d700a5b6efdb4c511012e1a0dc185d"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/masks/grass_swamp_14-editable-16.png",
+      "sha256": "b1a4d7d40a5dafd495aeb44362aebd3664872869c7cc83cdef33f8a819f27df9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/sample-map.json",
+      "sha256": "755523d8554b5f42708263975622af85c2e5079a9481624e4eb52236b50704fe"
+    }
+  ],
+  "duration_ms": [
+    300,
+    300,
+    300
+  ],
+  "filter": "BOX",
+  "palette": "../palette.json",
+  "distance": "sum squared RGB, first palette index on ties",
+  "dither": false,
+  "generated_calls": 11,
+  "accepted_originals": 8,
+  "water_palette_indices": [
+    1,
+    10
+  ],
+  "warp": "Replay the exact static canonical per-row source_x_for_target mappings on quantized phase images; do not recompute geometry from new phases.",
+  "composition": "Copy only generated water colors inside archived editable32 mask onto exact static f0. Reject all nonwater colors. Full swamp f1/f2 reuse archived animated32 pixels inside the same mask.",
+  "derived16": "BOX downsample complete composed32 to16 and same palette; no independent16 pixel painting.",
+  "rotations": "Rotate canonical composed32 phases with the static corner-mask rotation rule.",
+  "attempts": [
+    {
+      "asset": "mask1 f1",
+      "initial": "grass_swamp_01_f1_initial",
+      "selected": "grass_swamp_01_f1",
+      "reason": "Initial composed phase equals f0 at32 and16; regenerated wider blue-gray reflection.",
+      "prompt_selected": "grass_swamp_01_f1_v2"
+    },
+    {
+      "asset": "mask3 f2",
+      "initial": "grass_swamp_03_f2_initial",
+      "selected": "grass_swamp_03_f2",
+      "reason": "Initial16 phase equals f0; regenerated wider blue-gray reflection.",
+      "prompt_selected": "grass_swamp_03_f2_v2"
+    },
+    {
+      "asset": "mask5 f1",
+      "initial": "grass_swamp_05_f1_initial",
+      "selected": "grass_swamp_05_f1",
+      "reason": "Initial16 northwest pool had no changing pixels over the loop; regenerated broader blue-gray reflection.",
+      "prompt_selected": "grass_swamp_05_f1_v2"
+    }
+  ]
+}

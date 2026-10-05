@@ -1,0 +1,91 @@
+# 草／沼境界の追加位相: 生成プロンプト
+
+組込みimage_genを11回使用しました。各位相は同じ静止f0原画から編集し、f1をf2の入力には使っていません。採用原画8枚と、縮小後の位相差不足で差し替えた初稿3枚を保存しています。参照画像は各maskに対応する source/reference/grass-swamp-NN-f0-original.png です。
+
+## grass_swamp_01_f1
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Gather the upper-left pool reflections into a broad shallow crescent across its upper-middle water, centered near twenty-five percent of the tile width and twenty-two percent of its height. The lower-middle water settles to deep gray-green.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。左上の水たまりの上寄り中央に反射を幅広い浅い三日月形へまとめます。中心はタイル左から約25%、上から約22%です。水たまりの下寄り中央は深い灰緑へ落ち着きます。
+
+## grass_swamp_01_f2
+
+```text
+Draw animation phase 2 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Move the broad reflection into the lower-middle of the upper-left pool, centered near twenty-two percent of the tile width and thirty-four percent of its height. The upper-middle water settles to deep gray-green as the ripple expands toward the lower pool interior.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第2位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。左上の水たまりの下寄り中央へ幅広い反射を移します。中心はタイル左から約22%、上から約34%です。上寄り中央の水面は深い灰緑へ落ち着き、波紋を下側の内側へ広げます。
+
+## grass_swamp_03_f1
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Gather the upper pool reflections into two broad curved patches across its upper-middle water, centered near thirty-five and fifty percent of tile width, twenty-two percent of tile height. Keep the pool lower interior calm and dark.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。上側の水たまりの上寄り中央へ2つの幅広い曲線の反射を集めます。中心は左から約35%と50%、上から約22%です。下側の内側は静かな暗い水面に保ちます。
+
+## grass_swamp_03_f2
+
+```text
+Draw animation phase 2 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Move the broad curved reflections into the lower-middle of the upper pool, centered near thirty-two and seventy-eight percent of tile width, twenty-eight and thirty-four percent of tile height. Its upper-middle water settles back to deep gray-green.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第2位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。上側の水たまりの下寄り中央へ幅広い曲線の反射を移します。中心は左から約32%と78%、上から約28%と34%です。上寄り中央は深い灰緑へ落ち着きます。
+
+## grass_swamp_07_f1
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. In the large upper pool gather reflections into two broad shallow arcs across the upper-middle and center-left water. In the lower-right pool gather a broad compact crescent across the upper-middle water. Let the lower portions of both pools stay calm and dark.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。上の大きな水たまりでは、上寄り中央と左寄り中央へ2つの幅広い浅い弧の反射を集めます。右下の水たまりでは、上寄り中央へ幅広くまとまった三日月形を集めます。両水たまりの下側を静かな暗い水面に保ちます。
+
+## grass_swamp_07_f2
+
+```text
+Draw animation phase 2 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. In the large upper pool move the broad reflections toward its center-right and lower-middle water. In the lower-right pool spread a broad crescent across its center-left and lower-middle water. The previous upper-middle reflection areas return to deep gray-green.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第2位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。上の大きな水たまりの右寄り中央と下寄り中央へ幅広い反射を移します。右下の水たまりでは、左寄り中央から下寄り中央へ幅広い三日月形を広げます。前の上寄り中央の反射部分は深い灰緑に戻します。
+
+## grass_swamp_05_f1
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Animate both separate pools together. In the northwest pool gather a broad crescent across the upper-middle water near twenty-two percent of tile width and eighteen percent of tile height. In the southeast pool gather a broad crescent near its upper-middle water around eighty-two percent of tile width and seventy-eight percent of tile height. Their lower-middle water remains deep gray-green.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。離れた2つの水たまりを同時に動かします。北西の水たまりは上寄り中央、タイル左から約22%・上から約18%へ幅広い三日月形を集めます。南東の水たまりも上寄り中央、左から約82%・上から約78%へ幅広い三日月形を集めます。両方の下寄り中央は深い灰緑にします。
+
+## grass_swamp_05_f2
+
+```text
+Draw animation phase 2 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Animate both separate pools together. In the northwest pool move a broad crescent to the lower-middle water near twenty-two percent of tile width and twenty-eight percent of tile height. In the southeast pool spread a broad crescent near its lower-middle water around eighty-two percent of tile width and eighty-five percent of tile height. Their upper-middle water returns to deep gray-green.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第2位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。離れた2つの水たまりを同時に動かします。北西の水たまりは下寄り中央、タイル左から約22%・上から約28%へ幅広い三日月形を移します。南東の水たまりも下寄り中央、左から約82%・上から約85%へ幅広い三日月形を広げます。両方の上寄り中央を深い灰緑に戻します。
+
+## grass_swamp_01_f1_v2
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Gather the upper-left pool reflections into a broad shallow crescent across its upper-middle water, centered near twenty-five percent of the tile width and twenty-two percent of its height. The lower-middle water settles to deep gray-green. Make the crescent a broad filled slate-blue patch centered at twenty-five percent from the left and twenty-two percent from the top, spanning fifteen percent of the tile width and nine percent of its height. Give its entire interior the flat solid blue-gray color hex 4B6273 so its blue-gray center stays clear after tiny pixel reduction.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。左上の水たまりの上寄り中央に反射を幅広い浅い三日月形へまとめます。中心はタイル左から約25%、上から約22%です。水たまりの下寄り中央は深い灰緑へ落ち着きます。 三日月形を左から25%・上から22%を中心とする幅広い青灰色の塗り面にし、タイル全幅の15%・全高の9%へ広げます。内側全体をhex 4B6273のフラットな青灰色で満たし、小さなドットへの縮小後にも青灰色の中央が残るようにします。
+
+## grass_swamp_03_f2_v2
+
+```text
+Draw animation phase 2 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Move the broad curved reflections into the lower-middle of the upper pool, centered near thirty-two and seventy-eight percent of tile width, twenty-eight and thirty-four percent of tile height. Its upper-middle water settles back to deep gray-green. Make the left ripple a broad filled slate-blue crescent centered at thirty-two percent from the left and twenty-eight percent from the top, spanning sixteen percent of the tile width and nine percent of its height. Give the entire ripple interior the flat solid blue-gray color hex 4B6273 so its center stays clear after tiny pixel reduction.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第2位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。上側の水たまりの下寄り中央へ幅広い曲線の反射を移します。中心は左から約32%と78%、上から約28%と34%です。上寄り中央は深い灰緑へ落ち着きます。 左側の波紋を左から32%・上から28%を中心とする幅広い青灰色の三日月形にし、タイル全幅の16%・全高の9%へ広げます。波紋の内側全体をhex 4B6273のフラットな青灰色で満たし、小さなドットへの縮小後にも中央が残るようにします。
+
+## grass_swamp_05_f1_v2
+
+```text
+Draw animation phase 1 by editing this exact overhead grass and swamp boundary tile. Image 1 is the edit target. Preserve the square framing, grass and marsh boundary, every pool outline, muddy banks, reeds, moss, rocks, floating vegetation, and all four outer edges in their exact reference positions and colors. Animate the water inside the existing pools. Use deep gray-green water hex 33433F and broad subdued blue-gray ripple patches hex 455A66. Each reflection is a flat opaque color patch with a clear broad center, about six to nine percent of the complete tile width, readable after reduction to 16 pixels. Keep the rest of the water a calm deep gray-green. Preserve the reference semi-real terrain and flat two-to-three-layer shading. The entire square stays opaque and viewed straight down. Animate both separate pools together. In the northwest pool gather a broad crescent across the upper-middle water near twenty-two percent of tile width and eighteen percent of tile height. In the southeast pool gather a broad crescent near its upper-middle water around eighty-two percent of tile width and seventy-eight percent of tile height. Their lower-middle water remains deep gray-green. Give the northwest crescent a broad filled slate-blue interior centered at twenty-two percent from the left and twenty percent from the top, spanning fourteen percent of tile width and twelve percent of tile height. Use flat solid hex 4B6273 throughout this broad reflection, keeping its blue-gray center very legible after reduction to 16 pixels. Preserve the original southeast pool reflection placement for this phase.
+```
+
+この草地と沼の境界タイルを編集して、アニメーション第1位相を描け。画像1が編集対象です。正方形の構図、草地と沼の境界、水たまりの輪郭、泥岸、葦、苔、石、浮草、外周4辺を元の位置と色に保ちます。既存の水たまりの内側だけに波紋を描きます。水はhex 33433Fの深い灰緑、波紋はhex 455A66の落ち着いた青灰色です。反射は中央が明確なフラットで不透明な色面とし、タイル全幅の約6〜9%の幅を持たせて16px縮小後も読める大きさにします。残りの水面は静かな深い灰緑です。参照の半写実的な地面と2〜3層のフラットな陰影を維持します。不透明な正方形全体を完全な真上から見ます。離れた2つの水たまりを同時に動かします。北西の水たまりは上寄り中央、タイル左から約22%・上から約18%へ幅広い三日月形を集めます。南東の水たまりも上寄り中央、左から約82%・上から約78%へ幅広い三日月形を集めます。両方の下寄り中央は深い灰緑にします。 北西の三日月形は左から22%・上から20%を中心とする幅広い青灰色の塗り面にし、全幅の14%・全高の12%へ広げます。この反射全体をhex 4B6273のフラットな色で満たし、16pxへの縮小後も青灰色の中央が読めるようにします。この位相の南東の水たまりの反射位置を維持します。
