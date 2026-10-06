@@ -1,0 +1,1062 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "fireplace-generated-r001-16",
+  "name": "床別暖炉4フレーム / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 64,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "fireplace_wood_f0_0_0",
+      "note": "wood 暖炉 f0 / 1列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f0_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_wood_0_0.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "fireplace_wood_f0_1_0",
+      "note": "wood 暖炉 f0 / 2列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f0_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_wood_1_0.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "fireplace_wood_f0_0_1",
+      "note": "wood 暖炉 f0 / 1列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f0_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_wood_0_1.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "fireplace_wood_f0_1_1",
+      "note": "wood 暖炉 f0 / 2列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f0_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_wood_1_1.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "fireplace_wood_f1_0_0",
+      "note": "wood 暖炉 f1 / 1列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f1_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "fireplace_wood_f1_1_0",
+      "note": "wood 暖炉 f1 / 2列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f1_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "fireplace_wood_f1_0_1",
+      "note": "wood 暖炉 f1 / 1列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f1_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "fireplace_wood_f1_1_1",
+      "note": "wood 暖炉 f1 / 2列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f1_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 8,
+      "name": "fireplace_wood_f2_0_0",
+      "note": "wood 暖炉 f2 / 1列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f2_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "fireplace_wood_f2_1_0",
+      "note": "wood 暖炉 f2 / 2列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f2_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 10,
+      "name": "fireplace_wood_f2_0_1",
+      "note": "wood 暖炉 f2 / 1列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f2_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 11,
+      "name": "fireplace_wood_f2_1_1",
+      "note": "wood 暖炉 f2 / 2列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f2_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 12,
+      "name": "fireplace_wood_f3_0_0",
+      "note": "wood 暖炉 f3 / 1列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f3_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 13,
+      "name": "fireplace_wood_f3_1_0",
+      "note": "wood 暖炉 f3 / 2列1段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f3_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 80,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 14,
+      "name": "fireplace_wood_f3_0_1",
+      "note": "wood 暖炉 f3 / 1列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f3_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 15,
+      "name": "fireplace_wood_f3_1_1",
+      "note": "wood 暖炉 f3 / 2列2段 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_f3_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 112,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 16,
+      "name": "fireplace_stone_f0_0_0",
+      "note": "stone 暖炉 f0 / 1列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f0_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_stone_0_0.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 17,
+      "name": "fireplace_stone_f0_1_0",
+      "note": "stone 暖炉 f0 / 2列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f0_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_stone_1_0.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 18,
+      "name": "fireplace_stone_f0_0_1",
+      "note": "stone 暖炉 f0 / 1列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f0_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_stone_0_1.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 19,
+      "name": "fireplace_stone_f0_1_1",
+      "note": "stone 暖炉 f0 / 2列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f0_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/fireplace_stone_1_1.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 20,
+      "name": "fireplace_stone_f1_0_0",
+      "note": "stone 暖炉 f1 / 1列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f1_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 21,
+      "name": "fireplace_stone_f1_1_0",
+      "note": "stone 暖炉 f1 / 2列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f1_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 80,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 22,
+      "name": "fireplace_stone_f1_0_1",
+      "note": "stone 暖炉 f1 / 1列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f1_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 23,
+      "name": "fireplace_stone_f1_1_1",
+      "note": "stone 暖炉 f1 / 2列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f1_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 112,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 24,
+      "name": "fireplace_stone_f2_0_0",
+      "note": "stone 暖炉 f2 / 1列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f2_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 25,
+      "name": "fireplace_stone_f2_1_0",
+      "note": "stone 暖炉 f2 / 2列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f2_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 26,
+      "name": "fireplace_stone_f2_0_1",
+      "note": "stone 暖炉 f2 / 1列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f2_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 27,
+      "name": "fireplace_stone_f2_1_1",
+      "note": "stone 暖炉 f2 / 2列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f2_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 28,
+      "name": "fireplace_stone_f3_0_0",
+      "note": "stone 暖炉 f3 / 1列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f3_0_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 29,
+      "name": "fireplace_stone_f3_1_0",
+      "note": "stone 暖炉 f3 / 2列1段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f3_1_0.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 80,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 30,
+      "name": "fireplace_stone_f3_0_1",
+      "note": "stone 暖炉 f3 / 1列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f3_0_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 31,
+      "name": "fireplace_stone_f3_1_1",
+      "note": "stone 暖炉 f3 / 2列2段 / candidate",
+      "group": "stone",
+      "tags": [
+        "candidate",
+        "generated",
+        "fireplace",
+        "animation",
+        "opaque",
+        "assembly"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_f3_1_1.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/fireplace-generated-r001/source/flame-phases.png",
+        "conversion_repository_path": "assets/objects/fireplace-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/fireplace-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 112,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "fireplace-wood-0",
+      "frames": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-wood-1",
+      "frames": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-wood-2",
+      "frames": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-wood-3",
+      "frames": [
+        3,
+        7,
+        11,
+        15
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-stone-0",
+      "frames": [
+        16,
+        20,
+        24,
+        28
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-stone-1",
+      "frames": [
+        17,
+        21,
+        25,
+        29
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-stone-2",
+      "frames": [
+        18,
+        22,
+        26,
+        30
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    {
+      "id": "fireplace-stone-3",
+      "frames": [
+        19,
+        23,
+        27,
+        31
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "wood",
+      "name": "木床"
+    },
+    {
+      "id": "stone",
+      "name": "石床"
+    }
+  ],
+  "provenance": {
+    "method": "generated-flame-crops-over-existing-fireplace",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

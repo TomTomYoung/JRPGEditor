@@ -1,0 +1,20 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "fireplace-generated-r001",
+  "collection_id": "fireplace-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "tiles": 32,
+  "representatives": 8,
+  "animations": 8,
+  "autotiles": 0,
+  "generation_calls_completed": 1,
+  "limitations": [
+    "床込み2x2。4部材を同時位相で描画する。",
+    "f0は既存ID128〜135のPNG画素を保持。",
+    "炉内矩形だけを変更し、外枠・薪下部・床・外周は固定。",
+    "照明・ダメージ・接触・正式採用は別工程。"
+  ]
+}
