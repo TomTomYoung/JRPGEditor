@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-07",
+  "browser": "153.0.8010.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "desert-variation-generated-r001-32",
+      "tiles": 2,
+      "animations": 0,
+      "autotiles": 0,
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "desert-variation-generated-r001-32-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "desert-variation-generated-r001-32-1.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 4,
+      "editor_tiles": 2,
+      "editor_names": [
+        "desert_connected",
+        "desert_dunes"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 432
+    },
+    {
+      "collection": "desert-variation-generated-r001-16",
+      "tiles": 2,
+      "animations": 0,
+      "autotiles": 0,
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "desert-variation-generated-r001-16-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "desert-variation-generated-r001-16-1.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 4,
+      "editor_tiles": 2,
+      "editor_names": [
+        "desert_connected",
+        "desert_dunes"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 432
+    }
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "all4 PNG saves and pixel checks, static selection/repeat/mixed sample, source URLs, editor2 IDs per size; no gameplay apply"
+}
