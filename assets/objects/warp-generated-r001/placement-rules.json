@@ -1,0 +1,34 @@
+{
+  "status": "candidate",
+  "gameplay_applied": false,
+  "layout_cells": [
+    1,
+    1
+  ],
+  "anchor32": [
+    16,
+    16
+  ],
+  "anchor16": [
+    8,
+    8
+  ],
+  "period_ms": 800,
+  "layers": [
+    "region floor",
+    "unchanged static warp_marker (optional)",
+    "warp_light_fN"
+  ],
+  "static_marker_paths": {
+    "32": "assets/objects/objects-generated-r001/generated-32/source/warp_marker.png",
+    "16": "assets/objects/objects-generated-r001/generated-16/source/warp_marker.png"
+  },
+  "context_columns": [
+    "light only",
+    "marker only",
+    "marker plus light"
+  ],
+  "destination": null,
+  "trigger": null,
+  "collision": null
+}

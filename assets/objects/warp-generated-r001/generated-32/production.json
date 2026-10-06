@@ -1,0 +1,20 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "warp-generated-r001",
+  "collection_id": "warp-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 4,
+  "representatives": 1,
+  "generation_calls_completed": 1,
+  "animations": 1,
+  "autotiles": 0,
+  "limitations": [
+    "透過1セルの動く光。静止転移マーカーは別参照で変更しない。",
+    "中心固定、200ms×4、800msループ。",
+    "転移先・発火条件・当たり判定・ゲーム適用・正式採用は別工程。"
+  ]
+}
