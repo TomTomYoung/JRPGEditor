@@ -1,0 +1,1156 @@
+{
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "crop [0, 0, 627, 627]; grayscale center 150; canonical 2px floor seams",
+      "sha256": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a"
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "stone_floor_variant",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "crop [627, 627, 1254, 1254]; grayscale center 163; canonical 2px floor seams",
+      "sha256": "2ebf59ab0260b1c77fc701ce715be5f576779ef781819ad841ee638d03a12a35"
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_mask_00",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "8d95d68bec4d551566292625f6aa48b56ea316fcf5598d4cc78f6da2ecd449ca"
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_mask_01",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "6c91f8a801a82db3df5fd7c8adb109eac4fcb46ba2c58e937ac3c810dcad5296"
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_mask_02",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "d9775a28001390b937c829d8c0c9e76ec01bf21b8feb5325898216d265c89c15"
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_mask_03",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e9873b133b2fc9f47457f7c91c8800023934de9b32295a0355288a5ef8137a12"
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_mask_04",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "dd3b84045b264c92154bd6bbe28ab2d912a7215aabdaaa29df6c8bb402ccb5a3"
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_mask_05",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "959392ea5abbd17515e5debefd215cf95637fa7bd5071d5f76c1011fe79449e1"
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_mask_06",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "1bbb6191490bf6aa4d987b6ab012039ee5818f2f88b37d75822b7a6fc8a7d868"
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_mask_07",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "b40489c9bd4dd66e265705071e3cbbee75dd6b1ea9ae58116de90edc45905b16"
+    },
+    {
+      "size": 32,
+      "id": 18,
+      "name": "wall_mask_08",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "417c0a5120b140df6936f2ce0882e0af6484775f294f826e1e234f77131f752c"
+    },
+    {
+      "size": 32,
+      "id": 19,
+      "name": "wall_mask_09",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "89fa53e7a100812f9399f9fcf2979480665146b37a8acc283b4173efaa04f82e"
+    },
+    {
+      "size": 32,
+      "id": 20,
+      "name": "wall_mask_10",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "2a8dd8388419364616f4caa901af4319c71568a965465492e5502e86bc58eaed"
+    },
+    {
+      "size": 32,
+      "id": 21,
+      "name": "wall_mask_11",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "8d65664f230a502451436d5c5db4d0b67f6885eff25894fcbd45a28b289f666c"
+    },
+    {
+      "size": 32,
+      "id": 22,
+      "name": "wall_mask_12",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "9548a09f29d02b2be416def964b8f3f9370368b3f167f4917fd0e972df834cd5"
+    },
+    {
+      "size": 32,
+      "id": 23,
+      "name": "wall_mask_13",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "c35a444d9a94de6b6ab0c88d7af3b270e3f469c089739e77d999968900113b19"
+    },
+    {
+      "size": 32,
+      "id": 24,
+      "name": "wall_mask_14",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "3682498a3312dac74f794e36554b4409620d240851fd84fd2223e2cf45ba52ae"
+    },
+    {
+      "size": 32,
+      "id": 25,
+      "name": "wall_mask_15",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "aa5f481d0aa570c210b3b979a75ca9ae1cf942440602dc8f308c94b6230e6e3d"
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "7ad9f62b9070a8c5327781f9a9cb71dc451aa35e32e2aff538740edd71fcb4ad"
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "4070e8f337ae1dab3acbf0136bc94f4335be1533a48e8510d1725bb8e2d61f2d"
+    },
+    {
+      "size": 32,
+      "id": 100,
+      "name": "pillar_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor0; part 0,0; preserve aspect",
+      "sha256": "f207d6946dc51cbd0b973afbf64601fa67e7b8ad8319d038df567d0e6bc9983b"
+    },
+    {
+      "size": 32,
+      "id": 101,
+      "name": "pillar_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor0; part 0,1; preserve aspect",
+      "sha256": "6e9221b251ee09577a3611d5f8174afc6a10e76c99467cdf9cd0321cbac8005c"
+    },
+    {
+      "size": 32,
+      "id": 102,
+      "name": "pillar_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor1; part 0,0; preserve aspect",
+      "sha256": "81dcc1fe81596a74f2ddf44160bd61e2c93acf716bab8048ebed360066829e01"
+    },
+    {
+      "size": 32,
+      "id": 103,
+      "name": "pillar_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor1; part 0,1; preserve aspect",
+      "sha256": "81a35595fe5ac39c0170824ccab793ee284e7f7ca8241f17aea178bf0e106e03"
+    },
+    {
+      "size": 32,
+      "id": 104,
+      "name": "throne_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "4c35bf70eae046c2e4541e790cf73ec6fd23cb5d5958c771ce9f8e00e484c187"
+    },
+    {
+      "size": 32,
+      "id": 105,
+      "name": "throne_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "901626195644ef9bd751b6732c65cc7007844bfb0528648acf215518caf7853d"
+    },
+    {
+      "size": 32,
+      "id": 106,
+      "name": "throne_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "85652528ce10a0f76d7656b8bc0ee82a8bcf7033a263a5ced91bda571c75f96b"
+    },
+    {
+      "size": 32,
+      "id": 107,
+      "name": "throne_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "4c6442f9d84684d1a93ca8292c8746639eb294bbeaaa6f5379d25e44fa52b6f0"
+    },
+    {
+      "size": 32,
+      "id": 108,
+      "name": "throne_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "21be5febdcdfe02d691aaa2b6cfc55ab380fb6a614696276686759430eeab892"
+    },
+    {
+      "size": 32,
+      "id": 109,
+      "name": "throne_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "8c45026c4ea6639deae847ec5d721a898a725f432d1ad6922e29edb478a0e77b"
+    },
+    {
+      "size": 32,
+      "id": 110,
+      "name": "throne_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "f42f5b7c7a523b22762a7249d8a5af4aa09b4b38a120f1b16d6b983815215689"
+    },
+    {
+      "size": 32,
+      "id": 111,
+      "name": "throne_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "2cf45de3be704076b7ac2b1f04de766397371044745750f5ec4097a920e71c8d"
+    },
+    {
+      "size": 32,
+      "id": 112,
+      "name": "stairs_up_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "b5560cbe9a04366e1a372d8dd7cdeedbf69c35ae5645a3fdb1a13fbe43f253e9"
+    },
+    {
+      "size": 32,
+      "id": 113,
+      "name": "stairs_up_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "42dada94d0f1ee4e11cba76ebcc3b47afdd33d8ff49c4296220424f43f5f88e4"
+    },
+    {
+      "size": 32,
+      "id": 114,
+      "name": "stairs_up_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "3e2d5d1e907c13cefb3bc0fd19c574e92a424b143407f59f5a9f39b03a085dbd"
+    },
+    {
+      "size": 32,
+      "id": 115,
+      "name": "stairs_up_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "5b027b0a00a5c4c0be8d8d2d289dce66bb824e48bdf2ce9d193dfa0bb498daaf"
+    },
+    {
+      "size": 32,
+      "id": 116,
+      "name": "stairs_up_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "7f459ffc0ff5e30cf8ce1588d8fb9601044759078fe99a35cd180d236ec85682"
+    },
+    {
+      "size": 32,
+      "id": 117,
+      "name": "stairs_up_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "ddb23159ffc1dea3c4e647051e280786ae5aa64b54695fd9463cf06a7ff4400c"
+    },
+    {
+      "size": 32,
+      "id": 118,
+      "name": "stairs_up_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "76a196e4c9bc24146d1df93645ae6263a9e634d9429138a275c18a8213311980"
+    },
+    {
+      "size": 32,
+      "id": 119,
+      "name": "stairs_up_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "008e1e43e55e26324f846b673db91c21a7d972ca10d29df22a316fff13e25083"
+    },
+    {
+      "size": 32,
+      "id": 120,
+      "name": "stairs_down_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "da45286499954923837d85826607d315ab220c5e44478d85e7e9241e262211d2"
+    },
+    {
+      "size": 32,
+      "id": 121,
+      "name": "stairs_down_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "f332e6430e9b3aa1178e8de108a66df78c698741857f107d1a3ff7207d367148"
+    },
+    {
+      "size": 32,
+      "id": 122,
+      "name": "stairs_down_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "b002008a75decc13d0a22a0e13e7ccb8f5b8754b4e3f1bcdbd0af69d749184c8"
+    },
+    {
+      "size": 32,
+      "id": 123,
+      "name": "stairs_down_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "673abed324c7e47172e262cab90c72d40fca84e0a2c885c9ad44038a364e76f2"
+    },
+    {
+      "size": 32,
+      "id": 124,
+      "name": "stairs_down_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "896a5d9cf2460dec464e7e278fd4957a6cd0be4c04349a81615a0d64241b99b1"
+    },
+    {
+      "size": 32,
+      "id": 125,
+      "name": "stairs_down_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "a2e91076aac55c7c9613986cd541f74ea98cbb1373bde23943512453343be2a2"
+    },
+    {
+      "size": 32,
+      "id": 126,
+      "name": "stairs_down_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "739cb94cb970d75ca7cff8e606a171e5e9d32b5f44abc1fa2fbd1338b2c4839f"
+    },
+    {
+      "size": 32,
+      "id": 127,
+      "name": "stairs_down_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "ed68b9e2cd91ccc7653414895f38220043d93cab69cfdb45c34a358cf2ca26e7"
+    },
+    {
+      "size": 32,
+      "id": 128,
+      "name": "railing_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 0,0; preserve aspect",
+      "sha256": "8a4ccfdc0d3389d531dad1298bdfebbf44a117bb30f1e195c5a6c40335ba42f6"
+    },
+    {
+      "size": 32,
+      "id": 129,
+      "name": "railing_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 1,0; preserve aspect",
+      "sha256": "e5543dd2b6a18c49da441e50a807dca9814c598ebb521ba7b6312196c249ecb4"
+    },
+    {
+      "size": 32,
+      "id": 130,
+      "name": "railing_floor0_2_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 2,0; preserve aspect",
+      "sha256": "a9706fdedb86f21a2f7bb33d1c3b01f6a7f18c62c2076dccf9b2994cf3ab0480"
+    },
+    {
+      "size": 32,
+      "id": 131,
+      "name": "railing_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 0,0; preserve aspect",
+      "sha256": "4f90cfe0d3e2e94a0ef1c05e723c3cb66f97956ea7f66dd57a76f3912aa881e9"
+    },
+    {
+      "size": 32,
+      "id": 132,
+      "name": "railing_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 1,0; preserve aspect",
+      "sha256": "11c2d279b62ca4be8dd444550f26b581c261e02fd11c5b5fc9aec3127735fbf4"
+    },
+    {
+      "size": 32,
+      "id": 133,
+      "name": "railing_floor1_2_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 2,0; preserve aspect",
+      "sha256": "6e9d2b905fdc735d3bdff4a74b750c49b28ea14390bf3d0fa7d3806f8a440a39"
+    },
+    {
+      "size": 32,
+      "id": 134,
+      "name": "carpet_floor0_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,0; stretch nine-slice",
+      "sha256": "a45191126068ff9315f36984406069f032db92019644ae0f0e1f3c154a0b4752"
+    },
+    {
+      "size": 32,
+      "id": 135,
+      "name": "carpet_floor0_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,0; stretch nine-slice",
+      "sha256": "73aab60c3c0b42b10901b9aa900814de42255cf64bf0c9e5f5a12a7a2904ae0e"
+    },
+    {
+      "size": 32,
+      "id": 136,
+      "name": "carpet_floor0_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,0; stretch nine-slice",
+      "sha256": "f0007afb881a2bc392ed7b046c795c3ac23b2e38a7dac693d2b0adb0aca701d2"
+    },
+    {
+      "size": 32,
+      "id": 137,
+      "name": "carpet_floor0_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,1; stretch nine-slice",
+      "sha256": "34cc8cb5f823e63e0648d82c4d03ea127f8a8975dc158bd024370eeca767f6b6"
+    },
+    {
+      "size": 32,
+      "id": 138,
+      "name": "carpet_floor0_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,1; stretch nine-slice",
+      "sha256": "d5c8868533f9c11818fe2d7c04dbd7264131631c5e25054fb2444b7eef14d880"
+    },
+    {
+      "size": 32,
+      "id": 139,
+      "name": "carpet_floor0_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,1; stretch nine-slice",
+      "sha256": "d468a924065d383c8588195af495a5c7d3a25ae4888d9bc3e7b2eba3386b6617"
+    },
+    {
+      "size": 32,
+      "id": 140,
+      "name": "carpet_floor0_0_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,2; stretch nine-slice",
+      "sha256": "d74d43bfcbdeeec854e20b04d3ba5defde9d12266e1bae94d84b8c80a55aed44"
+    },
+    {
+      "size": 32,
+      "id": 141,
+      "name": "carpet_floor0_1_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,2; stretch nine-slice",
+      "sha256": "2552082ab6109539f6160d95bde72635b48d42ad21ad88ae3ce619c7cce5da58"
+    },
+    {
+      "size": 32,
+      "id": 142,
+      "name": "carpet_floor0_2_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,2; stretch nine-slice",
+      "sha256": "bf98a00415fb5a243323643d84a2b549d31a2f7e643df72117e3aa9ce2947919"
+    },
+    {
+      "size": 32,
+      "id": 143,
+      "name": "carpet_floor1_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,0; stretch nine-slice",
+      "sha256": "3ce6ac43c520d8e7cf3738809004bc77d6c33263bbf265d88ff46af7b7d04ff1"
+    },
+    {
+      "size": 32,
+      "id": 144,
+      "name": "carpet_floor1_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,0; stretch nine-slice",
+      "sha256": "40cc037a0899d42c5fe0c02c33014204844c324e95fff4764b40696ee2a91d3a"
+    },
+    {
+      "size": 32,
+      "id": 145,
+      "name": "carpet_floor1_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,0; stretch nine-slice",
+      "sha256": "119972dbf84522907a76eb0da77c14c6d52de9060c3837de4de639619a98fa21"
+    },
+    {
+      "size": 32,
+      "id": 146,
+      "name": "carpet_floor1_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,1; stretch nine-slice",
+      "sha256": "8b452f2d98fa2b8d5b2d4dc5ce9a1eefd76470b7880f633a045d17067928746a"
+    },
+    {
+      "size": 32,
+      "id": 147,
+      "name": "carpet_floor1_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,1; stretch nine-slice",
+      "sha256": "d5c8868533f9c11818fe2d7c04dbd7264131631c5e25054fb2444b7eef14d880"
+    },
+    {
+      "size": 32,
+      "id": 148,
+      "name": "carpet_floor1_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,1; stretch nine-slice",
+      "sha256": "be599ee853ae56b00bb79f9631812b95ca9e35500e36f6f50b47b2188e8aba3a"
+    },
+    {
+      "size": 32,
+      "id": 149,
+      "name": "carpet_floor1_0_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,2; stretch nine-slice",
+      "sha256": "61ad5b142ef9ad019095613037e14bb36f6e79dbabd7700335fc1bd7a909d1e6"
+    },
+    {
+      "size": 32,
+      "id": 150,
+      "name": "carpet_floor1_1_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,2; stretch nine-slice",
+      "sha256": "0d16885f19b79dedad6460de4d8635d33253760ecce108ce32bceb6983d318cb"
+    },
+    {
+      "size": 32,
+      "id": 151,
+      "name": "carpet_floor1_2_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,2; stretch nine-slice",
+      "sha256": "fee2f02d251b39db9c33218e65382b7ba674443217fdf6b879a30ef253c0f470"
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "crop [0, 0, 627, 627]; grayscale center 150; canonical 2px floor seams",
+      "sha256": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81"
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "stone_floor_variant",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "crop [627, 627, 1254, 1254]; grayscale center 163; canonical 2px floor seams",
+      "sha256": "1a76ad1a864471addf49f6afa54f5bbe0b9a0f3a3e4eef3f64d951bc084b4857"
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_mask_00",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "3a492c87d6de419d807f1a2eabe3b8a1740a08b078910887b6f685605c575e13"
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_mask_01",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "4657c4672f2f41f8a5c3ba3d98ae1240d9a5cfe68c888c67fc047e7ae778cb62"
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_mask_02",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e6cb4e063a3b3ab7c35e6ac7f46c7a55c5b6c596f99cd8583d58069bc6ebcb3a"
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_mask_03",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "3e9d698a974d712a272a17d1d9f63b34d74dc281e29979178ce713e57ef993b4"
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_mask_04",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "6e2e447354a949f9a336c12dd9a42475cf6d36dcd0bcc384180e9927c62f3d7c"
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_mask_05",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e1d5d4613c05acde0bf07b825386e85060675978607123320fa130f80cbd032b"
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_mask_06",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "882fda5c87c34b0fbdeb4c87ab7a87aacbb05b7cbfb596d8a4f6cb55e46b9088"
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_mask_07",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "614b6a89f0df39370208e2dc234d71a160c345d8a3ac641fd3abeb2c8a85487a"
+    },
+    {
+      "size": 16,
+      "id": 18,
+      "name": "wall_mask_08",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "f9067fd2ed4d938fc6a08a14667ecdc0401b74ba0f0f690d8e23dd90eae60684"
+    },
+    {
+      "size": 16,
+      "id": 19,
+      "name": "wall_mask_09",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "64fe234b06e3b4b90646db2ff09f2311bec47ff32e4d4edd30e3989dc39544d5"
+    },
+    {
+      "size": 16,
+      "id": 20,
+      "name": "wall_mask_10",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "35b3f9b969684e55af594b99792f88afe10d685f235928fbcc2ae154fe4818c0"
+    },
+    {
+      "size": 16,
+      "id": 21,
+      "name": "wall_mask_11",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "0209253bd1534efc7004b9bc325ea37f0035b1ccbe847d6a74fdb128eb6d6172"
+    },
+    {
+      "size": 16,
+      "id": 22,
+      "name": "wall_mask_12",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "a6ecdae66ea7559cb2cde6fb6b3ca216d6843eba4312bf0339e8701d8581ce03"
+    },
+    {
+      "size": 16,
+      "id": 23,
+      "name": "wall_mask_13",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e46075ad87ad025244f3647ad70c44a37ead00866d52ef1cf2b81c9134c357aa"
+    },
+    {
+      "size": 16,
+      "id": 24,
+      "name": "wall_mask_14",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "f4fe2471c1221f97b1c1d07b48efa9131f71d0ed7a2ffa9ac7a484851539f66a"
+    },
+    {
+      "size": 16,
+      "id": 25,
+      "name": "wall_mask_15",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "d498a8f7bdc1cccfc110e9e2c9860e56dabcfda1429ee700d06b28199f2c5c25"
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "e65d80ac81eba18fb672f5a03914e3f8526c958b50f85f4e8494d7fe48f92a1b"
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "bc7ca39b334d8184857191d82ef678c547e53a7e56bacd9ca97f831f0c9443a3"
+    },
+    {
+      "size": 16,
+      "id": 100,
+      "name": "pillar_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor0; part 0,0; preserve aspect",
+      "sha256": "8af0e12049cb18a9aed753fc73cc5c4204b79c5f03dfa09619ef8243d20c952e"
+    },
+    {
+      "size": 16,
+      "id": 101,
+      "name": "pillar_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor0; part 0,1; preserve aspect",
+      "sha256": "8863f71f55c3eccc62f5e85103e2c623ddff72d92f920d9c04af2386d6919d94"
+    },
+    {
+      "size": 16,
+      "id": 102,
+      "name": "pillar_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor1; part 0,0; preserve aspect",
+      "sha256": "0be4b87ed3798bed9fe5ed8395b0cbfd3e48b484f843a539d0bc140b5013db8c"
+    },
+    {
+      "size": 16,
+      "id": 103,
+      "name": "pillar_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+      "recipe": "alpha200/128; fit 1x2; floor1; part 0,1; preserve aspect",
+      "sha256": "b4c52fe3952028eb42fad8032507a681971e101e65d45b95832050b7a813bfee"
+    },
+    {
+      "size": 16,
+      "id": 104,
+      "name": "throne_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "ffe885c791cb4e31db6d3ffb7375e5136ecf9e89d23add6e2edb97d9f20e6c7e"
+    },
+    {
+      "size": 16,
+      "id": 105,
+      "name": "throne_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "43759007b6d9850a84f5a0fe129b1fec7f95969e6a3dc2346eea56aec40d79f5"
+    },
+    {
+      "size": 16,
+      "id": 106,
+      "name": "throne_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "836a4cfdd6139139e785597552b27555fedef192f81ba04b66bea0552bef22be"
+    },
+    {
+      "size": 16,
+      "id": 107,
+      "name": "throne_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "a12096353bc43e292ae9e45d5dcf853c08ca5f7ee10386f8e3eebd82f25b7c45"
+    },
+    {
+      "size": 16,
+      "id": 108,
+      "name": "throne_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "4414bfab50e08afc913efd6e696d179bd7dd17184adbffe9d6f2aeb547a53324"
+    },
+    {
+      "size": 16,
+      "id": 109,
+      "name": "throne_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "c860ffcc181e5cbed5543e8249b3a1defeb4a4d83fe90528234b6ff9a7f0ea9c"
+    },
+    {
+      "size": 16,
+      "id": 110,
+      "name": "throne_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "28e0d9cb273187730135213b11593e8298db04203d3d2cbb6388e1cdedafb573"
+    },
+    {
+      "size": 16,
+      "id": 111,
+      "name": "throne_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "509562806284273bd0d04eda2367b31488979ab1772873078ca0ae6a4a9438ed"
+    },
+    {
+      "size": 16,
+      "id": 112,
+      "name": "stairs_up_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "fcd7d268095073e514d6b8c216f44f58f116f0853cce23f15aa68c34cd5f3abc"
+    },
+    {
+      "size": 16,
+      "id": 113,
+      "name": "stairs_up_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "b3b59b5101601cdf5cf8564a57bbbb09d4121f0dd54df15e86dcda4ce4bbe396"
+    },
+    {
+      "size": 16,
+      "id": 114,
+      "name": "stairs_up_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "55e1d5abdf711d42cceb20babc8266abe5e45797116e831078bab7c80dbf8b20"
+    },
+    {
+      "size": 16,
+      "id": 115,
+      "name": "stairs_up_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "27d30720def26acd03fd195a27fc53c430844b0a118ee96ab5dd64188faf87b4"
+    },
+    {
+      "size": 16,
+      "id": 116,
+      "name": "stairs_up_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "d364612003ed2461f4e7d5931a36819027bf935a8c5840cd788d9c473ef60420"
+    },
+    {
+      "size": 16,
+      "id": 117,
+      "name": "stairs_up_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "b6e1152b4d8e714595d7011e4147b1fde2384e024e0115c5f37efea162f824f6"
+    },
+    {
+      "size": 16,
+      "id": 118,
+      "name": "stairs_up_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "f62b8e96109793b719c58d3966416a6b3c50fb2ff1a1391bd88c5626231a9145"
+    },
+    {
+      "size": 16,
+      "id": 119,
+      "name": "stairs_up_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "418e9dd33708698241216f3bd0c0fafae001754a8b0fb38e17480347e8d9ed9a"
+    },
+    {
+      "size": 16,
+      "id": 120,
+      "name": "stairs_down_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "e543fd3b6399b04e688782b7163750a83516f2633dbdac01316f92387ea960f8"
+    },
+    {
+      "size": 16,
+      "id": 121,
+      "name": "stairs_down_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "718f7b8916da3fd88d9af0ed8bef668a16779abe4da22335dce329a9c5573f2b"
+    },
+    {
+      "size": 16,
+      "id": 122,
+      "name": "stairs_down_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "57d53c1383054e8584e9a16fd15cb9aa97e86e8b9f3ce516c68646f3a4e2e9ce"
+    },
+    {
+      "size": 16,
+      "id": 123,
+      "name": "stairs_down_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "4a6f3b167db577c471b150f31d53503e29230b339f9f9d5b44617ac642b9f5be"
+    },
+    {
+      "size": 16,
+      "id": 124,
+      "name": "stairs_down_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "354af99092a7f697d6f30e6449afb6f4f0be4f05327d38cc074e75f3c6ee74a8"
+    },
+    {
+      "size": 16,
+      "id": 125,
+      "name": "stairs_down_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "7a1da346dbd1345d09575f001e836525755da0f2d26d7b90e734922396ff6602"
+    },
+    {
+      "size": 16,
+      "id": 126,
+      "name": "stairs_down_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "16a2f2463e66078932eefd357587c911e72c4f29f2934c34d519bef308ff6fd8"
+    },
+    {
+      "size": 16,
+      "id": 127,
+      "name": "stairs_down_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "84f68cd53b677dd3ea876b350de00bd7b6ab273a5fc39e4d0e4e2963bf64c9f9"
+    },
+    {
+      "size": 16,
+      "id": 128,
+      "name": "railing_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 0,0; preserve aspect",
+      "sha256": "53ce5294ffe1595be49916e1d8918c008d6e07412675af0c0ee8b0e3dcfdca88"
+    },
+    {
+      "size": 16,
+      "id": 129,
+      "name": "railing_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 1,0; preserve aspect",
+      "sha256": "f47ae6df2798d8fc030a4de9c6844a7fbf97e323524b3308eba41a13f9d55116"
+    },
+    {
+      "size": 16,
+      "id": 130,
+      "name": "railing_floor0_2_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor0; part 2,0; preserve aspect",
+      "sha256": "2f36bbb7d7a9d61087bab65387b1c28aeb1c30af8e0c834ef9ab50d5d8c34769"
+    },
+    {
+      "size": 16,
+      "id": 131,
+      "name": "railing_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 0,0; preserve aspect",
+      "sha256": "7abae0b2359c094e4971cfb4e2509ad0ac3fab7437cf98ed55f4d1e030f8eccb"
+    },
+    {
+      "size": 16,
+      "id": 132,
+      "name": "railing_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 1,0; preserve aspect",
+      "sha256": "17056027ab8b439c20be6e75b2f9304456b907267aeee3d85b93eddc542f6527"
+    },
+    {
+      "size": 16,
+      "id": 133,
+      "name": "railing_floor1_2_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+      "recipe": "alpha200/128; fit 3x1; floor1; part 2,0; preserve aspect",
+      "sha256": "713e9865a8481c21c309401f692bbae2382d84817ba1df9151b7dffeaa490484"
+    },
+    {
+      "size": 16,
+      "id": 134,
+      "name": "carpet_floor0_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,0; stretch nine-slice",
+      "sha256": "b9109614b7b643924dab51663e37ccc2eca150a5692d21bc3f7407f81b9e5fd2"
+    },
+    {
+      "size": 16,
+      "id": 135,
+      "name": "carpet_floor0_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,0; stretch nine-slice",
+      "sha256": "7f284422db1fa517494dbeac92d38392979552981d2b2d1221bdc218b977f132"
+    },
+    {
+      "size": 16,
+      "id": 136,
+      "name": "carpet_floor0_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,0; stretch nine-slice",
+      "sha256": "0f0b6ca9c9e6a9c25d597f65f822f2e0c002a1df039d45c453878fa7ed2bf4ac"
+    },
+    {
+      "size": 16,
+      "id": 137,
+      "name": "carpet_floor0_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,1; stretch nine-slice",
+      "sha256": "0edb86bee695b8841baa5354acd3f85fa088750c931d6a3ed0874e2d6dd1193b"
+    },
+    {
+      "size": 16,
+      "id": 138,
+      "name": "carpet_floor0_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,1; stretch nine-slice",
+      "sha256": "da53ff15a686efa4e7eaf3104d719a2c34a5eaf9eab77a167b0c37c0ea6073b7"
+    },
+    {
+      "size": 16,
+      "id": 139,
+      "name": "carpet_floor0_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,1; stretch nine-slice",
+      "sha256": "c0e1cd3ea141ab61348167afe6571c8c37085eaebde7ea6b97a15b185f9d72cc"
+    },
+    {
+      "size": 16,
+      "id": 140,
+      "name": "carpet_floor0_0_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 0,2; stretch nine-slice",
+      "sha256": "260f14e28ec1db429419711c27d32e22080f4be4283ef64efe4239646d6fa313"
+    },
+    {
+      "size": 16,
+      "id": 141,
+      "name": "carpet_floor0_1_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 1,2; stretch nine-slice",
+      "sha256": "af90c6c282bc86fc90c2fb4e5d2800d680d8e0f8a011b715137436a5b86d85b8"
+    },
+    {
+      "size": 16,
+      "id": 142,
+      "name": "carpet_floor0_2_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor0; part 2,2; stretch nine-slice",
+      "sha256": "8a3b961a475a4e2191249fb97e5b80cf556484290c8f7a4282a7d8dc8c7fa313"
+    },
+    {
+      "size": 16,
+      "id": 143,
+      "name": "carpet_floor1_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,0; stretch nine-slice",
+      "sha256": "f20358e9bc8ae2fffee6a79ed8409168373727349117f99658b6ab2c515f7e48"
+    },
+    {
+      "size": 16,
+      "id": 144,
+      "name": "carpet_floor1_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,0; stretch nine-slice",
+      "sha256": "562e51e3c42db138543bb9209609568850b346caca2f8b32fb7868432e15ec5c"
+    },
+    {
+      "size": 16,
+      "id": 145,
+      "name": "carpet_floor1_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,0; stretch nine-slice",
+      "sha256": "d721e08d755a7fe56890844647e0f7148509897558eb7073459c54c476ea424e"
+    },
+    {
+      "size": 16,
+      "id": 146,
+      "name": "carpet_floor1_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,1; stretch nine-slice",
+      "sha256": "6611b5bebf2ea198abd5f03f2b19f8d3f67ffab53f757ff5f5a11e17ed0ce89d"
+    },
+    {
+      "size": 16,
+      "id": 147,
+      "name": "carpet_floor1_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,1; stretch nine-slice",
+      "sha256": "da53ff15a686efa4e7eaf3104d719a2c34a5eaf9eab77a167b0c37c0ea6073b7"
+    },
+    {
+      "size": 16,
+      "id": 148,
+      "name": "carpet_floor1_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,1; stretch nine-slice",
+      "sha256": "483953b5c75f53ca88f1f0c5597295df4b7ff4732302d81615d80c66167d0039"
+    },
+    {
+      "size": 16,
+      "id": 149,
+      "name": "carpet_floor1_0_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 0,2; stretch nine-slice",
+      "sha256": "44a913694762a580df13c22876d3d4ac9fb0fa16e77c950464d56fe0bf077c16"
+    },
+    {
+      "size": 16,
+      "id": 150,
+      "name": "carpet_floor1_1_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 1,2; stretch nine-slice",
+      "sha256": "ed073496e387c01b50e0d53a804bb32e6b075cdd7016f7f6ebd4afb67d402e04"
+    },
+    {
+      "size": 16,
+      "id": 151,
+      "name": "carpet_floor1_2_2",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha200/128; fit 3x3; floor1; part 2,2; stretch nine-slice",
+      "sha256": "5f97951481214528fab8539aa962809d75c0a19cb1712b4c9216138c44757860"
+    }
+  ]
+}
