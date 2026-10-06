@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #71](https://github.com/TomTomYoung/DQ1Editor/pull/71) のmaster反映を確認しました。基準commitは `9da4f33acde8823de0926e142e05296bef66f891` です。[ワープ光r001](./warp-generated-r001.md) は32px原稿・16px派生各4枚、200ms×4の800msループでcandidate制作・表示検証済みです。静止転移マーカーは保持し、素材管理は58コレクションです。草原差分もcandidate制作・表示検証済みです。既存A/Bを保持し新規C/Dを追加、32px4種類・16px3種類、素材管理は60コレクションです。[草原差分r001](./grass-variation-generated-r001.md) を参照し、次は森林差分の最低2種類です。素材P0の表示判定を保持し、ゲーム適用・正式採用は別工程です。
+2026-10-07 (JST) に [PR #72](https://github.com/TomTomYoung/DQ1Editor/pull/72) のmaster反映を確認しました。基準commitは `8a8cd809d21dfa80f9844399fa7f8046476eef16` です。PR #72マージ後のmaster `8a8cd809d21dfa80f9844399fa7f8046476eef16` を基準に、[森林差分r001](./forest-variation-generated-r001.md) を制作・表示検証しました。既存森林をバイト保持し、新規疎林1種を追加。32px原稿・16px派生は各2種類の独立candidateです。素材管理は62コレクション、次は砂漠差分の最低2種類です。通行・遭遇率・ゲーム適用・正式採用は別工程です。 篝火・ワープ光・草原のcandidate完了と素材P0の表示判定を保持します。
 
 詳細進捗:
 

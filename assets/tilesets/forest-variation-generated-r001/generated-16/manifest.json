@@ -1,0 +1,82 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "forest-variation-generated-r001-16",
+  "name": "森林差分2ID / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 32,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "forest",
+      "note": "既存森林 / byte reuse",
+      "group": "forest",
+      "tags": [
+        "candidate",
+        "forest",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/forest.png",
+        "original_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/forest.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "forest_sparse",
+      "note": "疎林 / candidate",
+      "group": "forest",
+      "tags": [
+        "candidate",
+        "forest",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/forest_sparse.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/forest-variation-generated-r001/source/forest_sparse.png",
+        "conversion_repository_path": "assets/tilesets/forest-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/forest-variation-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "forest",
+      "name": "森林"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
