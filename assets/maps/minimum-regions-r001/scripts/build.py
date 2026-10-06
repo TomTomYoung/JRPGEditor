@@ -30,9 +30,9 @@ def scene(region,size):
   road={(x,9) for x in range(2,16)}|{(12,y) for y in range(3,10)};auto(road,20,'road')
   for x,y,i in [(11,2,8),(14,2,9),(15,6,10),(7,3,2),(8,3,2),(8,4,3),(7,5,3),(2,11,4),(4,11,5)]:grid[y][x]=i
  elif region=='town':
-  road={(x,9) for x in range(1,17)}|{(x,y) for x in [3,8,13] for y in range(6,10)};auto(road,200,'stone-road')
+  road={(x,9) for x in range(1,17)}|{(x,y) for x in [3,8,13] for y in range(7,10)};auto(road,200,'stone-road')
   for k,x in enumerate([2,7,12]):
-   put(x,2,[320,321,322,323,324,325,326,327,328],3,f'roof-{k}');put(x,5,[306,340 if k==0 else 341,308],3,f'front-{k}');grid[6][x+2]=383+k
+   put(x,2,[320,321,322,323,324,325,326,327,328],3,f'roof-{k}');put(x,5,[300,301,302,306,340 if k==0 else 341,308],3,f'front-{k}');grid[7][x+2]=383+k
   grid[10][2]=382;grid[11][15]=381;put(1,11,[390,391,392,393],2,'tree')
  else:
   walls={(x,y) for y in range(1,13) for x in range(1,17) if x in [1,16] or y in [1,12]};doors={(8,12)}
