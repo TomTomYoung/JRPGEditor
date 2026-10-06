@@ -1,0 +1,35 @@
+{
+  "base_commit": "8a8cd809d21dfa80f9844399fa7f8046476eef16",
+  "palette": [
+    "#202d36",
+    "#33433f",
+    "#3e5945",
+    "#568447",
+    "#6b604e",
+    "#7ca35b"
+  ],
+  "border_pixels": {
+    "32": 2,
+    "16": 1
+  },
+  "sources": {
+    "forest_sparse": {
+      "path": "source/forest_sparse.png",
+      "sha256": "94f217e04871c4d75a8622ca607d398466a27d881e540e5f2dd8c21033b94bf0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/forest.png": "727f1391a5f0c8c6d1050a075eecc35255322b56838ceebcbe644d1ff1ff8c4f",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/forest.png": "c9e56c90ff319b10802d65849925528b7bf4254449cbf06c6c83cd46a323173f"
+  }
+}
