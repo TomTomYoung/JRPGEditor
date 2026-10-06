@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-06 (JST) に [PR #65](https://github.com/TomTomYoung/DQ1Editor/pull/65) のmaster反映を確認しました。基準commitは `1a428d4fc8791e19e3a7cee861f3f2848bd94731` です。既存候補を組み合わせ、5地域×32px/16pxの表示マップ10枚を配置JSON・合成画像・エディター用JSONとして保存しました。[最小構成マップr001](./minimum-region-maps-r001.md) と [表示ページ](../minimum-maps.html) を参照します。素材管理は50コレクションのままです。40位相のCanvasとエディター往復2,520セルを検証しました。素材P0全体は、砂漠・沼・橋などの複合配置が未検証のため判定保留です。次は計画10.17の地形・状態補足配置を進めます。全素材はcandidateで、gameplayと正式採用は別工程です。
+2026-10-06 (JST) に [PR #66](https://github.com/TomTomYoung/DQ1Editor/pull/66) のmaster反映を確認しました。基準commitは `77970603b6f344acc82c0f6fbd4a2e61ba770279` です。5地域×32px/16pxの補足配置10枚を追加し、主要terrain 14種、水4×沼3の全12組、床2種と開閉扉を検証しました。[地形・状態の補足配置r001](./terrain-state-maps-r001.md) と [表示ページ](../minimum-maps.html?set=terrain-state) を参照します。全64状態・位相とエディター往復8,160セルが一致しました。最小構成の素材P0はcandidateの表示検証範囲で充足と判定し、実ゲームの移動・イベント・正式採用は別工程とします。素材管理は50コレクションのままです。次はP1の松明4フレームです。
 
 詳細進捗:
 

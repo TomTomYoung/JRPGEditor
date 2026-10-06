@@ -1,0 +1,576 @@
+{
+  "format": "dq1editor-display-scenes",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "field-32",
+      "region": "field",
+      "size": 32,
+      "scene": "scenes/field-32.json",
+      "native_export": "exports/field-32-default.visual-v1.json",
+      "native_exports": {
+        "default": "exports/field-32-default.visual-v1.json"
+      },
+      "reference": "evidence/field-32-default-t0.png",
+      "references": [
+        {
+          "state": "default",
+          "time": 0,
+          "path": "evidence/field-32-default-t0.png"
+        },
+        {
+          "state": "default",
+          "time": 180,
+          "path": "evidence/field-32-default-t180.png"
+        },
+        {
+          "state": "default",
+          "time": 300,
+          "path": "evidence/field-32-default-t300.png"
+        },
+        {
+          "state": "default",
+          "time": 360,
+          "path": "evidence/field-32-default-t360.png"
+        },
+        {
+          "state": "default",
+          "time": 540,
+          "path": "evidence/field-32-default-t540.png"
+        },
+        {
+          "state": "default",
+          "time": 600,
+          "path": "evidence/field-32-default-t600.png"
+        },
+        {
+          "state": "default",
+          "time": 720,
+          "path": "evidence/field-32-default-t720.png"
+        },
+        {
+          "state": "default",
+          "time": 1080,
+          "path": "evidence/field-32-default-t1080.png"
+        },
+        {
+          "state": "default",
+          "time": 1440,
+          "path": "evidence/field-32-default-t1440.png"
+        },
+        {
+          "state": "default",
+          "time": 1620,
+          "path": "evidence/field-32-default-t1620.png"
+        },
+        {
+          "state": "default",
+          "time": 1980,
+          "path": "evidence/field-32-default-t1980.png"
+        },
+        {
+          "state": "default",
+          "time": 2520,
+          "path": "evidence/field-32-default-t2520.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180,
+        300,
+        360,
+        540,
+        600,
+        720,
+        1080,
+        1440,
+        1620,
+        1980,
+        2520
+      ],
+      "states": [
+        "default"
+      ],
+      "loop_ms": 3600
+    },
+    {
+      "id": "field-16",
+      "region": "field",
+      "size": 16,
+      "scene": "scenes/field-16.json",
+      "native_export": "exports/field-16-default.visual-v1.json",
+      "native_exports": {
+        "default": "exports/field-16-default.visual-v1.json"
+      },
+      "reference": "evidence/field-16-default-t0.png",
+      "references": [
+        {
+          "state": "default",
+          "time": 0,
+          "path": "evidence/field-16-default-t0.png"
+        },
+        {
+          "state": "default",
+          "time": 180,
+          "path": "evidence/field-16-default-t180.png"
+        },
+        {
+          "state": "default",
+          "time": 300,
+          "path": "evidence/field-16-default-t300.png"
+        },
+        {
+          "state": "default",
+          "time": 360,
+          "path": "evidence/field-16-default-t360.png"
+        },
+        {
+          "state": "default",
+          "time": 540,
+          "path": "evidence/field-16-default-t540.png"
+        },
+        {
+          "state": "default",
+          "time": 600,
+          "path": "evidence/field-16-default-t600.png"
+        },
+        {
+          "state": "default",
+          "time": 720,
+          "path": "evidence/field-16-default-t720.png"
+        },
+        {
+          "state": "default",
+          "time": 1080,
+          "path": "evidence/field-16-default-t1080.png"
+        },
+        {
+          "state": "default",
+          "time": 1440,
+          "path": "evidence/field-16-default-t1440.png"
+        },
+        {
+          "state": "default",
+          "time": 1620,
+          "path": "evidence/field-16-default-t1620.png"
+        },
+        {
+          "state": "default",
+          "time": 1980,
+          "path": "evidence/field-16-default-t1980.png"
+        },
+        {
+          "state": "default",
+          "time": 2520,
+          "path": "evidence/field-16-default-t2520.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180,
+        300,
+        360,
+        540,
+        600,
+        720,
+        1080,
+        1440,
+        1620,
+        1980,
+        2520
+      ],
+      "states": [
+        "default"
+      ],
+      "loop_ms": 3600
+    },
+    {
+      "id": "town-32",
+      "region": "town",
+      "size": 32,
+      "scene": "scenes/town-32.json",
+      "native_export": "exports/town-32-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/town-32-closed.visual-v1.json",
+        "open": "exports/town-32-open.visual-v1.json"
+      },
+      "reference": "evidence/town-32-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/town-32-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/town-32-closed-t180.png"
+        },
+        {
+          "state": "closed",
+          "time": 360,
+          "path": "evidence/town-32-closed-t360.png"
+        },
+        {
+          "state": "closed",
+          "time": 540,
+          "path": "evidence/town-32-closed-t540.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/town-32-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/town-32-open-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 360,
+          "path": "evidence/town-32-open-t360.png"
+        },
+        {
+          "state": "open",
+          "time": 540,
+          "path": "evidence/town-32-open-t540.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180,
+        360,
+        540
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "town-16",
+      "region": "town",
+      "size": 16,
+      "scene": "scenes/town-16.json",
+      "native_export": "exports/town-16-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/town-16-closed.visual-v1.json",
+        "open": "exports/town-16-open.visual-v1.json"
+      },
+      "reference": "evidence/town-16-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/town-16-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/town-16-closed-t180.png"
+        },
+        {
+          "state": "closed",
+          "time": 360,
+          "path": "evidence/town-16-closed-t360.png"
+        },
+        {
+          "state": "closed",
+          "time": 540,
+          "path": "evidence/town-16-closed-t540.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/town-16-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/town-16-open-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 360,
+          "path": "evidence/town-16-open-t360.png"
+        },
+        {
+          "state": "open",
+          "time": 540,
+          "path": "evidence/town-16-open-t540.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180,
+        360,
+        540
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "interior-32",
+      "region": "interior",
+      "size": 32,
+      "scene": "scenes/interior-32.json",
+      "native_export": "exports/interior-32-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/interior-32-closed.visual-v1.json",
+        "open": "exports/interior-32-open.visual-v1.json"
+      },
+      "reference": "evidence/interior-32-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/interior-32-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/interior-32-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/interior-32-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/interior-32-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "interior-16",
+      "region": "interior",
+      "size": 16,
+      "scene": "scenes/interior-16.json",
+      "native_export": "exports/interior-16-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/interior-16-closed.visual-v1.json",
+        "open": "exports/interior-16-open.visual-v1.json"
+      },
+      "reference": "evidence/interior-16-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/interior-16-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/interior-16-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/interior-16-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/interior-16-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "castle-32",
+      "region": "castle",
+      "size": 32,
+      "scene": "scenes/castle-32.json",
+      "native_export": "exports/castle-32-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/castle-32-closed.visual-v1.json",
+        "open": "exports/castle-32-open.visual-v1.json"
+      },
+      "reference": "evidence/castle-32-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/castle-32-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/castle-32-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/castle-32-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/castle-32-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "castle-16",
+      "region": "castle",
+      "size": 16,
+      "scene": "scenes/castle-16.json",
+      "native_export": "exports/castle-16-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/castle-16-closed.visual-v1.json",
+        "open": "exports/castle-16-open.visual-v1.json"
+      },
+      "reference": "evidence/castle-16-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/castle-16-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/castle-16-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/castle-16-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/castle-16-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "dungeon-32",
+      "region": "dungeon",
+      "size": 32,
+      "scene": "scenes/dungeon-32.json",
+      "native_export": "exports/dungeon-32-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/dungeon-32-closed.visual-v1.json",
+        "open": "exports/dungeon-32-open.visual-v1.json"
+      },
+      "reference": "evidence/dungeon-32-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/dungeon-32-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/dungeon-32-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/dungeon-32-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/dungeon-32-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    },
+    {
+      "id": "dungeon-16",
+      "region": "dungeon",
+      "size": 16,
+      "scene": "scenes/dungeon-16.json",
+      "native_export": "exports/dungeon-16-closed.visual-v1.json",
+      "native_exports": {
+        "closed": "exports/dungeon-16-closed.visual-v1.json",
+        "open": "exports/dungeon-16-open.visual-v1.json"
+      },
+      "reference": "evidence/dungeon-16-closed-t0.png",
+      "references": [
+        {
+          "state": "closed",
+          "time": 0,
+          "path": "evidence/dungeon-16-closed-t0.png"
+        },
+        {
+          "state": "closed",
+          "time": 180,
+          "path": "evidence/dungeon-16-closed-t180.png"
+        },
+        {
+          "state": "open",
+          "time": 0,
+          "path": "evidence/dungeon-16-open-t0.png"
+        },
+        {
+          "state": "open",
+          "time": 180,
+          "path": "evidence/dungeon-16-open-t180.png"
+        }
+      ],
+      "times_ms": [
+        0,
+        180
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "loop_ms": 720
+    }
+  ]
+}
