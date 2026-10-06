@@ -1,0 +1,131 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "grass-variation-generated-r001-16",
+  "name": "草原差分4ID / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "grass_a",
+      "note": "既存草原A / byte reuse",
+      "group": "grass",
+      "tags": [
+        "candidate",
+        "grass",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/grass_a.png",
+        "original_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "grass_b",
+      "note": "既存草原B / byte reuse",
+      "group": "grass",
+      "tags": [
+        "candidate",
+        "grass",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/grass_b.png",
+        "original_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_b.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "grass_c",
+      "note": "草むら差分C / candidate",
+      "group": "grass",
+      "tags": [
+        "candidate",
+        "grass",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_c.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/grass-variation-generated-r001/source/grass_c.png",
+        "conversion_repository_path": "assets/tilesets/grass-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/grass-variation-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "grass_d",
+      "note": "若草斑差分D / candidate",
+      "group": "grass",
+      "tags": [
+        "candidate",
+        "grass",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/grass_d.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/grass-variation-generated-r001/source/grass_d.png",
+        "conversion_repository_path": "assets/tilesets/grass-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/grass-variation-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "grass",
+      "name": "草原"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

@@ -4,7 +4,7 @@
 
 この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
 
-2026-10-07 (JST)、[PR #70](https://github.com/TomTomYoung/DQ1Editor/pull/70) マージ後のmaster `5592d52bb757563ffd192e1f92b84925f1f26be4` を基準に、[ワープ光r001](./warp-generated-r001.md) を制作・表示検証しました。32px原稿・16px派生の各4枚、200ms×4の800msループ、静止転移マーカーは変更していません。素材管理は58コレクションです。素材P0の表示判定を保持します。転移先・発火条件・当たり判定・ゲーム適用・正式採用は別工程です。
+2026-10-07 (JST)、PR #71マージ後のmaster `9da4f33acde8823de0926e142e05296bef66f891` を基準に、[草原差分r001](./grass-variation-generated-r001.md) を制作・表示検証しました。既存A/Bをバイト保持し、新規C/Dを追加。各寸法4ID、32pxは4種類・16pxはA/B同一のため3種類です。素材管理は60コレクション、次は森林差分の最低2種類です。素材P0の表示判定とゲーム適用・正式採用の別工程を維持します。
 
 初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。PR #48マージ後の master `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68` を基準に、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)で境界14形状と連続配置用の土派生を制作しました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
 
@@ -533,7 +533,7 @@ effects/warp_f{0..3} 〜 f{0..7}
 制作計画の数は基本画像を含む総数です。新方式の比較候補をそのまま採用する場合の目安を記します。
 
 ```text
-grass              目標3〜5種 / 生成版候補2種 / 追加1〜3種
+grass              目標3〜5種 / 各4ID（32px4種類・16px3種類） / 最低3種類達成・追加任意
 forest             目標2〜4種 / 生成版候補1種 / 追加1〜3種
 desert             目標2〜3種 / 生成補完r001候補1種 / 追加1〜2種
 mountain           目標3〜5種 / 生成版候補1種 / 追加2〜4種
