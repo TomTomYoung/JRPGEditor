@@ -1,11 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-06 (JST)
+最終更新: 2026-10-07 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-06 (JST) に [PR #69](https://github.com/TomTomYoung/DQ1Editor/pull/69) のmaster反映を確認しました。基準commitは `93f3d40102bb6cab3ab7603706f1fb2142151cb6` です。器付き篝火を画像生成→ドット化で32px原稿・16px派生の各4枚として制作しました。器・支持部を固定した150ms×4コマの600msループです。[篝火r001](./brazier-generated-r001.md) を参照します。素材管理は56コレクションです。素材P0の表示判定を保持し、次はワープ4フレームです。照明・ダメージ・接触・ゲームへの適用・正式採用は別工程です。
+2026-10-06 (JST) に [PR #70](https://github.com/TomTomYoung/DQ1Editor/pull/70) のmaster反映を確認しました。基準commitは `5592d52bb757563ffd192e1f92b84925f1f26be4` です。器付き篝火を画像生成→ドット化で32px原稿・16px派生の各4枚として制作しました。器・支持部を固定した150ms×4コマの600msループです。[篝火r001](./brazier-generated-r001.md) を参照します。素材管理は56コレクションです。素材P0の表示判定を保持し、次はワープ4フレームです。照明・ダメージ・接触・ゲームへの適用・正式採用は別工程です。
 
 詳細進捗:
 
@@ -435,3 +435,4 @@ unified / visual map/cell → Track A
 tileset editor hardening  → Track C
 monster revision          → Track B
 ```
+
