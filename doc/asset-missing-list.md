@@ -4,7 +4,7 @@
 
 この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
 
-2026-10-06 (JST) に [PR #66](https://github.com/TomTomYoung/DQ1Editor/pull/66) のmaster反映を確認しました。基準commitは `77970603b6f344acc82c0f6fbd4a2e61ba770279` です。5地域×32px/16pxの補足配置10枚を追加し、主要terrain 14種、水4×沼3の全12組、床2種と開閉扉を検証しました。[地形・状態の補足配置r001](./terrain-state-maps-r001.md) と [表示ページ](../minimum-maps.html?set=terrain-state) を参照します。全64状態・位相とエディター往復8,160セルが一致しました。最小構成の素材P0はcandidateの表示検証範囲で充足と判定し、実ゲームの移動・イベント・正式採用は別工程とします。素材管理は50コレクションのままです。次はP1の松明4フレームです。
+2026-10-06 (JST) に [PR #67](https://github.com/TomTomYoung/DQ1Editor/pull/67) のmaster反映を確認しました。基準commitは `37111d1656a591fec2e5b176b7ade3760b6c7ebf` です。P1の松明を画像生成→ドット化で32px原稿・16px派生の各4枚として制作しました。150ms×4コマの600msループ、固定支持部、5地域への透過合成、全PNG保存と編集画面再生を確認しました。[松明r001](./torch-generated-r001.md) を参照します。素材管理は52コレクションです。最小構成の素材P0表示判定を保持し、次は木床・石床の暖炉4フレームです。全素材はcandidateで、照明・ダメージ・接触・ゲームへの適用・正式採用は別工程です。
 
 初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。PR #48マージ後の master `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68` を基準に、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)で境界14形状と連続配置用の土派生を制作しました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
 
@@ -281,7 +281,7 @@ overworld_generated/transition_grass_mountain
 
 ## 3. P0: 町・室内・城内・ダンジョン
 
-初回棚卸しでは4地域の部材セットが未制作でした。現在は町の最低18用途をcandidate制作済みです。室内13用途もcandidate制作済みです。城内12用途もcandidate制作済みです。ダンジョン9用途もcandidate制作済みです。4地域の最低52用途が揃いましたが、人物・イベント物体とgameplay設定などが残るためP0全体は未完です。比較用の家・城・洞窟の入口記号は内部部材に数えません。
+初回棚卸しでは4地域の部材セットが未制作でした。現在は町の最低18用途をcandidate制作済みです。室内13用途もcandidate制作済みです。城内12用途もcandidate制作済みです。ダンジョン9用途もcandidate制作済みです。4地域の最低52用途、最小人物・物体と配置検証が揃い、素材P0は最小candidateの表示範囲で確認済みです。gameplay設定と正式採用は別工程です。比較用の家・城・洞窟の入口記号は内部部材に数えません。
 
 制作計画の最低項目は町18、室内13、城内12、ダンジョン9、合計52項目です。この52は素材の設計項目数です。壁・屋根の形状展開、共用素材、複数マスの家具、アニメーションによってPNG枚数が変わるため、未制作PNGの総枚数としては使いません。
 
@@ -519,12 +519,14 @@ town/road_mask_{00..15}
 
 ```text
 castle/brazier_f{0..2} または f{0..3}
-objects/torch_f{0..2} または f{0..3}
+objects/torch_f{0..3} candidate制作済み（各寸法4枚、150ms×4）
 interior/fireplace_f{0..2} または f{0..3}
 effects/warp_f{0..3} 〜 f{0..7}
 ```
 
 篝火・たいまつ・暖炉は各3〜4フレーム、ワープは4〜8フレームが制作計画の範囲です。マップ用warpと戦闘・演出用warpを共用するなら、後のeffect一覧と重複発注しません。
+
+松明は [torch-generated-r001](./torch-generated-r001.md) で各4枚を制作・検証済みです。次は木床・石床の暖炉4コマで、篝火と動くwarpは未制作です。
 
 ### 6.3 同じ地形の見た目違い
 
@@ -610,7 +612,7 @@ effects/level_up
 
 ## 9. P3: 任意の仕上げ
 
-以下は未制作ですが、P0/P1の完成前に必須化しません。
+以下は任意の仕上げです。松明以外は未制作で、P0/P1の完成前に必須化しません。
 
 ```text
 effects/weather_rain
@@ -619,7 +621,7 @@ effects/weather_fog
 effects/screen_vignette
 effects/water_reflection
 objects/animated_flag
-objects/animated_torch
+objects/animated_torch  第6節と共用、candidate制作済み
 objects/special_quest_object
 battle/boss_arena_decoration
 illustration/opening_key_visual
