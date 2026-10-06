@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "grass_a",
+      "colors": 2,
+      "rgba_sha256": "ad211ad6431d346c5021bf09dc739a37046df4a30719d3437a7d094c42041d4f",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "grass_b",
+      "colors": 4,
+      "rgba_sha256": "e924aec05b48bab3d4b74a6941e960d3ec4bd96a69b35ac7a87a7f900be54267",
+      "changed_from_a": 35,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "grass_c",
+      "colors": 3,
+      "rgba_sha256": "b035bb3478ba22a092ecd9514f2025f44eaff00336f91131571c89c31138e802",
+      "changed_from_a": 74,
+      "byte_reused": false
+    },
+    {
+      "size": 32,
+      "id": 3,
+      "name": "grass_d",
+      "colors": 3,
+      "rgba_sha256": "68fa900c8b47b29f3a5b5483ce3ef15903baf7a7372bb47b9fa2da9c42fc59e4",
+      "changed_from_a": 138,
+      "byte_reused": false
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "grass_a",
+      "colors": 1,
+      "rgba_sha256": "870406cf85a72b133e4bb217e1bf4959c106b685c4be2389baef3c93a545d97e",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "grass_b",
+      "colors": 1,
+      "rgba_sha256": "870406cf85a72b133e4bb217e1bf4959c106b685c4be2389baef3c93a545d97e",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "grass_c",
+      "colors": 2,
+      "rgba_sha256": "0745f453978f9abc1c28242d36b186774175e4292a0368b287b9c24ca1bb7353",
+      "changed_from_a": 7,
+      "byte_reused": false
+    },
+    {
+      "size": 16,
+      "id": 3,
+      "name": "grass_d",
+      "colors": 2,
+      "rgba_sha256": "cac3c8db0c56aac5c3b7723d1e0c3868c5195e242c948691b321e64813976652",
+      "changed_from_a": 30,
+      "byte_reused": false
+    }
+  ],
+  "all_pair_edge_pixels": 1536,
+  "sample_adjacency_pixels": 39456,
+  "all_pair_edge_mismatches": 0,
+  "sample_edge_mismatches": 0,
+  "border_adjustments": [
+    {
+      "size": 32,
+      "name": "grass_c",
+      "changes": [
+        {
+          "x": 30,
+          "y": 3,
+          "before": [
+            86,
+            132,
+            71,
+            255
+          ],
+          "after": [
+            62,
+            89,
+            69,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "name": "grass_d",
+      "changes": [
+        {
+          "x": 30,
+          "y": 3,
+          "before": [
+            86,
+            132,
+            71,
+            255
+          ],
+          "after": [
+            62,
+            89,
+            69,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "name": "grass_c",
+      "changes": []
+    },
+    {
+      "size": 16,
+      "name": "grass_d",
+      "changes": []
+    }
+  ],
+  "existing_16px_ab_identical": true,
+  "generation_calls": 2
+}

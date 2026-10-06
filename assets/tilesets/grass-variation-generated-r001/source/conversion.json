@@ -1,0 +1,63 @@
+{
+  "base_commit": "9da4f33acde8823de0926e142e05296bef66f891",
+  "sources": {
+    "grass_c": {
+      "path": "source/grass_c.png",
+      "sha256": "5cfe1025441abcb077f7266169982ae6091943d2faa4798131ceaccd5cb4d938",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "median_rgb": [
+        90.0,
+        132.0,
+        65.0
+      ],
+      "contrast_gain": 3
+    },
+    "grass_d": {
+      "path": "source/grass_d.png",
+      "sha256": "7cd766f682270810bfa31e956aa07c2c86e05c424c5b026b2164f7027cdabd9f",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "median_rgb": [
+        84.0,
+        128.0,
+        65.0
+      ],
+      "contrast_gain": 2
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_b.png": "399b2d3148f2c0d707af997604b530310ddb44f10671d2a9cbde575e556d4dcb",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_b.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+  },
+  "palette": [
+    "#3e5945",
+    "#568447",
+    "#7ca35b",
+    "#a8bc70"
+  ],
+  "border_pixels": {
+    "32": 2,
+    "16": 1
+  },
+  "resize": "BOX source to32; shift RGB median to base #568447 and apply recorded contrast gain; nearest existing 4-color grass palette; copy A outer2px. 16px from completed32 via BOX and same quantizer, copy A outer1px.",
+  "generation_calls": 2
+}
