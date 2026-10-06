@@ -1,0 +1,154 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "torch-generated-r001-32",
+  "name": "松明4フレーム / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "torch_f0",
+      "note": "松明 f0 / candidate",
+      "group": "torch",
+      "tags": [
+        "candidate",
+        "generated",
+        "torch",
+        "animation"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/torch_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/torch-generated-r001/source/torch-sheet.png",
+        "conversion_repository_path": "assets/objects/torch-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/torch-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "torch_f1",
+      "note": "松明 f1 / candidate",
+      "group": "torch",
+      "tags": [
+        "candidate",
+        "generated",
+        "torch",
+        "animation"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/torch_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/torch-generated-r001/source/torch-sheet.png",
+        "conversion_repository_path": "assets/objects/torch-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/torch-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "torch_f2",
+      "note": "松明 f2 / candidate",
+      "group": "torch",
+      "tags": [
+        "candidate",
+        "generated",
+        "torch",
+        "animation"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/torch_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/torch-generated-r001/source/torch-sheet.png",
+        "conversion_repository_path": "assets/objects/torch-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/torch-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "torch_f3",
+      "note": "松明 f3 / candidate",
+      "group": "torch",
+      "tags": [
+        "candidate",
+        "generated",
+        "torch",
+        "animation"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/torch_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/torch-generated-r001/source/torch-sheet.png",
+        "conversion_repository_path": "assets/objects/torch-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/torch-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "torch-flame",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "torch",
+      "name": "松明"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

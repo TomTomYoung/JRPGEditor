@@ -1,0 +1,54 @@
+{
+  "base_commit": "37111d1656a591fec2e5b176b7ade3760b6c7ebf",
+  "source": {
+    "path": "source/torch-sheet.png",
+    "sha256": "65864f50a881419d2e6257cc9a29362b17ec42d2c607134cc45bbddbdb09b53f"
+  },
+  "crops": [
+    [
+      54,
+      12,
+      654,
+      612
+    ],
+    [
+      640,
+      12,
+      1240,
+      612
+    ],
+    [
+      54,
+      610,
+      654,
+      1210
+    ],
+    [
+      640,
+      610,
+      1240,
+      1210
+    ]
+  ],
+  "palette": [
+    "#852a16",
+    "#c34812",
+    "#ef7115",
+    "#ffa72b",
+    "#ffd54d",
+    "#fff0ac",
+    "#17191c",
+    "#303238",
+    "#50545b",
+    "#777979",
+    "#a3a39a",
+    "#523320",
+    "#79502c",
+    "#a06a32",
+    "#c18a47",
+    "#d8b47a"
+  ],
+  "resize": "source alpha>=128, BOX to28x28, nearest palette, alpha>=128, place at2,2 on32 canvas; 16px via BOX and same quantizer",
+  "support": "Copy f0 support at y>=16 and non-flame palette colors at y>=11. Remove other frames support colors at y>=11 before compositing. All modifications recorded.",
+  "generation_calls": 1
+}

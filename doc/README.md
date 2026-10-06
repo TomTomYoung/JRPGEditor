@@ -22,7 +22,7 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #66](https://github.com/TomTomYoung/DQ1Editor/pull/66) のmaster反映を確認しました。基準commitは `77970603b6f344acc82c0f6fbd4a2e61ba770279` です。5地域×32px/16pxの補足配置10枚を追加し、主要terrain 14種、水4×沼3の全12組、床2種と開閉扉を検証しました。[地形・状態の補足配置r001](./terrain-state-maps-r001.md) と [表示ページ](../minimum-maps.html?set=terrain-state) を参照します。全64状態・位相とエディター往復8,160セルが一致しました。最小構成の素材P0はcandidateの表示検証範囲で充足と判定し、実ゲームの移動・イベント・正式採用は別工程とします。素材管理は50コレクションのままです。次はP1の松明4フレームです。
+2026-10-06 (JST) に [PR #67](https://github.com/TomTomYoung/DQ1Editor/pull/67) のmaster反映を確認しました。基準commitは `37111d1656a591fec2e5b176b7ade3760b6c7ebf` です。P1の松明を画像生成→ドット化で32px原稿・16px派生の各4枚として制作しました。150ms×4コマの600msループ、固定支持部、5地域への透過合成、全PNG保存と編集画面再生を確認しました。[松明r001](./torch-generated-r001.md) を参照します。素材管理は52コレクションです。最小構成の素材P0表示判定を保持し、次は木床・石床の暖炉4フレームです。全素材はcandidateで、照明・ダメージ・接触・ゲームへの適用・正式採用は別工程です。
 
 ---
 
