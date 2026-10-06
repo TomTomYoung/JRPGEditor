@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #63](https://github.com/TomTomYoung/DQ1Editor/pull/63) のmaster反映を確認しました。基準commitは `1c0131e68e10f8f7b5e2c992196561352037288a` です。僧侶・治療役priest_healerの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・既存4人物と5地域の比較を保存し、素材管理は48コレクションです。詳細は [僧侶・治療役歩行r001](./priest-generated-r001.md) を参照します。最小NPC4役と主人公の40歩行枠が各寸法で揃いました。次は物体12用途の参照整理と不足4枠（宝箱の閉・開、転移マーカー、汎用イベント物体）です。全素材はcandidateで、移動AI・会話・治療サービス・正式採用は別工程です。
+2026-10-06 (JST) に [PR #64](https://github.com/TomTomYoung/DQ1Editor/pull/64) のmaster反映を確認しました。基準commitは `72f2dcbbef103ed37ab7c7a83530e85bf8a88a96` です。宝箱閉・開、転移マーカー、汎用イベント物体を32px原稿・16px派生の各4枚として制作しました。既存の看板・扉・階段8用途の参照を合わせ、物体12用途を対応付けました。詳細は [物体r001](./objects-generated-r001.md) を参照します。素材管理は50コレクションです。最小人物40歩行枠を保持し、次は5地域の最小構成マップによる素材充足と配置の検証へ進みます。全素材はcandidateで、報酬・開封状態・転移先・イベント発火・正式採用は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[物体r001](./objects-generated-r001.md) — 新規4枠・再利用8用途、宝箱状態差分、5地域比較
 
 [僧侶・治療役歩行r001](./priest-generated-r001.md) — 生成りの長衣と紫の肩布、4方向8枠、5人物比較、最小40歩行枠の充足確認
 
@@ -153,7 +155,7 @@ barrier
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
-hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。merchantもcandidate制作済み。priest_healerもcandidate制作済み。最小40歩行枠が揃い、次は物体の不足補完
+hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。merchantもcandidate制作済み。priest_healerもcandidate制作済み。最小40歩行枠が揃い、物体12用途も対応付け済み。次は5地域の最小構成マップ検証
 NPC
 chest / sign / door / stairs / service sign
 UI / effect
