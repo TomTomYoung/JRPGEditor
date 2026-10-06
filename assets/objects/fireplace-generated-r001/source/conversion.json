@@ -1,0 +1,53 @@
+{
+  "base_commit": "d4ea46a6b1c51c9ec0f93b22bb0cdd954e07c378",
+  "sources": {
+    "source/flame-phases.png": "c160c48fa46d1a4db34b2ba4536ebb92495622990061798075a172d4463c3a55",
+    "source/reference-fireplace.png": "6a5c6e99baf626ecf469ee3e2e1307740329825adb39a6c576120319214e0e49"
+  },
+  "aperture32": [
+    20,
+    25,
+    44,
+    42
+  ],
+  "phase_crops": [
+    [
+      797,
+      219,
+      1079,
+      399
+    ],
+    [
+      179,
+      805,
+      461,
+      985
+    ],
+    [
+      799,
+      805,
+      1081,
+      985
+    ]
+  ],
+  "palette": [
+    "#202D36",
+    "#33433F",
+    "#3E5945",
+    "#568447",
+    "#7CA35B",
+    "#A8BC70",
+    "#6B604E",
+    "#947B53",
+    "#C6A16A",
+    "#E0C48B",
+    "#455A66",
+    "#66818A",
+    "#92A0A0",
+    "#39738B",
+    "#63A7AF",
+    "#E7D9AC"
+  ],
+  "conversion": "BOX aperture resize; contrast 1.7 around128 plus138; nearest RGB palette; opaque paste inside aperture only. f0 uses exact upstream32/16; later16 from completed32 BOX/nearest palette.",
+  "duration_ms": 150
+}
