@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #60](https://github.com/TomTomYoung/DQ1Editor/pull/60) のmaster反映を確認しました。基準commitは `fc56cd4719f599dbcc133ab017ca7ebe444a3b09` です。村人の4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。villager枠をvillager_maleへ割り当て、透過・4ループ・主人公と5地域の比較を保存しています。素材管理は42コレクションです。詳細は [村人歩行r001](./villager-generated-r001.md) を参照します。次は兵士の4方向×2歩行フレームです。全素材はcandidateで、NPC移動AI・会話・サービス処理・正式採用は別工程です。
+2026-10-06 (JST) に [PR #61](https://github.com/TomTomYoung/DQ1Editor/pull/61) のmaster反映を確認しました。基準commitは `3b4354e9117b9cdcaa491a3507d43b3bd3012020` です。兵士soldier_guardの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人および5地域の比較を保存し、素材管理は44コレクションです。詳細は [兵士歩行r001](./soldier-generated-r001.md) を参照します。次は商人の4方向×2歩行フレームです。全素材はcandidateで、巡回AI・通行制御・会話・戦闘・正式採用は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[兵士歩行r001](./soldier-generated-r001.md) — 兜・胸当ての兵士4方向8枠、3人物と5地域の比較
 
 [村人歩行r001](./villager-generated-r001.md) — 男性村人4方向8枠、主人公と5地域の比較
 
@@ -147,7 +149,7 @@ barrier
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
-hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。次はsoldier_guard
+hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。次はmerchant
 NPC
 chest / sign / door / stairs / service sign
 UI / effect

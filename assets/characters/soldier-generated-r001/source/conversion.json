@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "batch": "soldier-generated-r001",
+  "base_commit": "3b4354e9117b9cdcaa491a3507d43b3bd3012020",
+  "sources": {
+    "soldier-sheet.png": {
+      "path": "source/generated/soldier-sheet.png",
+      "sha256": "58bc2c88da4d8bb91a3b6ce7c137b1044c8ec9a174648782a3607b804e74bf7e",
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "frames": [
+    {
+      "id": 0,
+      "name": "soldier_down_0",
+      "direction": "down",
+      "phase": 0,
+      "cell": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "crop": [
+        187,
+        96,
+        367,
+        474
+      ]
+    },
+    {
+      "id": 1,
+      "name": "soldier_down_1",
+      "direction": "down",
+      "phase": 1,
+      "cell": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "crop": [
+        188,
+        531,
+        369,
+        901
+      ]
+    },
+    {
+      "id": 2,
+      "name": "soldier_left_0",
+      "direction": "left",
+      "phase": 0,
+      "cell": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "crop": [
+        495,
+        97,
+        687,
+        453
+      ]
+    },
+    {
+      "id": 3,
+      "name": "soldier_left_1",
+      "direction": "left",
+      "phase": 1,
+      "cell": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "crop": [
+        534,
+        534,
+        671,
+        890
+      ]
+    },
+    {
+      "id": 4,
+      "name": "soldier_right_0",
+      "direction": "right",
+      "phase": 0,
+      "cell": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "crop": [
+        847,
+        95,
+        1038,
+        454
+      ]
+    },
+    {
+      "id": 5,
+      "name": "soldier_right_1",
+      "direction": "right",
+      "phase": 1,
+      "cell": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "crop": [
+        852,
+        532,
+        1034,
+        885
+      ]
+    },
+    {
+      "id": 6,
+      "name": "soldier_up_0",
+      "direction": "up",
+      "phase": 0,
+      "cell": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        1170,
+        92,
+        1348,
+        467
+      ]
+    },
+    {
+      "id": 7,
+      "name": "soldier_up_1",
+      "direction": "up",
+      "phase": 1,
+      "cell": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        1177,
+        527,
+        1360,
+        899
+      ]
+    }
+  ],
+  "alpha_source_threshold": 200,
+  "alpha_resized_threshold": 128,
+  "height32": 28,
+  "baseline32": 30,
+  "head_lock_rows32": 11,
+  "duration_ms": 180,
+  "palette": [
+    "#14191F",
+    "#2C3034",
+    "#464D54",
+    "#6F7B83",
+    "#A7B4BD",
+    "#DDE2DF",
+    "#481D20",
+    "#7D292A",
+    "#B74836",
+    "#CC7854",
+    "#563B2A",
+    "#865B3C",
+    "#BA8B58",
+    "#DBAA76",
+    "#F0C998",
+    "#D2AD59"
+  ],
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ],
+  "dependencies": {
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json": "1d5f542e2393ba9a6186794f826b15f33c2455f66e3f628ae89b88d3170489c3",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json": "bfe091c075baf973cd7af45617c459c061a31fa246e0a28db09855f94858caac",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+    "assets/tilesets/town-generated-r001/generated-32/manifest.json": "28ceee24d5f21101014d07f7195431a01d10120ced5f94e73a2f29004db42e50",
+    "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+    "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png": "3c6cd7c307ccdd47a3d52fa3022dd55444cd4fd46d6931de65385a4f9e57c3b3",
+    "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png": "5d2a067c6dc48c9a5b1a2bd8e66278d7f7d22c743848781e7f76c9d30a803665",
+    "assets/tilesets/town-generated-r001/generated-16/manifest.json": "7f2821f2d3c13e6c298605f2d74925f33bdb75036671a7a73c088d1dcc96ee78",
+    "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+    "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png": "590e30e505b2cdf8ff2783fdda3fdf7b254ee3c823082dbb9c7787659f6af018",
+    "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png": "308661d0fca5352017eec1a133bf32006206ef29006663365f269cfb51938fd7",
+    "assets/tilesets/interior-generated-r001/generated-32/manifest.json": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3",
+    "assets/tilesets/interior-generated-r001/generated-16/manifest.json": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25",
+    "assets/tilesets/castle-generated-r001/generated-32/manifest.json": "95cb0eb4d82a52b87e40d2301f602be872d29e3bfc43fac5f8351a23ceec10c3",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a",
+    "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png": "2a8dd8388419364616f4caa901af4319c71568a965465492e5502e86bc58eaed",
+    "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png": "4070e8f337ae1dab3acbf0136bc94f4335be1533a48e8510d1725bb8e2d61f2d",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png": "b5560cbe9a04366e1a372d8dd7cdeedbf69c35ae5645a3fdb1a13fbe43f253e9",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png": "42dada94d0f1ee4e11cba76ebcc3b47afdd33d8ff49c4296220424f43f5f88e4",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png": "3e2d5d1e907c13cefb3bc0fd19c574e92a424b143407f59f5a9f39b03a085dbd",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png": "5b027b0a00a5c4c0be8d8d2d289dce66bb824e48bdf2ce9d193dfa0bb498daaf",
+    "assets/tilesets/castle-generated-r001/generated-16/manifest.json": "925838ecedc0ae8e0fd062186a9e08c19db6a5d335d95989d99a8d3f75006342",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81",
+    "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png": "35b3f9b969684e55af594b99792f88afe10d685f235928fbcc2ae154fe4818c0",
+    "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png": "bc7ca39b334d8184857191d82ef678c547e53a7e56bacd9ca97f831f0c9443a3",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png": "fcd7d268095073e514d6b8c216f44f58f116f0853cce23f15aa68c34cd5f3abc",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png": "b3b59b5101601cdf5cf8564a57bbbb09d4121f0dd54df15e86dcda4ce4bbe396",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png": "55e1d5abdf711d42cceb20babc8266abe5e45797116e831078bab7c80dbf8b20",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png": "27d30720def26acd03fd195a27fc53c430844b0a118ee96ab5dd64188faf87b4",
+    "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json": "8b54cfa4e6488b92d94bb81df131628f3f23b756854dc4821cbd5ee0584bb08d",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png": "ffffc779e58add359790d2d3af349813484b251c28a5b44711a24ace93e00af7",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png": "a4951476f1dfcdfd7f4ebcdd80c8ac3443e72d2332894d1d80b2408ebdd732a9",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png": "1cf1537fc3d4993a675186d403857e48fc544822ee51e693a8aef293b4dc4f0d",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png": "8a6b6f61cf13976adc2a44b9ad9de15096a37bd82d21debe4ab83299d0a1da44",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png": "2d211fd22392b815dd84798bfb9d41fff454bb68c1118c2ccc90a08df2bab711",
+    "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json": "36de0a778ae4ec3f5e7a1122ae63d1a77a53aab00e685d6df3d370c7a4364e68",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png": "b8899c8873a42475ec67a928255c3b813900c0b841a1763aff3ff79a2ba6a3de",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png": "ed06bff0632585f3875576edda352f7047bf0db7fdba600055599366a7faecda",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png": "4bfe9e56f515274db9292314bdc8c5106fe532785b93972c4938547ddc579c68",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png": "05cafce925f7eb108e0efaec2def36e29d76fac259cd9b879e495123c0bda33c",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png": "74bb84e4716675678cb0ea4059a54db8d2b6c867d6e1ecb7337b442198ccf6ec",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_down_0.png": "088a22546a456f15dc683ad7ab2632270b3932050912d5c4ae77a051ef624807",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_down_1.png": "02227d5544b254988d25f62b2d9f757905096e431e1ccfe77319b5130c402c88",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_left_0.png": "bfcf594ea8982155fd1ffafb3fb8b5798a22d912c113be9da1652b9842c72565",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_left_1.png": "c5a78b4f108bf537b82bdc76c0c422f7948a750cd9a901ccb97c168b68761c12",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_right_0.png": "75448955b0b096305295ee07151476fe4d71977d936bab27930c1ccba620bebc",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_right_1.png": "6195a641cd4a9e4bdf081cecdfc6629cd4d9f0b37667fdeb1a91eb89f3b7cd3f",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_up_0.png": "6a6f8e9a89634a1aa56cfed7f53edcbff0bee1315af588c41a9b57f2beedb694",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_up_1.png": "99ab899c80f29c6cdd34490ad7d8b14d2abfb4a37ea1371cb55ac79d214dd93f",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_down_0.png": "67a35186d7591248db6fcb25e7f55760d602730b7edb8cf21db6c588f26f0734",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_down_1.png": "5dbd2ea092fb3850e755549de6ee1e8e749a1372d00eaf6683ae2b3154bd6ca6",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_left_0.png": "d2f20422fef286928d948b92caee29898dc1bd8e24ff45104d097f4f25491bdf",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_left_1.png": "411be0e44729b36827cbbeeccc1b4fad21ab852e6b11b57a0b87acc312bd279b",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_right_0.png": "c0ae9cded340adcbbf292dc3ddc33a2e146b3f194de599650b96d433cc690dd7",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_right_1.png": "d8be406dd7098b4aa50fa441e702e69bb11c47563742cb46d5fad871de00c116",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_up_0.png": "4de0c37c258e2301c3951d28585ac88ebc727f5b8dcfc4917108e68193645b06",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_up_1.png": "15f36caa93a64f6d987f46120902f8b7d6267611da7b42a43968689aff4878a9",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_down_0.png": "1be978e8bf6f36d595cecb48dce44df918d743aefee360c42698e2b633e93391",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_down_1.png": "e45c421bd2843c50c46d03095ce09b486d0e334b64de612d69582e5a4be76c82",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_left_0.png": "e024937059aa269d0028f2b2310acbb0a5a351833fe57bce626ac6043d141b87",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_left_1.png": "dd20035c78a269e204bccfcd7e827a627b5ecae7c0086aed48af63ae903ffab8",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_right_0.png": "a10ac98ce672dbccacb0aca785062fa328b67b44e3a83f3b76d13df3d249b7dd",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_right_1.png": "2b1fa4469ad6694f6f1d75b5d99ff2de5e5c6412c91b4e1588066fd8b59686d1",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_up_0.png": "ce6a612c0e7ae8e1380539dc6a3867c9ff3f4b2e3a381fbc14a2ebf45a4be1a8",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_up_1.png": "b882117158523e0ed4ac0df19f45649df892c46332a4e319c60c2878cf3deaf6",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_down_0.png": "a44661d38da516264fb2b50039cebba7444d1c32afd4b216f57d50d307fcf438",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_down_1.png": "c03f2646e39e769085f69cc3e12c19fd2aa959e599cade1630b520a5d43eb78f",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_left_0.png": "03955815d0efb7d75af7aad9120de619bd545ac7bf8c96457a4424a59d0a5733",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_left_1.png": "993c60fa9dc806249b069156e95f9460b378cda2b1d3f3300b90e46dff734b4f",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_right_0.png": "f334a622559fb8f94c42762a7d24984bca20cd1ec0f922b8abb754862ec17d83",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_right_1.png": "eca586e7e406f8b616db1726c1935866f3ffbf73550e9ec1bc03ba1e397fc7c8",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_up_0.png": "ff821e3f3ac031d844eb9360151af23af1aa27e654ca34331930fc8a860d6425",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_up_1.png": "1966c40362b508c95c4ca66e0b17c621670edec6b0c16cb95c2162adc725c3c2"
+  },
+  "role": "soldier_guard",
+  "archetype": "soldier_guard"
+}
