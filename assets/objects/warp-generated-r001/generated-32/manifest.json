@@ -1,0 +1,158 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "warp-generated-r001-32",
+  "name": "ワープ光4フレーム / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "warp_light_f0",
+      "note": "ワープ光 f0 / candidate / 静止マーカー別",
+      "group": "warp-light",
+      "tags": [
+        "candidate",
+        "generated",
+        "warp",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_light_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/warp-generated-r001/source/warp-sheet.png",
+        "conversion_repository_path": "assets/objects/warp-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/warp-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "warp_light_f1",
+      "note": "ワープ光 f1 / candidate / 静止マーカー別",
+      "group": "warp-light",
+      "tags": [
+        "candidate",
+        "generated",
+        "warp",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_light_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/warp-generated-r001/source/warp-sheet.png",
+        "conversion_repository_path": "assets/objects/warp-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/warp-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "warp_light_f2",
+      "note": "ワープ光 f2 / candidate / 静止マーカー別",
+      "group": "warp-light",
+      "tags": [
+        "candidate",
+        "generated",
+        "warp",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_light_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/warp-generated-r001/source/warp-sheet.png",
+        "conversion_repository_path": "assets/objects/warp-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/warp-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "warp_light_f3",
+      "note": "ワープ光 f3 / candidate / 静止マーカー別",
+      "group": "warp-light",
+      "tags": [
+        "candidate",
+        "generated",
+        "warp",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_light_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/warp-generated-r001/source/warp-sheet.png",
+        "conversion_repository_path": "assets/objects/warp-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/warp-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "warp-light",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "warp-light",
+      "name": "ワープ光"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

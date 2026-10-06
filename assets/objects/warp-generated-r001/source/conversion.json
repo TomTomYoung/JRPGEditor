@@ -1,0 +1,56 @@
+{
+  "base_commit": "5592d52bb757563ffd192e1f92b84925f1f26be4",
+  "source": {
+    "path": "source/warp-sheet.png",
+    "sha256": "693d8ea102434d67f810799e5cd47e40bf68a40bedd7b836b68b859519ffa2ca"
+  },
+  "crops": [
+    [
+      93,
+      206,
+      558,
+      484
+    ],
+    [
+      699,
+      208,
+      1182,
+      498
+    ],
+    [
+      96,
+      795,
+      560,
+      1084
+    ],
+    [
+      695,
+      803,
+      1175,
+      1060
+    ]
+  ],
+  "source_alpha_threshold": 128,
+  "fit_size": [
+    24,
+    16
+  ],
+  "offset": [
+    4,
+    8
+  ],
+  "palette": [
+    "#147caa",
+    "#21abc4",
+    "#44c6d5",
+    "#80e4eb",
+    "#b8f6f5",
+    "#f0ffff"
+  ],
+  "resize": "Threshold source alpha>=128; each recorded crop BOX to24x16; nearest RGB palette; binary alpha>=128; place at4,8 on32 canvas. 16px derived only from final32px by BOX and same quantizer. No invented geometry.",
+  "marker_sha256": {
+    "32": "95a539e871901e9d33c5166a614ac3b4eb52531e111d067998de2bf9cef786ca",
+    "16": "089277cbddda194bb1a1485d8441309c141f96e4eee89878a42faa21692e33c1"
+  },
+  "generation_calls": 1
+}
