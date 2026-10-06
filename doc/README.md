@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #61](https://github.com/TomTomYoung/DQ1Editor/pull/61) のmaster反映を確認しました。基準commitは `3b4354e9117b9cdcaa491a3507d43b3bd3012020` です。兵士soldier_guardの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人および5地域の比較を保存し、素材管理は44コレクションです。詳細は [兵士歩行r001](./soldier-generated-r001.md) を参照します。次は商人の4方向×2歩行フレームです。全素材はcandidateで、巡回AI・通行制御・会話・戦闘・正式採用は別工程です。
+2026-10-06 (JST) に [PR #62](https://github.com/TomTomYoung/DQ1Editor/pull/62) のmaster反映を確認しました。基準commitは `838dfc5001961239e54aa43934e79a7f9ef463ec` です。商人merchantの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人と兵士および5地域の比較を保存し、素材管理は46コレクションです。詳細は [商人歩行r001](./merchant-generated-r001.md) を参照します。次は僧侶・治療役priest_healerの4方向×2歩行フレームです。全素材はcandidateで、移動AI・会話・売買サービス・正式採用は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[商人歩行r001](./merchant-generated-r001.md) — 帽子・深緑の服・左腰の革袋、4方向8枠、4人物と5地域の比較
 
 [兵士歩行r001](./soldier-generated-r001.md) — 兜・胸当ての兵士4方向8枠、3人物と5地域の比較
 
@@ -149,7 +151,7 @@ barrier
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
-hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。次はmerchant
+hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。merchantもcandidate制作済み。次はpriest_healer
 NPC
 chest / sign / door / stairs / service sign
 UI / effect

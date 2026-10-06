@@ -1,0 +1,21 @@
+{
+  "role": "merchant",
+  "archetype": "merchant",
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "merchant-generated-r001",
+  "collection_id": "merchant-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 8,
+  "representatives": 4,
+  "generation_calls_completed": 1,
+  "animations": 4,
+  "autotiles": 0,
+  "limitations": [
+    "表示用歩行候補。操作・移動速度・衝突・地形重ね順は未設定。",
+    "上下左右各2コマ、180ms固定。商人の会話・移動AI・他NPCは後続。"
+  ]
+}

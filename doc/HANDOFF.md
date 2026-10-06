@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-06 (JST) に [PR #61](https://github.com/TomTomYoung/DQ1Editor/pull/61) のmaster反映を確認しました。基準commitは `3b4354e9117b9cdcaa491a3507d43b3bd3012020` です。兵士soldier_guardの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人および5地域の比較を保存し、素材管理は44コレクションです。詳細は [兵士歩行r001](./soldier-generated-r001.md) を参照します。次は商人の4方向×2歩行フレームです。全素材はcandidateで、巡回AI・通行制御・会話・戦闘・正式採用は別工程です。
+2026-10-06 (JST) に [PR #62](https://github.com/TomTomYoung/DQ1Editor/pull/62) のmaster反映を確認しました。基準commitは `838dfc5001961239e54aa43934e79a7f9ef463ec` です。商人merchantの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人と兵士および5地域の比較を保存し、素材管理は46コレクションです。詳細は [商人歩行r001](./merchant-generated-r001.md) を参照します。次は僧侶・治療役priest_healerの4方向×2歩行フレームです。全素材はcandidateで、移動AI・会話・売買サービス・正式採用は別工程です。
 
 詳細進捗:
 
@@ -261,7 +261,8 @@ dungeon-generated-r001: 32px/16px各52枚、9用途、壁・結界各16形状、
 hero-generated-r001: 32px/16px各8枚、4方向、180ms×2コマ、透過、5地域比較
 villager-generated-r001: villager_male、32px/16px各8枚、4ループ、主人公と5地域比較
 soldier-generated-r001: soldier_guard、32px/16px各8枚、4ループ、主人公・村人・5地域比較
-素材管理は合計44コレクション
+merchant-generated-r001: merchant、32px/16px各8枚、4ループ、主人公・村人・兵士・5地域比較
+素材管理は合計46コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
@@ -270,10 +271,10 @@ soldier-generated-r001: soldier_guard、32px/16px各8枚、4ループ、主人�
 次に作るべき素材:
 
 ```text
-商人4方向×2歩行フレーム（8枠、32px原稿・16px派生）
+僧侶・治療役4方向×2歩行フレーム（8枠、32px原稿・16px派生）
 ```
 
-次バッチの制作範囲は [制作計画10.13](./asset-production-plan.md#1013-次バッチ-商人の歩行8フレーム) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作範囲は [制作計画10.14](./asset-production-plan.md#1014-次バッチ-僧侶治療役の歩行8フレーム) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -295,7 +296,7 @@ barrier
 次:
 
 ```text
-生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途と室内の最低13用途もcandidate制作済み。城内の最低12用途もcandidate制作済み。次は商人4方向×2歩行フレーム
+生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途と室内の最低13用途もcandidate制作済み。城内の最低12用途もcandidate制作済み。次は僧侶・治療役4方向×2歩行フレーム
 生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
 town tilesetの追加装飾・正式採用は残課題
 interior tilesetの追加装飾・多方向扉・自動ブラシ・正式採用は残課題
@@ -418,7 +419,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 ```text
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
-→ 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。次は商人4方向×2歩行フレーム。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
+→ 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。次は僧侶・治療役4方向×2歩行フレーム。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
 → ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
