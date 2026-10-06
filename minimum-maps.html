@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5地域の最小構成マップ — DQ1Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101823;color:#e7edf5;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}h1{font-size:1.5rem}a{color:#99d7ff}nav,.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center}select,button{font:inherit;padding:6px;background:#233247;color:inherit;border:1px solid #718098;border-radius:4px}canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:24px 0;border:1px solid #718098}label{display:flex;gap:8px;align-items:center}p{overflow-wrap:anywhere}#status{color:#afc3d9}input[type=range]{width:150px}
+</style>
+<main>
+<nav><a href="assets.html">素材管理</a><a href="editor.html">エディター</a><a href="doc/minimum-region-maps-r001.md">検証記録</a></nav>
+<h1>5地域の最小構成マップ</h1>
+<p>候補素材の表示検証。地形の上に人物・物体を重ねています。通行・衝突・会話・転移先は未設定です。</p>
+<div class="controls">
+<label>マップ <select id="scene" aria-label="マップ"></select></label>
+<label>位相 <input id="time" type="range" min="0" max="540" step="180" value="0"><output id="elapsed">0 ms</output></label>
+<button id="play" type="button" disabled>再生</button>
+</div>
+<p id="status" role="status">読み込み中…</p>
+<canvas id="map" aria-label="表示マップ"></canvas>
+<nav><a id="source" download>配置JSON</a><a id="native" download>エディター用JSON（静止）</a></nav>
+<p>エディター用JSONを「マップJSON読込」に貼り付けると、0 msの合成画像を読み込めます。素材参照と重ね順を保管する正本は配置JSONです。エディターでの書き出しには元の参照・アニメーションは残りません。</p>
+</main>
+<script type="module" src="assets/maps/minimum-regions-r001/viewer.mjs"></script>
+</html>

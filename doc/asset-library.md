@@ -1,5 +1,7 @@
 # 素材管理画面
 
+2026-10-06 (JST) に [PR #65](https://github.com/TomTomYoung/DQ1Editor/pull/65) のmaster反映を確認しました。基準commitは `1a428d4fc8791e19e3a7cee861f3f2848bd94731` です。既存候補を組み合わせ、5地域×32px/16pxの表示マップ10枚を配置JSON・合成画像・エディター用JSONとして保存しました。[最小構成マップr001](./minimum-region-maps-r001.md) と [表示ページ](../minimum-maps.html) を参照します。素材管理は50コレクションのままです。40位相のCanvasとエディター往復2,520セルを検証しました。素材P0全体は、砂漠・沼・橋などの複合配置が未検証のため判定保留です。次は計画10.17の地形・状態補足配置を進めます。全素材はcandidateで、gameplayと正式採用は別工程です。
+
 作成日: 2026-09-09。対象ベース: `1c26fe02cfd4f1bf96704bb8249236bc90ea6681`。
 
 更新日: 2026-10-06 (JST)。PR #64マージ後のmaster `72f2dcbbef103ed37ab7c7a83530e85bf8a88a96` を基準に物体candidateを追加しました。
