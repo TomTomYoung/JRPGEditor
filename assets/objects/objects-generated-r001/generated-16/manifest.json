@@ -1,0 +1,141 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "objects-generated-r001-16",
+  "name": "マップ物体4枠 / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "chest_closed",
+      "note": "chest_closed / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "object",
+        "state"
+      ],
+      "group": "chest",
+      "source": {
+        "kind": "generated",
+        "path": "source/chest_closed.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/objects-generated-r001/source/generated/chest.png",
+        "conversion_repository_path": "assets/objects/objects-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/objects-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "chest_open",
+      "note": "chest_open / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "object",
+        "state"
+      ],
+      "group": "chest",
+      "source": {
+        "kind": "generated",
+        "path": "source/chest_open.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/objects-generated-r001/source/generated/chest.png",
+        "conversion_repository_path": "assets/objects/objects-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/objects-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "warp_marker",
+      "note": "warp_marker / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "object",
+        "static"
+      ],
+      "group": "marker",
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_marker.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/objects-generated-r001/source/generated/warp.png",
+        "conversion_repository_path": "assets/objects/objects-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/objects-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "quest_object_generic",
+      "note": "quest_object_generic / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "object",
+        "static"
+      ],
+      "group": "marker",
+      "source": {
+        "kind": "generated",
+        "path": "source/quest_object_generic.png",
+        "derived": true,
+        "original_repository_path": "assets/objects/objects-generated-r001/source/generated/quest.png",
+        "conversion_repository_path": "assets/objects/objects-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/objects-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "chest",
+      "name": "宝箱の状態"
+    },
+    {
+      "id": "marker",
+      "name": "静止マーカー"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

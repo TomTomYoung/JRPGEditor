@@ -1,0 +1,1194 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "gameplay_applied": false,
+  "roles_per_size": 12,
+  "new_roles": 4,
+  "reused_roles": 8,
+  "entries": [
+    {
+      "role": "chest_closed",
+      "size": 32,
+      "collection": "objects-generated-r001-32",
+      "tile_ids": [
+        0
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-32/source/chest_closed.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "chest_open",
+      "size": 32,
+      "collection": "objects-generated-r001-32",
+      "tile_ids": [
+        1
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-32/source/chest_open.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "warp_marker",
+      "size": 32,
+      "collection": "objects-generated-r001-32",
+      "tile_ids": [
+        2
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-32/source/warp_marker.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "quest_object_generic",
+      "size": 32,
+      "collection": "objects-generated-r001-32",
+      "tile_ids": [
+        3
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-32/source/quest_object_generic.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "chest_closed",
+      "size": 16,
+      "collection": "objects-generated-r001-16",
+      "tile_ids": [
+        0
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-16/source/chest_closed.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "chest_open",
+      "size": 16,
+      "collection": "objects-generated-r001-16",
+      "tile_ids": [
+        1
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-16/source/chest_open.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "warp_marker",
+      "size": 16,
+      "collection": "objects-generated-r001-16",
+      "tile_ids": [
+        2
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-16/source/warp_marker.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "quest_object_generic",
+      "size": 16,
+      "collection": "objects-generated-r001-16",
+      "tile_ids": [
+        3
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/objects/objects-generated-r001/generated-16/source/quest_object_generic.png"
+      ],
+      "background": "transparent_overlay",
+      "reuse": false
+    },
+    {
+      "role": "sign_generic",
+      "size": 32,
+      "variant": "default",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        382
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "shop_sign",
+      "size": 32,
+      "variant": "default",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        383
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/shop_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "inn_sign",
+      "size": 32,
+      "variant": "default",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        384
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/inn_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "healer_sign",
+      "size": 32,
+      "variant": "default",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        385
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/healer_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 32,
+      "variant": "town",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        340
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/house_door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 32,
+      "variant": "town",
+      "collection": "town-generated-r001-32",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        341
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 32,
+      "variant": "interior",
+      "collection": "interior-generated-r001-32",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 32,
+      "variant": "interior",
+      "collection": "interior-generated-r001-32",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 32,
+      "variant": "castle",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 32,
+      "variant": "castle",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 32,
+      "variant": "dungeon",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 32,
+      "variant": "dungeon",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 32,
+      "variant": "castle-floor0",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 32,
+      "variant": "castle-floor1",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor1_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor1_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor1_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 32,
+      "variant": "castle-floor0",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        120,
+        121,
+        122,
+        123
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor0_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor0_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor0_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 32,
+      "variant": "castle-floor1",
+      "collection": "castle-generated-r001-32",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor1_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor1_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor1_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-32/source/stairs_down_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 32,
+      "variant": "dungeon-floor0",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 32,
+      "variant": "dungeon-floor1",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        104,
+        105,
+        106,
+        107
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor1_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor1_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor1_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 32,
+      "variant": "dungeon-floor0",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor0_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor0_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor0_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 32,
+      "variant": "dungeon-floor1",
+      "collection": "dungeon-generated-r001-32",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tile_ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        64,
+        64
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor1_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor1_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor1_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_down_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "sign_generic",
+      "size": 16,
+      "variant": "default",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        382
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "shop_sign",
+      "size": 16,
+      "variant": "default",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        383
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/shop_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "inn_sign",
+      "size": 16,
+      "variant": "default",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        384
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/inn_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "healer_sign",
+      "size": 16,
+      "variant": "default",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        385
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/healer_sign.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 16,
+      "variant": "town",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        340
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/house_door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 16,
+      "variant": "town",
+      "collection": "town-generated-r001-16",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        341
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 16,
+      "variant": "interior",
+      "collection": "interior-generated-r001-16",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 16,
+      "variant": "interior",
+      "collection": "interior-generated-r001-16",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 16,
+      "variant": "castle",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 16,
+      "variant": "castle",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_closed",
+      "size": 16,
+      "variant": "dungeon",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        50
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/door_closed.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "door_open",
+      "size": 16,
+      "variant": "dungeon",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        51
+      ],
+      "layout_cells": [
+        1,
+        1
+      ],
+      "pixel_dimensions": [
+        16,
+        16
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 16,
+      "variant": "castle-floor0",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 16,
+      "variant": "castle-floor1",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor1_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor1_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor1_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 16,
+      "variant": "castle-floor0",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        120,
+        121,
+        122,
+        123
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor0_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor0_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor0_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 16,
+      "variant": "castle-floor1",
+      "collection": "castle-generated-r001-16",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor1_0_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor1_1_0.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor1_0_1.png",
+        "assets/tilesets/castle-generated-r001/generated-16/source/stairs_down_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 16,
+      "variant": "dungeon-floor0",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_up",
+      "size": 16,
+      "variant": "dungeon-floor1",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        104,
+        105,
+        106,
+        107
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor1_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor1_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor1_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 16,
+      "variant": "dungeon-floor0",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor0_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor0_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor0_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor0_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    },
+    {
+      "role": "stairs_down",
+      "size": 16,
+      "variant": "dungeon-floor1",
+      "collection": "dungeon-generated-r001-16",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tile_ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "layout_cells": [
+        2,
+        2
+      ],
+      "pixel_dimensions": [
+        32,
+        32
+      ],
+      "source_paths": [
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor1_0_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor1_1_0.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor1_0_1.png",
+        "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_down_floor1_1_1.png"
+      ],
+      "background": "fully_opaque_including_context",
+      "reuse": true
+    }
+  ]
+}

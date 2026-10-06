@@ -1,0 +1,20 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "objects-generated-r001",
+  "collection_id": "objects-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 4,
+  "representatives": 4,
+  "generation_calls_completed": 3,
+  "animations": 0,
+  "autotiles": 0,
+  "limitations": [
+    "宝箱閉・開は状態差分。時間再生を定義しない。",
+    "報酬・開封済み・接触・転移先・イベント発火・正式採用は未設定。",
+    "再利用8用途はrole-mapping.jsonで参照し、新規4枚のatlasへ複製しない。"
+  ]
+}

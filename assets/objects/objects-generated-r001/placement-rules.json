@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "chest": {
+    "anchor32": [
+      16,
+      30
+    ],
+    "anchor16": [
+      8,
+      15
+    ],
+    "shared_rows32": [
+      21,
+      32
+    ],
+    "shared_rows16": [
+      11,
+      16
+    ],
+    "states": {
+      "closed": 0,
+      "open": 1
+    },
+    "automatic_animation": false
+  },
+  "warp_marker": {
+    "anchor32": [
+      16,
+      26
+    ],
+    "anchor16": [
+      8,
+      13
+    ],
+    "static": true
+  },
+  "quest_object_generic": {
+    "anchor32": [
+      16,
+      30
+    ],
+    "anchor16": [
+      8,
+      15
+    ]
+  },
+  "reuse": "Follow role-mapping background and layout metadata. Region-specific doors and floor-specific 2x2 stairs stay in their source collections.",
+  "gameplay_applied": false
+}
