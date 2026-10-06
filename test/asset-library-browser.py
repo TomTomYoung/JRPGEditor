@@ -146,5 +146,33 @@ class AssetLibraryTests(unittest.TestCase):
         expect(self.page.locator('body')).to_have_attribute('data-collection','overworld');self.page.wait_for_timeout(800);expect(self.page.locator('body')).to_have_attribute('data-collection','overworld')
         expect(self.cards()).to_have_count(36);self.assertFalse(self.errors)
 
+    def test_18_transparent_walk_sample_has_no_previous_frame_ghost(self):
+        for size in (32,16):
+            self.open(f'assets.html?collection=hero-generated-r001-{size}')
+            self.page.evaluate("""async size=>{
+                window.heroExpected=[];
+                for(let f=0;f<2;f++){
+                    const im=new Image();im.src=`assets/characters/hero-generated-r001/evidence/sample-map-${size}-f${f}.png`;await im.decode();
+                    const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);
+                    heroExpected.push(c.getContext('2d').getImageData(0,0,c.width,c.height).data);
+                }
+            }""",size)
+            self.page.locator('#animate').check()
+            result=self.page.evaluate(r"""async()=>{
+                const seen=new Set(),failures=[],until=performance.now()+900;
+                while(performance.now()<until){
+                    const match=document.getElementById('frameInfo').textContent.match(/^(\d+) \/ 2/);
+                    if(match){
+                        const f=Number(match[1])-1,c=document.getElementById('sampleCanvas'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                        seen.add(f);if(!a.every((v,i)=>v===heroExpected[f][i]))failures.push(f);
+                    }
+                    await new Promise(r=>setTimeout(r,25));
+                }
+                return {phases:[...seen].sort(),failures};
+            }""")
+            self.assertEqual(result['phases'],[0,1]);self.assertEqual(result['failures'],[])
+            self.page.locator('#animate').uncheck()
+        self.assertFalse(self.errors)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,237 @@
+{
+  "date": "2026-10-06",
+  "browser": "133.0.6943.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "hero-generated-r001-32",
+      "tiles": 8,
+      "representatives": 4,
+      "animation_filter": 4,
+      "animations": 4,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "hero-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "hero-generated-r001-32-1.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "hero-generated-r001-32-2.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 3,
+          "filename": "hero-generated-r001-32-3.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 4,
+          "filename": "hero-generated-r001-32-4.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 5,
+          "filename": "hero-generated-r001-32-5.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 6,
+          "filename": "hero-generated-r001-32-6.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 7,
+          "filename": "hero-generated-r001-32-7.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_png_http_reads": 8,
+      "unique_provenance_and_source_urls": 11,
+      "manual_frame_pixel_checks": 8,
+      "repeat_pixel_checks": 8,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1
+        ],
+        "samples": 38,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 8,
+      "editor_animations": 4,
+      "editor_playback": [
+        {
+          "animation": "hero-down",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-left",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-right",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-up",
+          "distinct_frames": 2
+        }
+      ]
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "tiles": 8,
+      "representatives": 4,
+      "animation_filter": 4,
+      "animations": 4,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "hero-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "hero-generated-r001-16-1.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "hero-generated-r001-16-2.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 3,
+          "filename": "hero-generated-r001-16-3.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 4,
+          "filename": "hero-generated-r001-16-4.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 5,
+          "filename": "hero-generated-r001-16-5.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 6,
+          "filename": "hero-generated-r001-16-6.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 7,
+          "filename": "hero-generated-r001-16-7.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_png_http_reads": 8,
+      "unique_provenance_and_source_urls": 11,
+      "manual_frame_pixel_checks": 8,
+      "repeat_pixel_checks": 8,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1
+        ],
+        "samples": 37,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 8,
+      "editor_animations": 4,
+      "editor_playback": [
+        {
+          "animation": "hero-down",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-left",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-right",
+          "distinct_frames": 2
+        },
+        {
+          "animation": "hero-up",
+          "distinct_frames": 2
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0,
+    "overflow_elements": [
+      {
+        "id": "sampleCanvas",
+        "right": 401
+      }
+    ]
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "All8 transparent sprites per size; all4 directions and both phases; timed sample pixels; editor playback; no gameplay apply."
+}

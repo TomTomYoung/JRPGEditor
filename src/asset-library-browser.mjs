@@ -118,6 +118,7 @@ function drawAll(){
   if(!bundle)return;
   for(const x of [...galleryDrawables,...maskDrawables])drawTile(x.canvas,x.item);
   if(bundle.sample){const c=$('sampleCanvas'),ctx=c.getContext('2d'),tw=bundle.manifest.tile_size.width,th=bundle.manifest.tile_size.height;ctx.imageSmoothingEnabled=false;
+    ctx.clearRect(0,0,c.width,c.height);
     for(const cell of bundle.sample.cells){const item=bundle.items.find(t=>t.id===cell.tile_id);ctx.drawImage(tiles.get(String(currentId(item))),cell.x*tw,cell.y*th,tw,th);}}
   drawDetails();
 }

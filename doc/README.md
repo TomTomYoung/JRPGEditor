@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #58](https://github.com/TomTomYoung/DQ1Editor/pull/58) のmaster反映を確認しました。基準commitは `50d53d9cb954f58f46fc4893bf89a4be39d470d5` です。ダンジョンの最低9用途を、新規生成原画2枚と既存原画5枚の再利用から32px原稿・16px派生の各52枚へ展開しました。壁と結界は独立した各16形状の自動接続、床2種、開閉扉、床別の上下階段を含み、素材管理は38コレクションです。詳細は [ダンジョンの最低部材r001](./dungeon-generated-r001.md) を参照します。次は主人公4方向×2歩行フレームです。全素材はcandidateで、通行・接触・階段遷移、正式採用と既存マップ切替は別工程です。
+2026-10-06 (JST) に [PR #59](https://github.com/TomTomYoung/DQ1Editor/pull/59) のmaster反映を確認しました。基準commitは `61b7e07b1b4dd6dbd23185f44bcdd97bb8f7a966` です。主人公4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過PNG、各方向180ms×2コマの4ループ、5地域の実寸比較を保存し、素材管理は40コレクションです。詳細は [主人公歩行r001](./hero-generated-r001.md) を参照します。透過アニメーションで配置見本に残像が出る問題も修正しました。次は村人4方向×2歩行フレームです。全素材はcandidateで、人物操作・衝突・正式採用と既存マップ切替は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[主人公歩行r001](./hero-generated-r001.md) — 4方向8フレーム、透過、4ループ、5地域の実寸比較
 
 [ダンジョンの最低部材r001](./dungeon-generated-r001.md) — 9用途、壁・結界16状態、床別階段、原画・変換・検証記録
 
@@ -143,7 +145,7 @@ barrier
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
-hero 4方向×2歩行frame
+hero 4方向×2歩行frame はcandidate制作済み。次はvillager
 NPC
 chest / sign / door / stairs / service sign
 UI / effect
