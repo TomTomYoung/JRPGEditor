@@ -1,0 +1,82 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "desert-variation-generated-r001-16",
+  "name": "砂漠差分2ID / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 32,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "desert_connected",
+      "note": "既存砂漠 / byte reuse",
+      "group": "desert",
+      "tags": [
+        "candidate",
+        "desert",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/desert_connected.png",
+        "original_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/desert_connected.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "desert_dunes",
+      "note": "弧状砂丘 / candidate",
+      "group": "desert",
+      "tags": [
+        "candidate",
+        "desert",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/desert_dunes.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/desert-variation-generated-r001/source/desert_dunes.png",
+        "conversion_repository_path": "assets/tilesets/desert-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/desert-variation-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "desert",
+      "name": "砂漠"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "desert_connected",
+      "colors": 2,
+      "rgba_sha256": "d38da41d77283abf9a712e9f87caf4583ba7d93a76b8a401e2696c4d7a4ba30d",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "desert_dunes",
+      "colors": 2,
+      "rgba_sha256": "da69a3e915f6be10b9fde8ca9949eaadbfa47852192d47e006a9d02cd6aa8a02",
+      "changed_from_a": 276,
+      "byte_reused": false
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "desert_connected",
+      "colors": 2,
+      "rgba_sha256": "4328d63d1f72d8188fdf19910f3bc43d40a03678b0151b86985bab67d1fbc74b",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "desert_dunes",
+      "colors": 2,
+      "rgba_sha256": "e0b6cda29efff656629642ac3bd1f8f642016739ba6f2e43bfb66d5c41bac952",
+      "changed_from_a": 53,
+      "byte_reused": false
+    }
+  ],
+  "all_pair_edge_pixels": 384,
+  "sample_adjacency_pixels": 39456,
+  "all_pair_edge_mismatches": 0,
+  "sample_edge_mismatches": 0,
+  "border_adjustments": [
+    {
+      "size": 32,
+      "name": "desert_dunes",
+      "changes": []
+    },
+    {
+      "size": 16,
+      "name": "desert_dunes",
+      "changes": []
+    }
+  ],
+  "generation_calls": 1
+}

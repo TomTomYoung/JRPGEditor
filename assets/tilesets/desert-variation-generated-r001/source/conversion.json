@@ -1,0 +1,38 @@
+{
+  "base_commit": "66155ad3594ebc13a9837fe34dfe2c3c29cd6738",
+  "palette": [
+    "#c6a16a",
+    "#e0c48b"
+  ],
+  "border_pixels": {
+    "32": 2,
+    "16": 1
+  },
+  "sources": {
+    "desert_dunes": {
+      "path": "source/desert_dunes.png",
+      "sha256": "6d72aa21049c9ebaea3e8fe4258c897ec8cbc63cebc965a1479cdffd0b30c014",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/desert_connected.png": "71f5a7f546e5deac4b04b4cd7fa26fb37a476971265ace83ba205f7d33dea143",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/desert_connected.png": "0e4c314f114614f993de757fb8540689a090db3cfc2ff59e7b8d2219382cb67e"
+  },
+  "pipeline": {
+    "resampling": "Pillow BOX",
+    "reduction": "RGB Euclidean nearest palette; first palette color wins ties",
+    "derivation": "finished 32px -> BOX 16px -> same palette",
+    "alpha": 255,
+    "border_source": "existing desert_connected at each size"
+  }
+}
