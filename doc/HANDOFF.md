@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #74](https://github.com/TomTomYoung/DQ1Editor/pull/74) のmaster反映を確認しました。基準commitは `da8d1b82218de3091d5cabfe1b5deff57612e2e9` です。
+2026-10-07 (JST) に [PR #75](https://github.com/TomTomYoung/DQ1Editor/pull/75) のmaster反映を確認しました。基準commitは `7d6586cae74ea2e3d1f899f506b5c937bc1457ae` です。
 
 PR #74マージ後のmaster `da8d1b82218de3091d5cabfe1b5deff57612e2e9` を基準に、[山差分r001](./mountain-variation-generated-r001.md) を制作・表示検証しました。既存山をバイト保持し、双峰と幅広い稜線の2種を追加。32px原稿・16px派生は各3種類の独立candidateです。素材管理66コレクション、次は石・木・ダンジョンの床差分の棚卸しです。通行・遭遇率・ゲーム適用・正式採用は別工程です。 草原・森林・砂漠・山の最低種類数がcandidateで揃いました。篝火・ワープ光と素材P0の表示判定を保持します。
 
