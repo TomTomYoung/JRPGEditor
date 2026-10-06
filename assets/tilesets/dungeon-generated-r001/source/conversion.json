@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "batch": "dungeon-generated-r001",
+  "base_commit": "50d53d9cb954f58f46fc4893bf89a4be39d470d5",
+  "method": "image generation -> archived RGB/RGBA -> recorded crops/tone/BOX32 -> dungeon16 palette -> modular ports and composition -> BOX16 / same palette",
+  "sources": {
+    "dungeon-floor": {
+      "path": "source/generated/dungeon-floor.png",
+      "sha256": "8d0c5bd70fd556db6b5f431384cfd6103fc0be097bd287ddc2c4f62ea0ae4b61",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "reused": false,
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/dungeon-floor.en.txt",
+      "japanese_prompt": "source/prompts/dungeon-floor.ja.txt"
+    },
+    "dungeon-wall": {
+      "path": "source/generated/dungeon-wall.png",
+      "sha256": "dc8cbbc686f1b0768649f44f04476157b516493edd21f7ee02accf821fa1bd68",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "reused": false,
+      "transparent_requested": false,
+      "english_prompt": "source/prompts/dungeon-wall.en.txt",
+      "japanese_prompt": "source/prompts/dungeon-wall.ja.txt"
+    },
+    "door-closed": {
+      "path": "../interior-generated-r001/source/generated/door-closed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "214e94601b7e073d8a16c0349e58d3890fca97e07452b74a2c45d0df01a0f138",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/door-closed.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/door-closed.ja.txt",
+      "reference": null,
+      "reused": true
+    },
+    "door-open": {
+      "path": "../interior-generated-r001/source/generated/door-open.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3fc1c64ba4daa72163ea3918ac6726b4e1d4d9062948ef0a80b9cd3e1d0351fe",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/door-open.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/door-open.ja.txt",
+      "reference": "source/generated/door-closed.png",
+      "reused": true
+    },
+    "stairs-up": {
+      "path": "../castle-generated-r001/source/generated/stairs-up.png",
+      "sha256": "0e44b649a252a80cec732762bacd46260e3cd234d9fb3b06203660c6fdc98e04",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        167,
+        147,
+        1088,
+        1105
+      ],
+      "reused": true,
+      "transparent_requested": true,
+      "english_prompt": "../castle-generated-r001/source/prompts/stairs-up.en.txt",
+      "japanese_prompt": "../castle-generated-r001/source/prompts/stairs-up.ja.txt"
+    },
+    "stairs-down": {
+      "path": "../castle-generated-r001/source/generated/stairs-down.png",
+      "sha256": "851802319f83b024ca40da34eb0e3ddc23a2aca99f357984aa4595cefcd05276",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        146,
+        198,
+        1108,
+        1041
+      ],
+      "reused": true,
+      "transparent_requested": true,
+      "english_prompt": "../castle-generated-r001/source/prompts/stairs-down.en.txt",
+      "japanese_prompt": "../castle-generated-r001/source/prompts/stairs-down.ja.txt"
+    },
+    "barrier": {
+      "path": "../overworld-generated-r001/source/generated/barrier.png",
+      "sha256": "fe8d4a643ac3a24965d4648a06691a8849f0a9fa7a8cf7d1df6068b43210d0bd",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "reused": true,
+      "transparent_requested": false,
+      "english_prompt": "../overworld-generated-r001/source/prompts/barrier.en.txt",
+      "japanese_prompt": "../overworld-generated-r001/source/prompts/barrier.ja.txt"
+    }
+  },
+  "generation_calls_completed": 2,
+  "wall_recovery": "Generated output survived the interrupted tool response; local PNG inspected before use.",
+  "reused_sources": 5,
+  "alpha_threshold": 200,
+  "object_margin": 4,
+  "door_aperture_32": [
+    8,
+    4,
+    24,
+    28
+  ],
+  "object_cells": {
+    "stairs-up": [
+      2,
+      2
+    ],
+    "stairs-down": [
+      2,
+      2
+    ]
+  },
+  "floor_crops": [
+    [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    [
+      0,
+      627,
+      627,
+      1254
+    ]
+  ],
+  "floor_centers": [
+    165,
+    158
+  ],
+  "wall_crop": [
+    0,
+    0,
+    1254,
+    1254
+  ],
+  "wall_center": 154,
+  "tone_contrast": 1.5,
+  "object_contrast": 1.5,
+  "object_center": 138,
+  "stairs_down_center": 164,
+  "floor_seam_palette_index": 1,
+  "wall_port_palette_index": 4,
+  "wall_margin_32": 2,
+  "barrier_mask_count": 16,
+  "barrier_port_half_width_32": 4,
+  "barrier_port_bands_32": {
+    "cyan": 4,
+    "cream": 2
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "placement": "independent wall/barrier bitmask-4 networks and manual floor-specific stairs",
+  "floors": [
+    0,
+    1
+  ],
+  "walls": {
+    "mask_bits": {
+      "N": 1,
+      "E": 2,
+      "S": 4,
+      "W": 8
+    },
+    "tile_ids": {
+      "0": 10,
+      "1": 11,
+      "2": 12,
+      "3": 13,
+      "4": 14,
+      "5": 15,
+      "6": 16,
+      "7": 17,
+      "8": 18,
+      "9": 19,
+      "10": 20,
+      "11": 21,
+      "12": 22,
+      "13": 23,
+      "14": 24,
+      "15": 25
+    },
+    "gutter_32px": 2,
+    "mode": "cutaway masonry with exposed southern face"
+  },
+  "barriers": {
+    "mask_bits": {
+      "N": 1,
+      "E": 2,
+      "S": 4,
+      "W": 8
+    },
+    "tile_ids": {
+      "0": 60,
+      "1": 61,
+      "2": 62,
+      "3": 63,
+      "4": 64,
+      "5": 65,
+      "6": 66,
+      "7": 67,
+      "8": 68,
+      "9": 69,
+      "10": 70,
+      "11": 71,
+      "12": 72,
+      "13": 73,
+      "14": 74,
+      "15": 75
+    },
+    "static": true,
+    "independent_from_walls": true
+  },
+  "doors": {
+    "closed": 50,
+    "open": 51,
+    "replaces_wall_mask": 10,
+    "virtual_wall_member_for_neighbours": true,
+    "direction": "east-west wall only; front faces south",
+    "paint_after_autotiling": true
+  },
+  "assemblies": {
+    "stairs_up_floor0": {
+      "role": "stairs_up",
+      "floor": 0,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          100,
+          101
+        ],
+        [
+          102,
+          103
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_up_floor1": {
+      "role": "stairs_up",
+      "floor": 1,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          104,
+          105
+        ],
+        [
+          106,
+          107
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_down_floor0": {
+      "role": "stairs_down",
+      "floor": 0,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          108,
+          109
+        ],
+        [
+          110,
+          111
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_down_floor1": {
+      "role": "stairs_down",
+      "floor": 1,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          112,
+          113
+        ],
+        [
+          114,
+          115
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    }
+  },
+  "gameplay": "not configured",
+  "limitations": [
+    "Wall corners retain a 2px floor joint, including fully connected blocks.",
+    "Door is a manual state outside the wall autotile group; temporarily restore tile20 before repainting adjacent walls.",
+    "Stairs are 2x2 opaque floor-specific assemblies.",
+    "Barrier is a static energy-floor field; passability, damage, switching and animation are not configured."
+  ]
+}

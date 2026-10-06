@@ -1,0 +1,24 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "dungeon-generated-r001",
+  "collection_id": "dungeon-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 52,
+  "minimum_role_keys": 9,
+  "generation_calls_completed": 2,
+  "reused_sources": 5,
+  "method": "image generation -> archived RGB/RGBA -> recorded crops/tone/BOX32 -> dungeon16 palette -> modular ports and composition -> BOX16 / same palette",
+  "animations": 0,
+  "autotiles": 2,
+  "manual_aipaint_used": false,
+  "limitations": [
+    "東西方向の壁用扉。開閉は手動状態。",
+    "上下階段は2×2マス、床2種ごとに組み立て。結界は静止画像。",
+    "壁16形状の角には床色の細い目地。",
+    "通行・接触・遷移は未設定。"
+  ]
+}

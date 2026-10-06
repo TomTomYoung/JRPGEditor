@@ -1,0 +1,836 @@
+{
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "dungeon_floor",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+      "recipe": "crop [0, 0, 1254, 1254]; grayscale center 165; canonical 2px floor seams",
+      "sha256": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe"
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+      "recipe": "crop [0, 627, 627, 1254]; grayscale center 158; canonical 2px floor seams",
+      "sha256": "58b37b301c272dae9298b8512725cc464e907905d9132d4bf0071b815c31dc4b"
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_mask_00",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "be628f0ae57d9ef0d035117b3faa2deee7ea47aef91d6d83c0abe786ec13f446"
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_mask_01",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "4163a1fc2e3c2d79c87c088741fb5c4ba72b7c5193ed55e1f4dde70455eb0c39"
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_mask_02",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "074a6a31f10541daee1cbfb3f93eff2cbd043b55ad8f5bb58ad206ccdd1f0785"
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_mask_03",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "f2cd51ec7e60d65aa3dc0f8c6b4560aa0e966fba67a01fede8bc0384353446dd"
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_mask_04",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "964546df6fc5cdcb87fabaf5eb83f81357e617ac597fe4559dfe9ea5225c7d4b"
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_mask_05",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "56cb5bb6288e4dca04abe9a06a82f9ee42f10b8ea02c2be1f796a375d97d748b"
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_mask_06",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "cdc0b45984a83169da755af2ae87b2cd05981825c57050ecae4aa9e12eab2ca8"
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_mask_07",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "31648bcf9fabe4685c601c586f4909b37493ebbb8173ea85d7ea91e74fdf92a2"
+    },
+    {
+      "size": 32,
+      "id": 18,
+      "name": "wall_mask_08",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "a3b9bd770d07b95850dd19ff9f623e636d964f8e429e85629ad9d8ff91e6e03b"
+    },
+    {
+      "size": 32,
+      "id": 19,
+      "name": "wall_mask_09",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "ec0dc1deed2e35b50c1c929b42eec4a02ceecef0b4f18b96636924d009bf9893"
+    },
+    {
+      "size": 32,
+      "id": 20,
+      "name": "wall_mask_10",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6"
+    },
+    {
+      "size": 32,
+      "id": 21,
+      "name": "wall_mask_11",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "5fb82ae1be7488a56b1b21d80e0eeff59dd917b80eeb51f7dfe7125a0a8ed611"
+    },
+    {
+      "size": 32,
+      "id": 22,
+      "name": "wall_mask_12",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "4dd42baeb39e4a3360ef6402f27b90f8080219bd0c6413a398892e4a3b173284"
+    },
+    {
+      "size": 32,
+      "id": 23,
+      "name": "wall_mask_13",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e1c6be7c736bc60b40921214bacacbd5e50ccf7c9bf7b10c0700b79cf12ffdec"
+    },
+    {
+      "size": 32,
+      "id": 24,
+      "name": "wall_mask_14",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "f882aaa598870ea1dbd74307f5a6e9f1617a4305819d32586599b2a1cdb01060"
+    },
+    {
+      "size": 32,
+      "id": 25,
+      "name": "wall_mask_15",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e2fde50b8d0f256930e63559a77abb9ab3a102b240a3b82b3677b325c5786500"
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "2a8efb34626c01700386e35a9872aad486029dd2b4c144f58c83e32539927328"
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "ffffc779e58add359790d2d3af349813484b251c28a5b44711a24ace93e00af7"
+    },
+    {
+      "size": 32,
+      "id": 60,
+      "name": "barrier_mask_00",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 0; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "8ebcd9223744f3eaa73e3dd42a92a3e28b3165f8da028cab1a3d2f5f99598959"
+    },
+    {
+      "size": 32,
+      "id": 61,
+      "name": "barrier_mask_01",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 1; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "aa3654e8b56b8a92ba4cd00650a3823f18dc954d75bd63bb505dcdaf877584de"
+    },
+    {
+      "size": 32,
+      "id": 62,
+      "name": "barrier_mask_02",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 2; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "1ebe726edae61e55ea99cb1657ad00e72a0f8459cf748dc08b4c00ba0b6623bf"
+    },
+    {
+      "size": 32,
+      "id": 63,
+      "name": "barrier_mask_03",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 3; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "b7eeca51cfea9edd576fc7ec7aedd5e1e68181968e60b5d3aba4108ec41ec06a"
+    },
+    {
+      "size": 32,
+      "id": 64,
+      "name": "barrier_mask_04",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 4; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "1b3cc1e1ae0596d5a82af845fd243f9de73da9b09412108802336ed7e004b0e1"
+    },
+    {
+      "size": 32,
+      "id": 65,
+      "name": "barrier_mask_05",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 5; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "c4b71765fe5897160e179119d938b31fd7676e1ee5746adb2a51ff0ef779cbe0"
+    },
+    {
+      "size": 32,
+      "id": 66,
+      "name": "barrier_mask_06",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 6; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "0cde843e956dbdc6e44c8c6b27632a77b44193c767f883e22f8df193b76fbcd5"
+    },
+    {
+      "size": 32,
+      "id": 67,
+      "name": "barrier_mask_07",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 7; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "344b855c0fb52d3f75af2a1650be01ec4644b6a6c71eaf84ded7b1325ee83ec0"
+    },
+    {
+      "size": 32,
+      "id": 68,
+      "name": "barrier_mask_08",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 8; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "ae229b13744020d258b6c5e75d0a222d9e418377c11bf38d52cbccbcaf8f7c9a"
+    },
+    {
+      "size": 32,
+      "id": 69,
+      "name": "barrier_mask_09",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 9; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "68e9e37b2357f89f46b80dcf12dfe7ae147bc0628c010556cd39dbc770f505be"
+    },
+    {
+      "size": 32,
+      "id": 70,
+      "name": "barrier_mask_10",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 10; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "ef0725aa3c9d0eeb4f204c1ea1d923191c1675ef7796d673b3577b93373d416f"
+    },
+    {
+      "size": 32,
+      "id": 71,
+      "name": "barrier_mask_11",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 11; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "d27702274140c06e0508a6ae97a53fd544ce58c141b2c056d41d1e861d24a4ca"
+    },
+    {
+      "size": 32,
+      "id": 72,
+      "name": "barrier_mask_12",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 12; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "87922bee903ebe9cca60cacaf1576a7fe6cbcf31f97a6523c9d2adaa34fdf8a3"
+    },
+    {
+      "size": 32,
+      "id": 73,
+      "name": "barrier_mask_13",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 13; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "a67d539bfe3ce59e5fa44f8d695c90365d7351dce0812a5aa880ee119f64e143"
+    },
+    {
+      "size": 32,
+      "id": 74,
+      "name": "barrier_mask_14",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 14; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "363345b1bac9e65625135454e4e85ec8b88eb608e7c123924379a091829868b9"
+    },
+    {
+      "size": 32,
+      "id": 75,
+      "name": "barrier_mask_15",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 15; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "39b576199d3535414db694f645e602d89006340706fa12651e093597093695ef"
+    },
+    {
+      "size": 32,
+      "id": 100,
+      "name": "stairs_up_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "a4951476f1dfcdfd7f4ebcdd80c8ac3443e72d2332894d1d80b2408ebdd732a9"
+    },
+    {
+      "size": 32,
+      "id": 101,
+      "name": "stairs_up_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "1cf1537fc3d4993a675186d403857e48fc544822ee51e693a8aef293b4dc4f0d"
+    },
+    {
+      "size": 32,
+      "id": 102,
+      "name": "stairs_up_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "8a6b6f61cf13976adc2a44b9ad9de15096a37bd82d21debe4ab83299d0a1da44"
+    },
+    {
+      "size": 32,
+      "id": 103,
+      "name": "stairs_up_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "2d211fd22392b815dd84798bfb9d41fff454bb68c1118c2ccc90a08df2bab711"
+    },
+    {
+      "size": 32,
+      "id": 104,
+      "name": "stairs_up_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "a20fb612343b7dce865547c6bdf6b53d8fb4de5dc474a7b6737becdc7f2a36ab"
+    },
+    {
+      "size": 32,
+      "id": 105,
+      "name": "stairs_up_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "2206e113673fc0c513fbb36631303a75664f0ef2ac7083c4649227bdee57313f"
+    },
+    {
+      "size": 32,
+      "id": 106,
+      "name": "stairs_up_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "58289a1c25e7dd36c94df7002a5bec40a8ebe870a5ac9a21e42be30c831128f5"
+    },
+    {
+      "size": 32,
+      "id": 107,
+      "name": "stairs_up_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "f0797ed0c23c769236ce2c69c42c10f01d7d6a1ac2dda7942b6a503416fd6bbe"
+    },
+    {
+      "size": 32,
+      "id": 108,
+      "name": "stairs_down_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "070cb41a5b4ca8576bd43329d621bdf607e8d05f2050a5f9b82aee2ce2fb23b5"
+    },
+    {
+      "size": 32,
+      "id": 109,
+      "name": "stairs_down_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "691c256f7112450f30790c74e4a6d76a602f109a6a3fbda52b512386bde7de2a"
+    },
+    {
+      "size": 32,
+      "id": 110,
+      "name": "stairs_down_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "3db63fe2c8165fb18436cee19f53a64eb0d20d65844be4992b690e4c3075f6b2"
+    },
+    {
+      "size": 32,
+      "id": 111,
+      "name": "stairs_down_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "df3779109159a8dbf68e4d8a4ed284c9c071e9835ac0eeb385204c45b8f39b89"
+    },
+    {
+      "size": 32,
+      "id": 112,
+      "name": "stairs_down_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "77a361b622c566b9f11ef0743f301604ca821394aae7766ba57baae6544933be"
+    },
+    {
+      "size": 32,
+      "id": 113,
+      "name": "stairs_down_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "947df82675d9d0b282199cf78f310cc171d22438071197fbddadfc7ae0766cc9"
+    },
+    {
+      "size": 32,
+      "id": 114,
+      "name": "stairs_down_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "563c8f4147cce9d10df5804c464c7fba3aca9df15f83aaff152299a7c82c2176"
+    },
+    {
+      "size": 32,
+      "id": 115,
+      "name": "stairs_down_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "c3d1cb8ccb5ef8dae1c16611823cfafdc53a0e23d396c9fc97ff59952878f538"
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "dungeon_floor",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+      "recipe": "crop [0, 0, 1254, 1254]; grayscale center 165; canonical 2px floor seams",
+      "sha256": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9"
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+      "recipe": "crop [0, 627, 627, 1254]; grayscale center 158; canonical 2px floor seams",
+      "sha256": "01697aae3ab398b0e68f9b98f5e4f960ee702abbec16c86d836f72ad4927987f"
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_mask_00",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "b46642ff183c20a6afeec71b1d78189eed9f39f7575fba1167b8089ac48ceb8b"
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_mask_01",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "ec20e34d71b9d06f1e2a51139e65915bc5c3c2fd4dd7acc2a0dc4f4e6abf5a3c"
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_mask_02",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "bb167162ce608669672e0b9b7b1816d4b2e203866de2dc81aef94f1797190cbe"
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_mask_03",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "9236398dd5312eef2a6755dbdfb6941182cfb166dd6e2c86ab721a690c33dcaa"
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_mask_04",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "d28d87b5fc237ff97fd6712d5f3f05d0f541ef43348c3215108e3326df43d987"
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_mask_05",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "be355d558369b69370608335e1212206b4f11d315c7fe8f43583f463235b405b"
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_mask_06",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "57ce9b99b10436379734b2a3670007bedc6c593093e76186a63e8c74c0e4737c"
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_mask_07",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "2d009ee684d984d6198aa662a0ceb5b826c0498821f9f33aac6735537ba69f17"
+    },
+    {
+      "size": 16,
+      "id": 18,
+      "name": "wall_mask_08",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "e2650be0b3a22fef6e5e5e9b18e98b8eef5bf895d4887a38a9da1dcffb877898"
+    },
+    {
+      "size": 16,
+      "id": 19,
+      "name": "wall_mask_09",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "d7a49e5bc443fbfaaa4e1a392739f379bded91fa754fc5ccb363095bf1b52407"
+    },
+    {
+      "size": 16,
+      "id": 20,
+      "name": "wall_mask_10",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f"
+    },
+    {
+      "size": 16,
+      "id": 21,
+      "name": "wall_mask_11",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "48d67c01ddcfd509645c605d3273a81521e06476a01743c7afbb158d29097bd1"
+    },
+    {
+      "size": 16,
+      "id": 22,
+      "name": "wall_mask_12",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "c5cb67bb4a00e4e732d692b44ac7e737ea370f990ebbb50186830dbf1bada799"
+    },
+    {
+      "size": 16,
+      "id": 23,
+      "name": "wall_mask_13",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "b16ae5590005cb0f53c22bdc099a9091d03a539058f133d60677fdd2c0e9e25a"
+    },
+    {
+      "size": 16,
+      "id": 24,
+      "name": "wall_mask_14",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "3741798d1ef92998186badda23f94be42fc3f6695ec06d0eafdc6ef3fe4c455c"
+    },
+    {
+      "size": 16,
+      "id": 25,
+      "name": "wall_mask_15",
+      "source": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+      "sha256": "942c0affe002e1b83135a1b496ecdd0db6d910af5a2ff71e009c56ed5b718a5a"
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "d77e2ce22fd455edb9fc8224635e407100a80635a095297df6990f2ddf361b30"
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+      "sha256": "b8899c8873a42475ec67a928255c3b813900c0b841a1763aff3ff79a2ba6a3de"
+    },
+    {
+      "size": 16,
+      "id": 60,
+      "name": "barrier_mask_00",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 0; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "f4693b412a7d57cd88e47b0327c9b0795b25ddbcc8a730f703b6741883c98421"
+    },
+    {
+      "size": 16,
+      "id": 61,
+      "name": "barrier_mask_01",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 1; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "6b73ce80656df24641513c3241d0fff7d096fc425317b94db06b903f1f6bcb28"
+    },
+    {
+      "size": 16,
+      "id": 62,
+      "name": "barrier_mask_02",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 2; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "10404950695b7260d2280f1571d260c0bfa61a0550fc0ab64ad2b679c29c4e04"
+    },
+    {
+      "size": 16,
+      "id": 63,
+      "name": "barrier_mask_03",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 3; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "493f13cc8ca12e0f36c8942662a6edf621357879a53a5d76d2827ce81b93d06c"
+    },
+    {
+      "size": 16,
+      "id": 64,
+      "name": "barrier_mask_04",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 4; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "3d2a8ce074533f5587abf0b26fba2f02e575aa7ba4e634f1c87e06dc7700d802"
+    },
+    {
+      "size": 16,
+      "id": 65,
+      "name": "barrier_mask_05",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 5; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "c8c0a1ac310d386ce969b727ca12e9c4fee8d67759f08ec29ffb8950bc925315"
+    },
+    {
+      "size": 16,
+      "id": 66,
+      "name": "barrier_mask_06",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 6; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "33ce4b5dd696f88bed1555f9133847adf73f6c247570c6b2b90aac90e4f7eb26"
+    },
+    {
+      "size": 16,
+      "id": 67,
+      "name": "barrier_mask_07",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 7; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "fffb7883e5fc4ba6197cd2e4c2db43ce74b5a604fea413118859b21691bae251"
+    },
+    {
+      "size": 16,
+      "id": 68,
+      "name": "barrier_mask_08",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 8; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "3827534857746f5152d6d6c357ea8c6d3167f20867a69fcea151a9bee7f838de"
+    },
+    {
+      "size": 16,
+      "id": 69,
+      "name": "barrier_mask_09",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 9; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "e11d15e72a13824d187135b4f76d5519ccf7f738681bf245854353bb3b284a66"
+    },
+    {
+      "size": 16,
+      "id": 70,
+      "name": "barrier_mask_10",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 10; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "ac5ac76b62ff697fb5c15f6996e99ef74e30d1ea13b8af3cb4f1f5195a3905c9"
+    },
+    {
+      "size": 16,
+      "id": 71,
+      "name": "barrier_mask_11",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 11; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "865a0286565162909c7fe056814ef1ec7dc7619b960b3517700633d681aea8e4"
+    },
+    {
+      "size": 16,
+      "id": 72,
+      "name": "barrier_mask_12",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 12; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "eeba270c0c458ad1e485670dcf001ce42f21d4ba6ce9c0097778976801fa6b71"
+    },
+    {
+      "size": 16,
+      "id": 73,
+      "name": "barrier_mask_13",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 13; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "30f697b0956c64979fa7efb493410236b6b41b5bcd16f55d5bfe7dbe52351a24"
+    },
+    {
+      "size": 16,
+      "id": 74,
+      "name": "barrier_mask_14",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 14; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "5f3e6df27de65621521e0877197aeca6860b994e1c07c8525192d53824defd78"
+    },
+    {
+      "size": 16,
+      "id": 75,
+      "name": "barrier_mask_15",
+      "source": "assets/tilesets/overworld-generated-r001/source/generated/barrier.png",
+      "recipe": "bitmask-4 15; cyan/cream energy ports; closed sides share floor seams",
+      "sha256": "2b076aae00609c30aa92cb1991c6b2e2806a9a8e21d2b71fca084dd9d67061b2"
+    },
+    {
+      "size": 16,
+      "id": 100,
+      "name": "stairs_up_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "ed06bff0632585f3875576edda352f7047bf0db7fdba600055599366a7faecda"
+    },
+    {
+      "size": 16,
+      "id": 101,
+      "name": "stairs_up_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "4bfe9e56f515274db9292314bdc8c5106fe532785b93972c4938547ddc579c68"
+    },
+    {
+      "size": 16,
+      "id": 102,
+      "name": "stairs_up_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "05cafce925f7eb108e0efaec2def36e29d76fac259cd9b879e495123c0bda33c"
+    },
+    {
+      "size": 16,
+      "id": 103,
+      "name": "stairs_up_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "74bb84e4716675678cb0ea4059a54db8d2b6c867d6e1ecb7337b442198ccf6ec"
+    },
+    {
+      "size": 16,
+      "id": 104,
+      "name": "stairs_up_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "93ab50a08961338775dee386e88bdc4dc67a03740ce3c382cf096e910e9e6a38"
+    },
+    {
+      "size": 16,
+      "id": 105,
+      "name": "stairs_up_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "f93cd95452e4668884ea0baa26481b20bad4b2bc2b2b9d9875595c8a63c83143"
+    },
+    {
+      "size": 16,
+      "id": 106,
+      "name": "stairs_up_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "82012105b4ad8a249f06fd8818659eb257af1bcf6e7d672271ddee65af42ad9e"
+    },
+    {
+      "size": 16,
+      "id": 107,
+      "name": "stairs_up_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "1c43a34e6e31c2bf9dcd16e628a0a3663215b2a128e736ae5d63eb4b41811475"
+    },
+    {
+      "size": 16,
+      "id": 108,
+      "name": "stairs_down_floor0_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+      "sha256": "43cd8389cbdd7200a26c1a300a9b24776a934500d06769a9994ddb31e1a24fd1"
+    },
+    {
+      "size": 16,
+      "id": 109,
+      "name": "stairs_down_floor0_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+      "sha256": "b1da6423bd8fa8760341c66e1d90d415ab42559863904d9d304289d2e2d19052"
+    },
+    {
+      "size": 16,
+      "id": 110,
+      "name": "stairs_down_floor0_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+      "sha256": "d47dc39f4b6b67d935f3081aff639b39616631df68c7cb2dae25a92713ee557e"
+    },
+    {
+      "size": 16,
+      "id": 111,
+      "name": "stairs_down_floor0_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+      "sha256": "554861124936a74efdf5ae06c85be73cf12059477ef7124220f79aafe48e83db"
+    },
+    {
+      "size": 16,
+      "id": 112,
+      "name": "stairs_down_floor1_0_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+      "sha256": "a73bc8ef7fe8c9c1513e9ddb4a99e8cfec1951267d7f9092d13037db69ff2d39"
+    },
+    {
+      "size": 16,
+      "id": 113,
+      "name": "stairs_down_floor1_1_0",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+      "sha256": "1134fab6b65e53f3b8cac0bcd60fedebbc07a6ba06cd3bfc1511403d48ee2094"
+    },
+    {
+      "size": 16,
+      "id": 114,
+      "name": "stairs_down_floor1_0_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+      "sha256": "818711423df83207199261e70eb85d34477ccf5170fad94c13a28582e578c221"
+    },
+    {
+      "size": 16,
+      "id": 115,
+      "name": "stairs_down_floor1_1_1",
+      "source": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+      "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+      "sha256": "280f113b8d8245c7c9f0902ed6d0c2427c3a26f0c9fae8fad782c37b93bd433a"
+    }
+  ]
+}
