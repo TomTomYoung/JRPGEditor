@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #73](https://github.com/TomTomYoung/DQ1Editor/pull/73) のmaster反映を確認しました。基準commitは `66155ad3594ebc13a9837fe34dfe2c3c29cd6738` です。PR #73マージ後のmaster `66155ad3594ebc13a9837fe34dfe2c3c29cd6738` を基準に、[砂漠差分r001](./desert-variation-generated-r001.md) を制作・表示検証しました。既存砂漠をバイト保持し、弧状砂丘1種を追加。32px原稿・16px派生は各2種類の独立candidateです。素材管理64コレクション、次は山差分の最低3種類です。通行・遭遇率・ゲーム適用・正式採用は別工程です。 篝火・ワープ光・草原・森林のcandidate完了と素材P0の表示判定を保持します。
+2026-10-07 (JST) に [PR #74](https://github.com/TomTomYoung/DQ1Editor/pull/74) のmaster反映を確認しました。基準commitは `da8d1b82218de3091d5cabfe1b5deff57612e2e9` です。PR #73マージ後のmaster `66155ad3594ebc13a9837fe34dfe2c3c29cd6738` を基準に、[砂漠差分r001](./desert-variation-generated-r001.md) を制作・表示検証しました。既存砂漠をバイト保持し、弧状砂丘1種を追加。32px原稿・16px派生は各2種類の独立candidateです。素材管理64コレクション、次は山差分の最低3種類です。通行・遭遇率・ゲーム適用・正式採用は別工程です。 篝火・ワープ光・草原・森林のcandidate完了と素材P0の表示判定を保持します。
 
 詳細進捗:
 
