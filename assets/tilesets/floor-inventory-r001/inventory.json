@@ -1,0 +1,1248 @@
+{
+  "format": "dq1editor-floor-inventory",
+  "version": 1,
+  "base_commit": "7d6586cae74ea2e3d1f899f506b5c937bc1457ae",
+  "catalog_collections": 66,
+  "audit_completed": true,
+  "source_files_modified": false,
+  "new_assets": 0,
+  "generation_calls": 0,
+  "rows": [
+    {
+      "key": "interior/wood_floor",
+      "size": 32,
+      "collection": "interior-generated-r001-32",
+      "id": 0,
+      "name": "wood_floor",
+      "floor_type": "wood",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+      "png_sha256": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+      "rgba_sha256": "15610a21f6818b0be807656ad2b6cf3050e4e14078075e07dca8a6dbe17a628e",
+      "colors": 4,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wood_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wood-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges"
+      },
+      "original_sha256_recorded_in_conversion": "d8d827fb051849b11a560efc4b8669839145bcdf5bd993df3402bb7f11e1226b"
+    },
+    {
+      "key": "interior/stone_floor",
+      "size": 32,
+      "collection": "interior-generated-r001-32",
+      "id": 1,
+      "name": "stone_floor",
+      "floor_type": "stone",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png",
+      "png_sha256": "3cc96a601447488174070242216b18af40030af870adc5666eb96559f3379779",
+      "rgba_sha256": "2af4dc34b8e0e21ab4b06b39e4e849f24c10036c1a2632810cd94fb63a5cc85e",
+      "colors": 5,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges"
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "castle/stone_floor",
+      "size": 32,
+      "collection": "castle-generated-r001-32",
+      "id": 0,
+      "name": "stone_floor",
+      "floor_type": "stone",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+      "png_sha256": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a",
+      "rgba_sha256": "6b4c96eed211416c0f495857adafeb185e1b46b9e9e317b4d6384f3f23a046b6",
+      "colors": 5,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 0, 627, 627]; grayscale center 150; canonical 2px floor seams",
+        "reused_original": true
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "castle/stone_floor_variant",
+      "size": 32,
+      "collection": "castle-generated-r001-32",
+      "id": 1,
+      "name": "stone_floor_variant",
+      "floor_type": "stone",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor_variant.png",
+      "png_sha256": "2ebf59ab0260b1c77fc701ce715be5f576779ef781819ad841ee638d03a12a35",
+      "rgba_sha256": "3557d94338d3be5bec5ababb687bd260083610abd54ec71087d714a1af8e5759",
+      "colors": 4,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor_variant.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [627, 627, 1254, 1254]; grayscale center 163; canonical 2px floor seams",
+        "reused_original": true
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "dungeon/dungeon_floor",
+      "size": 32,
+      "collection": "dungeon-generated-r001-32",
+      "id": 0,
+      "name": "dungeon_floor",
+      "floor_type": "dungeon",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+      "png_sha256": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+      "rgba_sha256": "e0b3abcd7567aa97b924407731a77def76da52c51d8d38f95c83a73f68698a95",
+      "colors": 5,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/dungeon_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 0, 1254, 1254]; grayscale center 165; canonical 2px floor seams",
+        "reused_original": false
+      },
+      "original_sha256_recorded_in_conversion": "8d0c5bd70fd556db6b5f431384cfd6103fc0be097bd287ddc2c4f62ea0ae4b61"
+    },
+    {
+      "key": "dungeon/dungeon_floor_variant",
+      "size": 32,
+      "collection": "dungeon-generated-r001-32",
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "floor_type": "dungeon",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png",
+      "png_sha256": "58b37b301c272dae9298b8512725cc464e907905d9132d4bf0071b815c31dc4b",
+      "rgba_sha256": "299b69c42206b5524a1197102792fe5e4796f306c5f006b32585f0bda72f4940",
+      "colors": 4,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/dungeon_floor_variant.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 627, 627, 1254]; grayscale center 158; canonical 2px floor seams",
+        "reused_original": false
+      },
+      "original_sha256_recorded_in_conversion": "8d0c5bd70fd556db6b5f431384cfd6103fc0be097bd287ddc2c4f62ea0ae4b61"
+    },
+    {
+      "key": "interior/wood_floor",
+      "size": 16,
+      "collection": "interior-generated-r001-16",
+      "id": 0,
+      "name": "wood_floor",
+      "floor_type": "wood",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+      "png_sha256": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+      "rgba_sha256": "00b23a47743765aca695746d2dbdec2ab5e18d690fdddae0e520e5af0bf10973",
+      "colors": 6,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wood_floor.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wood-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "d8d827fb051849b11a560efc4b8669839145bcdf5bd993df3402bb7f11e1226b"
+    },
+    {
+      "key": "interior/stone_floor",
+      "size": 16,
+      "collection": "interior-generated-r001-16",
+      "id": 1,
+      "name": "stone_floor",
+      "floor_type": "stone",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png",
+      "png_sha256": "e79e80a9af090f6fc7153a094da9e90585bcc2204c8920a24f0bee212a3a380d",
+      "rgba_sha256": "31a3ecdd21fe31658d597060054a485b4f82ee421f363db85a8e146c67c38e34",
+      "colors": 7,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "castle/stone_floor",
+      "size": 16,
+      "collection": "castle-generated-r001-16",
+      "id": 0,
+      "name": "stone_floor",
+      "floor_type": "stone",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+      "png_sha256": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81",
+      "rgba_sha256": "43d17e813f6fb77076c452010f1f05256bccbbf061c53066b321723ef34269d0",
+      "colors": 4,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 0, 627, 627]; grayscale center 150; canonical 2px floor seams",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "castle/stone_floor_variant",
+      "size": 16,
+      "collection": "castle-generated-r001-16",
+      "id": 1,
+      "name": "stone_floor_variant",
+      "floor_type": "stone",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor_variant.png",
+      "png_sha256": "1a76ad1a864471addf49f6afa54f5bbe0b9a0f3a3e4eef3f64d951bc084b4857",
+      "rgba_sha256": "77f3de9729d317952bb5afaf424f83cd6447af6a1a0108a29923cc737d879ac4",
+      "colors": 4,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor_variant.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [627, 627, 1254, 1254]; grayscale center 163; canonical 2px floor seams",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b"
+    },
+    {
+      "key": "dungeon/dungeon_floor",
+      "size": 16,
+      "collection": "dungeon-generated-r001-16",
+      "id": 0,
+      "name": "dungeon_floor",
+      "floor_type": "dungeon",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+      "png_sha256": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+      "rgba_sha256": "2f1bc16d9c70db636b2b5564433abde11ca3c749007685597f5eff84007378d6",
+      "colors": 6,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/dungeon_floor.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 0, 1254, 1254]; grayscale center 165; canonical 2px floor seams",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 0,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "8d0c5bd70fd556db6b5f431384cfd6103fc0be097bd287ddc2c4f62ea0ae4b61"
+    },
+    {
+      "key": "dungeon/dungeon_floor_variant",
+      "size": 16,
+      "collection": "dungeon-generated-r001-16",
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "floor_type": "dungeon",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor_variant.png",
+      "png_sha256": "01697aae3ab398b0e68f9b98f5e4f960ee702abbec16c86d836f72ad4927987f",
+      "rgba_sha256": "272aabb9705aac013d8546a20526d063e643642c96376ad6cf0e94ae5c92937a",
+      "colors": 5,
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/dungeon_floor_variant.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-floor.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 627, 627, 1254]; grayscale center 158; canonical 2px floor seams",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 1,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      },
+      "original_sha256_recorded_in_conversion": "8d0c5bd70fd556db6b5f431384cfd6103fc0be097bd287ddc2c4f62ea0ae4b61"
+    }
+  ],
+  "counts": [
+    {
+      "size": 32,
+      "floor_type": "stone",
+      "files": 3,
+      "distinct_pixel_images": 3,
+      "minimum_target": 2,
+      "minimum_shortfall": 0,
+      "duplicate_files": 0
+    },
+    {
+      "size": 32,
+      "floor_type": "wood",
+      "files": 1,
+      "distinct_pixel_images": 1,
+      "minimum_target": 2,
+      "minimum_shortfall": 1,
+      "duplicate_files": 0
+    },
+    {
+      "size": 32,
+      "floor_type": "dungeon",
+      "files": 2,
+      "distinct_pixel_images": 2,
+      "minimum_target": 3,
+      "minimum_shortfall": 1,
+      "duplicate_files": 0
+    },
+    {
+      "size": 16,
+      "floor_type": "stone",
+      "files": 3,
+      "distinct_pixel_images": 3,
+      "minimum_target": 2,
+      "minimum_shortfall": 0,
+      "duplicate_files": 0
+    },
+    {
+      "size": 16,
+      "floor_type": "wood",
+      "files": 1,
+      "distinct_pixel_images": 1,
+      "minimum_target": 2,
+      "minimum_shortfall": 1,
+      "duplicate_files": 0
+    },
+    {
+      "size": 16,
+      "floor_type": "dungeon",
+      "files": 2,
+      "distinct_pixel_images": 2,
+      "minimum_target": 3,
+      "minimum_shortfall": 1,
+      "duplicate_files": 0
+    }
+  ],
+  "compatibility": [
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 31,
+      "south_north_mismatches": 21,
+      "compatible": false,
+      "changed_pixels": 957,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1023,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/wood_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 31,
+      "south_north_mismatches": 21,
+      "compatible": false,
+      "changed_pixels": 957,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 12,
+      "south_north_mismatches": 20,
+      "compatible": false,
+      "changed_pixels": 679,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 12,
+      "south_north_mismatches": 20,
+      "compatible": false,
+      "changed_pixels": 488,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "interior/stone_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1023,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 12,
+      "south_north_mismatches": 20,
+      "compatible": false,
+      "changed_pixels": 679,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 214,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 12,
+      "south_north_mismatches": 20,
+      "compatible": false,
+      "changed_pixels": 488,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 214,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "castle/stone_floor_variant",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 379,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 32,
+      "south_north_mismatches": 32,
+      "compatible": false,
+      "changed_pixels": 1024,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 379,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 32,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 10,
+      "compatible": false,
+      "changed_pixels": 237,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/wood_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 10,
+      "compatible": false,
+      "changed_pixels": 237,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 8,
+      "south_north_mismatches": 12,
+      "compatible": false,
+      "changed_pixels": 182,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 8,
+      "south_north_mismatches": 12,
+      "compatible": false,
+      "changed_pixels": 137,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "interior/stone_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 8,
+      "south_north_mismatches": 12,
+      "compatible": false,
+      "changed_pixels": 182,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 47,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 8,
+      "south_north_mismatches": 12,
+      "compatible": false,
+      "changed_pixels": 137,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 47,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "castle/stone_floor_variant",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 98,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "interior/wood_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "interior/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "castle/stone_floor",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "castle/stone_floor_variant",
+      "east_west_mismatches": 16,
+      "south_north_mismatches": 16,
+      "compatible": false,
+      "changed_pixels": 256,
+      "identical_pixels": false,
+      "same_floor_type": false
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "dungeon/dungeon_floor",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 98,
+      "identical_pixels": false,
+      "same_floor_type": true
+    },
+    {
+      "size": 16,
+      "a": "dungeon/dungeon_floor_variant",
+      "b": "dungeon/dungeon_floor_variant",
+      "east_west_mismatches": 0,
+      "south_north_mismatches": 0,
+      "compatible": true,
+      "changed_pixels": 0,
+      "identical_pixels": true,
+      "same_floor_type": true
+    }
+  ],
+  "compatibility_groups": [
+    {
+      "name": "interior-wood",
+      "keys": [
+        "interior/wood_floor"
+      ]
+    },
+    {
+      "name": "interior-stone",
+      "keys": [
+        "interior/stone_floor"
+      ]
+    },
+    {
+      "name": "castle-stone",
+      "keys": [
+        "castle/stone_floor",
+        "castle/stone_floor_variant"
+      ]
+    },
+    {
+      "name": "dungeon-stone",
+      "keys": [
+        "dungeon/dungeon_floor",
+        "dungeon/dungeon_floor_variant"
+      ]
+    }
+  ],
+  "edge_pixels_compared": 3456,
+  "self_repeat_compatible": true,
+  "all_pairs_compatible": false,
+  "excluded_count": 380,
+  "counting_rule": "Exact standalone floor names only; distinct decoded RGBA per size; shared originals may yield distinct floors; same type does not imply seamless cross-region mixing.",
+  "next_batch": {
+    "kind": "wood_floor",
+    "new_variants": 1,
+    "retain_existing": true,
+    "following": {
+      "kind": "dungeon_floor",
+      "new_variants": 1
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "base_commit": "7d6586cae74ea2e3d1f899f506b5c937bc1457ae",
+  "regions": {
+    "interior": {
+      "wood_floor": "wood",
+      "stone_floor": "stone"
+    },
+    "castle": {
+      "stone_floor": "stone",
+      "stone_floor_variant": "stone"
+    },
+    "dungeon": {
+      "dungeon_floor": "dungeon",
+      "dungeon_floor_variant": "dungeon"
+    }
+  },
+  "minimum_targets": {
+    "stone": 2,
+    "wood": 2,
+    "dungeon": 3
+  },
+  "expected_distinct": {
+    "stone": 3,
+    "wood": 1,
+    "dungeon": 2
+  },
+  "dependencies_sha256": {
+    "assets/catalog.json": "cba62d0f0728a6bfd0561311433a701b3fb8e002be1e0092d02f6a85674dd5af",
+    "assets/tilesets/interior-generated-r001/source/conversion.json": "f15ae072f18576b9523d0af2aa66b2358e436d6015f4c4debd3be2b089b8af06",
+    "assets/tilesets/interior-generated-r001/source/prompts.md": "cd732dfea5adfbd40e4ea3952cb4e4daee2ac6a3c91f705c99256c74b64fda76",
+    "assets/tilesets/interior-generated-r001/generated-32/manifest.json": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956",
+    "assets/tilesets/interior-generated-r001/generated-32/atlas.png": "e52bc78d91828bb44c6bb6e6c2260a061bef021ef3bf371b16cc4dcfa2c72620",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png": "3cc96a601447488174070242216b18af40030af870adc5666eb96559f3379779",
+    "assets/tilesets/interior-generated-r001/generated-16/manifest.json": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32",
+    "assets/tilesets/interior-generated-r001/generated-16/atlas.png": "4d6d287a36053eeaa5ca1c3bd97a592fd6563b6a56a18a7d8ed9ccb52c500188",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+    "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png": "e79e80a9af090f6fc7153a094da9e90585bcc2204c8920a24f0bee212a3a380d",
+    "assets/tilesets/castle-generated-r001/source/conversion.json": "99bcfcf82709bdb56f558cec3dcaf9b8f6a36d7316c4946dfb0d9b97678d8e0c",
+    "assets/tilesets/castle-generated-r001/source/prompts.md": "7a900fd9b4100385ec9916edf22dfb7e604a8c6b09877a38e51000a549cbfe72",
+    "assets/tilesets/castle-generated-r001/generated-32/manifest.json": "95cb0eb4d82a52b87e40d2301f602be872d29e3bfc43fac5f8351a23ceec10c3",
+    "assets/tilesets/castle-generated-r001/generated-32/atlas.png": "0697812fc044a1836a2beb4d1f46b99b1d15e83fc7495bc69785bdf20fe0e82d",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor_variant.png": "2ebf59ab0260b1c77fc701ce715be5f576779ef781819ad841ee638d03a12a35",
+    "assets/tilesets/castle-generated-r001/generated-16/manifest.json": "925838ecedc0ae8e0fd062186a9e08c19db6a5d335d95989d99a8d3f75006342",
+    "assets/tilesets/castle-generated-r001/generated-16/atlas.png": "d27767efce45555f7f6a908b397caf84358d8a02aa6319ac71f9e2257c76dce1",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor_variant.png": "1a76ad1a864471addf49f6afa54f5bbe0b9a0f3a3e4eef3f64d951bc084b4857",
+    "assets/tilesets/dungeon-generated-r001/source/conversion.json": "2d6c42b2ab4a895268adf536bd955097ef2e2d0523fd500392017f0db1eb8314",
+    "assets/tilesets/dungeon-generated-r001/source/prompts.md": "79dc77a137eb1fceb43c1a4868cd38e8eb850f55bc9904a7cc89ecbe5715b4dc",
+    "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json": "8b54cfa4e6488b92d94bb81df131628f3f23b756854dc4821cbd5ee0584bb08d",
+    "assets/tilesets/dungeon-generated-r001/generated-32/atlas.png": "08336bcced675c6ea07ff307acff968ef9a9afff38b307c83bc21713c3c1b133",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png": "58b37b301c272dae9298b8512725cc464e907905d9132d4bf0071b815c31dc4b",
+    "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json": "36de0a778ae4ec3f5e7a1122ae63d1a77a53aab00e685d6df3d370c7a4364e68",
+    "assets/tilesets/dungeon-generated-r001/generated-16/atlas.png": "36c7eade55e3ff464ab55c5526171d8eb5e968e0f8140d20ba4d117bcf488997",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor_variant.png": "01697aae3ab398b0e68f9b98f5e4f960ee702abbec16c86d836f72ad4927987f"
+  }
+}
