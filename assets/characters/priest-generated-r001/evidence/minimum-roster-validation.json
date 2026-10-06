@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "scope": "Minimum visual walking roster only; AI, dialogue, services and formal adoption remain separate.",
+  "results": [
+    {
+      "size": 32,
+      "hero_frames": 8,
+      "npc_roles": 4,
+      "npc_frames": 32,
+      "total_walk_frames": 40,
+      "entries": [
+        {
+          "role": "hero",
+          "collection": "hero-generated-r001-32",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "villager",
+          "collection": "villager-generated-r001-32",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "soldier_guard",
+          "collection": "soldier-generated-r001-32",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "merchant",
+          "collection": "merchant-generated-r001-32",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "priest_healer",
+          "collection": "priest-generated-r001-32",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "hero_frames": 8,
+      "npc_roles": 4,
+      "npc_frames": 32,
+      "total_walk_frames": 40,
+      "entries": [
+        {
+          "role": "hero",
+          "collection": "hero-generated-r001-16",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "villager",
+          "collection": "villager-generated-r001-16",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "soldier_guard",
+          "collection": "soldier-generated-r001-16",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "merchant",
+          "collection": "merchant-generated-r001-16",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        },
+        {
+          "role": "priest_healer",
+          "collection": "priest-generated-r001-16",
+          "frames": 8,
+          "animations": 4,
+          "status": "candidate"
+        }
+      ]
+    }
+  ]
+}

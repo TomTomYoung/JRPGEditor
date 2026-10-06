@@ -1,0 +1,21 @@
+{
+  "role": "priest_healer",
+  "archetype": "priest_healer",
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "priest-generated-r001",
+  "collection_id": "priest-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 8,
+  "representatives": 4,
+  "generation_calls_completed": 2,
+  "animations": 4,
+  "autotiles": 0,
+  "limitations": [
+    "表示用歩行候補。操作・移動速度・衝突・地形重ね順は未設定。",
+    "上下左右各2コマ、180ms固定。僧侶・治療役の会話・移動AI・他NPCは後続。"
+  ]
+}
