@@ -1,0 +1,154 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "brazier-generated-r001-32",
+  "name": "篝火4フレーム / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "brazier_f0",
+      "note": "篝火 f0 / candidate",
+      "group": "brazier",
+      "tags": [
+        "candidate",
+        "generated",
+        "brazier",
+        "animation"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/brazier_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/brazier-generated-r001/source/brazier-sheet.png",
+        "conversion_repository_path": "assets/objects/brazier-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/brazier-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "brazier_f1",
+      "note": "篝火 f1 / candidate",
+      "group": "brazier",
+      "tags": [
+        "candidate",
+        "generated",
+        "brazier",
+        "animation"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/brazier_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/brazier-generated-r001/source/brazier-sheet.png",
+        "conversion_repository_path": "assets/objects/brazier-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/brazier-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "brazier_f2",
+      "note": "篝火 f2 / candidate",
+      "group": "brazier",
+      "tags": [
+        "candidate",
+        "generated",
+        "brazier",
+        "animation"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/brazier_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/brazier-generated-r001/source/brazier-sheet.png",
+        "conversion_repository_path": "assets/objects/brazier-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/brazier-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "brazier_f3",
+      "note": "篝火 f3 / candidate",
+      "group": "brazier",
+      "tags": [
+        "candidate",
+        "generated",
+        "brazier",
+        "animation"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/brazier_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/objects/brazier-generated-r001/source/brazier-sheet.png",
+        "conversion_repository_path": "assets/objects/brazier-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/objects/brazier-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "brazier-flame",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "brazier",
+      "name": "篝火"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
