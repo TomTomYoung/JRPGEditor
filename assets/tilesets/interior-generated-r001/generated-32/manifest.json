@@ -1,0 +1,1895 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "interior-generated-r001-32",
+  "name": "室内の最低部材 / 生成 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 384,
+    "height": 192,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "wood_floor",
+      "note": "木床",
+      "group": "floor",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wood_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wood-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "stone_floor",
+      "note": "石床",
+      "group": "floor",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "BOX32 / shared palette / paired 2px opposite edges"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "outside_void",
+      "note": "部屋の外側",
+      "group": "support",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/outside_void.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "flat palette background for room exterior"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "wall_fill",
+      "note": "石壁の面",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_fill.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "wall texture with paired opposite edges"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "wall_wood_nw",
+      "note": "木床用の壁・北西角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_nw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over wood"
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "wall_wood_n",
+      "note": "木床用の壁・北辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_n.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over wood"
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "wall_wood_ne",
+      "note": "木床用の壁・北東角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_ne.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over wood"
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "wall_wood_w",
+      "note": "木床用の壁・西辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_w.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over wood"
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "wall_wood_e",
+      "note": "木床用の壁・東辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_e.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over wood"
+      },
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "wall_wood_sw",
+      "note": "木床用の壁・南西角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_sw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over wood"
+      },
+      "rect": {
+        "x": 288,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "wall_wood_s",
+      "note": "木床用の壁・南辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_s.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over wood"
+      },
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 17,
+      "name": "wall_wood_se",
+      "note": "木床用の壁・南東角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_se.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over wood"
+      },
+      "rect": {
+        "x": 352,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 30,
+      "name": "wall_stone_nw",
+      "note": "石床用の壁・北西角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_nw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over stone"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 31,
+      "name": "wall_stone_n",
+      "note": "石床用の壁・北辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_n.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over stone"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 32,
+      "name": "wall_stone_ne",
+      "note": "石床用の壁・北東角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_ne.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over stone"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 33,
+      "name": "wall_stone_w",
+      "note": "石床用の壁・西辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_w.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over stone"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 34,
+      "name": "wall_stone_e",
+      "note": "石床用の壁・東辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_e.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over stone"
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 35,
+      "name": "wall_stone_sw",
+      "note": "石床用の壁・南西角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_sw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over stone"
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 36,
+      "name": "wall_stone_s",
+      "note": "石床用の壁・南辺",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_s.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over stone"
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 37,
+      "name": "wall_stone_se",
+      "note": "石床用の壁・南東角",
+      "group": "wall",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_se.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over stone"
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 50,
+      "name": "door_wood_closed",
+      "note": "木床用の北壁扉（閉）",
+      "group": "door",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_wood_closed.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]"
+      },
+      "rect": {
+        "x": 256,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 51,
+      "name": "door_wood_open",
+      "note": "木床用の北壁扉（開）",
+      "group": "door",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_wood_open.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]"
+      },
+      "rect": {
+        "x": 288,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 52,
+      "name": "door_stone_closed",
+      "note": "石床用の北壁扉（閉）",
+      "group": "door",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_stone_closed.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]"
+      },
+      "rect": {
+        "x": 320,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 53,
+      "name": "door_stone_open",
+      "note": "石床用の北壁扉（開）",
+      "group": "door",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_stone_open.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]"
+      },
+      "rect": {
+        "x": 352,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 100,
+      "name": "counter_wood_0_0",
+      "note": "カウンター・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 101,
+      "name": "counter_wood_1_0",
+      "note": "カウンター・木床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_wood_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 1,0"
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 102,
+      "name": "counter_wood_2_0",
+      "note": "カウンター・木床用（3列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_wood_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 2,0"
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 103,
+      "name": "counter_stone_0_0",
+      "note": "カウンター・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 104,
+      "name": "counter_stone_1_0",
+      "note": "カウンター・石床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_stone_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 1,0"
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 105,
+      "name": "counter_stone_2_0",
+      "note": "カウンター・石床用（3列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/counter_stone_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 2,0"
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 106,
+      "name": "shelf_wood_0_0",
+      "note": "本棚・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 107,
+      "name": "shelf_wood_1_0",
+      "note": "本棚・木床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_wood_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0"
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 108,
+      "name": "shelf_wood_0_1",
+      "note": "本棚・木床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_wood_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1"
+      },
+      "rect": {
+        "x": 256,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 109,
+      "name": "shelf_wood_1_1",
+      "note": "本棚・木床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_wood_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1"
+      },
+      "rect": {
+        "x": 288,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 110,
+      "name": "shelf_stone_0_0",
+      "note": "本棚・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 320,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 111,
+      "name": "shelf_stone_1_0",
+      "note": "本棚・石床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_stone_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0"
+      },
+      "rect": {
+        "x": 352,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 112,
+      "name": "shelf_stone_0_1",
+      "note": "本棚・石床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_stone_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1"
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 113,
+      "name": "shelf_stone_1_1",
+      "note": "本棚・石床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/shelf_stone_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1"
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 114,
+      "name": "table_wood_0_0",
+      "note": "テーブル・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 115,
+      "name": "table_wood_1_0",
+      "note": "テーブル・木床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_wood_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0"
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 116,
+      "name": "table_wood_0_1",
+      "note": "テーブル・木床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_wood_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1"
+      },
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 117,
+      "name": "table_wood_1_1",
+      "note": "テーブル・木床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_wood_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1"
+      },
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 118,
+      "name": "table_stone_0_0",
+      "note": "テーブル・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 119,
+      "name": "table_stone_1_0",
+      "note": "テーブル・石床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_stone_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0"
+      },
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 120,
+      "name": "table_stone_0_1",
+      "note": "テーブル・石床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_stone_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1"
+      },
+      "rect": {
+        "x": 256,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 121,
+      "name": "table_stone_1_1",
+      "note": "テーブル・石床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/table_stone_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1"
+      },
+      "rect": {
+        "x": 288,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 122,
+      "name": "chair_wood_0_0",
+      "note": "椅子・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/chair_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 320,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 123,
+      "name": "chair_stone_0_0",
+      "note": "椅子・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/chair_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 352,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 124,
+      "name": "bed_wood_0_0",
+      "note": "ベッド・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bed_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 125,
+      "name": "bed_wood_0_1",
+      "note": "ベッド・木床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bed_wood_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,1"
+      },
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 126,
+      "name": "bed_stone_0_0",
+      "note": "ベッド・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bed_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 127,
+      "name": "bed_stone_0_1",
+      "note": "ベッド・石床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/bed_stone_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,1"
+      },
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 128,
+      "name": "fireplace_wood_0_0",
+      "note": "暖炉・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 129,
+      "name": "fireplace_wood_1_0",
+      "note": "暖炉・木床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0"
+      },
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 130,
+      "name": "fireplace_wood_0_1",
+      "note": "暖炉・木床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1"
+      },
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 131,
+      "name": "fireplace_wood_1_1",
+      "note": "暖炉・木床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_wood_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1"
+      },
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 132,
+      "name": "fireplace_stone_0_0",
+      "note": "暖炉・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 256,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 133,
+      "name": "fireplace_stone_1_0",
+      "note": "暖炉・石床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0"
+      },
+      "rect": {
+        "x": 288,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 134,
+      "name": "fireplace_stone_0_1",
+      "note": "暖炉・石床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1"
+      },
+      "rect": {
+        "x": 320,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 135,
+      "name": "fireplace_stone_1_1",
+      "note": "暖炉・石床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/fireplace_stone_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1"
+      },
+      "rect": {
+        "x": 352,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 136,
+      "name": "rug_wood_0_0",
+      "note": "敷物・木床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,0"
+      },
+      "rect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 137,
+      "name": "rug_wood_1_0",
+      "note": "敷物・木床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,0"
+      },
+      "rect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 138,
+      "name": "rug_wood_2_0",
+      "note": "敷物・木床用（3列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,0"
+      },
+      "rect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 139,
+      "name": "rug_wood_0_1",
+      "note": "敷物・木床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,1"
+      },
+      "rect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 140,
+      "name": "rug_wood_1_1",
+      "note": "敷物・木床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,1"
+      },
+      "rect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 141,
+      "name": "rug_wood_2_1",
+      "note": "敷物・木床用（3列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_wood_2_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,1"
+      },
+      "rect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 142,
+      "name": "rug_stone_0_0",
+      "note": "敷物・石床用（1列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,0"
+      },
+      "rect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 143,
+      "name": "rug_stone_1_0",
+      "note": "敷物・石床用（2列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,0"
+      },
+      "rect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 144,
+      "name": "rug_stone_2_0",
+      "note": "敷物・石床用（3列1段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,0"
+      },
+      "rect": {
+        "x": 256,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 145,
+      "name": "rug_stone_0_1",
+      "note": "敷物・石床用（1列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,1"
+      },
+      "rect": {
+        "x": 288,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 146,
+      "name": "rug_stone_1_1",
+      "note": "敷物・石床用（2列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,1"
+      },
+      "rect": {
+        "x": 320,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 147,
+      "name": "rug_stone_2_1",
+      "note": "敷物・石床用（3列2段）",
+      "group": "furniture",
+      "tags": [
+        "interior",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/rug_stone_2_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,1"
+      },
+      "rect": {
+        "x": 352,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": []
+}

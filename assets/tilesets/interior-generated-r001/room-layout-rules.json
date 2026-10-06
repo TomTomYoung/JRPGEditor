@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "placement": "manual rectangular perimeter; north-wall doors; floor-specific furniture assemblies",
+  "minimum_room_cells": [
+    3,
+    3
+  ],
+  "floors": {
+    "wood": {
+      "floor": 0,
+      "outside": 2,
+      "wall_fill": 3,
+      "perimeter": {
+        "nw": 10,
+        "n": 11,
+        "ne": 12,
+        "w": 13,
+        "e": 14,
+        "sw": 15,
+        "s": 16,
+        "se": 17
+      },
+      "door_closed": 50,
+      "door_open": 51
+    },
+    "stone": {
+      "floor": 1,
+      "outside": 2,
+      "wall_fill": 3,
+      "perimeter": {
+        "nw": 30,
+        "n": 31,
+        "ne": 32,
+        "w": 33,
+        "e": 34,
+        "sw": 35,
+        "s": 36,
+        "se": 37
+      },
+      "door_closed": 52,
+      "door_open": 53
+    }
+  },
+  "assemblies": {
+    "counter_wood": {
+      "role": "counter",
+      "floor": "wood",
+      "width": 3,
+      "height": 1,
+      "grid": [
+        [
+          100,
+          101,
+          102
+        ]
+      ],
+      "repeat_center": true
+    },
+    "counter_stone": {
+      "role": "counter",
+      "floor": "stone",
+      "width": 3,
+      "height": 1,
+      "grid": [
+        [
+          103,
+          104,
+          105
+        ]
+      ],
+      "repeat_center": true
+    },
+    "shelf_wood": {
+      "role": "shelf",
+      "floor": "wood",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          106,
+          107
+        ],
+        [
+          108,
+          109
+        ]
+      ],
+      "repeat_center": false
+    },
+    "shelf_stone": {
+      "role": "shelf",
+      "floor": "stone",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          110,
+          111
+        ],
+        [
+          112,
+          113
+        ]
+      ],
+      "repeat_center": false
+    },
+    "table_wood": {
+      "role": "table",
+      "floor": "wood",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          114,
+          115
+        ],
+        [
+          116,
+          117
+        ]
+      ],
+      "repeat_center": false
+    },
+    "table_stone": {
+      "role": "table",
+      "floor": "stone",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          118,
+          119
+        ],
+        [
+          120,
+          121
+        ]
+      ],
+      "repeat_center": false
+    },
+    "chair_wood": {
+      "role": "chair",
+      "floor": "wood",
+      "width": 1,
+      "height": 1,
+      "grid": [
+        [
+          122
+        ]
+      ],
+      "repeat_center": false
+    },
+    "chair_stone": {
+      "role": "chair",
+      "floor": "stone",
+      "width": 1,
+      "height": 1,
+      "grid": [
+        [
+          123
+        ]
+      ],
+      "repeat_center": false
+    },
+    "bed_wood": {
+      "role": "bed",
+      "floor": "wood",
+      "width": 1,
+      "height": 2,
+      "grid": [
+        [
+          124
+        ],
+        [
+          125
+        ]
+      ],
+      "repeat_center": false
+    },
+    "bed_stone": {
+      "role": "bed",
+      "floor": "stone",
+      "width": 1,
+      "height": 2,
+      "grid": [
+        [
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "repeat_center": false
+    },
+    "fireplace_wood": {
+      "role": "fireplace",
+      "floor": "wood",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          128,
+          129
+        ],
+        [
+          130,
+          131
+        ]
+      ],
+      "repeat_center": false
+    },
+    "fireplace_stone": {
+      "role": "fireplace",
+      "floor": "stone",
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          132,
+          133
+        ],
+        [
+          134,
+          135
+        ]
+      ],
+      "repeat_center": false
+    },
+    "rug_wood": {
+      "role": "rug",
+      "floor": "wood",
+      "width": 3,
+      "height": 2,
+      "grid": [
+        [
+          136,
+          137,
+          138
+        ],
+        [
+          139,
+          140,
+          141
+        ]
+      ],
+      "repeat_center": false
+    },
+    "rug_stone": {
+      "role": "rug",
+      "floor": "stone",
+      "width": 3,
+      "height": 2,
+      "grid": [
+        [
+          142,
+          143,
+          144
+        ],
+        [
+          145,
+          146,
+          147
+        ]
+      ],
+      "repeat_center": false
+    }
+  },
+  "autotile_reason": "Eight asymmetric perimeter shapes and multi-cell objects cannot be represented by the current centre-cell bitmask-4 rule. Manual rules are explicit.",
+  "gameplay": "not configured"
+}

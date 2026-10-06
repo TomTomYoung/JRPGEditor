@@ -1,11 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-05 (JST)
+最終更新: 2026-10-06 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-05に [PR #55](https://github.com/TomTomYoung/DQ1Editor/pull/55) のmaster反映を確認しました。確認基準は `2159c239ed720726a97a4d7836fc1e7ff4284e36` です。町の最低18用途を、32px原稿・16px派生の独立candidateとして制作しました。各158枚、代表110枚、水16アニメーション、4種類の4近傍autotileを持ちます。各89枚を生成フィールド統合から再利用し、残り69枠は新規生成からの展開65枠と既存原画の木の再処理4枠です。素材管理は32コレクションです。 詳細は [町の最低部材r001](./town-generated-r001.md) を参照します。次はinteriorの最低13用途です。町の追加装飾、建物の自動接続ブラシ、通行・入場・サービス処理、正式採用・既存マップ切替は別工程です。
+2026-10-06 (JST) に [PR #56](https://github.com/TomTomYoung/DQ1Editor/pull/56) のmaster反映を確認しました。基準commitは `959844f712e9e3f93421025031c0db99c29f1643` です。室内の最低13用途を生成原画12枚から32px原稿・16px派生の各72枚へ展開しました。木床・石床それぞれの壁8形状と開閉扉、家具7用途を含み、素材管理は34コレクションです。詳細は [室内の最低部材r001](./interior-generated-r001.md) を参照します。次はcastleの最低12用途です。矩形室内の手動配置用candidateで、通行・接触・遷移、正式採用と既存マップ切替は別工程です。
 
 詳細進捗:
 
@@ -213,6 +213,8 @@ doc/asset-production-plan.md
 
 直近の完了:
 
+[室内の最低部材r001](./interior-generated-r001.md): 原画12枚、13用途、32px/16px各72枚。矩形室内5室、床別家具組み立て、北壁の扉2状態を検証しました。暖炉は静止画、animations/autotilesは0です。
+
 ```text
 overworld-generated-r001: desert / swamp / bridge_vertical / barrier（PR #43 merged）
 32px原稿4枚 + 16px派生4枚、独立2コレクション、candidate
@@ -252,7 +254,7 @@ overworld-integrated-generated-r001: 32px/16px各172枚、代表94、animations3
 town-generated-r001: 32px/16px各158枚、代表110、animations16、autotiles4
 町の18用途、矩形建物の手動組み立て、扉2状態、2×2の木、土道・石道・柵
 生成14回/選択13原画、178PNG再利用、1,492,560画素の接続検査
-素材管理は合計32コレクション
+素材管理は合計34コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
@@ -261,10 +263,10 @@ town-generated-r001: 32px/16px各158枚、代表110、animations16、autotiles4
 次に作るべき素材:
 
 ```text
-interiorの最低部材（用途13キー、床・壁・家具・暖炉・敷物・開閉扉を室内配置で確認）
+castleの最低部材（用途12キー、石床2種・壁と端・柱・開閉扉・上下階段・玉座・絨毯・手すり）
 ```
 
-次バッチの制作範囲は [制作計画10.7](./asset-production-plan.md#107-次バッチ-interiorの最低部材) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作範囲は [制作計画10.8](./asset-production-plan.md#108-次バッチ-castleの最低部材) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -286,10 +288,10 @@ barrier
 次:
 
 ```text
-生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途もcandidate制作済み。次はinteriorの最低13用途
+生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途と室内の最低13用途もcandidate制作済み。次はcastleの最低12用途
 生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
 town tilesetの追加装飾・正式採用は残課題
-interior tileset
+interior tilesetの追加装飾・多方向扉・自動ブラシ・正式採用は残課題
 castle tileset
 dungeon tileset
 hero 4方向×2歩行frame
@@ -301,7 +303,7 @@ battle backgrounds
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計32コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、旧overworldとmonstersを含めて合計34コレクションです。
 
 推奨asset構成:
 
@@ -409,8 +411,8 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 ```text
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
-→ townの最低部材を次バッチへ。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ 町・室内・城・ダンジョンへ展開
+→ 町18用途・室内13用途はcandidate制作済み。次はcastleの最低12用途。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
+→ 城・ダンジョンへ展開
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

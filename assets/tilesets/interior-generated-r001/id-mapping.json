@@ -1,0 +1,1156 @@
+{
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "wood_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wood-floor.png",
+      "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+      "sha256": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6"
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+      "sha256": "3cc96a601447488174070242216b18af40030af870adc5666eb96559f3379779"
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "outside_void",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "flat palette background for room exterior",
+      "sha256": "81fb7b65703ee3ebb6a3d72bde10e6dcb7247d2384234703447ed284735dd403"
+    },
+    {
+      "size": 32,
+      "id": 3,
+      "name": "wall_fill",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "wall texture with paired opposite edges",
+      "sha256": "ca6826f16719c5bc722956c826898e5c33d28a186696a657c75449e02ec9ced9"
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter nw over wood",
+      "sha256": "a54d60aadd506a26e6fda0ae4a798dee63bb8a5637db7c1bb93de08dca698d41"
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_wood_n",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter n over wood",
+      "sha256": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628"
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter ne over wood",
+      "sha256": "3540596b89d41910cd522dad0b07196f75bc299ffd4e1c8a6e49f9c3c5614419"
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_wood_w",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter w over wood",
+      "sha256": "369dbfbb2ec6c34aabff813d32197d4215a749c5a30cc3ea4fec3873dddc0125"
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_wood_e",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter e over wood",
+      "sha256": "0945e6001e64822c4dcd4a5b3ce19f948f7ed64cf83bc209b07db6e6b355558a"
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter sw over wood",
+      "sha256": "03eaa6f5dfd7c80cc3f49379c5d0d1c7fe515e8aa6c6d53e623217a085c7a9dc"
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_wood_s",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter s over wood",
+      "sha256": "3702695e99e47bb27549c2ecabc882135bd32558bed331b72f7d797bbfa8470c"
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_wood_se",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter se over wood",
+      "sha256": "33191e82c0b0e9440e48cc92a596bc2fc4c81f48e96dac7c9bc55417bf858177"
+    },
+    {
+      "size": 32,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter nw over stone",
+      "sha256": "0819075e647c843a0b6ce9a163ea354f6e31d016b5d0226cd6aa171f54e32120"
+    },
+    {
+      "size": 32,
+      "id": 31,
+      "name": "wall_stone_n",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter n over stone",
+      "sha256": "63a9235bddaf9e006d758e47fb5fb5d656ab2c5091de660d2130f7106982b94e"
+    },
+    {
+      "size": 32,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter ne over stone",
+      "sha256": "389aad7bd3f5bdf5ec0d24a933057d711db44b156d851d55e4fd434e7ee18116"
+    },
+    {
+      "size": 32,
+      "id": 33,
+      "name": "wall_stone_w",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter w over stone",
+      "sha256": "71dbaf8426342cd6fc5d03754620e5ca4302d98b1412d0ce6d0c407efa8b60eb"
+    },
+    {
+      "size": 32,
+      "id": 34,
+      "name": "wall_stone_e",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter e over stone",
+      "sha256": "bcfb68514e99cfc4ce3065ce80e52da568ca748cee30778a63469c9f1eb1aff2"
+    },
+    {
+      "size": 32,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter sw over stone",
+      "sha256": "4909bf869190bdcece4b010d35b3c408bcda845ecf4885afdae110ca412f9d7b"
+    },
+    {
+      "size": 32,
+      "id": 36,
+      "name": "wall_stone_s",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter s over stone",
+      "sha256": "f876cb1a028a674f68125dc04129865e962bb10bddbc373c4cbe980f49b6138f"
+    },
+    {
+      "size": 32,
+      "id": 37,
+      "name": "wall_stone_se",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter se over stone",
+      "sha256": "21132884d16429db8748504a13c741b35ddcf0824ddf157f9fb33760cef7877d"
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_wood_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "3407240dcb76fea38329251fcab16a5a954a09674d06df04f149e63bb9580099"
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_wood_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3"
+    },
+    {
+      "size": 32,
+      "id": 52,
+      "name": "door_stone_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "96679d0c312ba09612680465b170d5130ef19094f86b4a03fd4b9690f108e657"
+    },
+    {
+      "size": 32,
+      "id": 53,
+      "name": "door_stone_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "0e6bd7aa4917df800af4952a8a166ebf8d323313f954a8e0a0c3f5a2a657516e"
+    },
+    {
+      "size": 32,
+      "id": 100,
+      "name": "counter_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 0,0",
+      "sha256": "c9f88337d2480724aa93aa8fec23f1a875251ee5db48659bd59c8944f7893514"
+    },
+    {
+      "size": 32,
+      "id": 101,
+      "name": "counter_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 1,0",
+      "sha256": "604330603000cfbff8081f054931ccd6aa3edede4880781ce51e03190af33798"
+    },
+    {
+      "size": 32,
+      "id": 102,
+      "name": "counter_wood_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 2,0",
+      "sha256": "e3b17f95ebb7d21a97bd70e734c825817d17406560e8bc999f4e02b6d0332619"
+    },
+    {
+      "size": 32,
+      "id": 103,
+      "name": "counter_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 0,0",
+      "sha256": "0dd985341fc3baff0fb308b0480a1298c0c129197dd63ded847edee7d9f4a180"
+    },
+    {
+      "size": 32,
+      "id": 104,
+      "name": "counter_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 1,0",
+      "sha256": "777c58b0df3ffe212d584c1b14ab16299182f9af31121fd668c7c3cd369ef2e5"
+    },
+    {
+      "size": 32,
+      "id": 105,
+      "name": "counter_stone_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 2,0",
+      "sha256": "b343ad201f0486d1a9830bc9062150f71761cba4ca4a1e011667c891fb4c2c1e"
+    },
+    {
+      "size": 32,
+      "id": 106,
+      "name": "shelf_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "4a666bc084bcce35d0e4a3d0b176369ac3df3471a593cb8587c14cbeb176f908"
+    },
+    {
+      "size": 32,
+      "id": 107,
+      "name": "shelf_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "c233b8e338b835b4d5bb4f3ab6fc0e9cea5487efb92638f28aaf2f34520fda13"
+    },
+    {
+      "size": 32,
+      "id": 108,
+      "name": "shelf_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "f679631fa919c96708e92251eb6d904bbaf73ec6ec44921379f8f08282f09132"
+    },
+    {
+      "size": 32,
+      "id": 109,
+      "name": "shelf_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "492416c7b2a2f9025ae570af6e7d59dab5c59ff09375dd68311cf149f6d0d64b"
+    },
+    {
+      "size": 32,
+      "id": 110,
+      "name": "shelf_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "ea7bc506c5b4c9eff33d33daed43712b0d9bed733e3211425cb260a8b4fc4d55"
+    },
+    {
+      "size": 32,
+      "id": 111,
+      "name": "shelf_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "d91c42c501a9d25590c5b424210d60e967a4e78a57dc263fab3d5050e613fa89"
+    },
+    {
+      "size": 32,
+      "id": 112,
+      "name": "shelf_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "b7cd70b8d065572bea48563a62b5bc1903d751bd5b0a334b68abe0e3bcb2cabe"
+    },
+    {
+      "size": 32,
+      "id": 113,
+      "name": "shelf_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "afcd78da6e33cfb3e89ec4badfb10938701aa4aae216e6d3b2e4ab5ae99e84ef"
+    },
+    {
+      "size": 32,
+      "id": 114,
+      "name": "table_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "e4fb9343fd8f66bbbbe4334b73df8018457d6d469b2f61b137573fe646eb34cb"
+    },
+    {
+      "size": 32,
+      "id": 115,
+      "name": "table_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "fcc28b6fdd2b858f6662b72d6ea68e075dac2067d928ebfd428876bd255889e0"
+    },
+    {
+      "size": 32,
+      "id": 116,
+      "name": "table_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "38d587c124756b8e04b24de71742b6fdb43fddfb4cf17e8e66d87e807d3021f2"
+    },
+    {
+      "size": 32,
+      "id": 117,
+      "name": "table_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "4550810be1c1395ba592afaf861424ee60175cbc18db01029755c620278f83d2"
+    },
+    {
+      "size": 32,
+      "id": 118,
+      "name": "table_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "1a841fd9fbf596d8b59ad37af63bc62b75aa2801bae09383ceb306cef977223e"
+    },
+    {
+      "size": 32,
+      "id": 119,
+      "name": "table_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "1c4202e62dd8c92b7ca7071734a9518b0f5393295ac68f184745d82e66f099ae"
+    },
+    {
+      "size": 32,
+      "id": 120,
+      "name": "table_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "a1c989862c4b0dec04130c1576f4e243ce20e3a351b2cda6acccefa8608f17d1"
+    },
+    {
+      "size": 32,
+      "id": 121,
+      "name": "table_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "06294a45f8f0f0966c98a45a8e6e980dfebf5395e46274093a721b3ade8d28a3"
+    },
+    {
+      "size": 32,
+      "id": 122,
+      "name": "chair_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+      "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over wood; part 0,0",
+      "sha256": "5dda32808aecd07daad35ae33077d10e5ed4e85c33728539281fa0f006f861ef"
+    },
+    {
+      "size": 32,
+      "id": 123,
+      "name": "chair_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+      "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over stone; part 0,0",
+      "sha256": "b67761a73980a953268da1911a41cb90c7c0b9db41be86a0eaa87fb62ad5f887"
+    },
+    {
+      "size": 32,
+      "id": 124,
+      "name": "bed_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,0",
+      "sha256": "f5cb497ace624fdd71da2f0853fd254ffb0cf52bb2e199fde2c0a9894a5ebba0"
+    },
+    {
+      "size": 32,
+      "id": 125,
+      "name": "bed_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,1",
+      "sha256": "2533b9475cada16e5611a4321ab0d0251189aa1c3d68e45d2215cb1ae5eb0daa"
+    },
+    {
+      "size": 32,
+      "id": 126,
+      "name": "bed_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,0",
+      "sha256": "4ba257190394b0249a22c3b5943b2a2bd5489f1e9ff496585f8edfbbedccf4b4"
+    },
+    {
+      "size": 32,
+      "id": 127,
+      "name": "bed_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,1",
+      "sha256": "d2c467cd6f2db979095470237996759a29bf4688c858bc5f27bf863f748c4e9d"
+    },
+    {
+      "size": 32,
+      "id": 128,
+      "name": "fireplace_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "c75fa586fe8eb7415e0fbf19b55f67f5b6c249d73e54ac41b61882505ce902bb"
+    },
+    {
+      "size": 32,
+      "id": 129,
+      "name": "fireplace_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "5925239096ebaf1d609b039dd29aa994993d8487cc89769328cec8f6722bb08f"
+    },
+    {
+      "size": 32,
+      "id": 130,
+      "name": "fireplace_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "5c2759a6d03903f405e13d7e6c373b3b189a94bf4a244822d424466b946c5108"
+    },
+    {
+      "size": 32,
+      "id": 131,
+      "name": "fireplace_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "8b6ff4048e8b2900643ebe78d1da99c18c4dafdd7b7295c31aac8a70567f749b"
+    },
+    {
+      "size": 32,
+      "id": 132,
+      "name": "fireplace_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "34c2f5112685e5d09e82af9623ac1053d85bce9230b79370c325b1a05d979718"
+    },
+    {
+      "size": 32,
+      "id": 133,
+      "name": "fireplace_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "cb92a42cd13461873d2400f43d8d86e810d4f2c2daa49b8a176787b5e4c86832"
+    },
+    {
+      "size": 32,
+      "id": 134,
+      "name": "fireplace_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "06f4912c853c7b85480e91e4217a903680134096e73c9a2147d00f0def0d3d33"
+    },
+    {
+      "size": 32,
+      "id": 135,
+      "name": "fireplace_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "eb2ba3627177989049b278dd50b01f5900e362dd97cf40f1bd790f75023081ca"
+    },
+    {
+      "size": 32,
+      "id": 136,
+      "name": "rug_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,0",
+      "sha256": "ed3baf2b3e873f2872ce5081ce056f8f12d567720964163b0ef5c983a80e36a3"
+    },
+    {
+      "size": 32,
+      "id": 137,
+      "name": "rug_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,0",
+      "sha256": "a05655e23aa925ac9af36ae1e67b98c5e417275dd75e56bdb08c0457d9436cd4"
+    },
+    {
+      "size": 32,
+      "id": 138,
+      "name": "rug_wood_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,0",
+      "sha256": "101ed739a39f61ddcc393dea597c9719d18fcbc5d883daa003b2bd5d6bc2a4a4"
+    },
+    {
+      "size": 32,
+      "id": 139,
+      "name": "rug_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,1",
+      "sha256": "5332770c0a11dd90f0af2be4576363760f7eb702a3e27516bdea4e2e3c3dd423"
+    },
+    {
+      "size": 32,
+      "id": 140,
+      "name": "rug_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,1",
+      "sha256": "3dd3e309a084cfccfebbbeac98b7265dad9e5d9ce2af193ceb561761a5ef8885"
+    },
+    {
+      "size": 32,
+      "id": 141,
+      "name": "rug_wood_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,1",
+      "sha256": "e2bce4aa206108fa45b4b32eee186a483e20cedea6de23f3f68ed712f814d6d6"
+    },
+    {
+      "size": 32,
+      "id": 142,
+      "name": "rug_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,0",
+      "sha256": "31a945edc548824796e4096bf86982938515e0614af6a2c9b081c59b79b6fbef"
+    },
+    {
+      "size": 32,
+      "id": 143,
+      "name": "rug_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,0",
+      "sha256": "88abf329a7470e8bd3945ab25da7fcbfda56b581b6c1d3e2622a652a76e4fb6f"
+    },
+    {
+      "size": 32,
+      "id": 144,
+      "name": "rug_stone_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,0",
+      "sha256": "6797e5f52aab198fdd13720d74af9da7945e8a9a74b7a849fda454a1d3fdfd99"
+    },
+    {
+      "size": 32,
+      "id": 145,
+      "name": "rug_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,1",
+      "sha256": "ee6b4b296c1fba0a6c31a34659eb6e1dc92d9775d155e3986f7a46e7dc33b78c"
+    },
+    {
+      "size": 32,
+      "id": 146,
+      "name": "rug_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,1",
+      "sha256": "bfd0ff402c1b3055f448138b0d2fcaac3db64429bc7eb0c0a80fec3fad0309cf"
+    },
+    {
+      "size": 32,
+      "id": 147,
+      "name": "rug_stone_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,1",
+      "sha256": "00666a0865b0a18e88c9c2d15c543a4e617a8b92711eca7b82da11f6b51c0151"
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "wood_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wood-floor.png",
+      "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+      "sha256": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93"
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+      "recipe": "BOX32 / shared palette / paired 2px opposite edges",
+      "sha256": "e79e80a9af090f6fc7153a094da9e90585bcc2204c8920a24f0bee212a3a380d"
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "outside_void",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "flat palette background for room exterior",
+      "sha256": "5f7df454d1ecc3ab67e887bd31ab56b0616450d0ba279fe81bc7149ca33cd178"
+    },
+    {
+      "size": 16,
+      "id": 3,
+      "name": "wall_fill",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "wall texture with paired opposite edges",
+      "sha256": "77db37356686c660d1b7068181f0e50d0d9b4e0e2f5287dd29ab55c191782fa9"
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter nw over wood",
+      "sha256": "6dab7ee662541e59e2016547459781725fa8a2dc1ef72836c4da917eaf1c571d"
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_wood_n",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter n over wood",
+      "sha256": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c"
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter ne over wood",
+      "sha256": "67f0f1b2a4cedd6a67345387df89f1445bdbc84dd2dc06cd4cadc5ea9052624a"
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_wood_w",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter w over wood",
+      "sha256": "ed1c1bd7098cd975942e89652d535227b61aaf05a91b247c8955b5ae75d75dde"
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_wood_e",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter e over wood",
+      "sha256": "09aabc3d8fa7ff1279b69aca61518b7ed97145cac886d65479ab4e2b88085a4f"
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter sw over wood",
+      "sha256": "32ae469fa4cd878228ceaf1ce80a299482562fbe933a24dfcf06200f35d57fc8"
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_wood_s",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter s over wood",
+      "sha256": "25a2adddce50b9c1b3976664b123068daf3cae9e1f3b7db7be971bd7e26a10ae"
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_wood_se",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter se over wood",
+      "sha256": "c9519de217ceba813f661e6509036203f7478b94825621f49d03c8e30b6222ea"
+    },
+    {
+      "size": 16,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter nw over stone",
+      "sha256": "189a579337f0f6680285458b9e4dee34ff6d7b7e74c543f4a83b2cee7e865176"
+    },
+    {
+      "size": 16,
+      "id": 31,
+      "name": "wall_stone_n",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter n over stone",
+      "sha256": "4bbf5881a50a59f600cf68ccefdc444fde91a7f3ff5cc5e14e1b1379da997c9a"
+    },
+    {
+      "size": 16,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter ne over stone",
+      "sha256": "1f6af3c9a70b323a2c4f6f515277b0def0becf75148137a261a89e6537d425a6"
+    },
+    {
+      "size": 16,
+      "id": 33,
+      "name": "wall_stone_w",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter w over stone",
+      "sha256": "5284f5afe3061736a64b21d921d362aa4ffcbf62c6cb6ef5120d4d4411b3c1e3"
+    },
+    {
+      "size": 16,
+      "id": 34,
+      "name": "wall_stone_e",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter e over stone",
+      "sha256": "95db0d4bc916ebc4f4ae0cff2838d1c1f00b54e1085019e2274094015c3c27e3"
+    },
+    {
+      "size": 16,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter sw over stone",
+      "sha256": "e07745c498c1e235c47a3f6696bc93fa77fa33cee27ba84e805bb04a08c97abe"
+    },
+    {
+      "size": 16,
+      "id": 36,
+      "name": "wall_stone_s",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter s over stone",
+      "sha256": "68069682af6ab4d06a046c09c7df904a6669cb7adfcc4afeb2b2871d037181ec"
+    },
+    {
+      "size": 16,
+      "id": 37,
+      "name": "wall_stone_se",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "recipe": "manual room perimeter se over stone",
+      "sha256": "98d634faff8ac7f10c2f9d640354fc6f3b04dec447604f9f2f600b673e5ae7ea"
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_wood_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "11a3543d8d48ce4f31023a6355d7941c20a994a5d844e7d0ad41e107cdb73a5a"
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_wood_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25"
+    },
+    {
+      "size": 16,
+      "id": 52,
+      "name": "door_stone_closed",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "1e04bb21e6af4c0df0ae271aea4a9fdfc6431e00f8e5837c6c90c05d6589999f"
+    },
+    {
+      "size": 16,
+      "id": 53,
+      "name": "door_stone_open",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+      "recipe": "north wall state; fixed frame / floor seams; aperture [8, 4, 24, 28]",
+      "sha256": "f56ff3f53cfadbfd47edd6ed4f5b25e41cdc62d97269f936c2b0bc87d73672a6"
+    },
+    {
+      "size": 16,
+      "id": 100,
+      "name": "counter_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 0,0",
+      "sha256": "f39923461454f6b6b4f793e12940f7072faa5af62692c2ffb23866358bc82552"
+    },
+    {
+      "size": 16,
+      "id": 101,
+      "name": "counter_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 1,0",
+      "sha256": "ead40f529cd2428854e444893fae069952564ac60d4724d8932d84569f7721ba"
+    },
+    {
+      "size": 16,
+      "id": 102,
+      "name": "counter_wood_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over wood; part 2,0",
+      "sha256": "d206b73f44324dccd393243600e0d0838bcf0defef6ab408526ee3159e0cbcae"
+    },
+    {
+      "size": 16,
+      "id": 103,
+      "name": "counter_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 0,0",
+      "sha256": "19c66a34814e0ea1d8d966ded48b09e76a8d4015e44e32fe84b1e090688195ef"
+    },
+    {
+      "size": 16,
+      "id": 104,
+      "name": "counter_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 1,0",
+      "sha256": "7107a6fc48d1c6fe80ada17c08bed5ea2edf1e02555cd8ad349ea180521ce127"
+    },
+    {
+      "size": 16,
+      "id": 105,
+      "name": "counter_stone_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/counter.png",
+      "recipe": "alpha>=200 crop; fit 3x1 cells; palette16; over stone; part 2,0",
+      "sha256": "3b0f25c364c2270a136f8596ee122ad32ebd8f25f755ece6fa444a49458fe3fb"
+    },
+    {
+      "size": 16,
+      "id": 106,
+      "name": "shelf_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "1bd776c2d7f11095e0ed17c6ed26a825ce629c28925ff20858c934a912496764"
+    },
+    {
+      "size": 16,
+      "id": 107,
+      "name": "shelf_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "7dc06d481292859bcc1b201ba3383c5d123d79524bb8ea4f7e859252283e699b"
+    },
+    {
+      "size": 16,
+      "id": 108,
+      "name": "shelf_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "39b85f8ce4d15c84c6ede6ff964f0ff7785a6b9f37e188634cbcb4b8289130aa"
+    },
+    {
+      "size": 16,
+      "id": 109,
+      "name": "shelf_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "735d0f2f95243a110a6f6f3f13d9b1a28743bd02aa46afb156fdda9bd1e4b048"
+    },
+    {
+      "size": 16,
+      "id": 110,
+      "name": "shelf_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "f3f082c7f1f493e00e57c8d23e28e6db07929bc0ec7370d1eed50238a5669aac"
+    },
+    {
+      "size": 16,
+      "id": 111,
+      "name": "shelf_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "898de6d7b38278b721f9759317f219cedea065a55a39da53795c1abe342c870e"
+    },
+    {
+      "size": 16,
+      "id": 112,
+      "name": "shelf_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "93fef4ab66a129f730a22ffdd1848b07efac5343db883cdecf633b680291a071"
+    },
+    {
+      "size": 16,
+      "id": 113,
+      "name": "shelf_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/shelf.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "dbad24ec17ee5e732c8c1012916f7f2b48d000ebe6973b29b349cd89e8ffcca2"
+    },
+    {
+      "size": 16,
+      "id": 114,
+      "name": "table_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "c932304a29f8361fecbf7133d4a230fd7ffad8206d13a9efc359846f95f8b578"
+    },
+    {
+      "size": 16,
+      "id": 115,
+      "name": "table_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "eea0092300cb15d650591c93c0047ac1b9efda60d33da57f87722d3cb12553a5"
+    },
+    {
+      "size": 16,
+      "id": 116,
+      "name": "table_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "d5c12edae629ed53c06737eb351e16c47b4c4789918d396d400c821fa40694be"
+    },
+    {
+      "size": 16,
+      "id": 117,
+      "name": "table_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "1cba6732a04f2486dbea00cae78774a0ebed99bf180a436eb645cce93ffc28bc"
+    },
+    {
+      "size": 16,
+      "id": 118,
+      "name": "table_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "6386da71baf2327bd1b21980512858915224eebef7d2c6c2ac11d265658dce7b"
+    },
+    {
+      "size": 16,
+      "id": 119,
+      "name": "table_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "3fb85955a0731efe741ef5a610df8155da581888b875c6f163486c6dfc8b6a39"
+    },
+    {
+      "size": 16,
+      "id": 120,
+      "name": "table_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "c731d3b5c1f5980d9265d87836d552ae86a689c8814f46c28002e4a72d69076b"
+    },
+    {
+      "size": 16,
+      "id": 121,
+      "name": "table_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/table.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "ead738977b14cdc2a857ca1d881bea007b101eb83538cb94b68c97f1290b6091"
+    },
+    {
+      "size": 16,
+      "id": 122,
+      "name": "chair_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+      "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over wood; part 0,0",
+      "sha256": "4d3dda3cd900ae132dd50c0e12b637abe490204a9e481719185fad779c7964f9"
+    },
+    {
+      "size": 16,
+      "id": 123,
+      "name": "chair_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/chair.png",
+      "recipe": "alpha>=200 crop; fit 1x1 cells; palette16; over stone; part 0,0",
+      "sha256": "7c5c62b507caa97a3f9b9fd5b3a50033067f4f51277796e1081aa9c5bfc520bb"
+    },
+    {
+      "size": 16,
+      "id": 124,
+      "name": "bed_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,0",
+      "sha256": "3293fe0658586f7a4298b99c97ab6800c003f86e166b6a25d5adc448a8d245d2"
+    },
+    {
+      "size": 16,
+      "id": 125,
+      "name": "bed_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over wood; part 0,1",
+      "sha256": "a7e76c91c37e000e71ec7ce23ceb5bb3df67e36239ce279fac64d085d124eeb3"
+    },
+    {
+      "size": 16,
+      "id": 126,
+      "name": "bed_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,0",
+      "sha256": "9b909f65db030494a874dcc128566565642ede743e54aa989b4bdbd131cf2208"
+    },
+    {
+      "size": 16,
+      "id": 127,
+      "name": "bed_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/bed.png",
+      "recipe": "alpha>=200 crop; fit 1x2 cells; palette16; over stone; part 0,1",
+      "sha256": "ff3330b8ce71958267bd0d22a0837b114032843f6b13ff42f1e5b7675d8e44cd"
+    },
+    {
+      "size": 16,
+      "id": 128,
+      "name": "fireplace_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,0",
+      "sha256": "6cd000288d10260c02093c0036d5dc40cf87008b92aa0e0e3557461461cfb0e1"
+    },
+    {
+      "size": 16,
+      "id": 129,
+      "name": "fireplace_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,0",
+      "sha256": "390afd2b6caf6d5c3114984b65d7de1db364a3df3a1ddfaf74e83d203d18db68"
+    },
+    {
+      "size": 16,
+      "id": 130,
+      "name": "fireplace_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 0,1",
+      "sha256": "182091c0edc434c3d3a06a3745e34eb535e25c6a2650aaec2c1dcbdfed0d72a7"
+    },
+    {
+      "size": 16,
+      "id": 131,
+      "name": "fireplace_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over wood; part 1,1",
+      "sha256": "58590d4ae2662ac952e099a38e12802dbc645240ac0dabe58ebda30a97d03b55"
+    },
+    {
+      "size": 16,
+      "id": 132,
+      "name": "fireplace_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,0",
+      "sha256": "895a2728c3690755a45026cee2e67951a6f631e086c948763b0a2d737f63215e"
+    },
+    {
+      "size": 16,
+      "id": 133,
+      "name": "fireplace_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,0",
+      "sha256": "3b3523fd75eb73e9c0ae37691ec0b23071e44965ce05088fc2697e0b129f155a"
+    },
+    {
+      "size": 16,
+      "id": 134,
+      "name": "fireplace_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 0,1",
+      "sha256": "b83d56a814bed55bd9fab4bf46f620db090a4900dc5494d8b01790009e82f8a3"
+    },
+    {
+      "size": 16,
+      "id": 135,
+      "name": "fireplace_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/fireplace.png",
+      "recipe": "alpha>=200 crop; fit 2x2 cells; palette16; over stone; part 1,1",
+      "sha256": "cc8650137ca90f6df8424b3b5fa9e05d592832edd57fef25e9cbfc029c851742"
+    },
+    {
+      "size": 16,
+      "id": 136,
+      "name": "rug_wood_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,0",
+      "sha256": "bcaf329b97948e012f12ba6bc06454ae1b11c81c731766af5dba331ec2a56991"
+    },
+    {
+      "size": 16,
+      "id": 137,
+      "name": "rug_wood_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,0",
+      "sha256": "86eb5012567981d7a107d8165e05e46d5f9144dc5f65ae3c22d932b33b959327"
+    },
+    {
+      "size": 16,
+      "id": 138,
+      "name": "rug_wood_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,0",
+      "sha256": "050f5f933a849f7d62b234a61a8661fdf49661a6f22124921c4497b97dbea609"
+    },
+    {
+      "size": 16,
+      "id": 139,
+      "name": "rug_wood_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 0,1",
+      "sha256": "96a30971cf2c5f102cc5c1841ed880d7e02c23eafb80272df25bbc3e90b3681c"
+    },
+    {
+      "size": 16,
+      "id": 140,
+      "name": "rug_wood_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 1,1",
+      "sha256": "d821b06e506a29e9b0c126def86d3a46c4589986d3fb684f28a14aa1320d3c77"
+    },
+    {
+      "size": 16,
+      "id": 141,
+      "name": "rug_wood_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over wood; part 2,1",
+      "sha256": "9b446e2841d185b4073543fd015b29676edd3165280a92c2adae8d9afa3f8b5b"
+    },
+    {
+      "size": 16,
+      "id": 142,
+      "name": "rug_stone_0_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,0",
+      "sha256": "2d5d18af2659812316a9418b3f75d26bd53baaa0f52d86c3f13aff3988aecdaa"
+    },
+    {
+      "size": 16,
+      "id": 143,
+      "name": "rug_stone_1_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,0",
+      "sha256": "f718fa57fdd57dc170446672933acd48946ef904cfba1f08333c0cf3066bd092"
+    },
+    {
+      "size": 16,
+      "id": 144,
+      "name": "rug_stone_2_0",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,0",
+      "sha256": "1d60dffc5bbfb76493135162556f14c57baf91114606759a173c3206202ce4ec"
+    },
+    {
+      "size": 16,
+      "id": 145,
+      "name": "rug_stone_0_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 0,1",
+      "sha256": "b3e1609e1b13cf9cbe44bc6b2b9dad3dd5ee4afa9fe3ca72c276e8447fa55c04"
+    },
+    {
+      "size": 16,
+      "id": 146,
+      "name": "rug_stone_1_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 1,1",
+      "sha256": "83b4d5668e16ce40ef90a04e231f002fe7700a17c30aa274e08d80f118be0f67"
+    },
+    {
+      "size": 16,
+      "id": 147,
+      "name": "rug_stone_2_1",
+      "source": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+      "recipe": "alpha>=200 crop; fit 3x2 cells; palette16; over stone; part 2,1",
+      "sha256": "27464dfe4963f9faaf31d2d912e066e85219cba77680bae16f7400947eab4cee"
+    }
+  ]
+}
