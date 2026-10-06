@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #56](https://github.com/TomTomYoung/DQ1Editor/pull/56) のmaster反映を確認しました。基準commitは `959844f712e9e3f93421025031c0db99c29f1643` です。室内の最低13用途を生成原画12枚から32px原稿・16px派生の各72枚へ展開しました。木床・石床それぞれの壁8形状と開閉扉、家具7用途を含み、素材管理は34コレクションです。詳細は [室内の最低部材r001](./interior-generated-r001.md) を参照します。次はcastleの最低12用途です。矩形室内の手動配置用candidateで、通行・接触・遷移、正式採用と既存マップ切替は別工程です。
+2026-10-06 (JST) に [PR #57](https://github.com/TomTomYoung/DQ1Editor/pull/57) のmaster反映を確認しました。基準commitは `b76c04fb646729acdabe3381e3095a88561bfb3e` です。城内の最低12用途を、新規生成原画5枚と室内原画5枚の再利用から32px原稿・16px派生の各72枚へ展開しました。壁16形状の自動接続、床2種、開閉扉、柱・玉座・上下階段・延長手すり・矩形絨毯を含み、素材管理は36コレクションです。詳細は [城内の最低部材r001](./castle-generated-r001.md) を参照します。次はdungeonの最低9用途です。扉と床別物体は手動配置のcandidateで、通行・接触・階段遷移、正式採用と既存マップ切替は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[城内の最低部材r001](./castle-generated-r001.md) — 12用途、壁16状態、床別物体、原画・変換・検証記録
 
 [室内の最低部材r001](./interior-generated-r001.md) — 13用途、原画12枚、手動の部屋・家具配置、変換・検証記録
 
@@ -138,9 +140,7 @@ barrier
 その後:
 
 ```text
-town tileset
-interior tileset
-castle tileset
+town / interior / castle の最低部材はcandidate制作済み。追加装飾・正式採用は後続
 dungeon tileset
 hero 4方向×2歩行frame
 NPC

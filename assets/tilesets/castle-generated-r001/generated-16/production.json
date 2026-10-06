@@ -1,0 +1,24 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "castle-generated-r001",
+  "collection_id": "castle-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 72,
+  "minimum_role_keys": 12,
+  "generation_calls": 5,
+  "reused_sources": 5,
+  "method": "image generation -> archived RGBA -> BOX32 / castle16 palette -> modular composition and 2px seams -> BOX16 / same palette",
+  "animations": 0,
+  "autotiles": 1,
+  "manual_aipaint_used": false,
+  "limitations": [
+    "東西方向の壁用扉。開閉は手動状態。",
+    "床2種ごとの複数マス組み立て。手すりは横延長、絨毯は縦横延長。",
+    "壁16形状の角には床色の細い目地。",
+    "通行・接触・遷移は未設定。"
+  ]
+}

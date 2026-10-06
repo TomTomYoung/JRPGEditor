@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "batch": "castle-generated-r001",
+  "base_commit": "b76c04fb646729acdabe3381e3095a88561bfb3e",
+  "method": "image generation -> archived RGBA -> BOX32 / castle16 palette -> modular composition and 2px seams -> BOX16 / same palette",
+  "sources": {
+    "pillar": {
+      "path": "source/generated/pillar.png",
+      "sha256": "d5a83c446c945c47907b38459ffd79a2b16977b3046c3fa1de2c84270cb4bf8e",
+      "size": [
+        887,
+        1774
+      ],
+      "crop": [
+        259,
+        106,
+        627,
+        1666
+      ],
+      "reused": false,
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/pillar.en.txt",
+      "japanese_prompt": "source/prompts/pillar.ja.txt"
+    },
+    "throne": {
+      "path": "source/generated/throne.png",
+      "sha256": "4a3ce5b6e01c01a4110858c150416b3782868f202960fdcdfe10dc7691776ccd",
+      "size": [
+        1230,
+        1278
+      ],
+      "crop": [
+        252,
+        61,
+        979,
+        1180
+      ],
+      "reused": false,
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/throne.en.txt",
+      "japanese_prompt": "source/prompts/throne.ja.txt"
+    },
+    "stairs-up": {
+      "path": "source/generated/stairs-up.png",
+      "sha256": "0e44b649a252a80cec732762bacd46260e3cd234d9fb3b06203660c6fdc98e04",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        167,
+        147,
+        1088,
+        1105
+      ],
+      "reused": false,
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/stairs-up.en.txt",
+      "japanese_prompt": "source/prompts/stairs-up.ja.txt"
+    },
+    "stairs-down": {
+      "path": "source/generated/stairs-down.png",
+      "sha256": "851802319f83b024ca40da34eb0e3ddc23a2aca99f357984aa4595cefcd05276",
+      "size": [
+        1254,
+        1254
+      ],
+      "crop": [
+        146,
+        198,
+        1108,
+        1041
+      ],
+      "reused": false,
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/stairs-down.en.txt",
+      "japanese_prompt": "source/prompts/stairs-down.ja.txt"
+    },
+    "railing": {
+      "path": "source/generated/railing.png",
+      "sha256": "1f43173920eda1c959f9045f764d103eb0900684e8619f43a9372a15be1afde1",
+      "size": [
+        2172,
+        724
+      ],
+      "crop": [
+        197,
+        169,
+        1976,
+        580
+      ],
+      "reused": false,
+      "transparent_requested": true,
+      "english_prompt": "source/prompts/railing.en.txt",
+      "japanese_prompt": "source/prompts/railing.ja.txt"
+    },
+    "stone-floor": {
+      "path": "../interior-generated-r001/source/generated/stone-floor.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "4438bdfbe850ae21b82abf3a9b8bfcf0b3865a695d0d6510ce61e2480e6ac89b",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/stone-floor.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/stone-floor.ja.txt",
+      "reference": null,
+      "reused": true
+    },
+    "wall": {
+      "path": "../interior-generated-r001/source/generated/wall.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "397497a5a612b3e5c701563a62e3d258af1bc06b722181b7920714adb0f37233",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/wall.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/wall.ja.txt",
+      "reference": null,
+      "reused": true
+    },
+    "door-closed": {
+      "path": "../interior-generated-r001/source/generated/door-closed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "214e94601b7e073d8a16c0349e58d3890fca97e07452b74a2c45d0df01a0f138",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/door-closed.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/door-closed.ja.txt",
+      "reference": null,
+      "reused": true
+    },
+    "door-open": {
+      "path": "../interior-generated-r001/source/generated/door-open.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3fc1c64ba4daa72163ea3918ac6726b4e1d4d9062948ef0a80b9cd3e1d0351fe",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "transparent_requested": false,
+      "english_prompt": "../interior-generated-r001/source/prompts/door-open.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/door-open.ja.txt",
+      "reference": "source/generated/door-closed.png",
+      "reused": true
+    },
+    "rug": {
+      "path": "../interior-generated-r001/source/generated/rug.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "ff5c1c3e7d87bd200497ff04a58b00c02787fccc44c99ecfaf861d4f278d2c8c",
+      "crop": [
+        75,
+        165,
+        1465,
+        856
+      ],
+      "transparent_requested": true,
+      "english_prompt": "../interior-generated-r001/source/prompts/rug.en.txt",
+      "japanese_prompt": "../interior-generated-r001/source/prompts/rug.ja.txt",
+      "reference": null,
+      "reused": true
+    }
+  },
+  "generation_calls": 5,
+  "reused_sources": 5,
+  "alpha_threshold": 200,
+  "object_margin": 4,
+  "door_aperture_32": [
+    8,
+    4,
+    24,
+    28
+  ],
+  "object_cells": {
+    "pillar": [
+      1,
+      2
+    ],
+    "throne": [
+      2,
+      2
+    ],
+    "stairs-up": [
+      2,
+      2
+    ],
+    "stairs-down": [
+      2,
+      2
+    ],
+    "railing": [
+      3,
+      1
+    ],
+    "rug": [
+      3,
+      3
+    ]
+  },
+  "floor_crops": [
+    [
+      0,
+      0,
+      627,
+      627
+    ],
+    [
+      627,
+      627,
+      1254,
+      1254
+    ]
+  ],
+  "floor_centers": [
+    150,
+    163
+  ],
+  "wall_crop": [
+    0,
+    0,
+    627,
+    627
+  ],
+  "wall_center": 175,
+  "tone_contrast": 1.5,
+  "object_contrast": 1.7,
+  "object_center": 138,
+  "floor_seam_palette_index": 10,
+  "wall_port_palette_index": 12,
+  "wall_margin_32": 2,
+  "stairs_down_center": 175
+}

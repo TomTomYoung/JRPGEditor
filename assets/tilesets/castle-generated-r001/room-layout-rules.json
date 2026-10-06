@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "placement": "bitmask-4 wall network; manually assembled floor-specific objects",
+  "floors": [
+    0,
+    1
+  ],
+  "walls": {
+    "mask_bits": {
+      "N": 1,
+      "E": 2,
+      "S": 4,
+      "W": 8
+    },
+    "tile_ids": {
+      "0": 10,
+      "1": 11,
+      "2": 12,
+      "3": 13,
+      "4": 14,
+      "5": 15,
+      "6": 16,
+      "7": 17,
+      "8": 18,
+      "9": 19,
+      "10": 20,
+      "11": 21,
+      "12": 22,
+      "13": 23,
+      "14": 24,
+      "15": 25
+    },
+    "gutter_32px": 2,
+    "mode": "cutaway masonry with exposed southern face"
+  },
+  "doors": {
+    "closed": 50,
+    "open": 51,
+    "replaces_wall_mask": 10,
+    "virtual_wall_member_for_neighbours": true,
+    "direction": "east-west wall only; front faces south",
+    "paint_after_autotiling": true
+  },
+  "assemblies": {
+    "pillar_floor0": {
+      "role": "pillar",
+      "floor": 0,
+      "width": 1,
+      "height": 2,
+      "grid": [
+        [
+          100
+        ],
+        [
+          101
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "pillar_floor1": {
+      "role": "pillar",
+      "floor": 1,
+      "width": 1,
+      "height": 2,
+      "grid": [
+        [
+          102
+        ],
+        [
+          103
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "throne_floor0": {
+      "role": "throne",
+      "floor": 0,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          104,
+          105
+        ],
+        [
+          106,
+          107
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "throne_floor1": {
+      "role": "throne",
+      "floor": 1,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          108,
+          109
+        ],
+        [
+          110,
+          111
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_up_floor0": {
+      "role": "stairs_up",
+      "floor": 0,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          112,
+          113
+        ],
+        [
+          114,
+          115
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_up_floor1": {
+      "role": "stairs_up",
+      "floor": 1,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          116,
+          117
+        ],
+        [
+          118,
+          119
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_down_floor0": {
+      "role": "stairs_down",
+      "floor": 0,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          120,
+          121
+        ],
+        [
+          122,
+          123
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "stairs_down_floor1": {
+      "role": "stairs_down",
+      "floor": 1,
+      "width": 2,
+      "height": 2,
+      "grid": [
+        [
+          124,
+          125
+        ],
+        [
+          126,
+          127
+        ]
+      ],
+      "repeat_x": false,
+      "repeat_y": false
+    },
+    "railing_floor0": {
+      "role": "railing",
+      "floor": 0,
+      "width": 3,
+      "height": 1,
+      "grid": [
+        [
+          128,
+          129,
+          130
+        ]
+      ],
+      "repeat_x": true,
+      "repeat_y": false
+    },
+    "railing_floor1": {
+      "role": "railing",
+      "floor": 1,
+      "width": 3,
+      "height": 1,
+      "grid": [
+        [
+          131,
+          132,
+          133
+        ]
+      ],
+      "repeat_x": true,
+      "repeat_y": false
+    },
+    "carpet_floor0": {
+      "role": "carpet",
+      "floor": 0,
+      "width": 3,
+      "height": 3,
+      "grid": [
+        [
+          134,
+          135,
+          136
+        ],
+        [
+          137,
+          138,
+          139
+        ],
+        [
+          140,
+          141,
+          142
+        ]
+      ],
+      "repeat_x": true,
+      "repeat_y": true
+    },
+    "carpet_floor1": {
+      "role": "carpet",
+      "floor": 1,
+      "width": 3,
+      "height": 3,
+      "grid": [
+        [
+          143,
+          144,
+          145
+        ],
+        [
+          146,
+          147,
+          148
+        ],
+        [
+          149,
+          150,
+          151
+        ]
+      ],
+      "repeat_x": true,
+      "repeat_y": true
+    }
+  },
+  "gameplay": "not configured",
+  "limitations": [
+    "Wall corners retain a 2px stone-floor joint, also in filled blocks.",
+    "Door is a manual state and not an autotile member; repaint neighbouring wall cells with the door counted as wall.",
+    "Railing extends east-west only.",
+    "Carpet requires at least 3x3 cells.",
+    "Multi-cell objects are opaque floor-specific assemblies."
+  ]
+}

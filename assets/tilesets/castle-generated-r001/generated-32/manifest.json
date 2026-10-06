@@ -1,0 +1,1990 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "castle-generated-r001-32",
+  "name": "城内の最低部材 / 生成 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 384,
+    "height": 192,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "stone_floor",
+      "note": "石床",
+      "group": "floor",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [0, 0, 627, 627]; grayscale center 150; canonical 2px floor seams",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "stone_floor_variant",
+      "note": "石床・明るい差分",
+      "group": "floor",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stone_floor_variant.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/stone-floor.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "crop [627, 627, 1254, 1254]; grayscale center 163; canonical 2px floor seams",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "wall_mask_00",
+      "note": "城壁 00 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "wall_mask_01",
+      "note": "城壁 01 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "wall_mask_02",
+      "note": "城壁 02 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "wall_mask_03",
+      "note": "城壁 03 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "wall_mask_04",
+      "note": "城壁 04 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "wall_mask_05",
+      "note": "城壁 05 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "wall_mask_06",
+      "note": "城壁 06 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 17,
+      "name": "wall_mask_07",
+      "note": "城壁 07 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 18,
+      "name": "wall_mask_08",
+      "note": "城壁 08 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 19,
+      "name": "wall_mask_09",
+      "note": "城壁 09 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 20,
+      "name": "wall_mask_10",
+      "note": "城壁 10 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 21,
+      "name": "wall_mask_11",
+      "note": "城壁 11 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 22,
+      "name": "wall_mask_12",
+      "note": "城壁 12 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 23,
+      "name": "wall_mask_13",
+      "note": "城壁 13 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 24,
+      "name": "wall_mask_14",
+      "note": "城壁 14 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 25,
+      "name": "wall_mask_15",
+      "note": "城壁 15 / N1 E2 S4 W8",
+      "group": "wall",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 50,
+      "name": "door_closed",
+      "note": "東西壁の扉・閉",
+      "group": "door",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_closed.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-closed.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 51,
+      "name": "door_open",
+      "note": "東西壁の扉・開",
+      "group": "door",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/door_open.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/door-open.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "EW wall fixed frame; aperture [8, 4, 24, 28]",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 100,
+      "name": "pillar_floor0_0_0",
+      "note": "柱・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/pillar_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 1x2; floor0; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 101,
+      "name": "pillar_floor0_0_1",
+      "note": "柱・床0 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/pillar_floor0_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 1x2; floor0; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 102,
+      "name": "pillar_floor1_0_0",
+      "note": "柱・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/pillar_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 1x2; floor1; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 103,
+      "name": "pillar_floor1_0_1",
+      "note": "柱・床1 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/pillar_floor1_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/pillar.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 1x2; floor1; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 104,
+      "name": "throne_floor0_0_0",
+      "note": "玉座・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 105,
+      "name": "throne_floor0_1_0",
+      "note": "玉座・床0 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor0_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 106,
+      "name": "throne_floor0_0_1",
+      "note": "玉座・床0 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor0_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 107,
+      "name": "throne_floor0_1_1",
+      "note": "玉座・床0 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor0_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 108,
+      "name": "throne_floor1_0_0",
+      "note": "玉座・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 109,
+      "name": "throne_floor1_1_0",
+      "note": "玉座・床1 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor1_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 110,
+      "name": "throne_floor1_0_1",
+      "note": "玉座・床1 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor1_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 111,
+      "name": "throne_floor1_1_1",
+      "note": "玉座・床1 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/throne_floor1_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/throne.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 112,
+      "name": "stairs_up_floor0_0_0",
+      "note": "上り階段・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 113,
+      "name": "stairs_up_floor0_1_0",
+      "note": "上り階段・床0 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor0_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 114,
+      "name": "stairs_up_floor0_0_1",
+      "note": "上り階段・床0 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor0_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 115,
+      "name": "stairs_up_floor0_1_1",
+      "note": "上り階段・床0 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor0_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 116,
+      "name": "stairs_up_floor1_0_0",
+      "note": "上り階段・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 117,
+      "name": "stairs_up_floor1_1_0",
+      "note": "上り階段・床1 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor1_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 118,
+      "name": "stairs_up_floor1_0_1",
+      "note": "上り階段・床1 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor1_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 119,
+      "name": "stairs_up_floor1_1_1",
+      "note": "上り階段・床1 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_up_floor1_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-up.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 120,
+      "name": "stairs_down_floor0_0_0",
+      "note": "下り階段・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 121,
+      "name": "stairs_down_floor0_1_0",
+      "note": "下り階段・床0 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor0_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 122,
+      "name": "stairs_down_floor0_0_1",
+      "note": "下り階段・床0 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor0_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 123,
+      "name": "stairs_down_floor0_1_1",
+      "note": "下り階段・床0 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor0_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor0; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 124,
+      "name": "stairs_down_floor1_0_0",
+      "note": "下り階段・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 256,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 125,
+      "name": "stairs_down_floor1_1_0",
+      "note": "下り階段・床1 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor1_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 288,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 126,
+      "name": "stairs_down_floor1_0_1",
+      "note": "下り階段・床1 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor1_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 0,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 320,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 127,
+      "name": "stairs_down_floor1_1_1",
+      "note": "下り階段・床1 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/stairs_down_floor1_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/stairs-down.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 2x2; floor1; part 1,1; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 352,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 128,
+      "name": "railing_floor0_0_0",
+      "note": "手すり・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor0; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 129,
+      "name": "railing_floor0_1_0",
+      "note": "手すり・床0 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor0_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor0; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 130,
+      "name": "railing_floor0_2_0",
+      "note": "手すり・床0 / 3列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor0_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor0; part 2,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 131,
+      "name": "railing_floor1_0_0",
+      "note": "手すり・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor1; part 0,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 132,
+      "name": "railing_floor1_1_0",
+      "note": "手すり・床1 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor1_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor1; part 1,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 133,
+      "name": "railing_floor1_2_0",
+      "note": "手すり・床1 / 3列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/railing_floor1_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/castle-generated-r001/source/generated/railing.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x1; floor1; part 2,0; preserve aspect",
+        "reused_original": false
+      },
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 134,
+      "name": "carpet_floor0_0_0",
+      "note": "絨毯・床0 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 0,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 135,
+      "name": "carpet_floor0_1_0",
+      "note": "絨毯・床0 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 1,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 136,
+      "name": "carpet_floor0_2_0",
+      "note": "絨毯・床0 / 3列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 2,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 137,
+      "name": "carpet_floor0_0_1",
+      "note": "絨毯・床0 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 0,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 138,
+      "name": "carpet_floor0_1_1",
+      "note": "絨毯・床0 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 1,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 139,
+      "name": "carpet_floor0_2_1",
+      "note": "絨毯・床0 / 3列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_2_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 2,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 140,
+      "name": "carpet_floor0_0_2",
+      "note": "絨毯・床0 / 1列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_0_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 0,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 141,
+      "name": "carpet_floor0_1_2",
+      "note": "絨毯・床0 / 2列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_1_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 1,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 142,
+      "name": "carpet_floor0_2_2",
+      "note": "絨毯・床0 / 3列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor0_2_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor0; part 2,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 143,
+      "name": "carpet_floor1_0_0",
+      "note": "絨毯・床1 / 1列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_0_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 0,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 144,
+      "name": "carpet_floor1_1_0",
+      "note": "絨毯・床1 / 2列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_1_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 1,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 145,
+      "name": "carpet_floor1_2_0",
+      "note": "絨毯・床1 / 3列1段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_2_0.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 2,0; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 146,
+      "name": "carpet_floor1_0_1",
+      "note": "絨毯・床1 / 1列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_0_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 0,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 147,
+      "name": "carpet_floor1_1_1",
+      "note": "絨毯・床1 / 2列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_1_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 1,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 148,
+      "name": "carpet_floor1_2_1",
+      "note": "絨毯・床1 / 3列2段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_2_1.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 2,1; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 256,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 149,
+      "name": "carpet_floor1_0_2",
+      "note": "絨毯・床1 / 1列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_0_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 0,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 288,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 150,
+      "name": "carpet_floor1_1_2",
+      "note": "絨毯・床1 / 2列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_1_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 1,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 320,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 151,
+      "name": "carpet_floor1_2_2",
+      "note": "絨毯・床1 / 3列3段",
+      "group": "object",
+      "tags": [
+        "castle",
+        "candidate",
+        "generated"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/carpet_floor1_2_2.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/rug.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "alpha200/128; fit 3x3; floor1; part 2,2; stretch nine-slice",
+        "reused_original": true
+      },
+      "rect": {
+        "x": 352,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [
+    {
+      "id": "castle-wall",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 10,
+        "1": 11,
+        "2": 12,
+        "3": 13,
+        "4": 14,
+        "5": 15,
+        "6": 16,
+        "7": 17,
+        "8": 18,
+        "9": 19,
+        "10": 20,
+        "11": 21,
+        "12": 22,
+        "13": 23,
+        "14": 24,
+        "15": 25
+      }
+    }
+  ],
+  "groups": []
+}
