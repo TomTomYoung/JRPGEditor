@@ -1,0 +1,23 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "mountain-variation-generated-r001",
+  "collection_id": "mountain-variation-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 3,
+  "representatives": 3,
+  "new_tiles": 2,
+  "reused_tiles": 1,
+  "distinct_pixel_images": 3,
+  "generation_calls_completed": 3,
+  "animations": 0,
+  "autotiles": 0,
+  "limitations": [
+    "既存山をバイト再利用。新規双峰・稜線は画像生成から縮小・減色。",
+    "外周32px2画素・16px1画素を既存山へ固定。",
+    "通行・遭遇率・ゲーム適用・正式採用は別工程。"
+  ]
+}

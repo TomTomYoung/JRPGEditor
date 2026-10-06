@@ -1,0 +1,108 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "mountain-variation-generated-r001-16",
+  "name": "山差分3ID / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 48,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "mountain",
+      "note": "既存山 / byte reuse",
+      "group": "mountain",
+      "tags": [
+        "candidate",
+        "mountain",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/mountain.png",
+        "original_repository_path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/mountain.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "mountain_twin",
+      "note": "双峰 / candidate",
+      "group": "mountain",
+      "tags": [
+        "candidate",
+        "mountain",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/mountain_twin.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/mountain_twin.png",
+        "conversion_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "mountain_ridge",
+      "note": "低い稜線 / candidate",
+      "group": "mountain",
+      "tags": [
+        "candidate",
+        "mountain",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/mountain_ridge.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/mountain_ridge.png",
+        "conversion_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/mountain-variation-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "mountain",
+      "name": "山"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
