@@ -1,0 +1,155 @@
+{
+  "date": "2026-10-06",
+  "browser": "133.0.6943.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "brazier-generated-r001-32",
+      "context_phase_panels": 20,
+      "tiles": 4,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "brazier-generated-r001-32-0.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "brazier-generated-r001-32-1.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "brazier-generated-r001-32-2.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": 3,
+          "filename": "brazier-generated-r001-32-3.png",
+          "dimensions": [
+            32,
+            32
+          ]
+        }
+      ],
+      "source_png_http_reads": 4,
+      "unique_provenance_and_source_urls": 7,
+      "manual_frame_pixel_checks": 4,
+      "repeat_pixel_checks": 4,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "samples": 38,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 4,
+      "editor_animations": 1,
+      "editor_playback": [
+        {
+          "animation": "brazier-flame",
+          "distinct_frames": 4
+        }
+      ]
+    },
+    {
+      "collection": "brazier-generated-r001-16",
+      "context_phase_panels": 20,
+      "tiles": 4,
+      "representatives": 1,
+      "animation_filter": 1,
+      "animations": 1,
+      "status": "candidate",
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "brazier-generated-r001-16-0.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 1,
+          "filename": "brazier-generated-r001-16-1.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 2,
+          "filename": "brazier-generated-r001-16-2.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "id": 3,
+          "filename": "brazier-generated-r001-16-3.png",
+          "dimensions": [
+            16,
+            16
+          ]
+        }
+      ],
+      "source_png_http_reads": 4,
+      "unique_provenance_and_source_urls": 7,
+      "manual_frame_pixel_checks": 4,
+      "repeat_pixel_checks": 4,
+      "autotile_masks": 0,
+      "playback": {
+        "phases": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "samples": 38,
+        "all_selected_pixels_match": true,
+        "all_map_pixels_match": true
+      },
+      "editor_tiles": 4,
+      "editor_animations": 1,
+      "editor_playback": [
+        {
+          "animation": "brazier-flame",
+          "distinct_frames": 4
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport_width": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0,
+    "overflow_elements": [
+      {
+        "id": "sampleCanvas",
+        "right": 401
+      }
+    ]
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "All4 brazier frames per size; one 600ms loop and all4 phases; timed sample pixels; editor playback; no gameplay apply."
+}

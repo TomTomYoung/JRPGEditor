@@ -1,0 +1,54 @@
+{
+  "base_commit": "93f3d40102bb6cab3ab7603706f1fb2142151cb6",
+  "source": {
+    "path": "source/brazier-sheet.png",
+    "sha256": "8f78e39c0207e04f4bf913fc43592f3088c13638091881376af03a9ede879171"
+  },
+  "crops": [
+    [
+      40,
+      0,
+      640,
+      600
+    ],
+    [
+      610,
+      0,
+      1210,
+      600
+    ],
+    [
+      40,
+      600,
+      640,
+      1200
+    ],
+    [
+      610,
+      600,
+      1210,
+      1200
+    ]
+  ],
+  "palette": [
+    "#852a16",
+    "#c34812",
+    "#ef7115",
+    "#ffa72b",
+    "#ffd54d",
+    "#fff0ac",
+    "#17191c",
+    "#303238",
+    "#50545b",
+    "#777979",
+    "#a3a39a",
+    "#523320",
+    "#79502c",
+    "#a06a32",
+    "#c18a47",
+    "#d8b47a"
+  ],
+  "resize": "source alpha>=128, BOX to28x28, nearest palette, alpha>=128, place at2,2 on32 canvas; 16px via BOX and same quantizer",
+  "support": "Copy f0 support at y>=20 and non-flame palette colors at y>=14. Remove other frames support colors at y>=14 before compositing. All modifications recorded. At16px, remove non-flame pixels from each downsampled frame and copy the f0 non-flame mask and pixels to every frame to avoid mixed flame/rim colors. Record all derived adjustments.",
+  "generation_calls": 1
+}
