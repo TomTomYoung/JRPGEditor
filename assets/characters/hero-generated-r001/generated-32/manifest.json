@@ -1,0 +1,318 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "hero-generated-r001-32",
+  "name": "主人公4方向歩行 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 64,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "hero_down_0",
+      "note": "主人公 / down / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_down_0.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "hero_down_1",
+      "note": "主人公 / down / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_down_1.png",
+        "derived": false,
+        "frame": 1,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "hero_left_0",
+      "note": "主人公 / left / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_left_0.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "hero_left_1",
+      "note": "主人公 / left / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_left_1.png",
+        "derived": false,
+        "frame": 1,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 4,
+      "name": "hero_right_0",
+      "note": "主人公 / right / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_right_0.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 5,
+      "name": "hero_right_1",
+      "note": "主人公 / right / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_right_1.png",
+        "derived": false,
+        "frame": 1,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 6,
+      "name": "hero_up_0",
+      "note": "主人公 / up / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_up_0.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 7,
+      "name": "hero_up_1",
+      "note": "主人公 / up / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "walk",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_up_1.png",
+        "derived": false,
+        "frame": 1,
+        "original_repository_path": "assets/characters/hero-generated-r001/source/generated/hero-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "hero-down",
+      "frames": [
+        0,
+        1
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "hero-left",
+      "frames": [
+        2,
+        3
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "hero-right",
+      "frames": [
+        4,
+        5
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "hero-up",
+      "frames": [
+        6,
+        7
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "down",
+      "name": "down"
+    },
+    {
+      "id": "left",
+      "name": "left"
+    },
+    {
+      "id": "right",
+      "name": "right"
+    },
+    {
+      "id": "up",
+      "name": "up"
+    }
+  ],
+  "provenance": {
+    "method": "generated-sheet-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
