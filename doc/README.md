@@ -22,11 +22,13 @@
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
 
-2026-10-06 (JST) に [PR #62](https://github.com/TomTomYoung/DQ1Editor/pull/62) のmaster反映を確認しました。基準commitは `838dfc5001961239e54aa43934e79a7f9ef463ec` です。商人merchantの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・主人公と村人と兵士および5地域の比較を保存し、素材管理は46コレクションです。詳細は [商人歩行r001](./merchant-generated-r001.md) を参照します。次は僧侶・治療役priest_healerの4方向×2歩行フレームです。全素材はcandidateで、移動AI・会話・売買サービス・正式採用は別工程です。
+2026-10-06 (JST) に [PR #63](https://github.com/TomTomYoung/DQ1Editor/pull/63) のmaster反映を確認しました。基準commitは `1c0131e68e10f8f7b5e2c992196561352037288a` です。僧侶・治療役priest_healerの4方向×2歩行フレームを32px原稿・16px派生の各8枚として制作しました。透過・4ループ・既存4人物と5地域の比較を保存し、素材管理は48コレクションです。詳細は [僧侶・治療役歩行r001](./priest-generated-r001.md) を参照します。最小NPC4役と主人公の40歩行枠が各寸法で揃いました。次は物体12用途の参照整理と不足4枠（宝箱の閉・開、転移マーカー、汎用イベント物体）です。全素材はcandidateで、移動AI・会話・治療サービス・正式採用は別工程です。
 
 ---
 
 ## ドキュメント一覧
+
+[僧侶・治療役歩行r001](./priest-generated-r001.md) — 生成りの長衣と紫の肩布、4方向8枠、5人物比較、最小40歩行枠の充足確認
 
 [商人歩行r001](./merchant-generated-r001.md) — 帽子・深緑の服・左腰の革袋、4方向8枠、4人物と5地域の比較
 
@@ -151,7 +153,7 @@ barrier
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
-hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。merchantもcandidate制作済み。次はpriest_healer
+hero 4方向×2歩行frame はcandidate制作済み。villagerもcandidate制作済み。soldier_guardもcandidate制作済み。merchantもcandidate制作済み。priest_healerもcandidate制作済み。最小40歩行枠が揃い、次は物体の不足補完
 NPC
 chest / sign / door / stairs / service sign
 UI / effect
