@@ -23,6 +23,8 @@ Manifestには動く光だけを登録し、ID0〜3がf0〜f3です。既存obje
 - 編集画面へ各4枚・1定義を受け渡し、両寸法とも異なる4コマを時間再生。390px幅でページ横溢れ0、ページ例外・HTTP失敗0。
 - 既存の関連Node111件と静的検査成功。全体Node・既存ブラウザー回帰はGitHub CIで確認し、PRへ結果を記録します。
 
+再現時のPython・Pillow・NumPy・Chromiumとスクリーンショット用フォントはevidence/environment.jsonに記録しました。ブラウザー検証にはPlaywrightとChromiumを使います。日本語表示の撮影用にDQ1_FONT_CSSで任意のフォントCSSを追加できます。これは製品のCSS変更ではありません。
+
 [検証証跡](../assets/objects/warp-generated-r001/evidence/) に画素・Manifest・ブラウザーJSON、PNG/GIF、Node実行記録を保存しています。候補の承認・ゲーム側の転移先・発火条件・当たり判定・適用は実施していません。
 
 ```sh
