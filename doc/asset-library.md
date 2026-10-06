@@ -2,7 +2,7 @@
 
 作成日: 2026-09-09。対象ベース: `1c26fe02cfd4f1bf96704bb8249236bc90ea6681`。
 
-更新日: 2026-10-06 (JST)。PR #61マージ後のmaster `3b4354e9117b9cdcaa491a3507d43b3bd3012020` を基準に兵士candidateを追加しました。
+更新日: 2026-10-06 (JST)。PR #62マージ後のmaster `838dfc5001961239e54aa43934e79a7f9ef463ec` を基準に商人candidateを追加しました。
 
 ## 入口と役割
 
@@ -18,6 +18,8 @@ python -m http.server 8000
 
 ## 現在のコレクション
 
+商人の `merchant-generated-r001-32` と `merchant-generated-r001-16` は各8枚、代表4件、180ms×2コマの4ループです。帽子・深緑の上着・左腰の革袋で区別します。[制作・既存人物との比較](./merchant-generated-r001.md) を参照してください。
+
 兵士の `soldier-generated-r001-32` と `soldier-generated-r001-16` は各8枚、代表4件、180ms×2コマの4ループです。soldier_guardを兜と胸当ての透過人物として登録しました。[制作・既存人物との比較](./soldier-generated-r001.md) を参照してください。
 
 村人の `villager-generated-r001-32` と `villager-generated-r001-16` は各8枚、代表4件、180ms×2コマの4ループです。villager枠の男性村人を透過人物として登録しました。[制作・主人公との比較](./villager-generated-r001.md) を参照してください。
@@ -30,7 +32,7 @@ python -m http.server 8000
 
 室内の `interior-generated-r001-32` と `interior-generated-r001-16` は各72枚・13用途です。壁と家具は手動組み立て、扉は北壁用2状態、暖炉は静止画です。[制作・配置規則](./interior-generated-r001.md) を参照してください。
 
-`assets/catalog.json` の登録は44コレクションです。旧overworldとmonstersの2つ、比較4つ、生成補完・統合・町・室内・城内・ダンジョン・主人公・村人・兵士の19バッチ×32px/16pxの38個で構成します。コレクション間で同じ素材を再利用しているため、登録枚数の単純合計を新作の種類数にはしません。
+`assets/catalog.json` の登録は46コレクションです。旧overworldとmonstersの2つ、比較4つ、生成補完・統合・町・室内・城内・ダンジョン・主人公・村人・兵士・商人の20バッチ×32px/16pxの40個で構成します。コレクション間で同じ素材を再利用しているため、登録枚数の単純合計を新作の種類数にはしません。
 
 フィールドは既存の86チップを読み込みます。代表チップは36件、全フレームは86件、アニメーション定義は17件です。基本地形・差分・水際の代表形状が代表表示に含まれます。数値をHTMLに固定しているのではなく、実際のmanifestから集計します。
 
