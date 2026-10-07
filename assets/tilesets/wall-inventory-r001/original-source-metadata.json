@@ -1,0 +1,48 @@
+{
+  "originals": [
+    {
+      "path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+      "git_blob_sha": "ea95e74b4588e40e48ff3ff891c2e4279d11f450",
+      "bytes": 1484992,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256_recorded_in_conversion": "b8675ae90f5c211abc5abfcaff010a8542069b6fb893360ed1611630a2df7d69",
+      "verification": "Git tree existence + conversion metadata; raw image not locally decoded",
+      "regions": [
+        "town"
+      ]
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+      "git_blob_sha": "786a4bc1cc15d5a061008320a6942717a84090c0",
+      "bytes": 2319102,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256_recorded_in_conversion": "397497a5a612b3e5c701563a62e3d258af1bc06b722181b7920714adb0f37233",
+      "verification": "Git tree existence + conversion metadata; raw image not locally decoded",
+      "regions": [
+        "interior",
+        "castle"
+      ]
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+      "git_blob_sha": "967f9b8496af9511bebeed3fa1195cc656c6b897",
+      "bytes": 2481014,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256_recorded_in_conversion": "dc8cbbc686f1b0768649f44f04476157b516493edd21f7ee02accf821fa1bd68",
+      "verification": "Git tree existence + conversion metadata; raw image not locally decoded",
+      "regions": [
+        "dungeon"
+      ]
+    }
+  ],
+  "limitation": "GitHub contents API did not return base64 for originals above 1MB; raw blob tool only decodes UTF-8. No original-pixel/hash recomputation is claimed."
+}

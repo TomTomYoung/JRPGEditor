@@ -1,0 +1,3483 @@
+{
+  "format": "dq1editor-wall-inventory",
+  "version": 1,
+  "base_commit": "05c16e339de97685c759c053c991355f2ab2d5a2",
+  "catalog_collections": 70,
+  "source_files_modified": false,
+  "new_assets": 0,
+  "generation_calls": 0,
+  "manifest_entries": 708,
+  "basic_wall_pngs": 116,
+  "separately_audited_windows": 6,
+  "excluded_other_tiles": 586,
+  "rows": [
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 300,
+      "name": "house_wall_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_nw.png",
+      "png_sha256": "35041a661edf7ed23f1f947b10bc12e638f19f151152f5b534787b694a222a3a",
+      "rgba_sha256": "f7650b471f0ddd305b49d4f833d8ef1b1d290d3a68820db5dd60cf2b5b208525",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_nw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade nw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 301,
+      "name": "house_wall_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+      "png_sha256": "3c6cd7c307ccdd47a3d52fa3022dd55444cd4fd46d6931de65385a4f9e57c3b3",
+      "rgba_sha256": "f498ad17ae7b3dcf3111b524de70dc22a5d23ab8a02f6af84569de35df713973",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_n.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade n; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 302,
+      "name": "house_wall_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_ne.png",
+      "png_sha256": "5d9e6d283d7574d5d158587a79eb5a295e8635644d23fe9aad9fae5159268154",
+      "rgba_sha256": "e804f927084a30d8aad31cdfe08930a434710fdb91d38eaf33cdcf99b860db61",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_ne.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade ne; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 303,
+      "name": "house_wall_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_w.png",
+      "png_sha256": "f4b37a6826a28691a7eeb5dcba333edfca3b5675b6279b770c18002c7e7fcfb3",
+      "rgba_sha256": "0289e6593e52e2b2021f6e6e2f52fba0d12042da61eac1c69030a60669da32af",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_w.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade w; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 304,
+      "name": "house_wall_center",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_center.png",
+      "png_sha256": "ff960f3f7240e9416675e0c225d6875963d03c5fd23805475d072be7e0624e99",
+      "rgba_sha256": "6fb063326b955ce53e57687597368851214d7a7c5dd498169590a7a655c6fbab",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_center.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade center; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 305,
+      "name": "house_wall_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_e.png",
+      "png_sha256": "b95d37cd45b1438222b3f8a8290f9cf14679b15d166b5dbac107462ee53c9f6f",
+      "rgba_sha256": "1520c6e43c2078e834b1b673459367c85c9183afd5128ef1b8e3daffe3132984",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_e.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade e; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 306,
+      "name": "house_wall_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_sw.png",
+      "png_sha256": "e7af08b87c15ef0e5873dca557837bd2ea89d6f1426be2b7a260a5af6ecbe3ca",
+      "rgba_sha256": "aafb064384a86582bcf31508ecc562cea86c719108643dae7b362414bf9cd289",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_sw.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade sw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 307,
+      "name": "house_wall_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_s.png",
+      "png_sha256": "59e1b884e511b38f69be9d5373660d64929ca1fdfc1ba13add4292c367d86e18",
+      "rgba_sha256": "44c7cdd2628b73d6538047998e9b09a8eaa34cfa199e399f58328aa26b16d945",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_s.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade s; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 308,
+      "name": "house_wall_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_se.png",
+      "png_sha256": "cadf9ffc72c63b4e2999a227901efc4a9694adc881ff9dd7ff1f249b1f4d05ab",
+      "rgba_sha256": "43069111ff4b38a927dafb6c75dcdfd1cdfce439bd5bb7f7ab62144bc9530138",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_se.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade se; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 309,
+      "name": "house_window_top",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_window_top.png",
+      "png_sha256": "541a25f52ce00179c6d1c5809286aee543d86cc6b9b38a5863fd37deded380bc",
+      "rgba_sha256": "e44ddd893725c662cec751432fceded4e2ac86e4343f336e6a49a2e126bfec25",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_top.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 310,
+      "name": "house_window_middle",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_window_middle.png",
+      "png_sha256": "9b153c7993c9244f3b3fde98cabaf78a48624065641f4e5622dc591d1201ed9c",
+      "rgba_sha256": "ec79d8f0370651fabf85c895c86666a8cc65f73a77407542f1f5b8fff55201b8",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_middle.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "region": "town",
+      "size": 32,
+      "id": 311,
+      "name": "house_window_bottom",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-32/source/house_window_bottom.png",
+      "png_sha256": "d2ae4fadcd383355e45c0cd5510fba44c55b898ad305629052ab76a5f9011afe",
+      "rgba_sha256": "3e07c36d80c47f3140692c875c0784a515485f9c022dc88dc0eab333fe24ac06",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_bottom.png",
+        "derived": false,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 3,
+      "name": "wall_fill",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png",
+      "png_sha256": "ca6826f16719c5bc722956c826898e5c33d28a186696a657c75449e02ec9ced9",
+      "rgba_sha256": "393b73cc5b4dcc0de5b71dd5c99e7ae122c821d75843125283b5b64a462a1ad9",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_fill.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "wall texture with paired opposite edges"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png",
+      "png_sha256": "a54d60aadd506a26e6fda0ae4a798dee63bb8a5637db7c1bb93de08dca698d41",
+      "rgba_sha256": "90b3e8b2513a9a3a709a35ade3f5908cb494b13dd105477f40027e37494982a5",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_nw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 11,
+      "name": "wall_wood_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+      "png_sha256": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628",
+      "rgba_sha256": "3d0e0866c50299d0f453ca4d71273a0f3ed13907e573c0d4c3adc1f8669a7326",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_n.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png",
+      "png_sha256": "3540596b89d41910cd522dad0b07196f75bc299ffd4e1c8a6e49f9c3c5614419",
+      "rgba_sha256": "165ecdadc5009b66046a73c67b8988671e6abde6c2eaf76a95489b92888f7fbb",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_ne.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 13,
+      "name": "wall_wood_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png",
+      "png_sha256": "369dbfbb2ec6c34aabff813d32197d4215a749c5a30cc3ea4fec3873dddc0125",
+      "rgba_sha256": "3b11c7d9431b8b7231d1b345e925fee8933dcd037d9ac644393ef9936f9094db",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_w.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 14,
+      "name": "wall_wood_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png",
+      "png_sha256": "0945e6001e64822c4dcd4a5b3ce19f948f7ed64cf83bc209b07db6e6b355558a",
+      "rgba_sha256": "5958d8025871dc5c102de5044ec3ccd0d78111f85d80135693a4dd787a0a6c86",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_e.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png",
+      "png_sha256": "03eaa6f5dfd7c80cc3f49379c5d0d1c7fe515e8aa6c6d53e623217a085c7a9dc",
+      "rgba_sha256": "d643cc78b5435ab19462acc847855f2a4250c8300926bc04114270524d1189ee",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_sw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 16,
+      "name": "wall_wood_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png",
+      "png_sha256": "3702695e99e47bb27549c2ecabc882135bd32558bed331b72f7d797bbfa8470c",
+      "rgba_sha256": "b8a2cbce7ca8fa0ea09bbb9782758044027399a0e4aa8ea1b8a69bd8d1418c77",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_s.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 17,
+      "name": "wall_wood_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png",
+      "png_sha256": "33191e82c0b0e9440e48cc92a596bc2fc4c81f48e96dac7c9bc55417bf858177",
+      "rgba_sha256": "8d7a12c6ab69269313c098cdd06a9b50d397eb94baa805aaca9e7546182c2d84",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_se.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over wood"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png",
+      "png_sha256": "0819075e647c843a0b6ce9a163ea354f6e31d016b5d0226cd6aa171f54e32120",
+      "rgba_sha256": "cbdffeac2be2ef00b1876a0b1a5ac73c9be8aa4bdc7b3c9e9df3dc3e4fc89afc",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_nw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 31,
+      "name": "wall_stone_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png",
+      "png_sha256": "63a9235bddaf9e006d758e47fb5fb5d656ab2c5091de660d2130f7106982b94e",
+      "rgba_sha256": "49ac887e18f904cb87154a57adbe3b848023847a7d7e5696d4c34254041fa7db",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_n.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png",
+      "png_sha256": "389aad7bd3f5bdf5ec0d24a933057d711db44b156d851d55e4fd434e7ee18116",
+      "rgba_sha256": "c5e062c86edf94a0c37aff391420f623a917514edf521520c3d2c546bd9b36ca",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_ne.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 33,
+      "name": "wall_stone_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png",
+      "png_sha256": "71dbaf8426342cd6fc5d03754620e5ca4302d98b1412d0ce6d0c407efa8b60eb",
+      "rgba_sha256": "2924e89e9cc94fb5ac03ced5677ff222ee6a608e2d9b3fb787ea05d1fa13aff0",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_w.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 34,
+      "name": "wall_stone_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png",
+      "png_sha256": "bcfb68514e99cfc4ce3065ce80e52da568ca748cee30778a63469c9f1eb1aff2",
+      "rgba_sha256": "7c94223856f0dee5f1c112271bfa3de924ee59ed4dd6b01451b5d3311ebab24d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_e.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png",
+      "png_sha256": "4909bf869190bdcece4b010d35b3c408bcda845ecf4885afdae110ca412f9d7b",
+      "rgba_sha256": "cf843d6f1c6ca670156242f7f5d050a86497c008aff56b214618451fa928f15b",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_sw.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 36,
+      "name": "wall_stone_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png",
+      "png_sha256": "f876cb1a028a674f68125dc04129865e962bb10bddbc373c4cbe980f49b6138f",
+      "rgba_sha256": "c73c5c8c87cf2c3e6ee91383391faaad46c0478cbe676d18cbb0da8515371a1a",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_s.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over stone"
+      }
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "region": "interior",
+      "size": 32,
+      "id": 37,
+      "name": "wall_stone_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png",
+      "png_sha256": "21132884d16429db8748504a13c741b35ddcf0824ddf157f9fb33760cef7877d",
+      "rgba_sha256": "335807d8ae1f40a6cdabcb9305c37fb454d911fdfc8c756a1572bca22ec51392",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_se.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over stone"
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 10,
+      "name": "wall_mask_00",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_00.png",
+      "png_sha256": "8d95d68bec4d551566292625f6aa48b56ea316fcf5598d4cc78f6da2ecd449ca",
+      "rgba_sha256": "44d1651f1cd7f10b991d2559ab112b148bf56c18dff3941e340acc8930ff3b8d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 11,
+      "name": "wall_mask_01",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_01.png",
+      "png_sha256": "6c91f8a801a82db3df5fd7c8adb109eac4fcb46ba2c58e937ac3c810dcad5296",
+      "rgba_sha256": "f9786d0d86da63373b647b1654b918b01d5362a3d95f13e948e4644ac0cfc738",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 12,
+      "name": "wall_mask_02",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_02.png",
+      "png_sha256": "d9775a28001390b937c829d8c0c9e76ec01bf21b8feb5325898216d265c89c15",
+      "rgba_sha256": "8b087d18a1b1dc0f132b828520d304604fef9e00f7fa9e428a361b9ea98f4b7b",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 13,
+      "name": "wall_mask_03",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_03.png",
+      "png_sha256": "e9873b133b2fc9f47457f7c91c8800023934de9b32295a0355288a5ef8137a12",
+      "rgba_sha256": "a51a0f4c327827883e5feeca6c889a8c2e1fba1d34b8caaa2e7d4049275c7283",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 14,
+      "name": "wall_mask_04",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_04.png",
+      "png_sha256": "dd3b84045b264c92154bd6bbe28ab2d912a7215aabdaaa29df6c8bb402ccb5a3",
+      "rgba_sha256": "a4a200a0af36572ad3359110d66f2fd42c95c857e1c678eb7acd178286ab31c0",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 15,
+      "name": "wall_mask_05",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_05.png",
+      "png_sha256": "959392ea5abbd17515e5debefd215cf95637fa7bd5071d5f76c1011fe79449e1",
+      "rgba_sha256": "6fb001d66960c34ff700fd9d00aebc6093ea1d96a103d918dd61954decc405a2",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 16,
+      "name": "wall_mask_06",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_06.png",
+      "png_sha256": "1bbb6191490bf6aa4d987b6ab012039ee5818f2f88b37d75822b7a6fc8a7d868",
+      "rgba_sha256": "1ebd63d4303281f260aa90230a3afce7c10883936d1a34f9c57a3ae2f777a556",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 17,
+      "name": "wall_mask_07",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_07.png",
+      "png_sha256": "b40489c9bd4dd66e265705071e3cbbee75dd6b1ea9ae58116de90edc45905b16",
+      "rgba_sha256": "7f920d4895267b8ee8b310c82f687507b8e2a048bb3782dd34260f35aa9f9888",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 18,
+      "name": "wall_mask_08",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_08.png",
+      "png_sha256": "417c0a5120b140df6936f2ce0882e0af6484775f294f826e1e234f77131f752c",
+      "rgba_sha256": "a8ad3fd002c878928b5c29561a828363976e90e7936b8bdefdf5fb486c180b73",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 19,
+      "name": "wall_mask_09",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_09.png",
+      "png_sha256": "89fa53e7a100812f9399f9fcf2979480665146b37a8acc283b4173efaa04f82e",
+      "rgba_sha256": "b1a3173ccff14aa16cfeb8711ee0fd25d42ba05d86b5e11c8ef37d101f808884",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 20,
+      "name": "wall_mask_10",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+      "png_sha256": "2a8dd8388419364616f4caa901af4319c71568a965465492e5502e86bc58eaed",
+      "rgba_sha256": "969985dfdd8b5e8679b41dd88d14119d403a34acfc6cfa955b2933bcd0346468",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 21,
+      "name": "wall_mask_11",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_11.png",
+      "png_sha256": "8d65664f230a502451436d5c5db4d0b67f6885eff25894fcbd45a28b289f666c",
+      "rgba_sha256": "1ae756ee2eac40f4699a359981de8e27cfcb7c333ff31920dd0daa89dd02c4f8",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 22,
+      "name": "wall_mask_12",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_12.png",
+      "png_sha256": "9548a09f29d02b2be416def964b8f3f9370368b3f167f4917fd0e972df834cd5",
+      "rgba_sha256": "7261d76c02512fe10c3113ca0b99d680083cf34f86229b68b9a6de142865481f",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 23,
+      "name": "wall_mask_13",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_13.png",
+      "png_sha256": "c35a444d9a94de6b6ab0c88d7af3b270e3f469c089739e77d999968900113b19",
+      "rgba_sha256": "91490aebee7d83c1e4fc5a1ff1b1b034004c33116ccd8bf33bd8ab9b3a1851ac",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 24,
+      "name": "wall_mask_14",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_14.png",
+      "png_sha256": "3682498a3312dac74f794e36554b4409620d240851fd84fd2223e2cf45ba52ae",
+      "rgba_sha256": "5d12f5ef93d3e4372363c77fbdf49032d569b246c8739de2d643cbf5bdd17308",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "region": "castle",
+      "size": 32,
+      "id": 25,
+      "name": "wall_mask_15",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_15.png",
+      "png_sha256": "aa5f481d0aa570c210b3b979a75ca9ae1cf942440602dc8f308c94b6230e6e3d",
+      "rgba_sha256": "1db4d980ef0e0c55763b3222733a7ee010141113ec3c96b83929a632c0e3f3c0",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 10,
+      "name": "wall_mask_00",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_00.png",
+      "png_sha256": "be628f0ae57d9ef0d035117b3faa2deee7ea47aef91d6d83c0abe786ec13f446",
+      "rgba_sha256": "e9424d45209550e475f8feecba40e9c36d69ced5561e0dc9f7db7dd9ead249ba",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 11,
+      "name": "wall_mask_01",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_01.png",
+      "png_sha256": "4163a1fc2e3c2d79c87c088741fb5c4ba72b7c5193ed55e1f4dde70455eb0c39",
+      "rgba_sha256": "c486b7a0e7f63abaed10dea1d134f70b150b8fa099d2ba8907f78d6224b4ad44",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 12,
+      "name": "wall_mask_02",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_02.png",
+      "png_sha256": "074a6a31f10541daee1cbfb3f93eff2cbd043b55ad8f5bb58ad206ccdd1f0785",
+      "rgba_sha256": "a080f9c37159f171d3b1fa31a8fffefcf6cb5b876ca0ceb72ab2522713174e0d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 13,
+      "name": "wall_mask_03",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_03.png",
+      "png_sha256": "f2cd51ec7e60d65aa3dc0f8c6b4560aa0e966fba67a01fede8bc0384353446dd",
+      "rgba_sha256": "ce95c451ee98e5532bd1122164c970e8cf76f71bc4de287342decfd3e2bfe5d5",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 14,
+      "name": "wall_mask_04",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_04.png",
+      "png_sha256": "964546df6fc5cdcb87fabaf5eb83f81357e617ac597fe4559dfe9ea5225c7d4b",
+      "rgba_sha256": "eb1785c0defc8159970962bfa6e75e6bf593d54475dd735b25d21095de2d145b",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 15,
+      "name": "wall_mask_05",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_05.png",
+      "png_sha256": "56cb5bb6288e4dca04abe9a06a82f9ee42f10b8ea02c2be1f796a375d97d748b",
+      "rgba_sha256": "79b8fda895de9aadbc5fbec2d6ccd7f56fdb389db5d694700c9a08063d51e6dc",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 16,
+      "name": "wall_mask_06",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_06.png",
+      "png_sha256": "cdc0b45984a83169da755af2ae87b2cd05981825c57050ecae4aa9e12eab2ca8",
+      "rgba_sha256": "3789a79fa73dbc6a2e6ba3d2971e9b13fd089df837e172f4e09a423ce9f1d8a4",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 17,
+      "name": "wall_mask_07",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_07.png",
+      "png_sha256": "31648bcf9fabe4685c601c586f4909b37493ebbb8173ea85d7ea91e74fdf92a2",
+      "rgba_sha256": "7faddb95537bd417faac662fc62d24f8e475fc4149ab9292b26823c15de64fc1",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 18,
+      "name": "wall_mask_08",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_08.png",
+      "png_sha256": "a3b9bd770d07b95850dd19ff9f623e636d964f8e429e85629ad9d8ff91e6e03b",
+      "rgba_sha256": "b3067d544c63b4cd55eaffa6be95f0d1c8b13d6ea12620ca2c3dd872c28478f8",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 19,
+      "name": "wall_mask_09",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_09.png",
+      "png_sha256": "ec0dc1deed2e35b50c1c929b42eec4a02ceecef0b4f18b96636924d009bf9893",
+      "rgba_sha256": "667f4d3f53cb616091fc39336f64e3f1ef06970db731392356f4cf6350fefe11",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 20,
+      "name": "wall_mask_10",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+      "png_sha256": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6",
+      "rgba_sha256": "2e54a471e75969337d638b012d12b5a0e660db67759902bdf37d2535b7836fa5",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 21,
+      "name": "wall_mask_11",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_11.png",
+      "png_sha256": "5fb82ae1be7488a56b1b21d80e0eeff59dd917b80eeb51f7dfe7125a0a8ed611",
+      "rgba_sha256": "d41503f353b070ba654e2854b6a5f483b58af523ae9ad9c72bd4df4f798649ee",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 22,
+      "name": "wall_mask_12",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_12.png",
+      "png_sha256": "4dd42baeb39e4a3360ef6402f27b90f8080219bd0c6413a398892e4a3b173284",
+      "rgba_sha256": "1d0fb1f3908aea0d6d68d9389aeafd436bccfb618586b77a4eaf7fd08dd7e326",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 23,
+      "name": "wall_mask_13",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_13.png",
+      "png_sha256": "e1c6be7c736bc60b40921214bacacbd5e50ccf7c9bf7b10c0700b79cf12ffdec",
+      "rgba_sha256": "8faf370b7ffaf4f6606455059ffeea3d4af51b9673d7fe3d133745c3364e9619",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 24,
+      "name": "wall_mask_14",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_14.png",
+      "png_sha256": "f882aaa598870ea1dbd74307f5a6e9f1617a4305819d32586599b2a1cdb01060",
+      "rgba_sha256": "d83378e84df8a4f4c5c6e707d18ff3615932270158e5080647d443b505aec4a8",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "region": "dungeon",
+      "size": 32,
+      "id": 25,
+      "name": "wall_mask_15",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_15.png",
+      "png_sha256": "e2fde50b8d0f256930e63559a77abb9ab3a102b240a3b82b3677b325c5786500",
+      "rgba_sha256": "a6ab7ba7ff6a7f9f43f312d799277ee0da9e27ef3c019baed32da0ba038e759f",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 300,
+      "name": "house_wall_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_nw.png",
+      "png_sha256": "5c94e1ec57eae5582bf58776ec72304632e2301825e3b6badd09e5b629843f94",
+      "rgba_sha256": "93120c69f5f4dd4bd95886db0fc27f5fa1a72c73b32391a0efcaf1dbc020120a",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_nw.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade nw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 300,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 301,
+      "name": "house_wall_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+      "png_sha256": "590e30e505b2cdf8ff2783fdda3fdf7b254ee3c823082dbb9c7787659f6af018",
+      "rgba_sha256": "53b42eabe629af3b7a4de4f83e5a5c5b4f5140294fd57bed3a0be2140f2feb42",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_n.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade n; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 301,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 302,
+      "name": "house_wall_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_ne.png",
+      "png_sha256": "8940bdd8bf8313ca0c6f09ea42ba4372def25a5eba69570da78fb3456f423a39",
+      "rgba_sha256": "b2d060a994095d24ba2d50b28f66cf781f91497a8ad0379344bfe3d3b2392b92",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_ne.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade ne; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 302,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 303,
+      "name": "house_wall_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_w.png",
+      "png_sha256": "3e9860608414bb1061b572a6ce2c20a0ffb8d8c1fffd1cf6f4d99507b2f6197b",
+      "rgba_sha256": "0e270733126999c9d8127d60e0823d96b61f119be9297e6c00454147481f48c3",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_w.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade w; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 303,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 304,
+      "name": "house_wall_center",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_center.png",
+      "png_sha256": "5fdf9461c06870d05906fd54565ad0637ec16abb41302cae2657869a9df7269f",
+      "rgba_sha256": "6b97f4b55716f6b80b7a124afe594d8152f4e25dfc2e282532d44d06ef82cfdd",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_center.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade center; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 304,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 305,
+      "name": "house_wall_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_e.png",
+      "png_sha256": "3d26df266ddc07e38d9bc972d17e129cae3c30ac618f8b4d9fc3b347e4c9d983",
+      "rgba_sha256": "c28667e7ebd5c3f4060275acc8630612e52b90ef0347d97b00325bb96efc1f8a",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_e.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade e; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 305,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 306,
+      "name": "house_wall_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_sw.png",
+      "png_sha256": "0bd18a15530a80c905252d8b31ee376b8de35f4408d5dabdc660fe1334396c3f",
+      "rgba_sha256": "7013e781eebbb3965af9a5450dea8691fdb1fe5b4c47059a7add187798cd3578",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_sw.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade sw; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 306,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 307,
+      "name": "house_wall_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_s.png",
+      "png_sha256": "1d162550b5a5ebe379b50edd1d59f761445d2d2abfc2f8d600419a5684f620a3",
+      "rgba_sha256": "d054c735a7474c7c8dd541d82f48c36647a3c5c76606b3953c4ee57048096708",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_s.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade s; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 307,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 308,
+      "name": "house_wall_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_se.png",
+      "png_sha256": "43de4b95b78fca0dcbc319654db93f57c990e21fb70be2138cfde7ab5b6073b7",
+      "rgba_sha256": "2dec8de968b1045a325d9475ba15f8e6b28227bd5049d71baaa2d263e5110db9",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_wall_se.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-wall.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "nine-slice facade se; canonical 2px seams, side posts, eave and foundation",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 308,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 309,
+      "name": "house_window_top",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_window_top.png",
+      "png_sha256": "57eac19530b0ffea4e8fe7878dcc1c4a62f6450acae313ace2c5dc0eb6ff5a44",
+      "rgba_sha256": "0837ea2d4df6a8e2573cd8e5b3413832be748a1b703fc761284997c82d8ad244",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_top.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 309,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 310,
+      "name": "house_window_middle",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_window_middle.png",
+      "png_sha256": "0a641563ff171eadce8116373f4047e21c7feaf728241016628f6a2cf6c62594",
+      "rgba_sha256": "96e2e0fb2f99d48cb199490f4e56a20495abf1e74a5f3a985c2732b36c097a5e",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_middle.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 310,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "region": "town",
+      "size": 16,
+      "id": 311,
+      "name": "house_window_bottom",
+      "role": "window-facade",
+      "png": "assets/tilesets/town-generated-r001/generated-16/source/house_window_bottom.png",
+      "png_sha256": "bb95583ee5888b3ff198bf0cd1b0f80f76222d8d1399caac889becf4283ab059",
+      "rgba_sha256": "bdfa3e36cac90a0f67cbdb4e84b857afaadd8dfc701f00fa2f62812e377f106e",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/house_window_bottom.png",
+        "derived": true,
+        "conversion_repository_path": "assets/tilesets/town-generated-r001/source/conversion.json",
+        "mapping_repository_path": "assets/tilesets/town-generated-r001/id-mapping.json",
+        "usage_repository_path": "assets/tilesets/town-generated-r001/usage-map.json",
+        "original_repository_path": "assets/tilesets/town-generated-r001/source/generated/house-window.png",
+        "prompts_repository_path": "assets/tilesets/town-generated-r001/source/prompts.md",
+        "recipe": "window inside facade; original seam profile fixed",
+        "new_image_generation": true,
+        "derived_from": {
+          "tileset_id": "town-generated-r001-32",
+          "tile_id": 311,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 3,
+      "name": "wall_fill",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_fill.png",
+      "png_sha256": "77db37356686c660d1b7068181f0e50d0d9b4e0e2f5287dd29ab55c191782fa9",
+      "rgba_sha256": "9341d8b3ce0a04903dab8e0f8256ae3013bd063f89f343d3ff306bfe50f0116e",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_fill.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "wall texture with paired opposite edges",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 3,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_nw.png",
+      "png_sha256": "6dab7ee662541e59e2016547459781725fa8a2dc1ef72836c4da917eaf1c571d",
+      "rgba_sha256": "0fe7922bf85e76e726bb875df413d8528976e174ff47fa2d39de289b77ddb339",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_nw.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 11,
+      "name": "wall_wood_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+      "png_sha256": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c",
+      "rgba_sha256": "d9533a489045895003e1c9c45f428c43c064d58f0e78a97302ce7c563c5dc882",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_n.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 11,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_ne.png",
+      "png_sha256": "67f0f1b2a4cedd6a67345387df89f1445bdbc84dd2dc06cd4cadc5ea9052624a",
+      "rgba_sha256": "635157423e6143d8b6336698177cd0f858541fccbe25eb747469191ee4b43e05",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_ne.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 13,
+      "name": "wall_wood_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_w.png",
+      "png_sha256": "ed1c1bd7098cd975942e89652d535227b61aaf05a91b247c8955b5ae75d75dde",
+      "rgba_sha256": "09410071acdd47cc55aacb1306c3195280e765aebb9b2ba746706706dfe20dc6",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_w.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 13,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 14,
+      "name": "wall_wood_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_e.png",
+      "png_sha256": "09aabc3d8fa7ff1279b69aca61518b7ed97145cac886d65479ab4e2b88085a4f",
+      "rgba_sha256": "45e85e451684e312ed3c56bc5b2c3722b91607094ecbd7a8c9a283505310db39",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_e.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 14,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_sw.png",
+      "png_sha256": "32ae469fa4cd878228ceaf1ce80a299482562fbe933a24dfcf06200f35d57fc8",
+      "rgba_sha256": "351016f8d2381081845f976f7932d87d1294c918396efd18850bf160b9a23742",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_sw.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 15,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 16,
+      "name": "wall_wood_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_s.png",
+      "png_sha256": "25a2adddce50b9c1b3976664b123068daf3cae9e1f3b7db7be971bd7e26a10ae",
+      "rgba_sha256": "b231b8d35e725ef72d808a40b3319948350eabab2e5c9ceea844924b5969215d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_s.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 16,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 17,
+      "name": "wall_wood_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_se.png",
+      "png_sha256": "c9519de217ceba813f661e6509036203f7478b94825621f49d03c8e30b6222ea",
+      "rgba_sha256": "51c31fc59c0d02af135e38332f615ac5ce92b693ff5e92996719ca28f5fbb517",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_wood_se.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over wood",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 17,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_nw.png",
+      "png_sha256": "189a579337f0f6680285458b9e4dee34ff6d7b7e74c543f4a83b2cee7e865176",
+      "rgba_sha256": "5de1dcee28dd2c9ff165a7cae10ff0bc1fbe3dc855026c4eb1bba55bfe201845",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_nw.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter nw over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 30,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 31,
+      "name": "wall_stone_n",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_n.png",
+      "png_sha256": "4bbf5881a50a59f600cf68ccefdc444fde91a7f3ff5cc5e14e1b1379da997c9a",
+      "rgba_sha256": "a15892fe5d4dec18ccb8451c131c203863c87ef350d8272a62759ddb46f0db2b",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_n.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter n over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 31,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_ne.png",
+      "png_sha256": "1f6af3c9a70b323a2c4f6f515277b0def0becf75148137a261a89e6537d425a6",
+      "rgba_sha256": "542852bfbfa4f26e4c2c432a9d2c11a40c9c05275cdef31aaa1438d79cb3e9b0",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_ne.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter ne over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 32,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 33,
+      "name": "wall_stone_w",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_w.png",
+      "png_sha256": "5284f5afe3061736a64b21d921d362aa4ffcbf62c6cb6ef5120d4d4411b3c1e3",
+      "rgba_sha256": "343b01e8e59ca47fab3fb9eb6c9691aeb7b2b7f0fe7e1b7411892cc9d0c34d29",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_w.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter w over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 33,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 34,
+      "name": "wall_stone_e",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_e.png",
+      "png_sha256": "95db0d4bc916ebc4f4ae0cff2838d1c1f00b54e1085019e2274094015c3c27e3",
+      "rgba_sha256": "4b1e895ee1daef2818b6946df4534020ac44497ed86293cd735511cd76c85f86",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_e.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter e over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 34,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_sw.png",
+      "png_sha256": "e07745c498c1e235c47a3f6696bc93fa77fa33cee27ba84e805bb04a08c97abe",
+      "rgba_sha256": "df787ded83865185880417c1c97e9c854d5c786445ead00b082a1fed22b850a2",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_sw.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter sw over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 35,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 36,
+      "name": "wall_stone_s",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_s.png",
+      "png_sha256": "68069682af6ab4d06a046c09c7df904a6669cb7adfcc4afeb2b2871d037181ec",
+      "rgba_sha256": "887d66d0ace7e3364b79de6fec89bc780f714d6e9d075b271845c7ca7a1df055",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_s.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter s over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 36,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "region": "interior",
+      "size": 16,
+      "id": 37,
+      "name": "wall_stone_se",
+      "role": "basic-wall",
+      "png": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_se.png",
+      "png_sha256": "98d634faff8ac7f10c2f9d640354fc6f3b04dec447604f9f2f600b673e5ae7ea",
+      "rgba_sha256": "e5335157d43135a7dd56e86a0f051b345ab26cbedd65251448840d77ef69ff6e",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_stone_se.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/interior-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-generated-r001/source/prompts.md",
+        "recipe": "manual room perimeter se over stone",
+        "derived_from": {
+          "tileset_id": "interior-generated-r001-32",
+          "tile_id": 37,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 10,
+      "name": "wall_mask_00",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_00.png",
+      "png_sha256": "3a492c87d6de419d807f1a2eabe3b8a1740a08b078910887b6f685605c575e13",
+      "rgba_sha256": "a440cb620496c971f7b6e94b9369ee0e25d428ddb601180a5812c987dd951073",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_00.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 11,
+      "name": "wall_mask_01",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_01.png",
+      "png_sha256": "4657c4672f2f41f8a5c3ba3d98ae1240d9a5cfe68c888c67fc047e7ae778cb62",
+      "rgba_sha256": "9e30e2f6bf8265470905432b4be5ad61e285f79b5eb4b6e9e7f981e4ad0caacc",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_01.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 11,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 12,
+      "name": "wall_mask_02",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_02.png",
+      "png_sha256": "e6cb4e063a3b3ab7c35e6ac7f46c7a55c5b6c596f99cd8583d58069bc6ebcb3a",
+      "rgba_sha256": "673b7e0e648641951dedcda83dce2933d982693d61fadddeb541a2af78becc6e",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_02.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 13,
+      "name": "wall_mask_03",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_03.png",
+      "png_sha256": "3e9d698a974d712a272a17d1d9f63b34d74dc281e29979178ce713e57ef993b4",
+      "rgba_sha256": "ab9259dde1c7a0a71765cd4b5d4f3b3d0101cdc36e5c59ef7ad002b91c666f50",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_03.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 13,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 14,
+      "name": "wall_mask_04",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_04.png",
+      "png_sha256": "6e2e447354a949f9a336c12dd9a42475cf6d36dcd0bcc384180e9927c62f3d7c",
+      "rgba_sha256": "0513dd41b62ada82c8ad73e5fe1d359247a33af2f13afc3f47caaa4b5ab0a96d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_04.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 14,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 15,
+      "name": "wall_mask_05",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_05.png",
+      "png_sha256": "e1d5d4613c05acde0bf07b825386e85060675978607123320fa130f80cbd032b",
+      "rgba_sha256": "8010df6b8ae71b3102ece83ad1faa3e13d9b975ee46082d7c1d89820be36847a",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_05.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 15,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 16,
+      "name": "wall_mask_06",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_06.png",
+      "png_sha256": "882fda5c87c34b0fbdeb4c87ab7a87aacbb05b7cbfb596d8a4f6cb55e46b9088",
+      "rgba_sha256": "e72b4f1c4daecbfd5e32817f0bd4ce5ddd554830df8d506e8bebabd350905883",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_06.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 16,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 17,
+      "name": "wall_mask_07",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_07.png",
+      "png_sha256": "614b6a89f0df39370208e2dc234d71a160c345d8a3ac641fd3abeb2c8a85487a",
+      "rgba_sha256": "a5582f2cfa4e35b20469f9311d2be70be3c2786ebdf58e44e3f68b1c33315b29",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_07.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 17,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 18,
+      "name": "wall_mask_08",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_08.png",
+      "png_sha256": "f9067fd2ed4d938fc6a08a14667ecdc0401b74ba0f0f690d8e23dd90eae60684",
+      "rgba_sha256": "09d56c25ddaf6085128db25d24f6507f7188e40c2ca57668e4601ffeb20c584d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_08.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 18,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 19,
+      "name": "wall_mask_09",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_09.png",
+      "png_sha256": "64fe234b06e3b4b90646db2ff09f2311bec47ff32e4d4edd30e3989dc39544d5",
+      "rgba_sha256": "f79377493c74f152d5e534ad379c071f182d2ed48c7d829fac3091139bd317ba",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_09.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 19,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 20,
+      "name": "wall_mask_10",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+      "png_sha256": "35b3f9b969684e55af594b99792f88afe10d685f235928fbcc2ae154fe4818c0",
+      "rgba_sha256": "add557ed8a56938ae113201c25774efe9d5de4130e40e95b1c800cb421c9c576",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_10.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 20,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 21,
+      "name": "wall_mask_11",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_11.png",
+      "png_sha256": "0209253bd1534efc7004b9bc325ea37f0035b1ccbe847d6a74fdb128eb6d6172",
+      "rgba_sha256": "32d12e0167bcef0db2936620ec2d4da8a2a585686af6bab4f9f57fcfee05905a",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_11.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 21,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 22,
+      "name": "wall_mask_12",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_12.png",
+      "png_sha256": "a6ecdae66ea7559cb2cde6fb6b3ca216d6843eba4312bf0339e8701d8581ce03",
+      "rgba_sha256": "2b768e58051a860006c99f37ec0e57b54f25c90dcb6771118d731a8c60027e36",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_12.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 22,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 23,
+      "name": "wall_mask_13",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_13.png",
+      "png_sha256": "e46075ad87ad025244f3647ad70c44a37ead00866d52ef1cf2b81c9134c357aa",
+      "rgba_sha256": "b8d616cc5e5ffff0e72cd07a3c44c74ebdbbc439738bc76f15ca9c97669c8c38",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_13.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 23,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 24,
+      "name": "wall_mask_14",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_14.png",
+      "png_sha256": "f4fe2471c1221f97b1c1d07b48efa9131f71d0ed7a2ffa9ac7a484851539f66a",
+      "rgba_sha256": "eb75c3bb0926f0303d91632dec1416be87178c7aa4ddbedfc02d41965a32521b",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_14.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 24,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "region": "castle",
+      "size": 16,
+      "id": 25,
+      "name": "wall_mask_15",
+      "role": "basic-wall",
+      "png": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_15.png",
+      "png_sha256": "d498a8f7bdc1cccfc110e9e2c9860e56dabcfda1429ee700d06b28199f2c5c25",
+      "rgba_sha256": "5a72fecb04990ea546daa1f0529b1a8653d994c5b95d832c539311c507a16656",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_15.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-generated-r001/source/generated/wall.png",
+        "conversion_repository_path": "assets/tilesets/castle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/castle-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": true,
+        "derived_from": {
+          "tileset_id": "castle-generated-r001-32",
+          "tile_id": 25,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 10,
+      "name": "wall_mask_00",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_00.png",
+      "png_sha256": "b46642ff183c20a6afeec71b1d78189eed9f39f7575fba1167b8089ac48ceb8b",
+      "rgba_sha256": "245f5eaf22475085a836444ba943e45734a1cc7c951555cffd8181a04e65dddb",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_00.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 0; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 10,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 11,
+      "name": "wall_mask_01",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_01.png",
+      "png_sha256": "ec20e34d71b9d06f1e2a51139e65915bc5c3c2fd4dd7acc2a0dc4f4e6abf5a3c",
+      "rgba_sha256": "769d4b743c55d329c20a4ad6245195e9b86d469160f1f6908d030858a5053612",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_01.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 1; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 11,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 12,
+      "name": "wall_mask_02",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_02.png",
+      "png_sha256": "bb167162ce608669672e0b9b7b1816d4b2e203866de2dc81aef94f1797190cbe",
+      "rgba_sha256": "40ba8741bb67d29aa8a1f95be9f8adcf369f62b5e5392fab759ea8434a64fc48",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_02.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 2; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 12,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 13,
+      "name": "wall_mask_03",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_03.png",
+      "png_sha256": "9236398dd5312eef2a6755dbdfb6941182cfb166dd6e2c86ab721a690c33dcaa",
+      "rgba_sha256": "5684f3a9cacf84aeeb91c60c5a0e4daaef52235c97fe6987a8768c6f4a4ba0f8",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_03.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 3; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 13,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 14,
+      "name": "wall_mask_04",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_04.png",
+      "png_sha256": "d28d87b5fc237ff97fd6712d5f3f05d0f541ef43348c3215108e3326df43d987",
+      "rgba_sha256": "db390e48cecc1881695b215cb0b9ef13d092a9534bd4d3dadf3627a01a5ab8e2",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_04.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 4; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 14,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 15,
+      "name": "wall_mask_05",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_05.png",
+      "png_sha256": "be355d558369b69370608335e1212206b4f11d315c7fe8f43583f463235b405b",
+      "rgba_sha256": "58c12350d4fc610cf8f2de11a0faef8b2f8313efbed2d2728103d9f79a924bfb",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_05.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 5; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 15,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 16,
+      "name": "wall_mask_06",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_06.png",
+      "png_sha256": "57ce9b99b10436379734b2a3670007bedc6c593093e76186a63e8c74c0e4737c",
+      "rgba_sha256": "2b876a53485bda3e08c982f4d5122db4b6cb12fa35cf8232651f15b0e0821e27",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_06.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 6; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 16,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 17,
+      "name": "wall_mask_07",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_07.png",
+      "png_sha256": "2d009ee684d984d6198aa662a0ceb5b826c0498821f9f33aac6735537ba69f17",
+      "rgba_sha256": "4b1b1dce8f5d46aee7cb46fa595af38b45ce611f89b97e00dfaf6ebecefa6093",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_07.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 7; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 17,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 18,
+      "name": "wall_mask_08",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_08.png",
+      "png_sha256": "e2650be0b3a22fef6e5e5e9b18e98b8eef5bf895d4887a38a9da1dcffb877898",
+      "rgba_sha256": "70bb063ef290124ba6859dcfb5ca76f69de8e4149c78bfd0715bc194325c0fee",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_08.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 8; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 18,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 19,
+      "name": "wall_mask_09",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_09.png",
+      "png_sha256": "d7a49e5bc443fbfaaa4e1a392739f379bded91fa754fc5ccb363095bf1b52407",
+      "rgba_sha256": "f9a88398c83a1579674b9ca9c4b6606cd6baf9604635a6eb6e8f03a3965f3171",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_09.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 9; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 19,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 20,
+      "name": "wall_mask_10",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+      "png_sha256": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f",
+      "rgba_sha256": "ce803eaae4307c7e74d2502d627246e05f16e556db46931c42bafced78c01c27",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_10.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 10; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 20,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 21,
+      "name": "wall_mask_11",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_11.png",
+      "png_sha256": "48d67c01ddcfd509645c605d3273a81521e06476a01743c7afbb158d29097bd1",
+      "rgba_sha256": "752f0f1af497fc5bd93af6f9d49f75a8ed6646a3a290f74eca704c11b0e4e211",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_11.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 11; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 21,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 22,
+      "name": "wall_mask_12",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_12.png",
+      "png_sha256": "c5cb67bb4a00e4e732d692b44ac7e737ea370f990ebbb50186830dbf1bada799",
+      "rgba_sha256": "e7ad3b78ee75dee6706d647e9e0a42a27afe05db567aba00ef9ceef80cfddbde",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_12.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 12; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 22,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 23,
+      "name": "wall_mask_13",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_13.png",
+      "png_sha256": "b16ae5590005cb0f53c22bdc099a9091d03a539058f133d60677fdd2c0e9e25a",
+      "rgba_sha256": "1f5e355508707b20e1cfc97ef0a41363a3ee1ee2f5ea5720458b730ee1339db2",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_13.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 13; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 23,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 24,
+      "name": "wall_mask_14",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_14.png",
+      "png_sha256": "3741798d1ef92998186badda23f94be42fc3f6695ec06d0eafdc6ef3fe4c455c",
+      "rgba_sha256": "3cc748ae964b9c2c506c4664c0dd64192e27db777c4f39c5557812f7cd055dfa",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_14.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 14; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 24,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "region": "dungeon",
+      "size": 16,
+      "id": 25,
+      "name": "wall_mask_15",
+      "role": "basic-wall",
+      "png": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_15.png",
+      "png_sha256": "942c0affe002e1b83135a1b496ecdd0db6d910af5a2ff71e009c56ed5b718a5a",
+      "rgba_sha256": "0955d5eef38dec726b9240676e86743418520c3032211a7a917ef3c32c5c078d",
+      "opaque": true,
+      "atlas_pixel_match": true,
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_mask_15.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/source/generated/dungeon-wall.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-generated-r001/source/prompts.md",
+        "recipe": "bitmask-4 15; masonry core and exposed bevels; 2px shared ports",
+        "reused_original": false,
+        "derived_from": {
+          "tileset_id": "dungeon-generated-r001-32",
+          "tile_id": 25,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "region": "town",
+      "size": 32,
+      "manifest_tiles": 158,
+      "basic_wall_tiles": 9,
+      "window_facade_tiles": 3,
+      "wall_autotiles": [],
+      "exact_rgba_unique": 9,
+      "common_safe_mask_pixels": 572,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "interior",
+      "size": 32,
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 17,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [],
+      "exact_rgba_unique": 17,
+      "common_safe_mask_pixels": 0,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "castle",
+      "size": 32,
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 16,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [
+        "castle-wall"
+      ],
+      "exact_rgba_unique": 16,
+      "common_safe_mask_pixels": 480,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "dungeon",
+      "size": 32,
+      "manifest_tiles": 52,
+      "basic_wall_tiles": 16,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [
+        "dungeon-wall"
+      ],
+      "exact_rgba_unique": 16,
+      "common_safe_mask_pixels": 480,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "town",
+      "size": 16,
+      "manifest_tiles": 158,
+      "basic_wall_tiles": 9,
+      "window_facade_tiles": 3,
+      "wall_autotiles": [],
+      "exact_rgba_unique": 9,
+      "common_safe_mask_pixels": 130,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "interior",
+      "size": 16,
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 17,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [],
+      "exact_rgba_unique": 17,
+      "common_safe_mask_pixels": 0,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "castle",
+      "size": 16,
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 16,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [
+        "castle-wall"
+      ],
+      "exact_rgba_unique": 16,
+      "common_safe_mask_pixels": 120,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    },
+    {
+      "region": "dungeon",
+      "size": 16,
+      "manifest_tiles": 52,
+      "basic_wall_tiles": 16,
+      "window_facade_tiles": 0,
+      "wall_autotiles": [
+        "dungeon-wall"
+      ],
+      "exact_rgba_unique": 16,
+      "common_safe_mask_pixels": 120,
+      "dedicated_damage_sets": 0,
+      "dedicated_moss_sets": 0
+    }
+  ],
+  "exact_rgba_duplicates": [],
+  "dedicated_damage_sets": 0,
+  "dedicated_moss_sets": 0,
+  "compatible_edge_checks": 2996,
+  "compatible_edge_pixels": 71904,
+  "compatible_edge_mismatches": 0,
+  "invalid_pair_examples": [
+    {
+      "region": "castle",
+      "size": 32,
+      "a": 12,
+      "side": 1,
+      "b": 10,
+      "label": "invalid_port_pair_example",
+      "pixels": 32,
+      "mismatches": 28,
+      "expected_compatible": false
+    },
+    {
+      "region": "dungeon",
+      "size": 32,
+      "a": 12,
+      "side": 1,
+      "b": 10,
+      "label": "invalid_port_pair_example",
+      "pixels": 32,
+      "mismatches": 28,
+      "expected_compatible": false
+    },
+    {
+      "region": "castle",
+      "size": 16,
+      "a": 12,
+      "side": 1,
+      "b": 10,
+      "label": "invalid_port_pair_example",
+      "pixels": 16,
+      "mismatches": 14,
+      "expected_compatible": false
+    },
+    {
+      "region": "dungeon",
+      "size": 16,
+      "a": 12,
+      "side": 1,
+      "b": 10,
+      "label": "invalid_port_pair_example",
+      "pixels": 16,
+      "mismatches": 14,
+      "expected_compatible": false
+    }
+  ],
+  "global_same_position_overlay_safe_pixels": 0,
+  "next_batch": "dungeon wall: damage + moss, each 16 shapes, protected 32px [4,4,28,24) core; 16px [2,2,14,12)"
+}
