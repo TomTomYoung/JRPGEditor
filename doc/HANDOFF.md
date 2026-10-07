@@ -7,7 +7,7 @@
 
 2026-10-07 (JST) に [PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80) のmaster反映を確認しました。基準commitは `bb12f92d3970339876716fccd12c13e62aa0e477` です。
 
-PR #79マージ後のmaster `3eefb8cc1306f6adcb28fabf01020613b4c763c7` を基準に、[ダンジョン壁差分r001](./dungeon-wall-variation-generated-r001.md) を制作・表示検証しました。既存の基本壁16形状と床2種をバイト保持し、生成原画から損傷・苔を各16形状へ展開。32px原稿・16px派生は各50枚（新規32・再利用18）、壁autotileは3定義です。素材管理72コレクション。次は壁差分の他地域展開とP1残項目の範囲を確認します。異なるrule間は対応maskの手動配置とし、ゲーム適用・正式採用は別工程です。
+PR #80マージ後のmaster `bb12f92d3970339876716fccd12c13e62aa0e477` を基準に、[P1残項目と壁の展開範囲](./p1-scope-r001.md) を確認しました。地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足しています。室内壁の16状態autotileは未制作です。損傷・苔はダンジョン各16形状まで制作済みで、次は城内の損傷・苔を各16形状へ展開します。町・室内の差分は別設計とし、P1全体の完了とはしません。素材管理72コレクションを保持し、ゲーム適用・正式採用は別工程です。
 
 詳細進捗:
 
@@ -280,10 +280,10 @@ grass-variation-generated-r001: 各4ID（再利用A/B、新規C/D）、32px4種�
 次に作るべき素材:
 
 ```text
-森林差分の最低2種類（既存森林を保持し、新規1種を32px原稿・16px派生で追加）
+城内壁の損傷・苔を各16形状へ展開（32px原稿・16px派生、各50枚の独立candidate）
 ```
 
-次バッチの制作・検証範囲は [制作計画10.23](./asset-production-plan.md#1023-次バッチ-森林差分の最低2種類) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作・検証範囲は [制作計画10.32](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -302,20 +302,16 @@ cave_entrance
 barrier
 ```
 
-次:
+現在の充足と残課題:
 
 ```text
-生成版水際16形状×4フレームと沼3フレームはcandidateで制作済み。草原と土の境界14形状もcandidate制作済み。草原と砂漠の境界14形状もcandidate制作済み。草原と沼の静止境界14形状もcandidate制作済み。草／沼境界14形状と全面沼の3コマもcandidate制作済み。生成版フィールドの統合candidateも制作済み。町の最低18用途と室内の最低13用途もcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み
-生成版の道路16形状と橋端部4方向はcandidateで制作済み。異種地形境界の追加接続
-town tilesetの追加装飾・正式採用は残課題
-interior tilesetの追加装飾・多方向扉・自動ブラシ・正式採用は残課題
-castle tilesetの追加装飾・多方向扉・縦手すり・正式採用は残課題
-dungeon tileset
-hero 4方向×2歩行frame
-NPC
-map object / event sprite
-UI / effect
-battle backgrounds
+生成フィールド、4地域最低52用途、最小人物40歩行枠、物体12用途、最小構成・補足配置はcandidate制作・表示検証済み
+地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足
+城内・ダンジョンの基本壁と、町の土道・石道は16状態autotile済み
+室内壁は矩形用の手動配置17部材で、16状態autotileは未制作
+ダンジョン壁の損傷・苔は各16形状済み。次は城内壁の損傷・苔各16形状（制作計画10.32）
+町・室内の壁差分、窓/扉合成、多方向扉、角の岸・橋下の水は別工程
+追加NPC・特殊動作、地域の追加装飾、UI、戦闘背景、戦闘effect、正式採用・ゲーム適用は残課題
 ```
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
@@ -409,7 +405,7 @@ git diff --check
 
 monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
 
-前回の素材バッチPR #49では、head `6680152af7aebbff5b8cc7d230c9b695697c2485` の [Node tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500254) と [Asset library tests](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37207500241) が成功しています。バッチ固有の画素照合・実ブラウザ確認は [草／土境界の検証記録](./overworld-grass-dirt-generated-r001.md) を参照します。これらは記載したcommit・バッチの結果で、Track A/Cの残課題全体の検証完了を意味しません。
+直近の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。今回の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。Track A/Cの残課題全体の完了を意味しません。
 
 ---
 
@@ -429,7 +425,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
 → 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。次は壁差分の他地域展開とP1残項目の範囲確認（制作計画10.31）
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。次は城内壁の損傷・苔各16形状（制作計画10.32）。室内壁16状態化は別のP1残課題
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

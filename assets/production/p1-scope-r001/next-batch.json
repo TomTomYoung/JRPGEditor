@@ -1,0 +1,147 @@
+{
+  "status": "planned-not-produced",
+  "batch": "castle-wall-variation-generated-r001",
+  "reference_collection": "castle-generated-r001",
+  "generation_requests": [
+    "wall_damage",
+    "wall_moss"
+  ],
+  "generation_unit": "two new reference edits from existing castle wall_mask_15; never recolor dungeon damage/moss as a substitute",
+  "sizes": [
+    32,
+    16
+  ],
+  "editable_core": {
+    "32": [
+      4,
+      4,
+      28,
+      24
+    ],
+    "16": [
+      2,
+      2,
+      14,
+      12
+    ]
+  },
+  "coordinate_convention": "x0,y0 inclusive; x1,y1 exclusive",
+  "preserve": "all pixels outside core, including wall faces, bevels, floor gutter and ports; preserve original PNGs",
+  "ids": {
+    "floor": [
+      0,
+      1
+    ],
+    "base": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "damage": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "moss": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+    ]
+  },
+  "per_size": {
+    "tiles": 50,
+    "reused_tiles": 18,
+    "new_tiles": 32,
+    "wall_shapes": 16,
+    "wall_styles": 3,
+    "autotiles": 3,
+    "animations": 0
+  },
+  "autotile_scope": "One rule per style. Mixed styles use manual matching-mask IDs; existing brush recognizes only members of the selected rule. No automatic cross-rule connectivity.",
+  "candidate": true,
+  "user_approved": false,
+  "gameplay_applied": false,
+  "required_evidence": [
+    "two originals, EN/JA prompts, reference and conversion settings",
+    "32px and derived16px, masks and full correction record",
+    "all16 shapes x three styles x two sizes; original PNG byte reuse",
+    "matching ports across styles and exposed edges to both floors",
+    "all PNG download/export, wall brush per rule, manual mixed placement",
+    "distinguishable at16px; deterministic reproduction and regression tests"
+  ],
+  "reference_core_rgba_equal_to_dungeon": false,
+  "decision": "Next regional wall-variation batch: castle has the same proven protected-core geometry. Interior16-state autotile remains a separate required P1 gap.",
+  "excluded": [
+    "town/interior wall styles",
+    "interior bitmask16 redesign",
+    "windows and doors",
+    "large missing silhouette",
+    "cross-rule automatic connectivity",
+    "existing maps and gameplay",
+    "formal approval"
+  ],
+  "base_commit": "bb12f92d3970339876716fccd12c13e62aa0e477",
+  "reference_paths": {
+    "32": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_15.png",
+    "16": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_15.png"
+  },
+  "base_palettes": {
+    "32": [
+      "#202d36",
+      "#455a66",
+      "#66818a",
+      "#92a0a0",
+      "#b9bab0",
+      "#cfcaa9",
+      "#e7d9ac"
+    ],
+    "16": [
+      "#202d36",
+      "#455a66",
+      "#66818a",
+      "#92a0a0",
+      "#b9bab0",
+      "#cfcaa9",
+      "#e7d9ac"
+    ]
+  }
+}
