@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "batch": "interior-wall-autotile-generated-r001",
+  "base_commit": "e334bad153023d656bf2a2ff92e1924a5d381058",
+  "method": "built-in image generation -> BOX32 / palette5 -> canonical2px material seams / geometric rims / original floor -> BOX16 / palette16 / protected floor restoration",
+  "generation_calls": 1,
+  "source": {
+    "path": "source/generated/partition-material.png",
+    "sha256": "4f7a49aa1659087f92bad0a5251d8d350c731d7db00011ae35b5f975929bc3fb",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  },
+  "reference": {
+    "path": "source/reference-wall-32.png",
+    "original": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png",
+    "resize": "nearest512",
+    "sha256": "dd894cba205722b24104b4aa6a829b5ad5c8ff1ad0dc7c7e3ec94ca2b6da1c3c",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "plan_files": {
+    "next-batch.json": "3c394b7d3d2506336be10a3dd79f6392b453ac22efa0db5784197cd091c394a2",
+    "geometry-contract.json": "5ce995d28bcd593dddf66850ff9ff5f95341c75dd617549b881f7b50979b1a3a",
+    "planned-layout.json": "c2058b80242316ac7c9ee98fecc7028789aa54b3489f99c37bf74f4ad3fa3e6c"
+  },
+  "palette": [
+    "#202D36",
+    "#33433F",
+    "#3E5945",
+    "#568447",
+    "#7CA35B",
+    "#A8BC70",
+    "#6B604E",
+    "#947B53",
+    "#C6A16A",
+    "#E0C48B",
+    "#455A66",
+    "#66818A",
+    "#92A0A0",
+    "#39738B",
+    "#63A7AF",
+    "#E7D9AC"
+  ],
+  "wall_palette_indices": [
+    0,
+    10,
+    11,
+    12,
+    15
+  ],
+  "south_palette_indices": [
+    0,
+    10,
+    11
+  ],
+  "reuse_sha256": {
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png": "3cc96a601447488174070242216b18af40030af870adc5666eb96559f3379779",
+    "assets/tilesets/interior-generated-r001/generated-32/source/outside_void.png": "81fb7b65703ee3ebb6a3d72bde10e6dcb7247d2384234703447ed284735dd403",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png": "ca6826f16719c5bc722956c826898e5c33d28a186696a657c75449e02ec9ced9",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png": "a54d60aadd506a26e6fda0ae4a798dee63bb8a5637db7c1bb93de08dca698d41",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png": "3540596b89d41910cd522dad0b07196f75bc299ffd4e1c8a6e49f9c3c5614419",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png": "369dbfbb2ec6c34aabff813d32197d4215a749c5a30cc3ea4fec3873dddc0125",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png": "0945e6001e64822c4dcd4a5b3ce19f948f7ed64cf83bc209b07db6e6b355558a",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png": "03eaa6f5dfd7c80cc3f49379c5d0d1c7fe515e8aa6c6d53e623217a085c7a9dc",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png": "3702695e99e47bb27549c2ecabc882135bd32558bed331b72f7d797bbfa8470c",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png": "33191e82c0b0e9440e48cc92a596bc2fc4c81f48e96dac7c9bc55417bf858177",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png": "0819075e647c843a0b6ce9a163ea354f6e31d016b5d0226cd6aa171f54e32120",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png": "63a9235bddaf9e006d758e47fb5fb5d656ab2c5091de660d2130f7106982b94e",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png": "389aad7bd3f5bdf5ec0d24a933057d711db44b156d851d55e4fd434e7ee18116",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png": "71dbaf8426342cd6fc5d03754620e5ca4302d98b1412d0ce6d0c407efa8b60eb",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png": "bcfb68514e99cfc4ce3065ce80e52da568ca748cee30778a63469c9f1eb1aff2",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png": "4909bf869190bdcece4b010d35b3c408bcda845ecf4885afdae110ca412f9d7b",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png": "f876cb1a028a674f68125dc04129865e962bb10bddbc373c4cbe980f49b6138f",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png": "21132884d16429db8748504a13c741b35ddcf0824ddf157f9fb33760cef7877d",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png": "3407240dcb76fea38329251fcab16a5a954a09674d06df04f149e63bb9580099",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_closed.png": "96679d0c312ba09612680465b170d5130ef19094f86b4a03fd4b9690f108e657",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_open.png": "0e6bd7aa4917df800af4952a8a166ebf8d323313f954a8e0a0c3f5a2a657516e",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+    "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png": "e79e80a9af090f6fc7153a094da9e90585bcc2204c8920a24f0bee212a3a380d",
+    "assets/tilesets/interior-generated-r001/generated-16/source/outside_void.png": "5f7df454d1ecc3ab67e887bd31ab56b0616450d0ba279fe81bc7149ca33cd178",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_fill.png": "77db37356686c660d1b7068181f0e50d0d9b4e0e2f5287dd29ab55c191782fa9",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_nw.png": "6dab7ee662541e59e2016547459781725fa8a2dc1ef72836c4da917eaf1c571d",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_ne.png": "67f0f1b2a4cedd6a67345387df89f1445bdbc84dd2dc06cd4cadc5ea9052624a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_w.png": "ed1c1bd7098cd975942e89652d535227b61aaf05a91b247c8955b5ae75d75dde",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_e.png": "09aabc3d8fa7ff1279b69aca61518b7ed97145cac886d65479ab4e2b88085a4f",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_sw.png": "32ae469fa4cd878228ceaf1ce80a299482562fbe933a24dfcf06200f35d57fc8",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_s.png": "25a2adddce50b9c1b3976664b123068daf3cae9e1f3b7db7be971bd7e26a10ae",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_se.png": "c9519de217ceba813f661e6509036203f7478b94825621f49d03c8e30b6222ea",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_nw.png": "189a579337f0f6680285458b9e4dee34ff6d7b7e74c543f4a83b2cee7e865176",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_n.png": "4bbf5881a50a59f600cf68ccefdc444fde91a7f3ff5cc5e14e1b1379da997c9a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_ne.png": "1f6af3c9a70b323a2c4f6f515277b0def0becf75148137a261a89e6537d425a6",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_w.png": "5284f5afe3061736a64b21d921d362aa4ffcbf62c6cb6ef5120d4d4411b3c1e3",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_e.png": "95db0d4bc916ebc4f4ae0cff2838d1c1f00b54e1085019e2274094015c3c27e3",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_sw.png": "e07745c498c1e235c47a3f6696bc93fa77fa33cee27ba84e805bb04a08c97abe",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_s.png": "68069682af6ab4d06a046c09c7df904a6669cb7adfcc4afeb2b2871d037181ec",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_se.png": "98d634faff8ac7f10c2f9d640354fc6f3b04dec447604f9f2f600b673e5ae7ea",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_closed.png": "11a3543d8d48ce4f31023a6355d7941c20a994a5d844e7d0ad41e107cdb73a5a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_closed.png": "1e04bb21e6af4c0df0ae271aea4a9fdfc6431e00f8e5837c6c90c05d6589999f",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_open.png": "f56ff3f53cfadbfd47edd6ed4f5b25e41cdc62d97269f936c2b0bc87d73672a6"
+  },
+  "geometry": {
+    "meaning": "same-floor interior partition line network; wall neighbours N1/E2/S4/W8",
+    "32": {
+      "core": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "arms": {
+        "N": [
+          8,
+          0,
+          24,
+          8
+        ],
+        "E": [
+          24,
+          8,
+          32,
+          24
+        ],
+        "S": [
+          8,
+          24,
+          24,
+          32
+        ],
+        "W": [
+          0,
+          8,
+          8,
+          24
+        ]
+      },
+      "side_rim_px": 2,
+      "north_rim_px": 2,
+      "south_face_px": 4,
+      "seam_band_px": 2
+    },
+    "16": {
+      "core": [
+        4,
+        4,
+        12,
+        12
+      ],
+      "arms": {
+        "N": [
+          4,
+          0,
+          12,
+          4
+        ],
+        "E": [
+          12,
+          4,
+          16,
+          12
+        ],
+        "S": [
+          4,
+          12,
+          12,
+          16
+        ],
+        "W": [
+          0,
+          4,
+          4,
+          12
+        ]
+      },
+      "side_rim_px": 1,
+      "north_rim_px": 1,
+      "south_face_px": 2,
+      "seam_band_px": 1
+    },
+    "rectangles": "half-open x0,y0,x1,y1",
+    "zone_priority": [
+      "south face",
+      "side rim",
+      "north rim",
+      "generated material"
+    ],
+    "virtual_neighbours": "connected arms continue outside the cell when classifying exposed silhouette pixels",
+    "floor_protection": "every pixel outside core + enabled arms is identical to the corresponding original floor PNG"
+  },
+  "tile_ids": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    50,
+    51,
+    52,
+    53
+  ],
+  "autotiles": [
+    {
+      "id": "interior-partition-wood",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 101,
+        "2": 102,
+        "3": 103,
+        "4": 104,
+        "5": 105,
+        "6": 106,
+        "7": 107,
+        "8": 108,
+        "9": 109,
+        "10": 110,
+        "11": 111,
+        "12": 112,
+        "13": 113,
+        "14": 114,
+        "15": 115
+      }
+    },
+    {
+      "id": "interior-partition-stone",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 200,
+        "1": 201,
+        "2": 202,
+        "3": 203,
+        "4": 204,
+        "5": 205,
+        "6": 206,
+        "7": 207,
+        "8": 208,
+        "9": 209,
+        "10": 210,
+        "11": 211,
+        "12": 212,
+        "13": 213,
+        "14": 214,
+        "15": 215
+      }
+    }
+  ],
+  "dependency_sha256": {
+    "assets/tilesets/interior-generated-r001/room-layout-rules.json": "0b441ea5275f1cd13e4a7d166a68f290c6c230c11093f951364cffce281f86cc",
+    "assets/tilesets/interior-generated-r001/palette.json": "4830ca7e85bc0693c1d7fb4070ee7a91c6e87a1f38e53beef4dd15192561d51a",
+    "assets/tilesets/interior-generated-r001/generated-32/manifest.json": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png": "3cc96a601447488174070242216b18af40030af870adc5666eb96559f3379779",
+    "assets/tilesets/interior-generated-r001/generated-32/source/outside_void.png": "81fb7b65703ee3ebb6a3d72bde10e6dcb7247d2384234703447ed284735dd403",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png": "ca6826f16719c5bc722956c826898e5c33d28a186696a657c75449e02ec9ced9",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png": "a54d60aadd506a26e6fda0ae4a798dee63bb8a5637db7c1bb93de08dca698d41",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png": "3540596b89d41910cd522dad0b07196f75bc299ffd4e1c8a6e49f9c3c5614419",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png": "369dbfbb2ec6c34aabff813d32197d4215a749c5a30cc3ea4fec3873dddc0125",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png": "0945e6001e64822c4dcd4a5b3ce19f948f7ed64cf83bc209b07db6e6b355558a",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png": "03eaa6f5dfd7c80cc3f49379c5d0d1c7fe515e8aa6c6d53e623217a085c7a9dc",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png": "3702695e99e47bb27549c2ecabc882135bd32558bed331b72f7d797bbfa8470c",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png": "33191e82c0b0e9440e48cc92a596bc2fc4c81f48e96dac7c9bc55417bf858177",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png": "0819075e647c843a0b6ce9a163ea354f6e31d016b5d0226cd6aa171f54e32120",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png": "63a9235bddaf9e006d758e47fb5fb5d656ab2c5091de660d2130f7106982b94e",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png": "389aad7bd3f5bdf5ec0d24a933057d711db44b156d851d55e4fd434e7ee18116",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png": "71dbaf8426342cd6fc5d03754620e5ca4302d98b1412d0ce6d0c407efa8b60eb",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png": "bcfb68514e99cfc4ce3065ce80e52da568ca748cee30778a63469c9f1eb1aff2",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png": "4909bf869190bdcece4b010d35b3c408bcda845ecf4885afdae110ca412f9d7b",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png": "f876cb1a028a674f68125dc04129865e962bb10bddbc373c4cbe980f49b6138f",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png": "21132884d16429db8748504a13c741b35ddcf0824ddf157f9fb33760cef7877d",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png": "3407240dcb76fea38329251fcab16a5a954a09674d06df04f149e63bb9580099",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_closed.png": "96679d0c312ba09612680465b170d5130ef19094f86b4a03fd4b9690f108e657",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_open.png": "0e6bd7aa4917df800af4952a8a166ebf8d323313f954a8e0a0c3f5a2a657516e",
+    "assets/tilesets/interior-generated-r001/generated-16/manifest.json": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+    "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png": "e79e80a9af090f6fc7153a094da9e90585bcc2204c8920a24f0bee212a3a380d",
+    "assets/tilesets/interior-generated-r001/generated-16/source/outside_void.png": "5f7df454d1ecc3ab67e887bd31ab56b0616450d0ba279fe81bc7149ca33cd178",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_fill.png": "77db37356686c660d1b7068181f0e50d0d9b4e0e2f5287dd29ab55c191782fa9",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_nw.png": "6dab7ee662541e59e2016547459781725fa8a2dc1ef72836c4da917eaf1c571d",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_ne.png": "67f0f1b2a4cedd6a67345387df89f1445bdbc84dd2dc06cd4cadc5ea9052624a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_w.png": "ed1c1bd7098cd975942e89652d535227b61aaf05a91b247c8955b5ae75d75dde",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_e.png": "09aabc3d8fa7ff1279b69aca61518b7ed97145cac886d65479ab4e2b88085a4f",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_sw.png": "32ae469fa4cd878228ceaf1ce80a299482562fbe933a24dfcf06200f35d57fc8",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_s.png": "25a2adddce50b9c1b3976664b123068daf3cae9e1f3b7db7be971bd7e26a10ae",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_se.png": "c9519de217ceba813f661e6509036203f7478b94825621f49d03c8e30b6222ea",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_nw.png": "189a579337f0f6680285458b9e4dee34ff6d7b7e74c543f4a83b2cee7e865176",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_n.png": "4bbf5881a50a59f600cf68ccefdc444fde91a7f3ff5cc5e14e1b1379da997c9a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_ne.png": "1f6af3c9a70b323a2c4f6f515277b0def0becf75148137a261a89e6537d425a6",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_w.png": "5284f5afe3061736a64b21d921d362aa4ffcbf62c6cb6ef5120d4d4411b3c1e3",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_e.png": "95db0d4bc916ebc4f4ae0cff2838d1c1f00b54e1085019e2274094015c3c27e3",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_sw.png": "e07745c498c1e235c47a3f6696bc93fa77fa33cee27ba84e805bb04a08c97abe",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_s.png": "68069682af6ab4d06a046c09c7df904a6669cb7adfcc4afeb2b2871d037181ec",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_se.png": "98d634faff8ac7f10c2f9d640354fc6f3b04dec447604f9f2f600b673e5ae7ea",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_closed.png": "11a3543d8d48ce4f31023a6355d7941c20a994a5d844e7d0ad41e107cdb73a5a",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_closed.png": "1e04bb21e6af4c0df0ae271aea4a9fdfc6431e00f8e5837c6c90c05d6589999f",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_open.png": "f56ff3f53cfadbfd47edd6ed4f5b25e41cdc62d97269f936c2b0bc87d73672a6"
+  }
+}

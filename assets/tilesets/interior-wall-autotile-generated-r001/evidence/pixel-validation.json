@@ -1,0 +1,1058 @@
+{
+  "passed": true,
+  "generation_calls": 1,
+  "tiles": 112,
+  "new_tiles": 64,
+  "reused_tiles": 48,
+  "distinct_rgba_per_size": 56,
+  "source_dependencies": 52,
+  "material_seam_adjustment_pixels": 35,
+  "shape_adjustment_pixels": {
+    "32": 2216,
+    "16": 0
+  },
+  "edge_pixels": 427584,
+  "edge_pixels_by_scope": {
+    "new_rule_all_matching_ports": 49152,
+    "new_rule_to_floor": 3072,
+    "all_mask_star_layout": 72960,
+    "repeat_layout": 4608,
+    "legacy_rooms_and_doors": 55488,
+    "partition_rooms_both_door_states": 242304
+  },
+  "protected_floor_mismatches": 0,
+  "stats": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "wood_floor",
+      "byte_reused": true,
+      "rgba_sha256": "15610a21f6818b0be807656ad2b6cf3050e4e14078075e07dca8a6dbe17a628e",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "stone_floor",
+      "byte_reused": true,
+      "rgba_sha256": "2af4dc34b8e0e21ab4b06b39e4e849f24c10036c1a2632810cd94fb63a5cc85e",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "outside_void",
+      "byte_reused": true,
+      "rgba_sha256": "8010daab6aec5a48317b12db97dfb6c4b0186a46396c10ffd7820123e68f221e",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 3,
+      "name": "wall_fill",
+      "byte_reused": true,
+      "rgba_sha256": "393b73cc5b4dcc0de5b71dd5c99e7ae122c821d75843125283b5b64a462a1ad9",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "byte_reused": true,
+      "rgba_sha256": "90b3e8b2513a9a3a709a35ade3f5908cb494b13dd105477f40027e37494982a5",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_wood_n",
+      "byte_reused": true,
+      "rgba_sha256": "3d0e0866c50299d0f453ca4d71273a0f3ed13907e573c0d4c3adc1f8669a7326",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "byte_reused": true,
+      "rgba_sha256": "165ecdadc5009b66046a73c67b8988671e6abde6c2eaf76a95489b92888f7fbb",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_wood_w",
+      "byte_reused": true,
+      "rgba_sha256": "3b11c7d9431b8b7231d1b345e925fee8933dcd037d9ac644393ef9936f9094db",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_wood_e",
+      "byte_reused": true,
+      "rgba_sha256": "5958d8025871dc5c102de5044ec3ccd0d78111f85d80135693a4dd787a0a6c86",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "byte_reused": true,
+      "rgba_sha256": "d643cc78b5435ab19462acc847855f2a4250c8300926bc04114270524d1189ee",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_wood_s",
+      "byte_reused": true,
+      "rgba_sha256": "b8a2cbce7ca8fa0ea09bbb9782758044027399a0e4aa8ea1b8a69bd8d1418c77",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_wood_se",
+      "byte_reused": true,
+      "rgba_sha256": "8d7a12c6ab69269313c098cdd06a9b50d397eb94baa805aaca9e7546182c2d84",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "byte_reused": true,
+      "rgba_sha256": "cbdffeac2be2ef00b1876a0b1a5ac73c9be8aa4bdc7b3c9e9df3dc3e4fc89afc",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 31,
+      "name": "wall_stone_n",
+      "byte_reused": true,
+      "rgba_sha256": "49ac887e18f904cb87154a57adbe3b848023847a7d7e5696d4c34254041fa7db",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "byte_reused": true,
+      "rgba_sha256": "c5e062c86edf94a0c37aff391420f623a917514edf521520c3d2c546bd9b36ca",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 33,
+      "name": "wall_stone_w",
+      "byte_reused": true,
+      "rgba_sha256": "2924e89e9cc94fb5ac03ced5677ff222ee6a608e2d9b3fb787ea05d1fa13aff0",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 34,
+      "name": "wall_stone_e",
+      "byte_reused": true,
+      "rgba_sha256": "7c94223856f0dee5f1c112271bfa3de924ee59ed4dd6b01451b5d3311ebab24d",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "byte_reused": true,
+      "rgba_sha256": "cf843d6f1c6ca670156242f7f5d050a86497c008aff56b214618451fa928f15b",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 36,
+      "name": "wall_stone_s",
+      "byte_reused": true,
+      "rgba_sha256": "c73c5c8c87cf2c3e6ee91383391faaad46c0478cbe676d18cbb0da8515371a1a",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 37,
+      "name": "wall_stone_se",
+      "byte_reused": true,
+      "rgba_sha256": "335807d8ae1f40a6cdabcb9305c37fb454d911fdfc8c756a1572bca22ec51392",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_wood_closed",
+      "byte_reused": true,
+      "rgba_sha256": "fb26227e2504ac818bbc687d5846ce1d2bebeff41ae76eeb6625cd46ec66cf11",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_wood_open",
+      "byte_reused": true,
+      "rgba_sha256": "94adcb8d9abfce5aa56585ccb02c13220da7c8c6995d5e869041d8fef1064163",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 52,
+      "name": "door_stone_closed",
+      "byte_reused": true,
+      "rgba_sha256": "162837becc8bf93e13f24193135386038355fbe111119adb0a2d4ae9ce6a8d23",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 53,
+      "name": "door_stone_open",
+      "byte_reused": true,
+      "rgba_sha256": "d9b8f0798b364dbf5fc0991dca2f9044e0e32069db9835907caddca696913c64",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 32,
+      "id": 100,
+      "name": "partition_wood_mask_00",
+      "byte_reused": false,
+      "rgba_sha256": "42d8c3281d199ba08aeb383096654a188570c61ea1140005749f4336665be397",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 101,
+      "name": "partition_wood_mask_01",
+      "byte_reused": false,
+      "rgba_sha256": "8c0bc88476f4e7c3c8979264b18825257688f956db388cc33a08dcdb581f1e9c",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 102,
+      "name": "partition_wood_mask_02",
+      "byte_reused": false,
+      "rgba_sha256": "53f5b6ec643d1b09273e280dba5f7a2274300ee4508131c53962f64ece5c5b91",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 103,
+      "name": "partition_wood_mask_03",
+      "byte_reused": false,
+      "rgba_sha256": "fae7a630ebd8e9dd344ba57cb1a709abe6e4f4627d5a60489c345d18e88716b2",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 104,
+      "name": "partition_wood_mask_04",
+      "byte_reused": false,
+      "rgba_sha256": "459a8db1cdec6d40df5d5ca4c9f8d44abeecdc91c9c6e67e9ee090b826adfc4b",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 105,
+      "name": "partition_wood_mask_05",
+      "byte_reused": false,
+      "rgba_sha256": "f0b3849d6f309ba4ac69733e792c004ecc4daeaf1efa55d46efcd574b13cab43",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 106,
+      "name": "partition_wood_mask_06",
+      "byte_reused": false,
+      "rgba_sha256": "df96334be68ec9291d11e3833c79fee7547514ea1ab2767ec3d38b77fb7fa819",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 107,
+      "name": "partition_wood_mask_07",
+      "byte_reused": false,
+      "rgba_sha256": "c828cca56f007431ad350f135dcbabf4344729271e973eac24635558e92bb109",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 108,
+      "name": "partition_wood_mask_08",
+      "byte_reused": false,
+      "rgba_sha256": "b089a8658a82f21b78a06cc396d68e7db3bfae816ed80e8db54144ce6b6419b1",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 109,
+      "name": "partition_wood_mask_09",
+      "byte_reused": false,
+      "rgba_sha256": "f1aa96b5ddc38e771aeb7d3103fd80f12dac5d80c599729fd4d7a8eeef5483a8",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 110,
+      "name": "partition_wood_mask_10",
+      "byte_reused": false,
+      "rgba_sha256": "86165356564945e66171fc4b29e4ac3aa3dab4d26e26d15b705a6184f9503963",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 111,
+      "name": "partition_wood_mask_11",
+      "byte_reused": false,
+      "rgba_sha256": "4976a7d59113bbcc36e302959023f37aee85ba540595c577cc565e9f48bc8a66",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 112,
+      "name": "partition_wood_mask_12",
+      "byte_reused": false,
+      "rgba_sha256": "b13b0ff50165dd52a9cd977702388ed5e71094fb568fb1c869be58435647e719",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 113,
+      "name": "partition_wood_mask_13",
+      "byte_reused": false,
+      "rgba_sha256": "32cdd1760441b7d625ab05d2aecfeab85745a576638bf3065598ef6250963619",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 114,
+      "name": "partition_wood_mask_14",
+      "byte_reused": false,
+      "rgba_sha256": "376545656773d292c80ba48743b3cd93ea7518599ec320b107e0302fc3db1a09",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 115,
+      "name": "partition_wood_mask_15",
+      "byte_reused": false,
+      "rgba_sha256": "b46e3c06d9db00b1db661b9c51bcfd7dd713dcc3ca95fab66f80c43799208903",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 200,
+      "name": "partition_stone_mask_00",
+      "byte_reused": false,
+      "rgba_sha256": "f16498838af226bccf8054602f4ba859422ebfc3806b17e817bb6d78a6624de0",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 201,
+      "name": "partition_stone_mask_01",
+      "byte_reused": false,
+      "rgba_sha256": "d25ad763068314e74844dadbafe28d1ed163b52eb4d1daa6d98a4c8ca8fe1e7f",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 202,
+      "name": "partition_stone_mask_02",
+      "byte_reused": false,
+      "rgba_sha256": "ff64a113f17dca429b59338c9ec318eabec1399011a3405501b8e20d131d522b",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 203,
+      "name": "partition_stone_mask_03",
+      "byte_reused": false,
+      "rgba_sha256": "c0206fdb1bdbac84440d3876e624dd4d607a5195fc2ea1a2ce4d1ed750d4a3d1",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 204,
+      "name": "partition_stone_mask_04",
+      "byte_reused": false,
+      "rgba_sha256": "5625d2ca02261ee808a6e201beea695f3fd2b61b07a025891e319954899b6229",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 205,
+      "name": "partition_stone_mask_05",
+      "byte_reused": false,
+      "rgba_sha256": "7ddb3039ded3d373664fcb67d8a54622fc45a82be07c09ba7f6e623f30fb2514",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 206,
+      "name": "partition_stone_mask_06",
+      "byte_reused": false,
+      "rgba_sha256": "3b57d486368a8a5bc62d7d928d631a3b0786fc91f012c2ceac88dcb681741723",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 207,
+      "name": "partition_stone_mask_07",
+      "byte_reused": false,
+      "rgba_sha256": "3176659ae6a3b6831c7ada3ff649258f98af30a26f882e47b0ea85e17fb8f769",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 208,
+      "name": "partition_stone_mask_08",
+      "byte_reused": false,
+      "rgba_sha256": "51c0f0c283f033648317fc194dcfc1e779a0163df28206ee5746d2df966b580c",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 209,
+      "name": "partition_stone_mask_09",
+      "byte_reused": false,
+      "rgba_sha256": "565e03fa41f9f9d5884b33f99bf3d6674d1478a52d244d311f478c72acebc319",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 210,
+      "name": "partition_stone_mask_10",
+      "byte_reused": false,
+      "rgba_sha256": "40dacf5c1b774ae897d797c31c8a307a16077451f319a64587409252aaa83b6a",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 211,
+      "name": "partition_stone_mask_11",
+      "byte_reused": false,
+      "rgba_sha256": "7460a7621ba11c95cb7854f6723bf8b258ced0234531bf845e47755f109e31c8",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 212,
+      "name": "partition_stone_mask_12",
+      "byte_reused": false,
+      "rgba_sha256": "80c41dad54186f6b93bbcc98753eabb7158340c7d09e86d702674c3310bd64a7",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 213,
+      "name": "partition_stone_mask_13",
+      "byte_reused": false,
+      "rgba_sha256": "d9f771bb5a38d98e2317a8505458f7ae381b7df96626471ca89d9208eb546735",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 214,
+      "name": "partition_stone_mask_14",
+      "byte_reused": false,
+      "rgba_sha256": "892da7b12761b0c1795836574afbe54e92e9c064dfdae16326d6da3be0cae1e6",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 32,
+      "id": 215,
+      "name": "partition_stone_mask_15",
+      "byte_reused": false,
+      "rgba_sha256": "488ad491ba1cc78a3d1cfa422729f2ac40fbb957e960a60a3996285ac7a336e2",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "wood_floor",
+      "byte_reused": true,
+      "rgba_sha256": "00b23a47743765aca695746d2dbdec2ab5e18d690fdddae0e520e5af0bf10973",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "stone_floor",
+      "byte_reused": true,
+      "rgba_sha256": "31a3ecdd21fe31658d597060054a485b4f82ee421f363db85a8e146c67c38e34",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "outside_void",
+      "byte_reused": true,
+      "rgba_sha256": "8e2113cda59a12f9aba3fda5c294f950cadf7e2f83c4f62d83dfb345ef7d0665",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 3,
+      "name": "wall_fill",
+      "byte_reused": true,
+      "rgba_sha256": "9341d8b3ce0a04903dab8e0f8256ae3013bd063f89f343d3ff306bfe50f0116e",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "byte_reused": true,
+      "rgba_sha256": "0fe7922bf85e76e726bb875df413d8528976e174ff47fa2d39de289b77ddb339",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_wood_n",
+      "byte_reused": true,
+      "rgba_sha256": "d9533a489045895003e1c9c45f428c43c064d58f0e78a97302ce7c563c5dc882",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "byte_reused": true,
+      "rgba_sha256": "635157423e6143d8b6336698177cd0f858541fccbe25eb747469191ee4b43e05",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_wood_w",
+      "byte_reused": true,
+      "rgba_sha256": "09410071acdd47cc55aacb1306c3195280e765aebb9b2ba746706706dfe20dc6",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_wood_e",
+      "byte_reused": true,
+      "rgba_sha256": "45e85e451684e312ed3c56bc5b2c3722b91607094ecbd7a8c9a283505310db39",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "byte_reused": true,
+      "rgba_sha256": "351016f8d2381081845f976f7932d87d1294c918396efd18850bf160b9a23742",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_wood_s",
+      "byte_reused": true,
+      "rgba_sha256": "b231b8d35e725ef72d808a40b3319948350eabab2e5c9ceea844924b5969215d",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_wood_se",
+      "byte_reused": true,
+      "rgba_sha256": "51c31fc59c0d02af135e38332f615ac5ce92b693ff5e92996719ca28f5fbb517",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "byte_reused": true,
+      "rgba_sha256": "5de1dcee28dd2c9ff165a7cae10ff0bc1fbe3dc855026c4eb1bba55bfe201845",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 31,
+      "name": "wall_stone_n",
+      "byte_reused": true,
+      "rgba_sha256": "a15892fe5d4dec18ccb8451c131c203863c87ef350d8272a62759ddb46f0db2b",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "byte_reused": true,
+      "rgba_sha256": "542852bfbfa4f26e4c2c432a9d2c11a40c9c05275cdef31aaa1438d79cb3e9b0",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 33,
+      "name": "wall_stone_w",
+      "byte_reused": true,
+      "rgba_sha256": "343b01e8e59ca47fab3fb9eb6c9691aeb7b2b7f0fe7e1b7411892cc9d0c34d29",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 34,
+      "name": "wall_stone_e",
+      "byte_reused": true,
+      "rgba_sha256": "4b1e895ee1daef2818b6946df4534020ac44497ed86293cd735511cd76c85f86",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "byte_reused": true,
+      "rgba_sha256": "df787ded83865185880417c1c97e9c854d5c786445ead00b082a1fed22b850a2",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 36,
+      "name": "wall_stone_s",
+      "byte_reused": true,
+      "rgba_sha256": "887d66d0ace7e3364b79de6fec89bc780f714d6e9d075b271845c7ca7a1df055",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 37,
+      "name": "wall_stone_se",
+      "byte_reused": true,
+      "rgba_sha256": "e5335157d43135a7dd56e86a0f051b345ab26cbedd65251448840d77ef69ff6e",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_wood_closed",
+      "byte_reused": true,
+      "rgba_sha256": "1bf6cf04a62e84bbe1b6545b3eb0c3bd55a7b0c137db018ec771e9ac6b2eecc8",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_wood_open",
+      "byte_reused": true,
+      "rgba_sha256": "f5c7baaeb88ecb6013d79dc6bcd2fcb208158eb9996e5d6f7fb2373407e2707a",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 52,
+      "name": "door_stone_closed",
+      "byte_reused": true,
+      "rgba_sha256": "9cf373068efeb262ee27d613b31e150111c572b2d4bf38ef7ab0317ca4ede4a8",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 53,
+      "name": "door_stone_open",
+      "byte_reused": true,
+      "rgba_sha256": "aa49abb91346f715790c439ae68902b0cbfc65427a1753b85262f20d7c8e95d1",
+      "protected_floor_mismatches": null
+    },
+    {
+      "size": 16,
+      "id": 100,
+      "name": "partition_wood_mask_00",
+      "byte_reused": false,
+      "rgba_sha256": "2e860301ac66baaa9a92ca64c67dcef77baed98f68027a25fb8f58e40b9c67aa",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 101,
+      "name": "partition_wood_mask_01",
+      "byte_reused": false,
+      "rgba_sha256": "12d9f53c015950e883acf8fe61e63af21a6d6a1c8fc7f2ca318dd91cb0af3164",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 102,
+      "name": "partition_wood_mask_02",
+      "byte_reused": false,
+      "rgba_sha256": "d4e3847b90b812221629348c2c7c29b9a7ead9fac103f55a14f715071938bee3",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 103,
+      "name": "partition_wood_mask_03",
+      "byte_reused": false,
+      "rgba_sha256": "edf0fcd171507cd811ed6352ade2f5962644db6c859c75d13c58cbea97883240",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 104,
+      "name": "partition_wood_mask_04",
+      "byte_reused": false,
+      "rgba_sha256": "4264e311deef13713e5f8e41e21f28407f75f536bf88618f167d2d944ccdc270",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 105,
+      "name": "partition_wood_mask_05",
+      "byte_reused": false,
+      "rgba_sha256": "fe1cab9f3a688f704dd7663685ff32c38f7f106515bbee0fe459f077ebdbb5be",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 106,
+      "name": "partition_wood_mask_06",
+      "byte_reused": false,
+      "rgba_sha256": "eb2b25c07ca36a1cdd5a8dff88a2a64e62557e39d0592415689d36ebc1213667",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 107,
+      "name": "partition_wood_mask_07",
+      "byte_reused": false,
+      "rgba_sha256": "b08c20803b0209c0164f66a5b271ef6c88c7a6157f6ddbdd3953dd6c9089e315",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 108,
+      "name": "partition_wood_mask_08",
+      "byte_reused": false,
+      "rgba_sha256": "f55b1e81ea4395385af2029a29e19fe0b471c7c5de1a70396339adba6b25e889",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 109,
+      "name": "partition_wood_mask_09",
+      "byte_reused": false,
+      "rgba_sha256": "d8217c2211ff929bd2495d6a8244f0aa82e5afdf2af19bbb0f7446d25727b2ff",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 110,
+      "name": "partition_wood_mask_10",
+      "byte_reused": false,
+      "rgba_sha256": "7ef460d3439b507fb77afb5f953f6540685e8372a03bbcf0ded749307c17ade7",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 111,
+      "name": "partition_wood_mask_11",
+      "byte_reused": false,
+      "rgba_sha256": "615e9d6838f56c13f80b76a7360b052bcfe8c68e307351219d20063ff84e5640",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 112,
+      "name": "partition_wood_mask_12",
+      "byte_reused": false,
+      "rgba_sha256": "82a2770151ad3b4b17ccc9f95e09512cad6fdbaef04575e50c190cdf7324eecc",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 113,
+      "name": "partition_wood_mask_13",
+      "byte_reused": false,
+      "rgba_sha256": "ca99faff5acf567ed22597d92326d46a69ae0e8a69e50f1fc441a55cdc0c6555",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 114,
+      "name": "partition_wood_mask_14",
+      "byte_reused": false,
+      "rgba_sha256": "2232ddd72dc50fd1a0af9d24e55f8d94c140bd789ee703531cd3ddebc2c55b9e",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 115,
+      "name": "partition_wood_mask_15",
+      "byte_reused": false,
+      "rgba_sha256": "5384aec0aff96f5acc1f73286d0cb6cfacc3446cb0d9a8eaf04d380dea23a896",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 200,
+      "name": "partition_stone_mask_00",
+      "byte_reused": false,
+      "rgba_sha256": "7ba0caee8637a6616e069d5a1b0f3e3b3bbaa174228df8828ff0b4d9313eee63",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 201,
+      "name": "partition_stone_mask_01",
+      "byte_reused": false,
+      "rgba_sha256": "72be656446b8aa96c3f64b54fbf581c0c1b4273cc7b81074c44a18696f19728b",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 202,
+      "name": "partition_stone_mask_02",
+      "byte_reused": false,
+      "rgba_sha256": "dba900393f6fe9d92533e620611f59868af5c70ca074822349a126781b81bcf8",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 203,
+      "name": "partition_stone_mask_03",
+      "byte_reused": false,
+      "rgba_sha256": "47d7c0ca97beddcf7a11cac2624c782a4f9d64977055a85637fc93140a433854",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 204,
+      "name": "partition_stone_mask_04",
+      "byte_reused": false,
+      "rgba_sha256": "40b3d6f7b54dbf76d797a8b9d21e97a0cd848a247b8309d869f4be7fd02e1c59",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 205,
+      "name": "partition_stone_mask_05",
+      "byte_reused": false,
+      "rgba_sha256": "b4cde817f231aa5b8c66d1aef6b7885d5fafae2c1da75530130b92035a5a7976",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 206,
+      "name": "partition_stone_mask_06",
+      "byte_reused": false,
+      "rgba_sha256": "ef9d7ae6fa43484870f45f7e573903082996795ec683351a71ece88cbc2c4686",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 207,
+      "name": "partition_stone_mask_07",
+      "byte_reused": false,
+      "rgba_sha256": "a381b687b21170e88fc7246431f1b6aed852de6f108a418d2121ccb025407d6e",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 208,
+      "name": "partition_stone_mask_08",
+      "byte_reused": false,
+      "rgba_sha256": "ddae242dbe3b2e36014c8b054dda3b0fc59bb73f77725daddb23b42762b22f57",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 209,
+      "name": "partition_stone_mask_09",
+      "byte_reused": false,
+      "rgba_sha256": "804c4b165b43704e4c1b1b42832d85b7140bde88f85be85b53a3f5f676cee5b8",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 210,
+      "name": "partition_stone_mask_10",
+      "byte_reused": false,
+      "rgba_sha256": "daa6c0fe50e7ee24781a729c741579d1f533b52a63611c226a9888f442ce331f",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 211,
+      "name": "partition_stone_mask_11",
+      "byte_reused": false,
+      "rgba_sha256": "f2157fb2f2167dfadf1f459f6599d8068c16a6531690d93200d9b520a606a295",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 212,
+      "name": "partition_stone_mask_12",
+      "byte_reused": false,
+      "rgba_sha256": "4c27f427ac2d43b6cc3a4e3afcd06ed9670dd10c9e1e8a1902cf25d28fdef8a0",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 213,
+      "name": "partition_stone_mask_13",
+      "byte_reused": false,
+      "rgba_sha256": "cc9420c75c14ca99457d580564b9fe5323a2df7e47a709b7286a803928d971b3",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 214,
+      "name": "partition_stone_mask_14",
+      "byte_reused": false,
+      "rgba_sha256": "a3da693475abed24d29e6b1208c7180a04eb5e3a67ac7164b799c05a81bc826b",
+      "protected_floor_mismatches": 0
+    },
+    {
+      "size": 16,
+      "id": 215,
+      "name": "partition_stone_mask_15",
+      "byte_reused": false,
+      "rgba_sha256": "56c72606b7f4a478c3dddd3e4056b29a1b9639a2e8de4d1030b2fd3cbcae21a5",
+      "protected_floor_mismatches": 0
+    }
+  ],
+  "samples": {
+    "32": {
+      "cells": 1300,
+      "partition_cells": 160,
+      "combined_door_states_ids": [
+        0,
+        1,
+        2,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        50,
+        51,
+        52,
+        53,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "not_placed": [
+        {
+          "id": 3,
+          "reason": "full wall material is verified by gallery/repeat, not a perimeter part"
+        }
+      ]
+    },
+    "16": {
+      "cells": 1300,
+      "partition_cells": 160,
+      "combined_door_states_ids": [
+        0,
+        1,
+        2,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        50,
+        51,
+        52,
+        53,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "not_placed": [
+        {
+          "id": 3,
+          "reason": "full wall material is verified by gallery/repeat, not a perimeter part"
+        }
+      ]
+    }
+  }
+}

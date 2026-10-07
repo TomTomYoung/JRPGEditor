@@ -1,0 +1,1540 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "interior-wall-autotile-generated-r001-32",
+  "name": "室内間仕切り16状態 / 生成 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 224,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "wood_floor",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "floor"
+      ],
+      "group": "floor",
+      "note": "木床",
+      "source": {
+        "kind": "reused",
+        "path": "source/wood_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 1,
+      "name": "stone_floor",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "floor"
+      ],
+      "group": "floor",
+      "note": "石床",
+      "source": {
+        "kind": "reused",
+        "path": "source/stone_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 2,
+      "name": "outside_void",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "support"
+      ],
+      "group": "support",
+      "note": "部屋の外側",
+      "source": {
+        "kind": "reused",
+        "path": "source/outside_void.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/outside_void.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "wall_fill",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石壁の面",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_fill.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 10,
+      "name": "wall_wood_nw",
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・北西角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 11,
+      "name": "wall_wood_n",
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・北辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 12,
+      "name": "wall_wood_ne",
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・北東角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 13,
+      "name": "wall_wood_w",
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・西辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 14,
+      "name": "wall_wood_e",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・東辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 15,
+      "name": "wall_wood_sw",
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・南西角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 16,
+      "name": "wall_wood_s",
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・南辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 17,
+      "name": "wall_wood_se",
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "木床用の壁・南東角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 30,
+      "name": "wall_stone_nw",
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・北西角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 31,
+      "name": "wall_stone_n",
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・北辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 32,
+      "name": "wall_stone_ne",
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・北東角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 33,
+      "name": "wall_stone_w",
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・西辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 34,
+      "name": "wall_stone_e",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・東辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 35,
+      "name": "wall_stone_sw",
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・南西角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 36,
+      "name": "wall_stone_s",
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・南辺",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 37,
+      "name": "wall_stone_se",
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "wall"
+      ],
+      "group": "wall",
+      "note": "石床用の壁・南東角",
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 50,
+      "name": "door_wood_closed",
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "door"
+      ],
+      "group": "door",
+      "note": "木床用の北壁扉（閉）",
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 51,
+      "name": "door_wood_open",
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "door"
+      ],
+      "group": "door",
+      "note": "木床用の北壁扉（開）",
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 52,
+      "name": "door_stone_closed",
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "door"
+      ],
+      "group": "door",
+      "note": "石床用の北壁扉（閉）",
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 53,
+      "name": "door_stone_open",
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "door"
+      ],
+      "group": "door",
+      "note": "石床用の北壁扉（開）",
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "id": 100,
+      "name": "partition_wood_mask_00",
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 00",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 101,
+      "name": "partition_wood_mask_01",
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 01",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 102,
+      "name": "partition_wood_mask_02",
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 02",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 103,
+      "name": "partition_wood_mask_03",
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 03",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 104,
+      "name": "partition_wood_mask_04",
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 04",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 105,
+      "name": "partition_wood_mask_05",
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 05",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 106,
+      "name": "partition_wood_mask_06",
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 06",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 107,
+      "name": "partition_wood_mask_07",
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 07",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 108,
+      "name": "partition_wood_mask_08",
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 08",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 109,
+      "name": "partition_wood_mask_09",
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 09",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 110,
+      "name": "partition_wood_mask_10",
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 10",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 111,
+      "name": "partition_wood_mask_11",
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 11",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 112,
+      "name": "partition_wood_mask_12",
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 12",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 113,
+      "name": "partition_wood_mask_13",
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 13",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 114,
+      "name": "partition_wood_mask_14",
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 14",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 115,
+      "name": "partition_wood_mask_15",
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-wood"
+      ],
+      "group": "partition-wood",
+      "note": "木床用間仕切り 15",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "id": 200,
+      "name": "partition_stone_mask_00",
+      "rect": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 00",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 201,
+      "name": "partition_stone_mask_01",
+      "rect": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 01",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 202,
+      "name": "partition_stone_mask_02",
+      "rect": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 02",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 203,
+      "name": "partition_stone_mask_03",
+      "rect": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 03",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 204,
+      "name": "partition_stone_mask_04",
+      "rect": {
+        "x": 128,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 04",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 205,
+      "name": "partition_stone_mask_05",
+      "rect": {
+        "x": 160,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 05",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 206,
+      "name": "partition_stone_mask_06",
+      "rect": {
+        "x": 192,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 06",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 207,
+      "name": "partition_stone_mask_07",
+      "rect": {
+        "x": 224,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 07",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 208,
+      "name": "partition_stone_mask_08",
+      "rect": {
+        "x": 0,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 08",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 209,
+      "name": "partition_stone_mask_09",
+      "rect": {
+        "x": 32,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 09",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 210,
+      "name": "partition_stone_mask_10",
+      "rect": {
+        "x": 64,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 10",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 211,
+      "name": "partition_stone_mask_11",
+      "rect": {
+        "x": 96,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 11",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 212,
+      "name": "partition_stone_mask_12",
+      "rect": {
+        "x": 128,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 12",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 213,
+      "name": "partition_stone_mask_13",
+      "rect": {
+        "x": 160,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 13",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 214,
+      "name": "partition_stone_mask_14",
+      "rect": {
+        "x": 192,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 14",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "id": 215,
+      "name": "partition_stone_mask_15",
+      "rect": {
+        "x": 224,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "interior",
+        "candidate",
+        "static",
+        "partition-stone"
+      ],
+      "group": "partition-stone",
+      "note": "石床用間仕切り 15",
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    }
+  ],
+  "autotiles": [
+    {
+      "id": "interior-partition-wood",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 101,
+        "2": 102,
+        "3": 103,
+        "4": 104,
+        "5": 105,
+        "6": 106,
+        "7": 107,
+        "8": 108,
+        "9": 109,
+        "10": 110,
+        "11": 111,
+        "12": 112,
+        "13": 113,
+        "14": 114,
+        "15": 115
+      }
+    },
+    {
+      "id": "interior-partition-stone",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 200,
+        "1": 201,
+        "2": 202,
+        "3": 203,
+        "4": 204,
+        "5": 205,
+        "6": 206,
+        "7": 207,
+        "8": 208,
+        "9": 209,
+        "10": 210,
+        "11": 211,
+        "12": 212,
+        "13": 213,
+        "14": 214,
+        "15": 215
+      }
+    }
+  ],
+  "animations": [],
+  "groups": []
+}

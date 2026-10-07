@@ -1,0 +1,1936 @@
+{
+  "date": "2026-10-07",
+  "browser": "153.0.8010.0",
+  "passed": true,
+  "minimum_save_interval_ms": 220,
+  "results": [
+    {
+      "collection": "interior-wall-autotile-generated-r001-32",
+      "tiles": 56,
+      "animations": 0,
+      "autotiles": 2,
+      "rule_checks": [
+        {
+          "id": "interior-partition-wood",
+          "selected_masks": 16
+        },
+        {
+          "id": "interior-partition-stone",
+          "selected_masks": 16
+        }
+      ],
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "interior-partition-wood",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_neighbour_checks": 160,
+            "target_guard_present": false,
+            "passed": true
+          },
+          {
+            "rule": "interior-partition-stone",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_neighbour_checks": 160,
+            "target_guard_present": false,
+            "passed": true
+          }
+        ],
+        "layout": {
+          "passed": true,
+          "cells": 1300,
+          "partition_cells": 160,
+          "orders": 2,
+          "scope": "actual brush; floor placement fixture; no gameplay mutation"
+        }
+      },
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "interior-wall-autotile-generated-r001-32-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "interior-wall-autotile-generated-r001-32-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "filename": "interior-wall-autotile-generated-r001-32-2.png",
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "filename": "interior-wall-autotile-generated-r001-32-3.png",
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "filename": "interior-wall-autotile-generated-r001-32-10.png",
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "filename": "interior-wall-autotile-generated-r001-32-11.png",
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "filename": "interior-wall-autotile-generated-r001-32-12.png",
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "filename": "interior-wall-autotile-generated-r001-32-13.png",
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "filename": "interior-wall-autotile-generated-r001-32-14.png",
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "filename": "interior-wall-autotile-generated-r001-32-15.png",
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "filename": "interior-wall-autotile-generated-r001-32-16.png",
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "filename": "interior-wall-autotile-generated-r001-32-17.png",
+          "pixel_match": true
+        },
+        {
+          "id": 30,
+          "filename": "interior-wall-autotile-generated-r001-32-30.png",
+          "pixel_match": true
+        },
+        {
+          "id": 31,
+          "filename": "interior-wall-autotile-generated-r001-32-31.png",
+          "pixel_match": true
+        },
+        {
+          "id": 32,
+          "filename": "interior-wall-autotile-generated-r001-32-32.png",
+          "pixel_match": true
+        },
+        {
+          "id": 33,
+          "filename": "interior-wall-autotile-generated-r001-32-33.png",
+          "pixel_match": true
+        },
+        {
+          "id": 34,
+          "filename": "interior-wall-autotile-generated-r001-32-34.png",
+          "pixel_match": true
+        },
+        {
+          "id": 35,
+          "filename": "interior-wall-autotile-generated-r001-32-35.png",
+          "pixel_match": true
+        },
+        {
+          "id": 36,
+          "filename": "interior-wall-autotile-generated-r001-32-36.png",
+          "pixel_match": true
+        },
+        {
+          "id": 37,
+          "filename": "interior-wall-autotile-generated-r001-32-37.png",
+          "pixel_match": true
+        },
+        {
+          "id": 50,
+          "filename": "interior-wall-autotile-generated-r001-32-50.png",
+          "pixel_match": true
+        },
+        {
+          "id": 51,
+          "filename": "interior-wall-autotile-generated-r001-32-51.png",
+          "pixel_match": true
+        },
+        {
+          "id": 52,
+          "filename": "interior-wall-autotile-generated-r001-32-52.png",
+          "pixel_match": true
+        },
+        {
+          "id": 53,
+          "filename": "interior-wall-autotile-generated-r001-32-53.png",
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "filename": "interior-wall-autotile-generated-r001-32-100.png",
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "filename": "interior-wall-autotile-generated-r001-32-101.png",
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "filename": "interior-wall-autotile-generated-r001-32-102.png",
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "filename": "interior-wall-autotile-generated-r001-32-103.png",
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "filename": "interior-wall-autotile-generated-r001-32-104.png",
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "filename": "interior-wall-autotile-generated-r001-32-105.png",
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "filename": "interior-wall-autotile-generated-r001-32-106.png",
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "filename": "interior-wall-autotile-generated-r001-32-107.png",
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "filename": "interior-wall-autotile-generated-r001-32-108.png",
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "filename": "interior-wall-autotile-generated-r001-32-109.png",
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "filename": "interior-wall-autotile-generated-r001-32-110.png",
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "filename": "interior-wall-autotile-generated-r001-32-111.png",
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "filename": "interior-wall-autotile-generated-r001-32-112.png",
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "filename": "interior-wall-autotile-generated-r001-32-113.png",
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "filename": "interior-wall-autotile-generated-r001-32-114.png",
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "filename": "interior-wall-autotile-generated-r001-32-115.png",
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "filename": "interior-wall-autotile-generated-r001-32-200.png",
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "filename": "interior-wall-autotile-generated-r001-32-201.png",
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "filename": "interior-wall-autotile-generated-r001-32-202.png",
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "filename": "interior-wall-autotile-generated-r001-32-203.png",
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "filename": "interior-wall-autotile-generated-r001-32-204.png",
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "filename": "interior-wall-autotile-generated-r001-32-205.png",
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "filename": "interior-wall-autotile-generated-r001-32-206.png",
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "filename": "interior-wall-autotile-generated-r001-32-207.png",
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "filename": "interior-wall-autotile-generated-r001-32-208.png",
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "filename": "interior-wall-autotile-generated-r001-32-209.png",
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "filename": "interior-wall-autotile-generated-r001-32-210.png",
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "filename": "interior-wall-autotile-generated-r001-32-211.png",
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "filename": "interior-wall-autotile-generated-r001-32-212.png",
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "filename": "interior-wall-autotile-generated-r001-32-213.png",
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "filename": "interior-wall-autotile-generated-r001-32-214.png",
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "filename": "interior-wall-autotile-generated-r001-32-215.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 2,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 3,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 10,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 11,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 12,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 13,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 14,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 15,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 16,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 17,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 30,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 31,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 32,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 33,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 34,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 35,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 36,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 37,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 50,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 51,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 52,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 53,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 100,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 101,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 102,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 103,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 104,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 105,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 106,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 107,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 108,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 109,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 110,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 111,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 112,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 113,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 114,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 115,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 200,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 201,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 202,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 203,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 204,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 205,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 206,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 207,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 208,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 209,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 210,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 211,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 212,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 213,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 214,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 215,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 28,
+      "editor_tiles": 56,
+      "editor_names": [
+        "wood_floor",
+        "stone_floor",
+        "outside_void",
+        "wall_fill",
+        "wall_wood_nw",
+        "wall_wood_n",
+        "wall_wood_ne",
+        "wall_wood_w",
+        "wall_wood_e",
+        "wall_wood_sw",
+        "wall_wood_s",
+        "wall_wood_se",
+        "wall_stone_nw",
+        "wall_stone_n",
+        "wall_stone_ne",
+        "wall_stone_w",
+        "wall_stone_e",
+        "wall_stone_sw",
+        "wall_stone_s",
+        "wall_stone_se",
+        "door_wood_closed",
+        "door_wood_open",
+        "door_stone_closed",
+        "door_stone_open",
+        "partition_wood_mask_00",
+        "partition_wood_mask_01",
+        "partition_wood_mask_02",
+        "partition_wood_mask_03",
+        "partition_wood_mask_04",
+        "partition_wood_mask_05",
+        "partition_wood_mask_06",
+        "partition_wood_mask_07",
+        "partition_wood_mask_08",
+        "partition_wood_mask_09",
+        "partition_wood_mask_10",
+        "partition_wood_mask_11",
+        "partition_wood_mask_12",
+        "partition_wood_mask_13",
+        "partition_wood_mask_14",
+        "partition_wood_mask_15",
+        "partition_stone_mask_00",
+        "partition_stone_mask_01",
+        "partition_stone_mask_02",
+        "partition_stone_mask_03",
+        "partition_stone_mask_04",
+        "partition_stone_mask_05",
+        "partition_stone_mask_06",
+        "partition_stone_mask_07",
+        "partition_stone_mask_08",
+        "partition_stone_mask_09",
+        "partition_stone_mask_10",
+        "partition_stone_mask_11",
+        "partition_stone_mask_12",
+        "partition_stone_mask_13",
+        "partition_stone_mask_14",
+        "partition_stone_mask_15"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "pixel_match": true
+        },
+        {
+          "id": 30,
+          "pixel_match": true
+        },
+        {
+          "id": 31,
+          "pixel_match": true
+        },
+        {
+          "id": 32,
+          "pixel_match": true
+        },
+        {
+          "id": 33,
+          "pixel_match": true
+        },
+        {
+          "id": 34,
+          "pixel_match": true
+        },
+        {
+          "id": 35,
+          "pixel_match": true
+        },
+        {
+          "id": 36,
+          "pixel_match": true
+        },
+        {
+          "id": 37,
+          "pixel_match": true
+        },
+        {
+          "id": 50,
+          "pixel_match": true
+        },
+        {
+          "id": 51,
+          "pixel_match": true
+        },
+        {
+          "id": 52,
+          "pixel_match": true
+        },
+        {
+          "id": 53,
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 1300,
+      "open_door_sample": {
+        "pixel_match": true,
+        "fixture": "test-only catalog sample path points to saved sample-map-open.json"
+      }
+    },
+    {
+      "collection": "interior-wall-autotile-generated-r001-16",
+      "tiles": 56,
+      "animations": 0,
+      "autotiles": 2,
+      "rule_checks": [
+        {
+          "id": "interior-partition-wood",
+          "selected_masks": 16
+        },
+        {
+          "id": "interior-partition-stone",
+          "selected_masks": 16
+        }
+      ],
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "interior-partition-wood",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_neighbour_checks": 160,
+            "target_guard_present": false,
+            "passed": true
+          },
+          {
+            "rule": "interior-partition-stone",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_neighbour_checks": 160,
+            "target_guard_present": false,
+            "passed": true
+          }
+        ],
+        "layout": {
+          "passed": true,
+          "cells": 1300,
+          "partition_cells": 160,
+          "orders": 2,
+          "scope": "actual brush; floor placement fixture; no gameplay mutation"
+        }
+      },
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "interior-wall-autotile-generated-r001-16-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "interior-wall-autotile-generated-r001-16-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "filename": "interior-wall-autotile-generated-r001-16-2.png",
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "filename": "interior-wall-autotile-generated-r001-16-3.png",
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "filename": "interior-wall-autotile-generated-r001-16-10.png",
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "filename": "interior-wall-autotile-generated-r001-16-11.png",
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "filename": "interior-wall-autotile-generated-r001-16-12.png",
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "filename": "interior-wall-autotile-generated-r001-16-13.png",
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "filename": "interior-wall-autotile-generated-r001-16-14.png",
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "filename": "interior-wall-autotile-generated-r001-16-15.png",
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "filename": "interior-wall-autotile-generated-r001-16-16.png",
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "filename": "interior-wall-autotile-generated-r001-16-17.png",
+          "pixel_match": true
+        },
+        {
+          "id": 30,
+          "filename": "interior-wall-autotile-generated-r001-16-30.png",
+          "pixel_match": true
+        },
+        {
+          "id": 31,
+          "filename": "interior-wall-autotile-generated-r001-16-31.png",
+          "pixel_match": true
+        },
+        {
+          "id": 32,
+          "filename": "interior-wall-autotile-generated-r001-16-32.png",
+          "pixel_match": true
+        },
+        {
+          "id": 33,
+          "filename": "interior-wall-autotile-generated-r001-16-33.png",
+          "pixel_match": true
+        },
+        {
+          "id": 34,
+          "filename": "interior-wall-autotile-generated-r001-16-34.png",
+          "pixel_match": true
+        },
+        {
+          "id": 35,
+          "filename": "interior-wall-autotile-generated-r001-16-35.png",
+          "pixel_match": true
+        },
+        {
+          "id": 36,
+          "filename": "interior-wall-autotile-generated-r001-16-36.png",
+          "pixel_match": true
+        },
+        {
+          "id": 37,
+          "filename": "interior-wall-autotile-generated-r001-16-37.png",
+          "pixel_match": true
+        },
+        {
+          "id": 50,
+          "filename": "interior-wall-autotile-generated-r001-16-50.png",
+          "pixel_match": true
+        },
+        {
+          "id": 51,
+          "filename": "interior-wall-autotile-generated-r001-16-51.png",
+          "pixel_match": true
+        },
+        {
+          "id": 52,
+          "filename": "interior-wall-autotile-generated-r001-16-52.png",
+          "pixel_match": true
+        },
+        {
+          "id": 53,
+          "filename": "interior-wall-autotile-generated-r001-16-53.png",
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "filename": "interior-wall-autotile-generated-r001-16-100.png",
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "filename": "interior-wall-autotile-generated-r001-16-101.png",
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "filename": "interior-wall-autotile-generated-r001-16-102.png",
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "filename": "interior-wall-autotile-generated-r001-16-103.png",
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "filename": "interior-wall-autotile-generated-r001-16-104.png",
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "filename": "interior-wall-autotile-generated-r001-16-105.png",
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "filename": "interior-wall-autotile-generated-r001-16-106.png",
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "filename": "interior-wall-autotile-generated-r001-16-107.png",
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "filename": "interior-wall-autotile-generated-r001-16-108.png",
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "filename": "interior-wall-autotile-generated-r001-16-109.png",
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "filename": "interior-wall-autotile-generated-r001-16-110.png",
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "filename": "interior-wall-autotile-generated-r001-16-111.png",
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "filename": "interior-wall-autotile-generated-r001-16-112.png",
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "filename": "interior-wall-autotile-generated-r001-16-113.png",
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "filename": "interior-wall-autotile-generated-r001-16-114.png",
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "filename": "interior-wall-autotile-generated-r001-16-115.png",
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "filename": "interior-wall-autotile-generated-r001-16-200.png",
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "filename": "interior-wall-autotile-generated-r001-16-201.png",
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "filename": "interior-wall-autotile-generated-r001-16-202.png",
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "filename": "interior-wall-autotile-generated-r001-16-203.png",
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "filename": "interior-wall-autotile-generated-r001-16-204.png",
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "filename": "interior-wall-autotile-generated-r001-16-205.png",
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "filename": "interior-wall-autotile-generated-r001-16-206.png",
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "filename": "interior-wall-autotile-generated-r001-16-207.png",
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "filename": "interior-wall-autotile-generated-r001-16-208.png",
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "filename": "interior-wall-autotile-generated-r001-16-209.png",
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "filename": "interior-wall-autotile-generated-r001-16-210.png",
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "filename": "interior-wall-autotile-generated-r001-16-211.png",
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "filename": "interior-wall-autotile-generated-r001-16-212.png",
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "filename": "interior-wall-autotile-generated-r001-16-213.png",
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "filename": "interior-wall-autotile-generated-r001-16-214.png",
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "filename": "interior-wall-autotile-generated-r001-16-215.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 2,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 3,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 10,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 11,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 12,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 13,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 14,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 15,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 16,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 17,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 30,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 31,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 32,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 33,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 34,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 35,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 36,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 37,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 50,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 51,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 52,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 53,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 100,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 101,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 102,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 103,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 104,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 105,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 106,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 107,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 108,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 109,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 110,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 111,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 112,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 113,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 114,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 115,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 200,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 201,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 202,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 203,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 204,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 205,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 206,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 207,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 208,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 209,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 210,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 211,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 212,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 213,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 214,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 215,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 28,
+      "editor_tiles": 56,
+      "editor_names": [
+        "wood_floor",
+        "stone_floor",
+        "outside_void",
+        "wall_fill",
+        "wall_wood_nw",
+        "wall_wood_n",
+        "wall_wood_ne",
+        "wall_wood_w",
+        "wall_wood_e",
+        "wall_wood_sw",
+        "wall_wood_s",
+        "wall_wood_se",
+        "wall_stone_nw",
+        "wall_stone_n",
+        "wall_stone_ne",
+        "wall_stone_w",
+        "wall_stone_e",
+        "wall_stone_sw",
+        "wall_stone_s",
+        "wall_stone_se",
+        "door_wood_closed",
+        "door_wood_open",
+        "door_stone_closed",
+        "door_stone_open",
+        "partition_wood_mask_00",
+        "partition_wood_mask_01",
+        "partition_wood_mask_02",
+        "partition_wood_mask_03",
+        "partition_wood_mask_04",
+        "partition_wood_mask_05",
+        "partition_wood_mask_06",
+        "partition_wood_mask_07",
+        "partition_wood_mask_08",
+        "partition_wood_mask_09",
+        "partition_wood_mask_10",
+        "partition_wood_mask_11",
+        "partition_wood_mask_12",
+        "partition_wood_mask_13",
+        "partition_wood_mask_14",
+        "partition_wood_mask_15",
+        "partition_stone_mask_00",
+        "partition_stone_mask_01",
+        "partition_stone_mask_02",
+        "partition_stone_mask_03",
+        "partition_stone_mask_04",
+        "partition_stone_mask_05",
+        "partition_stone_mask_06",
+        "partition_stone_mask_07",
+        "partition_stone_mask_08",
+        "partition_stone_mask_09",
+        "partition_stone_mask_10",
+        "partition_stone_mask_11",
+        "partition_stone_mask_12",
+        "partition_stone_mask_13",
+        "partition_stone_mask_14",
+        "partition_stone_mask_15"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "pixel_match": true
+        },
+        {
+          "id": 30,
+          "pixel_match": true
+        },
+        {
+          "id": 31,
+          "pixel_match": true
+        },
+        {
+          "id": 32,
+          "pixel_match": true
+        },
+        {
+          "id": 33,
+          "pixel_match": true
+        },
+        {
+          "id": 34,
+          "pixel_match": true
+        },
+        {
+          "id": 35,
+          "pixel_match": true
+        },
+        {
+          "id": 36,
+          "pixel_match": true
+        },
+        {
+          "id": 37,
+          "pixel_match": true
+        },
+        {
+          "id": 50,
+          "pixel_match": true
+        },
+        {
+          "id": 51,
+          "pixel_match": true
+        },
+        {
+          "id": 52,
+          "pixel_match": true
+        },
+        {
+          "id": 53,
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 1300,
+      "open_door_sample": {
+        "pixel_match": true,
+        "fixture": "test-only catalog sample path points to saved sample-map-open.json"
+      }
+    }
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "all112 PNG saves and editor exports, selected/repeat/mixed sample pixels, all64 rule-mask selections, actual brush module in Chromium (no paint UI in tileset editor); open/closed door samples via actual loader (open fixture uses test catalog override); no gameplay apply"
+}
