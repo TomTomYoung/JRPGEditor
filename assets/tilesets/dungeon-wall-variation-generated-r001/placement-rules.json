@@ -1,0 +1,32 @@
+{
+  "status": "candidate",
+  "user_approved": false,
+  "styles": {
+    "base": 10,
+    "damage": 100,
+    "moss": 200
+  },
+  "bits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "editable_core": {
+    "32": [
+      4,
+      4,
+      28,
+      24
+    ],
+    "16": [
+      2,
+      2,
+      14,
+      12
+    ]
+  },
+  "automatic": "same selected rule only",
+  "mixed": "manual IDs with corresponding mask",
+  "gameplay_applied": false
+}
