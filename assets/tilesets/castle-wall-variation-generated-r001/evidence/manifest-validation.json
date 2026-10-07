@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "castle-wall-variation-generated-r001-32",
+      "tiles": 50,
+      "new_tiles": 32,
+      "reused_tiles": 18,
+      "animations": 0,
+      "autotiles": 3,
+      "sample_cells": 1056,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "candidate": true,
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "castle-wall-base",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "castle-wall-damage",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "castle-wall-moss",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "collection": "castle-wall-variation-generated-r001-16",
+      "tiles": 50,
+      "new_tiles": 32,
+      "reused_tiles": 18,
+      "animations": 0,
+      "autotiles": 3,
+      "sample_cells": 1056,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "candidate": true,
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "castle-wall-base",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "castle-wall-damage",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "castle-wall-moss",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

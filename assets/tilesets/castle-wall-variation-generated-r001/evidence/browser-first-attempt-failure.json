@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "stage": "library PNG save; tile not recorded by first harness",
+  "error": "page.waitForEvent: Timeout 30000ms exceeded while waiting for download",
+  "recovery": "Add tile/stage/console diagnostics and rerun full browser verification. No runtime changes or skipped PNG assertions."
+}

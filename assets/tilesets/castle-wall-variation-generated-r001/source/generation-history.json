@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-10-07",
+  "reference": "source/reference-wall-32.png",
+  "calls": [
+    {
+      "style": "damage",
+      "version": 1,
+      "path": "source/rejected/wall_damage_v1.png",
+      "selected": false,
+      "reason": "thin crack loses contrast at16px",
+      "conversion": "source/rejected/conversion-v1.json",
+      "sha256": "19c867644a3235560d3ac09d075962fb74836fa1dc421c5f18700c54b766edca"
+    },
+    {
+      "style": "moss",
+      "version": 1,
+      "path": "source/wall_moss.png",
+      "selected": true,
+      "sha256": "58cb3535635f324cf600086f68f6c1a548d253c3a816f97c5e5c56942cefa43f"
+    },
+    {
+      "style": "damage",
+      "version": 2,
+      "path": "source/wall_damage.png",
+      "selected": true,
+      "reason": "thicker dark core remains readable at16px after reduction; darkest #202d36 averages to #455a66",
+      "sha256": "f92511ceac0092467bf6adaa8d5908ee94b8a241a6982863ff9e7cb246a09e83"
+    }
+  ]
+}
