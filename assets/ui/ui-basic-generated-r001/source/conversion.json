@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "batch": "ui-basic-generated-r001",
+  "original_crops": {
+    "window-frame": [
+      166,
+      175,
+      1088,
+      1080
+    ],
+    "cursor-right": [
+      468,
+      224,
+      921,
+      987
+    ],
+    "arrow-up": [
+      321,
+      348,
+      1128,
+      767
+    ],
+    "selection-marker": [
+      228,
+      245,
+      1027,
+      1010
+    ]
+  },
+  "crop_policy": "raw alpha >=128 bounding box, half-open; resize cropped subjects only",
+  "frame32": {
+    "normalized_whole": [
+      96,
+      96
+    ],
+    "raw_resize": [
+      92,
+      92
+    ],
+    "paste": [
+      2,
+      2
+    ],
+    "rail_raw_samples": [
+      [
+        627,
+        180
+      ],
+      [
+        627,
+        187
+      ],
+      [
+        627,
+        187
+      ],
+      [
+        627,
+        195
+      ]
+    ],
+    "rail_palette_indices": [
+      2,
+      3,
+      3,
+      4
+    ],
+    "center_palette_index": 1,
+    "geometry": "normalize square to margins2/band4; extend sampled generated rail material to all four sides; flatten center; save every changed RGBA"
+  },
+  "symbols32": {
+    "resample": "BOX",
+    "alpha_threshold": 128,
+    "geometry": "fit generated alpha crop to bounds; union source with reflected silhouette and symmetrize; NEAREST fit retained alpha bbox after threshold to restore lost terminal tips; protect center; 4-neighbour one-pixel dark triangle outline"
+  },
+  "derived16": {
+    "source": "completed corresponding32 PNG, BOX 2x2",
+    "alpha_threshold": 128,
+    "palette": "nearest recorded RGB by squared Euclidean distance, no dithering",
+    "geometry": "same union/symmetry and NEAREST bbox restoration after BOX/threshold; one-pixel triangle outline; selection inherits colors; full corrections recorded",
+    "selection_light_fill": "For already-visible marker pixels whose quantized mean RGB >80, retain lightest completed32 color in corresponding2x2 block when its mean >=180; no alpha additions; prevents BOX from eliminating all ivory in thin arms."
+  },
+  "down_arrow": "flip completed up vertically at each size; assert identical to flip-derived32 pipeline",
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "correction_log": "source/corrections.json; x,y,before_rgba,after_rgba for every changed pixel; quantization stages included",
+  "resampling_library": "Pillow",
+  "dither": false,
+  "manual_pixel_edits": false,
+  "image_origin": "all four subjects are built-in image_gen originals; shape/color normalization is deterministic postprocessing"
+}

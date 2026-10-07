@@ -1,0 +1,21 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "ui-basic-generated-r001",
+  "collection_id": "ui-basic-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 13,
+  "new_tiles": 13,
+  "reused_tiles": 0,
+  "animations": 0,
+  "autotiles": 0,
+  "generation_calls_completed": 4,
+  "limitations": [
+    "整数セル9slice・最小3×3セル。任意px幅・小数倍は対象外。",
+    "sidecarと合成fixtureはバッチ専用。ゲームUIローダーやエディタCSSは変更しない。",
+    "文字・点滅・状態icon・正式採用・ゲーム適用は別工程。"
+  ]
+}

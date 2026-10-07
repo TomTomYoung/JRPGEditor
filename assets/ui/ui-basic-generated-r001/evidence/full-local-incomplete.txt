@@ -1,0 +1,377 @@
+✔ asset library: catalogue resolves inside project subpath (9.340346ms)
+✔ asset library: rejects external URLs and all traversal forms (0.470083ms)
+✔ asset library: duplicate or unknown catalogue kind rejected (3.092668ms)
+✔ asset library: repository data is not mutated (11.137974ms)
+✔ asset library: stable logical IDs and source paths are preserved (3.772705ms)
+✔ asset library: representative view excludes only extra frames (8.17636ms)
+✔ asset library: Japanese, ID and multiple term search work (11.598553ms)
+✔ asset library: group and favorite filters intersect (4.942294ms)
+✔ asset library: only current image reviews appear as reviewed (3.088583ms)
+✔ asset library: unset, unknown and stale review states are distinct (0.438696ms)
+✔ asset library: review round trip has no official approval fields (7.529877ms)
+✔ asset library: invalid import rejected before mutating existing records (0.482602ms)
+✔ asset library: duplicate review IDs and malformed fingerprints rejected (0.304869ms)
+✔ asset library: collection and stable ID namespace prevent review collisions (0.361583ms)
+✔ asset library: incoming reviewed image replaces same-ID personal memo only (0.271861ms)
+✔ asset library: sample validates all coordinates and IDs (8.660343ms)
+✔ asset library: duplicate sample coordinates and excessive dimensions rejected (6.609391ms)
+✔ asset library: malformed atlas dimensions and external source rejected (1.452ms)
+✔ asset library: approved monsters never silently fall back to working paths (0.476803ms)
+✔ asset library: editor links keep subpath and stable ID including zero (0.343496ms)
+✔ asset library: catalogue registers real repository files (2.756603ms)
+✔ asset library: no inline JavaScript or embedded atlas data in manager page (0.29179ms)
+✔ asset library: collection switches capture a request-local abort signal and reject stale commits (0.352259ms)
+✔ validates the narrow coordinate-only protocol (0.953966ms)
+✔ publishes between peers, ignores self messages, and can close (1.598025ms)
+✔ degrades to a no-op when BroadcastChannel is unavailable (0.262427ms)
+✔ default gameplay map is complete and references only manifest tiles (7.101776ms)
+✔ bundle loader resolves repository assets beneath a GitHub Pages subpath (3.40672ms)
+✔ bundle validation rejects bad references and atlas dimensions before application (7.989244ms)
+✔ bundle loader rejects any failed request without invoking atlas decode (0.364237ms)
+✔ latest request invalidates and aborts every older request synchronously (1.100883ms)
+✔ a slow older completion cannot become current after the latest completion (21.840578ms)
+✔ image mode exposes monster approval export workflow (1.012342ms)
+✔ repository monster load preserves identity and source provenance in image mode (0.316536ms)
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'assets/monsters/approvals/approval-2026-09-04.json'
+    at readFileSync (node:fs:484:20)
+    at file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-approved-set.test.mjs:6:36
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/monsters/approvals/approval-2026-09-04.json'
+}
+
+Node.js v24.19.0
+✖ test/monster-approved-set.test.mjs (91.94257ms)
+✖ monster manifest points to valid unique PNG assets (2.06307ms)
+✔ monster browser exposes approved, working, and 640 derivative source selection (1.905959ms)
+✔ monster identity snapshot preserves revision and three-way source provenance (0.380681ms)
+✔ repository monster browser shares the image editor scope (0.244811ms)
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'assets/monsters/reviews/review-2026-09-04.json'
+    at readFileSync (node:fs:484:20)
+    at file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-candidate-sheet.test.mjs:5:27
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/monsters/reviews/review-2026-09-04.json'
+}
+
+Node.js v24.19.0
+✖ test/monster-candidate-sheet.test.mjs (70.407708ms)
+✔ monster browser exposes working-versus-approved difference state (1.456486ms)
+✔ changed-only filter is driven by binary working/approved comparison (0.41433ms)
+✔ review queue can jump directly to the next changed working asset (0.310618ms)
+✔ manifest reload refreshes diff state without changing approval metadata (0.501489ms)
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'assets/monsters/large/manifest.json'
+    at readFileSync (node:fs:484:20)
+    at file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-large-assets.test.mjs:8:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/monsters/large/manifest.json'
+}
+
+Node.js v24.19.0
+✖ test/monster-large-assets.test.mjs (115.47077ms)
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'assets/monsters/reviews/review-2026-09-04.json'
+    at readFileSync (node:fs:484:20)
+    at file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-review-data.test.mjs:6:27
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/monsters/reviews/review-2026-09-04.json'
+}
+
+Node.js v24.19.0
+✖ test/monster-review-data.test.mjs (107.270771ms)
+✔ review decisions are bound to the current working image fingerprint (1.304803ms)
+✔ legacy review storage migrates forward without deleting old decisions (0.523472ms)
+✔ stale review decisions become effectively unreviewed and can be archived on re-review (0.448761ms)
+✔ monster review queue is wired into image mode (1.435816ms)
+✔ review decisions remain separate from manifest approval (0.360141ms)
+✔ direct repository asset load synchronizes review target regardless of approval status (0.275826ms)
+✔ review JSON import validates format and decision vocabulary (0.351728ms)
+✖ revision CLI status is read-only and covers all approved monsters (108.534463ms)
+✖ revision CLI changed-only status returns exactly the pending subset (167.72202ms)
+✖ revision CLI plan is read-only and reports the next revision (88.898865ms)
+✖ revision CLI refuses approve without explicit user approval (85.949984ms)
+✔ revision labels and paths are canonical (1.643262ms)
+✔ plans exactly one next revision without mutating manifest (1.359634ms)
+✔ metadata update advances only the selected monster by one revision (0.410855ms)
+✔ single-monster approval record preserves provenance (0.202448ms)
+node:fs:484
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'assets/monsters/roster.json'
+    at readFileSync (node:fs:484:20)
+    at file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-roster.test.mjs:5:27
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/monsters/roster.json'
+}
+
+Node.js v24.19.0
+✖ test/monster-roster.test.mjs (83.785584ms)
+✖ overworld: committed PNGs, projects, jobs, atlas, metadata and inventory agree (13.454178ms)
+✔ overworld: producer has stable logical IDs independent of atlas order (13.518133ms)
+✔ overworld: AIPaint jobs use the implemented profile and candidate status (6.145396ms)
+✔ overworld: PNG encoder/decoder preserves RGBA, rejects corrupt CRC and truncated data (3.131996ms)
+✔ pixel primitives are immutable and bounds-aware (5.117372ms)
+✔ line, rectangle, and fill produce deterministic pixels (0.696546ms)
+✔ transform and replacement helpers preserve exact RGBA values (0.428522ms)
+✔ validates animation IDs, frame references, durations, and loop metadata (1.921582ms)
+✔ resolves looping and non-looping frames deterministically (0.347793ms)
+✔ upserts and removes definitions without mutating inputs (0.470954ms)
+✔ manual swap retains logical IDs and does not mutate input (8.701313ms)
+✔ applies a packed layout by ID without changing library order (0.802212ms)
+✔ builds atlas RGBA pixels according to rects, not tile ID order (0.729976ms)
+✔ validates explicit bitmask rules and tile references (1.991054ms)
+✔ applies a brush and reevaluates only target and four neighbors (1.030188ms)
+✔ upserts and removes rules immutably (0.439418ms)
+✔ tileset C2 page exposes the required browser controls (1.84589ms)
+✔ tileset C7 exposes explicit autotile rule editing (0.276657ms)
+✔ tileset C6 exposes validated animation editing and playback (0.272382ms)
+✔ tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs (0.437976ms)
+✔ tileset C3 exposes non-destructive chip editing through shared pixel primitives (0.373741ms)
+✔ tileset C5 exposes compact packing and reference-safe tile operations (0.233945ms)
+✔ tileset C2 keeps later tracks out of scope (0.367452ms)
+✔ builds deterministic stored ZIP files with central directory (2.705026ms)
+✔ tileset bundle includes validated manifest, atlas, and chip sources (1.903726ms)
+✔ converts a legacy grid while exactly preserving row-major tile IDs (2.172601ms)
+✔ legacy conversion ignores incomplete edge pixels like the existing floor-based grid (0.287193ms)
+✔ legacy conversion is data-only and cannot rewrite existing map cells (0.38028ms)
+✔ legacy conversion rejects images without a complete tile (0.702155ms)
+✔ gameplay editor exposes manifest and atlas loading without removing legacy input (1.111739ms)
+✔ manifest rendering resolves stable IDs to explicit rects (0.188148ms)
+✔ manifest mode saves the manifest reference rather than the atlas object URL (0.145494ms)
+✔ manifest animations resolve representative logical IDs at render time (0.135931ms)
+✔ manifest autotile brush explicitly applies bitmask results to map cells (0.256478ms)
+✔ reports missing and unused stable tile IDs without changing map cells (2.497521ms)
+✔ counts gameplay references by logical ID (0.392939ms)
+✔ accepts sparse logical IDs and rejects malformed cell references (0.362384ms)
+✔ creates an empty version 1 tileset manifest (1.838811ms)
+✔ reordering changes only library order and preserves stable logical IDs (0.742214ms)
+✔ changing atlas layout by ID neither renumbers tiles nor mutates input (0.853728ms)
+✔ reorder requires each existing logical ID exactly once (0.230389ms)
+✔ row-major packing is deterministic and preserves sparse IDs (1.647869ms)
+✔ row-major packing rejects duplicate IDs (0.36657ms)
+✔ compact packing is deterministic, bounded, and preserves sparse IDs (0.500268ms)
+✔ compact packing can expand atlas dimensions to powers of two (1.34975ms)
+✔ slices with offset, margin, and independent spacing (1.870456ms)
+✔ rejects an explicitly oversized grid (0.608356ms)
+✔ assigns after existing IDs and can preserve skipped row-major indices (0.66446ms)
+✔ accepts and semantically round-trips a valid manifest (3.475632ms)
+✔ rejects duplicate and invalid logical tile IDs (0.398948ms)
+✔ rejects overlap, out-of-bounds rectangles, and non-logical sizes (0.362435ms)
+✔ validates PNG atlas metadata and required extension arrays (0.242047ms)
+✔ downloads JSON through an injected browser boundary (1.875524ms)
+✔ hands JSON to preview storage and consumes it once (0.307723ms)
+✔ reports a blocked preview window (0.486397ms)
+✔ gameplay import is previewed and planned before explicit apply (1.125889ms)
+✔ browser apply validates candidate before atomic assignment (0.272572ms)
+✔ constructs gameplay editor schema fields from a unified-v2 plan (3.664772ms)
+✔ atomically replaces only map state and preserves unrelated editor state (1.348087ms)
+✔ rejects non-applicable, cross-domain, and schema-invalid plans without mutation (1.262601ms)
+✔ plans an isolated gameplay import and preserves visual state (4.91231ms)
+✔ plans an isolated visual import and preserves gameplay state (0.581908ms)
+✔ rejects cross-domain legacy data and size changes (0.698159ms)
+✔ rejects invalid targets, sizes, and source JSON (0.543361ms)
+✔ reports a valid v2 map without migration changes (3.039699ms)
+✔ previews legacy gameplay and visual information loss (0.668996ms)
+✔ reports malformed JSON, unknown formats, and unsupported versions (0.34599ms)
+✔ adapts the gameplay editor state wrapper (1.769528ms)
+✔ adapts baked cells and serializable visual layers (1.683731ms)
+✔ combines editor snapshots only when their sizes match (1.028526ms)
+✔ rejects unsupported layers and non-PNG canvas serialization (0.423023ms)
+✔ migrates gameplay without mutating its legacy input (3.112737ms)
+✔ migrates baked visual cells without inventing layers (3.045098ms)
+✔ merges equal-sized legacy maps and round-trips version 2 JSON (0.585763ms)
+✔ rejects mismatched sizes, duplicate coordinates, and unknown versions (0.839647ms)
+✔ builds a coordinate-ordered read-only preview model (3.067932ms)
+✔ rejects invalid unified data before building a preview (0.368833ms)
+✔ visual import requires a plan and explicit apply (1.176865ms)
+✔ visual runtime reconstruction preserves gameplay and rolls back failures (0.32589ms)
+✔ decodes legacy visual baked cells through an injected boundary (2.18476ms)
+✔ preserves layer order and non-raster metadata (1.71626ms)
+✔ decode failure is atomic and gameplay state remains unchanged (1.194771ms)
+✔ rejects gameplay-only and size-mismatched plans (0.448641ms)
+ℹ tests 145
+ℹ suites 0
+ℹ pass 134
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.714215
+
+✖ failing tests:
+
+test at test/monster-approved-set.test.mjs:1:1
+✖ test/monster-approved-set.test.mjs (91.94257ms)
+  'test failed'
+
+test at test/monster-assets.test.mjs:53:1
+✖ monster manifest points to valid unique PNG assets (2.06307ms)
+  AssertionError [ERR_ASSERTION]: missing asset: assets/monsters/generated/batch-001/moss_blob.png
+      at TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-assets.test.mjs:70:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/monster-candidate-sheet.test.mjs:1:1
+✖ test/monster-candidate-sheet.test.mjs (70.407708ms)
+  'test failed'
+
+test at test/monster-large-assets.test.mjs:1:1
+✖ test/monster-large-assets.test.mjs (115.47077ms)
+  'test failed'
+
+test at test/monster-review-data.test.mjs:1:1
+✖ test/monster-review-data.test.mjs (107.270771ms)
+  'test failed'
+
+test at test/monster-revision-cli.test.mjs:15:1
+✖ revision CLI status is read-only and covers all approved monsters (108.534463ms)
+  AssertionError [ERR_ASSERTION]: working file does not exist: assets/monsters/generated/batch-001/moss_blob.png
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-revision-cli.test.mjs:18:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/monster-revision-cli.test.mjs:31:1
+✖ revision CLI changed-only status returns exactly the pending subset (167.72202ms)
+  AssertionError [ERR_ASSERTION]: working file does not exist: assets/monsters/generated/batch-001/moss_blob.png
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-revision-cli.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/monster-revision-cli.test.mjs:43:1
+✖ revision CLI plan is read-only and reports the next revision (88.898865ms)
+  AssertionError [ERR_ASSERTION]: working file does not exist: assets/monsters/generated/batch-001/moss_blob.png
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-revision-cli.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/monster-revision-cli.test.mjs:57:1
+✖ revision CLI refuses approve without explicit user approval (85.949984ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /requires explicit --user-approved/. Input:
+
+  'working file does not exist: assets/monsters/generated/batch-001/moss_blob.png\n'
+
+      at TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/monster-revision-cli.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'working file does not exist: assets/monsters/generated/batch-001/moss_blob.png\n',
+    expected: /requires explicit --user-approved/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/monster-roster.test.mjs:1:1
+✖ test/monster-roster.test.mjs (83.785584ms)
+  'test failed'
+
+test at test/overworld-assets.test.mjs:7:1
+✖ overworld: committed PNGs, projects, jobs, atlas, metadata and inventory agree (13.454178ms)
+  Error: ENOENT: no such file or directory, open '/workspace/scratch/fb8b35598338/DQ1Editor/assets/tilesets/overworld/inventory.json'
+      at async open (node:internal/fs/promises:697:25)
+      at async Object.readFile (node:internal/fs/promises:1348:14)
+      at async json (file:///workspace/scratch/fb8b35598338/DQ1Editor/scripts/verify-overworld.mjs:12:36)
+      at async verify (file:///workspace/scratch/fb8b35598338/DQ1Editor/scripts/verify-overworld.mjs:13:56)
+      at async TestContext.<anonymous> (file:///workspace/scratch/fb8b35598338/DQ1Editor/test/overworld-assets.test.mjs:8:11)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/workspace/scratch/fb8b35598338/DQ1Editor/assets/tilesets/overworld/inventory.json'
+  }

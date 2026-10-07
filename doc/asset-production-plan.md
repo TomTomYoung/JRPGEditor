@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #84マージ後のmaster `5b8f53bd856a67533c238d1632474499fc7c68fc` を基準に、[P1最低条件とUI制作範囲](./p1-minimum-ui-scope-r001.md)を確認しました。76Manifest・対象860PNG・1,068依存ファイルを照合し、P1最低candidate条件は各接続・配置制約の範囲で充足しています。室内は同じ床内の間仕切り16状態で、旧外周の自動化とは区別します。UI最低5用途は原画4題材・枠9部材＋記号4枚/各寸法の計26PNGとして次に制作します。今回は新規生成・素材追加・catalog変更0件、76コレクションを保持。任意拡張、ゲームUI実装、正式採用・ゲーム適用は別工程です。
+PR #85マージ後のmaster `c21b3c3691488d3460bf48095d2c6ef56bdc5703` を基準に、[UI最低5用途r001](./ui-basic-generated-r001.md)を制作しました。組込み画像生成の原画4点から、枠9部材＋右cursor・上下矢印・中空マーカーの各13枚、32px原稿/16px派生の計26PNGを独立candidateへ追加しました。下矢印は上矢印の反転派生、共通8色、animations/autotiles0、user_approved=false。素材管理78コレクション。9sliceは整数セルのバッチ専用合成で、ゲームUIの実装・正式採用は別工程です。次は制作計画10.37の戦闘背景の制作範囲確認です。
 
 現在の大きな状況:
 
@@ -54,7 +54,8 @@ castle wall variation r001       各50枚 / 基本16+損傷16+苔16+床2 / 壁au
 P1 minimum/UI scope r001         最低candidate条件を制約付きで充足 / UI5用途・各13枚を方式確定
 interior wall scope r001         同一床の間仕切り16状態を方式確定 / 設計履歴保持
 interior wall autotile r001      木床・石床各16形状 / 各56枚 / 2rule / candidate
-UI / effect                     UI5用途は方式確定・未制作 / 松明・暖炉・篝火・ワープ光candidate制作済み
+UI minimum r001                 5用途・各13枚 / 32px原稿・16px派生 / candidate
+UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
 フィールド用の旧86枚は実在し、水際・アニメーションもあります。2026-10-04の比較素材は生成版とAIPaint直接作画版を両方保持します。地域別の最低部材と主人公の歩行素材はcandidate制作済みで、村人の歩行素材もcandidate制作済みで、兵士もcandidate制作済みで、商人もcandidate制作済みで、僧侶・治療役もcandidate制作済みで、最小構成と補足配置の表示検証が完了し、松明4フレームもcandidate制作済みで、暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済みです。現在の不足は [asset-missing-list.md](./asset-missing-list.md)、今回の比較と制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md) に記録します。
@@ -516,7 +517,7 @@ debuff
 
 item/equipment iconはテキスト主体なら後回しで構いません。
 
-最低5用途は[UI制作範囲r001](./p1-minimum-ui-scope-r001.md)で方式確定済み・素材未制作です。枠は9部材、記号は右cursor・上下矢印・中空マーカーの4枚とし、32px原稿/16px派生各13枚を制作します。現行エディタのCSS/Canvas表示と分離し、9sliceはバッチ専用の配置定義で確認します。
+最低5用途は[UI最低5用途r001](./ui-basic-generated-r001.md)でcandidate制作・検証済みです。枠9部材＋記号4枚、32px原稿/16px派生各13枚。現行エディタのCSS/Canvas表示を保持し、9sliceはバッチ専用の配置定義とCanvas fixtureで確認しました。状態icon6候補・品目icon・ゲームUI適用は別工程です。
 
 ---
 
@@ -849,15 +850,21 @@ PR #84反映後の76Manifest、対象860PNG/Atlas、1,068依存ファイルを�
 
 UI最低5用途を原画4題材、枠9部材＋右cursor/上矢印/下矢印/選択マーカーの4枚、各寸法13枚として確定しました。下矢印は上矢印の反転派生。9sliceは角を固定し辺/中央をセル単位で反復、最小3×3セル。13枚のメモリ内Manifestとsampleを現行validatorで確認し、形状12配置・213,760座標の設計検査、関連Node27件・静的検査が成功しました。画像生成・素材追加・catalog変更は0件です。[調査・次バッチ・再現記録](./p1-minimum-ui-scope-r001.md)を参照します。
 
-### 10.36 次工程: UI最低5用途のcandidate制作
+### 10.36 UI最低5用途のcandidate制作（制作・検証済み）
 
-[次バッチ定義](../assets/production/p1-minimum-ui-scope-r001/next-batch.json)と[形状契約](../assets/production/p1-minimum-ui-scope-r001/geometry-contract.json)に従い、`assets/ui/ui-basic-generated-r001/` を制作します。組込み画像生成から枠・右cursor・上矢印・中空の四隅マーカーの原画4題材を作り、枠を9分割、下矢印を上矢印から反転派生します。完成32pxからBOX16pxを作る各13枚・計26PNG、独立candidate2コレクション（追加後78件）、animations/autotiles0、user_approved=falseです。
+[確定済み仕様](../assets/production/p1-minimum-ui-scope-r001/next-batch.json)に従い、`assets/ui/ui-basic-generated-r001/` を制作しました。組込みimage_genで枠・右cursor・上矢印・中空の四隅マーカーの原画4点を生成。枠9部材＋記号4枚を32px原稿/BOX16px派生の各13枚、計26PNGへ変換しました。下矢印は完成上矢印の反転。独立candidate2コレクション、共通8色、alpha0/255、透明RGB0、animations/autotiles0、user_approved=false、素材管理78件です。
 
-枠全体は32px版96×96、16px版48×48。ID0..8をNW/N/NE/W/C/E/SW/S/SE、ID9..12を4記号へ割り当て、Atlasは4×4セルとします。共通パレットは16色以内、alphaは0/255、透明RGBは0。32px/16pxの透明余白2/1px、枠帯4/2px、記号の可視範囲とマーカーの透明中央は形状契約に従います。
+ID0..8はNW/N/NE/W/C/E/SW/S/SE、ID9..12は4記号。Atlasは4×4セル、枠全体は96×96/48×48。余白2/1px、枠帯4/2px、記号範囲・透明中央を保持。9sliceは角固定・辺/中央の整数セル反復、最小3×3セルです。平面sampleは8×6セルで全13部材を表示し、会話/メニュー/勇者との重ね表示は専用Canvas fixtureで確認しました。文字はfixtureで描画し、素材PNGへ焼き込みません。
 
-実送信英日プロンプト・原画全版・参照・変換設定・パレット・全補正座標/RGBA・PNG・Manifest/Atlas・9slice sidecar・配置見本・再現証跡を保存します。`ui-layout.json` はバッチ用の配置定義で、現行アプリが解釈する新形式として扱いません。既存素材管理のsampleは平面の全13部材表示、会話/メニュー/対象マーカーの重ね表示は専用Canvas fixtureで確認し、文字は画像へ焼き込みません。
+実送信英日プロンプト・原画全4版・変換設定・8色パレット・全補正座標/RGBA・PNG・Manifest/Atlas・sidecar・見本・再現スクリプトを保存。121出力のバイト再現、12配置213,760座標と接続13,056画素、記号の形状・透明性を検証。Chromiumで全26PNG保存・全26編集画面書出し、12枠＋24合成の画素一致、原寸/3倍・3背景の12表示条件を確認しました。関連Node111件・静的検査成功。全体CIはPR本文へ記録します。[制作・検証記録](./ui-basic-generated-r001.md)を参照します。
 
-枠の接続と最小/横長/縦長配置、全記号の余白・方向・透明中心、原寸/整数倍と明暗/市松背景、全26PNG保存・編集画面書出し、合成fixtureの実ブラウザ、必要な回帰・全体CIを検証します。今回の形状図は最終RGBA・読みやすさの合格ではありません。任意px幅への9slice伸長、小数倍表示、点滅、状態/品目icon、ゲームUI実装、エディタ装飾置換、正式採用・ゲーム適用は含めません。
+`ui-layout.json` はバッチ専用定義で、現行アプリにゲームUIの画像9sliceローダーを追加していません。任意px幅・小数倍、点滅、状態/品目icon、エディタ装飾置換、正式採用・ゲーム適用は別工程です。
+
+### 10.37 次工程: P2戦闘背景の制作範囲確認
+
+制作順11のUI minimum setをcandidateで充足したため、次は制作順12の戦闘背景を扱います。7候補（field / forest / desert / mountain / swamp / cave_dungeon / castle_interior）の既存資産・表示consumer・現行モンスターの原稿/表示寸法を確認し、初回バッチの題材数、背景寸法、地平線・接地位置、UIを重ねる余白、パレットと縮小方式、Manifest/表示見本の扱いを確定します。UIの32px/16px部材寸法を背景全体の寸法と同一視しません。
+
+この段階では新しい背景・戦闘effectを生成せず、基準への依存照合、配置図・既存モンスター/UIとの合成設計、consumerの制約、再現・ブラウザ検証範囲を記録します。状態icon6候補・品目iconは別の追加UI項目として残し、戦闘ロジック・正式採用・ゲーム適用は含めません。
 
 ---
 
