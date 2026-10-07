@@ -1,0 +1,82 @@
+{
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "dungeon_floor",
+      "not_global_color_remap": false,
+      "protected_pixels": 240,
+      "protected_mismatches": 0,
+      "colors": 5,
+      "rgba_sha256": "e0b3abcd7567aa97b924407731a77def76da52c51d8d38f95c83a73f68698a95",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "not_global_color_remap": true,
+      "protected_pixels": 240,
+      "protected_mismatches": 0,
+      "colors": 4,
+      "rgba_sha256": "299b69c42206b5524a1197102792fe5e4796f306c5f006b32585f0bda72f4940",
+      "changed_from_a": 379,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "dungeon_floor_worn",
+      "not_global_color_remap": true,
+      "protected_pixels": 240,
+      "protected_mismatches": 0,
+      "colors": 5,
+      "rgba_sha256": "ba8e8a66d04e3fb41be723c25d1d1e44f4afdc8d8b1241f21a3550125919d44a",
+      "changed_from_a": 127,
+      "byte_reused": false
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "dungeon_floor",
+      "not_global_color_remap": false,
+      "protected_pixels": 60,
+      "protected_mismatches": 0,
+      "colors": 6,
+      "rgba_sha256": "2f1bc16d9c70db636b2b5564433abde11ca3c749007685597f5eff84007378d6",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "not_global_color_remap": true,
+      "protected_pixels": 60,
+      "protected_mismatches": 0,
+      "colors": 5,
+      "rgba_sha256": "272aabb9705aac013d8546a20526d063e643642c96376ad6cf0e94ae5c92937a",
+      "changed_from_a": 98,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "dungeon_floor_worn",
+      "not_global_color_remap": true,
+      "protected_pixels": 60,
+      "protected_mismatches": 0,
+      "colors": 6,
+      "rgba_sha256": "79aa14ccb4d6d1db920cfe865c83cd5907e4e0171e4ef1080a072e5e8f82688d",
+      "changed_from_a": 35,
+      "byte_reused": false
+    }
+  ],
+  "original_collection": "dungeon-generated-r001",
+  "ids": {
+    "dungeon_floor": 0,
+    "dungeon_floor_variant": 1,
+    "dungeon_floor_worn": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "dungeon-floor-variation-generated-r001",
+  "collection_id": "dungeon-floor-variation-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 3,
+  "representatives": 3,
+  "new_tiles": 1,
+  "reused_tiles": 2,
+  "distinct_pixel_images": 3,
+  "generation_calls_completed": 1,
+  "animations": 0,
+  "autotiles": 0,
+  "limitations": [
+    "既存床2種をバイト再利用。新規割れ目と摩耗は画像生成から縮小・減色。",
+    "外周32px2画素・16px1画素を既存ダンジョン床へ固定。",
+    "通行・遭遇率・ゲーム適用・正式採用は別工程。",
+    "階段・壁などとの合成チップは別工程。"
+  ]
+}
