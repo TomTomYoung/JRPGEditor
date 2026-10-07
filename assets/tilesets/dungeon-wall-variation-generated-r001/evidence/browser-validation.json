@@ -1,0 +1,1743 @@
+{
+  "date": "2026-10-07",
+  "browser": "153.0.8010.0",
+  "passed": true,
+  "results": [
+    {
+      "collection": "dungeon-wall-variation-generated-r001-32",
+      "tiles": 50,
+      "animations": 0,
+      "autotiles": 3,
+      "rule_checks": [
+        {
+          "id": "dungeon-wall-base",
+          "selected_masks": 16
+        },
+        {
+          "id": "dungeon-wall-damage",
+          "selected_masks": 16
+        },
+        {
+          "id": "dungeon-wall-moss",
+          "selected_masks": 16
+        }
+      ],
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "dungeon-wall-base",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "dungeon-wall-damage",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "dungeon-wall-moss",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          }
+        ]
+      },
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "dungeon-wall-variation-generated-r001-32-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "dungeon-wall-variation-generated-r001-32-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "filename": "dungeon-wall-variation-generated-r001-32-10.png",
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "filename": "dungeon-wall-variation-generated-r001-32-11.png",
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "filename": "dungeon-wall-variation-generated-r001-32-12.png",
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "filename": "dungeon-wall-variation-generated-r001-32-13.png",
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "filename": "dungeon-wall-variation-generated-r001-32-14.png",
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "filename": "dungeon-wall-variation-generated-r001-32-15.png",
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "filename": "dungeon-wall-variation-generated-r001-32-16.png",
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "filename": "dungeon-wall-variation-generated-r001-32-17.png",
+          "pixel_match": true
+        },
+        {
+          "id": 18,
+          "filename": "dungeon-wall-variation-generated-r001-32-18.png",
+          "pixel_match": true
+        },
+        {
+          "id": 19,
+          "filename": "dungeon-wall-variation-generated-r001-32-19.png",
+          "pixel_match": true
+        },
+        {
+          "id": 20,
+          "filename": "dungeon-wall-variation-generated-r001-32-20.png",
+          "pixel_match": true
+        },
+        {
+          "id": 21,
+          "filename": "dungeon-wall-variation-generated-r001-32-21.png",
+          "pixel_match": true
+        },
+        {
+          "id": 22,
+          "filename": "dungeon-wall-variation-generated-r001-32-22.png",
+          "pixel_match": true
+        },
+        {
+          "id": 23,
+          "filename": "dungeon-wall-variation-generated-r001-32-23.png",
+          "pixel_match": true
+        },
+        {
+          "id": 24,
+          "filename": "dungeon-wall-variation-generated-r001-32-24.png",
+          "pixel_match": true
+        },
+        {
+          "id": 25,
+          "filename": "dungeon-wall-variation-generated-r001-32-25.png",
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "filename": "dungeon-wall-variation-generated-r001-32-100.png",
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "filename": "dungeon-wall-variation-generated-r001-32-101.png",
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "filename": "dungeon-wall-variation-generated-r001-32-102.png",
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "filename": "dungeon-wall-variation-generated-r001-32-103.png",
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "filename": "dungeon-wall-variation-generated-r001-32-104.png",
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "filename": "dungeon-wall-variation-generated-r001-32-105.png",
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "filename": "dungeon-wall-variation-generated-r001-32-106.png",
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "filename": "dungeon-wall-variation-generated-r001-32-107.png",
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "filename": "dungeon-wall-variation-generated-r001-32-108.png",
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "filename": "dungeon-wall-variation-generated-r001-32-109.png",
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "filename": "dungeon-wall-variation-generated-r001-32-110.png",
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "filename": "dungeon-wall-variation-generated-r001-32-111.png",
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "filename": "dungeon-wall-variation-generated-r001-32-112.png",
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "filename": "dungeon-wall-variation-generated-r001-32-113.png",
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "filename": "dungeon-wall-variation-generated-r001-32-114.png",
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "filename": "dungeon-wall-variation-generated-r001-32-115.png",
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "filename": "dungeon-wall-variation-generated-r001-32-200.png",
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "filename": "dungeon-wall-variation-generated-r001-32-201.png",
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "filename": "dungeon-wall-variation-generated-r001-32-202.png",
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "filename": "dungeon-wall-variation-generated-r001-32-203.png",
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "filename": "dungeon-wall-variation-generated-r001-32-204.png",
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "filename": "dungeon-wall-variation-generated-r001-32-205.png",
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "filename": "dungeon-wall-variation-generated-r001-32-206.png",
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "filename": "dungeon-wall-variation-generated-r001-32-207.png",
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "filename": "dungeon-wall-variation-generated-r001-32-208.png",
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "filename": "dungeon-wall-variation-generated-r001-32-209.png",
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "filename": "dungeon-wall-variation-generated-r001-32-210.png",
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "filename": "dungeon-wall-variation-generated-r001-32-211.png",
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "filename": "dungeon-wall-variation-generated-r001-32-212.png",
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "filename": "dungeon-wall-variation-generated-r001-32-213.png",
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "filename": "dungeon-wall-variation-generated-r001-32-214.png",
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "filename": "dungeon-wall-variation-generated-r001-32-215.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 10,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 11,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 12,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 13,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 14,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 15,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 16,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 17,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 18,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 19,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 20,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 21,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 22,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 23,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 24,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 25,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 100,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 101,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 102,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 103,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 104,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 105,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 106,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 107,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 108,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 109,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 110,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 111,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 112,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 113,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 114,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 115,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 200,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 201,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 202,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 203,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 204,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 205,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 206,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 207,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 208,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 209,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 210,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 211,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 212,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 213,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 214,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 215,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 23,
+      "editor_tiles": 50,
+      "editor_names": [
+        "dungeon_floor",
+        "dungeon_floor_variant",
+        "wall_mask_00",
+        "wall_mask_01",
+        "wall_mask_02",
+        "wall_mask_03",
+        "wall_mask_04",
+        "wall_mask_05",
+        "wall_mask_06",
+        "wall_mask_07",
+        "wall_mask_08",
+        "wall_mask_09",
+        "wall_mask_10",
+        "wall_mask_11",
+        "wall_mask_12",
+        "wall_mask_13",
+        "wall_mask_14",
+        "wall_mask_15",
+        "wall_damage_00",
+        "wall_damage_01",
+        "wall_damage_02",
+        "wall_damage_03",
+        "wall_damage_04",
+        "wall_damage_05",
+        "wall_damage_06",
+        "wall_damage_07",
+        "wall_damage_08",
+        "wall_damage_09",
+        "wall_damage_10",
+        "wall_damage_11",
+        "wall_damage_12",
+        "wall_damage_13",
+        "wall_damage_14",
+        "wall_damage_15",
+        "wall_moss_00",
+        "wall_moss_01",
+        "wall_moss_02",
+        "wall_moss_03",
+        "wall_moss_04",
+        "wall_moss_05",
+        "wall_moss_06",
+        "wall_moss_07",
+        "wall_moss_08",
+        "wall_moss_09",
+        "wall_moss_10",
+        "wall_moss_11",
+        "wall_moss_12",
+        "wall_moss_13",
+        "wall_moss_14",
+        "wall_moss_15"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "pixel_match": true
+        },
+        {
+          "id": 18,
+          "pixel_match": true
+        },
+        {
+          "id": 19,
+          "pixel_match": true
+        },
+        {
+          "id": 20,
+          "pixel_match": true
+        },
+        {
+          "id": 21,
+          "pixel_match": true
+        },
+        {
+          "id": 22,
+          "pixel_match": true
+        },
+        {
+          "id": 23,
+          "pixel_match": true
+        },
+        {
+          "id": 24,
+          "pixel_match": true
+        },
+        {
+          "id": 25,
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 1056
+    },
+    {
+      "collection": "dungeon-wall-variation-generated-r001-16",
+      "tiles": 50,
+      "animations": 0,
+      "autotiles": 3,
+      "rule_checks": [
+        {
+          "id": "dungeon-wall-base",
+          "selected_masks": 16
+        },
+        {
+          "id": "dungeon-wall-damage",
+          "selected_masks": 16
+        },
+        {
+          "id": "dungeon-wall-moss",
+          "selected_masks": 16
+        }
+      ],
+      "brush": {
+        "passed": true,
+        "scope": "actual applyAutotileBrush module; same rule only; no editor paint UI",
+        "results": [
+          {
+            "rule": "dungeon-wall-base",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "dungeon-wall-damage",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          },
+          {
+            "rule": "dungeon-wall-moss",
+            "masks": 16,
+            "orders": 2,
+            "connected_map_cells": 108,
+            "painted_cells": 54,
+            "foreign_rule_checks": 2,
+            "passed": true
+          }
+        ]
+      },
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "dungeon-wall-variation-generated-r001-16-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "dungeon-wall-variation-generated-r001-16-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "filename": "dungeon-wall-variation-generated-r001-16-10.png",
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "filename": "dungeon-wall-variation-generated-r001-16-11.png",
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "filename": "dungeon-wall-variation-generated-r001-16-12.png",
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "filename": "dungeon-wall-variation-generated-r001-16-13.png",
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "filename": "dungeon-wall-variation-generated-r001-16-14.png",
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "filename": "dungeon-wall-variation-generated-r001-16-15.png",
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "filename": "dungeon-wall-variation-generated-r001-16-16.png",
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "filename": "dungeon-wall-variation-generated-r001-16-17.png",
+          "pixel_match": true
+        },
+        {
+          "id": 18,
+          "filename": "dungeon-wall-variation-generated-r001-16-18.png",
+          "pixel_match": true
+        },
+        {
+          "id": 19,
+          "filename": "dungeon-wall-variation-generated-r001-16-19.png",
+          "pixel_match": true
+        },
+        {
+          "id": 20,
+          "filename": "dungeon-wall-variation-generated-r001-16-20.png",
+          "pixel_match": true
+        },
+        {
+          "id": 21,
+          "filename": "dungeon-wall-variation-generated-r001-16-21.png",
+          "pixel_match": true
+        },
+        {
+          "id": 22,
+          "filename": "dungeon-wall-variation-generated-r001-16-22.png",
+          "pixel_match": true
+        },
+        {
+          "id": 23,
+          "filename": "dungeon-wall-variation-generated-r001-16-23.png",
+          "pixel_match": true
+        },
+        {
+          "id": 24,
+          "filename": "dungeon-wall-variation-generated-r001-16-24.png",
+          "pixel_match": true
+        },
+        {
+          "id": 25,
+          "filename": "dungeon-wall-variation-generated-r001-16-25.png",
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "filename": "dungeon-wall-variation-generated-r001-16-100.png",
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "filename": "dungeon-wall-variation-generated-r001-16-101.png",
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "filename": "dungeon-wall-variation-generated-r001-16-102.png",
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "filename": "dungeon-wall-variation-generated-r001-16-103.png",
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "filename": "dungeon-wall-variation-generated-r001-16-104.png",
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "filename": "dungeon-wall-variation-generated-r001-16-105.png",
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "filename": "dungeon-wall-variation-generated-r001-16-106.png",
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "filename": "dungeon-wall-variation-generated-r001-16-107.png",
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "filename": "dungeon-wall-variation-generated-r001-16-108.png",
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "filename": "dungeon-wall-variation-generated-r001-16-109.png",
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "filename": "dungeon-wall-variation-generated-r001-16-110.png",
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "filename": "dungeon-wall-variation-generated-r001-16-111.png",
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "filename": "dungeon-wall-variation-generated-r001-16-112.png",
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "filename": "dungeon-wall-variation-generated-r001-16-113.png",
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "filename": "dungeon-wall-variation-generated-r001-16-114.png",
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "filename": "dungeon-wall-variation-generated-r001-16-115.png",
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "filename": "dungeon-wall-variation-generated-r001-16-200.png",
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "filename": "dungeon-wall-variation-generated-r001-16-201.png",
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "filename": "dungeon-wall-variation-generated-r001-16-202.png",
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "filename": "dungeon-wall-variation-generated-r001-16-203.png",
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "filename": "dungeon-wall-variation-generated-r001-16-204.png",
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "filename": "dungeon-wall-variation-generated-r001-16-205.png",
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "filename": "dungeon-wall-variation-generated-r001-16-206.png",
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "filename": "dungeon-wall-variation-generated-r001-16-207.png",
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "filename": "dungeon-wall-variation-generated-r001-16-208.png",
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "filename": "dungeon-wall-variation-generated-r001-16-209.png",
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "filename": "dungeon-wall-variation-generated-r001-16-210.png",
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "filename": "dungeon-wall-variation-generated-r001-16-211.png",
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "filename": "dungeon-wall-variation-generated-r001-16-212.png",
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "filename": "dungeon-wall-variation-generated-r001-16-213.png",
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "filename": "dungeon-wall-variation-generated-r001-16-214.png",
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "filename": "dungeon-wall-variation-generated-r001-16-215.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 10,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 11,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 12,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 13,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 14,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 15,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 16,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 17,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 18,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 19,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 20,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 21,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 22,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 23,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 24,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 25,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 100,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 101,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 102,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 103,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 104,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 105,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 106,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 107,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 108,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 109,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 110,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 111,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 112,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 113,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 114,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 115,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 200,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 201,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 202,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 203,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 204,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 205,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 206,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 207,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 208,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 209,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 210,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 211,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 212,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 213,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 214,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 215,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 23,
+      "editor_tiles": 50,
+      "editor_names": [
+        "dungeon_floor",
+        "dungeon_floor_variant",
+        "wall_mask_00",
+        "wall_mask_01",
+        "wall_mask_02",
+        "wall_mask_03",
+        "wall_mask_04",
+        "wall_mask_05",
+        "wall_mask_06",
+        "wall_mask_07",
+        "wall_mask_08",
+        "wall_mask_09",
+        "wall_mask_10",
+        "wall_mask_11",
+        "wall_mask_12",
+        "wall_mask_13",
+        "wall_mask_14",
+        "wall_mask_15",
+        "wall_damage_00",
+        "wall_damage_01",
+        "wall_damage_02",
+        "wall_damage_03",
+        "wall_damage_04",
+        "wall_damage_05",
+        "wall_damage_06",
+        "wall_damage_07",
+        "wall_damage_08",
+        "wall_damage_09",
+        "wall_damage_10",
+        "wall_damage_11",
+        "wall_damage_12",
+        "wall_damage_13",
+        "wall_damage_14",
+        "wall_damage_15",
+        "wall_moss_00",
+        "wall_moss_01",
+        "wall_moss_02",
+        "wall_moss_03",
+        "wall_moss_04",
+        "wall_moss_05",
+        "wall_moss_06",
+        "wall_moss_07",
+        "wall_moss_08",
+        "wall_moss_09",
+        "wall_moss_10",
+        "wall_moss_11",
+        "wall_moss_12",
+        "wall_moss_13",
+        "wall_moss_14",
+        "wall_moss_15"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 10,
+          "pixel_match": true
+        },
+        {
+          "id": 11,
+          "pixel_match": true
+        },
+        {
+          "id": 12,
+          "pixel_match": true
+        },
+        {
+          "id": 13,
+          "pixel_match": true
+        },
+        {
+          "id": 14,
+          "pixel_match": true
+        },
+        {
+          "id": 15,
+          "pixel_match": true
+        },
+        {
+          "id": 16,
+          "pixel_match": true
+        },
+        {
+          "id": 17,
+          "pixel_match": true
+        },
+        {
+          "id": 18,
+          "pixel_match": true
+        },
+        {
+          "id": 19,
+          "pixel_match": true
+        },
+        {
+          "id": 20,
+          "pixel_match": true
+        },
+        {
+          "id": 21,
+          "pixel_match": true
+        },
+        {
+          "id": 22,
+          "pixel_match": true
+        },
+        {
+          "id": 23,
+          "pixel_match": true
+        },
+        {
+          "id": 24,
+          "pixel_match": true
+        },
+        {
+          "id": 25,
+          "pixel_match": true
+        },
+        {
+          "id": 100,
+          "pixel_match": true
+        },
+        {
+          "id": 101,
+          "pixel_match": true
+        },
+        {
+          "id": 102,
+          "pixel_match": true
+        },
+        {
+          "id": 103,
+          "pixel_match": true
+        },
+        {
+          "id": 104,
+          "pixel_match": true
+        },
+        {
+          "id": 105,
+          "pixel_match": true
+        },
+        {
+          "id": 106,
+          "pixel_match": true
+        },
+        {
+          "id": 107,
+          "pixel_match": true
+        },
+        {
+          "id": 108,
+          "pixel_match": true
+        },
+        {
+          "id": 109,
+          "pixel_match": true
+        },
+        {
+          "id": 110,
+          "pixel_match": true
+        },
+        {
+          "id": 111,
+          "pixel_match": true
+        },
+        {
+          "id": 112,
+          "pixel_match": true
+        },
+        {
+          "id": 113,
+          "pixel_match": true
+        },
+        {
+          "id": 114,
+          "pixel_match": true
+        },
+        {
+          "id": 115,
+          "pixel_match": true
+        },
+        {
+          "id": 200,
+          "pixel_match": true
+        },
+        {
+          "id": 201,
+          "pixel_match": true
+        },
+        {
+          "id": 202,
+          "pixel_match": true
+        },
+        {
+          "id": 203,
+          "pixel_match": true
+        },
+        {
+          "id": 204,
+          "pixel_match": true
+        },
+        {
+          "id": 205,
+          "pixel_match": true
+        },
+        {
+          "id": 206,
+          "pixel_match": true
+        },
+        {
+          "id": 207,
+          "pixel_match": true
+        },
+        {
+          "id": 208,
+          "pixel_match": true
+        },
+        {
+          "id": 209,
+          "pixel_match": true
+        },
+        {
+          "id": 210,
+          "pixel_match": true
+        },
+        {
+          "id": 211,
+          "pixel_match": true
+        },
+        {
+          "id": 212,
+          "pixel_match": true
+        },
+        {
+          "id": 213,
+          "pixel_match": true
+        },
+        {
+          "id": 214,
+          "pixel_match": true
+        },
+        {
+          "id": 215,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 1056
+    }
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document_width": 390,
+    "horizontal_overflow_px": 0
+  },
+  "page_errors": [],
+  "bad_responses": [],
+  "scope": "all100 PNG saves and editor exports, selected/repeat/mixed sample pixels, all96 rule-mask selections, actual brush module in Chromium (no paint UI in tileset editor); no gameplay apply"
+}

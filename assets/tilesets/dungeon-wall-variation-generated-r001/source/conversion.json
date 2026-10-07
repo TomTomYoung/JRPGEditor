@@ -1,0 +1,120 @@
+{
+  "base_commit": "3eefb8cc1306f6adcb28fabf01020613b4c763c7",
+  "sources": {
+    "damage": {
+      "path": "source/wall_damage.png",
+      "sha256": "f34a63f1b6eab5b903a18118be37912ede29b281a89906f2cb5e767ea06d7022",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    "moss": {
+      "path": "source/wall_moss.png",
+      "sha256": "e2e1df9593bffe1a4b5d42388d7979f8e58b5eddefbed35be41f814d406f9be3",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png": "58b37b301c272dae9298b8512725cc464e907905d9132d4bf0071b815c31dc4b",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_00.png": "be628f0ae57d9ef0d035117b3faa2deee7ea47aef91d6d83c0abe786ec13f446",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_01.png": "4163a1fc2e3c2d79c87c088741fb5c4ba72b7c5193ed55e1f4dde70455eb0c39",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_02.png": "074a6a31f10541daee1cbfb3f93eff2cbd043b55ad8f5bb58ad206ccdd1f0785",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_03.png": "f2cd51ec7e60d65aa3dc0f8c6b4560aa0e966fba67a01fede8bc0384353446dd",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_04.png": "964546df6fc5cdcb87fabaf5eb83f81357e617ac597fe4559dfe9ea5225c7d4b",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_05.png": "56cb5bb6288e4dca04abe9a06a82f9ee42f10b8ea02c2be1f796a375d97d748b",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_06.png": "cdc0b45984a83169da755af2ae87b2cd05981825c57050ecae4aa9e12eab2ca8",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_07.png": "31648bcf9fabe4685c601c586f4909b37493ebbb8173ea85d7ea91e74fdf92a2",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_08.png": "a3b9bd770d07b95850dd19ff9f623e636d964f8e429e85629ad9d8ff91e6e03b",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_09.png": "ec0dc1deed2e35b50c1c929b42eec4a02ceecef0b4f18b96636924d009bf9893",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_11.png": "5fb82ae1be7488a56b1b21d80e0eeff59dd917b80eeb51f7dfe7125a0a8ed611",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_12.png": "4dd42baeb39e4a3360ef6402f27b90f8080219bd0c6413a398892e4a3b173284",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_13.png": "e1c6be7c736bc60b40921214bacacbd5e50ccf7c9bf7b10c0700b79cf12ffdec",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_14.png": "f882aaa598870ea1dbd74307f5a6e9f1617a4305819d32586599b2a1cdb01060",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_15.png": "e2fde50b8d0f256930e63559a77abb9ab3a102b240a3b82b3677b325c5786500",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor_variant.png": "01697aae3ab398b0e68f9b98f5e4f960ee702abbec16c86d836f72ad4927987f",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_00.png": "b46642ff183c20a6afeec71b1d78189eed9f39f7575fba1167b8089ac48ceb8b",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_01.png": "ec20e34d71b9d06f1e2a51139e65915bc5c3c2fd4dd7acc2a0dc4f4e6abf5a3c",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_02.png": "bb167162ce608669672e0b9b7b1816d4b2e203866de2dc81aef94f1797190cbe",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_03.png": "9236398dd5312eef2a6755dbdfb6941182cfb166dd6e2c86ab721a690c33dcaa",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_04.png": "d28d87b5fc237ff97fd6712d5f3f05d0f541ef43348c3215108e3326df43d987",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_05.png": "be355d558369b69370608335e1212206b4f11d315c7fe8f43583f463235b405b",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_06.png": "57ce9b99b10436379734b2a3670007bedc6c593093e76186a63e8c74c0e4737c",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_07.png": "2d009ee684d984d6198aa662a0ceb5b826c0498821f9f33aac6735537ba69f17",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_08.png": "e2650be0b3a22fef6e5e5e9b18e98b8eef5bf895d4887a38a9da1dcffb877898",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_09.png": "d7a49e5bc443fbfaaa4e1a392739f379bded91fa754fc5ccb363095bf1b52407",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_11.png": "48d67c01ddcfd509645c605d3273a81521e06476a01743c7afbb158d29097bd1",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_12.png": "c5cb67bb4a00e4e732d692b44ac7e737ea370f990ebbb50186830dbf1bada799",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_13.png": "b16ae5590005cb0f53c22bdc099a9091d03a539058f133d60677fdd2c0e9e25a",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_14.png": "3741798d1ef92998186badda23f94be42fc3f6695ec06d0eafdc6ef3fe4c455c",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_15.png": "942c0affe002e1b83135a1b496ecdd0db6d910af5a2ff71e009c56ed5b718a5a"
+  },
+  "base_palettes": {
+    "32": [
+      "#161f2b",
+      "#273644",
+      "#394b59",
+      "#526775",
+      "#708592",
+      "#8095a3",
+      "#9daaa9"
+    ],
+    "16": [
+      "#161f2b",
+      "#273644",
+      "#364755",
+      "#394b59",
+      "#526775",
+      "#536b7a",
+      "#708592",
+      "#9daaa9"
+    ]
+  },
+  "moss_extra_palette": [
+    "#365448",
+    "#557458",
+    "#819166"
+  ],
+  "core": {
+    "32": [
+      4,
+      4,
+      28,
+      24
+    ],
+    "16": [
+      2,
+      2,
+      14,
+      12
+    ]
+  },
+  "reference_name": "wall_mask_15",
+  "pipeline": {
+    "resampling": "Pillow BOX",
+    "quantization": "RGB Euclidean nearest base palette; moss appends 3 green colors; first color wins ties",
+    "derivation": "finished32 mask15 -> BOX16 -> per-style palette, then transplant editable core into original16 for each mask",
+    "alpha": 255,
+    "protection": "all pixels outside editable core copied from original tile, per size and mask"
+  },
+  "generation_calls": 2
+}

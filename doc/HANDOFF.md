@@ -7,7 +7,7 @@
 
 2026-10-07 (JST) に [PR #79](https://github.com/TomTomYoung/DQ1Editor/pull/79) のmaster反映を確認しました。基準commitは `3eefb8cc1306f6adcb28fabf01020613b4c763c7` です。
 
-PR #78マージ後のmaster `05c16e339de97685c759c053c991355f2ab2d5a2` を基準に、[壁差分の棚卸しr001](./wall-inventory-r001.md) を実施しました。4地域・8Manifestの708枠から基本壁116PNGと窓付き壁6PNGを確認。専用の損傷・苔差分セットは未登録で、次はダンジョン壁の損傷・苔を各16形状へ展開します。素材管理70コレクションと既存素材・マップは保持し、ゲーム適用・正式採用は別工程です。
+PR #79マージ後のmaster `3eefb8cc1306f6adcb28fabf01020613b4c763c7` を基準に、[ダンジョン壁差分r001](./dungeon-wall-variation-generated-r001.md) を制作・表示検証しました。既存の基本壁16形状と床2種をバイト保持し、生成原画から損傷・苔を各16形状へ展開。32px原稿・16px派生は各50枚（新規32・再利用18）、壁autotileは3定義です。素材管理72コレクション。次は壁差分の他地域展開とP1残項目の範囲を確認します。異なるrule間は対応maskの手動配置とし、ゲーム適用・正式採用は別工程です。
 
 詳細進捗:
 
@@ -429,7 +429,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
 → 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ ダンジョンへ展開
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。次は壁差分の他地域展開とP1残項目の範囲確認（制作計画10.31）
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

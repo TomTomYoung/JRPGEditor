@@ -1,0 +1,1422 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "dungeon-wall-variation-generated-r001-32",
+  "name": "ダンジョン壁3系統 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 320,
+    "height": 160,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "dungeon_floor",
+      "note": "既存床",
+      "group": "floor",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "floor"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/dungeon_floor.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "note": "既存床",
+      "group": "floor",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "floor"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/dungeon_floor_variant.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 10,
+      "name": "wall_mask_00",
+      "note": "基本壁 00",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_00.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_00.png"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 11,
+      "name": "wall_mask_01",
+      "note": "基本壁 01",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_01.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_01.png"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 12,
+      "name": "wall_mask_02",
+      "note": "基本壁 02",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_02.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_02.png"
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 13,
+      "name": "wall_mask_03",
+      "note": "基本壁 03",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_03.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_03.png"
+      },
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 14,
+      "name": "wall_mask_04",
+      "note": "基本壁 04",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_04.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_04.png"
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 15,
+      "name": "wall_mask_05",
+      "note": "基本壁 05",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_05.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_05.png"
+      },
+      "rect": {
+        "x": 224,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 16,
+      "name": "wall_mask_06",
+      "note": "基本壁 06",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_06.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_06.png"
+      },
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 17,
+      "name": "wall_mask_07",
+      "note": "基本壁 07",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_07.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_07.png"
+      },
+      "rect": {
+        "x": 288,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 18,
+      "name": "wall_mask_08",
+      "note": "基本壁 08",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_08.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_08.png"
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 19,
+      "name": "wall_mask_09",
+      "note": "基本壁 09",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_09.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_09.png"
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 20,
+      "name": "wall_mask_10",
+      "note": "基本壁 10",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_10.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png"
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 21,
+      "name": "wall_mask_11",
+      "note": "基本壁 11",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_11.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_11.png"
+      },
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 22,
+      "name": "wall_mask_12",
+      "note": "基本壁 12",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_12.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_12.png"
+      },
+      "rect": {
+        "x": 128,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 23,
+      "name": "wall_mask_13",
+      "note": "基本壁 13",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_13.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_13.png"
+      },
+      "rect": {
+        "x": 160,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 24,
+      "name": "wall_mask_14",
+      "note": "基本壁 14",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_14.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_14.png"
+      },
+      "rect": {
+        "x": 192,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 25,
+      "name": "wall_mask_15",
+      "note": "基本壁 15",
+      "group": "base",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "base"
+      ],
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_mask_15.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_15.png"
+      },
+      "rect": {
+        "x": 224,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 100,
+      "name": "wall_damage_00",
+      "note": "損傷壁 00",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 256,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 101,
+      "name": "wall_damage_01",
+      "note": "損傷壁 01",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 288,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 102,
+      "name": "wall_damage_02",
+      "note": "損傷壁 02",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 103,
+      "name": "wall_damage_03",
+      "note": "損傷壁 03",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 104,
+      "name": "wall_damage_04",
+      "note": "損傷壁 04",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 105,
+      "name": "wall_damage_05",
+      "note": "損傷壁 05",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 106,
+      "name": "wall_damage_06",
+      "note": "損傷壁 06",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 107,
+      "name": "wall_damage_07",
+      "note": "損傷壁 07",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 160,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 108,
+      "name": "wall_damage_08",
+      "note": "損傷壁 08",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 109,
+      "name": "wall_damage_09",
+      "note": "損傷壁 09",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 224,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 110,
+      "name": "wall_damage_10",
+      "note": "損傷壁 10",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 256,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 111,
+      "name": "wall_damage_11",
+      "note": "損傷壁 11",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 288,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 112,
+      "name": "wall_damage_12",
+      "note": "損傷壁 12",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 113,
+      "name": "wall_damage_13",
+      "note": "損傷壁 13",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 114,
+      "name": "wall_damage_14",
+      "note": "損傷壁 14",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 115,
+      "name": "wall_damage_15",
+      "note": "損傷壁 15",
+      "group": "damage",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "damage"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_damage_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_damage.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 200,
+      "name": "wall_moss_00",
+      "note": "苔壁 00",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 128,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 201,
+      "name": "wall_moss_01",
+      "note": "苔壁 01",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 160,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 202,
+      "name": "wall_moss_02",
+      "note": "苔壁 02",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 203,
+      "name": "wall_moss_03",
+      "note": "苔壁 03",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 224,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 204,
+      "name": "wall_moss_04",
+      "note": "苔壁 04",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 256,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 205,
+      "name": "wall_moss_05",
+      "note": "苔壁 05",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 288,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 206,
+      "name": "wall_moss_06",
+      "note": "苔壁 06",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 207,
+      "name": "wall_moss_07",
+      "note": "苔壁 07",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 208,
+      "name": "wall_moss_08",
+      "note": "苔壁 08",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 209,
+      "name": "wall_moss_09",
+      "note": "苔壁 09",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 210,
+      "name": "wall_moss_10",
+      "note": "苔壁 10",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 211,
+      "name": "wall_moss_11",
+      "note": "苔壁 11",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 160,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 212,
+      "name": "wall_moss_12",
+      "note": "苔壁 12",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 213,
+      "name": "wall_moss_13",
+      "note": "苔壁 13",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 224,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 214,
+      "name": "wall_moss_14",
+      "note": "苔壁 14",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 256,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 215,
+      "name": "wall_moss_15",
+      "note": "苔壁 15",
+      "group": "moss",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "moss"
+      ],
+      "source": {
+        "kind": "generated",
+        "path": "source/wall_moss_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/wall_moss.png",
+        "reference_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-wall-variation-generated-r001/source/prompts.md",
+        "recipe": "generated motif within protected common core; remaining pixels copied from matching existing shape"
+      },
+      "rect": {
+        "x": 288,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [
+    {
+      "id": "dungeon-wall-base",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 10,
+        "1": 11,
+        "2": 12,
+        "3": 13,
+        "4": 14,
+        "5": 15,
+        "6": 16,
+        "7": 17,
+        "8": 18,
+        "9": 19,
+        "10": 20,
+        "11": 21,
+        "12": 22,
+        "13": 23,
+        "14": 24,
+        "15": 25
+      }
+    },
+    {
+      "id": "dungeon-wall-damage",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 101,
+        "2": 102,
+        "3": 103,
+        "4": 104,
+        "5": 105,
+        "6": 106,
+        "7": 107,
+        "8": 108,
+        "9": 109,
+        "10": 110,
+        "11": 111,
+        "12": 112,
+        "13": 113,
+        "14": 114,
+        "15": 115
+      }
+    },
+    {
+      "id": "dungeon-wall-moss",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 200,
+        "1": 201,
+        "2": 202,
+        "3": 203,
+        "4": 204,
+        "5": 205,
+        "6": 206,
+        "7": 207,
+        "8": 208,
+        "9": 209,
+        "10": 210,
+        "11": 211,
+        "12": 212,
+        "13": 213,
+        "14": 214,
+        "15": 215
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "floor",
+      "name": "床"
+    },
+    {
+      "id": "base",
+      "name": "基本壁"
+    },
+    {
+      "id": "damage",
+      "name": "損傷壁"
+    },
+    {
+      "id": "moss",
+      "name": "苔壁"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
