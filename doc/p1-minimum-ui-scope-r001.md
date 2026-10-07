@@ -122,3 +122,5 @@ node --test test/asset-library.test.mjs test/tileset-validation.test.mjs
 ```
 
 後続でcatalogや素材が変わった場合は、基準commitの作業コピーへこの記録ディレクトリを重ねて再現してください。Python検査はPillowを使います。過去の制作バッチ文書とprogress履歴は当時の記録として保持しました。
+
+CI初回はUbuntuの依存パッケージ取得中に12分の上限へ達し、ブラウザテストは未実行でした。再実行も導入段階で停滞したため、Asset library workflowでAzure HTTPミラーをUbuntu公式HTTPSへ置換し、APTのHTTP/HTTPS通信タイムアウト30秒・再試行2回を設定しました。12分の上限、署名検証、Playwright版、テスト内容は維持しています。最新headの全体CI結果と初回停止ログはPR本文へ記録します。

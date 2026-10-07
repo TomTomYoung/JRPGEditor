@@ -9,7 +9,7 @@ PR #84マージ後のmaster `5b8f53bd856a67533c238d1632474499fc7c68fc` を基準
 
 75 tilesetのvalidation/semantic round-trip、28 autotile・86 animation、地形/床7系統の実種類数を検査しました。室内の旧24部材/寸法のバイト保持も確認済み。過去の城内壁・間仕切りのブラウザ証跡は基準照合した履歴として保持し、今回実行した結果とは分けています。
 
-現行36 HTML/srcを照合し、ゲーム画像9sliceのconsumerとUI collectionがないことを確認。9部材＋4記号のID/寸法/透明範囲、セル反復、flat sampleと重ね表示fixtureの境界を定義しました。メモリ内Manifest/48セルsampleと、形状12配置・213,760座標を検証。関連Node27件・静的検査成功。設計図はUI素材の完成を意味せず、生成後の画素・PNG保存/書出し・実ブラウザを次工程の合格条件にしました。GitHub全体CIはPR本文へ記録します。
+現行36 HTML/srcを照合し、ゲーム画像9sliceのconsumerとUI collectionがないことを確認。9部材＋4記号のID/寸法/透明範囲、セル反復、flat sampleと重ね表示fixtureの境界を定義しました。メモリ内Manifest/48セルsampleと、形状12配置・213,760座標を検証。関連Node27件・静的検査成功。設計図はUI素材の完成を意味せず、生成後の画素・PNG保存/書出し・実ブラウザを次工程の合格条件にしました。GitHub全体CIはPR本文へ記録します。初回CIはUbuntu依存パッケージ取得でタイムアウトし、再実行も停滞したため、同workflowのミラーを公式HTTPSへ向け、APT通信タイムアウト/再試行回数を設定しました。テスト内容と12分の上限は維持しています。
 
 ---
 
