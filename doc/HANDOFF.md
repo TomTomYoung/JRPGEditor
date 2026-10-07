@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #78](https://github.com/TomTomYoung/DQ1Editor/pull/78) のmaster反映を確認しました。基準commitは `05c16e339de97685c759c053c991355f2ab2d5a2` です。
+2026-10-07 (JST) に [PR #79](https://github.com/TomTomYoung/DQ1Editor/pull/79) のmaster反映を確認しました。基準commitは `3eefb8cc1306f6adcb28fabf01020613b4c763c7` です。
 
 PR #78マージ後のmaster `05c16e339de97685c759c053c991355f2ab2d5a2` を基準に、[壁差分の棚卸しr001](./wall-inventory-r001.md) を実施しました。4地域・8Manifestの708枠から基本壁116PNGと窓付き壁6PNGを確認。専用の損傷・苔差分セットは未登録で、次はダンジョン壁の損傷・苔を各16形状へ展開します。素材管理70コレクションと既存素材・マップは保持し、ゲーム適用・正式採用は別工程です。
 
