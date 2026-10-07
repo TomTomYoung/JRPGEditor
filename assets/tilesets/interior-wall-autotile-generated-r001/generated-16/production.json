@@ -1,0 +1,21 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "interior-wall-autotile-generated-r001",
+  "collection_id": "interior-wall-autotile-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 56,
+  "new_tiles": 32,
+  "reused_tiles": 24,
+  "animations": 0,
+  "autotiles": 2,
+  "generation_calls_completed": 1,
+  "limitations": [
+    "同一床の幅1セル間仕切り。既存外周/扉・別床には接続せず1セル以上の床を空ける。",
+    "厚壁・斜め内角・消去ブラシ・上書きガードは対象外。",
+    "ゲーム適用・正式採用は別工程。"
+  ]
+}

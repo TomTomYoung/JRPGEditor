@@ -1,0 +1,266 @@
+{
+  "format": "dq1editor-planned-content-batch",
+  "version": 1,
+  "status": "planned-not-produced",
+  "user_approved": false,
+  "batch": "interior-wall-autotile-generated-r001",
+  "collection_ids": [
+    "interior-wall-autotile-generated-r001-32",
+    "interior-wall-autotile-generated-r001-16"
+  ],
+  "sizes": [
+    32,
+    16
+  ],
+  "tiles_per_size": 56,
+  "new_tiles_per_size": 32,
+  "reused_tiles_per_size": 24,
+  "animations": 0,
+  "new_generation_source_families": 1,
+  "new_generation_calls_completed": 0,
+  "artwork": "new generated stone partition material, then protected geometric composition; original16 is derived from completed32",
+  "reuse": {
+    "batch": "interior-generated-r001",
+    "ids": [
+      0,
+      1,
+      2,
+      3,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      50,
+      51,
+      52,
+      53
+    ],
+    "byte_exact": true
+  },
+  "autotiles": [
+    {
+      "id": "interior-partition-wood",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 100,
+        "1": 101,
+        "2": 102,
+        "3": 103,
+        "4": 104,
+        "5": 105,
+        "6": 106,
+        "7": 107,
+        "8": 108,
+        "9": 109,
+        "10": 110,
+        "11": 111,
+        "12": 112,
+        "13": 113,
+        "14": 114,
+        "15": 115
+      }
+    },
+    {
+      "id": "interior-partition-stone",
+      "mode": "bitmask-4",
+      "members": {
+        "0": 200,
+        "1": 201,
+        "2": 202,
+        "3": 203,
+        "4": 204,
+        "5": 205,
+        "6": 206,
+        "7": 207,
+        "8": 208,
+        "9": 209,
+        "10": 210,
+        "11": 211,
+        "12": 212,
+        "13": 213,
+        "14": 214,
+        "15": 215
+      }
+    }
+  ],
+  "geometry": {
+    "meaning": "same-floor interior partition line network; wall neighbours N1/E2/S4/W8",
+    "32": {
+      "core": [
+        8,
+        8,
+        24,
+        24
+      ],
+      "arms": {
+        "N": [
+          8,
+          0,
+          24,
+          8
+        ],
+        "E": [
+          24,
+          8,
+          32,
+          24
+        ],
+        "S": [
+          8,
+          24,
+          24,
+          32
+        ],
+        "W": [
+          0,
+          8,
+          8,
+          24
+        ]
+      },
+      "side_rim_px": 2,
+      "north_rim_px": 2,
+      "south_face_px": 4,
+      "seam_band_px": 2
+    },
+    "16": {
+      "core": [
+        4,
+        4,
+        12,
+        12
+      ],
+      "arms": {
+        "N": [
+          4,
+          0,
+          12,
+          4
+        ],
+        "E": [
+          12,
+          4,
+          16,
+          12
+        ],
+        "S": [
+          4,
+          12,
+          12,
+          16
+        ],
+        "W": [
+          0,
+          4,
+          4,
+          12
+        ]
+      },
+      "side_rim_px": 1,
+      "north_rim_px": 1,
+      "south_face_px": 2,
+      "seam_band_px": 1
+    },
+    "rectangles": "half-open x0,y0,x1,y1",
+    "zone_priority": [
+      "south face",
+      "side rim",
+      "north rim",
+      "generated material"
+    ],
+    "virtual_neighbours": "connected arms continue outside the cell when classifying exposed silhouette pixels",
+    "floor_protection": "every pixel outside core + enabled arms is identical to the corresponding original floor PNG"
+  },
+  "conversion": {
+    "reference": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png enlarged nearest; existing wall perimeter shown separately as context",
+    "new_source": "source/generated/partition-material.png",
+    "source_count": 1,
+    "master_size": 32,
+    "resize": "BOX",
+    "palette_source": "assets/tilesets/interior-generated-r001/palette.json",
+    "wall_palette_indices": [
+      0,
+      10,
+      11,
+      12,
+      15
+    ],
+    "side_rim_palette_index": 0,
+    "north_rim_palette_index": 15,
+    "south_face": "generated material remapped to nearest colours at palette indices0,10,11",
+    "ports": "pair2px opposite strips on wall material before geometric composition; preserve matching port pixels",
+    "derived16": "BOX completed32; nearest RGB to shared16 palette; restore protected pixels from the existing16px floor",
+    "evidence": [
+      "unaltered generated originals",
+      "actual EN prompts and JA translations",
+      "source SHA256/crop/resize/palette",
+      "before-adjustment images",
+      "shape masks and full correction coordinates/RGBA",
+      "PNG/Atlas/Manifest/production/sample",
+      "reproduce --check and browser evidence"
+    ]
+  },
+  "placement": {
+    "same_floor_only": true,
+    "minimum_floor_gap_from_legacy_wall_door_or_other_floor_cells": 1,
+    "gap_neighbourhood": "8-neighbour cells; conservative sample-layout rule, not enforced by brush",
+    "legacy_perimeter_and_doors": "manual original rules, no automatic membership in partition rules",
+    "room_inside_outside": "partition has the same floor on both sides; void and room exterior remain legacy perimeter responsibilities",
+    "cross_rule_connects": false,
+    "solid_wall_fill": false,
+    "erase_brush": "not part of current applyAutotileBrush API",
+    "paint_target_guard": "current brush replaces target cell; do not claim that it prevents painting on legacy walls, furniture or wrong floor"
+  },
+  "acceptance": {
+    "all56_ids_each_size": true,
+    "same_rule_all16_masks_both_orders": true,
+    "all_supported_pairs_and_floor_edges": true,
+    "cross_rule_and_legacy_nonconnection": true,
+    "all112_png_saves_and_editor_exports": true,
+    "old_room_closed_and_open": true,
+    "isolated_end_straight_corner_t_cross_loop": true,
+    "mobile_overflow_and_console_http": true,
+    "atlas_and_manifest_roundtrip": true,
+    "32_to16_readability_and_all_shapes_unique": true,
+    "floor_protected_pixels_exact": true
+  },
+  "out_of_scope": [
+    "automatic asymmetric legacy room perimeter",
+    "cross-floor or exterior wall networks",
+    "diagonal inner-corner inference / solid wall blocks",
+    "new door/window connections",
+    "damage/moss and furniture additions",
+    "gameplay collision or adoption"
+  ],
+  "atlas": {
+    "columns": 8,
+    "rows": 7,
+    "packing": "row-major",
+    "order": "ascending tile ID",
+    "32_dimensions": [
+      256,
+      224
+    ],
+    "16_dimensions": [
+      128,
+      112
+    ]
+  },
+  "tile_naming": {
+    "wood": "partition_wood_mask_{mask:02}",
+    "stone": "partition_stone_mask_{mask:02}"
+  },
+  "catalog_collections_after_production": 76
+}

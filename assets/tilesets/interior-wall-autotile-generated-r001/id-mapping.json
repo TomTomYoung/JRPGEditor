@@ -1,0 +1,1860 @@
+{
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "wood_floor",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wood_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "stone_floor",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/stone_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "outside_void",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/outside_void.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/outside_void.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 3,
+      "name": "wall_fill",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_fill.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_wood_n",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_wood_w",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_wood_e",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_wood_s",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_wood_se",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 31,
+      "name": "wall_stone_n",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 33,
+      "name": "wall_stone_w",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 34,
+      "name": "wall_stone_e",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 36,
+      "name": "wall_stone_s",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 37,
+      "name": "wall_stone_se",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_wood_closed",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_wood_open",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 52,
+      "name": "door_stone_closed",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 53,
+      "name": "door_stone_open",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 32,
+      "id": 100,
+      "name": "partition_wood_mask_00",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 101,
+      "name": "partition_wood_mask_01",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 102,
+      "name": "partition_wood_mask_02",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 103,
+      "name": "partition_wood_mask_03",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 104,
+      "name": "partition_wood_mask_04",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 105,
+      "name": "partition_wood_mask_05",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 106,
+      "name": "partition_wood_mask_06",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 107,
+      "name": "partition_wood_mask_07",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 108,
+      "name": "partition_wood_mask_08",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 109,
+      "name": "partition_wood_mask_09",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 110,
+      "name": "partition_wood_mask_10",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 111,
+      "name": "partition_wood_mask_11",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 112,
+      "name": "partition_wood_mask_12",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 113,
+      "name": "partition_wood_mask_13",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 114,
+      "name": "partition_wood_mask_14",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 115,
+      "name": "partition_wood_mask_15",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 200,
+      "name": "partition_stone_mask_00",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_00.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 201,
+      "name": "partition_stone_mask_01",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_01.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 202,
+      "name": "partition_stone_mask_02",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_02.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 203,
+      "name": "partition_stone_mask_03",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_03.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 204,
+      "name": "partition_stone_mask_04",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_04.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 205,
+      "name": "partition_stone_mask_05",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_05.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 206,
+      "name": "partition_stone_mask_06",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_06.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 207,
+      "name": "partition_stone_mask_07",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_07.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 208,
+      "name": "partition_stone_mask_08",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_08.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 209,
+      "name": "partition_stone_mask_09",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_09.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 210,
+      "name": "partition_stone_mask_10",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_10.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 211,
+      "name": "partition_stone_mask_11",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_11.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 212,
+      "name": "partition_stone_mask_12",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_12.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 213,
+      "name": "partition_stone_mask_13",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_13.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 214,
+      "name": "partition_stone_mask_14",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_14.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 32,
+      "id": 215,
+      "name": "partition_stone_mask_15",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_15.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor"
+      }
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "wood_floor",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wood_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "stone_floor",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/stone_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "outside_void",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/outside_void.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/outside_void.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 3,
+      "name": "wall_fill",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_fill.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_fill.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_wood_n",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_wood_w",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_wood_e",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_wood_s",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_wood_se",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_wood_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_nw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_nw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 31,
+      "name": "wall_stone_n",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_n.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_n.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_ne.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_ne.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 33,
+      "name": "wall_stone_w",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_w.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_w.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 34,
+      "name": "wall_stone_e",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_e.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_e.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_sw.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_sw.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 36,
+      "name": "wall_stone_s",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_s.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_s.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 37,
+      "name": "wall_stone_se",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/wall_stone_se.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_se.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_wood_closed",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_wood_open",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_wood_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 52,
+      "name": "door_stone_closed",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_closed.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_closed.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 53,
+      "name": "door_stone_open",
+      "byte_reused": true,
+      "source": {
+        "kind": "reused",
+        "path": "source/door_stone_open.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_open.png",
+        "byte_exact": true
+      }
+    },
+    {
+      "size": 16,
+      "id": 100,
+      "name": "partition_wood_mask_00",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_00.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 100,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 101,
+      "name": "partition_wood_mask_01",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_01.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 101,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 102,
+      "name": "partition_wood_mask_02",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_02.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 102,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 103,
+      "name": "partition_wood_mask_03",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_03.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 103,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 104,
+      "name": "partition_wood_mask_04",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_04.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 104,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 105,
+      "name": "partition_wood_mask_05",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_05.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 105,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 106,
+      "name": "partition_wood_mask_06",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_06.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 106,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 107,
+      "name": "partition_wood_mask_07",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_07.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 107,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 108,
+      "name": "partition_wood_mask_08",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_08.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 108,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 109,
+      "name": "partition_wood_mask_09",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_09.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 109,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 110,
+      "name": "partition_wood_mask_10",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_10.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 110,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 111,
+      "name": "partition_wood_mask_11",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_11.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 111,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 112,
+      "name": "partition_wood_mask_12",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_12.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 112,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 113,
+      "name": "partition_wood_mask_13",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_13.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 113,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 114,
+      "name": "partition_wood_mask_14",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_14.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 114,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 115,
+      "name": "partition_wood_mask_15",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_wood_mask_15.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected wood floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 115,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 200,
+      "name": "partition_stone_mask_00",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_00.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 200,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 201,
+      "name": "partition_stone_mask_01",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_01.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 201,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 202,
+      "name": "partition_stone_mask_02",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_02.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 202,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 203,
+      "name": "partition_stone_mask_03",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_03.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 203,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 204,
+      "name": "partition_stone_mask_04",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_04.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 204,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 205,
+      "name": "partition_stone_mask_05",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_05.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 205,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 206,
+      "name": "partition_stone_mask_06",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_06.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 206,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 207,
+      "name": "partition_stone_mask_07",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_07.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 207,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 208,
+      "name": "partition_stone_mask_08",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_08.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 208,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 209,
+      "name": "partition_stone_mask_09",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_09.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 209,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 210,
+      "name": "partition_stone_mask_10",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_10.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 210,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 211,
+      "name": "partition_stone_mask_11",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_11.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 211,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 212,
+      "name": "partition_stone_mask_12",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_12.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 212,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 213,
+      "name": "partition_stone_mask_13",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_13.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 213,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 214,
+      "name": "partition_stone_mask_14",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_14.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 214,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    },
+    {
+      "size": 16,
+      "id": 215,
+      "name": "partition_stone_mask_15",
+      "byte_reused": false,
+      "source": {
+        "kind": "generated",
+        "path": "source/partition_stone_mask_15.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/generated/partition-material.png",
+        "reference_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/reference-wall-32.png",
+        "conversion_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/interior-wall-autotile-generated-r001/source/prompts.md",
+        "recipe": "generated material / planned geometry / original protected stone floor",
+        "derived_from": {
+          "tileset_id": "interior-wall-autotile-generated-r001-32",
+          "tile_id": 215,
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    }
+  ]
+}

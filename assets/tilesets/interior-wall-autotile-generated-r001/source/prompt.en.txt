@@ -1,0 +1,6 @@
+Use case: stylized-concept
+Input image 1: style reference only, existing interior wall material enlarged with nearest-neighbour. Generate a new material in its visual family.
+Asset type: one opaque square stone masonry material for low cutaway interior partition walls in a small pixel-art RPG.
+Use the supplied enlarged existing interior wall tile as a style reference: muted blue-gray stones, dark mortar, sparse pale warm highlights, broad readable pixel clusters and flat lighting. Create a new clean basic wall material in this same visual family. The whole square must contain wall material; no floor, exterior void, furniture, door, window, moss, large damage, text, labels, margin or scene context.
+This material will be reduced to32x32 and then16x16 pixels and clipped into narrow connected wall pieces. Use a few broad stone blocks and restrained mortar, avoiding tiny speckles or fine textures. Keep the center and the central half of every edge useful as continuous masonry. No perspective convergence, projected shadows, smooth rendering or decorative icon.
+Color targets: #202D36 #455A66 #66818A #92A0A0 #E7D9AC. Opaque full-cell coverage. Deliver one material tile, not a sprite sheet or an illustrated room.
