@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #79](https://github.com/TomTomYoung/DQ1Editor/pull/79) のmaster反映を確認しました。基準commitは `3eefb8cc1306f6adcb28fabf01020613b4c763c7` です。
+2026-10-07 (JST) に [PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80) のmaster反映を確認しました。基準commitは `bb12f92d3970339876716fccd12c13e62aa0e477` です。
 
 PR #79マージ後のmaster `3eefb8cc1306f6adcb28fabf01020613b4c763c7` を基準に、[ダンジョン壁差分r001](./dungeon-wall-variation-generated-r001.md) を制作・表示検証しました。既存の基本壁16形状と床2種をバイト保持し、生成原画から損傷・苔を各16形状へ展開。32px原稿・16px派生は各50枚（新規32・再利用18）、壁autotileは3定義です。素材管理72コレクション。次は壁差分の他地域展開とP1残項目の範囲を確認します。異なるrule間は対応maskの手動配置とし、ゲーム適用・正式採用は別工程です。
 
