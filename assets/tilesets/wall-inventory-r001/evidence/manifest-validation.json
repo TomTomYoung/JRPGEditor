@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "collection": "town-generated-r001-32",
+      "manifest_tiles": 158,
+      "basic_wall_tiles": 9,
+      "window_tiles": 3,
+      "wall_autotiles": [],
+      "sample_cells": 1920,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "manifest_tiles": 158,
+      "basic_wall_tiles": 9,
+      "window_tiles": 3,
+      "wall_autotiles": [],
+      "sample_cells": 1920,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 17,
+      "window_tiles": 0,
+      "wall_autotiles": [],
+      "sample_cells": 1176,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 17,
+      "window_tiles": 0,
+      "wall_autotiles": [],
+      "sample_cells": 1176,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 16,
+      "window_tiles": 0,
+      "wall_autotiles": [
+        "castle-wall"
+      ],
+      "sample_cells": 1064,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "manifest_tiles": 72,
+      "basic_wall_tiles": 16,
+      "window_tiles": 0,
+      "wall_autotiles": [
+        "castle-wall"
+      ],
+      "sample_cells": 1064,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "manifest_tiles": 52,
+      "basic_wall_tiles": 16,
+      "window_tiles": 0,
+      "wall_autotiles": [
+        "dungeon-wall"
+      ],
+      "sample_cells": 1140,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "manifest_tiles": 52,
+      "basic_wall_tiles": 16,
+      "window_tiles": 0,
+      "wall_autotiles": [
+        "dungeon-wall"
+      ],
+      "sample_cells": 1140,
+      "manifest_valid": true,
+      "semantic_round_trip": true
+    }
+  ]
+}
