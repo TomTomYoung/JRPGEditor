@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #78マージ後のmaster `05c16e339de97685c759c053c991355f2ab2d5a2` を基準に、[壁差分の棚卸しr001](./wall-inventory-r001.md) を実施しました。4地域・8Manifestの708枠から基本壁116PNGと窓付き壁6PNGを確認。専用の損傷・苔差分セットは未登録で、次はダンジョン壁の損傷・苔を各16形状へ展開します。素材管理70コレクションと既存素材・マップは保持し、ゲーム適用・正式採用は別工程です。
+PR #80マージ後のmaster `bb12f92d3970339876716fccd12c13e62aa0e477` を基準に、[P1残項目と壁の展開範囲](./p1-scope-r001.md) を確認しました。地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足しています。室内壁の16状態autotileは未制作です。損傷・苔はダンジョン各16形状まで制作済みで、次は城内の損傷・苔を各16形状へ展開します。町・室内の差分は別設計とし、P1全体の完了とはしません。素材管理72コレクションを保持し、ゲーム適用・正式採用は別工程です。
 
 現在の大きな状況:
 
@@ -49,7 +49,9 @@ desert variation generated r001 各2種類 / 既存砂漠+弧状砂丘 / candida
 mountain variation generated r001 各3種類 / 既存山+双峰+稜線 / candidate
 wood floor variation generated r001 各2種類 / 既存木床+節/木目 / candidate
 dungeon floor variation generated r001 各3種類 / 既存2種+割れ目/摩耗 / candidate
-UI / effect                     UI未着手 / 松明・篝火・ワープ光candidate制作済み
+dungeon wall variation r001      各50枚 / 基本16+損傷16+苔16+床2 / 壁autotile3 / candidate
+P1 scope r001                    地形・床最低数と必要動作は充足 / 室内壁16状態未制作 / 次は城内壁差分
+UI / effect                     UI未着手 / 松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
 フィールド用の旧86枚は実在し、水際・アニメーションもあります。2026-10-04の比較素材は生成版とAIPaint直接作画版を両方保持します。地域別の最低部材と主人公の歩行素材はcandidate制作済みで、村人の歩行素材もcandidate制作済みで、兵士もcandidate制作済みで、商人もcandidate制作済みで、僧侶・治療役もcandidate制作済みで、最小構成と補足配置の表示検証が完了し、松明4フレームもcandidate制作済みで、暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済みです。現在の不足は [asset-missing-list.md](./asset-missing-list.md)、今回の比較と制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md) に記録します。
@@ -439,10 +441,10 @@ Track Cではanimationとexplicit bitmask-4 autotileが実装済みなので、�
 
 ```text
 water shoreline       16 pattern×4 frames（旧版あり。生成版も64枠candidate制作済み）
-castle wall           16 pattern
-dungeon wall          16 pattern
-interior wall         16 pattern
-road edge             16 pattern（生成道路r001でcandidate制作済み）
+castle wall           16 pattern（candidate制作済み）
+dungeon wall          16 pattern（candidate制作済み）
+interior wall         16 pattern（未制作。現行17部材は矩形の手動配置用）
+road edge             16 pattern（生成道路r001、町の土道・石道それぞれcandidate制作済み）
 ```
 
 優先animation:
@@ -454,6 +456,8 @@ brazier / torch        3〜4 frame
 fireplace              3〜4 frame
 warp                    4〜8 frame
 ```
+
+上記animationの下限フレーム数は全てcandidateで充足しています。水は4コマ、沼と草／沼は3コマ、松明・暖炉・篝火・ワープは4コマです。暖炉は2×2部材×床2種の同期再生で、8定義を8種類の暖炉とは数えません。ワープ8コマや戦闘向け別演出は追加範囲です。
 
 seam確認では3×3 repeat / neighboring previewを使い、単体chipだけで判断しません。
 
@@ -473,6 +477,8 @@ wood floor 2〜3種
 dungeon floor 3〜5種
 wall damage / moss variation
 ```
+
+地形・床7系統の最低数はcandidateで充足しています。草原は32px4種類・16px3種類で、同寸法の同一画素を別種類に数えません。石床3種類は室内1・城内2で、全てが相互接続するという意味ではありません。壁の損傷・苔はダンジョン各16形状で制作済み。地域別展開の範囲と次の城内バッチは[P1範囲確認r001](./p1-scope-r001.md)を参照します。
 
 variationは同一terrainでも別tile IDを与えます。
 
@@ -796,9 +802,21 @@ priest_healerの4方向×2コマ、32px原稿・16px派生各8枚を登録しま
 
 原画・英日プロンプト・変換設定・補正全画素・PNG・Manifest/Atlas・146ファイル再現を保存。全系統組合せの対応辺と床接続、反復・混在配置、全100PNG保存・編集画面書出し・各ruleの壁ブラシ本体を検証しました。素材管理72コレクション。[制作記録](./dungeon-wall-variation-generated-r001.md)を参照します。素材編集画面の確認は定義と素材選択で、ブラシ描画UIの検証ではありません。城内・町・室内への流用、壁面の大欠損、窓/扉との合成、既存マップ切替・通行・正式採用は別工程です。
 
-### 10.31 次工程: 壁差分の他地域展開とP1残項目の範囲確認
+### 10.31 壁差分の他地域展開とP1残項目の範囲確認（検証済み）
 
-壁棚卸しr001と今回のダンジョン壁差分を照合し、城内・町・室内へどこまで展開するか、既存candidateで満たす範囲と残る用途を整理します。城内は共通中央への合成が可能ですが、町・室内は部材と壁面位置が異なるため、そのまま共用できるとみなしません。室内壁の16状態化、窓/扉との合成、他地域の損傷・苔、その他P1項目を区別し、次の制作単位・ID・検証範囲を確定します。今回の完了をP1全体の完了とは扱いません。
+72コレクションのManifest、664PNGとAtlas、931依存ファイルを基準commitへ照合しました。地形・床7系統の最低種類数、主要6動作の下限フレーム、城内・ダンジョンの基本壁と町の土道・石道16状態はcandidateで充足しています。室内壁は壁面1+周囲8×床2種の17部材で、16状態autotileは未制作です。窓/扉合成・異ruleの自動接続・他地域の損傷/苔を今回の完了へ含めません。
+
+壁差分は、共通中央480/120画素と既存接続辺27,648画素を確認できた城内へ次に展開します。町は窓と正面部材、室内は方角別の壁面と床合成に合わせた別設計が必要なため、このバッチへ一括投入しません。他地域全てへの展開をP1の必須総数へ自動加算もしません。[範囲・根拠・再現記録](./p1-scope-r001.md)に判定を保存しました。新規生成・素材追加・catalog変更はなく、72コレクションを保持します。
+
+### 10.32 次バッチ: 城内壁の損傷・苔差分
+
+既存castle-generated-r001の基本壁16形状（ID10..25）と石床2種（ID0/1）を各寸法でバイト保持します。城内wall_mask_15の32pxを参照して損傷・苔の原画を各1系統、画像生成→ドット化で新規制作します。ダンジョンの完成差分を色替えしたものは原画の代わりにしません。
+
+編集範囲は32pxのx=4..27、y=4..23、16pxのx=2..13、y=2..11に限定。各形状の範囲外は元PNGと一致させ、壁面の縁・接続口・床目地を保持します。城内の既存7色を基本とし、苔色は追加パレットとして記録します。16pxは完成32pxから派生し、元16pxの保護範囲を復元します。
+
+独立candidateの各寸法50枚は、基本壁16+損傷16+苔16+床2（新規32・再利用18）。ID0/1、10..25を引き継ぎ、損傷100..115、苔200..215をこの新collection内へ割り当てます。各系統のbitmask-4を3定義、animationsは0。異rule間は対応maskの手動配置です。
+
+原画・実送信英語プロンプトと日本語訳・参照画像・変換設定・パレット・保護マスク・全補正座標・PNG・Atlas/Manifest・再現手順を保存します。両寸法の区別、元36PNGのバイト保持、全系統の対応辺と床2種、全16形状、反復・混在、素材管理の全100PNG保存、編集画面の全100PNG書出し、各ruleのブラシ本体、回帰テスト・実ブラウザを検証します。町/室内、室内壁16状態化、窓/扉合成、大欠損、ゲーム適用・正式採用は別工程です。詳細は[next-batch.json](../assets/production/p1-scope-r001/next-batch.json)を参照します。
 
 ---
 
