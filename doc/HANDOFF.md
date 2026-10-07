@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #81](https://github.com/TomTomYoung/DQ1Editor/pull/81) のmaster反映を確認しました。基準commitは `dbd2f07f6e94d79050de324b2557036f44f98f49` です。
+2026-10-07 (JST) に [PR #82](https://github.com/TomTomYoung/DQ1Editor/pull/82) のmaster反映を確認しました。基準commitは `5b09944b9143fd4fab9523d809ef037379bab086` です。
 
 PR #81マージ後のmaster `dbd2f07f6e94d79050de324b2557036f44f98f49` を基準に、[城内壁差分r001](./castle-wall-variation-generated-r001.md) を制作・表示検証しました。既存基本壁16形状と石床2種をバイト保持し、損傷・苔を各16形状へ展開。32px原稿・16px派生は各50枚（新規32・再利用18）、壁autotileは3定義です。素材管理74コレクション。次は室内壁の16状態化に向けた配置方式と制作範囲を確定します。町・室内の壁差分、異rule自動接続、ゲーム適用・正式採用は別工程で、P1全体は未完了です。
 
