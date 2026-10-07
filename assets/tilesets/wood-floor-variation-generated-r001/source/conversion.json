@@ -1,0 +1,62 @@
+{
+  "base_commit": "1fd391d2d77f7b58ff3281d4f17a46ba596de45b",
+  "palettes": {
+    "32": [
+      "#202d36",
+      "#6b604e",
+      "#947b53",
+      "#c6a16a"
+    ],
+    "16": [
+      "#202d36",
+      "#33433f",
+      "#3e5945",
+      "#6b604e",
+      "#947b53",
+      "#c6a16a"
+    ]
+  },
+  "border_pixels": {
+    "32": 2,
+    "16": 1
+  },
+  "joint_color_rgb": [
+    32,
+    45,
+    54
+  ],
+  "horizontal_joint_rows": [
+    15,
+    17
+  ],
+  "mask16": "any protected pixel in each 2x2 block of mask32; copy original 16px at those positions",
+  "reference_repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+  "sources": {
+    "wood_floor_knots": {
+      "path": "source/wood_floor_knots.png",
+      "sha256": "c016bb7c6d6523a035eda5c0f85b1d5be3d132ca9a04df340eacd9ba71a47d5d",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93"
+  },
+  "pipeline": {
+    "resampling": "Pillow BOX",
+    "reduction": "RGB Euclidean nearest palette; first palette color wins ties",
+    "derivation": "finished 32px -> BOX 16px -> existing 16px palette",
+    "alpha": 255,
+    "border_source": "existing wood_floor at each size",
+    "joint_source": "existing 32px dark joints and rows15..16; projected to16px"
+  }
+}

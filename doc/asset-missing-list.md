@@ -4,7 +4,7 @@
 
 この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
 
-PR #75マージ後のmaster `7d6586cae74ea2e3d1f899f506b5c937bc1457ae` を基準に、[床差分の棚卸しr001](./floor-inventory-r001.md) を実施しました。両寸法とも石床3種類・木床1種類・ダンジョン床2種類。城内石床2種類は相互接続し、室内石床は別の接続系統です。最低数に対する不足は木床1種類・ダンジョン床1種類で、次は木床差分を追加します。素材管理66コレクションを保持し、通行・ゲーム適用・正式採用は別工程です。
+PR #76マージ後のmaster `1fd391d2d77f7b58ff3281d4f17a46ba596de45b` を基準に、[木床差分r001](./wood-floor-variation-generated-r001.md) を制作・表示検証しました。既存wood_floorをバイト保持し、節と木目の差分1種を追加。32px原稿・16px派生は各2種類の独立candidateです。素材管理68コレクション、次はダンジョン床差分の最低3種類です。家具との合成・既存マップ適用・通行・正式採用は別工程です。
 
 初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。PR #48マージ後の master `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68` を基準に、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)で境界14形状と連続配置用の土派生を制作しました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
 
@@ -538,7 +538,7 @@ forest             目標2〜4種 / 各2種類 / 最低2種類達成・追加任
 desert             目標2〜3種 / 各2種類 / 最低2種類達成・追加任意
 mountain           目標3〜5種 / 各3種類 / 最低3種類達成・追加任意
 stone_floor        目標2〜4種 / 各3種類（城内2相互接続・室内1別系統） / 最低数達成
-wood_floor         目標2〜3種 / 各1種類（室内） / 最低数まで追加1種
+wood_floor         目標2〜3種 / 各2種類（既存室内+節/木目差分） / 最低数達成
 dungeon_floor      目標3〜5種 / 各2種類（相互接続） / 最低数まで追加1種
 wall_damage
 wall_moss
