@@ -1,0 +1,22 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "castle-wall-variation-generated-r001",
+  "collection_id": "castle-wall-variation-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": false,
+  "tiles": 50,
+  "representatives": 50,
+  "new_tiles": 32,
+  "reused_tiles": 18,
+  "animations": 0,
+  "autotiles": 3,
+  "generation_calls_completed": 3,
+  "limitations": [
+    "中央だけ変更した表面差分。壁面の輪郭・接続口・床は元PNGを保持。",
+    "各rule内の壁ブラシのみ。異なるruleは対応maskの手動配置。",
+    "大欠損・窓扉合成・他地域展開・ゲーム適用・正式採用は別工程。"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "stage": {
+    "size": 16,
+    "phase": "library-save",
+    "tile": 18,
+    "completed": 10
+  },
+  "error": "TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================",
+  "page_errors": [],
+  "bad_responses": [],
+  "console_summary": [
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+      "count": 116
+    }
+  ]
+}
