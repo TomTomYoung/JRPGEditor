@@ -1,11 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-07 (JST)
+最終更新: 2026-10-08 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #83](https://github.com/TomTomYoung/DQ1Editor/pull/83) のmaster反映を確認しました。基準commitは `e334bad153023d656bf2a2ff92e1924a5d381058` です。
+2026-10-08 (JST) に [PR #84](https://github.com/TomTomYoung/DQ1Editor/pull/84) のmaster反映を確認しました。基準commitは `5b8f53bd856a67533c238d1632474499fc7c68fc` です。
 
 PR #83マージ後のmaster `e334bad153023d656bf2a2ff92e1924a5d381058` を基準に、[室内間仕切り16状態r001](./interior-wall-autotile-generated-r001.md)を制作・表示検証しました。石積み原画1系統を生成し、木床・石床各16形状を32px原稿・16px派生へ展開。既存の床・外周壁・北壁扉24部材/寸法をバイト保持し、各56枚（新規32・再利用24）、壁autotile各2定義の独立candidateにしました。素材管理76コレクション。次はP1最低条件の再確認とP2 UI初回制作範囲の確定です。外周壁の自動化・厚壁・別床間接続・ゲーム適用・正式採用は別工程です。
 
