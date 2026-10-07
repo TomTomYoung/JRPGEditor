@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "planned IDs and actual Node brush only; no new PNG/Manifest registered",
+  "legacy_manifest_checks": [
+    {
+      "size": 32,
+      "tiles": 72,
+      "autotiles": 0,
+      "semantic_roundtrip": true
+    },
+    {
+      "size": 16,
+      "tiles": 72,
+      "autotiles": 0,
+      "semantic_roundtrip": true
+    }
+  ],
+  "planned_rule_checks": [
+    {
+      "rule": "interior-partition-wood",
+      "centre_masks": 16,
+      "orders": 2,
+      "foreign_neighbour_checks": 160,
+      "target_guard_present": false
+    },
+    {
+      "rule": "interior-partition-stone",
+      "centre_masks": 16,
+      "orders": 2,
+      "foreign_neighbour_checks": 160,
+      "target_guard_present": false
+    }
+  ],
+  "centre_mask_cases": 64,
+  "foreign_neighbour_cases": 320,
+  "layout_cells": 1300,
+  "planned_partition_cells": 160,
+  "layout_orders": 2,
+  "target_guard_present": false,
+  "new_assets_browser_checked": false
+}
