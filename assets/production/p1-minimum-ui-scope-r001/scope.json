@@ -1,0 +1,183 @@
+{
+  "base_commit": "5b8f53bd856a67533c238d1632474499fc7c68fc",
+  "catalog_collections": 76,
+  "sizes": [
+    32,
+    16
+  ],
+  "autotiles": {
+    "shoreline": {
+      "collection_prefix": "overworld-shoreline-animation-generated-r001",
+      "rules": [
+        "generated-water-edge"
+      ]
+    },
+    "field_road": {
+      "collection_prefix": "overworld-road-generated-r001",
+      "rules": [
+        "generated-road"
+      ]
+    },
+    "town_road": {
+      "collection_prefix": "town-generated-r001",
+      "rules": [
+        "town-dirt-road",
+        "town-stone-road"
+      ]
+    },
+    "castle_wall": {
+      "collection_prefix": "castle-generated-r001",
+      "rules": [
+        "castle-wall"
+      ]
+    },
+    "dungeon_wall": {
+      "collection_prefix": "dungeon-generated-r001",
+      "rules": [
+        "dungeon-wall"
+      ]
+    },
+    "interior_wall": {
+      "collection_prefix": "interior-wall-autotile-generated-r001",
+      "rules": [
+        "interior-partition-wood",
+        "interior-partition-stone"
+      ],
+      "scope": "same-floor one-cell partition, legacy exterior manual"
+    },
+    "dungeon_wall_variation": {
+      "collection_prefix": "dungeon-wall-variation-generated-r001",
+      "rules": [
+        "dungeon-wall-base",
+        "dungeon-wall-damage",
+        "dungeon-wall-moss"
+      ]
+    },
+    "castle_wall_variation": {
+      "collection_prefix": "castle-wall-variation-generated-r001",
+      "rules": [
+        "castle-wall-base",
+        "castle-wall-damage",
+        "castle-wall-moss"
+      ]
+    }
+  },
+  "animations": {
+    "water": {
+      "prefix": "overworld-shoreline-animation-generated-r001",
+      "loops": 16,
+      "frames": 4,
+      "duration_ms": 180
+    },
+    "swamp": {
+      "prefix": "overworld-swamp-animation-generated-r001",
+      "loops": 1,
+      "frames": 3,
+      "duration_ms": 300
+    },
+    "grass_swamp": {
+      "prefix": "overworld-grass-swamp-animation-generated-r001",
+      "loops": 15,
+      "frames": 3,
+      "duration_ms": 300
+    },
+    "torch": {
+      "prefix": "torch-generated-r001",
+      "loops": 1,
+      "frames": 4,
+      "duration_ms": 150
+    },
+    "fireplace": {
+      "prefix": "fireplace-generated-r001",
+      "loops": 8,
+      "frames": 4,
+      "duration_ms": 150
+    },
+    "brazier": {
+      "prefix": "brazier-generated-r001",
+      "loops": 1,
+      "frames": 4,
+      "duration_ms": 150
+    },
+    "warp": {
+      "prefix": "warp-generated-r001",
+      "loops": 1,
+      "frames": 4,
+      "duration_ms": 200
+    }
+  },
+  "variations": {
+    "grass": {
+      "prefix": "grass-variation-generated-r001",
+      "minimum": 3,
+      "maximum": 5,
+      "distinct": {
+        "32": 4,
+        "16": 3
+      }
+    },
+    "forest": {
+      "prefix": "forest-variation-generated-r001",
+      "minimum": 2,
+      "maximum": 4,
+      "distinct": {
+        "32": 2,
+        "16": 2
+      }
+    },
+    "desert": {
+      "prefix": "desert-variation-generated-r001",
+      "minimum": 2,
+      "maximum": 3,
+      "distinct": {
+        "32": 2,
+        "16": 2
+      }
+    },
+    "mountain": {
+      "prefix": "mountain-variation-generated-r001",
+      "minimum": 3,
+      "maximum": 5,
+      "distinct": {
+        "32": 3,
+        "16": 3
+      }
+    },
+    "wood_floor": {
+      "prefix": "wood-floor-variation-generated-r001",
+      "minimum": 2,
+      "maximum": 3,
+      "distinct": {
+        "32": 2,
+        "16": 2
+      }
+    },
+    "dungeon_floor": {
+      "prefix": "dungeon-floor-variation-generated-r001",
+      "minimum": 3,
+      "maximum": 5,
+      "distinct": {
+        "32": 3,
+        "16": 3
+      }
+    },
+    "stone_floor": {
+      "sources": {
+        "interior-generated-r001": [
+          1
+        ],
+        "castle-generated-r001": [
+          0,
+          1
+        ]
+      },
+      "minimum": 2,
+      "maximum": 4,
+      "distinct": {
+        "32": 3,
+        "16": 3
+      }
+    }
+  },
+  "interpretation": "P1 minimum candidate coverage is present within declared connection/placement scope; optional expansion, approval and gameplay use remain separate"
+}

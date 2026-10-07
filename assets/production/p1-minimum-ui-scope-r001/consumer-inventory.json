@@ -1,0 +1,145 @@
+{
+  "base_commit": "5b8f53bd856a67533c238d1632474499fc7c68fc",
+  "runtime_files": [
+    "assets.html",
+    "editor.html",
+    "index.html",
+    "minimum-maps.html",
+    "src/asset-library-browser.mjs",
+    "src/asset-library-io.mjs",
+    "src/asset-library-model.mjs",
+    "src/asset-library.css",
+    "src/cell-selection-channel.mjs",
+    "src/default-gameplay-assets.mjs",
+    "src/latest-request.mjs",
+    "src/monster-revision.mjs",
+    "src/pixel-editor-core.mjs",
+    "src/tileset-animation.mjs",
+    "src/tileset-atlas.mjs",
+    "src/tileset-autotile.mjs",
+    "src/tileset-browser.mjs",
+    "src/tileset-io.mjs",
+    "src/tileset-legacy-adapter.mjs",
+    "src/tileset-library-entry.mjs",
+    "src/tileset-map-refs.mjs",
+    "src/tileset-model.mjs",
+    "src/tileset-packer.mjs",
+    "src/tileset-slicer.mjs",
+    "src/tileset-validation.mjs",
+    "src/unified-export-browser.mjs",
+    "src/unified-gameplay-import.mjs",
+    "src/unified-import-plan.mjs",
+    "src/unified-import-preview.mjs",
+    "src/unified-map-adapters.mjs",
+    "src/unified-map.mjs",
+    "src/unified-preview-model.mjs",
+    "src/unified-preview.mjs",
+    "src/unified-visual-import.mjs",
+    "tileset.html",
+    "unified-preview.html"
+  ],
+  "runtime_files_scanned": 36,
+  "existing_ui_asset_paths": [],
+  "terms_absent": [
+    "window_frame_9slice",
+    "menu_arrow_up",
+    "menu_arrow_down",
+    "selection_marker",
+    "9slice",
+    "nine-slice"
+  ],
+  "consumer_findings": [
+    {
+      "purpose": "window_frame_9slice",
+      "current": "HTML/CSS panels, no image9slice loader",
+      "evidence": [
+        {
+          "path": "index.html",
+          "contains": "section { background:var(--panel);"
+        },
+        {
+          "path": "src/asset-library-model.mjs",
+          "contains": "['tileset','monsters'].includes(c.kind)"
+        }
+      ],
+      "decision": "new game-facing candidate, no editor panel replacement"
+    },
+    {
+      "purpose": "cursor",
+      "current": "CSS pointer/crosshair and editor selection are tools, no menu-image cursor",
+      "evidence": [
+        {
+          "path": "editor.html",
+          "contains": "cursor: crosshair;"
+        },
+        {
+          "path": "index.html",
+          "contains": "cursor:pointer;"
+        }
+      ],
+      "decision": "right-pointing menu-item indicator, not OS mouse cursor"
+    },
+    {
+      "purpose": "menu_arrow_up/down",
+      "current": "native scroll/select controls, no registered arrow asset",
+      "evidence": [
+        {
+          "path": "index.html",
+          "contains": ".panel { padding:10px; overflow:auto;"
+        },
+        {
+          "path": "src/asset-library-browser.mjs",
+          "contains": "$('animationChoice').value"
+        }
+      ],
+      "decision": "list continuation indicators; down is mirrored up; do not replace native controls"
+    },
+    {
+      "purpose": "selection_marker",
+      "current": "Canvas strokeRect/CSS outline temporary editor state",
+      "evidence": [
+        {
+          "path": "editor.html",
+          "contains": "const drawCellOutline = (cell, color) =>"
+        },
+        {
+          "path": "unified-preview.html",
+          "contains": ".preview-cell.selected { outline: 3px solid #facc15;"
+        }
+      ],
+      "decision": "hollow game target/cell overlay candidate, no selection-state logic changes"
+    },
+    {
+      "purpose": "storage_and_preview",
+      "current": "fixed-size tileset PNG/atlas can be displayed and exported; flat sample supports one tile_id per cell",
+      "evidence": [
+        {
+          "path": "src/tileset-validation.mjs",
+          "contains": ".rect size must equal the logical tile size"
+        },
+        {
+          "path": "src/asset-library-model.mjs",
+          "contains": "sample.cells.length === sample.width * sample.height"
+        },
+        {
+          "path": "src/asset-library-browser.mjs",
+          "contains": "for(const cell of bundle.sample.cells)"
+        },
+        {
+          "path": "src/tileset-browser.mjs",
+          "contains": "canvas.toBlob(blob=>download(blob,`${manifest.tileset_id}-${tile.id}.png`)"
+        }
+      ],
+      "decision": "13 fixed square tiles per size plus batch-only9slice sidecar; layered UI scenes need separate fixture"
+    }
+  ],
+  "existing_game_ui_image_loader_found": false,
+  "catalog_collections_unchanged": 76,
+  "new_ui_assets": 0,
+  "new_generations": 0,
+  "limits": [
+    "repository HTML/src and catalog/tree scope only, not external applications",
+    "32/16 and fixed-cell9slice are production decisions, not an inferred existing game viewport",
+    "catalog tileset kind does not imply terrain/passability or game UI support"
+  ]
+}

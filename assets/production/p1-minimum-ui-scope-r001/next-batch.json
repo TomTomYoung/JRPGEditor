@@ -1,0 +1,102 @@
+{
+  "status": "planned-not-produced",
+  "batch": "ui-basic-generated-r001",
+  "path": "assets/ui/ui-basic-generated-r001",
+  "purposes": [
+    "window_frame_9slice",
+    "cursor",
+    "menu_arrow_up",
+    "menu_arrow_down",
+    "selection_marker"
+  ],
+  "sizes": [
+    32,
+    16
+  ],
+  "collections": 2,
+  "tiles_per_size": 13,
+  "total_png_tiles": 26,
+  "animations": 0,
+  "autotiles": 0,
+  "candidate": true,
+  "user_approved": false,
+  "catalog_kind": "tileset",
+  "expected_catalog_collections_after_production": 78,
+  "ids": {
+    "window_nw": 0,
+    "window_n": 1,
+    "window_ne": 2,
+    "window_w": 3,
+    "window_center": 4,
+    "window_e": 5,
+    "window_sw": 6,
+    "window_s": 7,
+    "window_se": 8,
+    "cursor_right": 9,
+    "menu_arrow_up": 10,
+    "menu_arrow_down": 11,
+    "selection_marker": 12
+  },
+  "atlas": {
+    "columns": 4,
+    "rows": 4,
+    "unused_cells": 3
+  },
+  "generation": {
+    "planned_originals": 4,
+    "subjects": [
+      "complete square window frame with plain dark center",
+      "right-pointing menu cursor",
+      "up-pointing scroll arrow",
+      "hollow four-corner selection bracket"
+    ],
+    "down_arrow": "vertical flip of completed up arrow, not a fifth generated original",
+    "mode": "built-in image generation -> deterministic pixel conversion; no generation in this planning batch",
+    "prompts": "save actual English, Japanese translation, references and all versions"
+  },
+  "conversion": {
+    "32": "frame original -> 96x96 whole window / saved palette -> 9 cuts at 32; symbols -> 32 RGBA with binary alpha and protected geometry",
+    "16": "derive every completed 32px tile by BOX to16, explicit palette/alpha threshold, geometry restoration if required; retain all corrected pixels",
+    "palette": "one recorded palette, maximum16 visible RGB colors shared by frame and symbols; dark navy center, ivory border, restrained warm highlight",
+    "alpha_values": [
+      0,
+      255
+    ],
+    "transparent_rgb": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sidecar": {
+    "path": "ui-layout.json",
+    "format": "dq1editor-ui-layout-candidate",
+    "version": 1,
+    "status": "candidate",
+    "runtime_support": false,
+    "usage": "batch preview/reproduction only; not a new accepted application Manifest format"
+  },
+  "source_reuse": "no old assets copied as new UI symbols; selected existing map/character files may be pinned as preview backgrounds only",
+  "validation": [
+    "26 PNGs/atlas/Manifest/candidate metadata",
+    "9slice region IDs and integer-cell placement",
+    "all matching frame seams and opaque center",
+    "symbol bounds, alpha, protected hollow center and up/down reflection",
+    "same32->16 derivation and documented correction pixels",
+    "native and integer zoom; dark/light/checker backgrounds",
+    "dialogue/menu scenes and tile overlay using separate fixture compositor",
+    "asset library all26 PNG saves and editor all26 PNG exports",
+    "no animation/autotile definitions, no gameplay mutation",
+    "reproduction, Node regression, browser and CI"
+  ],
+  "excluded": [
+    "game runtime HUD/menu implementation",
+    "replacement of editor CSS selection/cursors",
+    "arbitrary pixel-size or fractional-scale 9slice stretching",
+    "text baked into images or font creation",
+    "blink/animation",
+    "status/item/equipment icons",
+    "battle backgrounds/effects",
+    "approval or gameplay apply"
+  ]
+}

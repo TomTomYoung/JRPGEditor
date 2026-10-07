@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480">
+<rect width="840" height="480" fill="#f7f8fa"/>
+<g font-family="sans-serif" fill="#172433"><text x="28" y="35" font-size="20">UI 9-slice contract — diagram only / no produced artwork</text>
+<rect x="28" y="70" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="40" y="102" font-size="16">0: NW</text>
+<rect x="118" y="70" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="130" y="102" font-size="16">1: N</text>
+<rect x="208" y="70" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="220" y="102" font-size="16">2: NE</text>
+<rect x="28" y="160" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="40" y="192" font-size="16">3: W</text>
+<rect x="118" y="160" width="90" height="90" fill="#eef2f6" stroke="#566a80"/><text x="130" y="192" font-size="16">4: C</text>
+<rect x="208" y="160" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="220" y="192" font-size="16">5: E</text>
+<rect x="28" y="250" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="40" y="282" font-size="16">6: SW</text>
+<rect x="118" y="250" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="130" y="282" font-size="16">7: S</text>
+<rect x="208" y="250" width="90" height="90" fill="#dce7f1" stroke="#566a80"/><text x="220" y="282" font-size="16">8: SE</text>
+<text x="28" y="370" font-size="15">Each patch: 32×32 / 16×16 px</text>
+<text x="28" y="398" font-size="15">Source frame: 96×96 / 48×48 px</text>
+<text x="340" y="90" font-size="16">Corners stay fixed; edges and center repeat.</text>
+<text x="340" y="120" font-size="16">Minimum: 3×3 cells. No fractional scaling.</text>
+<text x="340" y="160" font-size="16">Outside clear margin: 2 / 1 px</text>
+<text x="340" y="190" font-size="16">Border band: 4 / 2 px; center stays opaque.</text>
+<text x="340" y="240" font-size="16">9 frame pieces + 4 symbols = 13 tiles / size</text>
+<text x="340" y="270" font-size="16">Cursor / up / down / hollow selection bracket</text>
+<text x="340" y="320" font-size="16">32px originals → 16px derivatives</text>
+<text x="340" y="350" font-size="16">5 uses; 4 planned generation subjects</text>
+<text x="28" y="452" font-size="15">Symbolic preflight ≠ final pixel, alpha, readability or browser acceptance.</text></g></svg>

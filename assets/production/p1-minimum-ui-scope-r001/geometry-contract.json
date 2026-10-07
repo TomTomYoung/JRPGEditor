@@ -1,0 +1,196 @@
+{
+  "status": "planned-not-produced",
+  "frame": {
+    "patch_ids": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8
+      ]
+    ],
+    "order": "row-major NW,N,NE,W,C,E,SW,S,SE",
+    "repeat": "integer cell tiling; corners fixed; edges repeat along their axis; center repeats opaque flat fill",
+    "minimum_cells": [
+      3,
+      3
+    ],
+    "cases_cells": [
+      [
+        3,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        10,
+        6
+      ]
+    ],
+    "32": {
+      "source_window_px": [
+        96,
+        96
+      ],
+      "patch_px": 32,
+      "outside_transparent_margin_px": 2,
+      "border_band_px": 4,
+      "content_inset_from_outer_edge_px": 8
+    },
+    "16": {
+      "source_window_px": [
+        48,
+        48
+      ],
+      "patch_px": 16,
+      "outside_transparent_margin_px": 1,
+      "border_band_px": 2,
+      "content_inset_from_outer_edge_px": 4
+    },
+    "exact_geometry": "square corners; transparent outer margin, border band, then flat opaque center; every patch spans one full square cell",
+    "contrast": "final border must remain identifiable over both light and dark backgrounds"
+  },
+  "symbols": {
+    "cursor_right": {
+      "id": 9,
+      "silhouette": "right-pointing filled triangle with dark outline",
+      "bounds32": [
+        10,
+        8,
+        22,
+        24
+      ],
+      "bounds16": [
+        5,
+        4,
+        11,
+        12
+      ]
+    },
+    "menu_arrow_up": {
+      "id": 10,
+      "silhouette": "up-pointing filled triangle with dark outline",
+      "bounds32": [
+        8,
+        10,
+        24,
+        22
+      ],
+      "bounds16": [
+        4,
+        5,
+        12,
+        11
+      ]
+    },
+    "menu_arrow_down": {
+      "id": 11,
+      "silhouette": "vertical mirror of up, same bounds",
+      "bounds32": [
+        8,
+        10,
+        24,
+        22
+      ],
+      "bounds16": [
+        4,
+        5,
+        12,
+        11
+      ]
+    },
+    "selection_marker": {
+      "id": 12,
+      "silhouette": "four disconnected L-shaped corner brackets",
+      "bounds32": [
+        4,
+        4,
+        28,
+        28
+      ],
+      "bounds16": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "protected_clear_center32": [
+        10,
+        10,
+        22,
+        22
+      ],
+      "protected_clear_center16": [
+        5,
+        5,
+        11,
+        11
+      ]
+    }
+  },
+  "anchor": {
+    "32": [
+      16,
+      16
+    ],
+    "16": [
+      8,
+      8
+    ],
+    "meaning": "shared cell center, not a promise of equal alpha centroid for directional triangles"
+  },
+  "sample": {
+    "width_cells": 8,
+    "height_cells": 6,
+    "frame_region": [
+      0,
+      0,
+      8,
+      5
+    ],
+    "symbol_row": 5,
+    "symbol_columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "filler_id": 4,
+    "purpose": "flat single-tile preview covering all13 IDs; not a layered menu"
+  },
+  "scene_preview": {
+    "renderer": "batch-only Canvas fixture, not application UI",
+    "layouts": [
+      "3x3 minimum panel",
+      "7x4 dialogue with live text",
+      "10x6 menu with right cursor and both arrows",
+      "selection marker over an existing character/map tile"
+    ],
+    "compositing": "draw9slice first, then symbols via source-over, then live text; selection preserves transparent interior",
+    "font": "browser text only; not a new font asset"
+  },
+  "preflight_limit": "symbolic region checks prove layout arithmetic only; final RGBA, color/readability/alpha checks are required after image generation"
+}
