@@ -1,0 +1,1029 @@
+{
+  "format": "dq1editor-interior-wall-scope",
+  "base_commit": "5b09944b9143fd4fab9523d809ef037379bab086",
+  "catalog_collections": 74,
+  "generation_calls": 0,
+  "new_game_assets": 0,
+  "source_files_modified": false,
+  "reused_pngs": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "wood_floor",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+      "rgba_sha256": "15610a21f6818b0be807656ad2b6cf3050e4e14078075e07dca8a6dbe17a628e",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/stone_floor.png",
+      "rgba_sha256": "2af4dc34b8e0e21ab4b06b39e4e849f24c10036c1a2632810cd94fb63a5cc85e",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 2,
+      "name": "outside_void",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/outside_void.png",
+      "rgba_sha256": "8010daab6aec5a48317b12db97dfb6c4b0186a46396c10ffd7820123e68f221e",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 3,
+      "name": "wall_fill",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_fill.png",
+      "rgba_sha256": "393b73cc5b4dcc0de5b71dd5c99e7ae122c821d75843125283b5b64a462a1ad9",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_nw.png",
+      "rgba_sha256": "90b3e8b2513a9a3a709a35ade3f5908cb494b13dd105477f40027e37494982a5",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 11,
+      "name": "wall_wood_n",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+      "rgba_sha256": "3d0e0866c50299d0f453ca4d71273a0f3ed13907e573c0d4c3adc1f8669a7326",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_ne.png",
+      "rgba_sha256": "165ecdadc5009b66046a73c67b8988671e6abde6c2eaf76a95489b92888f7fbb",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 13,
+      "name": "wall_wood_w",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_w.png",
+      "rgba_sha256": "3b11c7d9431b8b7231d1b345e925fee8933dcd037d9ac644393ef9936f9094db",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 14,
+      "name": "wall_wood_e",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_e.png",
+      "rgba_sha256": "5958d8025871dc5c102de5044ec3ccd0d78111f85d80135693a4dd787a0a6c86",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_sw.png",
+      "rgba_sha256": "d643cc78b5435ab19462acc847855f2a4250c8300926bc04114270524d1189ee",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 16,
+      "name": "wall_wood_s",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_s.png",
+      "rgba_sha256": "b8a2cbce7ca8fa0ea09bbb9782758044027399a0e4aa8ea1b8a69bd8d1418c77",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 17,
+      "name": "wall_wood_se",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_se.png",
+      "rgba_sha256": "8d7a12c6ab69269313c098cdd06a9b50d397eb94baa805aaca9e7546182c2d84",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_nw.png",
+      "rgba_sha256": "cbdffeac2be2ef00b1876a0b1a5ac73c9be8aa4bdc7b3c9e9df3dc3e4fc89afc",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 31,
+      "name": "wall_stone_n",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_n.png",
+      "rgba_sha256": "49ac887e18f904cb87154a57adbe3b848023847a7d7e5696d4c34254041fa7db",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_ne.png",
+      "rgba_sha256": "c5e062c86edf94a0c37aff391420f623a917514edf521520c3d2c546bd9b36ca",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 33,
+      "name": "wall_stone_w",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_w.png",
+      "rgba_sha256": "2924e89e9cc94fb5ac03ced5677ff222ee6a608e2d9b3fb787ea05d1fa13aff0",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 34,
+      "name": "wall_stone_e",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_e.png",
+      "rgba_sha256": "7c94223856f0dee5f1c112271bfa3de924ee59ed4dd6b01451b5d3311ebab24d",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_sw.png",
+      "rgba_sha256": "cf843d6f1c6ca670156242f7f5d050a86497c008aff56b214618451fa928f15b",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 36,
+      "name": "wall_stone_s",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_s.png",
+      "rgba_sha256": "c73c5c8c87cf2c3e6ee91383391faaad46c0478cbe676d18cbb0da8515371a1a",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 37,
+      "name": "wall_stone_se",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/wall_stone_se.png",
+      "rgba_sha256": "335807d8ae1f40a6cdabcb9305c37fb454d911fdfc8c756a1572bca22ec51392",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 50,
+      "name": "door_wood_closed",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_closed.png",
+      "rgba_sha256": "fb26227e2504ac818bbc687d5846ce1d2bebeff41ae76eeb6625cd46ec66cf11",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 51,
+      "name": "door_wood_open",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+      "rgba_sha256": "94adcb8d9abfce5aa56585ccb02c13220da7c8c6995d5e869041d8fef1064163",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 52,
+      "name": "door_stone_closed",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_closed.png",
+      "rgba_sha256": "162837becc8bf93e13f24193135386038355fbe111119adb0a2d4ae9ce6a8d23",
+      "atlas_match": true
+    },
+    {
+      "size": 32,
+      "id": 53,
+      "name": "door_stone_open",
+      "source": "assets/tilesets/interior-generated-r001/generated-32/source/door_stone_open.png",
+      "rgba_sha256": "d9b8f0798b364dbf5fc0991dca2f9044e0e32069db9835907caddca696913c64",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "wood_floor",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+      "rgba_sha256": "00b23a47743765aca695746d2dbdec2ab5e18d690fdddae0e520e5af0bf10973",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "stone_floor",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/stone_floor.png",
+      "rgba_sha256": "31a3ecdd21fe31658d597060054a485b4f82ee421f363db85a8e146c67c38e34",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 2,
+      "name": "outside_void",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/outside_void.png",
+      "rgba_sha256": "8e2113cda59a12f9aba3fda5c294f950cadf7e2f83c4f62d83dfb345ef7d0665",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 3,
+      "name": "wall_fill",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_fill.png",
+      "rgba_sha256": "9341d8b3ce0a04903dab8e0f8256ae3013bd063f89f343d3ff306bfe50f0116e",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 10,
+      "name": "wall_wood_nw",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_nw.png",
+      "rgba_sha256": "0fe7922bf85e76e726bb875df413d8528976e174ff47fa2d39de289b77ddb339",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 11,
+      "name": "wall_wood_n",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+      "rgba_sha256": "d9533a489045895003e1c9c45f428c43c064d58f0e78a97302ce7c563c5dc882",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 12,
+      "name": "wall_wood_ne",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_ne.png",
+      "rgba_sha256": "635157423e6143d8b6336698177cd0f858541fccbe25eb747469191ee4b43e05",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 13,
+      "name": "wall_wood_w",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_w.png",
+      "rgba_sha256": "09410071acdd47cc55aacb1306c3195280e765aebb9b2ba746706706dfe20dc6",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 14,
+      "name": "wall_wood_e",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_e.png",
+      "rgba_sha256": "45e85e451684e312ed3c56bc5b2c3722b91607094ecbd7a8c9a283505310db39",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 15,
+      "name": "wall_wood_sw",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_sw.png",
+      "rgba_sha256": "351016f8d2381081845f976f7932d87d1294c918396efd18850bf160b9a23742",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 16,
+      "name": "wall_wood_s",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_s.png",
+      "rgba_sha256": "b231b8d35e725ef72d808a40b3319948350eabab2e5c9ceea844924b5969215d",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 17,
+      "name": "wall_wood_se",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_se.png",
+      "rgba_sha256": "51c31fc59c0d02af135e38332f615ac5ce92b693ff5e92996719ca28f5fbb517",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 30,
+      "name": "wall_stone_nw",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_nw.png",
+      "rgba_sha256": "5de1dcee28dd2c9ff165a7cae10ff0bc1fbe3dc855026c4eb1bba55bfe201845",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 31,
+      "name": "wall_stone_n",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_n.png",
+      "rgba_sha256": "a15892fe5d4dec18ccb8451c131c203863c87ef350d8272a62759ddb46f0db2b",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 32,
+      "name": "wall_stone_ne",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_ne.png",
+      "rgba_sha256": "542852bfbfa4f26e4c2c432a9d2c11a40c9c05275cdef31aaa1438d79cb3e9b0",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 33,
+      "name": "wall_stone_w",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_w.png",
+      "rgba_sha256": "343b01e8e59ca47fab3fb9eb6c9691aeb7b2b7f0fe7e1b7411892cc9d0c34d29",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 34,
+      "name": "wall_stone_e",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_e.png",
+      "rgba_sha256": "4b1e895ee1daef2818b6946df4534020ac44497ed86293cd735511cd76c85f86",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 35,
+      "name": "wall_stone_sw",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_sw.png",
+      "rgba_sha256": "df787ded83865185880417c1c97e9c854d5c786445ead00b082a1fed22b850a2",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 36,
+      "name": "wall_stone_s",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_s.png",
+      "rgba_sha256": "887d66d0ace7e3364b79de6fec89bc780f714d6e9d075b271845c7ca7a1df055",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 37,
+      "name": "wall_stone_se",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/wall_stone_se.png",
+      "rgba_sha256": "e5335157d43135a7dd56e86a0f051b345ab26cbedd65251448840d77ef69ff6e",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 50,
+      "name": "door_wood_closed",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_closed.png",
+      "rgba_sha256": "1bf6cf04a62e84bbe1b6545b3eb0c3bd55a7b0c137db018ec771e9ac6b2eecc8",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 51,
+      "name": "door_wood_open",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+      "rgba_sha256": "f5c7baaeb88ecb6013d79dc6bcd2fcb208158eb9996e5d6f7fb2373407e2707a",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 52,
+      "name": "door_stone_closed",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_closed.png",
+      "rgba_sha256": "9cf373068efeb262ee27d613b31e150111c572b2d4bf38ef7ab0317ca4ede4a8",
+      "atlas_match": true
+    },
+    {
+      "size": 16,
+      "id": 53,
+      "name": "door_stone_open",
+      "source": "assets/tilesets/interior-generated-r001/generated-16/source/door_stone_open.png",
+      "rgba_sha256": "aa49abb91346f715790c439ae68902b0cbfc65427a1753b85262f20d7c8e95d1",
+      "atlas_match": true
+    }
+  ],
+  "legacy_perimeter_masks": [
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "nw",
+      "id": 10,
+      "wall_neighbour_mask": 6
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "n",
+      "id": 11,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "ne",
+      "id": 12,
+      "wall_neighbour_mask": 12
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "w",
+      "id": 13,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "e",
+      "id": 14,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "sw",
+      "id": 15,
+      "wall_neighbour_mask": 3
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "s",
+      "id": 16,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "direction": "se",
+      "id": 17,
+      "wall_neighbour_mask": 9
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "nw",
+      "id": 30,
+      "wall_neighbour_mask": 6
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "n",
+      "id": 31,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "ne",
+      "id": 32,
+      "wall_neighbour_mask": 12
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "w",
+      "id": 33,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "e",
+      "id": 34,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "sw",
+      "id": 35,
+      "wall_neighbour_mask": 3
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "s",
+      "id": 36,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "direction": "se",
+      "id": 37,
+      "wall_neighbour_mask": 9
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "nw",
+      "id": 10,
+      "wall_neighbour_mask": 6
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "n",
+      "id": 11,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "ne",
+      "id": 12,
+      "wall_neighbour_mask": 12
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "w",
+      "id": 13,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "e",
+      "id": 14,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "sw",
+      "id": 15,
+      "wall_neighbour_mask": 3
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "s",
+      "id": 16,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "direction": "se",
+      "id": 17,
+      "wall_neighbour_mask": 9
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "nw",
+      "id": 30,
+      "wall_neighbour_mask": 6
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "n",
+      "id": 31,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "ne",
+      "id": 32,
+      "wall_neighbour_mask": 12
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "w",
+      "id": 33,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "e",
+      "id": 34,
+      "wall_neighbour_mask": 5
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "sw",
+      "id": 35,
+      "wall_neighbour_mask": 3
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "s",
+      "id": 36,
+      "wall_neighbour_mask": 10
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "direction": "se",
+      "id": 37,
+      "wall_neighbour_mask": 9
+    }
+  ],
+  "ambiguity_counterexamples": [
+    {
+      "size": 32,
+      "floor": "wood",
+      "mask": 10,
+      "first_id": 11,
+      "second_id": 16,
+      "different_rgba_pixels": 805,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "mask": 5,
+      "first_id": 13,
+      "second_id": 14,
+      "different_rgba_pixels": 603,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "mask": 10,
+      "first_id": 31,
+      "second_id": 36,
+      "different_rgba_pixels": 577,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "mask": 5,
+      "first_id": 33,
+      "second_id": 34,
+      "different_rgba_pixels": 419,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "mask": 10,
+      "first_id": 11,
+      "second_id": 16,
+      "different_rgba_pixels": 207,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "mask": 5,
+      "first_id": 13,
+      "second_id": 14,
+      "different_rgba_pixels": 151,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "mask": 10,
+      "first_id": 31,
+      "second_id": 36,
+      "different_rgba_pixels": 153,
+      "reason": "same wall-neighbour mask; different interior side"
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "mask": 5,
+      "first_id": 33,
+      "second_id": 34,
+      "different_rgba_pixels": 111,
+      "reason": "same wall-neighbour mask; different interior side"
+    }
+  ],
+  "legacy_supported_masks": [
+    3,
+    5,
+    6,
+    9,
+    10,
+    12
+  ],
+  "legacy_missing_masks": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    8,
+    11,
+    13,
+    14,
+    15
+  ],
+  "legacy_room_checks": [
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        3,
+        3
+      ],
+      "door": "closed",
+      "edge_pixels": 1280,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        3,
+        3
+      ],
+      "door": "open",
+      "edge_pixels": 1280,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        5,
+        4
+      ],
+      "door": "closed",
+      "edge_pixels": 2272,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        5,
+        4
+      ],
+      "door": "open",
+      "edge_pixels": 2272,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        9,
+        7
+      ],
+      "door": "closed",
+      "edge_pixels": 5696,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "wood",
+      "room": [
+        9,
+        7
+      ],
+      "door": "open",
+      "edge_pixels": 5696,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        3,
+        3
+      ],
+      "door": "closed",
+      "edge_pixels": 1280,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        3,
+        3
+      ],
+      "door": "open",
+      "edge_pixels": 1280,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        5,
+        4
+      ],
+      "door": "closed",
+      "edge_pixels": 2272,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        5,
+        4
+      ],
+      "door": "open",
+      "edge_pixels": 2272,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        9,
+        7
+      ],
+      "door": "closed",
+      "edge_pixels": 5696,
+      "mismatches": 0
+    },
+    {
+      "size": 32,
+      "floor": "stone",
+      "room": [
+        9,
+        7
+      ],
+      "door": "open",
+      "edge_pixels": 5696,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        3,
+        3
+      ],
+      "door": "closed",
+      "edge_pixels": 640,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        3,
+        3
+      ],
+      "door": "open",
+      "edge_pixels": 640,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        5,
+        4
+      ],
+      "door": "closed",
+      "edge_pixels": 1136,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        5,
+        4
+      ],
+      "door": "open",
+      "edge_pixels": 1136,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        9,
+        7
+      ],
+      "door": "closed",
+      "edge_pixels": 2848,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "wood",
+      "room": [
+        9,
+        7
+      ],
+      "door": "open",
+      "edge_pixels": 2848,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        3,
+        3
+      ],
+      "door": "closed",
+      "edge_pixels": 640,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        3,
+        3
+      ],
+      "door": "open",
+      "edge_pixels": 640,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        5,
+        4
+      ],
+      "door": "closed",
+      "edge_pixels": 1136,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        5,
+        4
+      ],
+      "door": "open",
+      "edge_pixels": 1136,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        9,
+        7
+      ],
+      "door": "closed",
+      "edge_pixels": 2848,
+      "mismatches": 0
+    },
+    {
+      "size": 16,
+      "floor": "stone",
+      "room": [
+        9,
+        7
+      ],
+      "door": "open",
+      "edge_pixels": 2848,
+      "mismatches": 0
+    }
+  ],
+  "legacy_edge_pixels": 55488,
+  "symbolic_boundary_positions": 49152,
+  "symbolic_mismatches": 0,
+  "new_artwork_pixels_verified": false,
+  "planned_layout": {
+    "width": 50,
+    "height": 26,
+    "partition_cells": 160,
+    "all_partition_targets_and8_neighbours_original_floor": true
+  },
+  "geometry_derivation": "32px zones exactly reduce by 2x2 blocks to16px; artwork BOX/palette validation remains next batch",
+  "thick_block_limit": "2x2 painted wall cells retain a central floor hole of16x16px at32px or8x8px at16px; not a solid fill",
+  "original_wall_metadata": {
+    "path": "source/generated/wall.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "397497a5a612b3e5c701563a62e3d258af1bc06b722181b7920714adb0f37233",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "transparent_requested": false,
+    "english_prompt": "source/prompts/wall.en.txt",
+    "japanese_prompt": "source/prompts/wall.ja.txt",
+    "reference": null
+  },
+  "original_wall_bytes_read": false,
+  "palette": [
+    "#202D36",
+    "#33433F",
+    "#3E5945",
+    "#568447",
+    "#7CA35B",
+    "#A8BC70",
+    "#6B604E",
+    "#947B53",
+    "#C6A16A",
+    "#E0C48B",
+    "#455A66",
+    "#66818A",
+    "#92A0A0",
+    "#39738B",
+    "#63A7AF",
+    "#E7D9AC"
+  ]
+}
