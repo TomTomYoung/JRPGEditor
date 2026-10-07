@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-07 (JST) に [PR #77](https://github.com/TomTomYoung/DQ1Editor/pull/77) のmaster反映を確認しました。基準commitは `68bf2a1171f6ec49c479a6dcfdcb36bbd32a518f` です。
+2026-10-07 (JST) に [PR #78](https://github.com/TomTomYoung/DQ1Editor/pull/78) のmaster反映を確認しました。基準commitは `05c16e339de97685c759c053c991355f2ab2d5a2` です。
 
 PR #77マージ後のmaster `68bf2a1171f6ec49c479a6dcfdcb36bbd32a518f` を基準に、[ダンジョン床差分r001](./dungeon-floor-variation-generated-r001.md) を制作・表示検証しました。既存床2種をバイト保持し、割れ目と摩耗の差分1種を追加。32px原稿・16px派生は各3種類の独立candidateです。素材管理70コレクション、次は壁の損傷・苔差分に向けた棚卸しと方式整理です。階段等との合成・既存マップ適用・通行・正式採用は別工程です。 草原・森林・砂漠・山・石床・木床・ダンジョン床の最低種類数がcandidateで揃いました。篝火・ワープ光と素材P0の表示判定を保持します。
 
