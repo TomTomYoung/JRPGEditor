@@ -1,0 +1,55 @@
+{
+  "base_commit": "68bf2a1171f6ec49c479a6dcfdcb36bbd32a518f",
+  "palettes": {
+    "32": [
+      "#161f2b",
+      "#273644",
+      "#394b59",
+      "#526775",
+      "#708592"
+    ],
+    "16": [
+      "#161f2b",
+      "#273644",
+      "#364755",
+      "#394b59",
+      "#526775",
+      "#536b7a"
+    ]
+  },
+  "border_pixels": {
+    "32": 2,
+    "16": 1
+  },
+  "reference_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+  "sources": {
+    "dungeon_floor_worn": {
+      "path": "source/dungeon_floor_worn.png",
+      "sha256": "ecc229da7495d2edb44ab099a00897a36c69c27eac867caadc9d4a4eaaadd9ff",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  },
+  "reuse_sha256": {
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png": "58b37b301c272dae9298b8512725cc464e907905d9132d4bf0071b815c31dc4b",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor_variant.png": "01697aae3ab398b0e68f9b98f5e4f960ee702abbec16c86d836f72ad4927987f"
+  },
+  "pipeline": {
+    "resampling": "Pillow BOX",
+    "reduction": "RGB Euclidean nearest palette; first palette color wins ties",
+    "derivation": "finished 32px -> BOX 16px -> existing 16px palette",
+    "alpha": 255,
+    "border_source": "existing dungeon_floor at each size",
+    "mask": "outer 2 pixels at 32px; outer 1 pixel at 16px"
+  }
+}

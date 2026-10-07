@@ -1,0 +1,106 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "dungeon-floor-variation-generated-r001-32",
+  "name": "ダンジョン床差分3ID / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 96,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "dungeon_floor",
+      "note": "既存床 / byte reuse",
+      "group": "dungeon",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/dungeon_floor.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "dungeon_floor_variant",
+      "note": "既存床差分 / byte reuse",
+      "group": "dungeon",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/dungeon_floor_variant.png",
+        "original_repository_path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor_variant.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "dungeon_floor_worn",
+      "note": "割れ目と摩耗 / candidate",
+      "group": "dungeon",
+      "tags": [
+        "candidate",
+        "dungeon",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/dungeon_floor_worn.png",
+        "derived": false,
+        "original_repository_path": "assets/tilesets/dungeon-floor-variation-generated-r001/source/dungeon_floor_worn.png",
+        "conversion_repository_path": "assets/tilesets/dungeon-floor-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/dungeon-floor-variation-generated-r001/source/prompts.md",
+        "reference_repository_path": "assets/tilesets/dungeon-floor-variation-generated-r001/source/reference-dungeon-floor-32.png"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "dungeon",
+      "name": "ダンジョン床"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
