@@ -1,0 +1,392 @@
+{
+  "passed": true,
+  "tiles": [
+    {
+      "size": 32,
+      "id": 0,
+      "name": "wood_floor",
+      "not_global_color_remap": false,
+      "protected_pixels": 348,
+      "protected_mismatches": 0,
+      "colors": 4,
+      "rgba_sha256": "15610a21f6818b0be807656ad2b6cf3050e4e14078075e07dca8a6dbe17a628e",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 32,
+      "id": 1,
+      "name": "wood_floor_knots",
+      "not_global_color_remap": true,
+      "protected_pixels": 348,
+      "protected_mismatches": 0,
+      "colors": 4,
+      "rgba_sha256": "d201c18fe0e32ef4014ba2b969bc52456c0f13df047bc6b07844a1eb087337d5",
+      "changed_from_a": 194,
+      "byte_reused": false
+    },
+    {
+      "size": 16,
+      "id": 0,
+      "name": "wood_floor",
+      "not_global_color_remap": false,
+      "protected_pixels": 113,
+      "protected_mismatches": 0,
+      "colors": 6,
+      "rgba_sha256": "00b23a47743765aca695746d2dbdec2ab5e18d690fdddae0e520e5af0bf10973",
+      "changed_from_a": 0,
+      "byte_reused": true
+    },
+    {
+      "size": 16,
+      "id": 1,
+      "name": "wood_floor_knots",
+      "not_global_color_remap": true,
+      "protected_pixels": 113,
+      "protected_mismatches": 0,
+      "colors": 6,
+      "rgba_sha256": "7e5dd326f3ea6d3595880e6620328bf1668e6899b65137fc459f20888bd5bf2f",
+      "changed_from_a": 40,
+      "byte_reused": false
+    }
+  ],
+  "all_pair_edge_pixels": 384,
+  "sample_adjacency_pixels": 39456,
+  "all_pair_edge_mismatches": 0,
+  "sample_edge_mismatches": 0,
+  "joint_and_border_adjustments": [
+    {
+      "size": 32,
+      "name": "wood_floor_knots",
+      "changes": [
+        {
+          "x": 22,
+          "y": 9,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 27,
+          "y": 22,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 28,
+          "y": 22,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 29,
+          "y": 22,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 26,
+          "y": 23,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 27,
+          "y": 23,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 28,
+          "y": 23,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 23,
+          "y": 24,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 27,
+          "y": 24,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 28,
+          "y": 24,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 25,
+          "y": 25,
+          "before": [
+            148,
+            123,
+            83,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 26,
+          "y": 25,
+          "before": [
+            148,
+            123,
+            83,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 27,
+          "y": 25,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        },
+        {
+          "x": 21,
+          "y": 26,
+          "before": [
+            148,
+            123,
+            83,
+            255
+          ],
+          "after": [
+            32,
+            45,
+            54,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "name": "wood_floor_knots",
+      "changes": [
+        {
+          "x": 13,
+          "y": 5,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            51,
+            67,
+            63,
+            255
+          ]
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            107,
+            96,
+            78,
+            255
+          ]
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "before": [
+            62,
+            89,
+            69,
+            255
+          ],
+          "after": [
+            51,
+            67,
+            63,
+            255
+          ]
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "before": [
+            107,
+            96,
+            78,
+            255
+          ],
+          "after": [
+            51,
+            67,
+            63,
+            255
+          ]
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "before": [
+            32,
+            45,
+            54,
+            255
+          ],
+          "after": [
+            51,
+            67,
+            63,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "generation_calls": 1
+}

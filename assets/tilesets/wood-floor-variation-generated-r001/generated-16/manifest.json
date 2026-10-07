@@ -1,0 +1,83 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "wood-floor-variation-generated-r001-16",
+  "name": "木床差分2ID / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 32,
+    "height": 16,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "wood_floor",
+      "note": "既存木床 / byte reuse",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "wood",
+        "static",
+        "reused"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "reused",
+        "path": "source/wood_floor.png",
+        "original_repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "wood_floor_knots",
+      "note": "節と木目 / candidate",
+      "group": "wood",
+      "tags": [
+        "candidate",
+        "wood",
+        "static",
+        "generated"
+      ],
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/wood_floor_knots.png",
+        "derived": true,
+        "original_repository_path": "assets/tilesets/wood-floor-variation-generated-r001/source/wood_floor_knots.png",
+        "conversion_repository_path": "assets/tilesets/wood-floor-variation-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/tilesets/wood-floor-variation-generated-r001/source/prompts.md",
+        "reference_repository_path": "assets/tilesets/wood-floor-variation-generated-r001/source/reference-wood-floor-32.png"
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "wood",
+      "name": "木床"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

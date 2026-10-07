@@ -1,0 +1,24 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "wood-floor-variation-generated-r001",
+  "collection_id": "wood-floor-variation-generated-r001-16",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 16,
+  "derived": true,
+  "tiles": 2,
+  "representatives": 2,
+  "new_tiles": 1,
+  "reused_tiles": 1,
+  "distinct_pixel_images": 2,
+  "generation_calls_completed": 1,
+  "animations": 0,
+  "autotiles": 0,
+  "limitations": [
+    "既存木床をバイト再利用。新規節と木目は画像生成から縮小・減色。",
+    "外周32px2画素・16px1画素を既存木床へ固定。",
+    "通行・遭遇率・ゲーム適用・正式採用は別工程。",
+    "中央の横継ぎ目と既存の暗い板端を固定。家具の合成チップは別工程。"
+  ]
+}
