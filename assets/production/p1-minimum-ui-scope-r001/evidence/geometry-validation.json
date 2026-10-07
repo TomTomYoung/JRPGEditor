@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "status": "symbolic-layout-preflight-not-produced-art",
+  "frame_layouts": 12,
+  "symbolic_region_positions": 213760,
+  "cases": [
+    {
+      "size": 32,
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": [
+        96,
+        96
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 32,
+      "grid": [
+        5,
+        3
+      ],
+      "pixels": [
+        160,
+        96
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 32,
+      "grid": [
+        3,
+        5
+      ],
+      "pixels": [
+        96,
+        160
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 32,
+      "grid": [
+        7,
+        4
+      ],
+      "pixels": [
+        224,
+        128
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 32,
+      "grid": [
+        8,
+        5
+      ],
+      "pixels": [
+        256,
+        160
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 32,
+      "grid": [
+        10,
+        6
+      ],
+      "pixels": [
+        320,
+        192
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": [
+        48,
+        48
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        5,
+        3
+      ],
+      "pixels": [
+        80,
+        48
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        3,
+        5
+      ],
+      "pixels": [
+        48,
+        80
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        7,
+        4
+      ],
+      "pixels": [
+        112,
+        64
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        8,
+        5
+      ],
+      "pixels": [
+        128,
+        80
+      ],
+      "symbolic_region_mismatches": 0
+    },
+    {
+      "size": 16,
+      "grid": [
+        10,
+        6
+      ],
+      "pixels": [
+        160,
+        96
+      ],
+      "symbolic_region_mismatches": 0
+    }
+  ],
+  "symbol_bounds_checks": 8,
+  "half_scale_bounds_exact": true,
+  "ui_images_produced": 0,
+  "limitations": [
+    "no RGBA pixels, palette, contrast or readability evaluated",
+    "no game/9slice application consumer implemented",
+    "generated images must pass separate final-pixel and browser validation"
+  ]
+}

@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: asset library: catalogue resolves inside project subpath
+ok 1 - asset library: catalogue resolves inside project subpath
+  ---
+  duration_ms: 3.718901
+  type: 'test'
+  ...
+# Subtest: asset library: rejects external URLs and all traversal forms
+ok 2 - asset library: rejects external URLs and all traversal forms
+  ---
+  duration_ms: 0.351718
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate or unknown catalogue kind rejected
+ok 3 - asset library: duplicate or unknown catalogue kind rejected
+  ---
+  duration_ms: 1.401525
+  type: 'test'
+  ...
+# Subtest: asset library: repository data is not mutated
+ok 4 - asset library: repository data is not mutated
+  ---
+  duration_ms: 4.526762
+  type: 'test'
+  ...
+# Subtest: asset library: stable logical IDs and source paths are preserved
+ok 5 - asset library: stable logical IDs and source paths are preserved
+  ---
+  duration_ms: 2.082939
+  type: 'test'
+  ...
+# Subtest: asset library: representative view excludes only extra frames
+ok 6 - asset library: representative view excludes only extra frames
+  ---
+  duration_ms: 7.029961
+  type: 'test'
+  ...
+# Subtest: asset library: Japanese, ID and multiple term search work
+ok 7 - asset library: Japanese, ID and multiple term search work
+  ---
+  duration_ms: 5.598671
+  type: 'test'
+  ...
+# Subtest: asset library: group and favorite filters intersect
+ok 8 - asset library: group and favorite filters intersect
+  ---
+  duration_ms: 2.029682
+  type: 'test'
+  ...
+# Subtest: asset library: only current image reviews appear as reviewed
+ok 9 - asset library: only current image reviews appear as reviewed
+  ---
+  duration_ms: 2.484422
+  type: 'test'
+  ...
+# Subtest: asset library: unset, unknown and stale review states are distinct
+ok 10 - asset library: unset, unknown and stale review states are distinct
+  ---
+  duration_ms: 0.253574
+  type: 'test'
+  ...
+# Subtest: asset library: review round trip has no official approval fields
+ok 11 - asset library: review round trip has no official approval fields
+  ---
+  duration_ms: 0.881999
+  type: 'test'
+  ...
+# Subtest: asset library: invalid import rejected before mutating existing records
+ok 12 - asset library: invalid import rejected before mutating existing records
+  ---
+  duration_ms: 0.21044
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate review IDs and malformed fingerprints rejected
+ok 13 - asset library: duplicate review IDs and malformed fingerprints rejected
+  ---
+  duration_ms: 0.167487
+  type: 'test'
+  ...
+# Subtest: asset library: collection and stable ID namespace prevent review collisions
+ok 14 - asset library: collection and stable ID namespace prevent review collisions
+  ---
+  duration_ms: 0.213405
+  type: 'test'
+  ...
+# Subtest: asset library: incoming reviewed image replaces same-ID personal memo only
+ok 15 - asset library: incoming reviewed image replaces same-ID personal memo only
+  ---
+  duration_ms: 0.161378
+  type: 'test'
+  ...
+# Subtest: asset library: sample validates all coordinates and IDs
+ok 16 - asset library: sample validates all coordinates and IDs
+  ---
+  duration_ms: 3.858597
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate sample coordinates and excessive dimensions rejected
+ok 17 - asset library: duplicate sample coordinates and excessive dimensions rejected
+  ---
+  duration_ms: 3.706523
+  type: 'test'
+  ...
+# Subtest: asset library: malformed atlas dimensions and external source rejected
+ok 18 - asset library: malformed atlas dimensions and external source rejected
+  ---
+  duration_ms: 0.971702
+  type: 'test'
+  ...
+# Subtest: asset library: approved monsters never silently fall back to working paths
+ok 19 - asset library: approved monsters never silently fall back to working paths
+  ---
+  duration_ms: 0.347182
+  type: 'test'
+  ...
+# Subtest: asset library: editor links keep subpath and stable ID including zero
+ok 20 - asset library: editor links keep subpath and stable ID including zero
+  ---
+  duration_ms: 0.342244
+  type: 'test'
+  ...
+# Subtest: asset library: catalogue registers real repository files
+ok 21 - asset library: catalogue registers real repository files
+  ---
+  duration_ms: 1.423448
+  type: 'test'
+  ...
+# Subtest: asset library: no inline JavaScript or embedded atlas data in manager page
+ok 22 - asset library: no inline JavaScript or embedded atlas data in manager page
+  ---
+  duration_ms: 0.200997
+  type: 'test'
+  ...
+# Subtest: asset library: collection switches capture a request-local abort signal and reject stale commits
+ok 23 - asset library: collection switches capture a request-local abort signal and reject stale commits
+  ---
+  duration_ms: 0.329415
+  type: 'test'
+  ...
+# Subtest: accepts and semantically round-trips a valid manifest
+ok 24 - accepts and semantically round-trips a valid manifest
+  ---
+  duration_ms: 2.064753
+  type: 'test'
+  ...
+# Subtest: rejects duplicate and invalid logical tile IDs
+ok 25 - rejects duplicate and invalid logical tile IDs
+  ---
+  duration_ms: 0.277138
+  type: 'test'
+  ...
+# Subtest: rejects overlap, out-of-bounds rectangles, and non-logical sizes
+ok 26 - rejects overlap, out-of-bounds rectangles, and non-logical sizes
+  ---
+  duration_ms: 0.330086
+  type: 'test'
+  ...
+# Subtest: validates PNG atlas metadata and required extension arrays
+ok 27 - validates PNG atlas metadata and required extension arrays
+  ---
+  duration_ms: 0.150823
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 127.402696
