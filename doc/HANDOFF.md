@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #84](https://github.com/TomTomYoung/DQ1Editor/pull/84) のmaster反映を確認しました。基準commitは `5b8f53bd856a67533c238d1632474499fc7c68fc` です。
+2026-10-08 (JST) に [PR #85](https://github.com/TomTomYoung/DQ1Editor/pull/85) のmaster反映を確認しました。基準commitは `c21b3c3691488d3460bf48095d2c6ef56bdc5703` です。
 
 PR #84マージ後のmaster `5b8f53bd856a67533c238d1632474499fc7c68fc` を基準に、[P1最低条件とUI制作範囲](./p1-minimum-ui-scope-r001.md)を確認しました。76Manifest・対象860PNG・1,068依存ファイルを照合し、P1最低candidate条件は各接続・配置制約の範囲で充足しています。室内は同じ床内の間仕切り16状態で、旧外周の自動化とは区別します。UI最低5用途は原画4題材・枠9部材＋記号4枚/各寸法の計26PNGとして次に制作します。今回は新規生成・素材追加・catalog変更0件、76コレクションを保持。任意拡張、ゲームUI実装、正式採用・ゲーム適用は別工程です。
 
