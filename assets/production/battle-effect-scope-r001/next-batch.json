@@ -1,0 +1,175 @@
+{
+  "status": "planned-not-produced",
+  "batch": "battle-effect-basic-generated-r001",
+  "path": "assets/battle/effects/battle-effect-basic-generated-r001",
+  "subjects": [
+    "physical_hit",
+    "fire",
+    "heal"
+  ],
+  "planned_originals": 3,
+  "generation": "One built-in image_gen transparent4-frame sheet per use,4 cells aligned to fixed anchor; record all raw versions, exact English request/Japanese translation, references and output metadata. No UI, text, monster, floor, fixed bowl or map marker.",
+  "master": [
+    64,
+    64
+  ],
+  "derived": [
+    32,
+    32
+  ],
+  "frames_per_use": 4,
+  "source_pngs": 24,
+  "palette": "A recorded <=16 visible RGB palette shared by the3 uses. Binary alpha0/255,transparent RGB0,no dither. Palette cap excludes old backgrounds/monsters/UI/warp.",
+  "conversion": "Fixed crop/alpha masks -> BOX to fixed64 cell with >=4px transparent border -> fixed palette/binary alpha; finished64 -> BOX32 -> same palette/alpha and >=2px border. Record all changed coordinates and RGBA. No per-frame recentering or shape drawn by scripts. Critical features>=2px at64.",
+  "anchors64": {
+    "physical_hit": [
+      32,
+      32
+    ],
+    "fire": [
+      32,
+      32
+    ],
+    "heal": [
+      32,
+      48
+    ]
+  },
+  "anchors32": {
+    "physical_hit": [
+      16,
+      16
+    ],
+    "fire": [
+      16,
+      16
+    ],
+    "heal": [
+      16,
+      24
+    ]
+  },
+  "ids": {
+    "physical_hit": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fire": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "heal": [
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "durations_ms": {
+    "physical_hit": [
+      80,
+      80,
+      120,
+      120
+    ],
+    "fire": [
+      100,
+      120,
+      140,
+      120
+    ],
+    "heal": [
+      160,
+      160,
+      160,
+      160
+    ]
+  },
+  "total_ms": {
+    "physical_hit": 400,
+    "fire": 480,
+    "heal": 640
+  },
+  "loop": false,
+  "end_policy": "Hide on/after total duration in dedicated preview; native editor/library retains final frame. Do not claim game runtime support.",
+  "preview_repeat_gap_ms": 200,
+  "atlas": {
+    "columns": 4,
+    "rows": 3,
+    "64": [
+      256,
+      192
+    ],
+    "32": [
+      128,
+      96
+    ]
+  },
+  "sample": {
+    "width": 4,
+    "height": 3,
+    "purpose": "flat all12 frames; time preview is separate"
+  },
+  "collections": 2,
+  "catalog_before": 82,
+  "catalog_after": 84,
+  "candidate": true,
+  "user_approved": false,
+  "animations_per_size": 3,
+  "autotiles": 0,
+  "sidecar": {
+    "path": "battle-effect-layout.json",
+    "format": "dq1editor-battle-effect-layout-candidate",
+    "version": 1,
+    "runtime_support": false
+  },
+  "required_validation": [
+    "raw/provenance/prompt/crop/palette/full correction history; completed64->32 deterministic reproduction",
+    "24 distinct frame PNG, fixed anchors/padding,alpha and colors; no drift/recentering; future visual review required",
+    "all40 approved monsters x7 backgrounds x2 sizes geometry with all3 actual effects; all4 frames, center/foot/UI/layer review",
+    "time boundaries, terminal hide, repeat gap, restart/pause; native final-frame hold explicitly recorded",
+    "all24 source PNG saves and editor exports decoded pixel equality; all frames visible and3 timelines per size",
+    "actual catalog84; Manifest/Atlas/sample/production semantic round trip; previous82 unchanged",
+    "dependency hashes for old assets/runtime; Node/static/Chromium/CI success"
+  ],
+  "remaining": [
+    "ice",
+    "lightning",
+    "poison",
+    "buff",
+    "debuff",
+    "full-body warp",
+    "level_up",
+    "optional slash is additional, not silently counted in physical_hit"
+  ],
+  "frame_direction": {
+    "physical_hit": [
+      "compact contact spark",
+      "peak radiating hit flash",
+      "short fragments separating",
+      "small disappearing fragments"
+    ],
+    "fire": [
+      "small ignition above center",
+      "rising attack flare",
+      "peak split flame tongues",
+      "short residual sparks"
+    ],
+    "heal": [
+      "small motes around lower anchor",
+      "motes rising above anchor",
+      "open bright arc and motes",
+      "sparse fading motes"
+    ]
+  },
+  "art_limits": [
+    "All4 frames distinct and nonempty; final frame remains a real small residual frame so native final-hold behavior is visible. Dedicated once-preview hides at total duration.",
+    "Physical hit is a compact impact burst, not an additional slash animation. Fire has no brazier, wall, floor or fixed vessel. Heal is a localized pulse, not a persistent status icon.",
+    "No white rectangle/matte, baked UI/text/monster/shadow; source transparency/crop and anchor corrections fully recorded.",
+    "Padding and local anchor are invariant; moving particles may change bbox but the target is not recentered by frame. Future review must check the sequence around the fixed anchor."
+  ]
+}

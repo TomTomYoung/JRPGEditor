@@ -1,0 +1,2859 @@
+{
+  "status": "audit-not-production",
+  "base_commit": "4c4d5aa14ff21fd3e508025bcef33332a6bc16d6",
+  "collections": [
+    {
+      "id": "overworld",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld/manifest.json",
+      "tiles": 86,
+      "animations": [
+        {
+          "id": "water-0",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-1",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-2",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-3",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-4",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-5",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-6",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-7",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-8",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-9",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "swamp",
+          "frames": 3,
+          "total_ms": 780,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 11,
+          "name": "barrier"
+        }
+      ]
+    },
+    {
+      "id": "monsters",
+      "kind": "monsters",
+      "manifest": "assets/monsters/manifest.json",
+      "tiles": 0,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "method-generated-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "tiles": 16,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "method-generated-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "tiles": 16,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "method-aipaint-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-32/manifest.json",
+      "tiles": 16,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "method-aipaint-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-16/manifest.json",
+      "tiles": 16,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 3,
+          "name": "barrier"
+        }
+      ]
+    },
+    {
+      "id": "overworld-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 3,
+          "name": "barrier"
+        }
+      ]
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/manifest.json",
+      "tiles": 65,
+      "animations": [
+        {
+          "id": "generated-water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/manifest.json",
+      "tiles": 65,
+      "animations": [
+        {
+          "id": "generated-water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "generated-water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-road-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-road-generated-r001/generated-32/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-road-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-bridge-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-bridge-generated-r001/generated-32/manifest.json",
+      "tiles": 14,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-bridge-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-bridge-generated-r001/generated-16/manifest.json",
+      "tiles": 14,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/manifest.json",
+      "tiles": 3,
+      "animations": [
+        {
+          "id": "generated-swamp",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/manifest.json",
+      "tiles": 3,
+      "animations": [
+        {
+          "id": "generated-swamp",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/manifest.json",
+      "tiles": 17,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/manifest.json",
+      "tiles": 47,
+      "animations": [
+        {
+          "id": "grass-swamp-01",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-02",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-03",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-04",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-05",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-06",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-07",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-08",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-09",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-10",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-11",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-12",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-13",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-14",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-15",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/manifest.json",
+      "tiles": 47,
+      "animations": [
+        {
+          "id": "grass-swamp-01",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-02",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-03",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-04",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-05",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-06",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-07",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-08",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-09",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-10",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-11",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-12",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-13",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-14",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-15",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-entrance-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-entrance-generated-r001/generated-32/manifest.json",
+      "tiles": 6,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-entrance-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-entrance-generated-r001/generated-16/manifest.json",
+      "tiles": 6,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "overworld-integrated-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "tiles": 172,
+      "animations": [
+        {
+          "id": "water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-01",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-02",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-03",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-04",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-05",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-06",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-07",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-08",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-09",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-10",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-11",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-12",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-13",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-14",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-15",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 11,
+          "name": "barrier"
+        }
+      ]
+    },
+    {
+      "id": "overworld-integrated-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "tiles": 172,
+      "animations": [
+        {
+          "id": "water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-01",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-02",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-03",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-04",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-05",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-06",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-07",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-08",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-09",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-10",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-11",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-12",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-13",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-14",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        },
+        {
+          "id": "grass-swamp-15",
+          "frames": 3,
+          "total_ms": 900,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 11,
+          "name": "barrier"
+        }
+      ]
+    },
+    {
+      "id": "town-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "tiles": 158,
+      "animations": [
+        {
+          "id": "water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "town-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "tiles": 158,
+      "animations": [
+        {
+          "id": "water-00",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-01",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-02",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-03",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-04",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-05",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-06",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-07",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-08",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-09",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-10",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-11",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-12",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-13",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-14",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        },
+        {
+          "id": "water-15",
+          "frames": 4,
+          "total_ms": 720,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "interior-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "tiles": 72,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 128,
+          "name": "fireplace_wood_0_0"
+        },
+        {
+          "id": 129,
+          "name": "fireplace_wood_1_0"
+        },
+        {
+          "id": 130,
+          "name": "fireplace_wood_0_1"
+        },
+        {
+          "id": 131,
+          "name": "fireplace_wood_1_1"
+        },
+        {
+          "id": 132,
+          "name": "fireplace_stone_0_0"
+        },
+        {
+          "id": 133,
+          "name": "fireplace_stone_1_0"
+        },
+        {
+          "id": 134,
+          "name": "fireplace_stone_0_1"
+        },
+        {
+          "id": 135,
+          "name": "fireplace_stone_1_1"
+        }
+      ]
+    },
+    {
+      "id": "interior-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "tiles": 72,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 128,
+          "name": "fireplace_wood_0_0"
+        },
+        {
+          "id": 129,
+          "name": "fireplace_wood_1_0"
+        },
+        {
+          "id": 130,
+          "name": "fireplace_wood_0_1"
+        },
+        {
+          "id": 131,
+          "name": "fireplace_wood_1_1"
+        },
+        {
+          "id": 132,
+          "name": "fireplace_stone_0_0"
+        },
+        {
+          "id": 133,
+          "name": "fireplace_stone_1_0"
+        },
+        {
+          "id": 134,
+          "name": "fireplace_stone_0_1"
+        },
+        {
+          "id": 135,
+          "name": "fireplace_stone_1_1"
+        }
+      ]
+    },
+    {
+      "id": "castle-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "tiles": 72,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "castle-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "tiles": 72,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "dungeon-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "tiles": 52,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 60,
+          "name": "barrier_mask_00"
+        },
+        {
+          "id": 61,
+          "name": "barrier_mask_01"
+        },
+        {
+          "id": 62,
+          "name": "barrier_mask_02"
+        },
+        {
+          "id": 63,
+          "name": "barrier_mask_03"
+        },
+        {
+          "id": 64,
+          "name": "barrier_mask_04"
+        },
+        {
+          "id": 65,
+          "name": "barrier_mask_05"
+        },
+        {
+          "id": 66,
+          "name": "barrier_mask_06"
+        },
+        {
+          "id": 67,
+          "name": "barrier_mask_07"
+        },
+        {
+          "id": 68,
+          "name": "barrier_mask_08"
+        },
+        {
+          "id": 69,
+          "name": "barrier_mask_09"
+        },
+        {
+          "id": 70,
+          "name": "barrier_mask_10"
+        },
+        {
+          "id": 71,
+          "name": "barrier_mask_11"
+        },
+        {
+          "id": 72,
+          "name": "barrier_mask_12"
+        },
+        {
+          "id": 73,
+          "name": "barrier_mask_13"
+        },
+        {
+          "id": 74,
+          "name": "barrier_mask_14"
+        },
+        {
+          "id": 75,
+          "name": "barrier_mask_15"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "tiles": 52,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 60,
+          "name": "barrier_mask_00"
+        },
+        {
+          "id": 61,
+          "name": "barrier_mask_01"
+        },
+        {
+          "id": 62,
+          "name": "barrier_mask_02"
+        },
+        {
+          "id": 63,
+          "name": "barrier_mask_03"
+        },
+        {
+          "id": 64,
+          "name": "barrier_mask_04"
+        },
+        {
+          "id": 65,
+          "name": "barrier_mask_05"
+        },
+        {
+          "id": 66,
+          "name": "barrier_mask_06"
+        },
+        {
+          "id": 67,
+          "name": "barrier_mask_07"
+        },
+        {
+          "id": 68,
+          "name": "barrier_mask_08"
+        },
+        {
+          "id": 69,
+          "name": "barrier_mask_09"
+        },
+        {
+          "id": 70,
+          "name": "barrier_mask_10"
+        },
+        {
+          "id": 71,
+          "name": "barrier_mask_11"
+        },
+        {
+          "id": 72,
+          "name": "barrier_mask_12"
+        },
+        {
+          "id": 73,
+          "name": "barrier_mask_13"
+        },
+        {
+          "id": 74,
+          "name": "barrier_mask_14"
+        },
+        {
+          "id": 75,
+          "name": "barrier_mask_15"
+        }
+      ]
+    },
+    {
+      "id": "hero-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/characters/hero-generated-r001/generated-32/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "hero-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "hero-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/characters/hero-generated-r001/generated-16/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "hero-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "hero-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "villager-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/characters/villager-generated-r001/generated-32/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "villager-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "villager-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/characters/villager-generated-r001/generated-16/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "villager-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "villager-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "soldier-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/characters/soldier-generated-r001/generated-32/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "soldier-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "soldier-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/characters/soldier-generated-r001/generated-16/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "soldier-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "soldier-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "merchant-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/characters/merchant-generated-r001/generated-32/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "merchant-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "merchant-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/characters/merchant-generated-r001/generated-16/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "merchant-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "merchant-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "priest-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/characters/priest-generated-r001/generated-32/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "priest-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "priest-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/characters/priest-generated-r001/generated-16/manifest.json",
+      "tiles": 8,
+      "animations": [
+        {
+          "id": "priest-down",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-left",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-right",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        },
+        {
+          "id": "priest-up",
+          "frames": 2,
+          "total_ms": 360,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "objects-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/objects/objects-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 2,
+          "name": "warp_marker"
+        }
+      ]
+    },
+    {
+      "id": "objects-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/objects/objects-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": [
+        {
+          "id": 2,
+          "name": "warp_marker"
+        }
+      ]
+    },
+    {
+      "id": "torch-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/objects/torch-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "torch-flame",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "torch_f0"
+        },
+        {
+          "id": 1,
+          "name": "torch_f1"
+        },
+        {
+          "id": 2,
+          "name": "torch_f2"
+        },
+        {
+          "id": 3,
+          "name": "torch_f3"
+        }
+      ]
+    },
+    {
+      "id": "torch-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/objects/torch-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "torch-flame",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "torch_f0"
+        },
+        {
+          "id": 1,
+          "name": "torch_f1"
+        },
+        {
+          "id": 2,
+          "name": "torch_f2"
+        },
+        {
+          "id": 3,
+          "name": "torch_f3"
+        }
+      ]
+    },
+    {
+      "id": "fireplace-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/objects/fireplace-generated-r001/generated-32/manifest.json",
+      "tiles": 32,
+      "animations": [
+        {
+          "id": "fireplace-wood-0",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-1",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-2",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-3",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-0",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-1",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-2",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-3",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "fireplace_wood_f0_0_0"
+        },
+        {
+          "id": 1,
+          "name": "fireplace_wood_f0_1_0"
+        },
+        {
+          "id": 2,
+          "name": "fireplace_wood_f0_0_1"
+        },
+        {
+          "id": 3,
+          "name": "fireplace_wood_f0_1_1"
+        },
+        {
+          "id": 4,
+          "name": "fireplace_wood_f1_0_0"
+        },
+        {
+          "id": 5,
+          "name": "fireplace_wood_f1_1_0"
+        },
+        {
+          "id": 6,
+          "name": "fireplace_wood_f1_0_1"
+        },
+        {
+          "id": 7,
+          "name": "fireplace_wood_f1_1_1"
+        },
+        {
+          "id": 8,
+          "name": "fireplace_wood_f2_0_0"
+        },
+        {
+          "id": 9,
+          "name": "fireplace_wood_f2_1_0"
+        },
+        {
+          "id": 10,
+          "name": "fireplace_wood_f2_0_1"
+        },
+        {
+          "id": 11,
+          "name": "fireplace_wood_f2_1_1"
+        },
+        {
+          "id": 12,
+          "name": "fireplace_wood_f3_0_0"
+        },
+        {
+          "id": 13,
+          "name": "fireplace_wood_f3_1_0"
+        },
+        {
+          "id": 14,
+          "name": "fireplace_wood_f3_0_1"
+        },
+        {
+          "id": 15,
+          "name": "fireplace_wood_f3_1_1"
+        },
+        {
+          "id": 16,
+          "name": "fireplace_stone_f0_0_0"
+        },
+        {
+          "id": 17,
+          "name": "fireplace_stone_f0_1_0"
+        },
+        {
+          "id": 18,
+          "name": "fireplace_stone_f0_0_1"
+        },
+        {
+          "id": 19,
+          "name": "fireplace_stone_f0_1_1"
+        },
+        {
+          "id": 20,
+          "name": "fireplace_stone_f1_0_0"
+        },
+        {
+          "id": 21,
+          "name": "fireplace_stone_f1_1_0"
+        },
+        {
+          "id": 22,
+          "name": "fireplace_stone_f1_0_1"
+        },
+        {
+          "id": 23,
+          "name": "fireplace_stone_f1_1_1"
+        },
+        {
+          "id": 24,
+          "name": "fireplace_stone_f2_0_0"
+        },
+        {
+          "id": 25,
+          "name": "fireplace_stone_f2_1_0"
+        },
+        {
+          "id": 26,
+          "name": "fireplace_stone_f2_0_1"
+        },
+        {
+          "id": 27,
+          "name": "fireplace_stone_f2_1_1"
+        },
+        {
+          "id": 28,
+          "name": "fireplace_stone_f3_0_0"
+        },
+        {
+          "id": 29,
+          "name": "fireplace_stone_f3_1_0"
+        },
+        {
+          "id": 30,
+          "name": "fireplace_stone_f3_0_1"
+        },
+        {
+          "id": 31,
+          "name": "fireplace_stone_f3_1_1"
+        }
+      ]
+    },
+    {
+      "id": "fireplace-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/objects/fireplace-generated-r001/generated-16/manifest.json",
+      "tiles": 32,
+      "animations": [
+        {
+          "id": "fireplace-wood-0",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-1",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-2",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-wood-3",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-0",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-1",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-2",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        },
+        {
+          "id": "fireplace-stone-3",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "fireplace_wood_f0_0_0"
+        },
+        {
+          "id": 1,
+          "name": "fireplace_wood_f0_1_0"
+        },
+        {
+          "id": 2,
+          "name": "fireplace_wood_f0_0_1"
+        },
+        {
+          "id": 3,
+          "name": "fireplace_wood_f0_1_1"
+        },
+        {
+          "id": 4,
+          "name": "fireplace_wood_f1_0_0"
+        },
+        {
+          "id": 5,
+          "name": "fireplace_wood_f1_1_0"
+        },
+        {
+          "id": 6,
+          "name": "fireplace_wood_f1_0_1"
+        },
+        {
+          "id": 7,
+          "name": "fireplace_wood_f1_1_1"
+        },
+        {
+          "id": 8,
+          "name": "fireplace_wood_f2_0_0"
+        },
+        {
+          "id": 9,
+          "name": "fireplace_wood_f2_1_0"
+        },
+        {
+          "id": 10,
+          "name": "fireplace_wood_f2_0_1"
+        },
+        {
+          "id": 11,
+          "name": "fireplace_wood_f2_1_1"
+        },
+        {
+          "id": 12,
+          "name": "fireplace_wood_f3_0_0"
+        },
+        {
+          "id": 13,
+          "name": "fireplace_wood_f3_1_0"
+        },
+        {
+          "id": 14,
+          "name": "fireplace_wood_f3_0_1"
+        },
+        {
+          "id": 15,
+          "name": "fireplace_wood_f3_1_1"
+        },
+        {
+          "id": 16,
+          "name": "fireplace_stone_f0_0_0"
+        },
+        {
+          "id": 17,
+          "name": "fireplace_stone_f0_1_0"
+        },
+        {
+          "id": 18,
+          "name": "fireplace_stone_f0_0_1"
+        },
+        {
+          "id": 19,
+          "name": "fireplace_stone_f0_1_1"
+        },
+        {
+          "id": 20,
+          "name": "fireplace_stone_f1_0_0"
+        },
+        {
+          "id": 21,
+          "name": "fireplace_stone_f1_1_0"
+        },
+        {
+          "id": 22,
+          "name": "fireplace_stone_f1_0_1"
+        },
+        {
+          "id": 23,
+          "name": "fireplace_stone_f1_1_1"
+        },
+        {
+          "id": 24,
+          "name": "fireplace_stone_f2_0_0"
+        },
+        {
+          "id": 25,
+          "name": "fireplace_stone_f2_1_0"
+        },
+        {
+          "id": 26,
+          "name": "fireplace_stone_f2_0_1"
+        },
+        {
+          "id": 27,
+          "name": "fireplace_stone_f2_1_1"
+        },
+        {
+          "id": 28,
+          "name": "fireplace_stone_f3_0_0"
+        },
+        {
+          "id": 29,
+          "name": "fireplace_stone_f3_1_0"
+        },
+        {
+          "id": 30,
+          "name": "fireplace_stone_f3_0_1"
+        },
+        {
+          "id": 31,
+          "name": "fireplace_stone_f3_1_1"
+        }
+      ]
+    },
+    {
+      "id": "brazier-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/objects/brazier-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "brazier-flame",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "brazier-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/objects/brazier-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "brazier-flame",
+          "frames": 4,
+          "total_ms": 600,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "warp-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/objects/warp-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "warp-light",
+          "frames": 4,
+          "total_ms": 800,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "warp_light_f0"
+        },
+        {
+          "id": 1,
+          "name": "warp_light_f1"
+        },
+        {
+          "id": 2,
+          "name": "warp_light_f2"
+        },
+        {
+          "id": 3,
+          "name": "warp_light_f3"
+        }
+      ]
+    },
+    {
+      "id": "warp-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/objects/warp-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [
+        {
+          "id": "warp-light",
+          "frames": 4,
+          "total_ms": 800,
+          "loop": true
+        }
+      ],
+      "effect_named_tiles": [
+        {
+          "id": 0,
+          "name": "warp_light_f0"
+        },
+        {
+          "id": 1,
+          "name": "warp_light_f1"
+        },
+        {
+          "id": 2,
+          "name": "warp_light_f2"
+        },
+        {
+          "id": 3,
+          "name": "warp_light_f3"
+        }
+      ]
+    },
+    {
+      "id": "grass-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/grass-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "grass-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/grass-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "forest-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/forest-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "forest-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/forest-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "desert-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/desert-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "desert-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/desert-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "mountain-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/mountain-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "mountain-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/mountain-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 2,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 50,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 50,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/manifest.json",
+      "tiles": 50,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/manifest.json",
+      "tiles": 50,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/manifest.json",
+      "tiles": 56,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/manifest.json",
+      "tiles": 56,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "ui-basic-generated-r001-32",
+      "kind": "tileset",
+      "manifest": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "tiles": 13,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "ui-basic-generated-r001-16",
+      "kind": "tileset",
+      "manifest": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "tiles": 13,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "battle-background-basic-generated-r001-640",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "battle-background-basic-generated-r001-320",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/manifest.json",
+      "tiles": 3,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-640",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": []
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-320",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/manifest.json",
+      "tiles": 4,
+      "animations": [],
+      "effect_named_tiles": []
+    }
+  ],
+  "catalog_count": 82,
+  "approved_count": 40,
+  "background_themes": [
+    {
+      "id": "field",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/source/field.png",
+        "320": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/source/field.png"
+      }
+    },
+    {
+      "id": "forest",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/source/forest.png",
+        "320": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/source/forest.png"
+      }
+    },
+    {
+      "id": "cave_dungeon",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/source/cave_dungeon.png",
+        "320": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/source/cave_dungeon.png"
+      }
+    },
+    {
+      "id": "desert",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/source/desert.png",
+        "320": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/source/desert.png"
+      }
+    },
+    {
+      "id": "mountain",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/source/mountain.png",
+        "320": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/source/mountain.png"
+      }
+    },
+    {
+      "id": "swamp",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/source/swamp.png",
+        "320": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/source/swamp.png"
+      }
+    },
+    {
+      "id": "castle_interior",
+      "paths": {
+        "640": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/source/castle_interior.png",
+        "320": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/source/castle_interior.png"
+      }
+    }
+  ],
+  "warp": [
+    {
+      "size": 32,
+      "frame": 0,
+      "path": "assets/objects/warp-generated-r001/generated-32/source/warp_light_f0.png",
+      "alpha_bbox": [
+        4,
+        8,
+        28,
+        24
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "sha256": "1c13928006636af64b41747591864294b2f7a59d8ffe8a7847d3519eee93518b"
+    },
+    {
+      "size": 32,
+      "frame": 1,
+      "path": "assets/objects/warp-generated-r001/generated-32/source/warp_light_f1.png",
+      "alpha_bbox": [
+        4,
+        8,
+        27,
+        23
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "sha256": "70b3318637b3907ed793e4a26c9431a877287f373a9423410b20224aa7d5f840"
+    },
+    {
+      "size": 32,
+      "frame": 2,
+      "path": "assets/objects/warp-generated-r001/generated-32/source/warp_light_f2.png",
+      "alpha_bbox": [
+        4,
+        8,
+        28,
+        23
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "sha256": "e26f89feccc9594a2364da18af26d751db7a56249fcf946a2029386c7b607779"
+    },
+    {
+      "size": 32,
+      "frame": 3,
+      "path": "assets/objects/warp-generated-r001/generated-32/source/warp_light_f3.png",
+      "alpha_bbox": [
+        5,
+        9,
+        28,
+        24
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "sha256": "b4a5c17e70338a3af0077c2f66e64dbdbca172f9784351e1931cc3f7371673ad"
+    },
+    {
+      "size": 16,
+      "frame": 0,
+      "path": "assets/objects/warp-generated-r001/generated-16/source/warp_light_f0.png",
+      "alpha_bbox": [
+        2,
+        4,
+        14,
+        12
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "sha256": "9149ac89d3741f5bc981624f1aa8619cf0f13ce6c36fdf1ba3c64ca3e7b260fc"
+    },
+    {
+      "size": 16,
+      "frame": 1,
+      "path": "assets/objects/warp-generated-r001/generated-16/source/warp_light_f1.png",
+      "alpha_bbox": [
+        4,
+        5,
+        14,
+        11
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "sha256": "685eb449d57265190d26dfd1df533e739922416e35e1c972dc620932ed4176ec"
+    },
+    {
+      "size": 16,
+      "frame": 2,
+      "path": "assets/objects/warp-generated-r001/generated-16/source/warp_light_f2.png",
+      "alpha_bbox": [
+        2,
+        4,
+        14,
+        11
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "sha256": "d74c04306d35a405db04ccbeaaabaf581beba448490298b2dd12314daf9eba5e"
+    },
+    {
+      "size": 16,
+      "frame": 3,
+      "path": "assets/objects/warp-generated-r001/generated-16/source/warp_light_f3.png",
+      "alpha_bbox": [
+        2,
+        5,
+        12,
+        12
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "sha256": "08f33b6ac9f2d85c8b346dd9b75857a60df7681faa3cb94aa54324de6bffef8d"
+    }
+  ],
+  "conclusions": {
+    "warp": "Native16/32 foot cue can share source/frame timing; not a full-body battle warp or one-shot disappearance. No new battle art credit.",
+    "torch_fireplace_campfire": "Environmental props/flames with fixed structures or floor context; not attack fire.",
+    "barrier": "Static ground tile, no battle status or buff animation.",
+    "new_battle_effects": 0
+  }
+}

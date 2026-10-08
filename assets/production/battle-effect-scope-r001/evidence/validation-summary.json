@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "date": "2026-10-09",
+  "base_commit": "4c4d5aa14ff21fd3e508025bcef33332a6bc16d6",
+  "new_artwork": 0,
+  "catalog_collections": 82,
+  "geometry": {
+    "passed": true,
+    "dependencies": 675,
+    "existing_background_files": 415,
+    "existing_warp_files": 73,
+    "monsters": 40,
+    "unique_placements": 320,
+    "seven_theme_cases": 2240,
+    "min_ui_gap_320": 8,
+    "high_scale": "All anchors/origins2x low coordinates",
+    "fixture_pngs": 24,
+    "new_artwork": 0,
+    "catalog_count": 82
+  },
+  "browser": {
+    "browser": "153.0.8010.0",
+    "raster_checks": 896,
+    "timing_checks": 228,
+    "fixture_png_saves": 24,
+    "fixture_editor_exports": 24,
+    "page_errors": [],
+    "bad_responses": []
+  },
+  "node_timing_checks": 114,
+  "node_regression": {
+    "tests": 73,
+    "pass": 73,
+    "fail": 0
+  },
+  "reproduced_outputs": 40,
+  "native_nonloop_definitions": 6,
+  "future_initial_subjects": [
+    "physical_hit",
+    "fire",
+    "heal"
+  ],
+  "ci": "Full Node/Chromium run outcomes and exact head are recorded in PR body."
+}

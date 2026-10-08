@@ -1,0 +1,122 @@
+{
+  "format": "dq1editor-battle-effect-scope",
+  "version": 1,
+  "status": "design-preflight-not-artwork",
+  "base_commit": "4c4d5aa14ff21fd3e508025bcef33332a6bc16d6",
+  "catalog_collections": 82,
+  "new_production_assets": 0,
+  "new_collections": 0,
+  "uses": [
+    {
+      "id": "physical_hit",
+      "name": "打撃",
+      "anchor": "body",
+      "phase": "initial",
+      "durations_ms": [
+        80,
+        80,
+        120,
+        120
+      ],
+      "production_status": "not-produced-for-battle",
+      "decision": "Physical hit only; slash remains optional additional use."
+    },
+    {
+      "id": "fire",
+      "name": "炎",
+      "anchor": "body",
+      "phase": "initial",
+      "durations_ms": [
+        100,
+        120,
+        140,
+        120
+      ],
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "ice",
+      "name": "氷",
+      "anchor": "body",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "lightning",
+      "name": "雷",
+      "anchor": "body",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "heal",
+      "name": "回復",
+      "anchor": "foot",
+      "phase": "initial",
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "poison",
+      "name": "毒",
+      "anchor": "body",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "buff",
+      "name": "強化",
+      "anchor": "foot",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "debuff",
+      "name": "弱化",
+      "anchor": "body",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    },
+    {
+      "id": "warp",
+      "name": "ワープ",
+      "anchor": "foot",
+      "phase": "reuse-probe",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Existing map light may serve as a small foot cue only; full-body warp not established."
+    },
+    {
+      "id": "level_up",
+      "name": "レベルアップ",
+      "anchor": "foot",
+      "phase": "later",
+      "durations_ms": null,
+      "production_status": "not-produced-for-battle",
+      "decision": "Fresh battle art required; map props are not substitutes."
+    }
+  ],
+  "limits": [
+    "single approved enemy only; no ally battle layout defined",
+    "fixtures are geometry/time probes, not generated effect art",
+    "no game target/trigger/damage/status logic, sound or adoption",
+    "no runtime code changes; dedicated batch preview only"
+  ]
+}

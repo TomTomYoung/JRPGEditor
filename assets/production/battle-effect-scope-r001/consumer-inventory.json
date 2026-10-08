@@ -1,0 +1,426 @@
+{
+  "base_commit": "4c4d5aa14ff21fd3e508025bcef33332a6bc16d6",
+  "runtime_files": 36,
+  "evidence": [
+    {
+      "topic": "nonloop-final-hold",
+      "path": "src/tileset-animation.mjs",
+      "term": "Math.min(elapsedMs, total - 1)",
+      "matches": [
+        {
+          "line": 40,
+          "excerpt": "  let remaining = animation.loop ? elapsedMs % total : Math.min(elapsedMs, total - 1);"
+        }
+      ],
+      "finding": "Non-loop resolver holds last frame after duration."
+    },
+    {
+      "topic": "editor-loop-field",
+      "path": "src/tileset-browser.mjs",
+      "term": "loop:$(\"animationLoop\").checked",
+      "matches": [
+        {
+          "line": 98,
+          "excerpt": ").value),durations_ms:csvIntegers($(\"animationDurations\").value),loop:$(\"animationLoop\").checked};manifest.animations=upsertAnimation(manifest.animations,animation,new Set(manifest.tiles.map(tile="
+        }
+      ],
+      "finding": "Editor can store loop=false."
+    },
+    {
+      "topic": "editor-raf",
+      "path": "src/tileset-browser.mjs",
+      "term": "animationRequest=requestAnimationFrame(animationTick)",
+      "matches": [
+        {
+          "line": 101,
+          "excerpt": "onPreview(resolveAnimationFrame(animation,now-animationStarted));animationRequest=requestAnimationFrame(animationTick)}"
+        },
+        {
+          "line": 102,
+          "excerpt": "\":\"Play\";if(animationPlaying){animationStarted=performance.now();animationRequest=requestAnimationFrame(animationTick)}else cancelAnimationFrame(animationRequest)}catch(error){message(error.message,true)}};"
+        }
+      ],
+      "finding": "Editor keeps RAF active until manual pause; no ended/hide check."
+    },
+    {
+      "topic": "editor-restart",
+      "path": "src/tileset-browser.mjs",
+      "term": "animationStarted=performance.now()",
+      "matches": [
+        {
+          "line": 102,
+          "excerpt": "textContent=animationPlaying?\"Pause\":\"Play\";if(animationPlaying){animationStarted=performance.now();animationRequest=requestAnimationFrame(animationTick)}else cancelAnimationFrame(animationRequest)}c"
+        }
+      ],
+      "finding": "Pause then Play restarts native editor, not resume."
+    },
+    {
+      "topic": "library-resolver",
+      "path": "src/asset-library-browser.mjs",
+      "term": "resolveAnimationFrame(anim,elapsed)",
+      "matches": [
+        {
+          "line": 109,
+          "excerpt": "e,anim.frames.length-1):$('animate').checked?anim.frames.indexOf(resolveAnimationFrame(anim,elapsed)):Math.max(0,anim.frames.indexOf(selected.id));"
+        }
+      ],
+      "finding": "Library uses the same last-frame-hold resolver."
+    },
+    {
+      "topic": "library-tick",
+      "path": "src/asset-library-browser.mjs",
+      "term": "raf=requestAnimationFrame(tick)",
+      "matches": [
+        {
+          "line": 129,
+          "excerpt": "  if(now-lastPaint>=80){drawAll();lastPaint=now;}raf=requestAnimationFrame(tick);"
+        },
+        {
+          "line": 131,
+          "excerpt": "tion(){stopAnimation();if($('animate').checked&&!document.hidden)raf=requestAnimationFrame(tick);drawAll();}"
+        }
+      ],
+      "finding": "Library keeps ticking while animate is enabled and page visible."
+    },
+    {
+      "topic": "library-cadence",
+      "path": "src/asset-library-browser.mjs",
+      "term": "now-lastPaint>=80",
+      "matches": [
+        {
+          "line": 129,
+          "excerpt": "  if(now-lastPaint>=80){drawAll();lastPaint=now;}raf=requestAnimationFrame(tick);"
+        }
+      ],
+      "finding": "Library redraw throttle80ms; wall-clock frame observation is not an exact timing oracle."
+    },
+    {
+      "topic": "library-kinds",
+      "path": "src/asset-library-model.mjs",
+      "term": "['tileset','monsters'].includes(c.kind)",
+      "matches": [
+        {
+          "line": 25,
+          "excerpt": "    check(['tileset','monsters'].includes(c.kind) && typeof c.name === 'string' && c.name.length <= 100, 'コレクションの種類・名前が不正です');"
+        }
+      ],
+      "finding": "No dedicated effect collection kind. Use tileset storage and batch sidecar."
+    },
+    {
+      "topic": "boss-event",
+      "path": "index.html",
+      "term": "battle_id",
+      "matches": [
+        {
+          "line": 319,
+          "excerpt": "        { title:\"boss\", type:\"object\", required:[\"type\",\"battle_id\"], properties:{"
+        },
+        {
+          "line": 320,
+          "excerpt": "            type:{ const:\"boss\" }, battle_id:{ type:\"string\" }, flag_id:{ type:\"string\" }"
+        },
+        {
+          "line": 831,
+          "excerpt": "    \"boss\": ()=>{ add(\"battle_id\",\"battle_id\"); add(\"flag_id\",\"flag_id\"); },"
+        },
+        {
+          "line": 860,
+          "excerpt": "    boss:[\"battle_id\",\"flag_id\"],"
+        }
+      ],
+      "finding": "Map event metadata, not battle-effect consumer."
+    }
+  ],
+  "scan": [
+    {
+      "path": "assets.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "editor.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "index.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "minimum-maps.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/asset-library.css",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "tileset.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    },
+    {
+      "path": "unified-preview.html",
+      "matches": {
+        "battleEffect": 0,
+        "battle-effect-layout": 0,
+        "battle-effect-basic": 0
+      }
+    }
+  ],
+  "absence_limit": "Named consumer scan plus inspected current render paths; not a claim about external apps. Dedicated scope preview is outside runtime.",
+  "decision": "Storage supports loop=false; hide on completion requires a caller policy. Prove it only in batch preview; no src changes."
+}

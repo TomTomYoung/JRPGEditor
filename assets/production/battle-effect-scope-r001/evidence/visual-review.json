@@ -1,0 +1,24 @@
+{
+  "reviewed": true,
+  "date": "2026-10-09",
+  "observed_files": [
+    "browser-layout-320-warp-moss_blob.png",
+    "browser-layout-640-warp-eclipse_titan.png",
+    "browser-layout-320-heal-brass_wisp.png",
+    "browser-layout-640-heal-eclipse_titan.png",
+    "browser-mobile.png",
+    "browser-editor-fixture-64.png",
+    "browser-library-fixture-32.png"
+  ],
+  "findings": [
+    "Small native warp light sits at visible bottom and is partly occluded behind monster; clearly not a full-body teleport.",
+    "Body/foot probe rectangles stay above UI; floating monster foot anchor follows lifted visible bottom.",
+    "Large boss low/high positions remain exact2x including rounded horizontal anchor.",
+    "All12 geometric frames visible in library/editor; labels explicitly state geometry only.",
+    "390px page has no horizontal overflow; large canvas scrolls within its figure."
+  ],
+  "limits": [
+    "No new effect artwork/readability/drift verdict; future image-generated frames need new review.",
+    "UI panels/monsters/backgrounds are existing assets; no new battle gameplay."
+  ]
+}
