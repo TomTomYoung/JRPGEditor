@@ -1,0 +1,83 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-background-basic-generated-r001-320",
+  "name": "戦闘背景 初回3題材 candidate 320×240",
+  "tile_size": {
+    "width": 320,
+    "height": 240
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 320,
+    "height": 720,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "field",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 240
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "field",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/field.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "forest",
+      "rect": {
+        "x": 0,
+        "y": 240,
+        "w": 320,
+        "h": 240
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "forest",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/forest.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "cave_dungeon",
+      "rect": {
+        "x": 0,
+        "y": 480,
+        "w": 320,
+        "h": 240
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "cave_dungeon",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/cave_dungeon.png"
+      }
+    }
+  ],
+  "groups": [],
+  "animations": [],
+  "autotiles": []
+}

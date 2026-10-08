@@ -1,0 +1,18 @@
+{
+  "initial_issues": [
+    {
+      "issue": "Chromium executable ended with SIGSEGV before loading any page; local size54819840 bytes",
+      "resolution": "Restored existing @sparticuz/chromium Brotli artifact to209022176 bytes; same browser harness then passed."
+    },
+    {
+      "issue": "Existing catalog test expected78 after adding two candidates",
+      "resolution": "Updated only collection-count assertion to80; existing content/path/consumer tests retained."
+    }
+  ],
+  "final_local_node_pass": 73,
+  "static_check_passed": true,
+  "browser": "153.0.8010.0",
+  "page_errors": 0,
+  "http_failures": 0,
+  "full_ci": "Recorded on PR body at exact head; no full-local-pass claim."
+}
