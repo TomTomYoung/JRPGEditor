@@ -1,0 +1,61 @@
+{
+  "base_commit": "c21b3c3691488d3460bf48095d2c6ef56bdc5703",
+  "files": [
+    {
+      "repository_path": "assets/characters/hero-generated-r001/generated-32/source/hero_down_0.png",
+      "copy_path": "source/preview-references/hero-32.png",
+      "sha256": "088a22546a456f15dc683ad7ab2632270b3932050912d5c4ae77a051ef624807",
+      "git_blob_sha": "b825128bcc61d79b74cdf0af622ebddf49a58ff0",
+      "usage": "preview background only; not registered as new UI tile"
+    },
+    {
+      "repository_path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+      "copy_path": "source/preview-references/floor-32.png",
+      "sha256": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+      "git_blob_sha": "f9ca4e7e3115bfd3f0778413318a96729c2fc740",
+      "usage": "preview background only; not registered as new UI tile"
+    },
+    {
+      "repository_path": "assets/characters/hero-generated-r001/generated-16/source/hero_down_0.png",
+      "copy_path": "source/preview-references/hero-16.png",
+      "sha256": "67a35186d7591248db6fcb25e7f55760d602730b7edb8cf21db6c588f26f0734",
+      "git_blob_sha": "cb3f49b165070192223e64a5249d4e2f47457813",
+      "usage": "preview background only; not registered as new UI tile"
+    },
+    {
+      "repository_path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+      "copy_path": "source/preview-references/floor-16.png",
+      "sha256": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+      "git_blob_sha": "107ccaca95bf957953eafba3ee1dfed8310c1f24",
+      "usage": "preview background only; not registered as new UI tile"
+    },
+    {
+      "repository_path": "assets/production/p1-minimum-ui-scope-r001/next-batch.json",
+      "copy_path": "source/plan-next-batch.json",
+      "sha256": "234e214cef080ae8632efe0d6e7b0c7292c11f414586ba4f5d2f45c4b5926b62",
+      "git_blob_sha": "75e358bef95e8ae703de245cff2c539ae11252fc",
+      "usage": "immutable PR85 planning contract"
+    },
+    {
+      "repository_path": "assets/production/p1-minimum-ui-scope-r001/geometry-contract.json",
+      "copy_path": "source/plan-geometry-contract.json",
+      "sha256": "429c87568d1d4e6178b7668d6faf7a947aa01384b73608d196ef5eb30702712c",
+      "git_blob_sha": "97016bfa29e24a37ce889e33f07ba7ad7e23a0eb",
+      "usage": "immutable PR85 planning contract"
+    },
+    {
+      "repository_path": "assets/production/p1-minimum-ui-scope-r001/consumer-contract.json",
+      "copy_path": "source/plan-consumer-contract.json",
+      "sha256": "4ba54cb9e85e02ed239fd2a6e1ee316150b8e5c1c848c3981594e87c1684fbeb",
+      "git_blob_sha": "353f251a02237695243796fd8030d2b3c4b2c8b9",
+      "usage": "immutable PR85 planning contract"
+    },
+    {
+      "repository_path": "assets/catalog.json",
+      "copy_path": "source/baseline-catalog.json",
+      "sha256": "0d4b2dacf751190e3f01ce303368c63e5907278550545f6b026b8ce7cb965f18",
+      "git_blob_sha": "2814e422de6049490d2d7cced77ec3686f45439d",
+      "usage": "immutable76-collection baseline; verify unchanged prefix before appending2"
+    }
+  ]
+}

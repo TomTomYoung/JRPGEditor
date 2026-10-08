@@ -1,0 +1,349 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "ui-basic-generated-r001-32",
+  "name": "UI最低5用途 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 128,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "window_nw",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_nw.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "window_n",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_n.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "window_ne",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_ne.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "window_w",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_w.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "window_center",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_center.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "window_e",
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_e.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 6,
+      "name": "window_sw",
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_sw.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 7,
+      "name": "window_s",
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_s.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 8,
+      "name": "window_se",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "frame"
+      ],
+      "group": "window",
+      "source": {
+        "kind": "generated",
+        "path": "source/window_se.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/window-frame.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 9,
+      "name": "cursor_right",
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "symbol"
+      ],
+      "group": "symbols",
+      "source": {
+        "kind": "generated",
+        "path": "source/cursor_right.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/cursor-right.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 10,
+      "name": "menu_arrow_up",
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "symbol"
+      ],
+      "group": "symbols",
+      "source": {
+        "kind": "generated",
+        "path": "source/menu_arrow_up.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/arrow-up.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 11,
+      "name": "menu_arrow_down",
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "symbol"
+      ],
+      "group": "symbols",
+      "source": {
+        "kind": "generated",
+        "path": "source/menu_arrow_down.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/arrow-up.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md",
+        "transformation": "vertical flip of completed menu_arrow_up"
+      }
+    },
+    {
+      "id": 12,
+      "name": "selection_marker",
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "tags": [
+        "ui",
+        "candidate",
+        "static",
+        "symbol"
+      ],
+      "group": "symbols",
+      "source": {
+        "kind": "generated",
+        "path": "source/selection_marker.png",
+        "derived": false,
+        "original_repository_path": "assets/ui/ui-basic-generated-r001/source/generated/selection-marker.png",
+        "conversion_repository_path": "assets/ui/ui-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-basic-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "groups": [],
+  "animations": [],
+  "autotiles": []
+}

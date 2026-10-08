@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-08",
+  "reviewer": "Codex visual inspection",
+  "passed": true,
+  "reviewed_images": [
+    "contact-32.png",
+    "contact-16.png",
+    "fixture-32-dark-1x.png",
+    "fixture-16-light-3x.png",
+    "library-16.png",
+    "editor-32.png"
+  ],
+  "findings": [
+    "枠は直角で連続し、内側は単色。明暗背景で輪郭が判別できる。",
+    "32pxと16pxで右/上/下の向きが判別できる。",
+    "16pxマーカーは四隅が分離し、復元した明色が暗背景でも見える。",
+    "会話/メニューの文字は枠内に収まり、カーソル・矢印と重ならない。",
+    "既存勇者/木床との合成でマーカー中央は透過し人物が見える。",
+    "素材管理と編集画面で全13部材を表示できる。"
+  ],
+  "limits": [
+    "candidateの視認確認で、ユーザーによる正式採用ではない。",
+    "ゲームUIへの接続・任意pxの枠伸長・小数倍拡大は未実装/対象外。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "numpy": "2.3.5",
+    "chromium": "153.0.8010.0"
+  },
+  "local_full_regression_attempt": {
+    "passed": false,
+    "tests_reported": 145,
+    "passed_tests": 134,
+    "failed_tests": 11,
+    "cause": "partial checkout missing legacy monster/overworld fixture files; see full-local-incomplete.txt",
+    "gate": "full repository GitHub CI, results in PR body"
+  },
+  "related_regression": {
+    "passed": true,
+    "tests": 111
+  }
+}

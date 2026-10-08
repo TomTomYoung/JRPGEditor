@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "base_commit": "c21b3c3691488d3460bf48095d2c6ef56bdc5703",
+  "runtime_files": [
+    {
+      "path": "assets.html",
+      "git_blob_sha": "f077582b1d49dbcc958bc3efb1ec4fc8b080261f"
+    },
+    {
+      "path": "editor.html",
+      "git_blob_sha": "ef3386862c40daff1ebc5d1b0dbed36c16f3a3c6"
+    },
+    {
+      "path": "index.html",
+      "git_blob_sha": "0fd0cb18ab63d696784802dd7f2e45fb0c944f3b"
+    },
+    {
+      "path": "minimum-maps.html",
+      "git_blob_sha": "1755fc818a1bd1ab32afc33116b096e9ea8257bd"
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "git_blob_sha": "673664f96f28253f0c3daec5f7da2de4f1a2772f"
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "git_blob_sha": "e12ba2e3af2af5b4028a7dfb18b1bcf049e2db8e"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "git_blob_sha": "9fb6046e319832d6394b0d39c8fa9a481b1e0482"
+    },
+    {
+      "path": "src/asset-library.css",
+      "git_blob_sha": "17ccc7532b1aef5a267e22ca0f26646903174c99"
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "git_blob_sha": "4340c4e5739216b59fb597fdb5db11894df55f83"
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "git_blob_sha": "274aeb01e6530094731203bf211741dbde136bdb"
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "git_blob_sha": "cfa32d929ad1d0d6a8a0d281823e9017f1df70ee"
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "git_blob_sha": "ff8f634f8014b91d8acf122bfb4af2b9761730cd"
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "git_blob_sha": "5dc7cdabe804389b1027534060e16b5b76e2a79d"
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "git_blob_sha": "a65e031fa9a13ce9eb46cdcaf9715c476147528e"
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "git_blob_sha": "bffb58aeff6a41f330db3a037395fbf5c4a80b12"
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "git_blob_sha": "e4661a0bf6cf4d350529638c4ca13658d8fb9b06"
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "git_blob_sha": "818141823ec9ec21dea6ea5a02433880a1d15f50"
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "git_blob_sha": "b9fc2dc745290d5a0deb8c44aa453d4e869bdf7f"
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "git_blob_sha": "3f0b4f3b6963afcad0757426f8e7d9967856d6be"
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "git_blob_sha": "713874c6de8f107bced81a01504284fb9b2677f7"
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "git_blob_sha": "b03545c42c09f7632be9e85fd9a109d80458fa78"
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "git_blob_sha": "20d62730187697c99946a01684264ba1e0eaf6d6"
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "git_blob_sha": "c23b31ad105bf9d3bdbda990a31d7d9bab5a3683"
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "git_blob_sha": "2fbc18ace587692753e973c1dc5cb7b82e97afc3"
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "git_blob_sha": "0bf9b3412286acd512fde7044b0d917ceb750b5f"
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "git_blob_sha": "c091a53cbdc8104944dbbae438c5c0d48ba0a561"
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "git_blob_sha": "7842048ec10abd76f0cd70ae3fb2680432b43c15"
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "git_blob_sha": "40eadceeaf0413eef0aa26d02aa6e3f006993160"
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "git_blob_sha": "b653fe9cc70eaddc4743a5b54dab66f052fd3d41"
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "git_blob_sha": "51614db5ebc9dfb4687c5736e58344cc6e0dbcd5"
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "git_blob_sha": "9a7468fd4c324baf2d09cf10af565cda326fc1ce"
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "git_blob_sha": "d138b8d1b5f4b1ed6275b3b22a08051e9b4bfed3"
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "git_blob_sha": "f79c6ae78912398a3523da1c4d9900b512aebc3a"
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "git_blob_sha": "026f9f8900a3941e2e1f3a4712ad03072e704e8f"
+    },
+    {
+      "path": "tileset.html",
+      "git_blob_sha": "38c6b9d4f69e82572e28b28584faae34af806aa7"
+    },
+    {
+      "path": "unified-preview.html",
+      "git_blob_sha": "ed57d321aff536588f32a3fa169d29e26f3ee844"
+    }
+  ],
+  "dependency_files": 8,
+  "note": "Runtime and immutable source dependency copies match remote Git blob SHA. Final PR tree is separately audited against exact upload whitelist."
+}
