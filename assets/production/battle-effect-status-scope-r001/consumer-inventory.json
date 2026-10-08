@@ -1,0 +1,212 @@
+{
+  "base_commit": "6e341b151517880906fa3d481df61086dafa4733",
+  "runtime_files": 36,
+  "evidence": [
+    {
+      "path": "src/tileset-animation.mjs",
+      "term": "Math.min(elapsedMs, total - 1)",
+      "finding": "nonloop holds final frame",
+      "matches": [
+        {
+          "line": 40,
+          "excerpt": "on.loop ? elapsedMs % total : Math.min(elapsedMs, total - 1);"
+        }
+      ]
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "term": "animationRequest=requestAnimationFrame(animationTick)",
+      "finding": "editor animation keeps running until manual pause",
+      "matches": [
+        {
+          "line": 101,
+          "excerpt": "mation,now-animationStarted));animationRequest=requestAnimationFrame(animationTick)}"
+        },
+        {
+          "line": 102,
+          "excerpt": "tionStarted=performance.now();animationRequest=requestAnimationFrame(animationTick)}else cancelAnimationFrame(animationRequ"
+        }
+      ]
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "term": "resolveAnimationFrame(anim,elapsed)",
+      "finding": "library also uses native final-frame hold",
+      "matches": [
+        {
+          "line": 109,
+          "excerpt": ").checked?anim.frames.indexOf(resolveAnimationFrame(anim,elapsed)):Math.max(0,anim.frames.indexOf(selecte"
+        }
+      ]
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "term": "now-lastPaint>=80",
+      "finding": "library redraw cadence80ms",
+      "matches": [
+        {
+          "line": 129,
+          "excerpt": "  if(now-lastPaint>=80){drawAll();lastPaint=now;}raf=requestAn"
+        }
+      ]
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "term": "['tileset','monsters'].includes(c.kind)",
+      "finding": "no status-effect-specific collection kind",
+      "matches": [
+        {
+          "line": 25,
+          "excerpt": "    check(['tileset','monsters'].includes(c.kind) && typeof c.name === 'string' && c.name"
+        }
+      ]
+    }
+  ],
+  "scan": [
+    {
+      "path": "assets.html",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "editor.html",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "index.html",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "minimum-maps.html",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/asset-library.css",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "tileset.html",
+      "status_layout_occurrences": 0
+    },
+    {
+      "path": "unified-preview.html",
+      "status_layout_occurrences": 0
+    }
+  ],
+  "runtime_added": false
+}

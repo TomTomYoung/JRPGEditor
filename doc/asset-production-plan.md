@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #91反映後のmaster `27a4f9ffea6ff4f1896810e5ca1fb6ee9ece0863` を基準に、[戦闘effect属性3用途r001](./battle-effect-elements-generated-r001.md)を制作しました。氷・雷・毒の各4コマ、64px原稿/32px派生、計24PNG・共通16色・二値透過の独立candidateです。素材管理は86件。全40体・7背景・2寸法・3用途・4コマの6,720描画、全24PNG保存/編集書出しと全24コマの編集時間再生を検証しました。次は制作計画10.43の強化・弱化の制作範囲確認です。正式採用・戦闘処理・ゲーム適用は別工程です。
+PR #92反映後のmaster `6e341b151517880906fa3d481df61086dafa4733` を基準に、[強化・弱化の制作範囲r001](./battle-effect-status-scope-r001.md)を確定しました。強化は可視下端から上昇する金色系・640ms、弱化は身体中央から下降する青灰色系・480ms。各4コマ・64px原稿/32px派生を次工程10.44で制作します。今回は検査図形による配置・再生・保存の確認で、原画制作0・production素材追加0・素材管理86件を保持しています。正式採用・状態計算・ゲーム適用は別工程です。
 
 現在の大きな状況:
 
@@ -60,6 +60,7 @@ Battle backgrounds r001         初回3+残り4=7題材 / 各寸法7枚・計14P
 Battle effect scope r001         初回の配置・時間方式を確定 / 設計履歴保持
 Battle effect basic r001         打撃・炎・回復各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
 Battle effect elements r001      氷・雷・毒各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
+Battle effect status scope r001 強化・弱化の仕様・配置・時間検証 / 原画0 / catalog86保持
 UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
@@ -530,7 +531,7 @@ item/equipment iconはテキスト主体なら後回しで構いません。
 
 monster本体40体は完成済みなので、次にbattle presentationを作る場合の候補です。
 
-[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。10.38の初回3題材と10.39の残り4題材で、最低7題材をcandidate制作・検証済みです。effectの初回範囲は10.40で設計検証済みで、10.41の打撃・炎・回復はcandidate制作済みです。10.42の氷・雷・毒もcandidate制作済みです。次は10.43の強化・弱化の制作範囲確認です。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
+[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。10.38の初回3題材と10.39の残り4題材で、最低7題材をcandidate制作・検証済みです。effectの初回範囲は10.40で設計検証済みで、10.41の打撃・炎・回復はcandidate制作済みです。10.42の氷・雷・毒もcandidate制作済みです。10.43で強化・弱化の仕様・配置・時間を検証済みです。次は10.44の原画制作です。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
 
 ### battle backgrounds
 
@@ -933,11 +934,21 @@ ID0〜3氷、4〜7雷、8〜11毒。各寸法12枚、4列×3行Atlas（256×192/
 
 959依存・既存84collectionを保持。149出力再現、36段階940,943変更画素を保存。6,720描画で5,784完全一致、936は既存人物の半透明内だけRGB最大1、alpha/領域外差分0・全画面hash一致。全24PNG保存/編集書出し/時間再生、Node90/ブラウザ180時間境界、UI最小余白12/24px、関連Node73・静的検査・実Chromium成功。全体CIのhead/runはPR本文へ保存します。正式採用・戦闘処理・ゲーム適用は別工程です。
 
-### 10.43 次工程: 強化・弱化の制作範囲確認
+### 10.43 強化・弱化の制作範囲（仕様・設計検証済み）
 
-残るbuff / debuffについて、回復や毒と見分けられる動き・形・色、中心または可視下端の基準点、時間を確認します。各4コマ・64px原稿/32px派生を案とし、生成前に仕様を記録します。既存86collection、6用途の戦闘effect、採用版40体・UI・7背景・マップwarpを保持します。
+[制作範囲r001](./battle-effect-status-scope-r001.md)にbuff / debuffを定義しました。強化は可視下端から上昇する金色の開いた光条、160ms×4=640ms。弱化は身体中央から下降する藍・青灰の途切れた線、120ms×4=480ms。回復のミント色の弧、毒の紫/緑の滴と区別します。色は生成指示の系統で、最終パレットと絵の視認性は制作後に検証します。
 
-[次工程定義](../assets/battle/effects/battle-effect-elements-generated-r001/next-batch.json)が入口です。永続状態icon・能力値計算・発火条件の実装とは分けます。全身warp・level_up、追加斬撃、音、正式採用・ゲーム適用も別工程です。
+各4コマ、64px原稿/32px派生、基準点は強化(32,48)/(16,24)、弱化(32,32)/(16,16)。余白4/2px、320で整数化して640を2倍、全コマ共通セル・基準点。loop=false、専用previewは終了後消去・反復200ms空白。既存画面の最終コマ保持を記録しました。
+
+1,153依存・catalog86件を保持し、160配置×7背景=1,120条件、全40体×7背景×2寸法×2用途×4コマ=4,480ブラウザ描画を検査。独立Canvas参照一致、セル外/UI差分0。最小UI余白は強化8/16px、弱化12/24px。Node60/ブラウザ120時間境界、検査16PNG保存/編集書出し/時間再生、34出力再現、関連Node73・静的検査成功。原画制作0・production素材追加0です。検査図形の合格を原画品質の合格にしません。全体CIはPR本文へ保存します。
+
+### 10.44 次工程: 強化・弱化candidate制作
+
+`assets/battle/effects/battle-effect-status-generated-r001/` に組込み画像生成で用途別の透過4コマ原画を作ります。[次バッチ定義](../assets/production/battle-effect-status-scope-r001/next-batch.json)と[制作範囲](../assets/production/battle-effect-status-scope-r001/scope.json)が正本です。全版・実送信英日プロンプト・参照・固定切出し/alpha/パレット/全変更画素履歴を保存します。
+
+各4コマ、64px原稿/32px派生・計16PNG、当バッチ共通16色以内、二値透過・透明RGB0・ディザなし。完成64からBOX32、コマ別再中心合わせなし。ID0〜3強化・4〜7弱化、4列×2行Atlas（256×128/128×64）、sample4×2、各寸法2 animation/autotile0。独立candidate2collection追加後88件、user_approved=falseです。
+
+原画の上昇/下降・固定基準・4/2px余白・回復/毒/雷/氷との区別、変換再現、全4,480合成、全16PNG保存/編集書出し/時間再生、単発/反復、既存86collection保持とNode/静的/Chromium/CIを検証します。全身warp・level_up・追加斬撃・状態icon・戦闘の状態計算・発火・対象選択・音・正式採用/ゲーム適用は別工程です。
 
 ---
 

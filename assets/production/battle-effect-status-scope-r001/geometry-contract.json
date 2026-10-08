@@ -1,0 +1,49 @@
+{
+  "status": "design-preflight",
+  "basis": [
+    320,
+    240
+  ],
+  "viewport_high": [
+    640,
+    480
+  ],
+  "padding": {
+    "32": 2,
+    "64": 4
+  },
+  "anchors32": {
+    "buff": [
+      16,
+      24
+    ],
+    "debuff": [
+      16,
+      16
+    ]
+  },
+  "target_rules": {
+    "buff": "floor horizontal center of placed alpha bbox and visible bottom; lifted bottom for flying/floating monsters",
+    "debuff": "floor midpoint of placed alpha bbox in both axes"
+  },
+  "rounding": "Compute all targets and origins once at320, multiply exactly2 for640",
+  "ui_reserved_rect": [
+    16,
+    168,
+    304,
+    232
+  ],
+  "max_cell_bottom": 160,
+  "min_ui_gap": 8,
+  "layers": [
+    "background",
+    "unchanged approved monster",
+    "transient foreground effect",
+    "existing UI"
+  ],
+  "runtime_support": false,
+  "reference_effects": {
+    "heal": "same foot anchor; compare mint arc/motes to future buff upward warm strokes",
+    "poison": "same center anchor; compare droplets/curls to future debuff descending blue-gray strokes"
+  }
+}

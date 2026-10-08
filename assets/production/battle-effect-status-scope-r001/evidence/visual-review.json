@@ -1,0 +1,15 @@
+{
+  "reviewed": [
+    "32/64 comparison strips with all4 frames of both fixtures and existingheal/poison",
+    "320floatingBrassWisp buff and lifted bottom anchor",
+    "640EclipseTitan debuff central anchor",
+    "browser UI margins, direction, frame strip and legends"
+  ],
+  "finding": "Four colored measurement rectangles move upward for buff and downward for debuff inside invariant cells. Existing heal open arc and poison droplets remain intact as references.",
+  "not_validated": [
+    "Future generated art quality, palette and readability",
+    "Status gameplay semantics",
+    "Formal adoption"
+  ],
+  "source_color_families": "Amber/gold buff and indigo/blue-gray debuff are next-generation directions, not final accepted colors."
+}
