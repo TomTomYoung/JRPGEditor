@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-09 (JST) に [PR #90](https://github.com/TomTomYoung/DQ1Editor/pull/90) のmaster反映を確認しました。基準commitは `207d9f600296be0889fa66315468871a43e91918` です。
+2026-10-09 (JST) に [PR #91](https://github.com/TomTomYoung/DQ1Editor/pull/91) のmaster反映を確認しました。基準commitは `27a4f9ffea6ff4f1896810e5ca1fb6ee9ece0863` です。
 
 PR #90反映後のmaster `207d9f600296be0889fa66315468871a43e91918` を基準に、[戦闘effect初回3用途r001](./battle-effect-basic-generated-r001.md)を制作しました。打撃・炎・回復の各4コマ、64px原稿/32px派生、計24PNG・共通15色・二値透過の独立candidateです。素材管理は84件。全40体・7背景・2寸法・3用途・4コマの6,720描画、全24PNG保存/編集書出しと全24コマの編集時間再生を検証しました。次は制作計画10.42の氷・雷・毒です。正式採用・戦闘処理・ゲーム適用は別工程です。
 
