@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-09 JST",
+  "reviewed": true,
+  "raws": "All4 raw outputs seen, heal initial rejected for layout and retained; selected square edit inspected.",
+  "frames": "All12 frames at both64/32 seen on4x atlas. Distinct nonempty final residues and growth/peak/decay.",
+  "low_contacts": [
+    "evidence/contact-320-field.png",
+    "evidence/contact-320-forest.png",
+    "evidence/contact-320-cave_dungeon.png",
+    "evidence/contact-320-desert.png",
+    "evidence/contact-320-mountain.png",
+    "evidence/contact-320-swamp.png",
+    "evidence/contact-320-castle_interior.png"
+  ],
+  "contacts_scope": "Each of7 low contacts contains all40 approved monsters x3 effects at peak phase, native96x96 crop with UI top; full views and all4 phases are preserved separately.",
+  "high_and_browser": [
+    "evidence/example-640-fire-f2.png",
+    "evidence/example-640-heal-f2.png",
+    "evidence/browser-layout-640-physical_hit-eclipse_titan.png",
+    "evidence/browser-layout-320-heal-brass_wisp.png",
+    "evidence/browser-editor-64.png"
+  ],
+  "findings": [
+    "Gold radial hit, compact orange/red fire, mint open healing arc remain distinct.",
+    "Fire onset and residual are deliberately small; this is a localized burst, not a full-body engulfing spell.",
+    "Heal follows visible alpha bottom, including floating sources; open arc stays clear of UI.",
+    "Warm effects can have reduced color contrast on warm monsters/desert, and mint effects on green monsters; pale cores/dark edges and changed shapes remain visible in the reviewed native contacts.",
+    "Cell and placement never recenter by frame. Fire/arc lower band moves by at most roughly1 master pixel through changing raw edges; this is contour change, not a shifted registration anchor.",
+    "All effects are temporary foreground layers; monster source bytes/alpha unchanged."
+  ],
+  "limits": [
+    "No multiple-target formation, allies, gameplay trigger or formal adoption.",
+    "Do not infer universal readability for arbitrary future camera/lighting/overlapping effects."
+  ]
+}

@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: transparent2-by-2 sprite sheet, exactly four sequential frames of ONE localized healing pulse for a restrained retro pixel-art RPG.
+Primary request: a gentle mint-green and pale-ivory healing aura made of a shallow OPEN arc and chunky rising sparkles, appearing near an invisible foot anchor, rising, opening, then dwindling.
+Composition: square canvas with an invisible2x2 grid of four equal square cells. Top-left f0, top-right f1, bottom-left f2, bottom-right f3. Fixed anchor in EVERY cell at (50% x,75% y). This is the invisible center of the shallow arc beneath the effect, NOT a drawn marker. All four frames share that anchor; do not center phases separately by their changing bounding boxes. Most particles are ABOVE the anchor, never below85% of cell height. Leave generous transparent gutters and at least14% transparent margin on every cell side. Exactly one effect per cell.
+Frame0: three small chunky mint motes and a short thin-but-blocky shallow arc immediately above the fixed foot anchor.
+Frame1: several distinct mint and ivory four-point sparkles rising upward from the same arc, with abundant transparent gaps.
+Frame2: widest open crescent-like shallow arc centered near the same anchor and a small fan of ascending bright sparkles above it; no enclosing bubble, no full circle, no central filled disk.
+Frame3: sparse tiny fading mint motes above the same anchor, only a short broken trace of the arc remains; much less filled than frame2 but not empty.
+Style: crisp readable chunky pixel clusters, bold shape simplification suitable for64x64 and32x32 sprites. Restrained colors: dark teal edges, mid teal, soft mint green, pale warm ivory. Hard edges, no soft blur, no mist, no smooth neon glow, no rainbow. Important sparkles should be substantial rather than single-pixel dust.
+Backdrop: genuine alpha transparency inside and outside the arc and between all particles. No painted checkerboard, floor, cast shadow, magic sigil, text, numbers, labels, cell borders, guides, figure, creature, UI, logos or watermark. Four complete uncropped frames only.

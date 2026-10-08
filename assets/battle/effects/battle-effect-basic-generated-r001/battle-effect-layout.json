@@ -1,0 +1,98 @@
+{
+  "format": "dq1editor-battle-effect-layout-candidate",
+  "version": 1,
+  "status": "candidate",
+  "runtime_support": false,
+  "batch": "battle-effect-basic-generated-r001",
+  "use": "batch compositor only",
+  "viewport": [
+    320,
+    240
+  ],
+  "high_viewport": [
+    640,
+    480
+  ],
+  "subjects": [
+    "physical_hit",
+    "fire",
+    "heal"
+  ],
+  "anchors64": {
+    "physical_hit": [
+      32,
+      32
+    ],
+    "fire": [
+      32,
+      32
+    ],
+    "heal": [
+      32,
+      48
+    ]
+  },
+  "anchors32": {
+    "physical_hit": [
+      16,
+      16
+    ],
+    "fire": [
+      16,
+      16
+    ],
+    "heal": [
+      16,
+      24
+    ]
+  },
+  "target_rules": {
+    "physical_hit": "floor alpha-bbox center at320",
+    "fire": "floor alpha-bbox center at320",
+    "heal": "floor alpha-bbox horizontal center and visible bottom at320; floating source uses lifted bottom"
+  },
+  "high_position": "Exactly2x the completed320 placement",
+  "padding": {
+    "64": 4,
+    "32": 2
+  },
+  "durations_ms": {
+    "physical_hit": [
+      80,
+      80,
+      120,
+      120
+    ],
+    "fire": [
+      100,
+      120,
+      140,
+      120
+    ],
+    "heal": [
+      160,
+      160,
+      160,
+      160
+    ]
+  },
+  "loop": false,
+  "completion": "hide at elapsed>=sum durations in batch preview; native library/editor holds last frame",
+  "preview_repeat_gap_ms": 200,
+  "layers": [
+    "opaque background",
+    "unchanged approved monster",
+    "foreground effect",
+    "existing UI",
+    "optional guides"
+  ],
+  "excluded": [
+    "target selection",
+    "damage/healing logic",
+    "triggers",
+    "status icons",
+    "sound",
+    "formal adoption",
+    "game runtime"
+  ]
+}

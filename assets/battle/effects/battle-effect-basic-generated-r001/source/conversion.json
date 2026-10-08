@@ -1,0 +1,184 @@
+{
+  "base_commit": "207d9f600296be0889fa66315468871a43e91918",
+  "python": "3.12.14",
+  "pillow": "12.3.0",
+  "subjects": {
+    "physical_hit": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4,
+        60,
+        60
+      ],
+      "registration_in_crop": [
+        313.5,
+        313.5
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "raw_sha256": "e359c13ca3efbc854fd2abd2cd5ba437aa2a73c2f32cc4245af288f203340905",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    },
+    "fire": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "fit": [
+        36,
+        36
+      ],
+      "offset": [
+        14,
+        4,
+        50,
+        40
+      ],
+      "registration_in_crop": [
+        313.5,
+        487.6666666666667
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "raw_sha256": "cf122d61399a3db8379d4ad8cca82104de099b9ab0992cfb639a9bdf93fec279",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    },
+    "heal": {
+      "cell": 560,
+      "origin": [
+        34,
+        56
+      ],
+      "stride": [
+        627,
+        560
+      ],
+      "fit": [
+        52,
+        52
+      ],
+      "offset": [
+        6,
+        0,
+        58,
+        52
+      ],
+      "registration_in_crop": [
+        280,
+        516.9230769230769
+      ],
+      "crops": [
+        [
+          34,
+          56,
+          594,
+          616
+        ],
+        [
+          661,
+          56,
+          1221,
+          616
+        ],
+        [
+          34,
+          616,
+          594,
+          1176
+        ],
+        [
+          661,
+          616,
+          1221,
+          1176
+        ]
+      ],
+      "raw_sha256": "5c98c2a7f1029ffe107b83e3a6d88a0cb48cb3211ebe7478896d0af84e931cf3",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    }
+  },
+  "source_alpha_threshold": 128,
+  "resize": "Pillow RGBA BOX (premultiplied alpha internally)",
+  "output_alpha_threshold": 128,
+  "palette": "source/palette.json",
+  "pipeline": "Fixed square lattice crop -> source alpha threshold/transparentRGB0 -> per-use common isotropic BOX resize and fixed placement64 -> nearest fixed palette/binary alpha -> completed64 BOX32 -> same palette/alpha.",
+  "correction_logging": "Every changed pixel at crop-normalization and64/32 quantization: [x,y,beforeRGBA,afterRGBA], gzip JSONL,mtime0. Scaling/crop/offset are fully specified geometric operations, not omitted paint edits.",
+  "registration": "All four frames share the same crop lattice, resize, offset and local anchor; no per-frame recentering. Fire uses a smaller fit so the common flame-base band sits at the body anchor. Heal square crops use a uniform560px row stride matching its generated two rows; no nonzero thresholded source pixels lie outside the crops.",
+  "manual_paint": false,
+  "aipaint_used": false
+}

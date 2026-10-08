@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: transparent 2-by-2 sprite sheet with exactly four sequential frames of ONE localized fire-attack battle effect for a retro pixel-art RPG.
+Primary request: a compact burst of orange-red magical flame, appearing, rising, flaring into split tongues, and leaving small sparks. Flame ONLY; absolutely no lamp, torch, brazier, fireplace, bowl, logs or ground.
+Composition: square canvas, four equal square cells in an invisible2x2 grid. Top-left f0, top-right f1, bottom-left f2, bottom-right f3. The SAME stationary origin is at (50% x,50% y) of every cell; ignition starts near that origin and flame rises above it. Do not center each phase separately by its outline. Keep at least14% empty transparent margin on every side of every cell; no shape touches cell edges.
+Frame0: small compact red-orange ignition curl just above the origin, tiny pale hot center.
+Frame1: taller rising flame plume rooted near the same origin, two angular tips and a pale yellow core.
+Frame2: peak flare, three separate curling flame tongues and a few detached embers, expanding upward and sideways around that fixed origin. No complete circular fireball.
+Frame3: much smaller residual orange embers and short flame scraps above that origin, visibly dwindling, sparse but nonempty. No smoke cloud.
+Style: hard chunky pixel-art clusters, simple bold shapes that survive reduction to64x64 and32x32 per cell; economical warm palette from dark brick red through burnt orange and amber to pale warm ivory. No soft glows, haze, gradients, antialiased thin curves or cinematic lighting.
+Backdrop: genuine alpha transparency, also inside gaps between tongues/embers. No painted checkerboard, matte, terrain, shadow, creature, character, weapon, text, numerals, guides, cell borders, labels, UI, logos or watermark. Exactly four complete uncropped frames, one coherent effect.

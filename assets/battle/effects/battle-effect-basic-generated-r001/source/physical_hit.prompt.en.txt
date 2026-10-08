@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: transparent 2-by-2 sprite sheet containing exactly four sequential frames of ONE localized physical-hit battle effect for a restrained retro pixel-art RPG.
+Primary request: draw a crisp golden impact spark that appears, bursts, breaks into short fragments, then dwindles. This is a contact hit, NOT a sword slash.
+Composition: a square canvas divided into four equal square cells in an invisible2x2 grid. Reading order top-left f0, top-right f1, bottom-left f2, bottom-right f3. Each cell has the SAME stationary effect origin exactly at its cell center (50% x,50% y). Do not shift the origin to recenter individual changing shapes. Broad transparent gaps separate cells. Every visible pixel stays inside the central75% of each cell.
+Frame0: compact four-point contact spark at the origin, a few tiny nearby flecks.
+Frame1: larger bright angular radial impact burst with a pale core and gold points, the brightest phase.
+Frame2: core breaks apart; several short angular gold shards moving radially away from the same center with clear central negative space.
+Frame3: a much smaller, sparse, nonempty set of fading ochre/gold fragments around that same center. Clearly less filled than frame1.
+Style: deliberately chunky hard-edged pixel clusters, readable after downsampling to64x64 and32x32 per cell. No fine linework, no soft blur, no painterly texture. Pale warm ivory, light yellow, amber, burnt orange only; a tiny dark amber edge may support contrast. No black cast shadow.
+Backdrop: genuine alpha transparency, including spaces between rays and detached shards. No painted checkerboard, colored matte, scenery, floor, weapon, creature, text, numerals, cell borders, guides, labels, UI, logos, watermark. No extra effects or extra frames. Keep all four full frames uncropped with generous transparent padding.

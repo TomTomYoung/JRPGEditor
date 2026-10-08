@@ -1,0 +1,402 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-basic-generated-r001-32",
+  "name": "戦闘effect 打撃・炎・回復 / 32px / candidate",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 96,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "physical_hit_f0",
+      "group": "physical_hit",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/physical_hit_f0.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/physical_hit.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "physical_hit_f1",
+      "group": "physical_hit",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/physical_hit_f1.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/physical_hit.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "physical_hit_f2",
+      "group": "physical_hit",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/physical_hit_f2.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/physical_hit.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "physical_hit_f3",
+      "group": "physical_hit",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/physical_hit_f3.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/physical_hit.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "fire_f0",
+      "group": "fire",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/fire_f0.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/fire.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "fire_f1",
+      "group": "fire",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/fire_f1.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/fire.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 6,
+      "name": "fire_f2",
+      "group": "fire",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/fire_f2.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/fire.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 7,
+      "name": "fire_f3",
+      "group": "fire",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/fire_f3.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/fire.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 8,
+      "name": "heal_f0",
+      "group": "heal",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/heal_f0.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/heal.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 9,
+      "name": "heal_f1",
+      "group": "heal",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/heal_f1.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/heal.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 10,
+      "name": "heal_f2",
+      "group": "heal",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/heal_f2.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/heal.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 11,
+      "name": "heal_f3",
+      "group": "heal",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/heal_f3.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/heal.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-basic-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "physical_hit",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        80,
+        80,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "fire",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations_ms": [
+        100,
+        120,
+        140,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "heal",
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "physical_hit",
+      "name": "physical_hit"
+    },
+    {
+      "id": "fire",
+      "name": "fire"
+    },
+    {
+      "id": "heal",
+      "name": "heal"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

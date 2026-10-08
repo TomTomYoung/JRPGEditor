@@ -1,0 +1,660 @@
+{
+  "format": "dq1editor-asset-catalog",
+  "version": 1,
+  "collections": [
+    {
+      "id": "overworld",
+      "name": "フィールド / Moss & Stone",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld/manifest.json",
+      "production": "assets/tilesets/overworld/production.json",
+      "sample": "assets/tilesets/overworld/sample-map.json"
+    },
+    {
+      "id": "monsters",
+      "name": "モンスター / 現行素材",
+      "kind": "monsters",
+      "manifest": "assets/monsters/manifest.json"
+    },
+    {
+      "id": "method-generated-32",
+      "name": "比較 / 生成→ドット化 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/generated-32/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "method-generated-16",
+      "name": "比較 / 生成→ドット化 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/generated-16/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "method-aipaint-32",
+      "name": "比較 / AIPaint直接作画 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-32/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/aipaint-32/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/aipaint-32/sample-map.json"
+    },
+    {
+      "id": "method-aipaint-16",
+      "name": "比較 / AIPaint直接作画 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/method-comparison-r001/aipaint-16/manifest.json",
+      "production": "assets/tilesets/method-comparison-r001/aipaint-16/production.json",
+      "sample": "assets/tilesets/method-comparison-r001/aipaint-16/sample-map.json"
+    },
+    {
+      "id": "overworld-generated-r001-32",
+      "name": "フィールド補完 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-generated-r001-16",
+      "name": "フィールド補完 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-32",
+      "name": "水際16形状 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-16",
+      "name": "水際16形状 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-32",
+      "name": "水際アニメーション / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-16",
+      "name": "水際アニメーション / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-road-generated-r001-32",
+      "name": "道路16形状 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-road-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-road-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-road-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-road-generated-r001-16",
+      "name": "道路16形状 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-road-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-road-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-bridge-generated-r001-32",
+      "name": "橋端部4方向 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-bridge-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-bridge-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-bridge-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-bridge-generated-r001-16",
+      "name": "橋端部4方向 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-bridge-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-bridge-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-bridge-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-32",
+      "name": "沼アニメーション / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-16",
+      "name": "沼アニメーション / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-32",
+      "name": "草／土境界14種 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-16",
+      "name": "草／土境界14種 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-32",
+      "name": "草／砂漠境界14種 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-16",
+      "name": "草／砂漠境界14種 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-32",
+      "name": "草／沼静止境界14種 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-16",
+      "name": "草／沼静止境界14種 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-32",
+      "name": "草／沼15ループ / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-16",
+      "name": "草／沼15ループ / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-entrance-generated-r001-32",
+      "name": "町・城・洞窟入口 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-entrance-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-entrance-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-entrance-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-entrance-generated-r001-16",
+      "name": "町・城・洞窟入口 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-entrance-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-entrance-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-entrance-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "overworld-integrated-generated-r001-32",
+      "name": "生成フィールド統合 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/overworld-integrated-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/overworld-integrated-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "overworld-integrated-generated-r001-16",
+      "name": "生成フィールド統合 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/overworld-integrated-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/overworld-integrated-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "town-generated-r001-32",
+      "name": "町の最低部材 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/town-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/town-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "town-generated-r001-16",
+      "name": "町の最低部材 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/town-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/town-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "interior-generated-r001-32",
+      "name": "室内の最低部材 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/interior-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/interior-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "interior-generated-r001-16",
+      "name": "室内の最低部材 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/interior-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/interior-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "castle-generated-r001-32",
+      "name": "城内の最低部材 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/castle-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/castle-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "castle-generated-r001-16",
+      "name": "城内の最低部材 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/castle-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/castle-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "dungeon-generated-r001-32",
+      "name": "ダンジョンの最低部材 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/dungeon-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/dungeon-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "dungeon-generated-r001-16",
+      "name": "ダンジョンの最低部材 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/dungeon-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/dungeon-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "hero-generated-r001-32",
+      "name": "主人公4方向歩行 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/characters/hero-generated-r001/generated-32/manifest.json",
+      "production": "assets/characters/hero-generated-r001/generated-32/production.json",
+      "sample": "assets/characters/hero-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "hero-generated-r001-16",
+      "name": "主人公4方向歩行 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/characters/hero-generated-r001/generated-16/manifest.json",
+      "production": "assets/characters/hero-generated-r001/generated-16/production.json",
+      "sample": "assets/characters/hero-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "villager-generated-r001-32",
+      "name": "村人男性4方向歩行 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/characters/villager-generated-r001/generated-32/manifest.json",
+      "production": "assets/characters/villager-generated-r001/generated-32/production.json",
+      "sample": "assets/characters/villager-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "villager-generated-r001-16",
+      "name": "村人男性4方向歩行 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/characters/villager-generated-r001/generated-16/manifest.json",
+      "production": "assets/characters/villager-generated-r001/generated-16/production.json",
+      "sample": "assets/characters/villager-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "soldier-generated-r001-32",
+      "name": "兵士4方向歩行 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/characters/soldier-generated-r001/generated-32/manifest.json",
+      "production": "assets/characters/soldier-generated-r001/generated-32/production.json",
+      "sample": "assets/characters/soldier-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "soldier-generated-r001-16",
+      "name": "兵士4方向歩行 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/characters/soldier-generated-r001/generated-16/manifest.json",
+      "production": "assets/characters/soldier-generated-r001/generated-16/production.json",
+      "sample": "assets/characters/soldier-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "merchant-generated-r001-32",
+      "name": "商人4方向歩行 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/characters/merchant-generated-r001/generated-32/manifest.json",
+      "production": "assets/characters/merchant-generated-r001/generated-32/production.json",
+      "sample": "assets/characters/merchant-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "merchant-generated-r001-16",
+      "name": "商人4方向歩行 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/characters/merchant-generated-r001/generated-16/manifest.json",
+      "production": "assets/characters/merchant-generated-r001/generated-16/production.json",
+      "sample": "assets/characters/merchant-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "priest-generated-r001-32",
+      "name": "僧侶・治療役4方向歩行 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/characters/priest-generated-r001/generated-32/manifest.json",
+      "production": "assets/characters/priest-generated-r001/generated-32/production.json",
+      "sample": "assets/characters/priest-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "priest-generated-r001-16",
+      "name": "僧侶・治療役4方向歩行 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/characters/priest-generated-r001/generated-16/manifest.json",
+      "production": "assets/characters/priest-generated-r001/generated-16/production.json",
+      "sample": "assets/characters/priest-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "objects-generated-r001-32",
+      "name": "マップ物体 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/objects/objects-generated-r001/generated-32/manifest.json",
+      "production": "assets/objects/objects-generated-r001/generated-32/production.json",
+      "sample": "assets/objects/objects-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "objects-generated-r001-16",
+      "name": "マップ物体 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/objects/objects-generated-r001/generated-16/manifest.json",
+      "production": "assets/objects/objects-generated-r001/generated-16/production.json",
+      "sample": "assets/objects/objects-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "torch-generated-r001-32",
+      "name": "松明4フレーム / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/objects/torch-generated-r001/generated-32/manifest.json",
+      "production": "assets/objects/torch-generated-r001/generated-32/production.json",
+      "sample": "assets/objects/torch-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "torch-generated-r001-16",
+      "name": "松明4フレーム / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/objects/torch-generated-r001/generated-16/manifest.json",
+      "production": "assets/objects/torch-generated-r001/generated-16/production.json",
+      "sample": "assets/objects/torch-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "fireplace-generated-r001-32",
+      "name": "床別暖炉4フレーム / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/objects/fireplace-generated-r001/generated-32/manifest.json",
+      "production": "assets/objects/fireplace-generated-r001/generated-32/production.json",
+      "sample": "assets/objects/fireplace-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "fireplace-generated-r001-16",
+      "name": "床別暖炉4フレーム / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/objects/fireplace-generated-r001/generated-16/manifest.json",
+      "production": "assets/objects/fireplace-generated-r001/generated-16/production.json",
+      "sample": "assets/objects/fireplace-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "brazier-generated-r001-32",
+      "name": "篝火4フレーム / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/objects/brazier-generated-r001/generated-32/manifest.json",
+      "production": "assets/objects/brazier-generated-r001/generated-32/production.json",
+      "sample": "assets/objects/brazier-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "brazier-generated-r001-16",
+      "name": "篝火4フレーム / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/objects/brazier-generated-r001/generated-16/manifest.json",
+      "production": "assets/objects/brazier-generated-r001/generated-16/production.json",
+      "sample": "assets/objects/brazier-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "warp-generated-r001-32",
+      "name": "ワープ光4フレーム / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/objects/warp-generated-r001/generated-32/manifest.json",
+      "production": "assets/objects/warp-generated-r001/generated-32/production.json",
+      "sample": "assets/objects/warp-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "warp-generated-r001-16",
+      "name": "ワープ光4フレーム / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/objects/warp-generated-r001/generated-16/manifest.json",
+      "production": "assets/objects/warp-generated-r001/generated-16/production.json",
+      "sample": "assets/objects/warp-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "grass-variation-generated-r001-32",
+      "name": "草原差分4ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/grass-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/grass-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/grass-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "grass-variation-generated-r001-16",
+      "name": "草原差分4ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/grass-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/grass-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/grass-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "forest-variation-generated-r001-32",
+      "name": "森林差分2ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/forest-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/forest-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/forest-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "forest-variation-generated-r001-16",
+      "name": "森林差分2ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/forest-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/forest-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/forest-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "desert-variation-generated-r001-32",
+      "name": "砂漠差分2ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/desert-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/desert-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/desert-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "desert-variation-generated-r001-16",
+      "name": "砂漠差分2ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/desert-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/desert-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/desert-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "mountain-variation-generated-r001-32",
+      "name": "山差分3ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/mountain-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/mountain-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/mountain-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "mountain-variation-generated-r001-16",
+      "name": "山差分3ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/mountain-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/mountain-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/mountain-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-32",
+      "name": "木床差分2ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-16",
+      "name": "木床差分2ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-32",
+      "name": "ダンジョン床差分3ID / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-16",
+      "name": "ダンジョン床差分3ID / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-32",
+      "name": "ダンジョン壁3系統 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-16",
+      "name": "ダンジョン壁3系統 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-32",
+      "name": "城内壁3系統 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-16",
+      "name": "城内壁3系統 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-32",
+      "name": "室内間仕切り16状態 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/manifest.json",
+      "production": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/production.json",
+      "sample": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-16",
+      "name": "室内間仕切り16状態 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/manifest.json",
+      "production": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/production.json",
+      "sample": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "ui-basic-generated-r001-32",
+      "name": "UI最低5用途 / 生成 / 32px原稿",
+      "kind": "tileset",
+      "manifest": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "production": "assets/ui/ui-basic-generated-r001/generated-32/production.json",
+      "sample": "assets/ui/ui-basic-generated-r001/generated-32/sample-map.json"
+    },
+    {
+      "id": "ui-basic-generated-r001-16",
+      "name": "UI最低5用途 / 生成 / 16px派生",
+      "kind": "tileset",
+      "manifest": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "production": "assets/ui/ui-basic-generated-r001/generated-16/production.json",
+      "sample": "assets/ui/ui-basic-generated-r001/generated-16/sample-map.json"
+    },
+    {
+      "id": "battle-background-basic-generated-r001-640",
+      "name": "戦闘背景 草原・森林・洞窟 640×480 candidate",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/manifest.json",
+      "production": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/production.json",
+      "sample": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/sample-map.json"
+    },
+    {
+      "id": "battle-background-basic-generated-r001-320",
+      "name": "戦闘背景 草原・森林・洞窟 320×240 candidate",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/manifest.json",
+      "production": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/production.json",
+      "sample": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/sample-map.json"
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-640",
+      "name": "戦闘背景 砂漠・山・沼・城内 640×480 candidate",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/manifest.json",
+      "production": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/production.json",
+      "sample": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/sample-map.json"
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-320",
+      "name": "戦闘背景 砂漠・山・沼・城内 320×240 candidate",
+      "kind": "tileset",
+      "manifest": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/manifest.json",
+      "production": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/production.json",
+      "sample": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/sample-map.json"
+    }
+  ]
+}

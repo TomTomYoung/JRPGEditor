@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "date": "2026-10-09 JST",
+  "base_commit": "207d9f600296be0889fa66315468871a43e91918",
+  "subjects": [
+    "physical_hit",
+    "fire",
+    "heal"
+  ],
+  "generation_calls": 4,
+  "preserved_raw_versions": 4,
+  "selected_raws": 3,
+  "source_pngs": 24,
+  "sizes": [
+    64,
+    32
+  ],
+  "palette_colors": 15,
+  "collections_added": 2,
+  "catalog_count": 84,
+  "dependencies": 754,
+  "reproduced_outputs": 149,
+  "correction_stages": 36,
+  "correction_pixels": 886147,
+  "geometry": {
+    "passed": true,
+    "unique_placements": 240,
+    "seven_theme_cases": 1680,
+    "all_frame_composites": 6720,
+    "monsters": 40,
+    "themes": 7,
+    "subjects": 3,
+    "sizes": [
+      64,
+      32
+    ],
+    "min_ui_gap_320": 8,
+    "examples": [
+      {
+        "width": 320,
+        "effect": "physical_hit",
+        "theme": "field",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      },
+      {
+        "width": 320,
+        "effect": "heal",
+        "theme": "forest",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      },
+      {
+        "width": 320,
+        "effect": "fire",
+        "theme": "cave_dungeon",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      },
+      {
+        "width": 640,
+        "effect": "physical_hit",
+        "theme": "field",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      },
+      {
+        "width": 640,
+        "effect": "heal",
+        "theme": "forest",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      },
+      {
+        "width": 640,
+        "effect": "fire",
+        "theme": "cave_dungeon",
+        "monster": "grave_hound",
+        "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+      }
+    ],
+    "dependency_count": 754,
+    "prior_scope_files": 78,
+    "prior_background_files": 415,
+    "prior_warp_files": 73
+  },
+  "raster": {
+    "cases": 6720,
+    "exact": 5784,
+    "semi_alpha_only_tolerance": 936,
+    "max_channel_delta": 1,
+    "changed_pixels": 243261,
+    "outside_original_semi_alpha": 0,
+    "whole_canvas_reference_hash_matches_after_patch": 6720
+  },
+  "node_timing_checks": 90,
+  "browser_timing_checks": 180,
+  "ui_controls": 84,
+  "frame_strips": 6,
+  "png_saves": 24,
+  "editor_exports": 24,
+  "editor_timed_frames": 24,
+  "native_nonloop_definitions": 6,
+  "node_regression": {
+    "tests": 73,
+    "pass": 73,
+    "fail": 0
+  },
+  "browser": "153.0.8010.0",
+  "page_errors": [],
+  "http_failures": [],
+  "gameplay_applied": false,
+  "user_approved": false,
+  "ci": "Exact head/workflow run/results are recorded in PR body."
+}

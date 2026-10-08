@@ -1,0 +1,91 @@
+{
+  "visible_rgb": [
+    [
+      252,
+      248,
+      211
+    ],
+    [
+      252,
+      239,
+      136
+    ],
+    [
+      251,
+      217,
+      72
+    ],
+    [
+      251,
+      185,
+      43
+    ],
+    [
+      215,
+      227,
+      183
+    ],
+    [
+      241,
+      172,
+      18
+    ],
+    [
+      137,
+      204,
+      173
+    ],
+    [
+      67,
+      167,
+      143
+    ],
+    [
+      239,
+      132,
+      11
+    ],
+    [
+      6,
+      132,
+      120
+    ],
+    [
+      3,
+      121,
+      112
+    ],
+    [
+      220,
+      95,
+      4
+    ],
+    [
+      217,
+      55,
+      3
+    ],
+    [
+      59,
+      82,
+      63
+    ],
+    [
+      169,
+      28,
+      0
+    ]
+  ],
+  "method": "MEDIANCUT16 over opaque(alpha>=128) pixels of all twelve prepared64 frames, unweighted per pixel, order hit/fire/heal andf0..3. Fixed nearest-RGB mapping thereafter.",
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "scope": "Only this3-effect batch, not backgrounds/monsters/UI/warp."
+}

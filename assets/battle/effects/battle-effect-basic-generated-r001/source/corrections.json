@@ -1,0 +1,403 @@
+{
+  "stages": [
+    {
+      "stage": "physical_hit-f0-crop-alpha",
+      "path": "source/corrections/physical_hit-f0-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 49792,
+      "sha256": "916f5a469796a20cdfb42b5a7ad812882d4c417cbf03175bd9dae2efaafb481e",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f0-64",
+      "path": "source/corrections/physical_hit-f0-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 240,
+      "sha256": "d7e194d54b3713967b5a03673eff524b3c0d735e7ba9fb6169b9aaaa626075f9",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f0-32",
+      "path": "source/corrections/physical_hit-f0-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 59,
+      "sha256": "1b97a2b1854fdd25508f62911bfdaa6d59a316e165e11e715a6dc11629b97d87",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f1-crop-alpha",
+      "path": "source/corrections/physical_hit-f1-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 141543,
+      "sha256": "4400437f5f27c683f2de2dc4d3e54429e7509c36c18f68ee565349e1af7ae802",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f1-64",
+      "path": "source/corrections/physical_hit-f1-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 861,
+      "sha256": "705fe7fe7042ec69f116bbc47bf0df9398973f09cc242f9ebe5f5a20ef305877",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f1-32",
+      "path": "source/corrections/physical_hit-f1-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 214,
+      "sha256": "854c0021b51eb47b65b0ea87721895ee8e2ca65e44f9bde0058752508c6526a8",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f2-crop-alpha",
+      "path": "source/corrections/physical_hit-f2-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 122738,
+      "sha256": "29becf6d85d818153189cb97b31a5f4472871375797dcec94643d2b4fb9928f9",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f2-64",
+      "path": "source/corrections/physical_hit-f2-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 531,
+      "sha256": "4b45116a98fb89d63e76057d8583477a8ccb3a3fe6d4d7d4975a8cc8d2c4e621",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f2-32",
+      "path": "source/corrections/physical_hit-f2-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 145,
+      "sha256": "078fef27ba8ab54fb5288b70de6bed28ced39036a79b4fe9589067178b4dfede",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f3-crop-alpha",
+      "path": "source/corrections/physical_hit-f3-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 45089,
+      "sha256": "ee20708b3a4ac8cb3c808691f433517a8dee29e75bb152d47362c5b8f6e03956",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f3-64",
+      "path": "source/corrections/physical_hit-f3-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 153,
+      "sha256": "750b1dc0b170fadb58fce71e5321922dbd5a3743e1b0dd5d93f92bb0a097cf56",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "physical_hit-f3-32",
+      "path": "source/corrections/physical_hit-f3-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 36,
+      "sha256": "9cb313503bdd2ddc85dd200deca727b5f9e1112fbc0022a9c6c48ff5c96dd8bf",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f0-crop-alpha",
+      "path": "source/corrections/fire-f0-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 35998,
+      "sha256": "67b40c93f6cbf0fa8120ea50e900471b01ee16fb4f8dda3a4b1c63871ab400ce",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f0-64",
+      "path": "source/corrections/fire-f0-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 98,
+      "sha256": "4ecfe378371ac25ff9aa7186254e5d339eae7396813c07b661718a87e4a540a9",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f0-32",
+      "path": "source/corrections/fire-f0-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 23,
+      "sha256": "ba5670fcafdd2f3b38e1f1ef38a131eab8238fbb0a81697f81106e5fa10c0944",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f1-crop-alpha",
+      "path": "source/corrections/fire-f1-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 74316,
+      "sha256": "35ba3ff31b10c4ccef8cc3bedf0932e3e512434aaa286941d6a180398d372fea",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f1-64",
+      "path": "source/corrections/fire-f1-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 225,
+      "sha256": "55842e41496f30159367fccc43e963de204f2c975fc8d2536d56e1fc3e46b153",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f1-32",
+      "path": "source/corrections/fire-f1-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 52,
+      "sha256": "dbcb5a1ddf3391fdac7a7133ced91a64adc510dac6c891a345abaf8b7da42fec",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f2-crop-alpha",
+      "path": "source/corrections/fire-f2-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 155480,
+      "sha256": "4e8604ba08ed1539c62d04c064035150ebdcc1c9822134b9406704a509b148b4",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f2-64",
+      "path": "source/corrections/fire-f2-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 486,
+      "sha256": "072c4d758de2e41100686626af59cd86e448b346c2cf18d231126a6fc54ee3dd",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f2-32",
+      "path": "source/corrections/fire-f2-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 117,
+      "sha256": "5883e04916f48cdbb13dd2d32541188cca8fd25f69bd9034c72351c159f6f65e",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f3-crop-alpha",
+      "path": "source/corrections/fire-f3-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 53357,
+      "sha256": "ad75b148baa38141fa66387ba66a4f8b5611649aa5438e668a2c48ea11b7bca7",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f3-64",
+      "path": "source/corrections/fire-f3-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 121,
+      "sha256": "4427131c3227456cf0233a901e70418d4ee0a18562343bc6a9dbf77e9ed74628",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "fire-f3-32",
+      "path": "source/corrections/fire-f3-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 26,
+      "sha256": "a0c2526cf59249ced0e20c13f13f40ff15476e9633b52bbe941c18007646f0f7",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f0-crop-alpha",
+      "path": "source/corrections/heal-f0-crop-alpha.jsonl.gz",
+      "dimensions": [
+        560,
+        560
+      ],
+      "changed_pixels": 32882,
+      "sha256": "b53ea660902c968bb58cd99f040ee6d3bbe76059263a26c2825d00f88e43e06e",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f0-64",
+      "path": "source/corrections/heal-f0-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 271,
+      "sha256": "c502b5a6db256ce3ce30f7c18427f7910976f66c7b5912af1d52828a2ccb0b8f",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f0-32",
+      "path": "source/corrections/heal-f0-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 71,
+      "sha256": "90c311f6e830833cdc8d215613c73ef8bf416ec8f4e28077db671b93e968d832",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f1-crop-alpha",
+      "path": "source/corrections/heal-f1-crop-alpha.jsonl.gz",
+      "dimensions": [
+        560,
+        560
+      ],
+      "changed_pixels": 59593,
+      "sha256": "827f8b30b40c066cbc47e82652fd490cedeb152a58572a6a07722d37be046a38",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f1-64",
+      "path": "source/corrections/heal-f1-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 512,
+      "sha256": "aa4e05cb884ea4fd58ec9e1f636929ea13e9b3516e6c3f4947c16c97f8b151f6",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f1-32",
+      "path": "source/corrections/heal-f1-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 129,
+      "sha256": "981620b31332116736980f9261526727032ce8ce1af32715e14f3173ea78cf84",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f2-crop-alpha",
+      "path": "source/corrections/heal-f2-crop-alpha.jsonl.gz",
+      "dimensions": [
+        560,
+        560
+      ],
+      "changed_pixels": 80884,
+      "sha256": "cdf7e008c6b29994e09244b2b313f1dd0dd36a8b0e3c2d466f5c61fff56041bf",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f2-64",
+      "path": "source/corrections/heal-f2-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 674,
+      "sha256": "7a985a23020c5a8db5cd86b1995b784ea299a69ae1f7cf9d3e5a5438fc5f7bd8",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f2-32",
+      "path": "source/corrections/heal-f2-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 175,
+      "sha256": "ef39f4b58ecd17f1be61f9d8397298e044729c2d32f8612f63a2dd8d6f105e55",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f3-crop-alpha",
+      "path": "source/corrections/heal-f3-crop-alpha.jsonl.gz",
+      "dimensions": [
+        560,
+        560
+      ],
+      "changed_pixels": 28950,
+      "sha256": "220ffbc20b56fbeb8fa6e092f316e59343b064386ebee060b51a2883fe10f64f",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f3-64",
+      "path": "source/corrections/heal-f3-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 243,
+      "sha256": "c63eb5faa2720e9912d6a1972ae255eca456fcf1c847edefdc6041a9de02811c",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "heal-f3-32",
+      "path": "source/corrections/heal-f3-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 63,
+      "sha256": "f9f665cd8c3e6cf660cf3cf9713a7f2483a8b7528433527a88e9ad03b9dc78f6",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    }
+  ],
+  "total_changed_pixels": 886147,
+  "manual_paint": false,
+  "no_per_frame_recenter": true
+}
