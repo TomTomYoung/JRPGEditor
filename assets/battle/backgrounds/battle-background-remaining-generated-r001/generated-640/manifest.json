@@ -1,0 +1,103 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-background-remaining-generated-r001-640",
+  "name": "戦闘背景 残り4題材 candidate 640×480",
+  "tile_size": {
+    "width": 640,
+    "height": 480
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 640,
+    "height": 1920,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "desert",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "desert",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/desert.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "mountain",
+      "rect": {
+        "x": 0,
+        "y": 480,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "mountain",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/mountain.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "swamp",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "swamp",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/swamp.png"
+      }
+    },
+    {
+      "id": 3,
+      "name": "castle_interior",
+      "rect": {
+        "x": 0,
+        "y": 1440,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "battle-background",
+        "candidate",
+        "castle_interior",
+        "opaque",
+        "not-repeatable"
+      ],
+      "source": {
+        "path": "source/castle_interior.png"
+      }
+    }
+  ],
+  "groups": [],
+  "animations": [],
+  "autotiles": []
+}

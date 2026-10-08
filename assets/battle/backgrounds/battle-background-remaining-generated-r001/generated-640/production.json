@@ -1,0 +1,28 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "battle-background-remaining-generated-r001",
+  "collection_id": "battle-background-remaining-generated-r001-640",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": {
+    "width": 640,
+    "height": 480
+  },
+  "derived": false,
+  "tiles": 4,
+  "new_tiles": 4,
+  "reused_tiles": 0,
+  "animations": 0,
+  "autotiles": 0,
+  "generation_calls_completed": 4,
+  "layout": "../battle-layout.json",
+  "runtime_support": false,
+  "limitations": [
+    "tileset kind is storage compatibility, not terrain/repeatability or gameplay support",
+    "tileset-editor library thumbnails/repeat are square and distort4:3; asset-library gallery uses object-fit:contain, detail/sample/atlas/chip canvas/batch preview/PNG preserve canonical aspect",
+    "tileset editor CW rotation rejects non-square tiles; preserve shape",
+    "generic image editor conversion width/height max512 is not the640 production path; use tileset editor/export or batch conversion",
+    "battle effects/status icons and game adoption are separate work"
+  ]
+}

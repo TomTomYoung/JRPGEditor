@@ -1,0 +1,746 @@
+{
+  "passed": true,
+  "outputs": 185,
+  "files": [
+    {
+      "path": "collections.json",
+      "sha256": "0b73835ed122fd555d11b2e9dde16d597235f347a52bc2ca680d046f4837e585"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-bone_crow.png",
+      "sha256": "1371458fd409dc201fcd926fe62de2aa63e12ee369dfe6d991f494ae0db4d5b0"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-brass_wisp.png",
+      "sha256": "492950507c31642fc80d26784913985d9234f727f83da848b1ac981eee09663c"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-eclipse_titan.png",
+      "sha256": "50c07a7895e80170e0826669ac15057ab6bac6a9bdc775f9a4e12a0aba820906"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-ember_knight.png",
+      "sha256": "fd0cc4d471713fb13b2404cf49c2a9eaccec2b58a319f8f56075442b77a458a9"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-gale_harpy.png",
+      "sha256": "5fd0d64902697e601b8ca3e6a3987881d746435302d2fd6a48d2e2d93a9d2d49"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-glass_bat.png",
+      "sha256": "bcf6635aa12f6708d33229c683ffa3d4c4e8caab38fe00aee30d82d8b38a6728"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-grave_hound.png",
+      "sha256": "10c6804624f3944b7552220822fac7679fed25b1f230a3f1aff6588a23f64125"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-iron_toad.png",
+      "sha256": "075feb21ef3864c3aaad220aa55a6b5181e870be59cefec1a70c8fc5f8dbbe68"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-marsh_colossus.png",
+      "sha256": "0448a82790fac06587c133037d1fef9de42e0dd96b8b1c8112ab6f3bdf7ff4e4"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-mirror_ooze.png",
+      "sha256": "78b6a68b8c2306024964150fdd2656e1ef0771eec0a0d393e5d8751b4512caba"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-moss_blob.png",
+      "sha256": "105e374ffe51e4203dd17122fe349a529b03698f15de30dd80027366e3538129"
+    },
+    {
+      "path": "evidence/composite-320-castle_interior-salt_drake.png",
+      "sha256": "01119b17aa5394a5e21a5436a081fb08e6097833c121d26922154787d8513296"
+    },
+    {
+      "path": "evidence/composite-320-desert-bone_crow.png",
+      "sha256": "a3e2edd3a170c686b2997a00a0b8b1b048cb3741c0417cdb27f633583239bb41"
+    },
+    {
+      "path": "evidence/composite-320-desert-brass_wisp.png",
+      "sha256": "088291644ac37fa0c703553d169b7a4a44cd38fdf997e84d13c0bd120ead5058"
+    },
+    {
+      "path": "evidence/composite-320-desert-eclipse_titan.png",
+      "sha256": "5a5fd6a8b67f8f80f912bb0503607124bea501a668975b8e30b1e9758a16112a"
+    },
+    {
+      "path": "evidence/composite-320-desert-ember_knight.png",
+      "sha256": "d19ee1dcee07bee126152ab3a83b1f3d6677d1967db7f571a2fdd12b79bd6af2"
+    },
+    {
+      "path": "evidence/composite-320-desert-gale_harpy.png",
+      "sha256": "15482e1a24579be4f5a3d9165b5093d930fa99df00e74a51c01449a6d62c8af5"
+    },
+    {
+      "path": "evidence/composite-320-desert-glass_bat.png",
+      "sha256": "d3ee33f3410329f26686b1748fba7cf7100d7788f84c9718bc3d573bb789ec36"
+    },
+    {
+      "path": "evidence/composite-320-desert-grave_hound.png",
+      "sha256": "5870506fa65e1a3534e4a1956aa59549b30ac195b8e550e0036551108809172c"
+    },
+    {
+      "path": "evidence/composite-320-desert-iron_toad.png",
+      "sha256": "e038cce72d29cb7d58f34474b108b35435dff6940236283bd19b33198dcfaaa4"
+    },
+    {
+      "path": "evidence/composite-320-desert-marsh_colossus.png",
+      "sha256": "75e416d2a02e3134d8b3a7106e365de025b906af4d6993fcb5ac90fbb2815517"
+    },
+    {
+      "path": "evidence/composite-320-desert-mirror_ooze.png",
+      "sha256": "799eb1b6f9943b2cc6e325122fa4c2fde4de4bd2bdf3a0c31d2a2bbd1d25583a"
+    },
+    {
+      "path": "evidence/composite-320-desert-moss_blob.png",
+      "sha256": "5f72425813d0dd317c7f7105b7d4293b83d30699c807560f3601e83cdbe3b5ab"
+    },
+    {
+      "path": "evidence/composite-320-desert-salt_drake.png",
+      "sha256": "7235cd46b907de7fcf4c4a80fc098be27d4fbfcc6039922abf53875985f6c7a2"
+    },
+    {
+      "path": "evidence/composite-320-mountain-bone_crow.png",
+      "sha256": "6508baf7fd4b2d40dd95980623355746abbb945563d70e3f2523fc86c7555de2"
+    },
+    {
+      "path": "evidence/composite-320-mountain-brass_wisp.png",
+      "sha256": "3f4afa7ff427b846fadf0272a1757bb196ba5ce072756462eb6c86446b6b41f3"
+    },
+    {
+      "path": "evidence/composite-320-mountain-eclipse_titan.png",
+      "sha256": "bdc8fd2634299a6e4681141c08efecd62c164f2edbad730afbd561a959b79b5e"
+    },
+    {
+      "path": "evidence/composite-320-mountain-ember_knight.png",
+      "sha256": "a79db1c0a157571f9b5ccf52664f4d7fd546704b6c25f8474daee24af82f376e"
+    },
+    {
+      "path": "evidence/composite-320-mountain-gale_harpy.png",
+      "sha256": "c3432c7f5b2846b63f52d82ffac6586503d779e4478fc73e369c760536c5dc2d"
+    },
+    {
+      "path": "evidence/composite-320-mountain-glass_bat.png",
+      "sha256": "8aea623c8dba38f76ae517c3063cefcb133350afc376ccd2bb40189469509ab8"
+    },
+    {
+      "path": "evidence/composite-320-mountain-grave_hound.png",
+      "sha256": "41b6b88461ad680eb632f10d1a4f147817dc35e5a102b1fc84c5b39d34cb03c6"
+    },
+    {
+      "path": "evidence/composite-320-mountain-iron_toad.png",
+      "sha256": "98830f9eaec74f1f3ed7d528fab366f1001cfec13e1d3c47e9eff559f507e903"
+    },
+    {
+      "path": "evidence/composite-320-mountain-marsh_colossus.png",
+      "sha256": "fd2a32a381b293351c972c6cfa070eab6afb05d9af565260e84789a654d32ce4"
+    },
+    {
+      "path": "evidence/composite-320-mountain-mirror_ooze.png",
+      "sha256": "a2ffede2d1290c3004cded63aaa719f4fa259639e06532f5ea2e1e23fd6987bb"
+    },
+    {
+      "path": "evidence/composite-320-mountain-moss_blob.png",
+      "sha256": "81ec361634db19efd275659e5b998e8949c0f6f4736f459574974712e1d66877"
+    },
+    {
+      "path": "evidence/composite-320-mountain-salt_drake.png",
+      "sha256": "3c3f30fc9a26b1ad945daeb390b1351f1273f9c82c29df5fb14bdcb4e8169419"
+    },
+    {
+      "path": "evidence/composite-320-swamp-bone_crow.png",
+      "sha256": "50ecdcead05a7e8b68bf95c500dd039f9b049d8da80ed5c0bfb22bb3e52b5a30"
+    },
+    {
+      "path": "evidence/composite-320-swamp-brass_wisp.png",
+      "sha256": "7f0e34d78e4561ab7baa8b8190d43edec8585355a8c379386b8976ca8f21ad06"
+    },
+    {
+      "path": "evidence/composite-320-swamp-eclipse_titan.png",
+      "sha256": "02c4ede661c4afbebac82ae12618ed5214c5581f49831840d61095d4ec57ea3b"
+    },
+    {
+      "path": "evidence/composite-320-swamp-ember_knight.png",
+      "sha256": "7816cb24d59f118d21bf4167cce39dd39bfc87a572112ae202323abd44720f17"
+    },
+    {
+      "path": "evidence/composite-320-swamp-gale_harpy.png",
+      "sha256": "641ab53cc9c6361c98fa2bc5160a65a438a7bc632321d0eecf74a869b586f6ab"
+    },
+    {
+      "path": "evidence/composite-320-swamp-glass_bat.png",
+      "sha256": "39573c3f14f586df6497c6b18fcd23e0f33c2760a5eb97d068129dffa8259e87"
+    },
+    {
+      "path": "evidence/composite-320-swamp-grave_hound.png",
+      "sha256": "ce84e20b40572c99aecd756d6944a63c865c280334591d2237c5cb82923ce3f8"
+    },
+    {
+      "path": "evidence/composite-320-swamp-iron_toad.png",
+      "sha256": "fadbfc223385117548a51479efba75781477d2130cf8b83505a413f8d3e20b02"
+    },
+    {
+      "path": "evidence/composite-320-swamp-marsh_colossus.png",
+      "sha256": "d23349210cfca07638cb781061f4a9b2821abb60eabe88467aa31e87687c8e97"
+    },
+    {
+      "path": "evidence/composite-320-swamp-mirror_ooze.png",
+      "sha256": "cceef40f5822b97a5d7427c67c233c6558e6523ccdea250b4f775d4fb4e5fb06"
+    },
+    {
+      "path": "evidence/composite-320-swamp-moss_blob.png",
+      "sha256": "594ede3b5e51f805100ba8eb92ed492dce846863e97082e559cb813829df4a0e"
+    },
+    {
+      "path": "evidence/composite-320-swamp-salt_drake.png",
+      "sha256": "4509f4950fc0bf15f3d0193d4ef37e9aa47dbbc51b642f984c4a4992c71c102d"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-bone_crow.png",
+      "sha256": "7c3f3f54565d878d5205d7dbeb63b0ce476aa6b25640d2a4ac59df3e2305d031"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-brass_wisp.png",
+      "sha256": "5894ba46d03770f19aaf282cb3b1a05fedb15e11386d1055f6684ff6590613b1"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-eclipse_titan.png",
+      "sha256": "fb893ca532498abb1530ae72bbb09e3a6a47ebc6a2592790cb20c7f3e89dc28b"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-ember_knight.png",
+      "sha256": "6b7f7b0547707800b7eebbcff3f9399ab9c0c9715659ecb07813f25f8867748f"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-gale_harpy.png",
+      "sha256": "7bdba78e4b2d3622400a102032858e191f103ab14ffcba38aa134584c8cec831"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-glass_bat.png",
+      "sha256": "8d669c480f0fb5e791978ed0c07c1a42724fc272b4afbc7dd1fb307829c44be7"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-grave_hound.png",
+      "sha256": "49a3beba9746f25e228bc04bc4f3d42f42609024930b2b0adc112e88d809063b"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-iron_toad.png",
+      "sha256": "3070f45a58558895d2476786101b070fc322ba6905cfcc0979cb2b8cd6d37dda"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-marsh_colossus.png",
+      "sha256": "04164f165d09c714987f40585da485305c7211716298ac784e0d8782b353a736"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-mirror_ooze.png",
+      "sha256": "17b5c3bfbf3eef661e53d25b88ae2819b1d2badfd8e82c03daf101759773cb49"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-moss_blob.png",
+      "sha256": "7a9e253df3692aa1f325a36c8dda9691ecaf53fc5f1f480ca2e4bd03380127d9"
+    },
+    {
+      "path": "evidence/composite-640-castle_interior-salt_drake.png",
+      "sha256": "68a56df015968bbc9a60c9865453b86e1702f13c8a0ba4b2a65095e11d4df0be"
+    },
+    {
+      "path": "evidence/composite-640-desert-bone_crow.png",
+      "sha256": "73586263e267dd28d62809cbc94e1f37072619ffa8650945160926a83cc033e9"
+    },
+    {
+      "path": "evidence/composite-640-desert-brass_wisp.png",
+      "sha256": "0793c3de3712316e0923e1580c9702f50f8a1f892bffa6558adf1d45210cdd6a"
+    },
+    {
+      "path": "evidence/composite-640-desert-eclipse_titan.png",
+      "sha256": "e8b9641935b963059470a812c856cd3d38dd2d43258800c4fac0e0f94c9df8c4"
+    },
+    {
+      "path": "evidence/composite-640-desert-ember_knight.png",
+      "sha256": "8ef18a86733c4428a554964efd320dfd6e72362705daefe323fa082f10652708"
+    },
+    {
+      "path": "evidence/composite-640-desert-gale_harpy.png",
+      "sha256": "56b1df9fb8153fee894be3c4f7182a829b953f39b88ebe9f21a729f0bbca5260"
+    },
+    {
+      "path": "evidence/composite-640-desert-glass_bat.png",
+      "sha256": "f9596331bbf39ce0b54686b2f3e977265de8f64cf939a098b95466eaa5e19adb"
+    },
+    {
+      "path": "evidence/composite-640-desert-grave_hound.png",
+      "sha256": "eeeaf597f73d962d878e6ed4e047976ce714cb5000d6c1fbf02fb78f4428102c"
+    },
+    {
+      "path": "evidence/composite-640-desert-iron_toad.png",
+      "sha256": "1db3c66942210cfad3d67b6e96162e38a18ea19429122e0ca32df7029e7db282"
+    },
+    {
+      "path": "evidence/composite-640-desert-marsh_colossus.png",
+      "sha256": "7152ec48ff3ab7d9db1ce38b817c9132d7082ec67d8adb5f288a98ff1a41593e"
+    },
+    {
+      "path": "evidence/composite-640-desert-mirror_ooze.png",
+      "sha256": "87a473139f702a09154ae85bac9ed3115d4fdfa76c31b722d2964bce0400f5b2"
+    },
+    {
+      "path": "evidence/composite-640-desert-moss_blob.png",
+      "sha256": "6a2fdfaf4b04342f36f32309cfc10053fccf838086ac03343ff1afbbb3c60b45"
+    },
+    {
+      "path": "evidence/composite-640-desert-salt_drake.png",
+      "sha256": "b09b6db29a41de95663f67cbd96819edf2612964acf3c4c01a0b0937e465219e"
+    },
+    {
+      "path": "evidence/composite-640-mountain-bone_crow.png",
+      "sha256": "06b6acd17eb70d0cd5a77f5cb9d8cde600775e25900a02ec2e3fb7b8c8072aee"
+    },
+    {
+      "path": "evidence/composite-640-mountain-brass_wisp.png",
+      "sha256": "1d299e29b15cee8ee79781da111ae94a52f8943b17043b3ab472d7f692cc25ee"
+    },
+    {
+      "path": "evidence/composite-640-mountain-eclipse_titan.png",
+      "sha256": "aa246a65f8f89919ac7ff3383c5ff05a0a4d58fe5f0666e26cc0d32f5539f8fe"
+    },
+    {
+      "path": "evidence/composite-640-mountain-ember_knight.png",
+      "sha256": "5748271a282eec35ac474586786b91247945abf9c57d939fed9dbc9d74fe31c6"
+    },
+    {
+      "path": "evidence/composite-640-mountain-gale_harpy.png",
+      "sha256": "3096f7099d3d4c23fc20059810fbc2d10290a67891b922de598486f8a8570736"
+    },
+    {
+      "path": "evidence/composite-640-mountain-glass_bat.png",
+      "sha256": "08e3b9eb7363751f3c5d73d10e00758813b61af102ae75f4fb8613886e843247"
+    },
+    {
+      "path": "evidence/composite-640-mountain-grave_hound.png",
+      "sha256": "853ca5ca3a1fa58d6217425ddf0cb235e62d11134933a31099bef498ff8f5f77"
+    },
+    {
+      "path": "evidence/composite-640-mountain-iron_toad.png",
+      "sha256": "e9300de942bd03cbd8eb2d7344a62a6f364292e6527d9c3b213ac5ad101f23f3"
+    },
+    {
+      "path": "evidence/composite-640-mountain-marsh_colossus.png",
+      "sha256": "b6fad9a93073d2b4196f2fb0ad7558246ab27069c1621b54b39bfbb49cbc7e1b"
+    },
+    {
+      "path": "evidence/composite-640-mountain-mirror_ooze.png",
+      "sha256": "fadcfbb6fd997941e8352329b087a1d1bc433ef3ec68bee2f366c4b03a97c9d6"
+    },
+    {
+      "path": "evidence/composite-640-mountain-moss_blob.png",
+      "sha256": "4c28b9262964f1d59202add4063cc8b6cb7c96e76493b2f105d5695ae3d6067f"
+    },
+    {
+      "path": "evidence/composite-640-mountain-salt_drake.png",
+      "sha256": "d310b50bd89df0eb1f030b9d7f4d5fb5464e55a9f44b27acc365db9b53be1746"
+    },
+    {
+      "path": "evidence/composite-640-swamp-bone_crow.png",
+      "sha256": "08e53e4e60bd805ed34a3071f07547d6d688174c7eebaa6c41d82878d7d9653a"
+    },
+    {
+      "path": "evidence/composite-640-swamp-brass_wisp.png",
+      "sha256": "078082f60fddb6220a102e856895b54c160b20068aff275ac40737b6dcb5b4d9"
+    },
+    {
+      "path": "evidence/composite-640-swamp-eclipse_titan.png",
+      "sha256": "0c5eee0dacaf1dd6b334c1e6e8054cd8107f36d2f0330fbfc9ff3118f35f43e6"
+    },
+    {
+      "path": "evidence/composite-640-swamp-ember_knight.png",
+      "sha256": "c517d007df076547ff31cb641c9212beff1fdfca74d7ebf57e396f314680a3d8"
+    },
+    {
+      "path": "evidence/composite-640-swamp-gale_harpy.png",
+      "sha256": "26aa7dca08b4d08ce9c39d6608621a8e971e23d32d3fd522b3eaddcf77b056d1"
+    },
+    {
+      "path": "evidence/composite-640-swamp-glass_bat.png",
+      "sha256": "2ad7a695c88fcbfbae829e09ada623e15974a10e1c416e849db88dfecbdb54d3"
+    },
+    {
+      "path": "evidence/composite-640-swamp-grave_hound.png",
+      "sha256": "9ea527066896d64f203b62dbf52b19ac2c7e57fc3bd823c7a73e49398b4161aa"
+    },
+    {
+      "path": "evidence/composite-640-swamp-iron_toad.png",
+      "sha256": "a460052040f7b3138c31125f9dabe6402dd7fd1b9240348a3915537d7d85641d"
+    },
+    {
+      "path": "evidence/composite-640-swamp-marsh_colossus.png",
+      "sha256": "5335463e3e7c6eaff3d002ae124e9ec2cdf45a395c89bc9d3abf133cf3a88ec6"
+    },
+    {
+      "path": "evidence/composite-640-swamp-mirror_ooze.png",
+      "sha256": "33de243228169c132e80ab9cb33c6c8406d0d1413097e08ad80fe49715a71682"
+    },
+    {
+      "path": "evidence/composite-640-swamp-moss_blob.png",
+      "sha256": "a22a2c5d9a338e6c846ae5227764580a78b11669901ce845414ab308e44525ae"
+    },
+    {
+      "path": "evidence/composite-640-swamp-salt_drake.png",
+      "sha256": "7a4bbf345adfc1ba90c207986be53dfa3408f2cd51e216c6177d9f9c9119c321"
+    },
+    {
+      "path": "evidence/composite-hashes.json",
+      "sha256": "e73e34bc56f21b1f39a528157d6ecf2d178454cd3a1bae5e767f08a01105f029"
+    },
+    {
+      "path": "evidence/contact-320-castle_interior.png",
+      "sha256": "a104a36cc97ffaca9a9e4e8ebc1eeb7a508cc29654445a49b39828eb452c367e"
+    },
+    {
+      "path": "evidence/contact-320-desert.png",
+      "sha256": "98bb23badbc4abdb87a1d3661882734c86a927f265f9168d56efd38acbeb36f7"
+    },
+    {
+      "path": "evidence/contact-320-mountain.png",
+      "sha256": "94133633df6c1c08377580d81898e227be10ff9c79440d5318b8973e7e0797cc"
+    },
+    {
+      "path": "evidence/contact-320-swamp.png",
+      "sha256": "2a320dd25763e651b3af94bff5a6d6ca7e26c1892de2616a3473c96fcd2bde66"
+    },
+    {
+      "path": "evidence/contact-640-castle_interior.png",
+      "sha256": "4623263a13723702abcbc332f9f46f1d01113600fb4c087a4afb4b608e7f734e"
+    },
+    {
+      "path": "evidence/contact-640-desert.png",
+      "sha256": "0a70bc10ab8b55fd34a5ba6317ae0a07bdad3732b886ce20022b209092ce1eb6"
+    },
+    {
+      "path": "evidence/contact-640-mountain.png",
+      "sha256": "32323b9334c0c698dc913946ad6dd9dbef6a9f2ffde155fdcab99c4f8a0a66a5"
+    },
+    {
+      "path": "evidence/contact-640-swamp.png",
+      "sha256": "fb9d2d49762bd0cf4ef438ed449298a15233dcad693e1b1d84458fcd8b5a2c38"
+    },
+    {
+      "path": "evidence/geometry-validation.json",
+      "sha256": "6aff53bd4faaed02aa703da10a2709d05c1b8d23918f495926763b740a43ff2c"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-ember_knight.png",
+      "sha256": "edb4cb88984436be036eb17e62e4049c9f985398c0826143b256ca1befd5e41b"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-gale_harpy.png",
+      "sha256": "ee82aaa8580a4bf5f8c7c435d41490d2684b1aa03459e892a43042e23c6d7de1"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-glass_bat.png",
+      "sha256": "83f41a05a44baafd9f41ec02793e7f98c3e48597258bacf42ced17ba99862ee0"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-iron_toad.png",
+      "sha256": "126d2f9d2d036d9959a925af14e207f9528e3e63f3c156c6d347d51703f1ed27"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-mirror_ooze.png",
+      "sha256": "2902bfd88435eb49e16f90aebad04074b4fecd26592a9808a8360d6201fb9dc0"
+    },
+    {
+      "path": "evidence/no-ui-320-castle_interior-salt_drake.png",
+      "sha256": "3f3706e2a21acb3927d73dbd1d36024688c9b98c671e73913267c0cb4a58bbcd"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-ember_knight.png",
+      "sha256": "cf2d0c44067c01ba48d954a3863ca4c326e369ec681c3539b65277b9753984c3"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-gale_harpy.png",
+      "sha256": "e072b679c4faee89fe7ae554262633581b13b3c9a97a8bfa591677da8bb2dff2"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-glass_bat.png",
+      "sha256": "8fe25aefc9b64ff9f1dcc70b5f486dca2fd255b22f5a515e7fcb4e2c9837f223"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-iron_toad.png",
+      "sha256": "d4f7cca5d6fa06371261894ea98ff7cd2f4e902a6618ae8564ef0e8de581b4c5"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-mirror_ooze.png",
+      "sha256": "0e75969df8e057d176c2770cd0e63bd1501d0e79e1bd4ddaf5917e5380635f18"
+    },
+    {
+      "path": "evidence/no-ui-320-desert-salt_drake.png",
+      "sha256": "8092e5994bf5bc1fb3a75c93682850b2eca4ce419f823c92b4d3967b817db41d"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-ember_knight.png",
+      "sha256": "a0f2222d79c01b6d1a972c346eee76dda2f36ad0fa382f19f8ae3a386e78515f"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-gale_harpy.png",
+      "sha256": "5a1a8fffd059c3648ff8740b2974be901f4eb23fb60a90ed9260eef782e1000a"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-glass_bat.png",
+      "sha256": "298e2c674350745d7475f9fb29d3521b43f621defa3d4c4c6a2e3bbd4194c813"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-iron_toad.png",
+      "sha256": "306ecb6546c35f7875893382b4ca8a17a465201da5d8e7a542a8b23cb3ac180a"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-mirror_ooze.png",
+      "sha256": "3c9d993bb004b14524bfef3b9e61050072d2b4a0e911ae8b158e919cd2b56222"
+    },
+    {
+      "path": "evidence/no-ui-320-mountain-salt_drake.png",
+      "sha256": "b0c165465cd5d0af4cd3913351325839e910b89714ddf5653859286c2d957c1c"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-ember_knight.png",
+      "sha256": "88459e8c0f645a461ec7f03409b0c1b6b10cb9b2ba71e4d5e2d114f687c4a92b"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-gale_harpy.png",
+      "sha256": "b6b5d15b1791d3e0bb689016d30609b410e2269c55fc220df1fb0a6837ce1268"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-glass_bat.png",
+      "sha256": "ae32e1ff9ff67f53245b4e629cd136bd145b583bc06e655ea5d947b34dd8bb29"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-iron_toad.png",
+      "sha256": "d1cdbf3e6e770dc50b0a694717094d198112a09110ec3c3a0ff11d7419d51a24"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-mirror_ooze.png",
+      "sha256": "78b4bb5bcd18266629bb2e4919b235bb3eef354552268a6bb7670f44fa24be18"
+    },
+    {
+      "path": "evidence/no-ui-320-swamp-salt_drake.png",
+      "sha256": "836f759878b816f99765a910c1fc9e770882da5e0cd6e819b273e207c87610de"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-ember_knight.png",
+      "sha256": "400eac4bcd611733d6d1c6081bdb529c323a052d0caaf2bd7a5f0d8f8798d115"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-gale_harpy.png",
+      "sha256": "b349c099287a172def2a3d3ec3b98092944863c8c5b6cdc8a6ac7d09cb70e9db"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-glass_bat.png",
+      "sha256": "94dca65cac6dec6f5a4e9f7be81112758428cc7d61d08a4d3aabb8ed11e0e0a8"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-iron_toad.png",
+      "sha256": "a1d669260be1b7a1bcddd625f55124c3f8f8d9dd7baba3f8e5799f239a8569d7"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-mirror_ooze.png",
+      "sha256": "a07a05ad396361a79867a6e0b4789e355f3d12030d925319a087fc395c215306"
+    },
+    {
+      "path": "evidence/no-ui-640-castle_interior-salt_drake.png",
+      "sha256": "d1e9de3eae4c0fca2d7bf2b29721c059ba34c28085b51664e21cf7847db3e820"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-ember_knight.png",
+      "sha256": "5e20c363fad3c3c4737b9c466e48269b539e7b60c0f9facbb6a853242776b2ea"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-gale_harpy.png",
+      "sha256": "0fc2acd515406735ece3c0acbd6de4147a15880871ce91b7985878f0a7a54044"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-glass_bat.png",
+      "sha256": "cfb5b57e07e8c9bd1ea5bcbfdb3a0c5ca18ea72fe0331a1663db01de2bab4331"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-iron_toad.png",
+      "sha256": "312b88e4fe158dd42bf4676bebeab38ef7b1134281c41f89e56e4b9c285b9389"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-mirror_ooze.png",
+      "sha256": "98d3f96c1e6983919ce624d6bc829c2d027eea3b99873e19a0307744e0ab53a4"
+    },
+    {
+      "path": "evidence/no-ui-640-desert-salt_drake.png",
+      "sha256": "45d5aeb2f64b0d5fbae95033d9000c691c5e1a7a3ab30602a3a1665ab37be1f7"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-ember_knight.png",
+      "sha256": "3e134da99796ce1a5909845942be955f32b7bdd06f62cb837c15514f62af2283"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-gale_harpy.png",
+      "sha256": "d09445c4a329d953ce20629725bc15349b1a2e9c1e78f0c07b34c360a8180443"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-glass_bat.png",
+      "sha256": "a99f8415f73bf04d50a466489a0ab16396d3e5b0e5a764fe0b1d30ccab06215d"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-iron_toad.png",
+      "sha256": "8e792bb04a386276ab966381a2bccc6abae7a9f3e731b22e8717341eff56d8fd"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-mirror_ooze.png",
+      "sha256": "83ccdda62b36ea47202acdf5514ee6f615ddeb3d07bef010b544376979dde810"
+    },
+    {
+      "path": "evidence/no-ui-640-mountain-salt_drake.png",
+      "sha256": "f3ab1e1c977fa32d243b6d552b16a9224c576d5d63ac086c7d2a5f4fceed9ea0"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-ember_knight.png",
+      "sha256": "4c2881d99ec8ed3224dc35a895d61a83f2475015204b5d097682ab8003856115"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-gale_harpy.png",
+      "sha256": "ea6754d2e7ad6c2eb9bd42947d07daee998e806434062493e5e5bfde15fafea2"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-glass_bat.png",
+      "sha256": "5202ff0fb2fd1fd0552c5c7c3fb7387465fe42ba2de3865c55605c27859f7903"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-iron_toad.png",
+      "sha256": "663bf25152b3015c24aa6c020cb94d6555df195e536bb4c2565638d4ae0dcb27"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-mirror_ooze.png",
+      "sha256": "70f28ece74bf6f013920113d21dab57f280f14951dfbc2c6d9e5be4300cebf5e"
+    },
+    {
+      "path": "evidence/no-ui-640-swamp-salt_drake.png",
+      "sha256": "f03295f437aca62708f6ee0404d0d682697f1d82d91764decdf77cea640124be"
+    },
+    {
+      "path": "evidence/previous-batch-preservation.json",
+      "sha256": "8a5dc4a0f2057d92abee8c76b333421585df0ab96e0d1222b1c01e09e8f1869b"
+    },
+    {
+      "path": "evidence/raster-validation.json",
+      "sha256": "792bd16c7eff3b1bcd719c61349513ac5d53bba869229cd9447a28386d230f0a"
+    },
+    {
+      "path": "evidence/seven-theme-comparison-320.png",
+      "sha256": "3c67dbab285b8a6adaba2ba250dd5d3ec7def3df3f3cf684ad3edcddf0f34b74"
+    },
+    {
+      "path": "generated-320/atlas.png",
+      "sha256": "31b6b94d98e1843e844bb50a2c66a7d38b78c2be8c9c8d2d2ffeee83820500c7"
+    },
+    {
+      "path": "generated-320/manifest.json",
+      "sha256": "e9c23fe566f1ff9a138a1ae2364ed16861e573f8ad30a4f9f658767a7467b129"
+    },
+    {
+      "path": "generated-320/production.json",
+      "sha256": "5b7f71c5db1744351aec4b800b917deb559c66c59ec2d1663273e577c0bff6eb"
+    },
+    {
+      "path": "generated-320/sample-map.json",
+      "sha256": "ea31457a0c9dd7cda746eceb0fd1d7fc2c3152e91d9370715eeadc1bce487e01"
+    },
+    {
+      "path": "generated-320/source/castle_interior.png",
+      "sha256": "1f556fc65fc234e532f765468698ec54cdc9ebc51f42959577b5a0aa7f0f48ad"
+    },
+    {
+      "path": "generated-320/source/desert.png",
+      "sha256": "cb3cc92468c1df129326d98ba2d6a32120260bce709842a060e93fef7c3ed6c1"
+    },
+    {
+      "path": "generated-320/source/mountain.png",
+      "sha256": "0902c923f39cc5fca3323b1d964773b1349d4f8b5167e879d51ce279e35f8e63"
+    },
+    {
+      "path": "generated-320/source/swamp.png",
+      "sha256": "84e2bde1b5d5959a616a1afd69b448fb04605534f115074470c79d4e59afb880"
+    },
+    {
+      "path": "generated-640/atlas.png",
+      "sha256": "007951381dc18ad94f6019b61cd093adbdf7caad3280c8b1726883992d390c20"
+    },
+    {
+      "path": "generated-640/manifest.json",
+      "sha256": "a7a9a61b4e87abda1d738eb1dcd2a2831657d2b344d33584f155cd6505f22ad9"
+    },
+    {
+      "path": "generated-640/production.json",
+      "sha256": "f43c682aa3009c416faea9fabd36b07467f6a79d8aad097bb5d7b5fd14f23053"
+    },
+    {
+      "path": "generated-640/sample-map.json",
+      "sha256": "ea31457a0c9dd7cda746eceb0fd1d7fc2c3152e91d9370715eeadc1bce487e01"
+    },
+    {
+      "path": "generated-640/source/castle_interior.png",
+      "sha256": "c644bb6f6e7394e9cdce464dc6d95f02fcd62dd09ec689303e939c31b9c507ff"
+    },
+    {
+      "path": "generated-640/source/desert.png",
+      "sha256": "6d11932c64be6c6087e54c55bd5b671f32fd4c892b776138f8c45e9dbad94b38"
+    },
+    {
+      "path": "generated-640/source/mountain.png",
+      "sha256": "c69fa1ea1f44d8ee2003b79bee327b20dad499cad7a049bc1403938f0384d49f"
+    },
+    {
+      "path": "generated-640/source/swamp.png",
+      "sha256": "61220b28e960c058b93338897fcda2f015c9de787920ce5a8a597fcffaa26c5c"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "820bbb471050792ff8644ecb595967e765b6dd6f70a1a7bf0bd213e0b6df2313"
+    },
+    {
+      "path": "placements.json",
+      "sha256": "35208b9410a575dc7b81485d3fab87ef444e53f3d1397ba2b660a4fedd173289"
+    },
+    {
+      "path": "source/corrections.json",
+      "sha256": "8e0d15a6d572bf4ca644a36a186fced5fb0582c9b6e46100e187c9b2abaf53b7"
+    },
+    {
+      "path": "source/corrections/castle_interior-320.jsonl.gz",
+      "sha256": "2bee6f5a42938d294e8a96792a6a409403eaac335fc9e840c93dd1a606c32c80"
+    },
+    {
+      "path": "source/corrections/castle_interior-640.jsonl.gz",
+      "sha256": "cf1686a18f9e14929183069c0675d8186ae7f719b8961aad2508721572d3e512"
+    },
+    {
+      "path": "source/corrections/desert-320.jsonl.gz",
+      "sha256": "680d6965190e06a547a8815b4cb326aaa96139e842bb569333eeb43b61758cfc"
+    },
+    {
+      "path": "source/corrections/desert-640.jsonl.gz",
+      "sha256": "b7e45ee5e3086a0acb76273028d72865207dd0fb8f96c2a33601efee788cfeaf"
+    },
+    {
+      "path": "source/corrections/mountain-320.jsonl.gz",
+      "sha256": "295d2d92feb94b6b8b2034f377adf02705f38239d1c09ae6550e44e351741fc1"
+    },
+    {
+      "path": "source/corrections/mountain-640.jsonl.gz",
+      "sha256": "c964337174a74eb2a39b45ce7c3532b8fde39209acb59d2aa22951e09fe77651"
+    },
+    {
+      "path": "source/corrections/swamp-320.jsonl.gz",
+      "sha256": "581f311a4677463c8cfc3a45030d335c8ac8993cb790898865e2d92ab87bc5af"
+    },
+    {
+      "path": "source/corrections/swamp-640.jsonl.gz",
+      "sha256": "728d3de183488fbcf42ec132093da22b4a287d5913cc55d131a700ca32f6592e"
+    }
+  ]
+}

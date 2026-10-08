@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "batch": "battle-background-remaining-generated-r001",
+  "crops": {
+    "desert": [
+      32,
+      42,
+      1416,
+      1080
+    ],
+    "mountain": [
+      64,
+      76,
+      1384,
+      1066
+    ],
+    "swamp": [
+      72,
+      0,
+      1376,
+      978
+    ],
+    "castle_interior": [
+      24,
+      35,
+      1424,
+      1085
+    ]
+  },
+  "crop_coordinates": "half-open raw pixel coordinates; all crops exactly4:3, no stretching",
+  "crop_reason": "Align the central distant-ground or floor-wall boundary near y144/72 while retaining peripheral environment features. Natural silhouettes may undulate around the reference horizon.",
+  "master": [
+    640,
+    480
+  ],
+  "derived": [
+    320,
+    240
+  ],
+  "resample": "BOX",
+  "derived_source": "completed quantized640 master only",
+  "quantization": "Pillow fixed recorded32 RGB palette; dither NONE",
+  "alpha": 255,
+  "source_raw_mode": "RGB",
+  "manual_pixel_edits": 0,
+  "correction_log": "source/corrections/*.jsonl.gz; every quantization change as [x,y,beforeRGBA,afterRGBA], gzip mtime0; no omitted coordinates",
+  "libraries": {
+    "Pillow": "12.3.0",
+    "python": "3.12.14"
+  }
+}

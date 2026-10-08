@@ -1,0 +1,141 @@
+{
+  "status": "candidate",
+  "aspect_ratio": [
+    4,
+    3
+  ],
+  "master": {
+    "width": 640,
+    "height": 480,
+    "ui_tile_size": 32,
+    "monster_scale": 2
+  },
+  "derived": {
+    "width": 320,
+    "height": 240,
+    "ui_tile_size": 16,
+    "monster_scale": 1
+  },
+  "coordinate_basis": "All following coordinates are320x240 half-open pixels. Multiply every coordinate by2 for640x480.",
+  "horizon_y": 72,
+  "horizon_meaning": "outdoor distant horizon; indoor floor/wall boundary, not a gameplay collision line",
+  "quiet_rect": [
+    96,
+    80,
+    224,
+    160
+  ],
+  "ground_contact_y": 152,
+  "floating_lift": 20,
+  "contact_band": [
+    112,
+    148,
+    208,
+    156
+  ],
+  "ui_reserved_rect": [
+    16,
+    168,
+    304,
+    232
+  ],
+  "panels": [
+    {
+      "id": "commands",
+      "rect": [
+        16,
+        168,
+        112,
+        232
+      ],
+      "cells": [
+        6,
+        4
+      ]
+    },
+    {
+      "id": "message",
+      "rect": [
+        112,
+        168,
+        304,
+        232
+      ],
+      "cells": [
+        12,
+        4
+      ]
+    }
+  ],
+  "ui_outer_margins": {
+    "left": 16,
+    "right": 16,
+    "bottom": 8
+  },
+  "monster_anchor": "center visible alpha bbox horizontally (floor to integer x at320), align alpha bottom to152 for grounded or132 for flying/floating; scale the completed320 placement by2 at640. Original source pixels/alpha are unchanged.",
+  "floating_rule": "planning-only selection from explicit flying/floating tags; not game behavior",
+  "composition_order": [
+    "opaque background",
+    "one unmodified approved monster, nearest integer scale",
+    "existing UI9slice and cursor",
+    "live text and optional guide lines"
+  ],
+  "art_direction": [
+    "Quiet rectangle has low-frequency, restrained-contrast ground/ambient forms; no foreground occluders.",
+    "Horizon/floor boundary y72, no strong structural diagonals across quiet rectangle.",
+    "Ground-contact band stays visually flat; no holes, water submersion, steps or cliffs.",
+    "Background covers entire image including behind UI; no UI frame/text/monster/shadow baked in.",
+    "High contrast silhouettes remain for monster/UI; final generated art needs fresh visual review."
+  ],
+  "limits": [
+    "single enemy only",
+    "320 minimum verification size;640 uses2x source sprites, never48->64 forced resize",
+    "no fractional zoom/no arbitrary crop/stretch",
+    "geometry schematic is not a color/readability pass for future artwork"
+  ],
+  "preview_text": {
+    "commands": [
+      [
+        "Fight",
+        48,
+        188
+      ],
+      [
+        "Spell",
+        48,
+        204
+      ],
+      [
+        "Run",
+        48,
+        220
+      ]
+    ],
+    "message": [
+      [
+        "Layout preview",
+        128,
+        188
+      ],
+      [
+        "No battle logic",
+        128,
+        204
+      ]
+    ],
+    "font_px": 8,
+    "baseline": "top",
+    "scope": "live text only, demonstration labels; not game commands or baked asset text"
+  },
+  "format": "dq1editor-battle-layout-candidate",
+  "version": 1,
+  "batch": "battle-background-remaining-generated-r001",
+  "runtime_support": false,
+  "use": "batch compositor only",
+  "subjects": [
+    "desert",
+    "mountain",
+    "swamp",
+    "castle_interior"
+  ]
+}

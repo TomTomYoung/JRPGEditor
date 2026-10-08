@@ -1,0 +1,79 @@
+{
+  "manual_edits": 0,
+  "stages": [
+    {
+      "stage": "desert-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 304219,
+      "log": "source/corrections/desert-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "b7e45ee5e3086a0acb76273028d72865207dd0fb8f96c2a33601efee788cfeaf"
+    },
+    {
+      "stage": "desert-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 26675,
+      "log": "source/corrections/desert-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "680d6965190e06a547a8815b4cb326aaa96139e842bb569333eeb43b61758cfc"
+    },
+    {
+      "stage": "mountain-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 307039,
+      "log": "source/corrections/mountain-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "c964337174a74eb2a39b45ce7c3532b8fde39209acb59d2aa22951e09fe77651"
+    },
+    {
+      "stage": "mountain-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 47758,
+      "log": "source/corrections/mountain-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "295d2d92feb94b6b8b2034f377adf02705f38239d1c09ae6550e44e351741fc1"
+    },
+    {
+      "stage": "swamp-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 307159,
+      "log": "source/corrections/swamp-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "728d3de183488fbcf42ec132093da22b4a287d5913cc55d131a700ca32f6592e"
+    },
+    {
+      "stage": "swamp-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 35112,
+      "log": "source/corrections/swamp-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "581f311a4677463c8cfc3a45030d335c8ac8993cb790898865e2d92ab87bc5af"
+    },
+    {
+      "stage": "castle_interior-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 306322,
+      "log": "source/corrections/castle_interior-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "cf1686a18f9e14929183069c0675d8186ae7f719b8961aad2508721572d3e512"
+    },
+    {
+      "stage": "castle_interior-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 37528,
+      "log": "source/corrections/castle_interior-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "2bee6f5a42938d294e8a96792a6a409403eaac335fc9e840c93dd1a606c32c80"
+    }
+  ],
+  "total_changed_pixels": 1371812,
+  "coordinate_policy": "per-stage coordinates after crop/resize, before fixed-palette quantization; raw images unchanged"
+}

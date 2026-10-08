@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #87マージ後のmaster `288933a7c3010d27cbbba8f338ed36acb35b230d` を基準に、[戦闘背景初回3題材r001](./battle-background-basic-generated-r001.md)を制作しました。草原・森林・洞窟の生成原画3点から640×480原稿とBOX320×240派生の計6PNG、共通32色・全面不透明の独立candidate2コレクションを追加。素材管理は80件です。既存採用版40体とUIの240配置をUIあり/なしの480描画で確認し、全6PNG保存・編集画面書出しを検証しました。次は残る砂漠・山・沼・城内の4題材です。戦闘ロジック・正式採用・ゲーム適用は別工程です。
+PR #88マージ後のmaster `bdfb3ba9d2d8c21e80336e883f8b351e61363248` を基準に、[戦闘背景残り4題材r001](./battle-background-remaining-generated-r001.md)を制作しました。砂漠・山・沼・城内を640×480原稿/BOX320×240派生の計8PNG、今回4題材共通32色・全面不透明の独立candidate2コレクションとして追加。初回3背景を保持し、戦闘背景7題材がcandidateで揃いました。素材管理は82件です。320配置・UI有無640描画、全8PNG保存/編集書出しを検証。次は戦闘effectの初回制作範囲確認です。正式採用・ゲーム適用・戦闘ロジックは別工程です。
 
 現在の大きな状況:
 
@@ -55,7 +55,8 @@ P1 minimum/UI scope r001         最低candidate条件を制約付きで充足 /
 interior wall scope r001         同一床の間仕切り16状態を方式確定 / 設計履歴保持
 interior wall autotile r001      木床・石床各16形状 / 各56枚 / 2rule / candidate
 UI minimum r001                 5用途・各13枚 / 32px原稿・16px派生 / candidate
-Battle background scope r001     7候補を整理 / 初回3題材・640×480/320×240を方式確定、未制作
+Battle background scope r001     640×480/320×240の配置方式を確定 / 設計履歴保持
+Battle backgrounds r001         初回3+残り4=7題材 / 各寸法7枚・計14PNG / candidate
 UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
@@ -526,7 +527,7 @@ item/equipment iconはテキスト主体なら後回しで構いません。
 
 monster本体40体は完成済みなので、次にbattle presentationを作る場合の候補です。
 
-[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。初回3題材は10.38でcandidate制作・検証済みです。残る4題材を10.39で制作し、effectは後続とします。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
+[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。10.38の初回3題材と10.39の残り4題材で、最低7題材をcandidate制作・検証済みです。effectの初回範囲は10.40で確認します。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
 
 ### battle backgrounds
 
@@ -885,15 +886,25 @@ ID0/1/2は草原/森林/洞窟。各背景全体を1つの長方形tileとし、
 
 素材管理gallery/detailは縦横比を保持します。tileset編集の一覧/反復は正方形に変形し、90度回転は拒否される既存制約を記録。PNG・Atlas・編集canvas・専用プレビューが正本です。640pxを一般画像変換の512px上限へ通しません。遭遇地域・当たり判定・戦闘ロジック・正式採用は別工程です。
 
-### 10.39 次工程: 戦闘背景の残り4題材
+### 10.39 戦闘背景の残り4題材（candidate制作・検証済み）
 
-`assets/battle/backgrounds/battle-background-remaining-generated-r001/` にdesert / mountain / swamp / castle_interiorを各1原画、組込み画像生成→ドット化で制作します。初回3題材と[配置条件](../assets/battle/backgrounds/battle-background-basic-generated-r001/battle-layout.json)をバイト保持し、同じ640×480完成原稿→BOX320×240派生、各寸法4枚・計8PNG、全面不透明、4題材共通32色以内、独立candidate2コレクション（追加後82件）とします。新バッチ内ID0/1/2/3、1列×4行Atlas（640×1920/320×960）と平面1×4 sample、animations/autotiles0、user_approved=falseです。
+`assets/battle/backgrounds/battle-background-remaining-generated-r001/` にdesert / mountain / swamp / castle_interiorを制作しました。組込みimage_genの原画4点→4:3切出し→BOX640×480→今回4題材共通32色減色→完成原稿からBOX320×240→同パレット減色。各寸法4枚・計8PNG、全面alpha255、独立candidate2コレクション、catalog82件、animations/autotiles0、user_approved=falseです。
 
-中央の静かな範囲・接地帯・UI余白を維持し、砂漠の起伏・山の岩・沼の水/葦・城内の柱/装飾は遠景または左右へ寄せます。沼でも敵の足元は平坦な乾いた足場とし、沈み込みや遮蔽を追加しません。新パレットは初回3題材との見え方を比較して記録し、初回素材を再減色しません。
+新バッチ内ID0/1/2/3、1列×4行Atlas（640×1920/320×960）、平面1×4 sample。初回3題材の183ファイルと配置条件をバイト保持しました。301依存ファイルを基準Git blob/SHA256へ照合し、既存採用版40体・UI・36 HTML/src等も保持。新パレットは今回4題材にだけ適用し、7背景の原寸比較画像を保存しました。
 
-原画全版・実送信英日プロンプト・変換/全補正・Manifest/Atlas/production/sample・配置定義・再現証跡を保存。既存採用版40体×4題材×2寸法の320配置をUIあり/なし640描画で照合し、同じ半透明限定RGB最大1の条件、全8PNG保存/編集書出し、原寸/整数倍、ブラウザ・回帰・CIを検証します。これで7題材の最低candidateを揃え、戦闘effectの制作範囲確認へ進みます。
+砂丘・山の大岩・沼の水/葦・城内の柱は遠景または左右へ寄せ、中央の静かな人物領域と足元・UI余白を継承。沼の中央は乾いた平地です。地平線/床壁の水平基準y72/144付近には自然な輪郭の起伏があります。背景に文字・人物・UI・新しい人物影を焼き込まず、独立レイヤーのプレビューで確認します。
 
-複数敵、rendered/640合成・背景除去、影/effect/状態icon、カメラ移動・視差・アニメーション、遭遇地域との紐付け、戦闘ロジック、正式採用・ゲーム適用は引き続き別工程です。
+無変更原画全4版・実送信英語プロンプトと日本語訳・変換設定・32色パレット・全8段階1,371,812変更画素の座標/前後RGBA・Manifest/Atlas/production/sample・配置定義・全40体見本・185出力再現を保存。40体×4題材×2寸法の320配置とUIあり/なし640描画を検証しました。552描画は完全一致、88描画は既存半透明画素だけRGB/channel最大1、alpha/UI/範囲外差分0。全8PNG保存・全8編集書出し、24表示切替、原寸/整数2倍、関連Node73件・静的検査成功。全体CIはPR本文へ記録します。[制作記録](./battle-background-remaining-generated-r001.md)を参照します。
+
+長方形の一覧サムネイル/反復表示が正方形へ変形する既存制約、90度回転拒否、一般画像変換512px上限は保持。PNG・Atlas・編集canvas・専用プレビューを正本とします。最低7背景のcandidate充足であり、複数敵・遭遇地域・戦闘処理・正式採用を完了した判定ではありません。
+
+### 10.40 次工程: 戦闘effectの初回制作範囲確認
+
+7背景、採用版40体、既存UIと現行アニメーション定義/表示経路を基準に、effectの10用途（physical_hitまたはslash、fire、ice、lightning、heal、poison、buff、debuff、warp、level_up）を棚卸しします。マップ用warp4フレームの原稿・派生・中心・再生時間を確認し、戦闘表示で共用できる範囲と別演出が必要な範囲を分けます。松明・暖炉・結界等も既存素材として調べ、用途が異なるだけで戦闘effect制作済みへ数えません。
+
+初回の用途、原稿/派生寸法、透過・固定セル余白、基準点（中心/足元等）、人物/UIとの重ね順、frame数と時間、非ループの終了とプレビュー反復を確定します。通常は3〜6frame、warpは4〜8frameの既存計画を基準に必要数を決め、打撃と斬撃を両方作る場合は用途の増分を明記します。battle用の単発再生を現行ループpreviewが扱えるかも実コードで確認します。
+
+この工程は `assets/production/battle-effect-scope-r001/` と対応文書に棚卸し・配置/時間条件・次バッチ定義・再現可能な幾何/再生検証を保存します。制作前の寸法図や検査用図形を完成素材へ数えず、確認済み範囲から次の生成バッチを具体化します。既存背景・人物・UI・warpを保持。状態icon、戦闘計算、対象選択、ダメージ・発火条件・音・実ゲーム適用・正式採用は別工程です。
 
 ---
 

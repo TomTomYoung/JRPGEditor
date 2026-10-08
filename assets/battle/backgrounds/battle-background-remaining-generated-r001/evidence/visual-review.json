@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-08",
+  "status": "candidate-visual-review-completed",
+  "reviewer": "assistant visual inspection, not user approval",
+  "raw_originals": 4,
+  "all_320_monsters_reviewed": 40,
+  "themes": [
+    "desert",
+    "mountain",
+    "swamp",
+    "castle_interior"
+  ],
+  "contact_sheet_files": [
+    "evidence/contact-320-desert.png",
+    "evidence/contact-320-mountain.png",
+    "evidence/contact-320-swamp.png",
+    "evidence/contact-320-castle_interior.png"
+  ],
+  "640_native_examples": [
+    "desert:moss_blob",
+    "desert:brass_wisp",
+    "mountain:grave_hound",
+    "mountain:iron_toad",
+    "swamp:glass_bat",
+    "swamp:marsh_colossus",
+    "castle_interior:bone_crow",
+    "castle_interior:eclipse_titan"
+  ],
+  "browser_screenshots_reviewed": [
+    "browser-layout-640-swamp.png",
+    "browser-library-320.png",
+    "browser-editor-640.png"
+  ],
+  "comparison": "evidence/seven-theme-comparison-320.png",
+  "findings": [
+    "Four subjects remain distinct after shared32-color quantization; first three backgrounds retain their own palette and bytes.",
+    "Desert dunes, mountain rocks, marsh water/reeds and castle columns stay outside the central enemy zone.",
+    "Marsh contact zone and central floor are dry, flat earth; no submerged feet, occluder, ledge or hole.",
+    "Faint stone joints remain behind mountain/castle figures; small, narrow-legged, floating and boss examples remain readable with original outlines.",
+    "Gray creatures on mountain and yellow/orange glow on desert have modest color separation; reviewed with existing dark contours and accent colors. Not a universal contrast guarantee.",
+    "No UI/monster/text/contact shadow is baked into source backgrounds. Live UI text fits panels.",
+    "Horizon/floor boundary uses reference y72/144 with organic edge variation; no geometry guides baked in."
+  ],
+  "user_approved": false
+}
