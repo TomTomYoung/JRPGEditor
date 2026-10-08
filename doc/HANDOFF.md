@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #87](https://github.com/TomTomYoung/DQ1Editor/pull/87) のmaster反映を確認しました。基準commitは `288933a7c3010d27cbbba8f338ed36acb35b230d` です。
+2026-10-08 (JST) に [PR #88](https://github.com/TomTomYoung/DQ1Editor/pull/88) のmaster反映を確認しました。基準commitは `bdfb3ba9d2d8c21e80336e883f8b351e61363248` です。
 
 PR #87マージ後のmaster `288933a7c3010d27cbbba8f338ed36acb35b230d` を基準に、[戦闘背景初回3題材r001](./battle-background-basic-generated-r001.md)を制作しました。草原・森林・洞窟の生成原画3点から640×480原稿とBOX320×240派生の計6PNG、共通32色・全面不透明の独立candidate2コレクションを追加。素材管理は80件です。既存採用版40体とUIの240配置をUIあり/なしの480描画で確認し、全6PNG保存・編集画面書出しを検証しました。次は残る砂漠・山・沼・城内の4題材です。戦闘ロジック・正式採用・ゲーム適用は別工程です。
 
