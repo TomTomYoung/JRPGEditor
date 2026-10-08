@@ -1,0 +1,95 @@
+{
+  "status": "planned-not-produced",
+  "batch": "battle-background-basic-generated-r001",
+  "path": "assets/battle/backgrounds/battle-background-basic-generated-r001",
+  "subjects": [
+    "field",
+    "forest",
+    "cave_dungeon"
+  ],
+  "planned_originals": 3,
+  "generation": "one built-in image_gen original per subject,4:3 scene; opaque backdrop, no enemy/UI/text; retain actual English/Japanese prompts, all versions and references",
+  "master": [
+    640,
+    480
+  ],
+  "derived": [
+    320,
+    240
+  ],
+  "conversion": "raw4:3 crop -> BOX640x480 -> shared recorded<=32 RGB palette, no dithering -> completed master -> BOX320x240 + same palette; alpha255 everywhere; all corrections and crop coordinates recorded",
+  "palette": "One batch background palette <=32 visible RGB colors. This cap applies to backgrounds alone, not the composite monster/UI palette. Important shapes use >=2px at640 so320 survives.",
+  "source_pngs": 6,
+  "collections": 2,
+  "expected_catalog_collections": 80,
+  "catalog_kind": "tileset",
+  "rectangular_carrier": true,
+  "ids": {
+    "field": 0,
+    "forest": 1,
+    "cave_dungeon": 2
+  },
+  "tile_size": {
+    "640": [
+      640,
+      480
+    ],
+    "320": [
+      320,
+      240
+    ]
+  },
+  "atlas": {
+    "columns": 1,
+    "rows": 3,
+    "640": [
+      640,
+      1440
+    ],
+    "320": [
+      320,
+      720
+    ]
+  },
+  "sample": {
+    "width_cells": 1,
+    "height_cells": 3,
+    "tile_ids": [
+      0,
+      1,
+      2
+    ],
+    "purpose": "three whole backgrounds, flat and unlayered"
+  },
+  "animations": 0,
+  "autotiles": 0,
+  "candidate": true,
+  "user_approved": false,
+  "sidecar": {
+    "path": "battle-layout.json",
+    "format": "dq1editor-battle-layout-candidate",
+    "version": 1,
+    "runtime_support": false,
+    "use": "batch compositor/production contract only"
+  },
+  "preview_inputs": "current approved40 sprites + ui-basic-generated-r00132/16; pinned originals are preview-only, not new assets",
+  "required_validation": [
+    "all6 PNG/2Atlas/Manifest/production/sample round-trip and candidate flags",
+    "shared palette,opaque alpha,dimensions,complete master->derived reproduction",
+    "all40 approved-monster placements at both sizes on all3 final backgrounds (240 composites)",
+    "ground/floating anchors,quiet region,horizon and UI separation",
+    "native and integer zoom; visual review of small/wide/tall/flying/boss figures against generated art",
+    "all6 PNG saves and6 exports through actual asset library/tileset editor; decoded pixel equality",
+    "real batch compositor, six images and comparison with/without UI, no baked text",
+    "current non-square thumbnail/repeat limitations explicitly documented",
+    "Node/static/browser regression and full CI",
+    "Cross-renderer comparison is exact except existing approved semi-alpha pixels may differ by<=1 RGB/channel; record actual deltas and require exact alpha/outside/UI. Do not change approved sprite alpha to force equality."
+  ],
+  "limitations": [
+    "tileset kind is storage compatibility, not terrain/repeatability or gameplay support",
+    "tileset-editor library thumbnails/repeat are square and distort4:3; asset-library gallery uses object-fit:contain, detail/sample/atlas/chip canvas/batch preview/PNG preserve canonical aspect",
+    "tileset editor CW rotation rejects non-square tiles; preserve shape",
+    "generic image editor conversion width/height max512 is not the640 production path; use tileset editor/export or batch conversion",
+    "remaining4 themes require follow-up; no battle effects or status icons"
+  ]
+}

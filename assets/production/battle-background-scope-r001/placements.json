@@ -1,0 +1,1447 @@
+{
+  "status": "design-preflight",
+  "source_policy": "approved PNG only, original alpha preserved, integer nearest-neighbor; no source asset rewrite",
+  "placements": [
+    {
+      "id": "moss_blob",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        272,
+        224
+      ],
+      "visible_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ember_moth",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        192
+      ],
+      "visible_rect": [
+        282,
+        208,
+        358,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "thorn_pod",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        268,
+        216
+      ],
+      "visible_rect": [
+        288,
+        224,
+        352,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "cave_gnawer",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        266,
+        224
+      ],
+      "visible_rect": [
+        286,
+        240,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "rust_squire",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        212
+      ],
+      "visible_rect": [
+        282,
+        212,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "bone_crow",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        176
+      ],
+      "visible_rect": [
+        274,
+        192,
+        366,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mud_lizard",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        266,
+        216
+      ],
+      "visible_rect": [
+        286,
+        220,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crystal_imp",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        268,
+        216
+      ],
+      "visible_rect": [
+        284,
+        220,
+        356,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "lantern_slug",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        272,
+        220
+      ],
+      "visible_rect": [
+        284,
+        232,
+        356,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "storm_gnat",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        172
+      ],
+      "visible_rect": [
+        282,
+        184,
+        358,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "root_jackal",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        216
+      ],
+      "visible_rect": [
+        282,
+        240,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "quarry_beetle",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        268,
+        216
+      ],
+      "visible_rect": [
+        284,
+        244,
+        356,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ash_monk",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        272,
+        218
+      ],
+      "visible_rect": [
+        290,
+        238,
+        348,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_mushroom",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        216
+      ],
+      "visible_rect": [
+        286,
+        232,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "reed_serpent",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        212
+      ],
+      "visible_rect": [
+        278,
+        224,
+        362,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "brass_wisp",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        176
+      ],
+      "visible_rect": [
+        278,
+        180,
+        362,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "dusk_bandit",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        264,
+        218
+      ],
+      "visible_rect": [
+        292,
+        236,
+        346,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "horned_mole",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        266,
+        218
+      ],
+      "visible_rect": [
+        286,
+        234,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mire_crab",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        228
+      ],
+      "visible_rect": [
+        278,
+        256,
+        362,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "glass_bat",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        184
+      ],
+      "visible_rect": [
+        278,
+        208,
+        360,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "root_witch",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        262,
+        218
+      ],
+      "visible_rect": [
+        284,
+        220,
+        356,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_hound",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        274,
+        216
+      ],
+      "visible_rect": [
+        274,
+        224,
+        366,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "kiln_golem",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        268,
+        216
+      ],
+      "visible_rect": [
+        278,
+        236,
+        360,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "frost_spore",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        222
+      ],
+      "visible_rect": [
+        278,
+        246,
+        360,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "iron_toad",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        216
+      ],
+      "visible_rect": [
+        284,
+        228,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "gale_harpy",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        178
+      ],
+      "visible_rect": [
+        276,
+        184,
+        362,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mask_raider",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        208
+      ],
+      "visible_rect": [
+        282,
+        212,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crypt_warden",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        268,
+        220
+      ],
+      "visible_rect": [
+        278,
+        224,
+        362,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "salt_drake",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        224
+      ],
+      "visible_rect": [
+        280,
+        234,
+        360,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mirror_ooze",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        224
+      ],
+      "visible_rect": [
+        280,
+        244,
+        360,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ember_knight",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        266,
+        220
+      ],
+      "visible_rect": [
+        280,
+        222,
+        360,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "thorn_wyrm",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        262,
+        212
+      ],
+      "visible_rect": [
+        282,
+        212,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "moon_horn_beast",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        264,
+        210
+      ],
+      "visible_rect": [
+        282,
+        216,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "storm_idol",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        180
+      ],
+      "visible_rect": [
+        274,
+        196,
+        364,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "void_mantis",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        212
+      ],
+      "visible_rect": [
+        274,
+        216,
+        364,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_oracle",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        266,
+        216
+      ],
+      "visible_rect": [
+        286,
+        230,
+        354,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "lava_boar",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        264,
+        212
+      ],
+      "visible_rect": [
+        280,
+        222,
+        358,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crystal_wing",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        270,
+        176
+      ],
+      "visible_rect": [
+        276,
+        190,
+        362,
+        264
+      ],
+      "visible_bottom": 264,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "marsh_colossus",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        254,
+        178
+      ],
+      "visible_rect": [
+        266,
+        190,
+        372,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "eclipse_titan",
+      "width": 640,
+      "scale": 2,
+      "draw_origin": [
+        254,
+        180
+      ],
+      "visible_rect": [
+        266,
+        186,
+        372,
+        304
+      ],
+      "visible_bottom": 304,
+      "horizontal_center_error_px": -1.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "moss_blob",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        136,
+        112
+      ],
+      "visible_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ember_moth",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        96
+      ],
+      "visible_rect": [
+        141,
+        104,
+        179,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "thorn_pod",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        134,
+        108
+      ],
+      "visible_rect": [
+        144,
+        112,
+        176,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "cave_gnawer",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        133,
+        112
+      ],
+      "visible_rect": [
+        143,
+        120,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "rust_squire",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        106
+      ],
+      "visible_rect": [
+        141,
+        106,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "bone_crow",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        88
+      ],
+      "visible_rect": [
+        137,
+        96,
+        183,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mud_lizard",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        133,
+        108
+      ],
+      "visible_rect": [
+        143,
+        110,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crystal_imp",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        134,
+        108
+      ],
+      "visible_rect": [
+        142,
+        110,
+        178,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "lantern_slug",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        136,
+        110
+      ],
+      "visible_rect": [
+        142,
+        116,
+        178,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "storm_gnat",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        86
+      ],
+      "visible_rect": [
+        141,
+        92,
+        179,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "root_jackal",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        108
+      ],
+      "visible_rect": [
+        141,
+        120,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "quarry_beetle",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        134,
+        108
+      ],
+      "visible_rect": [
+        142,
+        122,
+        178,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ash_monk",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        136,
+        109
+      ],
+      "visible_rect": [
+        145,
+        119,
+        174,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_mushroom",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        108
+      ],
+      "visible_rect": [
+        143,
+        116,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "reed_serpent",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        106
+      ],
+      "visible_rect": [
+        139,
+        112,
+        181,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "brass_wisp",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        88
+      ],
+      "visible_rect": [
+        139,
+        90,
+        181,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "dusk_bandit",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        132,
+        109
+      ],
+      "visible_rect": [
+        146,
+        118,
+        173,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "horned_mole",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        133,
+        109
+      ],
+      "visible_rect": [
+        143,
+        117,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mire_crab",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        114
+      ],
+      "visible_rect": [
+        139,
+        128,
+        181,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "glass_bat",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        92
+      ],
+      "visible_rect": [
+        139,
+        104,
+        180,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "root_witch",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        131,
+        109
+      ],
+      "visible_rect": [
+        142,
+        110,
+        178,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_hound",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        137,
+        108
+      ],
+      "visible_rect": [
+        137,
+        112,
+        183,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "kiln_golem",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        134,
+        108
+      ],
+      "visible_rect": [
+        139,
+        118,
+        180,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "frost_spore",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        111
+      ],
+      "visible_rect": [
+        139,
+        123,
+        180,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "iron_toad",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        108
+      ],
+      "visible_rect": [
+        142,
+        114,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "gale_harpy",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        89
+      ],
+      "visible_rect": [
+        138,
+        92,
+        181,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mask_raider",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        104
+      ],
+      "visible_rect": [
+        141,
+        106,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crypt_warden",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        134,
+        110
+      ],
+      "visible_rect": [
+        139,
+        112,
+        181,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "salt_drake",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        112
+      ],
+      "visible_rect": [
+        140,
+        117,
+        180,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "mirror_ooze",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        112
+      ],
+      "visible_rect": [
+        140,
+        122,
+        180,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "ember_knight",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        133,
+        110
+      ],
+      "visible_rect": [
+        140,
+        111,
+        180,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "thorn_wyrm",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        131,
+        106
+      ],
+      "visible_rect": [
+        141,
+        106,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "moon_horn_beast",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        132,
+        105
+      ],
+      "visible_rect": [
+        141,
+        108,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "storm_idol",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        90
+      ],
+      "visible_rect": [
+        137,
+        98,
+        182,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "void_mantis",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        106
+      ],
+      "visible_rect": [
+        137,
+        108,
+        182,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "grave_oracle",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        133,
+        108
+      ],
+      "visible_rect": [
+        143,
+        115,
+        177,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": 0.0,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "lava_boar",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        132,
+        106
+      ],
+      "visible_rect": [
+        140,
+        111,
+        179,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "crystal_wing",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        135,
+        88
+      ],
+      "visible_rect": [
+        138,
+        95,
+        181,
+        132
+      ],
+      "visible_bottom": 132,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "marsh_colossus",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        127,
+        89
+      ],
+      "visible_rect": [
+        133,
+        95,
+        186,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    },
+    {
+      "id": "eclipse_titan",
+      "width": 320,
+      "scale": 1,
+      "draw_origin": [
+        127,
+        90
+      ],
+      "visible_rect": [
+        133,
+        93,
+        186,
+        152
+      ],
+      "visible_bottom": 152,
+      "horizontal_center_error_px": -0.5,
+      "anchor_semantics": "visible alpha bottom, not an anatomical or game collision foot point"
+    }
+  ],
+  "theme_invariant_geometry_cases": 560
+}

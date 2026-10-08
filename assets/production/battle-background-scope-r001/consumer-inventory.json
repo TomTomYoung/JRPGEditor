@@ -1,0 +1,502 @@
+{
+  "base_commit": "b897a9957d238ae385a8291a9a7f553cb1d2a29e",
+  "runtime_files": 36,
+  "evidence": [
+    {
+      "topic": "catalog_kind",
+      "path": "src/asset-library-model.mjs",
+      "contains": "['tileset','monsters'].includes(c.kind)",
+      "matches": [
+        {
+          "line": 25,
+          "excerpt": "    check(['tileset','monsters'].includes(c.kind) && typeof c.name === 'string' && c.name.length <= 100, 'コレクションの種類・名前が不正です');"
+        }
+      ],
+      "finding": "Only tileset/monsters accepted, no battle-background kind."
+    },
+    {
+      "topic": "approved_source",
+      "path": "src/asset-library-model.mjs",
+      "contains": "const p = m.status === 'approved' ? m.approved_path : m.path;",
+      "matches": [
+        {
+          "line": 58,
+          "excerpt": "      const p = m.status === 'approved' ? m.approved_path : m.path;"
+        }
+      ],
+      "finding": "Asset library resolves approved originals."
+    },
+    {
+      "topic": "rectangular_validation",
+      "path": "src/tileset-validation.mjs",
+      "contains": "rect.w !== tileWidth || rect.h !== tileHeight",
+      "matches": [
+        {
+          "line": 70,
+          "excerpt": "      if (isPositiveInteger(tileWidth) && isPositiveInteger(tileHeight) && (rect.w !== tileWidth || rect.h !== tileHeight)) {"
+        }
+      ],
+      "finding": "Logical width/height may differ, rect must match both."
+    },
+    {
+      "topic": "library_details",
+      "path": "src/asset-library-browser.mjs",
+      "contains": "const scale=Math.min(c.width/source.width,c.height/source.height)",
+      "matches": [
+        {
+          "line": 112,
+          "excerpt": "  const scale=Math.min(c.width/source.width,c.height/source.height),w=source.width*scale,h=source.height*scale;"
+        }
+      ],
+      "finding": "Selected detail preserves aspect ratio."
+    },
+    {
+      "topic": "library_thumbnails",
+      "path": "src/asset-library-browser.mjs",
+      "contains": "c.width=item.rect.w;c.height=item.rect.h",
+      "matches": [
+        {
+          "line": 81,
+          "excerpt": "  if(bundle.collection.kind==='tileset'){const c=el('canvas');c.width=item.rect.w;c.height=item.rect.h;thumb.append(c);galleryDrawables.push({canvas:c,item});}"
+        },
+        {
+          "line": 98,
+          "excerpt": "    const c=el('canvas');c.width=item.rect.w;c.height=item.rect.h;const thumb=el('span',undefined,'thumb');thumb.append(c);button.append(thumb,el('span',`mask ${mask}`,'label'),el('code"
+        }
+      ],
+      "finding": "Gallery canvas retains logical width/height."
+    },
+    {
+      "topic": "library_thumbnail_fit",
+      "path": "src/asset-library.css",
+      "contains": "width:100%;height:100%;object-fit:contain",
+      "matches": [
+        {
+          "line": 1,
+          "excerpt": "-tile);flex-shrink:0}.asset canvas{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}.asset img{display:block;max-width:100%;max-height:100%;image-rendering:pixelated;object-fit:contain}.asset .label{font"
+        }
+      ],
+      "finding": "Gallery CSS letterboxes rectangular intrinsic pixels within square slot."
+    },
+    {
+      "topic": "editor_thumbnail",
+      "path": "tileset.html",
+      "contains": "aspect-ratio:1",
+      "matches": [
+        {
+          "line": 8,
+          "excerpt": "w:hidden}.tile.selected{outline:2px solid var(--accent)}.tile canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:repeating-conic-gradient(#334155 0 25%,#1e293b 0 50%) 50%/12px 12px}.tile small{di"
+        }
+      ],
+      "finding": "Tileset library thumbnail CSS is square."
+    },
+    {
+      "topic": "editor_chip",
+      "path": "src/tileset-browser.mjs",
+      "contains": "chipCanvas.width = tile.rect.w * zoom; chipCanvas.height = tile.rect.h * zoom;",
+      "matches": [
+        {
+          "line": 61,
+          "excerpt": "  chipCanvas.width = tile.rect.w * zoom; chipCanvas.height = tile.rect.h * zoom;"
+        }
+      ],
+      "finding": "Chip canvas keeps logical aspect."
+    },
+    {
+      "topic": "editor_repeat",
+      "path": "src/tileset-browser.mjs",
+      "contains": "repeatContext.drawImage(source,x*size,y*size,size,size)",
+      "matches": [
+        {
+          "line": 69,
+          "excerpt": "h.min(repeat.width/3, repeat.height/3); for(let y=0;y<3;y++)for(let x=0;x<3;x++)repeatContext.drawImage(source,x*size,y*size,size,size);"
+        }
+      ],
+      "finding": "Editor repeat forces square; whole backgrounds are not repeatable tiles."
+    },
+    {
+      "topic": "editor_rotate",
+      "path": "src/tileset-browser.mjs",
+      "contains": "Non-square tiles cannot rotate without changing the manifest tile size",
+      "matches": [
+        {
+          "line": 82,
+          "excerpt": "ile();if(!tile||!selectedPixels())return;if(tile.rect.w!==tile.rect.h){message(\"Non-square tiles cannot rotate without changing the manifest tile size\",true);return}pushChipHistory();commitChipPixels(rotatePixels(selectedPixels(),tile.rect.w,tile.rect.h,true).pixels)};"
+        }
+      ],
+      "finding": "CW rotation is rejected for these rectangles."
+    },
+    {
+      "topic": "image_editor_limit",
+      "path": "editor.html",
+      "contains": "const w=clamp(parseInt($(\"#imageWidth\").value,10)||16,1,512)",
+      "matches": [
+        {
+          "line": 4263,
+          "excerpt": "          const w=clamp(parseInt($(\"#imageWidth\").value,10)||16,1,512), h=clamp(parseInt($(\"#imageHeight\").value,10)||16,1,512);"
+        }
+      ],
+      "finding": "Generic image conversion caps512, not the640 authoring route."
+    },
+    {
+      "topic": "monster_source_modes",
+      "path": "editor.html",
+      "contains": "if (value === \"large640\") return \"large640\";",
+      "matches": [
+        {
+          "line": 4801,
+          "excerpt": "          if (value === \"large640\") return \"large640\";"
+        }
+      ],
+      "finding": "Editor source modes approved/working/large640, not rendered640."
+    },
+    {
+      "topic": "boss_metadata",
+      "path": "index.html",
+      "contains": "type:{ const:\"boss\" }, battle_id:{ type:\"string\" }",
+      "matches": [
+        {
+          "line": 320,
+          "excerpt": "            type:{ const:\"boss\" }, battle_id:{ type:\"string\" }, flag_id:{ type:\"string\" }"
+        }
+      ],
+      "finding": "battle_id metadata does not establish a battle scene renderer."
+    }
+  ],
+  "absence_scan": {
+    "terms": [
+      "battle-background",
+      "battleBackground",
+      "battleScene",
+      "combatScene"
+    ],
+    "files": [
+      {
+        "path": "assets.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "editor.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "index.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "minimum-maps.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/asset-library-browser.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/asset-library-io.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/asset-library-model.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/asset-library.css",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/cell-selection-channel.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/default-gameplay-assets.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/latest-request.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/monster-revision.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/pixel-editor-core.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-animation.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-atlas.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-autotile.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-browser.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-io.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-legacy-adapter.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-library-entry.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-map-refs.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-model.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-packer.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-slicer.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/tileset-validation.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-export-browser.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-gameplay-import.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-import-plan.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-import-preview.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-map-adapters.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-map.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-preview-model.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-preview.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "src/unified-visual-import.mjs",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "tileset.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      },
+      {
+        "path": "unified-preview.html",
+        "matches": {
+          "battle-background": 0,
+          "battleBackground": 0,
+          "battleScene": 0,
+          "combatScene": 0
+        }
+      }
+    ],
+    "limit": "Exact terms plus manual reading of render paths. No claim about external applications."
+  },
+  "decision": "Use rectangular tileset as storage carrier, batch-only battle-layout sidecar/compositor. No battle runtime integration, CSS or catalog changes in this scope batch."
+}

@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "target_count": 40,
+  "batch_size": 8,
+  "default_recommended_size": [
+    48,
+    48
+  ],
+  "monsters": [
+    {
+      "id": "moss_blob",
+      "name": "Moss Blob",
+      "family": "soft-body",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "small",
+        "early-game",
+        "plantlike"
+      ]
+    },
+    {
+      "id": "ember_moth",
+      "name": "Ember Moth",
+      "family": "flying",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "small",
+        "flying",
+        "fire"
+      ]
+    },
+    {
+      "id": "thorn_pod",
+      "name": "Thorn Pod",
+      "family": "plant",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "plant",
+        "early-game"
+      ]
+    },
+    {
+      "id": "cave_gnawer",
+      "name": "Cave Gnawer",
+      "family": "beast",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "beast",
+        "cave",
+        "small"
+      ]
+    },
+    {
+      "id": "rust_squire",
+      "name": "Rust Squire",
+      "family": "undead",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "undead",
+        "armor"
+      ]
+    },
+    {
+      "id": "bone_crow",
+      "name": "Bone Crow",
+      "family": "undead-flying",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "undead",
+        "flying"
+      ]
+    },
+    {
+      "id": "mud_lizard",
+      "name": "Mud Lizard",
+      "family": "reptile",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "reptile",
+        "swamp"
+      ]
+    },
+    {
+      "id": "crystal_imp",
+      "name": "Crystal Imp",
+      "family": "demon",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-001",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "demon",
+        "crystal",
+        "magic"
+      ]
+    },
+    {
+      "id": "lantern_slug",
+      "name": "Lantern Slug",
+      "family": "soft-body",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "small",
+        "cave",
+        "glow"
+      ]
+    },
+    {
+      "id": "storm_gnat",
+      "name": "Storm Gnat",
+      "family": "flying",
+      "tier": 1,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "small",
+        "flying",
+        "storm"
+      ]
+    },
+    {
+      "id": "root_jackal",
+      "name": "Root Jackal",
+      "family": "plant-beast",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "forest",
+        "beast",
+        "root"
+      ]
+    },
+    {
+      "id": "quarry_beetle",
+      "name": "Quarry Beetle",
+      "family": "insect",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "insect",
+        "stone",
+        "armor"
+      ]
+    },
+    {
+      "id": "ash_monk",
+      "name": "Ash Monk",
+      "family": "humanoid",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "humanoid",
+        "ash",
+        "staff"
+      ]
+    },
+    {
+      "id": "grave_mushroom",
+      "name": "Grave Mushroom",
+      "family": "fungus",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "fungus",
+        "graveyard",
+        "spore"
+      ]
+    },
+    {
+      "id": "reed_serpent",
+      "name": "Reed Serpent",
+      "family": "reptile",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "reptile",
+        "marsh",
+        "long-body"
+      ]
+    },
+    {
+      "id": "brass_wisp",
+      "name": "Brass Wisp",
+      "family": "magic-object",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-002",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "magic",
+        "metal",
+        "floating"
+      ]
+    },
+    {
+      "id": "dusk_bandit",
+      "name": "Dusk Bandit",
+      "family": "humanoid",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "humanoid",
+        "bandit",
+        "road"
+      ]
+    },
+    {
+      "id": "horned_mole",
+      "name": "Horned Mole",
+      "family": "beast",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "beast",
+        "burrow",
+        "horn"
+      ]
+    },
+    {
+      "id": "mire_crab",
+      "name": "Mire Crab",
+      "family": "crustacean",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "swamp",
+        "shell",
+        "claw"
+      ]
+    },
+    {
+      "id": "glass_bat",
+      "name": "Glass Bat",
+      "family": "flying",
+      "tier": 2,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 16,
+      "tags": [
+        "flying",
+        "crystal",
+        "cave"
+      ]
+    },
+    {
+      "id": "root_witch",
+      "name": "Root Witch",
+      "family": "humanoid-magic",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "humanoid",
+        "forest",
+        "magic"
+      ]
+    },
+    {
+      "id": "grave_hound",
+      "name": "Grave Hound",
+      "family": "undead-beast",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "undead",
+        "beast",
+        "graveyard"
+      ]
+    },
+    {
+      "id": "kiln_golem",
+      "name": "Kiln Golem",
+      "family": "construct",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "construct",
+        "fire",
+        "clay"
+      ]
+    },
+    {
+      "id": "frost_spore",
+      "name": "Frost Spore",
+      "family": "fungus",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-003",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "fungus",
+        "ice",
+        "spore"
+      ]
+    },
+    {
+      "id": "iron_toad",
+      "name": "Iron Toad",
+      "family": "amphibian",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "amphibian",
+        "metal",
+        "heavy"
+      ]
+    },
+    {
+      "id": "gale_harpy",
+      "name": "Gale Harpy",
+      "family": "demon-flying",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "flying",
+        "wind",
+        "demon"
+      ]
+    },
+    {
+      "id": "mask_raider",
+      "name": "Mask Raider",
+      "family": "humanoid",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "humanoid",
+        "mask",
+        "raider"
+      ]
+    },
+    {
+      "id": "crypt_warden",
+      "name": "Crypt Warden",
+      "family": "undead",
+      "tier": 3,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 24,
+      "tags": [
+        "undead",
+        "armor",
+        "crypt"
+      ]
+    },
+    {
+      "id": "salt_drake",
+      "name": "Salt Drake",
+      "family": "reptile",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "reptile",
+        "coast",
+        "scale"
+      ]
+    },
+    {
+      "id": "mirror_ooze",
+      "name": "Mirror Ooze",
+      "family": "soft-body",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "soft-body",
+        "reflective",
+        "magic"
+      ]
+    },
+    {
+      "id": "ember_knight",
+      "name": "Ember Knight",
+      "family": "construct",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "armor",
+        "fire",
+        "construct"
+      ]
+    },
+    {
+      "id": "thorn_wyrm",
+      "name": "Thorn Wyrm",
+      "family": "plant-reptile",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-004",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "plant",
+        "reptile",
+        "thorn"
+      ]
+    },
+    {
+      "id": "moon_horn_beast",
+      "name": "Moon Horn Beast",
+      "family": "upper-beast",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "beast",
+        "horn",
+        "night"
+      ]
+    },
+    {
+      "id": "storm_idol",
+      "name": "Storm Idol",
+      "family": "construct",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "construct",
+        "storm",
+        "floating"
+      ]
+    },
+    {
+      "id": "void_mantis",
+      "name": "Void Mantis",
+      "family": "insect",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "insect",
+        "void",
+        "blade"
+      ]
+    },
+    {
+      "id": "grave_oracle",
+      "name": "Grave Oracle",
+      "family": "undead-magic",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "undead",
+        "magic",
+        "oracle"
+      ]
+    },
+    {
+      "id": "lava_boar",
+      "name": "Lava Boar",
+      "family": "beast",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "beast",
+        "fire",
+        "heavy"
+      ]
+    },
+    {
+      "id": "crystal_wing",
+      "name": "Crystal Wing",
+      "family": "magic-flying",
+      "tier": 4,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        48,
+        48
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "flying",
+        "crystal",
+        "magic"
+      ]
+    },
+    {
+      "id": "marsh_colossus",
+      "name": "Marsh Colossus",
+      "family": "boss",
+      "tier": 5,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        64,
+        64
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "boss",
+        "swamp",
+        "large"
+      ]
+    },
+    {
+      "id": "eclipse_titan",
+      "name": "Eclipse Titan",
+      "family": "boss",
+      "tier": 5,
+      "status": "generated",
+      "batch": "batch-005",
+      "recommended_size": [
+        64,
+        64
+      ],
+      "recommended_colors": 32,
+      "tags": [
+        "boss",
+        "demon",
+        "large"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-08",
+  "reviewer": "Codex visual review",
+  "passed": true,
+  "viewed": [
+    "layout.svg",
+    "composite-640-cave_dungeon-eclipse_titan.png",
+    "browser-layout-320-cave_dungeon.png",
+    "browser-layout-640-forest.png",
+    "browser-library-fixture-640.png",
+    "browser-editor-fixture-320.png"
+  ],
+  "findings": [
+    "地平線・人物領域・接地帯・下部UIを図で区別できる。",
+    "ボス・浮遊人物が中央領域に入り、UIに重ならない。",
+    "既存UIの文字見本とカーソルは枠内に収まる。",
+    "素材管理gallery/detailは長方形を保持し、tileset編集一覧は縦長に変形する。原寸PNG/Atlas/編集canvasを確認基準とする。",
+    "既存採用版の半透明6体は元画像のalphaを保持した。"
+  ],
+  "raster_checks": {
+    "total": 240,
+    "exact": 210,
+    "semialpha_rounding_only": 30,
+    "max_channel_delta": 1,
+    "outside_semialpha_pixels": 0
+  },
+  "limitations": [
+    "背景は単色帯の検査fixture。生成予定の草原・森林・洞窟の構図やコントラストを合格扱いしない。",
+    "1体の敵の配置用。編成・影・当たり判定・戦闘ロジックは未実装。"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "chromium": "153.0.8010.0"
+  }
+}

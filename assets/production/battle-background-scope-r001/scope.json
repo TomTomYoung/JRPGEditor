@@ -1,0 +1,81 @@
+{
+  "status": "planned-not-produced",
+  "base_commit": "b897a9957d238ae385a8291a9a7f553cb1d2a29e",
+  "purpose": "Define battle background production using existing approved pixel sprites and UI candidate; no background/effect image generation in this scope batch.",
+  "themes": [
+    {
+      "id": "field",
+      "label": "草原",
+      "first_batch": true,
+      "horizon": "遠景の低い丘と空。中央の草地を平坦に保つ。",
+      "exclude": "中央の大岩・木・前景の高い草"
+    },
+    {
+      "id": "forest",
+      "label": "森林",
+      "first_batch": true,
+      "horizon": "奥行きのある林縁。幹と葉は左右・上側へ寄せる。",
+      "exclude": "中央を横切る幹・枝・強い木漏れ日"
+    },
+    {
+      "id": "desert",
+      "label": "砂漠",
+      "first_batch": false,
+      "horizon": "遠景の砂丘と平らな砂地",
+      "exclude": "中央の大きな岩・高コントラストの砂紋"
+    },
+    {
+      "id": "mountain",
+      "label": "山地",
+      "first_batch": false,
+      "horizon": "遠景の稜線と前方の平らな岩場",
+      "exclude": "足元の崖・急斜面・中央の岩柱"
+    },
+    {
+      "id": "swamp",
+      "label": "沼地",
+      "first_batch": false,
+      "horizon": "遠い葦と低い岸。中央は足場のある静かな地面",
+      "exclude": "中央を水没・遮蔽する葦や水面反射"
+    },
+    {
+      "id": "cave_dungeon",
+      "label": "洞窟・ダンジョン",
+      "first_batch": true,
+      "horizon": "壁と床の境界を地平線相当とする。暗い石壁と平らな床。",
+      "exclude": "中央の柱・鍾乳石・強い光源・階段・穴"
+    },
+    {
+      "id": "castle_interior",
+      "label": "城内",
+      "first_batch": false,
+      "horizon": "奥壁と床の境界。柱や旗は左右へ",
+      "exclude": "中央の玉座・柱・扉や床段差"
+    }
+  ],
+  "first_batch": [
+    "field",
+    "forest",
+    "cave_dungeon"
+  ],
+  "reason": "明るい屋外・側面の樹木を持つ自然・暗い屋内の3条件で、背景と人物の分離と共通レイアウトを先に確認する。",
+  "deferred": [
+    "desert",
+    "mountain",
+    "swamp",
+    "castle_interior"
+  ],
+  "catalog_collections_before": 78,
+  "catalog_collections_after_this_scope": 78,
+  "new_production_assets": 0,
+  "generation_calls": 0,
+  "fixtures": "色帯と幾何図だけ。生成背景や完成candidateとして登録しない。",
+  "excluded": [
+    "battle engine, encounter mapping, enemy placement/gameplay logic",
+    "multi-enemy or party formation",
+    "high-detail rendered/640 compositing, background removal, or converting monster source variants",
+    "new monster/shadow/effect/status/item assets",
+    "animation, parallax, camera movement",
+    "formal adoption or game apply"
+  ]
+}

@@ -1,0 +1,1057 @@
+{
+  "base_commit": "b897a9957d238ae385a8291a9a7f553cb1d2a29e",
+  "tree_sha": "02c55df69bda908f738d36544513c530fa78e121",
+  "truncated": false,
+  "total_blob_files": 6374,
+  "battle_asset_paths": [],
+  "runtime_paths": [
+    "assets.html",
+    "editor.html",
+    "index.html",
+    "minimum-maps.html",
+    "src/asset-library-browser.mjs",
+    "src/asset-library-io.mjs",
+    "src/asset-library-model.mjs",
+    "src/asset-library.css",
+    "src/cell-selection-channel.mjs",
+    "src/default-gameplay-assets.mjs",
+    "src/latest-request.mjs",
+    "src/monster-revision.mjs",
+    "src/pixel-editor-core.mjs",
+    "src/tileset-animation.mjs",
+    "src/tileset-atlas.mjs",
+    "src/tileset-autotile.mjs",
+    "src/tileset-browser.mjs",
+    "src/tileset-io.mjs",
+    "src/tileset-legacy-adapter.mjs",
+    "src/tileset-library-entry.mjs",
+    "src/tileset-map-refs.mjs",
+    "src/tileset-model.mjs",
+    "src/tileset-packer.mjs",
+    "src/tileset-slicer.mjs",
+    "src/tileset-validation.mjs",
+    "src/unified-export-browser.mjs",
+    "src/unified-gameplay-import.mjs",
+    "src/unified-import-plan.mjs",
+    "src/unified-import-preview.mjs",
+    "src/unified-map-adapters.mjs",
+    "src/unified-map.mjs",
+    "src/unified-preview-model.mjs",
+    "src/unified-preview.mjs",
+    "src/unified-visual-import.mjs",
+    "tileset.html",
+    "unified-preview.html"
+  ],
+  "entries": [
+    {
+      "path": "assets.html",
+      "sha": "f077582b1d49dbcc958bc3efb1ec4fc8b080261f",
+      "size": 7820
+    },
+    {
+      "path": "assets/catalog.json",
+      "sha": "49d766db280f1949c0bb4cee47d137f07df37e75",
+      "size": 33259
+    },
+    {
+      "path": "assets/monsters/approved/ash_monk.png",
+      "sha": "e357172b9369ee7bf6a2b74f513edf77986a16ab",
+      "size": 648
+    },
+    {
+      "path": "assets/monsters/approved/bone_crow.png",
+      "sha": "d04b3bb2e339a20b9893c1433b8bf790ceda7fd0",
+      "size": 474
+    },
+    {
+      "path": "assets/monsters/approved/brass_wisp.png",
+      "sha": "0d621b9808164fd6c0885c475cb87b560f4e2c98",
+      "size": 446
+    },
+    {
+      "path": "assets/monsters/approved/cave_gnawer.png",
+      "sha": "4002a08abb953b0c265b07d39ff21cb5b223af07",
+      "size": 382
+    },
+    {
+      "path": "assets/monsters/approved/crypt_warden.png",
+      "sha": "e78aa8019ef3515778dad6557048780bd104df33",
+      "size": 677
+    },
+    {
+      "path": "assets/monsters/approved/crystal_imp.png",
+      "sha": "afee701f23554e015bafcc52788dd8005fc82c1f",
+      "size": 413
+    },
+    {
+      "path": "assets/monsters/approved/crystal_wing.png",
+      "sha": "88bee0cf2ed07822fec96edd5b46711d469cb19e",
+      "size": 621
+    },
+    {
+      "path": "assets/monsters/approved/dusk_bandit.png",
+      "sha": "baf1a9923b38c5519bb24595dedd5b2030231ebf",
+      "size": 554
+    },
+    {
+      "path": "assets/monsters/approved/eclipse_titan.png",
+      "sha": "ff268bcf7afa515c4f60630e902cb90509fdd8db",
+      "size": 1057
+    },
+    {
+      "path": "assets/monsters/approved/ember_knight.png",
+      "sha": "7c410c16d91fd85a43ccc1ead7df86a5676ef9e9",
+      "size": 626
+    },
+    {
+      "path": "assets/monsters/approved/ember_moth.png",
+      "sha": "f5d8ca3620a7b63bf2caa85a735a4fce3d0b6ebe",
+      "size": 383
+    },
+    {
+      "path": "assets/monsters/approved/frost_spore.png",
+      "sha": "e538e0d87dc78098eee259905287470f082c66c6",
+      "size": 664
+    },
+    {
+      "path": "assets/monsters/approved/gale_harpy.png",
+      "sha": "9f5f3378b9c78db2236a37a3e93d22bff8e17e54",
+      "size": 867
+    },
+    {
+      "path": "assets/monsters/approved/glass_bat.png",
+      "sha": "0a6edd83b71a4d15e89069acacc8cd978a542adf",
+      "size": 736
+    },
+    {
+      "path": "assets/monsters/approved/grave_hound.png",
+      "sha": "ab3fa52208d74aec27fc80b18a0690d1e6293da8",
+      "size": 447
+    },
+    {
+      "path": "assets/monsters/approved/grave_mushroom.png",
+      "sha": "551087c67c47f77764e59f7d9519d09164b05976",
+      "size": 415
+    },
+    {
+      "path": "assets/monsters/approved/grave_oracle.png",
+      "sha": "24c84450553b0911ba527153bc7abbfa16184c48",
+      "size": 562
+    },
+    {
+      "path": "assets/monsters/approved/horned_mole.png",
+      "sha": "cdd973953b6fb026a27c3ace4f4024524eb6382c",
+      "size": 629
+    },
+    {
+      "path": "assets/monsters/approved/iron_toad.png",
+      "sha": "f38ed64b962a38787d5c90844fc2f60cd7c49058",
+      "size": 771
+    },
+    {
+      "path": "assets/monsters/approved/kiln_golem.png",
+      "sha": "6cf61789f673e42cf594b61527dd4230e76e6de1",
+      "size": 588
+    },
+    {
+      "path": "assets/monsters/approved/lantern_slug.png",
+      "sha": "b848456a4d0f032414a8d440e42edb9c3734604f",
+      "size": 423
+    },
+    {
+      "path": "assets/monsters/approved/lava_boar.png",
+      "sha": "408b9326f299caa28a6c3343829d7dea7801ed69",
+      "size": 646
+    },
+    {
+      "path": "assets/monsters/approved/marsh_colossus.png",
+      "sha": "80d15f4a03071ef968b1265c66cff5315703fdd7",
+      "size": 863
+    },
+    {
+      "path": "assets/monsters/approved/mask_raider.png",
+      "sha": "b7457416e41301e1de460cf11db27e225cf27007",
+      "size": 524
+    },
+    {
+      "path": "assets/monsters/approved/mire_crab.png",
+      "sha": "8e0f996e819d223636df8f9acd011fa80cf798ed",
+      "size": 592
+    },
+    {
+      "path": "assets/monsters/approved/mirror_ooze.png",
+      "sha": "6489edf28ff1f509d8f0e834050723fddbec1397",
+      "size": 556
+    },
+    {
+      "path": "assets/monsters/approved/moon_horn_beast.png",
+      "sha": "7752a765578c4de05681beb8f291a8e3585238b8",
+      "size": 658
+    },
+    {
+      "path": "assets/monsters/approved/moss_blob.png",
+      "sha": "bebb8b1f1e7af15524d09a40857444728d6e67f1",
+      "size": 453
+    },
+    {
+      "path": "assets/monsters/approved/mud_lizard.png",
+      "sha": "023aa60b3179533aa3254d2bf739675b76ecf86d",
+      "size": 401
+    },
+    {
+      "path": "assets/monsters/approved/quarry_beetle.png",
+      "sha": "48c67a02d03854343985b14996f129c82ba5bc16",
+      "size": 450
+    },
+    {
+      "path": "assets/monsters/approved/reed_serpent.png",
+      "sha": "f2a509fd36f2bc82c026cbcaf1632ca1a9003548",
+      "size": 425
+    },
+    {
+      "path": "assets/monsters/approved/root_jackal.png",
+      "sha": "c9a34c43d8b4eadb82346ab968a543df88e4df88",
+      "size": 415
+    },
+    {
+      "path": "assets/monsters/approved/root_witch.png",
+      "sha": "81dda81ec87b28131cc636525d178b0ae82bf75e",
+      "size": 651
+    },
+    {
+      "path": "assets/monsters/approved/rust_squire.png",
+      "sha": "76f52e8c5d84fbc89fedd9ef64026f45b421e66d",
+      "size": 461
+    },
+    {
+      "path": "assets/monsters/approved/salt_drake.png",
+      "sha": "d4fe7a0f870053ac4b8818009e35a27f043e64e5",
+      "size": 659
+    },
+    {
+      "path": "assets/monsters/approved/storm_gnat.png",
+      "sha": "4bb91b59a95f22b4c95e1e5e402ac8add133ce9f",
+      "size": 438
+    },
+    {
+      "path": "assets/monsters/approved/storm_idol.png",
+      "sha": "54fb4609542ee02bbb63f47e72304d81c16e369c",
+      "size": 505
+    },
+    {
+      "path": "assets/monsters/approved/thorn_pod.png",
+      "sha": "0c0c7537af76f5ef7986ce27a5c5531ead3ac75d",
+      "size": 445
+    },
+    {
+      "path": "assets/monsters/approved/thorn_wyrm.png",
+      "sha": "75dbfd683c1c7cc780991eedde92cd814eb8e415",
+      "size": 532
+    },
+    {
+      "path": "assets/monsters/approved/void_mantis.png",
+      "sha": "465b1138d79c4daac8c4eb00c6b7ae2a4cbe4925",
+      "size": 722
+    },
+    {
+      "path": "assets/monsters/large/640/ash_monk.png",
+      "sha": "eef75b05d288f79e12773d39a1e8ce42ba8a4491",
+      "size": 4495
+    },
+    {
+      "path": "assets/monsters/large/640/bone_crow.png",
+      "sha": "a6d7dd6bcfe6a182c0e92774aaf6ec52aa88274b",
+      "size": 5202
+    },
+    {
+      "path": "assets/monsters/large/640/brass_wisp.png",
+      "sha": "cf353d3f255d60b9fdc34865bdcdecaa6e724f1d",
+      "size": 5282
+    },
+    {
+      "path": "assets/monsters/large/640/cave_gnawer.png",
+      "sha": "b9393db16baf0d9e1cfd002c5b83f03fab1ae9b1",
+      "size": 4549
+    },
+    {
+      "path": "assets/monsters/large/640/crypt_warden.png",
+      "sha": "2657290ecc3a2c7283d1b5ab5aa502f2a7e4f300",
+      "size": 5470
+    },
+    {
+      "path": "assets/monsters/large/640/crystal_imp.png",
+      "sha": "778c65f6c60197fa01120c894c507aab30fd6034",
+      "size": 5073
+    },
+    {
+      "path": "assets/monsters/large/640/crystal_wing.png",
+      "sha": "8aca684247572d43e3d21cf6b5c12da99bff7753",
+      "size": 5475
+    },
+    {
+      "path": "assets/monsters/large/640/dusk_bandit.png",
+      "sha": "8fa607ff72be383a73e306159494b290997cfad0",
+      "size": 4257
+    },
+    {
+      "path": "assets/monsters/large/640/eclipse_titan.png",
+      "sha": "1aa215216e8a604165e33936ff4e4a49e35c5192",
+      "size": 7108
+    },
+    {
+      "path": "assets/monsters/large/640/ember_knight.png",
+      "sha": "6b89985540efae1db8bd0f037279f2c2392de640",
+      "size": 5442
+    },
+    {
+      "path": "assets/monsters/large/640/ember_moth.png",
+      "sha": "8c17e820e428e0069cd7513bc0731851cc7c6067",
+      "size": 4832
+    },
+    {
+      "path": "assets/monsters/large/640/frost_spore.png",
+      "sha": "7048693c8b6d25034b3af2d0deca75e3d01cbb59",
+      "size": 4388
+    },
+    {
+      "path": "assets/monsters/large/640/gale_harpy.png",
+      "sha": "cc7d404c0f796110c8a09c12b302a7659129fc00",
+      "size": 5866
+    },
+    {
+      "path": "assets/monsters/large/640/glass_bat.png",
+      "sha": "e51484822945774ec0b50ecd816b26afb81e3042",
+      "size": 4701
+    },
+    {
+      "path": "assets/monsters/large/640/grave_hound.png",
+      "sha": "522954146ebe168288c9d54b7e663596aaa8e0cc",
+      "size": 5678
+    },
+    {
+      "path": "assets/monsters/large/640/grave_mushroom.png",
+      "sha": "d3fc45cc1c9dc719197a7206b81acabe78a4decb",
+      "size": 4318
+    },
+    {
+      "path": "assets/monsters/large/640/grave_oracle.png",
+      "sha": "fa4d8827c34ae85300486fee340ae4220d6ec5d3",
+      "size": 5387
+    },
+    {
+      "path": "assets/monsters/large/640/horned_mole.png",
+      "sha": "73852aaaa555f0e9dde650c885386be25e7c4ed8",
+      "size": 4220
+    },
+    {
+      "path": "assets/monsters/large/640/iron_toad.png",
+      "sha": "75780abd7faf837fad8c2ae5394d634116c843a7",
+      "size": 5162
+    },
+    {
+      "path": "assets/monsters/large/640/kiln_golem.png",
+      "sha": "98bf17ad0cd4c3fd087c8ff214d2c6daadf7b947",
+      "size": 5517
+    },
+    {
+      "path": "assets/monsters/large/640/lantern_slug.png",
+      "sha": "3e716100a7dd8e93d132ae08c22153eca99ccc57",
+      "size": 4684
+    },
+    {
+      "path": "assets/monsters/large/640/lava_boar.png",
+      "sha": "ae9d1eb2356c64d44c75936479def434f3ccd396",
+      "size": 5889
+    },
+    {
+      "path": "assets/monsters/large/640/marsh_colossus.png",
+      "sha": "301f6f5380991f5bf48b05725c1715ddf96b6c2c",
+      "size": 7000
+    },
+    {
+      "path": "assets/monsters/large/640/mask_raider.png",
+      "sha": "02d568ae01d5f58cda88a719a1141e4181e6449a",
+      "size": 6215
+    },
+    {
+      "path": "assets/monsters/large/640/mire_crab.png",
+      "sha": "f8a0a6f6f35f3061a6a47db4b54c6514b51614ba",
+      "size": 4593
+    },
+    {
+      "path": "assets/monsters/large/640/mirror_ooze.png",
+      "sha": "06a8c8d93a91542c642b47d50aa43bfc9fb1b30a",
+      "size": 4524
+    },
+    {
+      "path": "assets/monsters/large/640/moon_horn_beast.png",
+      "sha": "bd5cfafcd4f74375f7b5fa9a44f5f100bca4b874",
+      "size": 5780
+    },
+    {
+      "path": "assets/monsters/large/640/moss_blob.png",
+      "sha": "1ef139c25bba09e1f562a880fcd6581c523edb0c",
+      "size": 4594
+    },
+    {
+      "path": "assets/monsters/large/640/mud_lizard.png",
+      "sha": "98c43095dee5d08c773987ef22566fc1e727869a",
+      "size": 4850
+    },
+    {
+      "path": "assets/monsters/large/640/quarry_beetle.png",
+      "sha": "8d6f984feb8e4323b297fd565f668d6ce7a4be21",
+      "size": 5051
+    },
+    {
+      "path": "assets/monsters/large/640/reed_serpent.png",
+      "sha": "e02378a448aca34ddb928bf2c7855ffa6381920d",
+      "size": 6240
+    },
+    {
+      "path": "assets/monsters/large/640/root_jackal.png",
+      "sha": "d67ff78e65746df21a8fe91fb5ba8b54369935fd",
+      "size": 4697
+    },
+    {
+      "path": "assets/monsters/large/640/root_witch.png",
+      "sha": "534414164987a698826dbbb9149a498bf5d2b70e",
+      "size": 4817
+    },
+    {
+      "path": "assets/monsters/large/640/rust_squire.png",
+      "sha": "fe62a5fc7fb36184b6521836a88065931e1495e5",
+      "size": 5897
+    },
+    {
+      "path": "assets/monsters/large/640/salt_drake.png",
+      "sha": "f47ac27569fd9d70d403ea62cc5adbfcdd34dc48",
+      "size": 4789
+    },
+    {
+      "path": "assets/monsters/large/640/storm_gnat.png",
+      "sha": "ccaa56e88f335165018db83fb562fecd307c1a3b",
+      "size": 4411
+    },
+    {
+      "path": "assets/monsters/large/640/storm_idol.png",
+      "sha": "3925d3093c07d0584c6b4d313f2da183b74dd178",
+      "size": 5146
+    },
+    {
+      "path": "assets/monsters/large/640/thorn_pod.png",
+      "sha": "c2f9f6262ecc04c42b885859ee291ce44919d48a",
+      "size": 4636
+    },
+    {
+      "path": "assets/monsters/large/640/thorn_wyrm.png",
+      "sha": "084a23a4bcd2f1db6b59695ce663c70492d8b174",
+      "size": 5728
+    },
+    {
+      "path": "assets/monsters/large/640/void_mantis.png",
+      "sha": "0e49e9612104dda74a12cfb8c6f0339a54566728",
+      "size": 6290
+    },
+    {
+      "path": "assets/monsters/large/manifest.json",
+      "sha": "990b350d2a75d0814a8e4630b4d7a3e4cbfe1f03",
+      "size": 29633
+    },
+    {
+      "path": "assets/monsters/manifest.json",
+      "sha": "c90c58ee8d69719eb18749d91086149002de30ed",
+      "size": 16190
+    },
+    {
+      "path": "assets/monsters/rendered/640/ash_monk.png",
+      "sha": "4f791671601369cde3d4ab6b7513bf1f3bfc5fcf",
+      "size": 809317
+    },
+    {
+      "path": "assets/monsters/rendered/640/bone_crow.png",
+      "sha": "e665fa66f0dd932ca4fbd43c43cd7bc108ae55c3",
+      "size": 658616
+    },
+    {
+      "path": "assets/monsters/rendered/640/bone_crow.webp",
+      "sha": "e8e07004a0fb4ea0dda586610fb42e65c4aa746d",
+      "size": 15009
+    },
+    {
+      "path": "assets/monsters/rendered/640/brass_wisp.png",
+      "sha": "f08e1d367d7f4c78a086a652515849ee80813619",
+      "size": 684944
+    },
+    {
+      "path": "assets/monsters/rendered/640/cave_gnawer.png",
+      "sha": "f2ac359ab85de94c64c87a86924bd19ef9b21a7e",
+      "size": 733103
+    },
+    {
+      "path": "assets/monsters/rendered/640/crypt_warden.png",
+      "sha": "f6767322ca6808791779e7d0b0153971df03628a",
+      "size": 570079
+    },
+    {
+      "path": "assets/monsters/rendered/640/crystal_imp.png",
+      "sha": "40c538e24307e61ce32d6e81649a515b2a1a0faa",
+      "size": 654626
+    },
+    {
+      "path": "assets/monsters/rendered/640/crystal_wing.png",
+      "sha": "65cfe949ae583eb864326c68b169e3ed2174cd4f",
+      "size": 445339
+    },
+    {
+      "path": "assets/monsters/rendered/640/dusk_bandit.png",
+      "sha": "c2b242ac73144b260173495e2ed1bd4e48b8fc30",
+      "size": 508201
+    },
+    {
+      "path": "assets/monsters/rendered/640/eclipse_titan.png",
+      "sha": "44bc2cae864a0aeb71b5fbc2bf912a61bc143231",
+      "size": 715722
+    },
+    {
+      "path": "assets/monsters/rendered/640/ember_imp_variant.png",
+      "sha": "6c81896b9bd253b47d41b5d6e0378db3ffa6f808",
+      "size": 641587
+    },
+    {
+      "path": "assets/monsters/rendered/640/ember_knight.png",
+      "sha": "8819e4901972994c06e4201a7bce1ef52bc5517e",
+      "size": 452361
+    },
+    {
+      "path": "assets/monsters/rendered/640/ember_moth.png",
+      "sha": "cda70935f11c56c4b6476c69f038aeda1902d90c",
+      "size": 583963
+    },
+    {
+      "path": "assets/monsters/rendered/640/frost_spore.png",
+      "sha": "7345c6d05c8802f0b8922694f5abde8cb0dfbdde",
+      "size": 673861
+    },
+    {
+      "path": "assets/monsters/rendered/640/gale_harpy.png",
+      "sha": "d2d8c17c3c7b5d2508565446542c1ce8612734e6",
+      "size": 568201
+    },
+    {
+      "path": "assets/monsters/rendered/640/glass_bat.png",
+      "sha": "33aba5190609887cea72ca7eb7d887e09af3ce1b",
+      "size": 661174
+    },
+    {
+      "path": "assets/monsters/rendered/640/grave_hound.png",
+      "sha": "9b3175c64b7d87addd0050b97db4c274821e9757",
+      "size": 634362
+    },
+    {
+      "path": "assets/monsters/rendered/640/grave_hound.webp",
+      "sha": "c0e44e7e1de6451691d081022bfbdc8e248831d8",
+      "size": 15008
+    },
+    {
+      "path": "assets/monsters/rendered/640/grave_mushroom.png",
+      "sha": "db84ec257df01c1edb721d1d266db76e9c5866c1",
+      "size": 732056
+    },
+    {
+      "path": "assets/monsters/rendered/640/grave_oracle.png",
+      "sha": "744b8467905c0a891ba52ddc257032c3f27101d3",
+      "size": 616724
+    },
+    {
+      "path": "assets/monsters/rendered/640/horned_mole.png",
+      "sha": "1820b1d5bfba51939bf4312b66f957cabc5184b2",
+      "size": 534912
+    },
+    {
+      "path": "assets/monsters/rendered/640/iron_toad.png",
+      "sha": "fa2f6f02f0f8da064dc69c2802f51cbbdec0c22d",
+      "size": 741818
+    },
+    {
+      "path": "assets/monsters/rendered/640/kiln_golem.png",
+      "sha": "21227271cca9f26fe542ae524c0d352a57a4e962",
+      "size": 628274
+    },
+    {
+      "path": "assets/monsters/rendered/640/lantern_slug.png",
+      "sha": "75191485d7d70c2aac13b998edcfc65f93313809",
+      "size": 598263
+    },
+    {
+      "path": "assets/monsters/rendered/640/lava_boar.png",
+      "sha": "4bf6ee84b07fe2fc96d77b92dfac1602f805a245",
+      "size": 655399
+    },
+    {
+      "path": "assets/monsters/rendered/640/marsh_colossus.png",
+      "sha": "931d1e8d837720c2b097ff219a361ba2898686aa",
+      "size": 777956
+    },
+    {
+      "path": "assets/monsters/rendered/640/mask_raider.png",
+      "sha": "8bf79f09d3258b1e8b152fe0870874b78e35b745",
+      "size": 627053
+    },
+    {
+      "path": "assets/monsters/rendered/640/mask_raider.webp",
+      "sha": "0d6aa5da3d056314a527be2c9411b26557900363",
+      "size": 15009
+    },
+    {
+      "path": "assets/monsters/rendered/640/mire_crab.png",
+      "sha": "efbc3b6716e36998da1d8069e5c654f12f96d4c0",
+      "size": 742218
+    },
+    {
+      "path": "assets/monsters/rendered/640/mirror_ooze.png",
+      "sha": "6eddd696cabf34753fe303e7e119957e8b7a2cda",
+      "size": 479203
+    },
+    {
+      "path": "assets/monsters/rendered/640/moon_horn_beast.png",
+      "sha": "875f19d7f2723c3e12f1de0b5b4fb574d7929bb8",
+      "size": 627546
+    },
+    {
+      "path": "assets/monsters/rendered/640/moss_blob.png",
+      "sha": "063805c1bef62b5c77f9d8764869fddf2dc827fb",
+      "size": 720698
+    },
+    {
+      "path": "assets/monsters/rendered/640/mud_lizard.png",
+      "sha": "32309d6e7da76f3ef515661ca1748adc9ad459e9",
+      "size": 687745
+    },
+    {
+      "path": "assets/monsters/rendered/640/plague_moth_shaman.png",
+      "sha": "1f6adf54654d644e5b20d2b10be5c6a42fa881d9",
+      "size": 727911
+    },
+    {
+      "path": "assets/monsters/rendered/640/quarry_beetle.png",
+      "sha": "13f28268bedcb9687059424194533c02dd5e7977",
+      "size": 750234
+    },
+    {
+      "path": "assets/monsters/rendered/640/reed_serpent.png",
+      "sha": "8d7260608e6a864bf296d09b395492d0fc7289ea",
+      "size": 611896
+    },
+    {
+      "path": "assets/monsters/rendered/640/root_jackal.png",
+      "sha": "853c25f7361f86b72d3d3bb94bf9fa28e480bbb2",
+      "size": 722379
+    },
+    {
+      "path": "assets/monsters/rendered/640/root_witch.png",
+      "sha": "f4e9b6df9a68fd970e0361beb97ae37359b6a31e",
+      "size": 611322
+    },
+    {
+      "path": "assets/monsters/rendered/640/rust_squire.png",
+      "sha": "8de24b6ecffedf5a54f84e0b04abd47f689ccbbe",
+      "size": 643311
+    },
+    {
+      "path": "assets/monsters/rendered/640/rust_squire.webp",
+      "sha": "4edfb9ff462ab2be7b35d5a43c134b8615201882",
+      "size": 14999
+    },
+    {
+      "path": "assets/monsters/rendered/640/salt_drake.png",
+      "sha": "a5ab392563e610759bd0a86e11efc3a74cb143c1",
+      "size": 622703
+    },
+    {
+      "path": "assets/monsters/rendered/640/storm_gnat.png",
+      "sha": "eea96dc2d0725e5d19fa35904880e57d411ac0a8",
+      "size": 709226
+    },
+    {
+      "path": "assets/monsters/rendered/640/storm_idol.png",
+      "sha": "b23abdfdf74b573509929070ce533abbdac9eb89",
+      "size": 549221
+    },
+    {
+      "path": "assets/monsters/rendered/640/thorn_pod.png",
+      "sha": "3a6ef7eb4c6d28d91ecdf8f5fbd662ca5b6f5393",
+      "size": 689711
+    },
+    {
+      "path": "assets/monsters/rendered/640/thorn_wyrm.png",
+      "sha": "9c732a60a4227db7586491fab7a1cc8cf52042bc",
+      "size": 702442
+    },
+    {
+      "path": "assets/monsters/rendered/640/thorn_wyrm.webp",
+      "sha": "29af265331b04c8a9ca84668d7866d120ae81865",
+      "size": 15009
+    },
+    {
+      "path": "assets/monsters/rendered/640/void_mantis.png",
+      "sha": "819a4d7cb390b7bc534f2dcb8ad0d69c8fa50066",
+      "size": 548974
+    },
+    {
+      "path": "assets/monsters/rendered/manifest.json",
+      "sha": "4cb049f53f81123adf839b27b9834bebd14dc55b",
+      "size": 11341
+    },
+    {
+      "path": "assets/monsters/roster.json",
+      "sha": "68380a47846eca194cfb607966fbc60c8cd980e1",
+      "size": 13618
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/atlas.png",
+      "sha": "7b483b81927643e70ae32ceb0a4b10096803090c",
+      "size": 635
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "sha": "c54cb03786075e39aa1a1809bf2a4cb93256c7ba",
+      "size": 9364
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/cursor_right.png",
+      "sha": "73c21f644fe3b7ccd4fc97d9c8d64ea2ec888826",
+      "size": 153
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_down.png",
+      "sha": "3869ae431bb8af4feb8c9079722ed585452cb88a",
+      "size": 123
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_up.png",
+      "sha": "17ff4be00f66aa269830f084b7e173156b5d680f",
+      "size": 130
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/selection_marker.png",
+      "sha": "0abc166ff95617faa5444895324d4cce951a0fb1",
+      "size": 193
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_center.png",
+      "sha": "877c88a0b042d9ef195d9492fbac918e07a709a8",
+      "size": 86
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_e.png",
+      "sha": "ba7b9d3557a9bf04c5a2afa7475a7da31945a400",
+      "size": 100
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_n.png",
+      "sha": "587ba64517003c7ec1dfc1697c6d389f0b2983ec",
+      "size": 99
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_ne.png",
+      "sha": "32f93826c4fb48746fae036b2da834dcf5b6a923",
+      "size": 123
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_nw.png",
+      "sha": "e70e5209bbd016ce444957f444a831df7dee50df",
+      "size": 114
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_s.png",
+      "sha": "3d49d713b469469df58dc0dbe4d2816ff235d522",
+      "size": 100
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_se.png",
+      "sha": "5a52920404f49f311d81e0344ef8a02c7d9ff1c7",
+      "size": 124
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_sw.png",
+      "sha": "4f4d6097f8dbeb9588cb819d6b4b83278644a84e",
+      "size": 115
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_w.png",
+      "sha": "286f1fc26a2f7a2ca912d258d2401baa448cd69b",
+      "size": 97
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/atlas.png",
+      "sha": "e084cffab75cafbb7c889c54e70653a2179688ca",
+      "size": 1347
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "sha": "748986a2a7e74c7f0f88efe5ee39ca70c599d0f3",
+      "size": 9379
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/cursor_right.png",
+      "sha": "08244200802beeb2a9d59c3ba096a310356992b6",
+      "size": 388
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_down.png",
+      "sha": "65dfeb47c0b0e73fc702b6acac83997ac7625356",
+      "size": 236
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_up.png",
+      "sha": "62159ba06c3d7ab7c51d4bd4b06129599057278b",
+      "size": 217
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/selection_marker.png",
+      "sha": "88a179ae8448177d6c743f414735d9d4725ba3ab",
+      "size": 398
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_center.png",
+      "sha": "303f313c53169ce5c2557fc515b411c2528cb6be",
+      "size": 110
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_e.png",
+      "sha": "9e1d2cbb8c243ec82a6da68db41342424625eaf0",
+      "size": 134
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_n.png",
+      "sha": "8d6722e4aad1732c5aa9d23175ca45dc6dd3bb03",
+      "size": 132
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_ne.png",
+      "sha": "02c739f44bf91a309cb8fc75f166577fa54ea087",
+      "size": 157
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_nw.png",
+      "sha": "b244465cb0dd3ffd2c8fbfa5d800a04b8ff93d78",
+      "size": 144
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_s.png",
+      "sha": "a7a6bbf8b7670e978d9baf648ab9ca0f8eee4921",
+      "size": 133
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_se.png",
+      "sha": "2a2401cfcc17ad96e38a3253bd64345158880f8a",
+      "size": 154
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_sw.png",
+      "sha": "187520efed852a81ca7054408e3db7cd17c6a335",
+      "size": 157
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_w.png",
+      "sha": "7bdd840d0ac1aeeb99be2d3e39b0a0461c8496ef",
+      "size": 128
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/ui-layout.json",
+      "sha": "83182852934512c4231ecd7a66d7886c4d62b4fc",
+      "size": 4055
+    },
+    {
+      "path": "doc/asset-production-plan.md",
+      "sha": "7151556c3ce9358781ea7e3cad7c8de4ecf8e6df",
+      "size": 68761
+    },
+    {
+      "path": "doc/monster-rendered-640.md",
+      "sha": "8ccdb29045afc7f663e243cd90764d6f96ea7fc8",
+      "size": 4096
+    },
+    {
+      "path": "editor.html",
+      "sha": "ef3386862c40daff1ebc5d1b0dbed36c16f3a3c6",
+      "size": 220384
+    },
+    {
+      "path": "index.html",
+      "sha": "0fd0cb18ab63d696784802dd7f2e45fb0c944f3b",
+      "size": 50343
+    },
+    {
+      "path": "minimum-maps.html",
+      "sha": "1755fc818a1bd1ab32afc33116b096e9ea8257bd",
+      "size": 2343
+    },
+    {
+      "path": "scripts/build-monster-640.mjs",
+      "sha": "9c964eb96cf2b27350f5c0f87c8d10d36055ce09",
+      "size": 8397
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "sha": "673664f96f28253f0c3daec5f7da2de4f1a2772f",
+      "size": 21200
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "sha": "e12ba2e3af2af5b4028a7dfb18b1bcf049e2db8e",
+      "size": 4046
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "sha": "9fb6046e319832d6394b0d39c8fa9a481b1e0482",
+      "size": 9210
+    },
+    {
+      "path": "src/asset-library.css",
+      "sha": "17ccc7532b1aef5a267e22ca0f26646903174c99",
+      "size": 8480
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "sha": "4340c4e5739216b59fb597fdb5db11894df55f83",
+      "size": 1655
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "sha": "274aeb01e6530094731203bf211741dbde136bdb",
+      "size": 3380
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "sha": "cfa32d929ad1d0d6a8a0d281823e9017f1df70ee",
+      "size": 383
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "sha": "ff8f634f8014b91d8acf122bfb4af2b9761730cd",
+      "size": 3786
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "sha": "5dc7cdabe804389b1027534060e16b5b76e2a79d",
+      "size": 4908
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "sha": "a65e031fa9a13ce9eb46cdcaf9715c476147528e",
+      "size": 3045
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "sha": "bffb58aeff6a41f330db3a037395fbf5c4a80b12",
+      "size": 2748
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "sha": "e4661a0bf6cf4d350529638c4ca13658d8fb9b06",
+      "size": 3413
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "sha": "818141823ec9ec21dea6ea5a02433880a1d15f50",
+      "size": 29892
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "sha": "b9fc2dc745290d5a0deb8c44aa453d4e869bdf7f",
+      "size": 3521
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "sha": "3f0b4f3b6963afcad0757426f8e7d9967856d6be",
+      "size": 1669
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "sha": "713874c6de8f107bced81a01504284fb9b2677f7",
+      "size": 3675
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "sha": "b03545c42c09f7632be9e85fd9a109d80458fa78",
+      "size": 1494
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "sha": "20d62730187697c99946a01684264ba1e0eaf6d6",
+      "size": 2970
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "sha": "c23b31ad105bf9d3bdbda990a31d7d9bab5a3683",
+      "size": 3366
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "sha": "2fbc18ace587692753e973c1dc5cb7b82e97afc3",
+      "size": 3043
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "sha": "0bf9b3412286acd512fde7044b0d917ceb750b5f",
+      "size": 5171
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "sha": "c091a53cbdc8104944dbbae438c5c0d48ba0a561",
+      "size": 1419
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "sha": "7842048ec10abd76f0cd70ae3fb2680432b43c15",
+      "size": 2114
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "sha": "40eadceeaf0413eef0aa26d02aa6e3f006993160",
+      "size": 2331
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "sha": "b653fe9cc70eaddc4743a5b54dab66f052fd3d41",
+      "size": 3152
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "sha": "51614db5ebc9dfb4687c5736e58344cc6e0dbcd5",
+      "size": 3438
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "sha": "9a7468fd4c324baf2d09cf10af565cda326fc1ce",
+      "size": 8241
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "sha": "d138b8d1b5f4b1ed6275b3b22a08051e9b4bfed3",
+      "size": 1091
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "sha": "f79c6ae78912398a3523da1c4d9900b512aebc3a",
+      "size": 6544
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "sha": "026f9f8900a3941e2e1f3a4712ad03072e704e8f",
+      "size": 2264
+    },
+    {
+      "path": "tileset.html",
+      "sha": "38c6b9d4f69e82572e28b28584faae34af806aa7",
+      "size": 9947
+    },
+    {
+      "path": "unified-preview.html",
+      "sha": "ed57d321aff536588f32a3fa169d29e26f3ee844",
+      "size": 3746
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "actual_catalog_collections": 78,
+  "actual_catalog_unchanged": true,
+  "temporary_fixture_collections": 2,
+  "unsupported_background_kind_rejected": true,
+  "results": [
+    {
+      "collection": "battle-background-preflight-640",
+      "tile_size": {
+        "width": 640,
+        "height": 480
+      },
+      "tiles": 3,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "flat_sample_cells": 3,
+      "status": "design-fixture"
+    },
+    {
+      "collection": "battle-background-preflight-320",
+      "tile_size": {
+        "width": 320,
+        "height": 240
+      },
+      "tiles": 3,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "flat_sample_cells": 3,
+      "status": "design-fixture"
+    }
+  ]
+}
