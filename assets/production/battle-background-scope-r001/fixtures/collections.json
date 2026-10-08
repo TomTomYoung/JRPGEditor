@@ -1,0 +1,22 @@
+{
+  "test_only": true,
+  "actual_catalog_unchanged": true,
+  "collections": [
+    {
+      "id": "battle-background-preflight-640",
+      "name": "GEOMETRY ONLY / 640",
+      "kind": "tileset",
+      "manifest": "assets/production/battle-background-scope-r001/fixtures/640/manifest.json",
+      "production": "assets/production/battle-background-scope-r001/fixtures/640/production.json",
+      "sample": "assets/production/battle-background-scope-r001/fixtures/640/sample-map.json"
+    },
+    {
+      "id": "battle-background-preflight-320",
+      "name": "GEOMETRY ONLY / 320",
+      "kind": "tileset",
+      "manifest": "assets/production/battle-background-scope-r001/fixtures/320/manifest.json",
+      "production": "assets/production/battle-background-scope-r001/fixtures/320/production.json",
+      "sample": "assets/production/battle-background-scope-r001/fixtures/320/sample-map.json"
+    }
+  ]
+}

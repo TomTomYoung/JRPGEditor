@@ -1,0 +1,1054 @@
+{
+  "version": 1,
+  "role": "large-render-derivative",
+  "target_size": [
+    640,
+    640
+  ],
+  "source": "assets/monsters/manifest.json",
+  "source_policy": "current approved assets only",
+  "scaling": "integer nearest-neighbor centered on transparent 640x640 canvas",
+  "count": 40,
+  "monsters": [
+    {
+      "id": "moss_blob",
+      "name": "Moss Blob",
+      "source_path": "assets/monsters/approved/moss_blob.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/moss_blob.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "0725eba0a02678855e9f36ab04979eaf4d637487d58e99a468cf5ea819b13195",
+      "path": "assets/monsters/large/640/moss_blob.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "27adaeb7167fc644335c2edde5de6611f2b335bfcf25e2acb37b2c6d30bd2e5d"
+    },
+    {
+      "id": "ember_moth",
+      "name": "Ember Moth",
+      "source_path": "assets/monsters/approved/ember_moth.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/ember_moth.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "cb305e6134df56a9053f14a17fdf6137b12dfc9603e95ea46bf05891b936bdfb",
+      "path": "assets/monsters/large/640/ember_moth.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "f2dc6cda165df88710c1ce0686123ea625abab2372703f9ea9f345b35e634d41"
+    },
+    {
+      "id": "thorn_pod",
+      "name": "Thorn Pod",
+      "source_path": "assets/monsters/approved/thorn_pod.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/thorn_pod.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "c62be73c673d5ec3912f268057d5036461a2ebd9a68e3afb45f35a9ef6d38bd5",
+      "path": "assets/monsters/large/640/thorn_pod.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "1f55d9f895878f60e76c983607a67ae1951a4525adfa0c57be9a181114af8e06"
+    },
+    {
+      "id": "cave_gnawer",
+      "name": "Cave Gnawer",
+      "source_path": "assets/monsters/approved/cave_gnawer.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/cave_gnawer.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "60075395760249061c828bd1d91ef9a45645ed166f3b78b284132ab398f87ae6",
+      "path": "assets/monsters/large/640/cave_gnawer.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "3647fd667801f00b6cbc18ae729c251bd843904590058cf5a4976ae1ca590300"
+    },
+    {
+      "id": "rust_squire",
+      "name": "Rust Squire",
+      "source_path": "assets/monsters/approved/rust_squire.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/rust_squire.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "0dd2264847c2e3e519c581cb2776d0daf2b2214b4e5eb4cecf332064b5fa4dbb",
+      "path": "assets/monsters/large/640/rust_squire.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "fa52173e0bedae26f318682731f7764476c380b7ba1d9ff6f2589bb9a7306306"
+    },
+    {
+      "id": "bone_crow",
+      "name": "Bone Crow",
+      "source_path": "assets/monsters/approved/bone_crow.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/bone_crow.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "81062627350e27787799627be1cd9753684a202eb5074fa36b029af563750e3e",
+      "path": "assets/monsters/large/640/bone_crow.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "71e9c62b2465f20ad7b0738a4e65780082857f67c76a20a3506f22618eccd284"
+    },
+    {
+      "id": "mud_lizard",
+      "name": "Mud Lizard",
+      "source_path": "assets/monsters/approved/mud_lizard.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/mud_lizard.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "92405e8cdf38fe8e911c9131285f063252326d4022d329659fc587181dbd6c82",
+      "path": "assets/monsters/large/640/mud_lizard.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "c555d099db1bd9e7106ff5018e380b42ecfdd39cc86f650da37c09ab9f11e3ea"
+    },
+    {
+      "id": "crystal_imp",
+      "name": "Crystal Imp",
+      "source_path": "assets/monsters/approved/crystal_imp.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/crystal_imp.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "523acf3b593f18004ce8eb28564d6fb7c2ec62109a22a1c4770a35cd69782d60",
+      "path": "assets/monsters/large/640/crystal_imp.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "ddcc3faa96cc863b101dd2df1b77a3fe888878d19a335bf9500777f259747857"
+    },
+    {
+      "id": "lantern_slug",
+      "name": "Lantern Slug",
+      "source_path": "assets/monsters/approved/lantern_slug.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/lantern_slug.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "3fb1dc56d3acf49766145260a1383a181329b0e1e9ad99e3766027c51fd6bb21",
+      "path": "assets/monsters/large/640/lantern_slug.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "15a9b38c6bda1fd6c5f8322ec5bd39e850ee6cfaea738f5397a446e34d6db4d0"
+    },
+    {
+      "id": "storm_gnat",
+      "name": "Storm Gnat",
+      "source_path": "assets/monsters/approved/storm_gnat.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/storm_gnat.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "a3b376e7284f2e37226070a2510863067f454e26f04f8712df70c27905fb0b44",
+      "path": "assets/monsters/large/640/storm_gnat.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "e277d246c510d37af106ed04896a625752b555c3da1bdd2e97ecd6b3f8be5fa7"
+    },
+    {
+      "id": "root_jackal",
+      "name": "Root Jackal",
+      "source_path": "assets/monsters/approved/root_jackal.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/root_jackal.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "6fae8d8066dbea3cec8bf6ee0ca5d5e32671c76e4c477828e8356dc87bfa40b3",
+      "path": "assets/monsters/large/640/root_jackal.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "96a2a6d90e05c6c79efb6245b37ba53c0c6c0861cc6e82821adbdbc8231fae6a"
+    },
+    {
+      "id": "quarry_beetle",
+      "name": "Quarry Beetle",
+      "source_path": "assets/monsters/approved/quarry_beetle.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/quarry_beetle.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "2be102093bcf6b9b637972e4f6614df2de9e3dd3071c30c1a17b6d81115cc3cd",
+      "path": "assets/monsters/large/640/quarry_beetle.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "ea0e03a3a82717dfdf2b349f14fa974471b4e508f4a5c2973606368b9e894b87"
+    },
+    {
+      "id": "ash_monk",
+      "name": "Ash Monk",
+      "source_path": "assets/monsters/approved/ash_monk.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/ash_monk.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "e60df5b0cd0bd1858567206a4ff4ed8c48349d6fe6799e98846c1a18778d894a",
+      "path": "assets/monsters/large/640/ash_monk.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "7be3c21e51ac6eb26d27a99d8635a14a02fa48c20fd6536d041da2f8a9da6784"
+    },
+    {
+      "id": "grave_mushroom",
+      "name": "Grave Mushroom",
+      "source_path": "assets/monsters/approved/grave_mushroom.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/grave_mushroom.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "9dd9417069cff93fc0dfe78059fb7d7b9b83f7b7a9f13861cea092afcacf66bc",
+      "path": "assets/monsters/large/640/grave_mushroom.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "37335c0902f345915571515a514afbb2a185299f97610df035581f7e165c425b"
+    },
+    {
+      "id": "reed_serpent",
+      "name": "Reed Serpent",
+      "source_path": "assets/monsters/approved/reed_serpent.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/reed_serpent.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "2ca254956203ec01d7a962987c1a5c41a86507d701228cc7358c329b980b6af4",
+      "path": "assets/monsters/large/640/reed_serpent.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "1f68d99bb88c4fd3eb80673e3ce9a970beb3b767a46b10eec2f3817078e4b79d"
+    },
+    {
+      "id": "brass_wisp",
+      "name": "Brass Wisp",
+      "source_path": "assets/monsters/approved/brass_wisp.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/brass_wisp.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "11a7203adfc30d672d2d80b9f1cfb9e0815f50693dfa3cf7ae7f35845e2cad72",
+      "path": "assets/monsters/large/640/brass_wisp.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "d3c44880061e86b25ed0d02bc8e8a2a8983dd9c1c88dd1282b2b77f5a495d1c6"
+    },
+    {
+      "id": "dusk_bandit",
+      "name": "Dusk Bandit",
+      "source_path": "assets/monsters/approved/dusk_bandit.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/dusk_bandit.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "31fe10c6e645195503d37f9073363ee31c04f152deaaba38c396bafecc94f94b",
+      "path": "assets/monsters/large/640/dusk_bandit.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "d292bdab31731f5517cdfa3f59452bc478dd649819cdba8e976175012df5dd8f"
+    },
+    {
+      "id": "horned_mole",
+      "name": "Horned Mole",
+      "source_path": "assets/monsters/approved/horned_mole.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/horned_mole.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "8e206059230d8e1a745593e6146bad30b6a8ca9ee2ca4f9a7e2217685615c1a1",
+      "path": "assets/monsters/large/640/horned_mole.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "80adfa93527dca3108699c578cfddc0f78b254292836fc7ffa74672a6ca863a0"
+    },
+    {
+      "id": "mire_crab",
+      "name": "Mire Crab",
+      "source_path": "assets/monsters/approved/mire_crab.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/mire_crab.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "cb5905e2de22016fbcdb3a2336cfa06dd6079d71d98b18359ebb918a4ef728f5",
+      "path": "assets/monsters/large/640/mire_crab.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "ebaaff6701f5977e49662facc53c2e8fffa2c7e667ff034e22361413f5f11d8d"
+    },
+    {
+      "id": "glass_bat",
+      "name": "Glass Bat",
+      "source_path": "assets/monsters/approved/glass_bat.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/glass_bat.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "08603dc21ab0deaa519569382a82e9b9ae5c0ed7cda8f42dd1dad596f2cfb130",
+      "path": "assets/monsters/large/640/glass_bat.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "01ae7b37c4b80dc8c6a52fb01238c5ac18d5ee2702334b6c9068d5f5e475b5ba"
+    },
+    {
+      "id": "root_witch",
+      "name": "Root Witch",
+      "source_path": "assets/monsters/approved/root_witch.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/root_witch.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "44c8efe0dddffe07bdc9ab660df81766d6dca9b8bc16289873a12562f613e091",
+      "path": "assets/monsters/large/640/root_witch.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "6c9c03733ce14794ff564fcb89d9de0c7ce937b3168116ef2e3fdc8627a1b02d"
+    },
+    {
+      "id": "grave_hound",
+      "name": "Grave Hound",
+      "source_path": "assets/monsters/approved/grave_hound.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/grave_hound.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "5a4e802ef4c3a81aedfdf8806f67d341dbae43ebbe03029602668c2c4dde3120",
+      "path": "assets/monsters/large/640/grave_hound.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "b46953064b967e6f47fb8ed2f818117cabb53c0b53f089704dfa917b4b3c4427"
+    },
+    {
+      "id": "kiln_golem",
+      "name": "Kiln Golem",
+      "source_path": "assets/monsters/approved/kiln_golem.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/kiln_golem.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "371ff034ae507f654a634aa531da3340a6daeee8d199b8349b6d36e3c5be355e",
+      "path": "assets/monsters/large/640/kiln_golem.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "bc39e8f1298aa9cbe2233fce5315873afbcaebc68f419aa2863b5efd25b19639"
+    },
+    {
+      "id": "frost_spore",
+      "name": "Frost Spore",
+      "source_path": "assets/monsters/approved/frost_spore.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/frost_spore.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "b0e01e09755400c7b4c59f0e52d9eaa0c5ca545b8810c0ca54e6bf561c6dd89b",
+      "path": "assets/monsters/large/640/frost_spore.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "d7f7352f6af58635053110a86d1ce45d4a8165c1a0174b986b964436dbf1549c"
+    },
+    {
+      "id": "iron_toad",
+      "name": "Iron Toad",
+      "source_path": "assets/monsters/approved/iron_toad.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/iron_toad.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "4a0d61b5d7138cae43c9bbfe9cb2636a0e59b0d34dedb1626b47569d3ba484b3",
+      "path": "assets/monsters/large/640/iron_toad.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "e085b971bedb50976eb408f6251d067ebe27a29d6dadafc5538ec36f56a7987a"
+    },
+    {
+      "id": "gale_harpy",
+      "name": "Gale Harpy",
+      "source_path": "assets/monsters/approved/gale_harpy.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/gale_harpy.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "e88ada7df2eeed74681e9ee23c7ca2f0f875c1852a0cfb928e404726bb3149f3",
+      "path": "assets/monsters/large/640/gale_harpy.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "cd304c32df92a3903f66288ccf07d4c918364142b29dfe735e4560545810df3c"
+    },
+    {
+      "id": "mask_raider",
+      "name": "Mask Raider",
+      "source_path": "assets/monsters/approved/mask_raider.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/mask_raider.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "b5f0505dc9fa09c9caaacc76784ba5ae8298b849eaa6a5d207c3512d72e71564",
+      "path": "assets/monsters/large/640/mask_raider.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "5ac968b8ea95f93cd860b73ec89770c99dea91974eb8bddb8d9a78a2dc111511"
+    },
+    {
+      "id": "crypt_warden",
+      "name": "Crypt Warden",
+      "source_path": "assets/monsters/approved/crypt_warden.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/crypt_warden.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "c69a5d5a7724dcf78a7d81d6a551d804e45e6b08abf2025742f1576f6052d3cc",
+      "path": "assets/monsters/large/640/crypt_warden.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "4128c5b0d560fae1441d4ccbfa6c453bda62985833b6803e9189f47d8c1be5f0"
+    },
+    {
+      "id": "salt_drake",
+      "name": "Salt Drake",
+      "source_path": "assets/monsters/approved/salt_drake.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/salt_drake.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "55c4667396488fa921e3635a786cf032bc9efc893f729a9fcf341aa39a22d8e1",
+      "path": "assets/monsters/large/640/salt_drake.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "229bfaf2f493a20848fe833fcc95cfbdec6f2026af4a95404edfacd471f55e53"
+    },
+    {
+      "id": "mirror_ooze",
+      "name": "Mirror Ooze",
+      "source_path": "assets/monsters/approved/mirror_ooze.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/mirror_ooze.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "edcf82c394ad8280a90d9a22d3d36497732853ea9fab1ded6b585ede067836aa",
+      "path": "assets/monsters/large/640/mirror_ooze.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "f4e3d0c023e0e4f4df28be6b866bb2181ebee6fce882e617200c305b99b0adb9"
+    },
+    {
+      "id": "ember_knight",
+      "name": "Ember Knight",
+      "source_path": "assets/monsters/approved/ember_knight.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/ember_knight.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "091b9a5456042c2a9e62732ea720b7cbc7f3e230b863f2703c74a2aa131e0235",
+      "path": "assets/monsters/large/640/ember_knight.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "38641e71d5fed0a6c682e4be5722b2e4f980ae9107f55b394b555be38132a524"
+    },
+    {
+      "id": "thorn_wyrm",
+      "name": "Thorn Wyrm",
+      "source_path": "assets/monsters/approved/thorn_wyrm.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/thorn_wyrm.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "1742a8d731e0893572fde571bae095181fc203e78dd056fa1802506f68b284a9",
+      "path": "assets/monsters/large/640/thorn_wyrm.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "5b954b8d94af54e8a40189a76733312f2071ece7d704396bd3ef9c19bd965689"
+    },
+    {
+      "id": "moon_horn_beast",
+      "name": "Moon Horn Beast",
+      "source_path": "assets/monsters/approved/moon_horn_beast.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/moon_horn_beast.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "8b0b71acefc8b85c70de3fa4983883f3ef78f348dd87b8565362ca295da813e9",
+      "path": "assets/monsters/large/640/moon_horn_beast.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "ec1b6312ce2b1450ef0b2ff226166b58b39a32c17101799b9d8a9c33fd9d722d"
+    },
+    {
+      "id": "storm_idol",
+      "name": "Storm Idol",
+      "source_path": "assets/monsters/approved/storm_idol.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/storm_idol.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "b9d2af1f94267d946182b20630f6f3b794e18116cb847568b7b09efd99c99932",
+      "path": "assets/monsters/large/640/storm_idol.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "c7506405c88506f6363f5c686b77c1a4f89f6d1019a6460d45e1aaa4ba9175be"
+    },
+    {
+      "id": "void_mantis",
+      "name": "Void Mantis",
+      "source_path": "assets/monsters/approved/void_mantis.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/void_mantis.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "4f5a0f8d51fe1c7dfb7e3bc4e942e75d4e404de5bb1f7005619bf79c5e726b77",
+      "path": "assets/monsters/large/640/void_mantis.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "b765a54630b69f2b00f210216f8f01bce88f12f8750f03ff38ffc766fbd93ca7"
+    },
+    {
+      "id": "grave_oracle",
+      "name": "Grave Oracle",
+      "source_path": "assets/monsters/approved/grave_oracle.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/grave_oracle.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "0d19a7fee9e15b965fcdafc83b17550c5b91229fd0a8d14b66e1c4d09048d1e0",
+      "path": "assets/monsters/large/640/grave_oracle.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "b5cdbc2ed6996d407baad64ff75c726c116a18fb387147d45be94e7aec3a666f"
+    },
+    {
+      "id": "lava_boar",
+      "name": "Lava Boar",
+      "source_path": "assets/monsters/approved/lava_boar.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/lava_boar.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "b6e752ff6a9be5ea1c4aa2caadbc9400c834cccbe9873943942c405eb15d4110",
+      "path": "assets/monsters/large/640/lava_boar.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "33cadfa6dea8495525f2afdd7624acbce854a07d1c5275b4ab7c9c40ebb15ad5"
+    },
+    {
+      "id": "crystal_wing",
+      "name": "Crystal Wing",
+      "source_path": "assets/monsters/approved/crystal_wing.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/crystal_wing.png",
+      "source_size": [
+        48,
+        48
+      ],
+      "source_sha256": "1dc9282d3dd7d2d174dc638e67fc1ae01a647d43ca62c02be59fa26976cf9718",
+      "path": "assets/monsters/large/640/crystal_wing.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 13,
+      "content_rect": [
+        8,
+        8,
+        624,
+        624
+      ],
+      "sha256": "3d6aa8357cd81eca28cffb53fdc309f8477fcc0a9c1b72c742e91c84d2fd3393"
+    },
+    {
+      "id": "marsh_colossus",
+      "name": "Marsh Colossus",
+      "source_path": "assets/monsters/approved/marsh_colossus.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/marsh_colossus.png",
+      "source_size": [
+        64,
+        64
+      ],
+      "source_sha256": "7811bd4e5c1cfb4d1cdf6224c843638e1a8add56d8baec9afefe7c6ce2d62a7d",
+      "path": "assets/monsters/large/640/marsh_colossus.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 10,
+      "content_rect": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "sha256": "1d3b5c945bc253dc8e2a08bec233bdb2389eac742f6e20ec4fe3f6e971d83f78"
+    },
+    {
+      "id": "eclipse_titan",
+      "name": "Eclipse Titan",
+      "source_path": "assets/monsters/approved/eclipse_titan.png",
+      "source_revision": 1,
+      "source_revision_path": "assets/monsters/revisions/r001/eclipse_titan.png",
+      "source_size": [
+        64,
+        64
+      ],
+      "source_sha256": "b16dd9e2e8fd8389915c05ebde1892cc1bd8115632f340e9c15b826dca841e7b",
+      "path": "assets/monsters/large/640/eclipse_titan.png",
+      "size": [
+        640,
+        640
+      ],
+      "scale_mode": "nearest-integer-centered",
+      "scale_factor": 10,
+      "content_rect": [
+        0,
+        0,
+        640,
+        640
+      ],
+      "sha256": "4ade2307492c5671748ef34ac5feb96ce056b5203782e985e13d2219d3425247"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #85マージ後のmaster `c21b3c3691488d3460bf48095d2c6ef56bdc5703` を基準に、[UI最低5用途r001](./ui-basic-generated-r001.md)を制作しました。組込み画像生成の原画4点から、枠9部材＋右cursor・上下矢印・中空マーカーの各13枚、32px原稿/16px派生の計26PNGを独立candidateへ追加しました。下矢印は上矢印の反転派生、共通8色、animations/autotiles0、user_approved=false。素材管理78コレクション。9sliceは整数セルのバッチ専用合成で、ゲームUIの実装・正式採用は別工程です。次は制作計画10.37の戦闘背景の制作範囲確認です。
+PR #86マージ後のmaster `b897a9957d238ae385a8291a9a7f553cb1d2a29e` を基準に、[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)を確定しました。採用版モンスター40体（48px38体・64px2体）とUI候補を基準に、640×480原稿/320×240派生、人物2倍/原寸、中央の配置範囲と下部UIを定義。初回は草原・森林・洞窟の3題材・各寸法3枚とし、次に制作します。今回は背景原画の生成・production素材追加・catalog変更0件、78コレクションを保持。色帯と幾何図は設計検証用で、背景完成・ゲーム戦闘実装・正式採用とは別です。
 
 現在の大きな状況:
 
@@ -55,6 +55,7 @@ P1 minimum/UI scope r001         最低candidate条件を制約付きで充足 /
 interior wall scope r001         同一床の間仕切り16状態を方式確定 / 設計履歴保持
 interior wall autotile r001      木床・石床各16形状 / 各56枚 / 2rule / candidate
 UI minimum r001                 5用途・各13枚 / 32px原稿・16px派生 / candidate
+Battle background scope r001     7候補を整理 / 初回3題材・640×480/320×240を方式確定、未制作
 UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
@@ -525,6 +526,8 @@ item/equipment iconはテキスト主体なら後回しで構いません。
 
 monster本体40体は完成済みなので、次にbattle presentationを作る場合の候補です。
 
+[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。背景原画は未制作で、残る4題材とeffectは後続です。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
+
 ### battle backgrounds
 
 ```text
@@ -860,11 +863,25 @@ ID0..8はNW/N/NE/W/C/E/SW/S/SE、ID9..12は4記号。Atlasは4×4セル、枠全
 
 `ui-layout.json` はバッチ専用定義で、現行アプリにゲームUIの画像9sliceローダーを追加していません。任意px幅・小数倍、点滅、状態/品目icon、エディタ装飾置換、正式採用・ゲーム適用は別工程です。
 
-### 10.37 次工程: P2戦闘背景の制作範囲確認
+### 10.37 P2戦闘背景の制作範囲確認（検証・範囲確定済み）
 
-制作順11のUI minimum setをcandidateで充足したため、次は制作順12の戦闘背景を扱います。7候補（field / forest / desert / mountain / swamp / cave_dungeon / castle_interior）の既存資産・表示consumer・現行モンスターの原稿/表示寸法を確認し、初回バッチの題材数、背景寸法、地平線・接地位置、UIを重ねる余白、パレットと縮小方式、Manifest/表示見本の扱いを確定します。UIの32px/16px部材寸法を背景全体の寸法と同一視しません。
+PR #86反映後の基準で115依存ファイルを照合し、採用版40PNGを実測しました。48×48が38体、64×64が2体で、6体には半透明alphaがあります。large/640は採用版からの整数拡大、rendered/640は高精細の別系統です。large/rendered各40登録はManifest・Git treeを照合したもので、今回の全画像実測対象ではありません。現行36 HTML/srcとcatalogには戦闘背景の専用consumerがなく、battle_idはイベントmetadataです。
 
-この段階では新しい背景・戦闘effectを生成せず、基準への依存照合、配置図・既存モンスター/UIとの合成設計、consumerの制約、再現・ブラウザ検証範囲を記録します。状態icon6候補・品目iconは別の追加UI項目として残し、戦闘ロジック・正式採用・ゲーム適用は含めません。
+背景は4:3の640×480原稿/320×240派生、人物は採用版を2倍/原寸、UIは32px/16pxで配置します。320座標で地平線相当y72、中央の静かな範囲[96,80,224,160)、接地基準y152（飛行/浮遊タグはy132）、下部UI[16,168,304,232)を定義。人物下端は可視alphaの下端で、ゲーム当たり判定ではありません。初回3題材は草原・森林・洞窟、残る砂漠・山・沼・城内は後続とします。
+
+長方形の全景PNGを固定サイズtilesetとして保管し、各3枚のAtlas/Manifest/sampleを2寸法へ分ける方式です。専用のbattle-layout sidecarはバッチ合成用で、戦闘runtimeが解釈する新形式ではありません。素材管理のgallery/detailは縦横比を保持しますが、tileset編集画面の一覧サムネイルと反復表示は正方形に変形します。正本確認はPNG・Atlas・編集canvas・専用fixtureで行い、長方形回転は既存の拒否動作を維持します。
+
+色帯fixtureで人物80配置・7題材共通560境界ケース、240合成を確認。Chromium/Pillow間では210合成が画素完全一致、30合成は既存半透明画素だけRGB最大1の丸め差で、alpha・UI・範囲外は一致。fixture全6PNG保存・全6編集画面書出し、82出力の再現、関連Node75件・静的検査が成功しました。今回の色帯は完成背景ではなく、生成後の構図・配色・視認性は次工程で判定します。[調査・計画・検証記録](./battle-background-scope-r001.md)を参照します。
+
+### 10.38 次工程: 戦闘背景初回3題材のcandidate制作
+
+[次バッチ定義](../assets/production/battle-background-scope-r001/next-batch.json)と[配置条件](../assets/production/battle-background-scope-r001/geometry-contract.json)に従い、`assets/battle/backgrounds/battle-background-basic-generated-r001/` を制作します。field / forest / cave_dungeonを各1原画、組込み画像生成→ドット化し、640×480完成原稿からBOX320×240を派生します。各寸法3PNG、全6PNG、背景専用の共通32色以内、全面alpha255。2 collection追加後80件、animations/autotiles0、独立candidate/user_approved=falseです。
+
+ID0/1/2をfield/forest/cave_dungeonとし、1列×3行Atlasは640×1440と320×720。各背景全体を1つの長方形tileとして記録し、平面sampleは1×3セルです。文字・枠・人物・新規の影は背景へ焼き込まず、現行採用版40体とUIを別レイヤーで合成します。640px背景を一般画像変換画面の512px上限へ無理に通さず、バッチ変換とtileset編集/書出しで扱います。
+
+実送信英日プロンプト・無変更原画全版・参照・切出し/縮小/減色条件・共通パレット・全補正座標/RGBA・PNG・Manifest/Atlas/production/sample・配置sidecar・240合成と原寸/整数倍見本・再現証跡を保持します。草原の明るさ、森林の左右の幹/枝、洞窟の床壁境界が人物を妨げないこと、中央と接地帯の静けさ、UI余白、全6PNG保存/編集書出し、実ブラウザと回帰/CIを検証します。既存半透明画素の描画差だけは今回の最大1 RGB/channelの許容条件を使い、alphaや既存素材を変えて合わせません。
+
+残る4背景、複数敵編成、rendered/640との合成や背景除去、影/effect/状態icon、カメラ移動・視差・アニメーション、遭遇地域との紐付け、戦闘ロジック、正式採用・ゲーム適用は別工程です。
 
 ---
 

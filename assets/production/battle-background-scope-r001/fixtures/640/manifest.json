@@ -1,0 +1,74 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-background-preflight-640",
+  "name": "GEOMETRY ONLY / 640x480",
+  "tile_size": {
+    "width": 640,
+    "height": 480
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 640,
+    "height": 1440,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "field",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "geometry-fixture",
+        "not-produced-background"
+      ],
+      "source": {
+        "path": "field.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "forest",
+      "rect": {
+        "x": 0,
+        "y": 480,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "geometry-fixture",
+        "not-produced-background"
+      ],
+      "source": {
+        "path": "forest.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "cave_dungeon",
+      "rect": {
+        "x": 0,
+        "y": 960,
+        "w": 640,
+        "h": 480
+      },
+      "tags": [
+        "geometry-fixture",
+        "not-produced-background"
+      ],
+      "source": {
+        "path": "cave_dungeon.png"
+      }
+    }
+  ],
+  "groups": [],
+  "animations": [],
+  "autotiles": []
+}

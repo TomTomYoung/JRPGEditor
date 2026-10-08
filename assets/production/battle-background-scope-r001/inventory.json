@@ -1,0 +1,2229 @@
+{
+  "base_commit": "b897a9957d238ae385a8291a9a7f553cb1d2a29e",
+  "passed": true,
+  "approved_count": 40,
+  "measured_sizes": {
+    "48x48": 38,
+    "64x64": 2
+  },
+  "approved": [
+    {
+      "id": "moss_blob",
+      "name": "Moss Blob",
+      "family": "soft-body",
+      "tags": [
+        "small",
+        "early-game",
+        "plantlike"
+      ],
+      "path": "assets/monsters/approved/moss_blob.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        40,
+        40
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 772,
+      "visible_rgb_colors": 8,
+      "sha256": "0725eba0a02678855e9f36ab04979eaf4d637487d58e99a468cf5ea819b13195",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/moss_blob.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/moss_blob.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "ember_moth",
+      "name": "Ember Moth",
+      "family": "flying",
+      "tags": [
+        "small",
+        "flying",
+        "fire"
+      ],
+      "path": "assets/monsters/approved/ember_moth.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        8,
+        44,
+        36
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 628,
+      "visible_rgb_colors": 5,
+      "sha256": "cb305e6134df56a9053f14a17fdf6137b12dfc9603e95ea46bf05891b936bdfb",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/ember_moth.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/ember_moth.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "thorn_pod",
+      "name": "Thorn Pod",
+      "family": "plant",
+      "tags": [
+        "plant",
+        "early-game"
+      ],
+      "path": "assets/monsters/approved/thorn_pod.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        4,
+        42,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 660,
+      "visible_rgb_colors": 5,
+      "sha256": "c62be73c673d5ec3912f268057d5036461a2ebd9a68e3afb45f35a9ef6d38bd5",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/thorn_pod.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/thorn_pod.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "cave_gnawer",
+      "name": "Cave Gnawer",
+      "family": "beast",
+      "tags": [
+        "beast",
+        "cave",
+        "small"
+      ],
+      "path": "assets/monsters/approved/cave_gnawer.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        8,
+        44,
+        40
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 748,
+      "visible_rgb_colors": 6,
+      "sha256": "60075395760249061c828bd1d91ef9a45645ed166f3b78b284132ab398f87ae6",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/cave_gnawer.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/cave_gnawer.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "rust_squire",
+      "name": "Rust Squire",
+      "family": "undead",
+      "tags": [
+        "undead",
+        "armor"
+      ],
+      "path": "assets/monsters/approved/rust_squire.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        0,
+        44,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 1004,
+      "visible_rgb_colors": 7,
+      "sha256": "0dd2264847c2e3e519c581cb2776d0daf2b2214b4e5eb4cecf332064b5fa4dbb",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/rust_squire.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/rust_squire.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "bone_crow",
+      "name": "Bone Crow",
+      "family": "undead-flying",
+      "tags": [
+        "undead",
+        "flying"
+      ],
+      "path": "assets/monsters/approved/bone_crow.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        2,
+        8,
+        48,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 780,
+      "visible_rgb_colors": 6,
+      "sha256": "81062627350e27787799627be1cd9753684a202eb5074fa36b029af563750e3e",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/bone_crow.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/bone_crow.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "mud_lizard",
+      "name": "Mud Lizard",
+      "family": "reptile",
+      "tags": [
+        "reptile",
+        "swamp"
+      ],
+      "path": "assets/monsters/approved/mud_lizard.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        2,
+        44,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 740,
+      "visible_rgb_colors": 6,
+      "sha256": "92405e8cdf38fe8e911c9131285f063252326d4022d329659fc587181dbd6c82",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/mud_lizard.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/mud_lizard.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "crystal_imp",
+      "name": "Crystal Imp",
+      "family": "demon",
+      "tags": [
+        "demon",
+        "crystal",
+        "magic"
+      ],
+      "path": "assets/monsters/approved/crystal_imp.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        8,
+        2,
+        44,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 712,
+      "visible_rgb_colors": 5,
+      "sha256": "523acf3b593f18004ce8eb28564d6fb7c2ec62109a22a1c4770a35cd69782d60",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/crystal_imp.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/crystal_imp.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "lantern_slug",
+      "name": "Lantern Slug",
+      "family": "soft-body",
+      "tags": [
+        "small",
+        "cave",
+        "glow"
+      ],
+      "path": "assets/monsters/approved/lantern_slug.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        42,
+        42
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 740,
+      "visible_rgb_colors": 7,
+      "sha256": "3fb1dc56d3acf49766145260a1383a181329b0e1e9ad99e3766027c51fd6bb21",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/lantern_slug.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/lantern_slug.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "storm_gnat",
+      "name": "Storm Gnat",
+      "family": "flying",
+      "tags": [
+        "small",
+        "flying",
+        "storm"
+      ],
+      "path": "assets/monsters/approved/storm_gnat.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        44,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 536,
+      "visible_rgb_colors": 5,
+      "sha256": "a3b376e7284f2e37226070a2510863067f454e26f04f8712df70c27905fb0b44",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/storm_gnat.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/storm_gnat.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "root_jackal",
+      "name": "Root Jackal",
+      "family": "plant-beast",
+      "tags": [
+        "forest",
+        "beast",
+        "root"
+      ],
+      "path": "assets/monsters/approved/root_jackal.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        12,
+        44,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 716,
+      "visible_rgb_colors": 6,
+      "sha256": "6fae8d8066dbea3cec8bf6ee0ca5d5e32671c76e4c477828e8356dc87bfa40b3",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/root_jackal.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/root_jackal.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "quarry_beetle",
+      "name": "Quarry Beetle",
+      "family": "insect",
+      "tags": [
+        "insect",
+        "stone",
+        "armor"
+      ],
+      "path": "assets/monsters/approved/quarry_beetle.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        8,
+        14,
+        44,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 656,
+      "visible_rgb_colors": 6,
+      "sha256": "2be102093bcf6b9b637972e4f6614df2de9e3dd3071c30c1a17b6d81115cc3cd",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/quarry_beetle.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/quarry_beetle.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "ash_monk",
+      "name": "Ash Monk",
+      "family": "humanoid",
+      "tags": [
+        "humanoid",
+        "ash",
+        "staff"
+      ],
+      "path": "assets/monsters/approved/ash_monk.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        9,
+        10,
+        38,
+        43
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 579,
+      "visible_rgb_colors": 8,
+      "sha256": "e60df5b0cd0bd1858567206a4ff4ed8c48349d6fe6799e98846c1a18778d894a",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/ash_monk.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/ash_monk.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "grave_mushroom",
+      "name": "Grave Mushroom",
+      "family": "fungus",
+      "tags": [
+        "fungus",
+        "graveyard",
+        "spore"
+      ],
+      "path": "assets/monsters/approved/grave_mushroom.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        8,
+        8,
+        42,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 784,
+      "visible_rgb_colors": 7,
+      "sha256": "9dd9417069cff93fc0dfe78059fb7d7b9b83f7b7a9f13861cea092afcacf66bc",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/grave_mushroom.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/grave_mushroom.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "reed_serpent",
+      "name": "Reed Serpent",
+      "family": "reptile",
+      "tags": [
+        "reptile",
+        "marsh",
+        "long-body"
+      ],
+      "path": "assets/monsters/approved/reed_serpent.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        4,
+        6,
+        46,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 748,
+      "visible_rgb_colors": 5,
+      "sha256": "2ca254956203ec01d7a962987c1a5c41a86507d701228cc7358c329b980b6af4",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/reed_serpent.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/reed_serpent.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "brass_wisp",
+      "name": "Brass Wisp",
+      "family": "magic-object",
+      "tags": [
+        "magic",
+        "metal",
+        "floating"
+      ],
+      "path": "assets/monsters/approved/brass_wisp.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        4,
+        2,
+        46,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 732,
+      "visible_rgb_colors": 7,
+      "sha256": "11a7203adfc30d672d2d80b9f1cfb9e0815f50693dfa3cf7ae7f35845e2cad72",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/brass_wisp.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/brass_wisp.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "dusk_bandit",
+      "name": "Dusk Bandit",
+      "family": "humanoid",
+      "tags": [
+        "humanoid",
+        "bandit",
+        "road"
+      ],
+      "path": "assets/monsters/approved/dusk_bandit.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        14,
+        9,
+        41,
+        43
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 634,
+      "visible_rgb_colors": 10,
+      "sha256": "31fe10c6e645195503d37f9073363ee31c04f152deaaba38c396bafecc94f94b",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/dusk_bandit.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/dusk_bandit.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "horned_mole",
+      "name": "Horned Mole",
+      "family": "beast",
+      "tags": [
+        "beast",
+        "burrow",
+        "horn"
+      ],
+      "path": "assets/monsters/approved/horned_mole.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        8,
+        44,
+        43
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 671,
+      "visible_rgb_colors": 10,
+      "sha256": "8e206059230d8e1a745593e6146bad30b6a8ca9ee2ca4f9a7e2217685615c1a1",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/horned_mole.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/horned_mole.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "mire_crab",
+      "name": "Mire Crab",
+      "family": "crustacean",
+      "tags": [
+        "swamp",
+        "shell",
+        "claw"
+      ],
+      "path": "assets/monsters/approved/mire_crab.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        4,
+        14,
+        46,
+        38
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 633,
+      "visible_rgb_colors": 11,
+      "sha256": "cb5905e2de22016fbcdb3a2336cfa06dd6079d71d98b18359ebb918a4ef728f5",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/mire_crab.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/mire_crab.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "glass_bat",
+      "name": "Glass Bat",
+      "family": "flying",
+      "tags": [
+        "flying",
+        "crystal",
+        "cave"
+      ],
+      "path": "assets/monsters/approved/glass_bat.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        45,
+        40
+      ],
+      "alpha_values": [
+        0,
+        170,
+        255
+      ],
+      "visible_pixels": 578,
+      "visible_rgb_colors": 10,
+      "sha256": "08603dc21ab0deaa519569382a82e9b9ae5c0ed7cda8f42dd1dad596f2cfb130",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/glass_bat.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/glass_bat.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "root_witch",
+      "name": "Root Witch",
+      "family": "humanoid-magic",
+      "tags": [
+        "humanoid",
+        "forest",
+        "magic"
+      ],
+      "path": "assets/monsters/approved/root_witch.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        11,
+        1,
+        47,
+        43
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 730,
+      "visible_rgb_colors": 11,
+      "sha256": "44c8efe0dddffe07bdc9ab660df81766d6dca9b8bc16289873a12562f613e091",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/root_witch.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/root_witch.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "grave_hound",
+      "name": "Grave Hound",
+      "family": "undead-beast",
+      "tags": [
+        "undead",
+        "beast",
+        "graveyard"
+      ],
+      "path": "assets/monsters/approved/grave_hound.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        0,
+        4,
+        46,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 832,
+      "visible_rgb_colors": 6,
+      "sha256": "5a4e802ef4c3a81aedfdf8806f67d341dbae43ebbe03029602668c2c4dde3120",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/grave_hound.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/grave_hound.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "kiln_golem",
+      "name": "Kiln Golem",
+      "family": "construct",
+      "tags": [
+        "construct",
+        "fire",
+        "clay"
+      ],
+      "path": "assets/monsters/approved/kiln_golem.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        5,
+        10,
+        46,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 958,
+      "visible_rgb_colors": 12,
+      "sha256": "371ff034ae507f654a634aa531da3340a6daeee8d199b8349b6d36e3c5be355e",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/kiln_golem.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/kiln_golem.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "frost_spore",
+      "name": "Frost Spore",
+      "family": "fungus",
+      "tags": [
+        "fungus",
+        "ice",
+        "spore"
+      ],
+      "path": "assets/monsters/approved/frost_spore.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        45,
+        41
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 584,
+      "visible_rgb_colors": 10,
+      "sha256": "b0e01e09755400c7b4c59f0e52d9eaa0c5ca545b8810c0ca54e6bf561c6dd89b",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/frost_spore.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/frost_spore.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "iron_toad",
+      "name": "Iron Toad",
+      "family": "amphibian",
+      "tags": [
+        "amphibian",
+        "metal",
+        "heavy"
+      ],
+      "path": "assets/monsters/approved/iron_toad.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        7,
+        6,
+        42,
+        44
+      ],
+      "alpha_values": [
+        0,
+        100,
+        255
+      ],
+      "visible_pixels": 947,
+      "visible_rgb_colors": 13,
+      "sha256": "4a0d61b5d7138cae43c9bbfe9cb2636a0e59b0d34dedb1626b47569d3ba484b3",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/iron_toad.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/iron_toad.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "gale_harpy",
+      "name": "Gale Harpy",
+      "family": "demon-flying",
+      "tags": [
+        "flying",
+        "wind",
+        "demon"
+      ],
+      "path": "assets/monsters/approved/gale_harpy.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        3,
+        3,
+        46,
+        43
+      ],
+      "alpha_values": [
+        0,
+        220,
+        255
+      ],
+      "visible_pixels": 868,
+      "visible_rgb_colors": 11,
+      "sha256": "e88ada7df2eeed74681e9ee23c7ca2f0f875c1852a0cfb928e404726bb3149f3",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/gale_harpy.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/gale_harpy.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "mask_raider",
+      "name": "Mask Raider",
+      "family": "humanoid",
+      "tags": [
+        "humanoid",
+        "mask",
+        "raider"
+      ],
+      "path": "assets/monsters/approved/mask_raider.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        6,
+        2,
+        44,
+        48
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 916,
+      "visible_rgb_colors": 7,
+      "sha256": "b5f0505dc9fa09c9caaacc76784ba5ae8298b849eaa6a5d207c3512d72e71564",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/mask_raider.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/mask_raider.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "crypt_warden",
+      "name": "Crypt Warden",
+      "family": "undead",
+      "tags": [
+        "undead",
+        "armor",
+        "crypt"
+      ],
+      "path": "assets/monsters/approved/crypt_warden.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        5,
+        2,
+        47,
+        42
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 1005,
+      "visible_rgb_colors": 14,
+      "sha256": "c69a5d5a7724dcf78a7d81d6a551d804e45e6b08abf2025742f1576f6052d3cc",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/crypt_warden.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/crypt_warden.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "salt_drake",
+      "name": "Salt Drake",
+      "family": "reptile",
+      "tags": [
+        "reptile",
+        "coast",
+        "scale"
+      ],
+      "path": "assets/monsters/approved/salt_drake.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        45,
+        40
+      ],
+      "alpha_values": [
+        0,
+        220,
+        255
+      ],
+      "visible_pixels": 679,
+      "visible_rgb_colors": 10,
+      "sha256": "55c4667396488fa921e3635a786cf032bc9efc893f729a9fcf341aa39a22d8e1",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/salt_drake.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/salt_drake.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "mirror_ooze",
+      "name": "Mirror Ooze",
+      "family": "soft-body",
+      "tags": [
+        "soft-body",
+        "reflective",
+        "magic"
+      ],
+      "path": "assets/monsters/approved/mirror_ooze.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        5,
+        10,
+        45,
+        40
+      ],
+      "alpha_values": [
+        0,
+        220,
+        230,
+        255
+      ],
+      "visible_pixels": 718,
+      "visible_rgb_colors": 8,
+      "sha256": "edcf82c394ad8280a90d9a22d3d36497732853ea9fab1ded6b585ede067836aa",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/mirror_ooze.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/mirror_ooze.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "ember_knight",
+      "name": "Ember Knight",
+      "family": "construct",
+      "tags": [
+        "armor",
+        "fire",
+        "construct"
+      ],
+      "path": "assets/monsters/approved/ember_knight.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        7,
+        1,
+        47,
+        42
+      ],
+      "alpha_values": [
+        0,
+        220,
+        255
+      ],
+      "visible_pixels": 892,
+      "visible_rgb_colors": 12,
+      "sha256": "091b9a5456042c2a9e62732ea720b7cbc7f3e230b863f2703c74a2aa131e0235",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/ember_knight.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/ember_knight.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "thorn_wyrm",
+      "name": "Thorn Wyrm",
+      "family": "plant-reptile",
+      "tags": [
+        "plant",
+        "reptile",
+        "thorn"
+      ],
+      "path": "assets/monsters/approved/thorn_wyrm.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        0,
+        48,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 840,
+      "visible_rgb_colors": 6,
+      "sha256": "1742a8d731e0893572fde571bae095181fc203e78dd056fa1802506f68b284a9",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/thorn_wyrm.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/thorn_wyrm.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "moon_horn_beast",
+      "name": "Moon Horn Beast",
+      "family": "upper-beast",
+      "tags": [
+        "beast",
+        "horn",
+        "night"
+      ],
+      "path": "assets/monsters/approved/moon_horn_beast.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        9,
+        3,
+        47,
+        47
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 984,
+      "visible_rgb_colors": 7,
+      "sha256": "8b0b71acefc8b85c70de3fa4983883f3ef78f348dd87b8565362ca295da813e9",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/moon_horn_beast.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/moon_horn_beast.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "storm_idol",
+      "name": "Storm Idol",
+      "family": "construct",
+      "tags": [
+        "construct",
+        "storm",
+        "floating"
+      ],
+      "path": "assets/monsters/approved/storm_idol.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        2,
+        8,
+        47,
+        42
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 875,
+      "visible_rgb_colors": 5,
+      "sha256": "b9d2af1f94267d946182b20630f6f3b794e18116cb847568b7b09efd99c99932",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/storm_idol.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/storm_idol.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "void_mantis",
+      "name": "Void Mantis",
+      "family": "insect",
+      "tags": [
+        "insect",
+        "void",
+        "blade"
+      ],
+      "path": "assets/monsters/approved/void_mantis.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        47,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 751,
+      "visible_rgb_colors": 5,
+      "sha256": "4f5a0f8d51fe1c7dfb7e3bc4e942e75d4e404de5bb1f7005619bf79c5e726b77",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/void_mantis.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/void_mantis.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "grave_oracle",
+      "name": "Grave Oracle",
+      "family": "undead-magic",
+      "tags": [
+        "undead",
+        "magic",
+        "oracle"
+      ],
+      "path": "assets/monsters/approved/grave_oracle.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        10,
+        7,
+        44,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 906,
+      "visible_rgb_colors": 5,
+      "sha256": "0d19a7fee9e15b965fcdafc83b17550c5b91229fd0a8d14b66e1c4d09048d1e0",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/grave_oracle.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/grave_oracle.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "lava_boar",
+      "name": "Lava Boar",
+      "family": "beast",
+      "tags": [
+        "beast",
+        "fire",
+        "heavy"
+      ],
+      "path": "assets/monsters/approved/lava_boar.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        8,
+        5,
+        47,
+        46
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 1014,
+      "visible_rgb_colors": 5,
+      "sha256": "b6e752ff6a9be5ea1c4aa2caadbc9400c834cccbe9873943942c405eb15d4110",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/lava_boar.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/lava_boar.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "crystal_wing",
+      "name": "Crystal Wing",
+      "family": "magic-flying",
+      "tags": [
+        "flying",
+        "crystal",
+        "magic"
+      ],
+      "path": "assets/monsters/approved/crystal_wing.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha_bbox": [
+        3,
+        7,
+        46,
+        44
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 772,
+      "visible_rgb_colors": 5,
+      "sha256": "1dc9282d3dd7d2d174dc638e67fc1ae01a647d43ca62c02be59fa26976cf9718",
+      "placement": "floating",
+      "large": {
+        "path": "assets/monsters/large/640/crystal_wing.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 13,
+        "content_rect": [
+          8,
+          8,
+          624,
+          624
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/crystal_wing.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "marsh_colossus",
+      "name": "Marsh Colossus",
+      "family": "boss",
+      "tags": [
+        "boss",
+        "swamp",
+        "large"
+      ],
+      "path": "assets/monsters/approved/marsh_colossus.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        59,
+        63
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 2220,
+      "visible_rgb_colors": 6,
+      "sha256": "7811bd4e5c1cfb4d1cdf6224c843638e1a8add56d8baec9afefe7c6ce2d62a7d",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/marsh_colossus.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 10,
+        "content_rect": [
+          0,
+          0,
+          640,
+          640
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/marsh_colossus.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    },
+    {
+      "id": "eclipse_titan",
+      "name": "Eclipse Titan",
+      "family": "boss",
+      "tags": [
+        "boss",
+        "demon",
+        "large"
+      ],
+      "path": "assets/monsters/approved/eclipse_titan.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha_bbox": [
+        6,
+        3,
+        59,
+        62
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "visible_pixels": 2156,
+      "visible_rgb_colors": 6,
+      "sha256": "b16dd9e2e8fd8389915c05ebde1892cc1bd8115632f340e9c15b826dca841e7b",
+      "placement": "grounded",
+      "large": {
+        "path": "assets/monsters/large/640/eclipse_titan.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "scale_factor": 10,
+        "content_rect": [
+          0,
+          0,
+          640,
+          640
+        ],
+        "source_hash_match": true,
+        "pixel_decode_this_audit": false
+      },
+      "rendered": {
+        "path": "assets/monsters/rendered/640/eclipse_titan.png",
+        "declared_size": [
+          640,
+          640
+        ],
+        "registered_file_present": true,
+        "pixel_decode_this_audit": false,
+        "used_for_composition": false
+      }
+    }
+  ],
+  "large_registered": 40,
+  "rendered_registered": 40,
+  "rendered_extras": [
+    {
+      "path": "assets/monsters/rendered/640/ember_imp_variant.png",
+      "status": "unassigned"
+    },
+    {
+      "path": "assets/monsters/rendered/640/plague_moth_shaman.png",
+      "status": "unassigned"
+    }
+  ],
+  "variant_limits": "Only approved40 PNGs are decoded here. large/rendered40 are metadata and tree-presence audits; declared640 is not an actual-dimension/alpha audit. High-detail rendered set has separate provenance and is not used.",
+  "battle_background_assets_present": [],
+  "catalog_collections": 78
+}

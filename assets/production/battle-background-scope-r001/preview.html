@@ -1,0 +1,12 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戦闘背景の配置設計 r001</title>
+<style>body{margin:24px;background:#101927;color:#edf3fa;font-family:system-ui,sans-serif;line-height:1.7}h1{font-size:24px}p{max-width:970px}label{display:inline-block;margin:0 16px 12px 0}select{font:inherit;padding:4px}canvas{display:block;image-rendering:pixelated;max-width:none}figure{margin:12px 0;overflow:auto;border:1px solid #56677c;max-width:100%;padding:12px;background:#202d3c}.note{color:#ffe2a8}.readout{font-family:monospace}a{color:#afe1ff}</style>
+<h1>戦闘背景の配置設計 / 原画は未制作</h1><p class="note">背景の色帯は寸法検査用です。草原・森林・洞窟の完成画像ではありません。採用済みモンスターとUI候補を使い、地平線、人物の下端、UIを置く範囲を確認します。</p>
+<label>表示寸法 <select id="size"><option value="640">640×480 / UI32px</option><option value="320" selected>320×240 / UI16px</option></select></label>
+<label>検査用色帯 <select id="theme"><option value="field">草原想定</option><option value="forest">森林想定</option><option value="cave_dungeon">洞窟想定</option></select></label>
+<label>人物 <select id="monster"></select></label><label>倍率 <select id="zoom"><option value="1">原寸</option><option value="2" selected>整数2倍</option></select></label>
+<label><input type="checkbox" id="guides" checked>配置ガイド</label><label><input type="checkbox" id="liveText" checked>文字見本</label>
+<figure><canvas id="scene"></canvas></figure><p id="readout" class="readout"></p>
+<p>人物の基準は可視alphaの下端です。飛行・浮遊タグの人物は20px上げています（320px版）。戦闘処理や当たり判定を実装する指定ではありません。</p>
+<p><a href="evidence/layout.svg">寸法図</a> · <a href="next-batch.json">初回制作定義</a> · <a href="geometry-contract.json">配置条件</a></p>
+<script type="module" src="preview.mjs"></script></html>
