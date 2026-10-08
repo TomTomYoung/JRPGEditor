@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #85](https://github.com/TomTomYoung/DQ1Editor/pull/85) のmaster反映を確認しました。基準commitは `c21b3c3691488d3460bf48095d2c6ef56bdc5703` です。
+2026-10-08 (JST) に [PR #86](https://github.com/TomTomYoung/DQ1Editor/pull/86) のmaster反映を確認しました。基準commitは `b897a9957d238ae385a8291a9a7f553cb1d2a29e` です。
 
 PR #85マージ後のmaster `c21b3c3691488d3460bf48095d2c6ef56bdc5703` を基準に、[UI最低5用途r001](./ui-basic-generated-r001.md)を制作しました。組込み画像生成の原画4点から、枠9部材＋右cursor・上下矢印・中空マーカーの各13枚、32px原稿/16px派生の計26PNGを独立candidateへ追加しました。下矢印は上矢印の反転派生、共通8色、animations/autotiles0、user_approved=false。素材管理78コレクション。9sliceは整数セルのバッチ専用合成で、ゲームUIの実装・正式採用は別工程です。次は制作計画10.37の戦闘背景の制作範囲確認です。
 
