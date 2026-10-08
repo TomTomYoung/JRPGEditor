@@ -1,0 +1,158 @@
+{
+  "status": "candidate-produced",
+  "batch": "battle-effect-elements-generated-r001",
+  "path": "assets/battle/effects/battle-effect-elements-generated-r001",
+  "subjects": [
+    "ice",
+    "lightning",
+    "poison"
+  ],
+  "frames_per_use": 4,
+  "master": [
+    64,
+    64
+  ],
+  "derived": [
+    32,
+    32
+  ],
+  "source_pngs": 24,
+  "planned_originals": 3,
+  "generation": "Built-in image_gen, one transparent4-frame sheet per use; preserve every version, English actual prompts/Japanese translations/references. No reuse of design rectangles as artwork.",
+  "anchors64": {
+    "ice": [
+      32,
+      32
+    ],
+    "lightning": [
+      32,
+      32
+    ],
+    "poison": [
+      32,
+      32
+    ]
+  },
+  "anchors32": {
+    "ice": [
+      16,
+      16
+    ],
+    "lightning": [
+      16,
+      16
+    ],
+    "poison": [
+      16,
+      16
+    ]
+  },
+  "target": "Placed alpha-bbox center at320, floor once then exact2x at640; independent foreground effect beforeUI",
+  "palette": "One recorded<=16 visible RGB palette for this new3-use batch only; binary alpha0/255,transparent RGB0,dither off; do not requantize prior effects.",
+  "conversion": "Fixed square crops and common per-use registration across4frames -> completed64 -> BOX32 + fixed palette/alpha; padding4/2, full corrections and reproduction.",
+  "ids": {
+    "ice": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "lightning": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "poison": [
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "durations_ms": {
+    "ice": [
+      120,
+      120,
+      120,
+      120
+    ],
+    "lightning": [
+      80,
+      80,
+      120,
+      120
+    ],
+    "poison": [
+      160,
+      160,
+      160,
+      160
+    ]
+  },
+  "loop": false,
+  "end": "Hide at duration in dedicated preview; repeat with200ms blank. Native library/editor final-frame hold retained and documented.",
+  "atlas": {
+    "columns": 4,
+    "rows": 3,
+    "64": [
+      256,
+      192
+    ],
+    "32": [
+      128,
+      96
+    ]
+  },
+  "sample": [
+    4,
+    3
+  ],
+  "animations_per_size": 3,
+  "autotiles": 0,
+  "collections_added": 2,
+  "catalog_before": 84,
+  "catalog_after": 86,
+  "candidate": true,
+  "user_approved": false,
+  "frame_direction": {
+    "ice": [
+      "small cold glint",
+      "growing angular ice fragments",
+      "peak outward crystal burst",
+      "sparse diminishing chips"
+    ],
+    "lightning": [
+      "small electric spark",
+      "localized zigzag discharge",
+      "short branching flash",
+      "residual sparks"
+    ],
+    "poison": [
+      "small violet/green globules",
+      "rising separated toxic motes",
+      "open cluster of droplets and wisps",
+      "sparse fading residue"
+    ]
+  },
+  "limits": [
+    "localized single-target art only; no full-screen lightning or permanent ice prison",
+    "poison is a transient effect, not a persistent status icon or damage tick",
+    "do not conflate poison with heal/buff; retain identifiable shapes and color distinction",
+    "existing84 collections, raw provenance, approved40/UI/7backgrounds/warp preserved",
+    "no combat calculations,target selection,triggers,sound,formal adoption or runtime application"
+  ],
+  "required_validation": [
+    "all24 PNG distinct/nonempty,binary alpha,padding,anchors,shared<=16colors,full correction logs and exact reproduction",
+    "40 monsters x7 backgrounds x2 sizes x3 uses x4frames=6720 composites; same bounded original semi-alpha tolerance with full-canvas hash verification",
+    "all PNG saves/editor exports,all24 editor timed frames,all12 library frames and actual catalog86",
+    "single-shot hide/repeat gap/restart/pause,UI separation,source retention,Node/static/Chromium/CI"
+  ],
+  "base_commit": "27a4f9ffea6ff4f1896810e5ca1fb6ee9ece0863",
+  "total_ms": {
+    "ice": 480,
+    "lightning": 400,
+    "poison": 640
+  },
+  "preview_repeat_gap_ms": 200
+}

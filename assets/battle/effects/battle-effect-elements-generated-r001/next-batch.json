@@ -1,0 +1,38 @@
+{
+  "status": "scope-next-not-produced",
+  "step": "10.43",
+  "subjects": [
+    "buff",
+    "debuff"
+  ],
+  "purpose": "Confirm transient reinforcement/weakening artwork scope before generation; distinguish from heal,poison,and permanent status icons.",
+  "proposed_dimensions": {
+    "master": [
+      64,
+      64
+    ],
+    "derived": [
+      32,
+      32
+    ]
+  },
+  "proposed_frames_per_use": 4,
+  "must_decide": [
+    "Center or visible-bottom registration and up/down particle motion",
+    "Colors/shapes that remain distinct from existing heal and poison",
+    "Per-frame timing and common palette within the new batch"
+  ],
+  "retain": [
+    "existing86collections",
+    "approved40monsters",
+    "UI",
+    "7backgrounds",
+    "prior6battle-effectuses",
+    "mapwarp and static marker"
+  ],
+  "remaining_after": [
+    "full-body warp",
+    "level_up"
+  ],
+  "runtime_status": "No status calculations,triggers,targeting,audio,adoption or combat integration."
+}

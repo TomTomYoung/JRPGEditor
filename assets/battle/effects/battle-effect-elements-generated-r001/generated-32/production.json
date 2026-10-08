@@ -1,0 +1,22 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "battle-effect-elements-generated-r001",
+  "collection_id": "battle-effect-elements-generated-r001-32",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 32,
+  "derived": true,
+  "tiles": 12,
+  "representatives": 3,
+  "animations": 3,
+  "autotiles": 0,
+  "generation_calls_completed": 3,
+  "raw_versions": 3,
+  "new_effect_uses": 3,
+  "limitations": [
+    "Foreground localized effects only; approved monster alpha unchanged.",
+    "loop=false holds last frame in native library/editor. Batch preview hides after total and repeats with200ms blank.",
+    "No game triggers,target selection,damage/poison logic,status icons,sound or adoption."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "unique_placements": 240,
+  "seven_theme_cases": 1680,
+  "all_frame_composites": 6720,
+  "monsters": 40,
+  "themes": 7,
+  "subjects": 3,
+  "sizes": [
+    64,
+    32
+  ],
+  "min_ui_gap_320": 12,
+  "examples": [
+    {
+      "width": 320,
+      "effect": "ice",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 320,
+      "effect": "poison",
+      "theme": "forest",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 320,
+      "effect": "lightning",
+      "theme": "cave_dungeon",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "ice",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "poison",
+      "theme": "forest",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "lightning",
+      "theme": "cave_dungeon",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    }
+  ],
+  "dependency_count": 959,
+  "prior_scope_files": 78,
+  "prior_background_files": 415,
+  "prior_warp_files": 73
+}

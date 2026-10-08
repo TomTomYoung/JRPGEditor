@@ -1,0 +1,402 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-elements-generated-r001-64",
+  "name": "戦闘effect 氷・雷・毒 / 64px / candidate",
+  "tile_size": {
+    "width": 64,
+    "height": 64
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 192,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "ice_f0",
+      "group": "ice",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/ice_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/ice.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "ice_f1",
+      "group": "ice",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/ice_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/ice.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "ice_f2",
+      "group": "ice",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/ice_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/ice.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "ice_f3",
+      "group": "ice",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/ice_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/ice.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "lightning_f0",
+      "group": "lightning",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/lightning_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/lightning.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "lightning_f1",
+      "group": "lightning",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/lightning_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/lightning.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 6,
+      "name": "lightning_f2",
+      "group": "lightning",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/lightning_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/lightning.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 7,
+      "name": "lightning_f3",
+      "group": "lightning",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/lightning_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/lightning.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 8,
+      "name": "poison_f0",
+      "group": "poison",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/poison_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/poison.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 9,
+      "name": "poison_f1",
+      "group": "poison",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/poison_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/poison.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 10,
+      "name": "poison_f2",
+      "group": "poison",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/poison_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/poison.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 11,
+      "name": "poison_f3",
+      "group": "poison",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/poison_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/poison.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-elements-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "ice",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "lightning",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations_ms": [
+        80,
+        80,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "poison",
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "ice",
+      "name": "ice"
+    },
+    {
+      "id": "lightning",
+      "name": "lightning"
+    },
+    {
+      "id": "poison",
+      "name": "poison"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

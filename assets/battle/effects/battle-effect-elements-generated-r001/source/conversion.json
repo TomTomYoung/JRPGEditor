@@ -1,0 +1,175 @@
+{
+  "base_commit": "27a4f9ffea6ff4f1896810e5ca1fb6ee9ece0863",
+  "subjects": {
+    "ice": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4
+      ],
+      "registration_in_crop": [
+        313.5,
+        313.5
+      ],
+      "raw_sha256": "63de956d2d6eeed2edca45f1d24c24bd73e1a55184aa1d1c33d1bf1b2be542dd",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    },
+    "lightning": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4
+      ],
+      "registration_in_crop": [
+        313.5,
+        313.5
+      ],
+      "raw_sha256": "935040f33dc2cc02e636ded2e7a6af62bdd78a76532671b7cd8b7f18c5086630",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    },
+    "poison": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4
+      ],
+      "registration_in_crop": [
+        313.5,
+        313.5
+      ],
+      "raw_sha256": "c119e5e3be0758ec43a919102e3358bddfeba4a9643d07fe13cef9411d0e7649",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    }
+  },
+  "source_alpha_threshold": 128,
+  "output_alpha_threshold": 128,
+  "resize": "Pillow RGBA BOX, premultiplied alpha",
+  "pipeline": "equal square quadrant crop -> source alpha128/transparentRGB0 -> common56x56 BOX at(4,4) in64 -> fixed16color/binary alpha -> completed64 BOX32 -> same palette/alpha",
+  "manual_paint": false,
+  "aipaint_used": false,
+  "registration": "Every frame shares quadrant grid, isotropic56px fit,offset(4,4) and central anchor; no per-frame bounding-box fit/recenter.",
+  "correction_logging": "Every changed RGBA pixel of crop normalization,64 quantization,32 quantization; gzip JSONL mtime0."
+}
