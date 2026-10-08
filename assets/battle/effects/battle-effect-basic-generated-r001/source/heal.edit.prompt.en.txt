@@ -1,0 +1,8 @@
+Use case: precise-object-edit
+Edit the supplied healing-effect sprite sheet into a SQUARE sheet with exactly four equal SQUARE cells in a2-by-2 grid. Preserve the mint/ivory chunky pixel-art healing arc and sparkle design and the four-stage progression. Genuine transparent background.
+Critical change: layout and registration. All four effects must have the SAME foot anchor at EXACTLY (50% of cell width,75% of cell height). The center of the lowest shallow arc sits at that anchor in all four cells. The arc may widen, narrow or break, but its bottom-center baseline must not jump between frames. Sparkles may move upward. Do not auto-center the entire phase by its changing bounding box.
+Frame0 top-left: small arc and three small motes.
+Frame1 top-right: growing shallow arc and ascending sparkles.
+Frame2 bottom-left: widest shallow arc and the peak fan of rising sparkles.
+Frame3 bottom-right: sparse motes and a short broken arc, smaller coverage than frame2, still registered to the same bottom-center baseline.
+Equal square cell dimensions; large transparent gutters; all visible pixels at least12% away from cell edges. Every arc centered horizontally within its own cell. Entire square sheet, not a wide rectangular sheet. No cell lines or registration marks, no labels, numbers, text, background, character, UI, floor, shadow, full ring or bubble. Keep all four full effects visible and uncropped.

@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戦闘エフェクト候補 / 打撃・炎・回復</title>
+<style>body{margin:24px;background:#121e2c;color:#e9f1f8;font:16px/1.6 system-ui,sans-serif}h1{font-size:25px}p{max-width:980px}label{display:inline-block;margin:4px 14px 6px 0}select,button,input{font:inherit}button{padding:5px 14px}figure{margin:16px 0;padding:12px;background:#223449;border:1px solid #5e7891;overflow:auto;max-width:100%}canvas{display:block;image-rendering:pixelated}#readout{font-family:monospace}.note{color:#ffd79a}a{color:#a9d7ff}</style>
+<h1>戦闘エフェクト候補 / 打撃・炎・回復</h1><p class="note">生成原画から作った64px原稿／32px派生のcandidateです。打撃400ms・炎480ms・回復640ms。単発は終了後に消去し、反復確認は200msの空白を挟みます。</p>
+<label>表示寸法 <select id="size"><option value="320">320×240</option><option value="640">640×480</option></select></label>
+<label>背景 <select id="theme"></select></label><label>人物 <select id="monster"></select></label>
+<label>確認対象 <select id="effect"><option value="physical_hit">打撃：中心</option><option value="fire">炎：中心</option><option value="heal">回復：可視下端</option></select></label>
+<label>再生 <select id="mode"><option value="once">単発・終了後に消去</option><option value="repeat">反復・間に200ms空白</option></select></label>
+<label>倍率 <select id="zoom"><option value="1">原寸</option><option value="2" selected>整数2倍</option></select></label>
+<label><input id="guides" type="checkbox" checked>配置ガイド</label><label><input id="showUI" type="checkbox" checked>UI</label>
+<div><button id="play">先頭から再生</button> <button id="pause">一時停止</button> <label>時刻ms <input id="time" type="number" value="0" min="0" step="20" style="width:100px"></label></div>
+<figure><canvas id="scene"></canvas></figure><p>全4コマ（左からf0〜f3、固定セル・同じ基準点）</p><figure><canvas id="frames"></canvas></figure><p id="readout"></p>
+<p>人物の中心／下端は可視画素の外接矩形を基準とします。効果は人物の前面、UIは最後に重ねます。人物の元PNGとalphaは変更していません。</p>
+<p>現行素材管理・編集画面の非ループ再生は最終コマを保持します。この確認画面の消去処理は、戦闘ゲームへの実装ではありません。</p><p><a href="battle-effect-layout.json">配置・再生条件</a> · <a href="source/prompts.md">原画・プロンプト</a> · <a href="evidence/pixel-validation.json">画素検証</a></p>
+<script type="module" src="preview.mjs"></script></html>

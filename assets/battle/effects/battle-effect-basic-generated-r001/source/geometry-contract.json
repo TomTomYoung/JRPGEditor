@@ -1,0 +1,73 @@
+{
+  "status": "design-preflight",
+  "basis": [
+    320,
+    240
+  ],
+  "viewport_high": [
+    640,
+    480
+  ],
+  "monster_placements": "source/monster-placements.json",
+  "initial_cell": {
+    "32": [
+      32,
+      32
+    ],
+    "64": [
+      64,
+      64
+    ]
+  },
+  "padding": {
+    "32": 2,
+    "64": 4
+  },
+  "content_rule": "All nonzero alpha strictly within [padding,padding,size-padding,size-padding), common cell and anchor across all frames. Transparent RGB=0; binary alpha0/255. No per-frame recentering.",
+  "anchors": {
+    "body": {
+      "local32": [
+        16,
+        16
+      ],
+      "target": "floor midpoint of the placed visible alpha bbox, both axes"
+    },
+    "foot": {
+      "local32": [
+        16,
+        24
+      ],
+      "target": "floor horizontal midpoint and visible alpha bottom; floating monsters use their lifted bottom, not ground152"
+    },
+    "warp": {
+      "cell16": [
+        16,
+        16
+      ],
+      "local16": [
+        8,
+        8
+      ],
+      "target": "same visible alpha bottom; existing16px at320 and32px at640, no enlargement to a body-sized effect"
+    }
+  },
+  "rounding": "Compute integer targets and origins at320, then multiply by2 for640. Do not independently round high-resolution center.",
+  "ui_reserved_rect": [
+    16,
+    168,
+    304,
+    232
+  ],
+  "max_cell_bottom": 160,
+  "min_ui_gap": 8,
+  "layers": [
+    "opaque background",
+    "optional native map warp light under monster",
+    "unchanged approved monster",
+    "physical_hit/fire/heal geometry probe or future foreground effect",
+    "existing UI",
+    "optional guides and live labels"
+  ],
+  "runtime_support": false,
+  "anchor_semantics": "visible alpha bbox center/bottom; not anatomical center/feet, collision or targeting metadata"
+}

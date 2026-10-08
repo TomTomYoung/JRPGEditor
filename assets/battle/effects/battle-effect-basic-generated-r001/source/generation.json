@@ -1,0 +1,70 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "calls_completed": 4,
+  "subjects": 3,
+  "raw_versions": 4,
+  "transparent_background": true,
+  "raws_preserved_unchanged": true,
+  "images": [
+    {
+      "id": "physical_hit",
+      "path": "source/physical_hit.raw.png",
+      "output_filename": "exec-d7fc0e0c-1786-4edf-8fe1-e4293d67b643.png",
+      "sha256": "e359c13ca3efbc854fd2abd2cd5ba437aa2a73c2f32cc4245af288f203340905",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "selected": true,
+      "reference_paths": [],
+      "prompt_en": "source/physical_hit.prompt.en.txt"
+    },
+    {
+      "id": "fire",
+      "path": "source/fire.raw.png",
+      "output_filename": "exec-1f4807a8-ae48-48e2-84f1-69a52cc8a610.png",
+      "sha256": "cf122d61399a3db8379d4ad8cca82104de099b9ab0992cfb639a9bdf93fec279",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "selected": true,
+      "reference_paths": [],
+      "prompt_en": "source/fire.prompt.en.txt"
+    },
+    {
+      "id": "heal.v1",
+      "path": "source/heal.v1.raw.png",
+      "output_filename": "exec-327af21e-cf06-4b7b-a7fb-6cdf32cd6d45.png",
+      "sha256": "d5774112b901f2cc19f6b206b4d4d94af75f0fd149c0943dabc4bc94b5771c2f",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "selected": false,
+      "reference_paths": [],
+      "prompt_en": "source/heal.prompt.en.txt"
+    },
+    {
+      "id": "heal",
+      "path": "source/heal.raw.png",
+      "output_filename": "exec-29d37397-dc65-4cec-bf40-f49c95cc5eae.png",
+      "sha256": "5c98c2a7f1029ffe107b83e3a6d88a0cb48cb3211ebe7478896d0af84e931cf3",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "selected": true,
+      "reference_paths": [
+        "source/heal.v1.raw.png"
+      ],
+      "prompt_en": "source/heal.edit.prompt.en.txt"
+    }
+  ],
+  "heal_revision": "Initial wide sheet had inconsistent cell layout. One targeted edit requests square cells and aligned shallow-arc baseline. Both versions retained. Japanese prompts are translations, not separate generation calls."
+}
