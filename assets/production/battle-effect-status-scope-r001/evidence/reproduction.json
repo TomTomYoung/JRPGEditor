@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "outputs": 34,
+  "dependencies": 1153,
+  "new_artwork": 0,
+  "files": [
+    {
+      "path": "consumer-inventory.json",
+      "sha256": "464a86164931c2dbecb8548225510076c1ff7ff060ee811b3cc8ba44e409844d"
+    },
+    {
+      "path": "evidence/comparison-32.png",
+      "sha256": "3eb77ee23c30b094c8af3679827a013f49ed138cb255982a807c692bb9a90a8a"
+    },
+    {
+      "path": "evidence/comparison-64.png",
+      "sha256": "912555c42904fd5b4f67d2061ca10063be54e224e6bf3d8ef9233d04337dfd63"
+    },
+    {
+      "path": "evidence/geometry-validation.json",
+      "sha256": "32e4e8482f6d9a6942e36a2787eefd12a83c8ad5d831c0a87939b1a3be17dccb"
+    },
+    {
+      "path": "evidence/layout.svg",
+      "sha256": "cab911e41876e907a731747a080d39a92df1fee43d95df68ed1f9e8f90a74301"
+    },
+    {
+      "path": "evidence/motion-validation.json",
+      "sha256": "fad2fe97b12e316b854bdc9439d1f96fed9ece0775c2b3d851a3b9588884232d"
+    },
+    {
+      "path": "evidence/timing-oracle.json",
+      "sha256": "de6a522f2f08fa25115c664c61b6fd7ce9abb0d8a25294295915f2d146ee0ae4"
+    },
+    {
+      "path": "fixtures/32/atlas.png",
+      "sha256": "d23c7276f62ef3910f87448454ee3ce5499ff897f129159288ec8527fad7e899"
+    },
+    {
+      "path": "fixtures/32/buff-f0.png",
+      "sha256": "f31d78fc7fe87124de5830978a9a212403c23544aac3ad62bc7990cb9ad4c2d7"
+    },
+    {
+      "path": "fixtures/32/buff-f1.png",
+      "sha256": "6f4ed686aa92d57020a15daea1ec18b821550c5cd0a511cfe5f178c4873430b8"
+    },
+    {
+      "path": "fixtures/32/buff-f2.png",
+      "sha256": "3c80bca45e0bf52e5db23a05ce99bb92fd559473abd028e0c908dc4c2d4bd1b2"
+    },
+    {
+      "path": "fixtures/32/buff-f3.png",
+      "sha256": "f22253062235873dc7c26c570cfbf7f147bf7ef0a238d1996ccf02b73996e3d5"
+    },
+    {
+      "path": "fixtures/32/debuff-f0.png",
+      "sha256": "3315fc320d556a2e8ffda1e746d39f0affb97f8ce6e757eb251e6150e2c0277e"
+    },
+    {
+      "path": "fixtures/32/debuff-f1.png",
+      "sha256": "23c9bca2a582423f641a76384274dd3a2e78626d17d096043db7339fec1e0901"
+    },
+    {
+      "path": "fixtures/32/debuff-f2.png",
+      "sha256": "72bbafbcfcb59734587f1de8da4f64847cc9e743a4122dbf86bce5e0cc7adafe"
+    },
+    {
+      "path": "fixtures/32/debuff-f3.png",
+      "sha256": "ddfb88ecf7b9f115414a6659c9e6ec66becf1769fe0f7632778eb0ebb33663bf"
+    },
+    {
+      "path": "fixtures/32/manifest.json",
+      "sha256": "08cc76b25cbe5a348107e4c3fcec573d7c9f2b7be652828f944eb9c07d224d50"
+    },
+    {
+      "path": "fixtures/32/production.json",
+      "sha256": "1f9adae5fc003047f1f3af4522f13c63517bd3610664a73a7699ca1c258061b2"
+    },
+    {
+      "path": "fixtures/32/sample-map.json",
+      "sha256": "095174282d8ff37852f73d5d76eb33143d9beee4d6c9d1fa5c160bd4ce4ed0e6"
+    },
+    {
+      "path": "fixtures/64/atlas.png",
+      "sha256": "f65511050b441b5a1d5d24291de65e77966b01b80fcba3f3eb01e656f95ab47b"
+    },
+    {
+      "path": "fixtures/64/buff-f0.png",
+      "sha256": "bc6cf9e7ffa88eebc6525a8c917705ea233b08060a20706d04b4008ce2f119cc"
+    },
+    {
+      "path": "fixtures/64/buff-f1.png",
+      "sha256": "e554d36bacc6a912970307c34e824ca0df5e6a5b7d2d8dbb8ba4344af418e18e"
+    },
+    {
+      "path": "fixtures/64/buff-f2.png",
+      "sha256": "6947080599afb8fca5c113b9e5473de9de435ca7e09c48c649e6bfceeb0b64bd"
+    },
+    {
+      "path": "fixtures/64/buff-f3.png",
+      "sha256": "2a463904d123e0b3f80be99c7696e2f52901947790b2e77468562cbfbc03e401"
+    },
+    {
+      "path": "fixtures/64/debuff-f0.png",
+      "sha256": "e7cc68eb036e09d714bf6461b91ae8a03086a7e6052e09a18eee4cd62e643490"
+    },
+    {
+      "path": "fixtures/64/debuff-f1.png",
+      "sha256": "6e20e5f8a58e6a9850777f6fed891ffe666aeab91ad4341b04dfa09b7581391c"
+    },
+    {
+      "path": "fixtures/64/debuff-f2.png",
+      "sha256": "47380ca1e951d812eef95e0e076ef32566287c95a757649d299db60962189751"
+    },
+    {
+      "path": "fixtures/64/debuff-f3.png",
+      "sha256": "9a0c04abc73a3e8830638578a6d715eea4a1756ace6f73f4f5fe71c91a9afbad"
+    },
+    {
+      "path": "fixtures/64/manifest.json",
+      "sha256": "f10a80fa5380153ef08b58ff3e027475f679b41ee54c86a1f111bbb2211d7b74"
+    },
+    {
+      "path": "fixtures/64/production.json",
+      "sha256": "1f9adae5fc003047f1f3af4522f13c63517bd3610664a73a7699ca1c258061b2"
+    },
+    {
+      "path": "fixtures/64/sample-map.json",
+      "sha256": "095174282d8ff37852f73d5d76eb33143d9beee4d6c9d1fa5c160bd4ce4ed0e6"
+    },
+    {
+      "path": "fixtures/collections.json",
+      "sha256": "da0a5c60296517374450125866cb6faf880238c0d85be01611001a36956420c8"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "30e33f44abc419ce1e839f342eae3ea1ccbd8786d032aa19ac3fe139c96d3841"
+    },
+    {
+      "path": "placements.json",
+      "sha256": "a87d7dcfae875bf1ba2d4522d692e4822984852f9a0544f436621d76e68ae8e3"
+    }
+  ]
+}

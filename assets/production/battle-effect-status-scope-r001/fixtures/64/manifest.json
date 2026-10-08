@@ -1,0 +1,192 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-status-scope-r001-fixture-64",
+  "name": "GEOMETRY ONLY / STATUS / 64px",
+  "tile_size": {
+    "width": 64,
+    "height": 64
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 128,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "buff-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "buff-f0.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "buff-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "buff-f1.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "buff-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "buff-f2.png"
+      }
+    },
+    {
+      "id": 3,
+      "name": "buff-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "buff-f3.png"
+      }
+    },
+    {
+      "id": 4,
+      "name": "debuff-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "debuff-f0.png"
+      }
+    },
+    {
+      "id": 5,
+      "name": "debuff-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "debuff-f1.png"
+      }
+    },
+    {
+      "id": 6,
+      "name": "debuff-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "debuff-f2.png"
+      }
+    },
+    {
+      "id": 7,
+      "name": "debuff-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "debuff-f3.png"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "buff",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": false
+    },
+    {
+      "id": "debuff",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": []
+}
