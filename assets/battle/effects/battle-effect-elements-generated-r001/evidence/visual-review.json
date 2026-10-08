@@ -1,0 +1,17 @@
+{
+  "reviewed": [
+    "generated raw sheets3",
+    "atlas32 and64 with all12 frames",
+    "contact320 all40 monsters x all7 backgrounds x3 effects",
+    "640poison castle_interior large monster browser view",
+    "native asset library32 all12 frames"
+  ],
+  "result": "Candidate complete with fixed center,padding,and12/24px minimum UI gaps. Ice has angular shards,lightning branching strokes,poison separated purple wisps/green droplets. All four stages visibly expand then diminish.",
+  "palette_fix": "Initial automatic global palette lost poison green. Final fixed16 palette derives5ice+4lightning+5violet+2green colors from prepared sources.",
+  "limits": [
+    "Small onset/residual32px frames have few visible pixels.",
+    "Poison purple partly overlaps purple monsters; green droplets and temporal changes provide distinction.",
+    "Ice on cyan monsters and lightning on yellow monsters have lower color separation; localized foreground effects intentionally overlap the body.",
+    "This review covers current single-monster placement; formal approval and game integration remain separate."
+  ]
+}
