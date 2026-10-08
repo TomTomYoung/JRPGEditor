@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #86](https://github.com/TomTomYoung/DQ1Editor/pull/86) のmaster反映を確認しました。基準commitは `b897a9957d238ae385a8291a9a7f553cb1d2a29e` です。
+2026-10-08 (JST) に [PR #87](https://github.com/TomTomYoung/DQ1Editor/pull/87) のmaster反映を確認しました。基準commitは `288933a7c3010d27cbbba8f338ed36acb35b230d` です。
 
 PR #86マージ後のmaster `b897a9957d238ae385a8291a9a7f553cb1d2a29e` を基準に、[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)を確定しました。採用版モンスター40体（48px38体・64px2体）とUI候補を基準に、640×480原稿/320×240派生、人物2倍/原寸、中央の配置範囲と下部UIを定義。初回は草原・森林・洞窟の3題材・各寸法3枚とし、次に制作します。今回は背景原画の生成・production素材追加・catalog変更0件、78コレクションを保持。色帯と幾何図は設計検証用で、背景完成・ゲーム戦闘実装・正式採用とは別です。
 
