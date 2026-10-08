@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #90反映後のmaster `207d9f600296be0889fa66315468871a43e91918` を基準に、[戦闘effect初回3用途r001](./battle-effect-basic-generated-r001.md)を制作しました。打撃・炎・回復の各4コマ、64px原稿/32px派生、計24PNG・共通15色・二値透過の独立candidateです。素材管理は84件。全40体・7背景・2寸法・3用途・4コマの6,720描画、全24PNG保存/編集書出しと全24コマの編集時間再生を検証しました。次は制作計画10.42の氷・雷・毒です。正式採用・戦闘処理・ゲーム適用は別工程です。
+PR #91反映後のmaster `27a4f9ffea6ff4f1896810e5ca1fb6ee9ece0863` を基準に、[戦闘effect属性3用途r001](./battle-effect-elements-generated-r001.md)を制作しました。氷・雷・毒の各4コマ、64px原稿/32px派生、計24PNG・共通16色・二値透過の独立candidateです。素材管理は86件。全40体・7背景・2寸法・3用途・4コマの6,720描画、全24PNG保存/編集書出しと全24コマの編集時間再生を検証しました。次は制作計画10.43の強化・弱化の制作範囲確認です。正式採用・戦闘処理・ゲーム適用は別工程です。
 
 現在の大きな状況:
 
@@ -59,6 +59,7 @@ Battle background scope r001     640×480/320×240の配置方式を確定 / 設
 Battle backgrounds r001         初回3+残り4=7題材 / 各寸法7枚・計14PNG / candidate
 Battle effect scope r001         初回の配置・時間方式を確定 / 設計履歴保持
 Battle effect basic r001         打撃・炎・回復各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
+Battle effect elements r001      氷・雷・毒各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
 UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
 ```
 
@@ -529,7 +530,7 @@ item/equipment iconはテキスト主体なら後回しで構いません。
 
 monster本体40体は完成済みなので、次にbattle presentationを作る場合の候補です。
 
-[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。10.38の初回3題材と10.39の残り4題材で、最低7題材をcandidate制作・検証済みです。effectの初回範囲は10.40で設計検証済みで、10.41の打撃・炎・回復はcandidate制作済みです。次は10.42の氷・雷・毒です。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
+[戦闘背景の制作範囲r001](./battle-background-scope-r001.md)で、採用版pixel art40体と既存UIを使う初回方式を確定しました。初回3題材はfield / forest / cave_dungeon、640×480原稿と320×240派生です。10.38の初回3題材と10.39の残り4題材で、最低7題材をcandidate制作・検証済みです。effectの初回範囲は10.40で設計検証済みで、10.41の打撃・炎・回復はcandidate制作済みです。10.42の氷・雷・毒もcandidate制作済みです。次は10.43の強化・弱化の制作範囲確認です。large/640・高精細rendered/640を背景の基準寸法や同じ透明素材として扱いません。
 
 ### battle backgrounds
 
