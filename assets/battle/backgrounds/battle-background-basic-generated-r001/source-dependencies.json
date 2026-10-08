@@ -1,0 +1,603 @@
+{
+  "base_pr": 87,
+  "base_commit": "288933a7c3010d27cbbba8f338ed36acb35b230d",
+  "count": 118,
+  "files": [
+    {
+      "path": "assets.html",
+      "sha256": "9fb26d102139ab0318c34ec8610df41f1aa948322e5d3fd30b73d280de93528e",
+      "git_blob_sha": "f077582b1d49dbcc958bc3efb1ec4fc8b080261f"
+    },
+    {
+      "path": "assets/catalog.json",
+      "sha256": "d1144a400a068895ae2cb2a3801c3eaf374e83c73a7f6f6b0ebcb68ed4e3c97e",
+      "git_blob_sha": "49d766db280f1949c0bb4cee47d137f07df37e75",
+      "snapshot": "source/catalog.json"
+    },
+    {
+      "path": "assets/monsters/approved/ash_monk.png",
+      "sha256": "e60df5b0cd0bd1858567206a4ff4ed8c48349d6fe6799e98846c1a18778d894a",
+      "git_blob_sha": "e357172b9369ee7bf6a2b74f513edf77986a16ab"
+    },
+    {
+      "path": "assets/monsters/approved/bone_crow.png",
+      "sha256": "81062627350e27787799627be1cd9753684a202eb5074fa36b029af563750e3e",
+      "git_blob_sha": "d04b3bb2e339a20b9893c1433b8bf790ceda7fd0"
+    },
+    {
+      "path": "assets/monsters/approved/brass_wisp.png",
+      "sha256": "11a7203adfc30d672d2d80b9f1cfb9e0815f50693dfa3cf7ae7f35845e2cad72",
+      "git_blob_sha": "0d621b9808164fd6c0885c475cb87b560f4e2c98"
+    },
+    {
+      "path": "assets/monsters/approved/cave_gnawer.png",
+      "sha256": "60075395760249061c828bd1d91ef9a45645ed166f3b78b284132ab398f87ae6",
+      "git_blob_sha": "4002a08abb953b0c265b07d39ff21cb5b223af07"
+    },
+    {
+      "path": "assets/monsters/approved/crypt_warden.png",
+      "sha256": "c69a5d5a7724dcf78a7d81d6a551d804e45e6b08abf2025742f1576f6052d3cc",
+      "git_blob_sha": "e78aa8019ef3515778dad6557048780bd104df33"
+    },
+    {
+      "path": "assets/monsters/approved/crystal_imp.png",
+      "sha256": "523acf3b593f18004ce8eb28564d6fb7c2ec62109a22a1c4770a35cd69782d60",
+      "git_blob_sha": "afee701f23554e015bafcc52788dd8005fc82c1f"
+    },
+    {
+      "path": "assets/monsters/approved/crystal_wing.png",
+      "sha256": "1dc9282d3dd7d2d174dc638e67fc1ae01a647d43ca62c02be59fa26976cf9718",
+      "git_blob_sha": "88bee0cf2ed07822fec96edd5b46711d469cb19e"
+    },
+    {
+      "path": "assets/monsters/approved/dusk_bandit.png",
+      "sha256": "31fe10c6e645195503d37f9073363ee31c04f152deaaba38c396bafecc94f94b",
+      "git_blob_sha": "baf1a9923b38c5519bb24595dedd5b2030231ebf"
+    },
+    {
+      "path": "assets/monsters/approved/eclipse_titan.png",
+      "sha256": "b16dd9e2e8fd8389915c05ebde1892cc1bd8115632f340e9c15b826dca841e7b",
+      "git_blob_sha": "ff268bcf7afa515c4f60630e902cb90509fdd8db"
+    },
+    {
+      "path": "assets/monsters/approved/ember_knight.png",
+      "sha256": "091b9a5456042c2a9e62732ea720b7cbc7f3e230b863f2703c74a2aa131e0235",
+      "git_blob_sha": "7c410c16d91fd85a43ccc1ead7df86a5676ef9e9"
+    },
+    {
+      "path": "assets/monsters/approved/ember_moth.png",
+      "sha256": "cb305e6134df56a9053f14a17fdf6137b12dfc9603e95ea46bf05891b936bdfb",
+      "git_blob_sha": "f5d8ca3620a7b63bf2caa85a735a4fce3d0b6ebe"
+    },
+    {
+      "path": "assets/monsters/approved/frost_spore.png",
+      "sha256": "b0e01e09755400c7b4c59f0e52d9eaa0c5ca545b8810c0ca54e6bf561c6dd89b",
+      "git_blob_sha": "e538e0d87dc78098eee259905287470f082c66c6"
+    },
+    {
+      "path": "assets/monsters/approved/gale_harpy.png",
+      "sha256": "e88ada7df2eeed74681e9ee23c7ca2f0f875c1852a0cfb928e404726bb3149f3",
+      "git_blob_sha": "9f5f3378b9c78db2236a37a3e93d22bff8e17e54"
+    },
+    {
+      "path": "assets/monsters/approved/glass_bat.png",
+      "sha256": "08603dc21ab0deaa519569382a82e9b9ae5c0ed7cda8f42dd1dad596f2cfb130",
+      "git_blob_sha": "0a6edd83b71a4d15e89069acacc8cd978a542adf"
+    },
+    {
+      "path": "assets/monsters/approved/grave_hound.png",
+      "sha256": "5a4e802ef4c3a81aedfdf8806f67d341dbae43ebbe03029602668c2c4dde3120",
+      "git_blob_sha": "ab3fa52208d74aec27fc80b18a0690d1e6293da8"
+    },
+    {
+      "path": "assets/monsters/approved/grave_mushroom.png",
+      "sha256": "9dd9417069cff93fc0dfe78059fb7d7b9b83f7b7a9f13861cea092afcacf66bc",
+      "git_blob_sha": "551087c67c47f77764e59f7d9519d09164b05976"
+    },
+    {
+      "path": "assets/monsters/approved/grave_oracle.png",
+      "sha256": "0d19a7fee9e15b965fcdafc83b17550c5b91229fd0a8d14b66e1c4d09048d1e0",
+      "git_blob_sha": "24c84450553b0911ba527153bc7abbfa16184c48"
+    },
+    {
+      "path": "assets/monsters/approved/horned_mole.png",
+      "sha256": "8e206059230d8e1a745593e6146bad30b6a8ca9ee2ca4f9a7e2217685615c1a1",
+      "git_blob_sha": "cdd973953b6fb026a27c3ace4f4024524eb6382c"
+    },
+    {
+      "path": "assets/monsters/approved/iron_toad.png",
+      "sha256": "4a0d61b5d7138cae43c9bbfe9cb2636a0e59b0d34dedb1626b47569d3ba484b3",
+      "git_blob_sha": "f38ed64b962a38787d5c90844fc2f60cd7c49058"
+    },
+    {
+      "path": "assets/monsters/approved/kiln_golem.png",
+      "sha256": "371ff034ae507f654a634aa531da3340a6daeee8d199b8349b6d36e3c5be355e",
+      "git_blob_sha": "6cf61789f673e42cf594b61527dd4230e76e6de1"
+    },
+    {
+      "path": "assets/monsters/approved/lantern_slug.png",
+      "sha256": "3fb1dc56d3acf49766145260a1383a181329b0e1e9ad99e3766027c51fd6bb21",
+      "git_blob_sha": "b848456a4d0f032414a8d440e42edb9c3734604f"
+    },
+    {
+      "path": "assets/monsters/approved/lava_boar.png",
+      "sha256": "b6e752ff6a9be5ea1c4aa2caadbc9400c834cccbe9873943942c405eb15d4110",
+      "git_blob_sha": "408b9326f299caa28a6c3343829d7dea7801ed69"
+    },
+    {
+      "path": "assets/monsters/approved/marsh_colossus.png",
+      "sha256": "7811bd4e5c1cfb4d1cdf6224c843638e1a8add56d8baec9afefe7c6ce2d62a7d",
+      "git_blob_sha": "80d15f4a03071ef968b1265c66cff5315703fdd7"
+    },
+    {
+      "path": "assets/monsters/approved/mask_raider.png",
+      "sha256": "b5f0505dc9fa09c9caaacc76784ba5ae8298b849eaa6a5d207c3512d72e71564",
+      "git_blob_sha": "b7457416e41301e1de460cf11db27e225cf27007"
+    },
+    {
+      "path": "assets/monsters/approved/mire_crab.png",
+      "sha256": "cb5905e2de22016fbcdb3a2336cfa06dd6079d71d98b18359ebb918a4ef728f5",
+      "git_blob_sha": "8e0f996e819d223636df8f9acd011fa80cf798ed"
+    },
+    {
+      "path": "assets/monsters/approved/mirror_ooze.png",
+      "sha256": "edcf82c394ad8280a90d9a22d3d36497732853ea9fab1ded6b585ede067836aa",
+      "git_blob_sha": "6489edf28ff1f509d8f0e834050723fddbec1397"
+    },
+    {
+      "path": "assets/monsters/approved/moon_horn_beast.png",
+      "sha256": "8b0b71acefc8b85c70de3fa4983883f3ef78f348dd87b8565362ca295da813e9",
+      "git_blob_sha": "7752a765578c4de05681beb8f291a8e3585238b8"
+    },
+    {
+      "path": "assets/monsters/approved/moss_blob.png",
+      "sha256": "0725eba0a02678855e9f36ab04979eaf4d637487d58e99a468cf5ea819b13195",
+      "git_blob_sha": "bebb8b1f1e7af15524d09a40857444728d6e67f1"
+    },
+    {
+      "path": "assets/monsters/approved/mud_lizard.png",
+      "sha256": "92405e8cdf38fe8e911c9131285f063252326d4022d329659fc587181dbd6c82",
+      "git_blob_sha": "023aa60b3179533aa3254d2bf739675b76ecf86d"
+    },
+    {
+      "path": "assets/monsters/approved/quarry_beetle.png",
+      "sha256": "2be102093bcf6b9b637972e4f6614df2de9e3dd3071c30c1a17b6d81115cc3cd",
+      "git_blob_sha": "48c67a02d03854343985b14996f129c82ba5bc16"
+    },
+    {
+      "path": "assets/monsters/approved/reed_serpent.png",
+      "sha256": "2ca254956203ec01d7a962987c1a5c41a86507d701228cc7358c329b980b6af4",
+      "git_blob_sha": "f2a509fd36f2bc82c026cbcaf1632ca1a9003548"
+    },
+    {
+      "path": "assets/monsters/approved/root_jackal.png",
+      "sha256": "6fae8d8066dbea3cec8bf6ee0ca5d5e32671c76e4c477828e8356dc87bfa40b3",
+      "git_blob_sha": "c9a34c43d8b4eadb82346ab968a543df88e4df88"
+    },
+    {
+      "path": "assets/monsters/approved/root_witch.png",
+      "sha256": "44c8efe0dddffe07bdc9ab660df81766d6dca9b8bc16289873a12562f613e091",
+      "git_blob_sha": "81dda81ec87b28131cc636525d178b0ae82bf75e"
+    },
+    {
+      "path": "assets/monsters/approved/rust_squire.png",
+      "sha256": "0dd2264847c2e3e519c581cb2776d0daf2b2214b4e5eb4cecf332064b5fa4dbb",
+      "git_blob_sha": "76f52e8c5d84fbc89fedd9ef64026f45b421e66d"
+    },
+    {
+      "path": "assets/monsters/approved/salt_drake.png",
+      "sha256": "55c4667396488fa921e3635a786cf032bc9efc893f729a9fcf341aa39a22d8e1",
+      "git_blob_sha": "d4fe7a0f870053ac4b8818009e35a27f043e64e5"
+    },
+    {
+      "path": "assets/monsters/approved/storm_gnat.png",
+      "sha256": "a3b376e7284f2e37226070a2510863067f454e26f04f8712df70c27905fb0b44",
+      "git_blob_sha": "4bb91b59a95f22b4c95e1e5e402ac8add133ce9f"
+    },
+    {
+      "path": "assets/monsters/approved/storm_idol.png",
+      "sha256": "b9d2af1f94267d946182b20630f6f3b794e18116cb847568b7b09efd99c99932",
+      "git_blob_sha": "54fb4609542ee02bbb63f47e72304d81c16e369c"
+    },
+    {
+      "path": "assets/monsters/approved/thorn_pod.png",
+      "sha256": "c62be73c673d5ec3912f268057d5036461a2ebd9a68e3afb45f35a9ef6d38bd5",
+      "git_blob_sha": "0c0c7537af76f5ef7986ce27a5c5531ead3ac75d"
+    },
+    {
+      "path": "assets/monsters/approved/thorn_wyrm.png",
+      "sha256": "1742a8d731e0893572fde571bae095181fc203e78dd056fa1802506f68b284a9",
+      "git_blob_sha": "75dbfd683c1c7cc780991eedde92cd814eb8e415"
+    },
+    {
+      "path": "assets/monsters/approved/void_mantis.png",
+      "sha256": "4f5a0f8d51fe1c7dfb7e3bc4e942e75d4e404de5bb1f7005619bf79c5e726b77",
+      "git_blob_sha": "465b1138d79c4daac8c4eb00c6b7ae2a4cbe4925"
+    },
+    {
+      "path": "assets/monsters/large/manifest.json",
+      "sha256": "3cd7aba2fd60fa8a8eb99e097e9d7143f969d2a12cc50f23272c8e9c72dc2514",
+      "git_blob_sha": "990b350d2a75d0814a8e4630b4d7a3e4cbfe1f03"
+    },
+    {
+      "path": "assets/monsters/manifest.json",
+      "sha256": "b509c7a056936cc4934643126e3bd5d38502d618f0f2cc946ac2b24639c9a119",
+      "git_blob_sha": "c90c58ee8d69719eb18749d91086149002de30ed"
+    },
+    {
+      "path": "assets/monsters/rendered/manifest.json",
+      "sha256": "f941ee846620d8d98ca711a33e7a390f07cfac6aa30d144b5396792b6cf25c52",
+      "git_blob_sha": "4cb049f53f81123adf839b27b9834bebd14dc55b"
+    },
+    {
+      "path": "assets/monsters/roster.json",
+      "sha256": "a275bc5f8d4e617c5cf7574897007dfc36b3853a494cdaaaaedec4af3150c56c",
+      "git_blob_sha": "68380a47846eca194cfb607966fbc60c8cd980e1"
+    },
+    {
+      "path": "assets/production/battle-background-scope-r001/geometry-contract.json",
+      "sha256": "834a00a4dc7cc35e49963c624ac697a5b16e90c70718eff2f1262c1f39ecfcf5",
+      "git_blob_sha": "37a60f1b215f209bd2b0959b03222019a072a8e1",
+      "snapshot": "source/geometry-contract.json"
+    },
+    {
+      "path": "assets/production/battle-background-scope-r001/inventory.json",
+      "sha256": "d43644fae6a4e9a365a30f6e7472bb9036aed98fce1d27b7773207978a8e8892",
+      "git_blob_sha": "a1c3c006cb4e5417f73a3c02cdd07f05aa3f0a1a",
+      "snapshot": "source/inventory.json"
+    },
+    {
+      "path": "assets/production/battle-background-scope-r001/next-batch.json",
+      "sha256": "9e4f5c2b6eb89e29bf1d80ff26bbe0c08af4cd9d276b84929ef2e60c752c9b87",
+      "git_blob_sha": "d686ad9870229d5ec44c9b85b18c869efb508e71",
+      "snapshot": "source/next-batch.json"
+    },
+    {
+      "path": "assets/production/battle-background-scope-r001/placements.json",
+      "sha256": "caa902989a2ba8279d7d79d43ddeb74c8926817d7be54805a2f21161e262f1f6",
+      "git_blob_sha": "2833cd872e1a3d5fc220d18a0203f86fbc2cbbd1",
+      "snapshot": "source/placements.json"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/atlas.png",
+      "sha256": "09edd312287774adbd6fc71f4df59e98d9796990766bab4a591ba1f0a5bb25ff",
+      "git_blob_sha": "7b483b81927643e70ae32ceb0a4b10096803090c"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "sha256": "c51ba310672c8a90f67e9ef2ddd4585848e169f7e1143caaa72e3b08f3d40879",
+      "git_blob_sha": "c54cb03786075e39aa1a1809bf2a4cb93256c7ba"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/cursor_right.png",
+      "sha256": "19099503cfcf4419fe3693192cdfb6c37a5bf2cdff841dd019ac6017def02014",
+      "git_blob_sha": "73c21f644fe3b7ccd4fc97d9c8d64ea2ec888826"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_down.png",
+      "sha256": "de66ec82dc2c4f2c6f59cab2291d881406e63148b2b75afbda78240d23f5369a",
+      "git_blob_sha": "3869ae431bb8af4feb8c9079722ed585452cb88a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_up.png",
+      "sha256": "af90503dec02248640e226afda2b826f59e9ab68903d78e333cf2cb7b40fb6be",
+      "git_blob_sha": "17ff4be00f66aa269830f084b7e173156b5d680f"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/selection_marker.png",
+      "sha256": "eb7fb5b6fee8424028f4fbed5213572be11878643c04b76295b644bd3ec45749",
+      "git_blob_sha": "0abc166ff95617faa5444895324d4cce951a0fb1"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_center.png",
+      "sha256": "6e7907a6c6fe061a754d55d9f75172406b19c6e7c66f4f09b5295f507614b226",
+      "git_blob_sha": "877c88a0b042d9ef195d9492fbac918e07a709a8"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_e.png",
+      "sha256": "27c40b0ad962c5ba66a7d52730f86fbeb911c02c2d2ef3f44c57456c274ef7a8",
+      "git_blob_sha": "ba7b9d3557a9bf04c5a2afa7475a7da31945a400"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_n.png",
+      "sha256": "4519b49fde70b08885060cd7f8f6661e19b644c9364b0b935779bed39b4eac0a",
+      "git_blob_sha": "587ba64517003c7ec1dfc1697c6d389f0b2983ec"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_ne.png",
+      "sha256": "3ab19bfbc52efe2ec423bd4fca2f5e8d40a721b2c38677cac11920cb284a989c",
+      "git_blob_sha": "32f93826c4fb48746fae036b2da834dcf5b6a923"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_nw.png",
+      "sha256": "519c17f1d7c485621e4fd3bceae52a71b3ba9e33803706e88e8fb786cc821f82",
+      "git_blob_sha": "e70e5209bbd016ce444957f444a831df7dee50df"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_s.png",
+      "sha256": "cf9cd1f51ada963b58a1068c1399c32e0902a586607b13e4375e0c914edb7313",
+      "git_blob_sha": "3d49d713b469469df58dc0dbe4d2816ff235d522"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_se.png",
+      "sha256": "588cb8cf0b775b693aad6aa0a702e86311f239d44654113d32edc11ab2beea7d",
+      "git_blob_sha": "5a52920404f49f311d81e0344ef8a02c7d9ff1c7"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_sw.png",
+      "sha256": "106331042dcca278f34af9d663234a40d2aea414489d6f294438b3406648a38f",
+      "git_blob_sha": "4f4d6097f8dbeb9588cb819d6b4b83278644a84e"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_w.png",
+      "sha256": "cda94ba7bcf7f613f23abc9b458209eae2400fd7eae54313e3bb7f07e77e0858",
+      "git_blob_sha": "286f1fc26a2f7a2ca912d258d2401baa448cd69b"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/atlas.png",
+      "sha256": "d3ec0dc1af928b67e7f0d20658b4e7a0c1d93690be178df74163c34ceb5ec313",
+      "git_blob_sha": "e084cffab75cafbb7c889c54e70653a2179688ca"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "sha256": "324498f2d3d5dc1707db9145f0400a5b11c449871ad07338b5cfb8a37a1e5090",
+      "git_blob_sha": "748986a2a7e74c7f0f88efe5ee39ca70c599d0f3"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/cursor_right.png",
+      "sha256": "94fa1aac7b8fb55bfc4af163698118ca93bbfb31634947cc893e8f123a71f91a",
+      "git_blob_sha": "08244200802beeb2a9d59c3ba096a310356992b6"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_down.png",
+      "sha256": "6048a5587c3c07c915fe45422cca849d13253fff4ea09163edeaa47b5119f2f9",
+      "git_blob_sha": "65dfeb47c0b0e73fc702b6acac83997ac7625356"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_up.png",
+      "sha256": "7467e226562a344a952a186a0f2d4e8045ba4d53aafe0c91325ba1ce02807a15",
+      "git_blob_sha": "62159ba06c3d7ab7c51d4bd4b06129599057278b"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/selection_marker.png",
+      "sha256": "793a04157ed5b074cb7ce7c3afd314edbad32ec7109c16346fdda13bcc030f25",
+      "git_blob_sha": "88a179ae8448177d6c743f414735d9d4725ba3ab"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_center.png",
+      "sha256": "161a1309957e090581cc2e2982ba1328dc41a502f304bb3f157107111ebd25e6",
+      "git_blob_sha": "303f313c53169ce5c2557fc515b411c2528cb6be"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_e.png",
+      "sha256": "51f46eb16cb57f4e593f3fa49487de63ebceabb94ff403c3d1370c72b3770b6f",
+      "git_blob_sha": "9e1d2cbb8c243ec82a6da68db41342424625eaf0"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_n.png",
+      "sha256": "f7ad1ee92840f116f46c0fef6454c1f95d45b980c41b0678da8e54dcb36c5b48",
+      "git_blob_sha": "8d6722e4aad1732c5aa9d23175ca45dc6dd3bb03"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_ne.png",
+      "sha256": "39e4e06ebb22a78770c18fd9f530475ae51d560997fbd2619720ab63f4031f08",
+      "git_blob_sha": "02c739f44bf91a309cb8fc75f166577fa54ea087"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_nw.png",
+      "sha256": "7dad2a71524e1bceb20407ab21e47124b6fe5cac5d2311fd380013cd97fa4581",
+      "git_blob_sha": "b244465cb0dd3ffd2c8fbfa5d800a04b8ff93d78"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_s.png",
+      "sha256": "6ec22c542bb5cfe6bffb776d846146d8ca43a6f70c260f896812be4c87b58b49",
+      "git_blob_sha": "a7a6bbf8b7670e978d9baf648ab9ca0f8eee4921"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_se.png",
+      "sha256": "752d3c7c88c87cdd60ab8dff1ff85601b6065d862e1c871906525084b40e8db6",
+      "git_blob_sha": "2a2401cfcc17ad96e38a3253bd64345158880f8a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_sw.png",
+      "sha256": "be2e9be8f2d46c8193baabdab8e55f4e8685ba9482128b2c44eaddbba4c210f8",
+      "git_blob_sha": "187520efed852a81ca7054408e3db7cd17c6a335"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_w.png",
+      "sha256": "373f4141e3afaed76c7767564bfb28f36f333039e41cf5f59b4d0c57e1dc286d",
+      "git_blob_sha": "7bdd840d0ac1aeeb99be2d3e39b0a0461c8496ef"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/ui-layout.json",
+      "sha256": "9fee8452599b2e015f2158156f3e533a13c9431a39b379a1740d06254eb5048e",
+      "git_blob_sha": "83182852934512c4231ecd7a66d7886c4d62b4fc"
+    },
+    {
+      "path": "doc/asset-production-plan.md",
+      "sha256": "bda373f29500a24cb9924bc4946c62a7be8b88c2f83c535ff9f8f7791d30c3dd",
+      "git_blob_sha": "0506397ea7dd2d2d58916219e5772a8c36814043",
+      "snapshot": "source/asset-production-plan.md.txt"
+    },
+    {
+      "path": "editor.html",
+      "sha256": "367d95b005c0a6adb02cdd8ca08838e245286405174da445e02931715f64f598",
+      "git_blob_sha": "ef3386862c40daff1ebc5d1b0dbed36c16f3a3c6"
+    },
+    {
+      "path": "index.html",
+      "sha256": "96aaefec432c1f73b344a3fd960471cffb0b25d66aa04997a8bee44253bdb9c2",
+      "git_blob_sha": "0fd0cb18ab63d696784802dd7f2e45fb0c944f3b"
+    },
+    {
+      "path": "minimum-maps.html",
+      "sha256": "5a61daf9faf076d20381fd16d3a4aeb243f4ef4d003b69f82bd3cfbeaead42b6",
+      "git_blob_sha": "1755fc818a1bd1ab32afc33116b096e9ea8257bd"
+    },
+    {
+      "path": "scripts/build-monster-640.mjs",
+      "sha256": "41d59964a4bebf70f1c91b17be74079c9991268456857b9958bfc4abf3145b22",
+      "git_blob_sha": "9c964eb96cf2b27350f5c0f87c8d10d36055ce09"
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "sha256": "cd58ecc4882ce2884b965c2c6ad3fc93972a60cebc1d8e5d7972b4291284ae58",
+      "git_blob_sha": "673664f96f28253f0c3daec5f7da2de4f1a2772f"
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "sha256": "b3e60c7b064d9a5d661c78b39aa5cb2cc971d5fd18e6b372abbbe4f5f040b944",
+      "git_blob_sha": "e12ba2e3af2af5b4028a7dfb18b1bcf049e2db8e"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "sha256": "ad7b5e5918f194bece7348f7efe6c8b466a493c35cb54f032a4d5161539355f4",
+      "git_blob_sha": "9fb6046e319832d6394b0d39c8fa9a481b1e0482"
+    },
+    {
+      "path": "src/asset-library.css",
+      "sha256": "ed37457637dbb74a14bd32d245cd5053471e813798dc0d454f4ba10166c3ec15",
+      "git_blob_sha": "17ccc7532b1aef5a267e22ca0f26646903174c99"
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "sha256": "e65daebca57104fc1c8bec3a24cc6af2a64a5732467b03aa3a79f90e37dba02b",
+      "git_blob_sha": "4340c4e5739216b59fb597fdb5db11894df55f83"
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "sha256": "f3b2de7ad85d801283cae61344f9df7772a820718a059c597f2cd2c63b733acd",
+      "git_blob_sha": "274aeb01e6530094731203bf211741dbde136bdb"
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "sha256": "d66e0bc688d5fa0cde1ee7dc75beb4e9c948735f151cf7e3d328834905aa89d2",
+      "git_blob_sha": "cfa32d929ad1d0d6a8a0d281823e9017f1df70ee"
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "sha256": "f402b1c0eac7f3d457466ee188d07537dc1f6fa4cfe496c571cc33b6d40ccf94",
+      "git_blob_sha": "ff8f634f8014b91d8acf122bfb4af2b9761730cd"
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "sha256": "2b8624d7544301be237dbd4ed035ffa43ca29d5e953b5719bc1c8859ba589684",
+      "git_blob_sha": "5dc7cdabe804389b1027534060e16b5b76e2a79d"
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "sha256": "e4fe2c301000af99278e908c690153ae6bf38ab418f1a3c04bc3fa6c789a0004",
+      "git_blob_sha": "a65e031fa9a13ce9eb46cdcaf9715c476147528e"
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "sha256": "e5e3dc1793db73ac943bfa4538f1f23175e14c67f70a79d22bff5574079a3b0d",
+      "git_blob_sha": "bffb58aeff6a41f330db3a037395fbf5c4a80b12"
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "sha256": "2455680e2d398208f26e0fc13e4c2c9a9712c4c517f753d886c82c1a4120c2dc",
+      "git_blob_sha": "e4661a0bf6cf4d350529638c4ca13658d8fb9b06"
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "sha256": "2ae48d889356fdf7cda23d34d375e2a7f21a71963d7bc272e568e1c7d653745e",
+      "git_blob_sha": "818141823ec9ec21dea6ea5a02433880a1d15f50"
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "sha256": "4d2f759611459905afcf721fb31b81df1739ac959240e61de4123910defe67fe",
+      "git_blob_sha": "b9fc2dc745290d5a0deb8c44aa453d4e869bdf7f"
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "sha256": "c1982143988613689f40176a003d57a36ea3e97b7de9b1c5b05144356ee8dfb6",
+      "git_blob_sha": "3f0b4f3b6963afcad0757426f8e7d9967856d6be"
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "sha256": "aa3ca2d90a10ca749cdef6e4501cd864fc0168ceaf714c27aa8cb399d75d410e",
+      "git_blob_sha": "713874c6de8f107bced81a01504284fb9b2677f7"
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "sha256": "4a61215795e1016112b81aa99595b2494225711375d904884061ff3fbf8dc604",
+      "git_blob_sha": "b03545c42c09f7632be9e85fd9a109d80458fa78"
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "sha256": "0d93507cac83aa36278237406abdc92888d944776e7cccfe1c700adc9135899d",
+      "git_blob_sha": "20d62730187697c99946a01684264ba1e0eaf6d6"
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "sha256": "c4538bdf5533890da20c8f7bb8b2936af0ee718d8663ab2a0fda0c8a6a8af833",
+      "git_blob_sha": "c23b31ad105bf9d3bdbda990a31d7d9bab5a3683"
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "sha256": "ef103ba3329059eda50c28f74e70b38b82e3c6de8d41f7b79b6b34f9ff214f66",
+      "git_blob_sha": "2fbc18ace587692753e973c1dc5cb7b82e97afc3"
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "sha256": "4f7c5fbf6a517dbcb7d131ceaf692933b7562a1d5e66f6c40c6bfbdbf3cbff29",
+      "git_blob_sha": "0bf9b3412286acd512fde7044b0d917ceb750b5f"
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "sha256": "775618abcc506dd225313d5a5441de3d28e9f1565a5ab795fd1bdb482a924aed",
+      "git_blob_sha": "c091a53cbdc8104944dbbae438c5c0d48ba0a561"
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "sha256": "8985464f72fd794be645288f01b6ec9416eca30ddb478735d9e58b74c36bb8e3",
+      "git_blob_sha": "7842048ec10abd76f0cd70ae3fb2680432b43c15"
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "sha256": "46bb80b829159ace611c9ec119450530f9e341572de454710881adbeb541d342",
+      "git_blob_sha": "40eadceeaf0413eef0aa26d02aa6e3f006993160"
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "sha256": "b6df492b2666cee203763d0b2efc3d0f987bc4e2de9d3f8710a6b07b08f52666",
+      "git_blob_sha": "b653fe9cc70eaddc4743a5b54dab66f052fd3d41"
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "sha256": "86caaa0851f12b4e3b58294a36de856b832e2362d11d8d2d0efce1bef4c13eed",
+      "git_blob_sha": "51614db5ebc9dfb4687c5736e58344cc6e0dbcd5"
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "sha256": "caec2873ca32e902d05d47e29c8f8b318ad754432c580b9900709eaadc98b253",
+      "git_blob_sha": "9a7468fd4c324baf2d09cf10af565cda326fc1ce"
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "sha256": "edcb398ece9c70958540e0b7b642f19e5d0c71a9334a22706a2ff1d3bdba74a7",
+      "git_blob_sha": "d138b8d1b5f4b1ed6275b3b22a08051e9b4bfed3"
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "sha256": "2048900c133d5adf4dc7a80347dbd440fb0f9e41e2dac0fd16cae1c825f0dfe6",
+      "git_blob_sha": "f79c6ae78912398a3523da1c4d9900b512aebc3a"
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "sha256": "be58df975637d6eb078509d502552d5df78ece798b9da30459a167659e1726c5",
+      "git_blob_sha": "026f9f8900a3941e2e1f3a4712ad03072e704e8f"
+    },
+    {
+      "path": "tileset.html",
+      "sha256": "91a94f9e87521e968131f8ff7db96b819734dd54898905c8aa0a5ac28c762f58",
+      "git_blob_sha": "38c6b9d4f69e82572e28b28584faae34af806aa7"
+    },
+    {
+      "path": "unified-preview.html",
+      "sha256": "761f1f28ba008f1807e9be0684b11d8c7255a4f0e136a16552024ba8e62fb6ce",
+      "git_blob_sha": "ed57d321aff536588f32a3fa169d29e26f3ee844"
+    }
+  ]
+}

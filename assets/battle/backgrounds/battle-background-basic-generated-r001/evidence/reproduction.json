@@ -1,0 +1,570 @@
+{
+  "passed": true,
+  "outputs": 141,
+  "files": [
+    {
+      "path": "collections.json",
+      "sha256": "e1d9365791efc63242cd0bcfdd6e070713a5d092bfdadfe97e406b3187508306"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-bone_crow.png",
+      "sha256": "36c516845934ffaaaa246d9f7be1f62b92f4395c215fe9c68b97a8fe55f69e57"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-brass_wisp.png",
+      "sha256": "619ee2e388f85c694fa21bc550250504f0f66b8207e7e6ea358e3f553d7e5c7a"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-eclipse_titan.png",
+      "sha256": "68619d149ef1cc50a818d5d6cd5e645ac82e498d837f108844390bc2aa41b379"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-ember_knight.png",
+      "sha256": "de5ef94fa2e109edc79053f78fd3e0c03a6743d27f45c088382ec86996550114"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-gale_harpy.png",
+      "sha256": "9e7082779dc6c6873e1f289aaa584bd25d51c46d1653ff304698082cb8b68a27"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-glass_bat.png",
+      "sha256": "41b9e283245e5a381da01575afe7b3467a386246efec3eb9e8e20ab3c5a3b80d"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-grave_hound.png",
+      "sha256": "9b465f8d0df7bd66ed56bd13378e6b3a11a1bdd98d56ae5e740365d3246342b3"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-iron_toad.png",
+      "sha256": "77bb5546c934cf612237f24c5b6f302cdec1ad9ad88496e7c0fc12599bbc7a23"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-marsh_colossus.png",
+      "sha256": "84d2eb70beb4d265c16eb319c265e0f7a58e5baa2794880fefbf88db54548877"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-mirror_ooze.png",
+      "sha256": "4827d020be6ed76c391be1a1050ac1749421231e6e4fe618ada04eeef3f6ddd9"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-moss_blob.png",
+      "sha256": "125f2931e4bb3ad103686a54d0bcfb9dd9ebbef789d082625dc7ec0227088a71"
+    },
+    {
+      "path": "evidence/composite-320-cave_dungeon-salt_drake.png",
+      "sha256": "9e387f3cbf1833ee4eee0f34791ad1160bcf2a4db8664ca0eed341d01aabfbe0"
+    },
+    {
+      "path": "evidence/composite-320-field-bone_crow.png",
+      "sha256": "b295e4fecd5d0891c60ccafa7a1c08a9a5718ac449bca333dacbbc06e5e66c4d"
+    },
+    {
+      "path": "evidence/composite-320-field-brass_wisp.png",
+      "sha256": "6f0f4a159072a75cfcd2758c5145d902d8ccb1f402a68a52924359b43286ca8c"
+    },
+    {
+      "path": "evidence/composite-320-field-eclipse_titan.png",
+      "sha256": "76dcf2eaf6a76976674cade1befdccb9bbe98fd9a94876934ca0809764731a8d"
+    },
+    {
+      "path": "evidence/composite-320-field-ember_knight.png",
+      "sha256": "1ab3711331e6a494867cf2fafebea6cb12740d6cd7f3cf5c1779adabf2a20baa"
+    },
+    {
+      "path": "evidence/composite-320-field-gale_harpy.png",
+      "sha256": "082045d438d4bdd7121fb47d7fa8d19bd5cd338f0d57abc53dad32b146e0b16c"
+    },
+    {
+      "path": "evidence/composite-320-field-glass_bat.png",
+      "sha256": "0ee0ffe92d375ff99c9b31abd654686118d1b3dd3f6641bc8e1dcf0005135e33"
+    },
+    {
+      "path": "evidence/composite-320-field-grave_hound.png",
+      "sha256": "45a2d2738d561e63e90129403f8b12bea82536af817b62c4bb337d1f43da901f"
+    },
+    {
+      "path": "evidence/composite-320-field-iron_toad.png",
+      "sha256": "2a65ad56840b479c9fe868b0d7f551b7a51227c1e5396a12acd51f347ca1ce17"
+    },
+    {
+      "path": "evidence/composite-320-field-marsh_colossus.png",
+      "sha256": "70ae8fc3c97719f9ecae243aee901afa5d9362f742404f5d150f459a556e3d91"
+    },
+    {
+      "path": "evidence/composite-320-field-mirror_ooze.png",
+      "sha256": "35707932e30e6fa9ca660267560f4dfd8106a49e4335c6aa634bc065a33e101b"
+    },
+    {
+      "path": "evidence/composite-320-field-moss_blob.png",
+      "sha256": "b2a028f34e82b20a660d54bbe9b5e6b6ffbab17ac95b03c0ddce882a04333335"
+    },
+    {
+      "path": "evidence/composite-320-field-salt_drake.png",
+      "sha256": "04789f910fbee2ad6e73aea3c69e3edf8e74ea9d9475f9ebcd9414693af72bc7"
+    },
+    {
+      "path": "evidence/composite-320-forest-bone_crow.png",
+      "sha256": "40c6f13b031ede287b87198071b380ae8e0f16c0c1bcfadbdb4a5a1492688628"
+    },
+    {
+      "path": "evidence/composite-320-forest-brass_wisp.png",
+      "sha256": "8dc6bc5e8c13b7001a6cc123ed3cd462e4dc2404821f95354d34779cbe5b9687"
+    },
+    {
+      "path": "evidence/composite-320-forest-eclipse_titan.png",
+      "sha256": "a0bca76f107fc36e8e44ec51678b98732efbb8fb2f0edf0a1082a57cc7766f98"
+    },
+    {
+      "path": "evidence/composite-320-forest-ember_knight.png",
+      "sha256": "920cf95aa8970c8b10747722171eddfc313eabee9294b94ade7f123ca00faa94"
+    },
+    {
+      "path": "evidence/composite-320-forest-gale_harpy.png",
+      "sha256": "943ffb7858a118bd3caa091d9690a0644b2ed28d722e2327531ff8fdfd5918e2"
+    },
+    {
+      "path": "evidence/composite-320-forest-glass_bat.png",
+      "sha256": "64a4e4955e2b7df27f5f3efc25d8bfdc28e7bb183c25f97a0422359d5f14f9b5"
+    },
+    {
+      "path": "evidence/composite-320-forest-grave_hound.png",
+      "sha256": "686a6edf37a424f9b0b0814bfe6658dc3decd06f2869a3b95ef79ba3ce8e8e1a"
+    },
+    {
+      "path": "evidence/composite-320-forest-iron_toad.png",
+      "sha256": "c3b74d38d58bf99eb9fb4cbac4779b6cdee2d48e123b57a850db92f988a386a7"
+    },
+    {
+      "path": "evidence/composite-320-forest-marsh_colossus.png",
+      "sha256": "3162cb217893a963b3fae1aea77c5f08f3d73248336b78a345cdb08ed68148db"
+    },
+    {
+      "path": "evidence/composite-320-forest-mirror_ooze.png",
+      "sha256": "a01422f67ecb5753c38baac493823e5c4acbd43a9512feae555870fdf062562b"
+    },
+    {
+      "path": "evidence/composite-320-forest-moss_blob.png",
+      "sha256": "aaa109a454b698fffc4ec0b5461898adc1e1f17f24a024d8f16ed10bd78c9c91"
+    },
+    {
+      "path": "evidence/composite-320-forest-salt_drake.png",
+      "sha256": "50ee42c41958266e6e79429e8a5a67587063872ca58f1ba0691a58aea099b9a6"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-bone_crow.png",
+      "sha256": "49b0259fc00cd878fcdf9e292a8c278d1b4eb1e96aa0ae9d8fdf9648135929d6"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-brass_wisp.png",
+      "sha256": "f535b46926d66ce32e08921023aeec2909fa952453210b0d73f49d06c9794950"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-eclipse_titan.png",
+      "sha256": "3489a1096ff1548dead6769045f3989d9c4e9cfcfc53c9388dc077dfce442d0c"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-ember_knight.png",
+      "sha256": "76daaa1b1e6994c77db42d4d7d7cdc259caa3fb8c946a98854b25d0f9b6a8dcc"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-gale_harpy.png",
+      "sha256": "ac99ae7fef59dcef01b2ae871706ae3f1585ce4707440613289e691d199835d4"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-glass_bat.png",
+      "sha256": "85a20505ec25a356e5d691928a7d25ffc1f868ea0c908abd17f1b71b0ede290d"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-grave_hound.png",
+      "sha256": "804b3d10a2e14115d243540e302550b0766ac272601ad99c2aa22211ad5c66b5"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-iron_toad.png",
+      "sha256": "1a66a5ff0891f9608dd6386f908d7e32c4ab703c624953f3392de4d15c0938f1"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-marsh_colossus.png",
+      "sha256": "51fb1f81c15a591c88b659e2bb014207f249f99fea135aa4c21a8e9267e2b00b"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-mirror_ooze.png",
+      "sha256": "d1cd3015bca26f2cbbb5278d68f57173867aaf64ef90b262e4a177bea1603849"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-moss_blob.png",
+      "sha256": "6ab0b17e3870354540c80f0dfc783c1fa179b401532fa32ff93da4c8922ffeda"
+    },
+    {
+      "path": "evidence/composite-640-cave_dungeon-salt_drake.png",
+      "sha256": "e8f74d9be3df53bb40c1ade25347ffd03e8aec4be75c8c941371f9fa7e80fcb3"
+    },
+    {
+      "path": "evidence/composite-640-field-bone_crow.png",
+      "sha256": "16c801d18f73776a968f6aded2b15ce23d18efdca767d5e227044609e07e2465"
+    },
+    {
+      "path": "evidence/composite-640-field-brass_wisp.png",
+      "sha256": "63233411e1da2b905204938f7830e5761491964c0382cdddedc26151e42accc6"
+    },
+    {
+      "path": "evidence/composite-640-field-eclipse_titan.png",
+      "sha256": "d8725f63d92511b2484c5e7b32da84e534dfa75eb6399ea162c42eea1a6aa1e0"
+    },
+    {
+      "path": "evidence/composite-640-field-ember_knight.png",
+      "sha256": "24e406348a82d5a02befbb7cccf22c52bc3e1f191f17e05db582f985e41bae4b"
+    },
+    {
+      "path": "evidence/composite-640-field-gale_harpy.png",
+      "sha256": "11d70595fef9660e2d453e98b4f67ce13fefa479c841914d03e857add2435073"
+    },
+    {
+      "path": "evidence/composite-640-field-glass_bat.png",
+      "sha256": "226b040d8424d18fdd38ed5048a492a3384ae69a8724c9d5c110696ad7ebbfd7"
+    },
+    {
+      "path": "evidence/composite-640-field-grave_hound.png",
+      "sha256": "3cd8ae4468ac0cce2e51046e1591c99057e2e6a7e4039cfcb7e982e9017ba3ea"
+    },
+    {
+      "path": "evidence/composite-640-field-iron_toad.png",
+      "sha256": "e2362e13be4f97f723c2ce6fd7a4dffd3a5cd462926076dba213ac8434e7089f"
+    },
+    {
+      "path": "evidence/composite-640-field-marsh_colossus.png",
+      "sha256": "f3dea2b3eb421e1a3382528188fea199b3449786a138b5cc3355605fa8097412"
+    },
+    {
+      "path": "evidence/composite-640-field-mirror_ooze.png",
+      "sha256": "c23e7ae3f46b14f02ef8b56870ca75ede5db304766e810768b755190877c7db6"
+    },
+    {
+      "path": "evidence/composite-640-field-moss_blob.png",
+      "sha256": "6ff66bd87c492bf6b6316584ff678f2a7fae59b49fb129116656a2c3d75025ef"
+    },
+    {
+      "path": "evidence/composite-640-field-salt_drake.png",
+      "sha256": "43d39152f93e9a9e7d2afb878755baf0af6c0318c55405017a9abc444a5ee17d"
+    },
+    {
+      "path": "evidence/composite-640-forest-bone_crow.png",
+      "sha256": "7bd336a5dc65055c685a936ba6ee49c147e69f2fd17115e293440f1c5d285008"
+    },
+    {
+      "path": "evidence/composite-640-forest-brass_wisp.png",
+      "sha256": "950ff5ecc37d215206c7ef08fe689f3042fc76e238108f3b39ebf0a6c0d69c18"
+    },
+    {
+      "path": "evidence/composite-640-forest-eclipse_titan.png",
+      "sha256": "1bf9cf917d8d4568a0d8dcefcc12bdce9c63e943ce78dbbb0ea155946a2ee74b"
+    },
+    {
+      "path": "evidence/composite-640-forest-ember_knight.png",
+      "sha256": "e1acaf7e604c121ddee264e8cbb9427f2beb6351b5f451799c0c7a2b6a245604"
+    },
+    {
+      "path": "evidence/composite-640-forest-gale_harpy.png",
+      "sha256": "f96b6dc57f661f482263e3511db894496c211bca15dea35c2b7a99e13315cf05"
+    },
+    {
+      "path": "evidence/composite-640-forest-glass_bat.png",
+      "sha256": "2497d355bf36b577fe1de7619edb1e4530a49ce53f3f04ebd5afe011a3cb7215"
+    },
+    {
+      "path": "evidence/composite-640-forest-grave_hound.png",
+      "sha256": "347ba405d23d01902280d5af055400156d6392efefe8c1eced550ad47f7bfc1f"
+    },
+    {
+      "path": "evidence/composite-640-forest-iron_toad.png",
+      "sha256": "502dbe613982bd56ffe96a1b9de83d18c82be17469317c221d2796618fea1c03"
+    },
+    {
+      "path": "evidence/composite-640-forest-marsh_colossus.png",
+      "sha256": "ea805df1319891adb0f2a26be3babf17c81444328c71a2562e107cb91b6567c1"
+    },
+    {
+      "path": "evidence/composite-640-forest-mirror_ooze.png",
+      "sha256": "1e10cc120a827bc653ff7da8c3fc3ba18af2e46e02b0e132a8b98aea73f140a7"
+    },
+    {
+      "path": "evidence/composite-640-forest-moss_blob.png",
+      "sha256": "6ba951ac14c94e6801234b18fee6e61708abb1dc055d63e55f475342058d6408"
+    },
+    {
+      "path": "evidence/composite-640-forest-salt_drake.png",
+      "sha256": "c2e2fe274fb866006ecd385ed8e61ad02f17ae9c8022d6f448f942ed147a589c"
+    },
+    {
+      "path": "evidence/composite-hashes.json",
+      "sha256": "460448627c519de361b2fbe966d3810dd81cb145228a9ae2cd55b7898e6a30d8"
+    },
+    {
+      "path": "evidence/contact-320-cave_dungeon.png",
+      "sha256": "6aab61045ca5f4a74e1fbfd988b68ef5f7a63fef5df735604bfe383f19b2fab7"
+    },
+    {
+      "path": "evidence/contact-320-field.png",
+      "sha256": "0d79d8ce659907bc020cae7ac60019a40f5509285279738086f450823252a10e"
+    },
+    {
+      "path": "evidence/contact-320-forest.png",
+      "sha256": "7f76b34581a9c976e7b6e56b393a9eaeaac665662742c338665586376f0136c4"
+    },
+    {
+      "path": "evidence/contact-640-cave_dungeon.png",
+      "sha256": "4a68fe9748b3612e67d586fb54389fd8e27cb0b812d24b38cce436f73b7cc7ff"
+    },
+    {
+      "path": "evidence/contact-640-field.png",
+      "sha256": "505956afed82ee81effa0692cdcdaf94cfb0558fd14df6a5db69d98b9cba2df1"
+    },
+    {
+      "path": "evidence/contact-640-forest.png",
+      "sha256": "b66ac7774c60940fc1ae3c192d6cf78f1b083d0af0aef9b62003487a071b93cb"
+    },
+    {
+      "path": "evidence/geometry-validation.json",
+      "sha256": "1c72334261caaa0e69aa362ce75ec5049b946416e67f9e8df02160ec3fcc7f0f"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-ember_knight.png",
+      "sha256": "6db07a23db024e3acb06907bfac0e5bbfe7c2ca1baed232b36bd10dbbac464e0"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-gale_harpy.png",
+      "sha256": "7bd3768461e4468947003807ef81f4910c356fda07549b9c60e22d64c54db659"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-glass_bat.png",
+      "sha256": "47c5a7359568596fd18cdee7f256c45bd38137c206a48475d4d37baaddb5fb36"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-iron_toad.png",
+      "sha256": "7ec682b3c710b3b1b62c03dfb3ec5d54a199cb38b88cab962041e216e6a7e4ac"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-mirror_ooze.png",
+      "sha256": "062a57947a33a7806ffa1252fb6e3bf2d08b86ff034f5e63f913581e36e0a2e1"
+    },
+    {
+      "path": "evidence/no-ui-320-cave_dungeon-salt_drake.png",
+      "sha256": "c5415b9e73306b2716d081135f13f76629e7a37dd4626ec744260a8a451e14f5"
+    },
+    {
+      "path": "evidence/no-ui-320-field-ember_knight.png",
+      "sha256": "3b2b609ffc82a99a464fd364a91242f94b32edad8bc9a1574a222cce5c9c59fb"
+    },
+    {
+      "path": "evidence/no-ui-320-field-gale_harpy.png",
+      "sha256": "1ebb0904d7b5a92b90104b534a39f9935dd0679ac373cce18a9efea1c3142798"
+    },
+    {
+      "path": "evidence/no-ui-320-field-glass_bat.png",
+      "sha256": "77506d36533827919c899c381da5ee4524d24125b69f1b0113e9a3823cd58330"
+    },
+    {
+      "path": "evidence/no-ui-320-field-iron_toad.png",
+      "sha256": "5befb7e451f1bee44c2c1d6d24e9f84ccd4316fb5d6068a288b323bbb6542e99"
+    },
+    {
+      "path": "evidence/no-ui-320-field-mirror_ooze.png",
+      "sha256": "f2e158087760d2130cf85f01d113fc45513fa34509f61242fe8846ce565053ee"
+    },
+    {
+      "path": "evidence/no-ui-320-field-salt_drake.png",
+      "sha256": "0a2e7f667d2d17ee89118200a870f047e66aa8832297dae3b2ae9fc19412c808"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-ember_knight.png",
+      "sha256": "8eb7e75593b26074afa2c31e960008bcc65fa6234eb36aa7b3349626a2b7ad76"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-gale_harpy.png",
+      "sha256": "7fa96a23168bbf01d7587c551fde1d2a477f5ec6cd8d18d6d2eb5ca9311d5854"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-glass_bat.png",
+      "sha256": "cf9b6872542a4a1308f8c8ee163753ec63b688a5ddb0f1c6a7cda1861aeab7cb"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-iron_toad.png",
+      "sha256": "d43fc918f50fc2ea4237875dd3669a12455021cee1ef8b91ba985235ff9c2bb9"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-mirror_ooze.png",
+      "sha256": "5cf08653c22871b4f13aa3f5ebd6377bc7883139349e74a59a7205ca3ae63cdb"
+    },
+    {
+      "path": "evidence/no-ui-320-forest-salt_drake.png",
+      "sha256": "74c53dbcd7e763ab8b53ba7b1b13d659994448f38f475daefcd38294bbbc12c2"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-ember_knight.png",
+      "sha256": "c3b25109d56e599605479c86d7028619195564576b0aeaeff989ac4adfc7c9b5"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-gale_harpy.png",
+      "sha256": "b9ea48966b0fbe7925d6a49af2e5239b5bc71444d246bd4db0dfbf636934239e"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-glass_bat.png",
+      "sha256": "83b7ef6acf841734264c0ee04be971399c9d4090bb1dbcd1056638e54322f4f7"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-iron_toad.png",
+      "sha256": "062b9a0720f0eff92df9b7fdeed2d382b1b94dd4c03d846c6c088bb81da3f6ed"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-mirror_ooze.png",
+      "sha256": "8e877ad9a803cedd0723fb0acdd709ee8c50f8a2ab00ee68ee55ec628707b70d"
+    },
+    {
+      "path": "evidence/no-ui-640-cave_dungeon-salt_drake.png",
+      "sha256": "10e9f3e536bae3fd1a5506c11b0b6e2df8b4db583f047ca65f64623ce4517ba4"
+    },
+    {
+      "path": "evidence/no-ui-640-field-ember_knight.png",
+      "sha256": "ef7b0d2ae7809cb4b913005ef79fa5d0a7f6f3fb598430ed588132857c1d7202"
+    },
+    {
+      "path": "evidence/no-ui-640-field-gale_harpy.png",
+      "sha256": "d417e3863c7295c046eb08bd3c9a35d3c1bd58f9c8848bec366b96921d093878"
+    },
+    {
+      "path": "evidence/no-ui-640-field-glass_bat.png",
+      "sha256": "e5259a1f80802189b9ff1702e70177bf47128ce0dc453e43e0a21d830b0dbe92"
+    },
+    {
+      "path": "evidence/no-ui-640-field-iron_toad.png",
+      "sha256": "aabe0bb6a77c433ab5cc89a4443acfe7da7a2f6fd7ad8056cd388093c0979cf4"
+    },
+    {
+      "path": "evidence/no-ui-640-field-mirror_ooze.png",
+      "sha256": "459568a2e7c89fa24243fd7587f1acb6e592a2f4c6a72713e0675ab2ad33e8e9"
+    },
+    {
+      "path": "evidence/no-ui-640-field-salt_drake.png",
+      "sha256": "ed36e64d5bd6c5a22a991b6891f44019c3a9b72eeb21db3e9ff6797e02e36b37"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-ember_knight.png",
+      "sha256": "62ccf2e18bdf0cd6a3395467b07d78b4be4889504c2b838b3ded5ab685989f60"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-gale_harpy.png",
+      "sha256": "8ea4dcb02a1829d0c62f1cfe3ed1be47702e1c1376d6396dadf237c4fe7d2135"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-glass_bat.png",
+      "sha256": "6f46dd7db47970920254dcbddfd4446e1c6b415cf7c0f301c5fcf24697af9b8b"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-iron_toad.png",
+      "sha256": "80f2ab7412958479f3c44b92c30c2f7e02620e59e38cd17f9e0ec60e7735f3ea"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-mirror_ooze.png",
+      "sha256": "dfa9b0bfc2e198e20928812f95bf491fe4c8e1cba6b0080e974dbc2218ca7b46"
+    },
+    {
+      "path": "evidence/no-ui-640-forest-salt_drake.png",
+      "sha256": "5295ee2ce78cc05f8004f55116fb34a3df8ec2a09a2c6f61434609129b08577e"
+    },
+    {
+      "path": "evidence/raster-validation.json",
+      "sha256": "8617c99578f8330f26b7b6399b0780aa38d45af864ec7774ccb376f674fc8a03"
+    },
+    {
+      "path": "generated-320/atlas.png",
+      "sha256": "ca13eb15e344644e64a5e47259a18628d4b52f0946db14e6b3f51c7847517411"
+    },
+    {
+      "path": "generated-320/manifest.json",
+      "sha256": "da5f41f26c4fda5a4aa532098e5eeae58acb1cea92552fb79a5f942c51f19919"
+    },
+    {
+      "path": "generated-320/production.json",
+      "sha256": "e00db1329c92752e56d0a029b4a9a2c056f57844217028f2c1bb8f9a61b536ae"
+    },
+    {
+      "path": "generated-320/sample-map.json",
+      "sha256": "76c5d0362ed4b470e01af15347c39d17198bf4a4028610e8a9477088ccc8df14"
+    },
+    {
+      "path": "generated-320/source/cave_dungeon.png",
+      "sha256": "3efff752b465812f3ffef20bff45de0c4fa2c8f32e6fa60db268ac1fcc65af89"
+    },
+    {
+      "path": "generated-320/source/field.png",
+      "sha256": "ef904c757b7f9e720250fd170dc244e9056a79c65028ccceec564491bd356ff1"
+    },
+    {
+      "path": "generated-320/source/forest.png",
+      "sha256": "c5de534bf5af42f941072684cafa4331421044abc4004adc24d10e13333f0700"
+    },
+    {
+      "path": "generated-640/atlas.png",
+      "sha256": "9d8f5d273ae8200a908250f042640ffef2a67b41b9936e06e950b0ba96c3189b"
+    },
+    {
+      "path": "generated-640/manifest.json",
+      "sha256": "ecc86c1bab8133d3e5d0b101b7e68b6060ce31c09afd2312cb1008de8602c7da"
+    },
+    {
+      "path": "generated-640/production.json",
+      "sha256": "7e0ffb0f23e9959253527a094eb5e405f6222fdd05c4816423772a0c01717580"
+    },
+    {
+      "path": "generated-640/sample-map.json",
+      "sha256": "76c5d0362ed4b470e01af15347c39d17198bf4a4028610e8a9477088ccc8df14"
+    },
+    {
+      "path": "generated-640/source/cave_dungeon.png",
+      "sha256": "6699e409710b9aed231165dd025f7c69f8c5fb2037a08789868c7995940798d6"
+    },
+    {
+      "path": "generated-640/source/field.png",
+      "sha256": "b1c915c269ee6210135e441935c8b396e4b40b2b88e3eca0e15cd5d4d45aa727"
+    },
+    {
+      "path": "generated-640/source/forest.png",
+      "sha256": "d857f676426b2e8d4b7fe1007348185163c5dfafad272d4f947a0a06213946fc"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "49c2c7a83fe0d47b4cd850efa4389748a833c7eb0c9baa0879923be145bc7682"
+    },
+    {
+      "path": "placements.json",
+      "sha256": "35208b9410a575dc7b81485d3fab87ef444e53f3d1397ba2b660a4fedd173289"
+    },
+    {
+      "path": "source/corrections.json",
+      "sha256": "991ff731f3448a86c16092db633c74e031b92bd183fb328487f59974bfbd2bb1"
+    },
+    {
+      "path": "source/corrections/cave_dungeon-320.jsonl.gz",
+      "sha256": "5fa8ad724fc585bb3c1e7fb3a0f29d5861c393d39c713ba43779371608ad1886"
+    },
+    {
+      "path": "source/corrections/cave_dungeon-640.jsonl.gz",
+      "sha256": "6bd00218d0aea30b42e6cabe339e63210ee373b92b53bfc0e8a628a1ca272c92"
+    },
+    {
+      "path": "source/corrections/field-320.jsonl.gz",
+      "sha256": "dc1cd46ff1bc2ee117993b9fbdfcf7e340c18f2a6474b9df48b6a0658cd6462f"
+    },
+    {
+      "path": "source/corrections/field-640.jsonl.gz",
+      "sha256": "955892e7b27579f3d67f2c71c1d128ed8ee6ec5e7ed3776eac11f1129836f53f"
+    },
+    {
+      "path": "source/corrections/forest-320.jsonl.gz",
+      "sha256": "196aa62bba6b583760694aa458b934c1c6b4dbed74c52e26c7a694549c2300b3"
+    },
+    {
+      "path": "source/corrections/forest-640.jsonl.gz",
+      "sha256": "3751c00de59dd3e0e2ca1495f7dcaa83cdefc5f6c90404eaf720a3ba66d523ff"
+    }
+  ]
+}

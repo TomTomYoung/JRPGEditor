@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-08",
+  "status": "candidate-visual-review-completed",
+  "reviewer": "assistant visual inspection, not user approval",
+  "raw_originals": 3,
+  "all_320_monsters_reviewed": 40,
+  "themes": [
+    "field",
+    "forest",
+    "cave_dungeon"
+  ],
+  "contact_sheet_files": [
+    "evidence/contact-320-field.png",
+    "evidence/contact-320-forest.png",
+    "evidence/contact-320-cave_dungeon.png"
+  ],
+  "640_native_examples": [
+    "field:moss_blob",
+    "field:marsh_colossus",
+    "forest:grave_hound",
+    "forest:brass_wisp",
+    "cave_dungeon:iron_toad",
+    "cave_dungeon:eclipse_titan"
+  ],
+  "browser_screenshots_reviewed": [
+    "browser-layout-640-cave_dungeon.png",
+    "browser-library-320.png",
+    "browser-editor-640.png"
+  ],
+  "findings": [
+    "All three final320 backgrounds are distinct; horizon/wall zone stays above the central enemy placement.",
+    "Trees and mineral pillars frame sides; no foreground obstruction, pit or water occupies the quiet/contact region.",
+    "Grounded/floating bottoms and lower panels remain separated. UI text is live, fits panels and is absent from background PNG.",
+    "Green thin sprites (thorn_pod/thorn_wyrm) have modest hue contrast on field; original outlines remain visible. This is not a universal contrast guarantee.",
+    "Narrow legs/dark sprites were reviewed on cave and forest; original pixels/alpha and integer scale are retained.",
+    "Organic vegetation/rock boundary follows y72/144 vicinity; this is a reference horizon, not a ruler-straight artificial seam."
+  ],
+  "user_approved": false
+}

@@ -1,0 +1,61 @@
+{
+  "manual_edits": 0,
+  "stages": [
+    {
+      "stage": "field-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 306390,
+      "log": "source/corrections/field-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "955892e7b27579f3d67f2c71c1d128ed8ee6ec5e7ed3776eac11f1129836f53f"
+    },
+    {
+      "stage": "field-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 23636,
+      "log": "source/corrections/field-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "dc1cd46ff1bc2ee117993b9fbdfcf7e340c18f2a6474b9df48b6a0658cd6462f"
+    },
+    {
+      "stage": "forest-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 307024,
+      "log": "source/corrections/forest-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "3751c00de59dd3e0e2ca1495f7dcaa83cdefc5f6c90404eaf720a3ba66d523ff"
+    },
+    {
+      "stage": "forest-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 38129,
+      "log": "source/corrections/forest-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "196aa62bba6b583760694aa458b934c1c6b4dbed74c52e26c7a694549c2300b3"
+    },
+    {
+      "stage": "cave_dungeon-640",
+      "width": 640,
+      "height": 480,
+      "changed_pixels": 305962,
+      "log": "source/corrections/cave_dungeon-640.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "6bd00218d0aea30b42e6cabe339e63210ee373b92b53bfc0e8a628a1ca272c92"
+    },
+    {
+      "stage": "cave_dungeon-320",
+      "width": 320,
+      "height": 240,
+      "changed_pixels": 40280,
+      "log": "source/corrections/cave_dungeon-320.jsonl.gz",
+      "format": "one JSON line [x,y,beforeRGBA,afterRGBA] per changed pixel; includes all quantization changes",
+      "sha256": "5fa8ad724fc585bb3c1e7fb3a0f29d5861c393d39c713ba43779371608ad1886"
+    }
+  ],
+  "total_changed_pixels": 1021421,
+  "coordinate_policy": "per-stage coordinates after crop/resize, before fixed-palette quantization; raw images unchanged"
+}
