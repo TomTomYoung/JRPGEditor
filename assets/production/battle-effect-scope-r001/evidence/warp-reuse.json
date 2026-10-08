@@ -1,0 +1,498 @@
+{
+  "passed": true,
+  "source_modified": false,
+  "source_cells": [
+    32,
+    16
+  ],
+  "period_ms": 800,
+  "small_foot_cue_only": true,
+  "full_body_warp_satisfied": false,
+  "static_marker_required": false,
+  "static_marker_policy": "Preserve both original marker PNGs; not composited into battle preview.",
+  "layer": "background -> existing warp light -> monster -> UI",
+  "ratios": [
+    {
+      "monster": "moss_blob",
+      "monster_visible_width": 32,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.3125,
+        0.375
+      ]
+    },
+    {
+      "monster": "ember_moth",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "thorn_pod",
+      "monster_visible_width": 32,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.3125,
+        0.375
+      ]
+    },
+    {
+      "monster": "cave_gnawer",
+      "monster_visible_width": 34,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2941,
+        0.3529
+      ]
+    },
+    {
+      "monster": "rust_squire",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "bone_crow",
+      "monster_visible_width": 46,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2174,
+        0.2609
+      ]
+    },
+    {
+      "monster": "mud_lizard",
+      "monster_visible_width": 34,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2941,
+        0.3529
+      ]
+    },
+    {
+      "monster": "crystal_imp",
+      "monster_visible_width": 36,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2778,
+        0.3333
+      ]
+    },
+    {
+      "monster": "lantern_slug",
+      "monster_visible_width": 36,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2778,
+        0.3333
+      ]
+    },
+    {
+      "monster": "storm_gnat",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "root_jackal",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "quarry_beetle",
+      "monster_visible_width": 36,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2778,
+        0.3333
+      ]
+    },
+    {
+      "monster": "ash_monk",
+      "monster_visible_width": 29,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.3448,
+        0.4138
+      ]
+    },
+    {
+      "monster": "grave_mushroom",
+      "monster_visible_width": 34,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2941,
+        0.3529
+      ]
+    },
+    {
+      "monster": "reed_serpent",
+      "monster_visible_width": 42,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2381,
+        0.2857
+      ]
+    },
+    {
+      "monster": "brass_wisp",
+      "monster_visible_width": 42,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2381,
+        0.2857
+      ]
+    },
+    {
+      "monster": "dusk_bandit",
+      "monster_visible_width": 27,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.3704,
+        0.4444
+      ]
+    },
+    {
+      "monster": "horned_mole",
+      "monster_visible_width": 34,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2941,
+        0.3529
+      ]
+    },
+    {
+      "monster": "mire_crab",
+      "monster_visible_width": 42,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2381,
+        0.2857
+      ]
+    },
+    {
+      "monster": "glass_bat",
+      "monster_visible_width": 41,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2439,
+        0.2927
+      ]
+    },
+    {
+      "monster": "root_witch",
+      "monster_visible_width": 36,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2778,
+        0.3333
+      ]
+    },
+    {
+      "monster": "grave_hound",
+      "monster_visible_width": 46,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2174,
+        0.2609
+      ]
+    },
+    {
+      "monster": "kiln_golem",
+      "monster_visible_width": 41,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2439,
+        0.2927
+      ]
+    },
+    {
+      "monster": "frost_spore",
+      "monster_visible_width": 41,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2439,
+        0.2927
+      ]
+    },
+    {
+      "monster": "iron_toad",
+      "monster_visible_width": 35,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2857,
+        0.3429
+      ]
+    },
+    {
+      "monster": "gale_harpy",
+      "monster_visible_width": 43,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2326,
+        0.2791
+      ]
+    },
+    {
+      "monster": "mask_raider",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "crypt_warden",
+      "monster_visible_width": 42,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2381,
+        0.2857
+      ]
+    },
+    {
+      "monster": "salt_drake",
+      "monster_visible_width": 40,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "monster": "mirror_ooze",
+      "monster_visible_width": 40,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "monster": "ember_knight",
+      "monster_visible_width": 40,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.25,
+        0.3
+      ]
+    },
+    {
+      "monster": "thorn_wyrm",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "moon_horn_beast",
+      "monster_visible_width": 38,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2632,
+        0.3158
+      ]
+    },
+    {
+      "monster": "storm_idol",
+      "monster_visible_width": 45,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2222,
+        0.2667
+      ]
+    },
+    {
+      "monster": "void_mantis",
+      "monster_visible_width": 45,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2222,
+        0.2667
+      ]
+    },
+    {
+      "monster": "grave_oracle",
+      "monster_visible_width": 34,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2941,
+        0.3529
+      ]
+    },
+    {
+      "monster": "lava_boar",
+      "monster_visible_width": 39,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2564,
+        0.3077
+      ]
+    },
+    {
+      "monster": "crystal_wing",
+      "monster_visible_width": 43,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.2326,
+        0.2791
+      ]
+    },
+    {
+      "monster": "marsh_colossus",
+      "monster_visible_width": 53,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.1887,
+        0.2264
+      ]
+    },
+    {
+      "monster": "eclipse_titan",
+      "monster_visible_width": 53,
+      "warp_visible_width_range": [
+        10,
+        12
+      ],
+      "width_ratio_range": [
+        0.1887,
+        0.2264
+      ]
+    }
+  ],
+  "timing_preserved": true,
+  "note": "Binary alpha and fixed center meet technical reuse constraints; picture size does not cover a48/64px body. This is not a battle adoption decision."
+}

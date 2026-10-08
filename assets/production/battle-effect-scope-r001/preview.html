@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戦闘エフェクトの範囲確認</title>
+<style>body{margin:24px;background:#121e2c;color:#e9f1f8;font:16px/1.6 system-ui,sans-serif}h1{font-size:25px}p{max-width:980px}label{display:inline-block;margin:4px 14px 6px 0}select,button,input{font:inherit}button{padding:5px 14px}figure{margin:16px 0;padding:12px;background:#223449;border:1px solid #5e7891;overflow:auto;max-width:100%}canvas{display:block;image-rendering:pixelated}#readout{font-family:monospace}.note{color:#ffd79a}a{color:#a9d7ff}</style>
+<h1>戦闘エフェクトの範囲確認</h1><p class="note">色付きの四角は配置と再生時間の検査用です。打撃・炎・回復の原画は未制作です。「既存ワープ光」だけは保存済みの実素材を使います。</p>
+<label>表示寸法 <select id="size"><option value="320">320×240</option><option value="640">640×480</option></select></label>
+<label>背景 <select id="theme"></select></label><label>人物 <select id="monster"></select></label>
+<label>確認対象 <select id="effect"><option value="physical_hit">打撃：中心の検査図形</option><option value="fire">炎：中心の検査図形</option><option value="heal">回復：下端の検査図形</option><option value="warp">既存ワープ光：足元の小さな光</option></select></label>
+<label>再生 <select id="mode"><option value="once">単発・終了後に消去</option><option value="repeat">反復・間に200ms空白</option></select></label>
+<label>倍率 <select id="zoom"><option value="1">原寸</option><option value="2" selected>整数2倍</option></select></label>
+<label><input id="guides" type="checkbox" checked>配置ガイド</label><label><input id="showUI" type="checkbox" checked>UI</label>
+<div><button id="play">先頭から再生</button> <button id="pause">一時停止</button> <label>時刻ms <input id="time" type="number" value="0" min="0" step="20" style="width:100px"></label></div>
+<figure><canvas id="scene"></canvas></figure><p id="readout"></p>
+<p>人物の中心／下端は可視画素の外接矩形を基準とします。既存ワープ光は人物の背面、検査図形は人物の前面、UIは最後に重ねます。ワープは元の800msループを保ち、単発指定を適用しません。</p>
+<p>現行素材管理・編集画面の非ループ再生は最終コマを保持します。この確認画面の消去処理は、戦闘ゲームへの実装ではありません。</p><p><a href="next-batch.json">次の制作定義</a> · <a href="evidence/layout.svg">配置図</a> · <a href="playback-contract.json">再生条件</a></p>
+<script type="module" src="preview.mjs"></script></html>

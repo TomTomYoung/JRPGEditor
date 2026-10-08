@@ -1,0 +1,8976 @@
+{
+  "cases": [
+    {
+      "monster": "moss_blob",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        118
+      ],
+      "origin": [
+        144,
+        102
+      ],
+      "cell_rect": [
+        144,
+        102,
+        176,
+        134
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        236
+      ],
+      "origin": [
+        288,
+        204
+      ],
+      "cell_rect": [
+        288,
+        204,
+        352,
+        268
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 68,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        118
+      ],
+      "origin": [
+        144,
+        102
+      ],
+      "cell_rect": [
+        144,
+        102,
+        176,
+        134
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        236
+      ],
+      "origin": [
+        288,
+        204
+      ],
+      "cell_rect": [
+        288,
+        204,
+        352,
+        268
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 68,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        114
+      ],
+      "origin": [
+        144,
+        98
+      ],
+      "cell_rect": [
+        144,
+        98,
+        176,
+        130
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        228
+      ],
+      "origin": [
+        288,
+        196
+      ],
+      "cell_rect": [
+        288,
+        196,
+        352,
+        260
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 76,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        114
+      ],
+      "origin": [
+        144,
+        98
+      ],
+      "cell_rect": [
+        144,
+        98,
+        176,
+        130
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        228
+      ],
+      "origin": [
+        288,
+        196
+      ],
+      "cell_rect": [
+        288,
+        196,
+        352,
+        260
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 76,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        112
+      ],
+      "origin": [
+        144,
+        96
+      ],
+      "cell_rect": [
+        144,
+        96,
+        176,
+        128
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        224
+      ],
+      "origin": [
+        288,
+        192
+      ],
+      "cell_rect": [
+        288,
+        192,
+        352,
+        256
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 80,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        112
+      ],
+      "origin": [
+        144,
+        96
+      ],
+      "cell_rect": [
+        144,
+        96,
+        176,
+        128
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        224
+      ],
+      "origin": [
+        288,
+        192
+      ],
+      "cell_rect": [
+        288,
+        192,
+        352,
+        256
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 80,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        136
+      ],
+      "origin": [
+        144,
+        120
+      ],
+      "cell_rect": [
+        144,
+        120,
+        176,
+        152
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        272
+      ],
+      "origin": [
+        288,
+        240
+      ],
+      "cell_rect": [
+        288,
+        240,
+        352,
+        304
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 32,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        137
+      ],
+      "origin": [
+        144,
+        121
+      ],
+      "cell_rect": [
+        144,
+        121,
+        176,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        274
+      ],
+      "origin": [
+        288,
+        242
+      ],
+      "cell_rect": [
+        288,
+        242,
+        352,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        137
+      ],
+      "origin": [
+        144,
+        121
+      ],
+      "cell_rect": [
+        144,
+        121,
+        176,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        274
+      ],
+      "origin": [
+        288,
+        242
+      ],
+      "cell_rect": [
+        288,
+        242,
+        352,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        111
+      ],
+      "origin": [
+        144,
+        95
+      ],
+      "cell_rect": [
+        144,
+        95,
+        176,
+        127
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 41,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        222
+      ],
+      "origin": [
+        288,
+        190
+      ],
+      "cell_rect": [
+        288,
+        190,
+        352,
+        254
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 82,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        111
+      ],
+      "origin": [
+        144,
+        95
+      ],
+      "cell_rect": [
+        144,
+        95,
+        176,
+        127
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 41,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        222
+      ],
+      "origin": [
+        288,
+        190
+      ],
+      "cell_rect": [
+        288,
+        190,
+        352,
+        254
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 82,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        140
+      ],
+      "origin": [
+        144,
+        124
+      ],
+      "cell_rect": [
+        144,
+        124,
+        176,
+        156
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 12,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        280
+      ],
+      "origin": [
+        288,
+        248
+      ],
+      "cell_rect": [
+        288,
+        248,
+        352,
+        312
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        140
+      ],
+      "origin": [
+        144,
+        124
+      ],
+      "cell_rect": [
+        144,
+        124,
+        176,
+        156
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 12,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        280
+      ],
+      "origin": [
+        288,
+        248
+      ],
+      "cell_rect": [
+        288,
+        248,
+        352,
+        312
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        118
+      ],
+      "origin": [
+        143,
+        102
+      ],
+      "cell_rect": [
+        143,
+        102,
+        175,
+        134
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        236
+      ],
+      "origin": [
+        286,
+        204
+      ],
+      "cell_rect": [
+        286,
+        204,
+        350,
+        268
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 68,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        118
+      ],
+      "origin": [
+        143,
+        102
+      ],
+      "cell_rect": [
+        143,
+        102,
+        175,
+        134
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        236
+      ],
+      "origin": [
+        286,
+        204
+      ],
+      "cell_rect": [
+        286,
+        204,
+        350,
+        268
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 68,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        135
+      ],
+      "origin": [
+        143,
+        119
+      ],
+      "cell_rect": [
+        143,
+        119,
+        175,
+        151
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 17,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        270
+      ],
+      "origin": [
+        286,
+        238
+      ],
+      "cell_rect": [
+        286,
+        238,
+        350,
+        302
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 34,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        137
+      ],
+      "origin": [
+        143,
+        121
+      ],
+      "cell_rect": [
+        143,
+        121,
+        175,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        274
+      ],
+      "origin": [
+        286,
+        242
+      ],
+      "cell_rect": [
+        286,
+        242,
+        350,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        137
+      ],
+      "origin": [
+        143,
+        121
+      ],
+      "cell_rect": [
+        143,
+        121,
+        175,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        274
+      ],
+      "origin": [
+        286,
+        242
+      ],
+      "cell_rect": [
+        286,
+        242,
+        350,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        133
+      ],
+      "origin": [
+        143,
+        117
+      ],
+      "cell_rect": [
+        143,
+        117,
+        175,
+        149
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 19,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        266
+      ],
+      "origin": [
+        286,
+        234
+      ],
+      "cell_rect": [
+        286,
+        234,
+        350,
+        298
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        133
+      ],
+      "origin": [
+        143,
+        117
+      ],
+      "cell_rect": [
+        143,
+        117,
+        175,
+        149
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 19,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        266
+      ],
+      "origin": [
+        286,
+        234
+      ],
+      "cell_rect": [
+        286,
+        234,
+        350,
+        298
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        112
+      ],
+      "origin": [
+        143,
+        96
+      ],
+      "cell_rect": [
+        143,
+        96,
+        175,
+        128
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        224
+      ],
+      "origin": [
+        286,
+        192
+      ],
+      "cell_rect": [
+        286,
+        192,
+        350,
+        256
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 80,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        112
+      ],
+      "origin": [
+        143,
+        96
+      ],
+      "cell_rect": [
+        143,
+        96,
+        175,
+        128
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        224
+      ],
+      "origin": [
+        286,
+        192
+      ],
+      "cell_rect": [
+        286,
+        192,
+        350,
+        256
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 80,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        116
+      ],
+      "cell_rect": [
+        144,
+        116,
+        176,
+        148
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 20,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        232
+      ],
+      "cell_rect": [
+        288,
+        232,
+        352,
+        296
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 40,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        134
+      ],
+      "origin": [
+        144,
+        118
+      ],
+      "cell_rect": [
+        144,
+        118,
+        176,
+        150
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 18,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        268
+      ],
+      "origin": [
+        288,
+        236
+      ],
+      "cell_rect": [
+        288,
+        236,
+        352,
+        300
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 36,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        137
+      ],
+      "origin": [
+        144,
+        121
+      ],
+      "cell_rect": [
+        144,
+        121,
+        176,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        274
+      ],
+      "origin": [
+        288,
+        242
+      ],
+      "cell_rect": [
+        288,
+        242,
+        352,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        137
+      ],
+      "origin": [
+        144,
+        121
+      ],
+      "cell_rect": [
+        144,
+        121,
+        176,
+        153
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 15,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        274
+      ],
+      "origin": [
+        288,
+        242
+      ],
+      "cell_rect": [
+        288,
+        242,
+        352,
+        306
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        131
+      ],
+      "origin": [
+        144,
+        115
+      ],
+      "cell_rect": [
+        144,
+        115,
+        176,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        262
+      ],
+      "origin": [
+        288,
+        230
+      ],
+      "cell_rect": [
+        288,
+        230,
+        352,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        129
+      ],
+      "origin": [
+        144,
+        113
+      ],
+      "cell_rect": [
+        144,
+        113,
+        176,
+        145
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 23,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        258
+      ],
+      "origin": [
+        288,
+        226
+      ],
+      "cell_rect": [
+        288,
+        226,
+        352,
+        290
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 46,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        130
+      ],
+      "origin": [
+        144,
+        114
+      ],
+      "cell_rect": [
+        144,
+        114,
+        176,
+        146
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 22,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        260
+      ],
+      "origin": [
+        288,
+        228
+      ],
+      "cell_rect": [
+        288,
+        228,
+        352,
+        292
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 44,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        130
+      ],
+      "origin": [
+        144,
+        114
+      ],
+      "cell_rect": [
+        144,
+        114,
+        176,
+        146
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 22,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        260
+      ],
+      "origin": [
+        288,
+        228
+      ],
+      "cell_rect": [
+        288,
+        228,
+        352,
+        292
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 44,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        115
+      ],
+      "origin": [
+        143,
+        99
+      ],
+      "cell_rect": [
+        143,
+        99,
+        175,
+        131
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 37,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        230
+      ],
+      "origin": [
+        286,
+        198
+      ],
+      "cell_rect": [
+        286,
+        198,
+        350,
+        262
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 74,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        115
+      ],
+      "origin": [
+        143,
+        99
+      ],
+      "cell_rect": [
+        143,
+        99,
+        175,
+        131
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 37,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        230
+      ],
+      "origin": [
+        286,
+        198
+      ],
+      "cell_rect": [
+        286,
+        198,
+        350,
+        262
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 74,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        130
+      ],
+      "origin": [
+        143,
+        114
+      ],
+      "cell_rect": [
+        143,
+        114,
+        175,
+        146
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 22,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        260
+      ],
+      "origin": [
+        286,
+        228
+      ],
+      "cell_rect": [
+        286,
+        228,
+        350,
+        292
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 44,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        130
+      ],
+      "origin": [
+        143,
+        114
+      ],
+      "cell_rect": [
+        143,
+        114,
+        175,
+        146
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 22,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        260
+      ],
+      "origin": [
+        286,
+        228
+      ],
+      "cell_rect": [
+        286,
+        228,
+        350,
+        292
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 44,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        133
+      ],
+      "origin": [
+        144,
+        117
+      ],
+      "cell_rect": [
+        144,
+        117,
+        176,
+        149
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 19,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        266
+      ],
+      "origin": [
+        288,
+        234
+      ],
+      "cell_rect": [
+        288,
+        234,
+        352,
+        298
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        133
+      ],
+      "origin": [
+        144,
+        117
+      ],
+      "cell_rect": [
+        144,
+        117,
+        176,
+        149
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 19,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        266
+      ],
+      "origin": [
+        288,
+        234
+      ],
+      "cell_rect": [
+        288,
+        234,
+        352,
+        298
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 38,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        131
+      ],
+      "origin": [
+        143,
+        115
+      ],
+      "cell_rect": [
+        143,
+        115,
+        175,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        262
+      ],
+      "origin": [
+        286,
+        230
+      ],
+      "cell_rect": [
+        286,
+        230,
+        350,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        131
+      ],
+      "origin": [
+        143,
+        115
+      ],
+      "cell_rect": [
+        143,
+        115,
+        175,
+        147
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 21,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        262
+      ],
+      "origin": [
+        286,
+        230
+      ],
+      "cell_rect": [
+        286,
+        230,
+        350,
+        294
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 42,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        113
+      ],
+      "origin": [
+        143,
+        97
+      ],
+      "cell_rect": [
+        143,
+        97,
+        175,
+        129
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 39,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        226
+      ],
+      "origin": [
+        286,
+        194
+      ],
+      "cell_rect": [
+        286,
+        194,
+        350,
+        258
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 78,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        113
+      ],
+      "origin": [
+        143,
+        97
+      ],
+      "cell_rect": [
+        143,
+        97,
+        175,
+        129
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 39,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        226
+      ],
+      "origin": [
+        286,
+        194
+      ],
+      "cell_rect": [
+        286,
+        194,
+        350,
+        258
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 78,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        123
+      ],
+      "origin": [
+        143,
+        107
+      ],
+      "cell_rect": [
+        143,
+        107,
+        175,
+        139
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 29,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        246
+      ],
+      "origin": [
+        286,
+        214
+      ],
+      "cell_rect": [
+        286,
+        214,
+        350,
+        278
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 58,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        123
+      ],
+      "origin": [
+        143,
+        107
+      ],
+      "cell_rect": [
+        143,
+        107,
+        175,
+        139
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 29,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        246
+      ],
+      "origin": [
+        286,
+        214
+      ],
+      "cell_rect": [
+        286,
+        214,
+        350,
+        278
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 58,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "physical_hit",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        122
+      ],
+      "origin": [
+        143,
+        106
+      ],
+      "cell_rect": [
+        143,
+        106,
+        175,
+        138
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "physical_hit",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        244
+      ],
+      "origin": [
+        286,
+        212
+      ],
+      "cell_rect": [
+        286,
+        212,
+        350,
+        276
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 60,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "fire",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        122
+      ],
+      "origin": [
+        143,
+        106
+      ],
+      "cell_rect": [
+        143,
+        106,
+        175,
+        138
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 30,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "fire",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        244
+      ],
+      "origin": [
+        286,
+        212
+      ],
+      "cell_rect": [
+        286,
+        212,
+        350,
+        276
+      ],
+      "local_anchor": [
+        32,
+        32
+      ],
+      "cell": 64,
+      "ui_gap": 60,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "scope": "bbox geometry only; no anatomy/collision/target selection"
+    }
+  ],
+  "unique_cases": 320,
+  "background_invariant_cases": 2240,
+  "themes": [
+    "field",
+    "forest",
+    "cave_dungeon",
+    "desert",
+    "mountain",
+    "swamp",
+    "castle_interior"
+  ],
+  "passed": true
+}

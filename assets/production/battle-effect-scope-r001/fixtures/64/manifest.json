@@ -1,0 +1,276 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-scope-fixture-64",
+  "name": "GEOMETRY ONLY / 64px",
+  "tile_size": {
+    "width": 64,
+    "height": 64
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 192,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "physical_hit-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "physical_hit-f0.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "physical_hit-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "physical_hit-f1.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "physical_hit-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "physical_hit-f2.png"
+      }
+    },
+    {
+      "id": 3,
+      "name": "physical_hit-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "physical_hit-f3.png"
+      }
+    },
+    {
+      "id": 4,
+      "name": "fire-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "fire-f0.png"
+      }
+    },
+    {
+      "id": 5,
+      "name": "fire-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "fire-f1.png"
+      }
+    },
+    {
+      "id": 6,
+      "name": "fire-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "fire-f2.png"
+      }
+    },
+    {
+      "id": 7,
+      "name": "fire-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "fire-f3.png"
+      }
+    },
+    {
+      "id": 8,
+      "name": "heal-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "heal-f0.png"
+      }
+    },
+    {
+      "id": 9,
+      "name": "heal-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "heal-f1.png"
+      }
+    },
+    {
+      "id": 10,
+      "name": "heal-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "heal-f2.png"
+      }
+    },
+    {
+      "id": 11,
+      "name": "heal-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "path": "heal-f3.png"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "physical_hit",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        80,
+        80,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "fire",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations_ms": [
+        100,
+        120,
+        140,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "heal",
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": []
+}
