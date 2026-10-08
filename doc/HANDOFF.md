@@ -7,7 +7,7 @@
 
 2026-10-08 (JST) に [PR #88](https://github.com/TomTomYoung/DQ1Editor/pull/88) のmaster反映を確認しました。基準commitは `bdfb3ba9d2d8c21e80336e883f8b351e61363248` です。
 
-PR #87マージ後のmaster `288933a7c3010d27cbbba8f338ed36acb35b230d` を基準に、[戦闘背景初回3題材r001](./battle-background-basic-generated-r001.md)を制作しました。草原・森林・洞窟の生成原画3点から640×480原稿とBOX320×240派生の計6PNG、共通32色・全面不透明の独立candidate2コレクションを追加。素材管理は80件です。既存採用版40体とUIの240配置をUIあり/なしの480描画で確認し、全6PNG保存・編集画面書出しを検証しました。次は残る砂漠・山・沼・城内の4題材です。戦闘ロジック・正式採用・ゲーム適用は別工程です。
+PR #88マージ後のmaster `bdfb3ba9d2d8c21e80336e883f8b351e61363248` を基準に、[戦闘背景残り4題材r001](./battle-background-remaining-generated-r001.md)を制作しました。砂漠・山・沼・城内を640×480原稿/BOX320×240派生の計8PNG、今回4題材共通32色・全面不透明の独立candidate2コレクションとして追加。初回3背景を保持し、戦闘背景7題材がcandidateで揃いました。素材管理は82件です。320配置・UI有無640描画、全8PNG保存/編集書出しを検証。次は戦闘effectの初回制作範囲確認です。正式採用・ゲーム適用・戦闘ロジックは別工程です。
 
 詳細進捗:
 
@@ -276,7 +276,9 @@ grass-variation-generated-r001: 各4ID（再利用A/B、新規C/D）、32px4種�
 室内間仕切り16状態: 木床・石床各16形状、各寸法56枚、2壁autotile、candidate
 UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 戦闘背景初回3題材: 草原・森林・洞窟、640×480/320×240各3枚、独立candidate
-素材管理は合計80コレクション
+戦闘背景残り4題材: 砂漠・山・沼・城内、640×480/320×240各4枚、独立candidate
+戦闘背景の最低7題材がcandidateで充足
+素材管理は合計82コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
@@ -285,10 +287,10 @@ UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 次に作るべき素材:
 
 ```text
-戦闘背景残り4題材のcandidate制作（砂漠・山・沼・城内、640×480原稿/320×240派生）
+戦闘effectの初回制作範囲確認（10用途の整理・既存warp共用・寸法/再生/配置条件）
 ```
 
-次バッチの制作・検証範囲は [制作計画10.39](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作・検証範囲は [制作計画10.40](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -314,14 +316,14 @@ barrier
 地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足
 城内・ダンジョンの基本壁と、町の土道・石道は16状態autotile済み
 室内は矩形用の手動配置17壁部材を保持し、同一床用の間仕切り16状態を木床・石床別にcandidate制作済み
-ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景初回3題材もcandidate制作済み。次は残る4題材（制作計画10.39）
+ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。次は戦闘effectの初回制作範囲確認（制作計画10.40）
 町・室内の壁差分、窓/扉合成、多方向扉、角の岸・橋下の水は別工程
-追加NPC・特殊動作、地域の追加装飾、追加UI icon、残る4戦闘背景、戦闘effect、正式採用・ゲーム適用は残課題
+追加NPC・特殊動作、地域の追加装飾、追加UI icon、戦闘effect、正式採用・ゲーム適用は残課題
 ```
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、室内の `interior-generated-r001-32/16` と城内の `castle-generated-r001-32/16` を追加し、この城内基本部材追加時点では旧overworldとmonstersを含めて36コレクションでした。後続バッチを含む現在は80コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、室内の `interior-generated-r001-32/16` と城内の `castle-generated-r001-32/16` を追加し、この城内基本部材追加時点では旧overworldとmonstersを含めて36コレクションでした。後続バッチを含む現在は82コレクションです。
 
 推奨asset構成:
 
@@ -430,7 +432,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
 → 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景初回3題材もcandidate制作済み。次は残る4題材（制作計画10.39）
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。次は戦闘effectの初回制作範囲確認（制作計画10.40）
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

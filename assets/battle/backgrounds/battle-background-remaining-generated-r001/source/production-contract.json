@@ -1,0 +1,42 @@
+{
+  "basis": "asset-production-plan.md 10.39 at PR88 merge",
+  "batch": "battle-background-remaining-generated-r001",
+  "subjects": [
+    "desert",
+    "mountain",
+    "swamp",
+    "castle_interior"
+  ],
+  "originals": 4,
+  "master": [
+    640,
+    480
+  ],
+  "derived": [
+    320,
+    240
+  ],
+  "source_pngs": 8,
+  "palette_max": 32,
+  "opaque": true,
+  "collections": 2,
+  "catalog_after": 82,
+  "atlas_columns": 1,
+  "atlas_rows": 4,
+  "ids": {
+    "desert": 0,
+    "mountain": 1,
+    "swamp": 2,
+    "castle_interior": 3
+  },
+  "animations": 0,
+  "autotiles": 0,
+  "user_approved": false,
+  "limitations": [
+    "tileset kind is storage compatibility, not terrain/repeatability or gameplay support",
+    "tileset-editor library thumbnails/repeat are square and distort4:3; asset-library gallery uses object-fit:contain, detail/sample/atlas/chip canvas/batch preview/PNG preserve canonical aspect",
+    "tileset editor CW rotation rejects non-square tiles; preserve shape",
+    "generic image editor conversion width/height max512 is not the640 production path; use tileset editor/export or batch conversion",
+    "battle effects/status icons and game adoption are separate work"
+  ]
+}

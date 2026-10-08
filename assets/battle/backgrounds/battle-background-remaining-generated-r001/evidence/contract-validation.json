@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "catalog_collections": 82,
+  "previous80_collections_preserved": true,
+  "new_collections": 2,
+  "results": [
+    {
+      "collection": "battle-background-remaining-generated-r001-640",
+      "tiles": 4,
+      "tile_size": {
+        "width": 640,
+        "height": 480
+      },
+      "semantic_round_trip": true,
+      "flat_sample_cells": 4,
+      "status": "candidate",
+      "user_approved": false
+    },
+    {
+      "collection": "battle-background-remaining-generated-r001-320",
+      "tiles": 4,
+      "tile_size": {
+        "width": 320,
+        "height": 240
+      },
+      "semantic_round_trip": true,
+      "flat_sample_cells": 4,
+      "status": "candidate",
+      "user_approved": false
+    }
+  ],
+  "geometry_from_approved_plan": true
+}
