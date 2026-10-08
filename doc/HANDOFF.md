@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #89](https://github.com/TomTomYoung/DQ1Editor/pull/89) のmaster反映を確認しました。基準commitは `4c4d5aa14ff21fd3e508025bcef33332a6bc16d6` です。
+2026-10-09 (JST) に [PR #90](https://github.com/TomTomYoung/DQ1Editor/pull/90) のmaster反映を確認しました。基準commitは `207d9f600296be0889fa66315468871a43e91918` です。
 
 PR #89反映後のmaster `4c4d5aa14ff21fd3e508025bcef33332a6bc16d6` を基準に、[戦闘effect制作範囲r001](./battle-effect-scope-r001.md)の棚卸し・配置・再生検証を完了しました。初回は打撃・炎・回復の各4フレーム、64px原稿/32px派生とします。既存warpは足元の小さな800msループ光として共用を検証し、全身転移や単発消去の完成品には数えません。新規原画・production素材・collection追加は0、素材管理は82件を保持。次は制作計画10.41の初回3用途candidate制作です。
 
