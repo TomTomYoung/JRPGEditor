@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-08 (JST) に [PR #88](https://github.com/TomTomYoung/DQ1Editor/pull/88) のmaster反映を確認しました。基準commitは `bdfb3ba9d2d8c21e80336e883f8b351e61363248` です。
+2026-10-08 (JST) に [PR #89](https://github.com/TomTomYoung/DQ1Editor/pull/89) のmaster反映を確認しました。基準commitは `4c4d5aa14ff21fd3e508025bcef33332a6bc16d6` です。
 
 PR #88マージ後のmaster `bdfb3ba9d2d8c21e80336e883f8b351e61363248` を基準に、[戦闘背景残り4題材r001](./battle-background-remaining-generated-r001.md)を制作しました。砂漠・山・沼・城内を640×480原稿/BOX320×240派生の計8PNG、今回4題材共通32色・全面不透明の独立candidate2コレクションとして追加。初回3背景を保持し、戦闘背景7題材がcandidateで揃いました。素材管理は82件です。320配置・UI有無640描画、全8PNG保存/編集書出しを検証。次は戦闘effectの初回制作範囲確認です。正式採用・ゲーム適用・戦闘ロジックは別工程です。
 
