@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-09 (JST) に [PR #92](https://github.com/TomTomYoung/DQ1Editor/pull/92) のmaster反映を確認しました。基準commitは `6e341b151517880906fa3d481df61086dafa4733` です。
+2026-10-10 (JST) に [PR #93](https://github.com/TomTomYoung/DQ1Editor/pull/93) のmaster反映を確認しました。基準commitは `8e47091cad9dccc430ee2b6ff0d45d96b575dc90` です。
 
 PR #92反映後のmaster `6e341b151517880906fa3d481df61086dafa4733` を基準に、[強化・弱化の制作範囲r001](./battle-effect-status-scope-r001.md)を確定しました。強化は可視下端から上昇する金色系・640ms、弱化は身体中央から下降する青灰色系・480ms。各4コマ・64px原稿/32px派生を次工程10.44で制作します。今回は検査図形による配置・再生・保存の確認で、原画制作0・production素材追加0・素材管理86件を保持しています。正式採用・状態計算・ゲーム適用は別工程です。
 
