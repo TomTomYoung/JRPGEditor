@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #93](https://github.com/TomTomYoung/DQ1Editor/pull/93) のmaster反映を確認しました。基準commitは `8e47091cad9dccc430ee2b6ff0d45d96b575dc90` です。
+2026-10-10 (JST) に [PR #94](https://github.com/TomTomYoung/DQ1Editor/pull/94) のmaster反映を確認しました。基準commitは `fb27ea503a9e0417b005374fb06330f8d05129f7` です。
 
 PR #93反映後のmaster `8e47091cad9dccc430ee2b6ff0d45d96b575dc90` を基準に、[強化・弱化エフェクトr001](./battle-effect-status-generated-r001.md)を制作しました。各4コマ・64px原稿/32px派生・計16PNG、共通16色・二値透過の独立candidateです。強化は可視下端から上昇・640ms、弱化は身体中央から下降・480ms。素材管理88件。全4,480合成、全16PNG保存/編集書出しと素材管理/編集の時間再生を検証しました。次は制作計画10.45の全身ワープ・レベルアップの制作範囲確認です。正式採用・状態計算・ゲーム適用は別工程です。
 
