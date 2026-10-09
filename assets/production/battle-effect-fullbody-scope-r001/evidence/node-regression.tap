@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: asset library: catalogue resolves inside project subpath
+ok 1 - asset library: catalogue resolves inside project subpath
+  ---
+  duration_ms: 12.631853
+  type: 'test'
+  ...
+# Subtest: asset library: rejects external URLs and all traversal forms
+ok 2 - asset library: rejects external URLs and all traversal forms
+  ---
+  duration_ms: 1.298807
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate or unknown catalogue kind rejected
+ok 3 - asset library: duplicate or unknown catalogue kind rejected
+  ---
+  duration_ms: 6.611037
+  type: 'test'
+  ...
+# Subtest: asset library: repository data is not mutated
+ok 4 - asset library: repository data is not mutated
+  ---
+  duration_ms: 16.516692
+  type: 'test'
+  ...
+# Subtest: asset library: stable logical IDs and source paths are preserved
+ok 5 - asset library: stable logical IDs and source paths are preserved
+  ---
+  duration_ms: 6.131411
+  type: 'test'
+  ...
+# Subtest: asset library: representative view excludes only extra frames
+ok 6 - asset library: representative view excludes only extra frames
+  ---
+  duration_ms: 10.257339
+  type: 'test'
+  ...
+# Subtest: asset library: Japanese, ID and multiple term search work
+ok 7 - asset library: Japanese, ID and multiple term search work
+  ---
+  duration_ms: 13.44202
+  type: 'test'
+  ...
+# Subtest: asset library: group and favorite filters intersect
+ok 8 - asset library: group and favorite filters intersect
+  ---
+  duration_ms: 3.371775
+  type: 'test'
+  ...
+# Subtest: asset library: only current image reviews appear as reviewed
+ok 9 - asset library: only current image reviews appear as reviewed
+  ---
+  duration_ms: 3.685057
+  type: 'test'
+  ...
+# Subtest: asset library: unset, unknown and stale review states are distinct
+ok 10 - asset library: unset, unknown and stale review states are distinct
+  ---
+  duration_ms: 0.62957
+  type: 'test'
+  ...
+# Subtest: asset library: review round trip has no official approval fields
+ok 11 - asset library: review round trip has no official approval fields
+  ---
+  duration_ms: 1.45452
+  type: 'test'
+  ...
+# Subtest: asset library: invalid import rejected before mutating existing records
+ok 12 - asset library: invalid import rejected before mutating existing records
+  ---
+  duration_ms: 1.73562
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate review IDs and malformed fingerprints rejected
+ok 13 - asset library: duplicate review IDs and malformed fingerprints rejected
+  ---
+  duration_ms: 4.14067
+  type: 'test'
+  ...
+# Subtest: asset library: collection and stable ID namespace prevent review collisions
+ok 14 - asset library: collection and stable ID namespace prevent review collisions
+  ---
+  duration_ms: 3.946266
+  type: 'test'
+  ...
+# Subtest: asset library: incoming reviewed image replaces same-ID personal memo only
+ok 15 - asset library: incoming reviewed image replaces same-ID personal memo only
+  ---
+  duration_ms: 0.565011
+  type: 'test'
+  ...
+# Subtest: asset library: sample validates all coordinates and IDs
+ok 16 - asset library: sample validates all coordinates and IDs
+  ---
+  duration_ms: 30.42098
+  type: 'test'
+  ...
+# Subtest: asset library: duplicate sample coordinates and excessive dimensions rejected
+ok 17 - asset library: duplicate sample coordinates and excessive dimensions rejected
+  ---
+  duration_ms: 6.613542
+  type: 'test'
+  ...
+# Subtest: asset library: malformed atlas dimensions and external source rejected
+ok 18 - asset library: malformed atlas dimensions and external source rejected
+  ---
+  duration_ms: 1.416125
+  type: 'test'
+  ...
+# Subtest: asset library: approved monsters never silently fall back to working paths
+ok 19 - asset library: approved monsters never silently fall back to working paths
+  ---
+  duration_ms: 0.697781
+  type: 'test'
+  ...
+# Subtest: asset library: editor links keep subpath and stable ID including zero
+ok 20 - asset library: editor links keep subpath and stable ID including zero
+  ---
+  duration_ms: 0.385981
+  type: 'test'
+  ...
+# Subtest: asset library: catalogue registers real repository files
+ok 21 - asset library: catalogue registers real repository files
+  ---
+  duration_ms: 6.921812
+  type: 'test'
+  ...
+# Subtest: asset library: no inline JavaScript or embedded atlas data in manager page
+ok 22 - asset library: no inline JavaScript or embedded atlas data in manager page
+  ---
+  duration_ms: 0.347286
+  type: 'test'
+  ...
+# Subtest: asset library: collection switches capture a request-local abort signal and reject stale commits
+ok 23 - asset library: collection switches capture a request-local abort signal and reject stale commits
+  ---
+  duration_ms: 4.952857
+  type: 'test'
+  ...
+# Subtest: latest request invalidates and aborts every older request synchronously
+ok 24 - latest request invalidates and aborts every older request synchronously
+  ---
+  duration_ms: 6.656274
+  type: 'test'
+  ...
+# Subtest: a slow older completion cannot become current after the latest completion
+ok 25 - a slow older completion cannot become current after the latest completion
+  ---
+  duration_ms: 23.228242
+  type: 'test'
+  ...
+# Subtest: pixel primitives are immutable and bounds-aware
+ok 26 - pixel primitives are immutable and bounds-aware
+  ---
+  duration_ms: 6.363247
+  type: 'test'
+  ...
+# Subtest: line, rectangle, and fill produce deterministic pixels
+ok 27 - line, rectangle, and fill produce deterministic pixels
+  ---
+  duration_ms: 2.034421
+  type: 'test'
+  ...
+# Subtest: transform and replacement helpers preserve exact RGBA values
+ok 28 - transform and replacement helpers preserve exact RGBA values
+  ---
+  duration_ms: 1.509229
+  type: 'test'
+  ...
+# Subtest: validates animation IDs, frame references, durations, and loop metadata
+ok 29 - validates animation IDs, frame references, durations, and loop metadata
+  ---
+  duration_ms: 4.650019
+  type: 'test'
+  ...
+# Subtest: resolves looping and non-looping frames deterministically
+ok 30 - resolves looping and non-looping frames deterministically
+  ---
+  duration_ms: 0.481101
+  type: 'test'
+  ...
+# Subtest: upserts and removes definitions without mutating inputs
+ok 31 - upserts and removes definitions without mutating inputs
+  ---
+  duration_ms: 1.338373
+  type: 'test'
+  ...
+# Subtest: manual swap retains logical IDs and does not mutate input
+ok 32 - manual swap retains logical IDs and does not mutate input
+  ---
+  duration_ms: 5.587299
+  type: 'test'
+  ...
+# Subtest: applies a packed layout by ID without changing library order
+ok 33 - applies a packed layout by ID without changing library order
+  ---
+  duration_ms: 0.573739
+  type: 'test'
+  ...
+# Subtest: builds atlas RGBA pixels according to rects, not tile ID order
+ok 34 - builds atlas RGBA pixels according to rects, not tile ID order
+  ---
+  duration_ms: 1.791977
+  type: 'test'
+  ...
+# Subtest: validates explicit bitmask rules and tile references
+ok 35 - validates explicit bitmask rules and tile references
+  ---
+  duration_ms: 4.875356
+  type: 'test'
+  ...
+# Subtest: applies a brush and reevaluates only target and four neighbors
+ok 36 - applies a brush and reevaluates only target and four neighbors
+  ---
+  duration_ms: 0.803073
+  type: 'test'
+  ...
+# Subtest: upserts and removes rules immutably
+ok 37 - upserts and removes rules immutably
+  ---
+  duration_ms: 0.488526
+  type: 'test'
+  ...
+# Subtest: tileset C2 page exposes the required browser controls
+ok 38 - tileset C2 page exposes the required browser controls
+  ---
+  duration_ms: 4.777887
+  type: 'test'
+  ...
+# Subtest: tileset C7 exposes explicit autotile rule editing
+ok 39 - tileset C7 exposes explicit autotile rule editing
+  ---
+  duration_ms: 1.316136
+  type: 'test'
+  ...
+# Subtest: tileset C6 exposes validated animation editing and playback
+ok 40 - tileset C6 exposes validated animation editing and playback
+  ---
+  duration_ms: 0.537067
+  type: 'test'
+  ...
+# Subtest: tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs
+ok 41 - tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs
+  ---
+  duration_ms: 0.994717
+  type: 'test'
+  ...
+# Subtest: tileset C3 exposes non-destructive chip editing through shared pixel primitives
+ok 42 - tileset C3 exposes non-destructive chip editing through shared pixel primitives
+  ---
+  duration_ms: 0.460926
+  type: 'test'
+  ...
+# Subtest: tileset C5 exposes compact packing and reference-safe tile operations
+ok 43 - tileset C5 exposes compact packing and reference-safe tile operations
+  ---
+  duration_ms: 0.788277
+  type: 'test'
+  ...
+# Subtest: tileset C2 keeps later tracks out of scope
+ok 44 - tileset C2 keeps later tracks out of scope
+  ---
+  duration_ms: 0.824522
+  type: 'test'
+  ...
+# Subtest: builds deterministic stored ZIP files with central directory
+ok 45 - builds deterministic stored ZIP files with central directory
+  ---
+  duration_ms: 3.065096
+  type: 'test'
+  ...
+# Subtest: tileset bundle includes validated manifest, atlas, and chip sources
+ok 46 - tileset bundle includes validated manifest, atlas, and chip sources
+  ---
+  duration_ms: 3.706858
+  type: 'test'
+  ...
+# Subtest: converts a legacy grid while exactly preserving row-major tile IDs
+ok 47 - converts a legacy grid while exactly preserving row-major tile IDs
+  ---
+  duration_ms: 6.689491
+  type: 'test'
+  ...
+# Subtest: legacy conversion ignores incomplete edge pixels like the existing floor-based grid
+ok 48 - legacy conversion ignores incomplete edge pixels like the existing floor-based grid
+  ---
+  duration_ms: 0.76211
+  type: 'test'
+  ...
+# Subtest: legacy conversion is data-only and cannot rewrite existing map cells
+ok 49 - legacy conversion is data-only and cannot rewrite existing map cells
+  ---
+  duration_ms: 1.025726
+  type: 'test'
+  ...
+# Subtest: legacy conversion rejects images without a complete tile
+ok 50 - legacy conversion rejects images without a complete tile
+  ---
+  duration_ms: 1.134856
+  type: 'test'
+  ...
+# Subtest: gameplay editor exposes manifest and atlas loading without removing legacy input
+ok 51 - gameplay editor exposes manifest and atlas loading without removing legacy input
+  ---
+  duration_ms: 3.045518
+  type: 'test'
+  ...
+# Subtest: manifest rendering resolves stable IDs to explicit rects
+ok 52 - manifest rendering resolves stable IDs to explicit rects
+  ---
+  duration_ms: 0.289536
+  type: 'test'
+  ...
+# Subtest: manifest mode saves the manifest reference rather than the atlas object URL
+ok 53 - manifest mode saves the manifest reference rather than the atlas object URL
+  ---
+  duration_ms: 0.36735
+  type: 'test'
+  ...
+# Subtest: manifest animations resolve representative logical IDs at render time
+ok 54 - manifest animations resolve representative logical IDs at render time
+  ---
+  duration_ms: 0.343232
+  type: 'test'
+  ...
+# Subtest: manifest autotile brush explicitly applies bitmask results to map cells
+ok 55 - manifest autotile brush explicitly applies bitmask results to map cells
+  ---
+  duration_ms: 0.599456
+  type: 'test'
+  ...
+# Subtest: reports missing and unused stable tile IDs without changing map cells
+ok 56 - reports missing and unused stable tile IDs without changing map cells
+  ---
+  duration_ms: 5.18269
+  type: 'test'
+  ...
+# Subtest: counts gameplay references by logical ID
+ok 57 - counts gameplay references by logical ID
+  ---
+  duration_ms: 1.209507
+  type: 'test'
+  ...
+# Subtest: accepts sparse logical IDs and rejects malformed cell references
+ok 58 - accepts sparse logical IDs and rejects malformed cell references
+  ---
+  duration_ms: 0.397885
+  type: 'test'
+  ...
+# Subtest: creates an empty version 1 tileset manifest
+ok 59 - creates an empty version 1 tileset manifest
+  ---
+  duration_ms: 1.685668
+  type: 'test'
+  ...
+# Subtest: reordering changes only library order and preserves stable logical IDs
+ok 60 - reordering changes only library order and preserves stable logical IDs
+  ---
+  duration_ms: 8.613147
+  type: 'test'
+  ...
+# Subtest: changing atlas layout by ID neither renumbers tiles nor mutates input
+ok 61 - changing atlas layout by ID neither renumbers tiles nor mutates input
+  ---
+  duration_ms: 1.278404
+  type: 'test'
+  ...
+# Subtest: reorder requires each existing logical ID exactly once
+ok 62 - reorder requires each existing logical ID exactly once
+  ---
+  duration_ms: 0.595587
+  type: 'test'
+  ...
+# Subtest: row-major packing is deterministic and preserves sparse IDs
+ok 63 - row-major packing is deterministic and preserves sparse IDs
+  ---
+  duration_ms: 7.623466
+  type: 'test'
+  ...
+# Subtest: row-major packing rejects duplicate IDs
+ok 64 - row-major packing rejects duplicate IDs
+  ---
+  duration_ms: 2.26498
+  type: 'test'
+  ...
+# Subtest: compact packing is deterministic, bounded, and preserves sparse IDs
+ok 65 - compact packing is deterministic, bounded, and preserves sparse IDs
+  ---
+  duration_ms: 1.672922
+  type: 'test'
+  ...
+# Subtest: compact packing can expand atlas dimensions to powers of two
+ok 66 - compact packing can expand atlas dimensions to powers of two
+  ---
+  duration_ms: 1.002593
+  type: 'test'
+  ...
+# Subtest: slices with offset, margin, and independent spacing
+ok 67 - slices with offset, margin, and independent spacing
+  ---
+  duration_ms: 8.183733
+  type: 'test'
+  ...
+# Subtest: rejects an explicitly oversized grid
+ok 68 - rejects an explicitly oversized grid
+  ---
+  duration_ms: 1.039846
+  type: 'test'
+  ...
+# Subtest: assigns after existing IDs and can preserve skipped row-major indices
+ok 69 - assigns after existing IDs and can preserve skipped row-major indices
+  ---
+  duration_ms: 0.616837
+  type: 'test'
+  ...
+# Subtest: accepts and semantically round-trips a valid manifest
+ok 70 - accepts and semantically round-trips a valid manifest
+  ---
+  duration_ms: 2.819384
+  type: 'test'
+  ...
+# Subtest: rejects duplicate and invalid logical tile IDs
+ok 71 - rejects duplicate and invalid logical tile IDs
+  ---
+  duration_ms: 0.347148
+  type: 'test'
+  ...
+# Subtest: rejects overlap, out-of-bounds rectangles, and non-logical sizes
+ok 72 - rejects overlap, out-of-bounds rectangles, and non-logical sizes
+  ---
+  duration_ms: 0.233753
+  type: 'test'
+  ...
+# Subtest: validates PNG atlas metadata and required extension arrays
+ok 73 - validates PNG atlas metadata and required extension arrays
+  ---
+  duration_ms: 0.182487
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 600.64602

@@ -1,0 +1,142 @@
+{
+  "status": "planned-not-produced",
+  "step": "10.46",
+  "batch": "battle-effect-fullbody-generated-r001",
+  "path": "assets/battle/effects/battle-effect-fullbody-generated-r001",
+  "subjects": [
+    "warp_fullbody",
+    "level_up"
+  ],
+  "frames_per_use": 6,
+  "master": [
+    160,
+    160
+  ],
+  "derived": [
+    80,
+    80
+  ],
+  "source_pngs": 24,
+  "planned_originals": 2,
+  "generation": "Built-in image_gen, one transparent3-column x2-row six-frame sheet per use. Retain all raw versions, reference images and actual English prompt/Japanese translation.",
+  "anchors80": {
+    "warp_fullbody": [
+      40,
+      68
+    ],
+    "level_up": [
+      40,
+      68
+    ]
+  },
+  "anchors160": {
+    "warp_fullbody": [
+      80,
+      136
+    ],
+    "level_up": [
+      80,
+      136
+    ]
+  },
+  "durations_ms": {
+    "warp_fullbody": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "level_up": [
+      140,
+      140,
+      140,
+      140,
+      140,
+      140
+    ]
+  },
+  "total_ms": {
+    "warp_fullbody": 720,
+    "level_up": 840
+  },
+  "ids": {
+    "warp_fullbody": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "level_up": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "loop": false,
+  "preview_repeat_gap_ms": 200,
+  "end_policy": "Dedicated preview hides at total; repeat adds200ms hidden gap. Native library/editor holds final frame.",
+  "atlas": {
+    "columns": 6,
+    "rows": 2,
+    "160": [
+      960,
+      320
+    ],
+    "80": [
+      480,
+      160
+    ]
+  },
+  "sample": {
+    "width": 6,
+    "height": 2
+  },
+  "padding": {
+    "160": 8,
+    "80": 4
+  },
+  "body_envelope80": [
+    10,
+    5,
+    71,
+    72
+  ],
+  "peak_extent80": [
+    8,
+    4,
+    72,
+    73
+  ],
+  "animations_per_size": 2,
+  "autotiles": 0,
+  "collections_added": 2,
+  "catalog_before": 88,
+  "catalog_after": 90,
+  "candidate": true,
+  "user_approved": false,
+  "conversion": "Fixed square3x2 crop lattice per use; common isotropic transform and registration across6 frames ->160px master -> BOX80. No per-frame recenter; preserve anchor and peak envelope. Record crop,alpha,palette and all changed pixels.",
+  "palette": "<=16 visible RGB shared by these2 uses, binary alpha0/255, transparentRGB0, dither off. Do not recolor existing effects.",
+  "required_validation": [
+    "all24 frames distinct/nonempty, 8/4px padding, fixed anchors; peak envelope encloses every approved monster bbox with minimum4px clearance at80",
+    "40monsters x7backgrounds x2sizes x2uses x6frames=6720 raster cases, preserve source alpha and complete reference pixels",
+    "all24 PNG saves/editor exports and timed library/editor frames, four nonloop ends",
+    "Review all6 actual frames on7 backgrounds for full-body wrap/star distinction at80; no pixel-geometry-only claims of art approval",
+    "existing88collections and all source files kept; Node/static/Chromium/exact-headCI"
+  ],
+  "remaining_after": [
+    "optional additional slash",
+    "persistent status icons",
+    "state calculations",
+    "target selection",
+    "runtime triggers",
+    "sound",
+    "formal adoption/game integration"
+  ]
+}

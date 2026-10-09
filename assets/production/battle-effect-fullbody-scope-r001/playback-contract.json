@@ -1,0 +1,34 @@
+{
+  "status": "design-preflight",
+  "runtime_support": false,
+  "storage": {
+    "format": "dq1editor-tileset v1",
+    "animations_loop": false,
+    "native_end_behavior": "resolveAnimationFrame holds final frame forever; library/editor continue RAF until user pauses; no auto-hide or finished event"
+  },
+  "batch_preview": {
+    "once": "At elapsed >= sum(durations_ms), do not draw effect. Restore background/monster/UI every frame.",
+    "repeat": "Repeat a non-looping source animation with an additional200ms hidden gap; modulo applied only by dedicated preview, never mutate source animation.loop.",
+    "gap_ms": 200,
+    "restart": "Play starts at0. Changing selection stops playback and resets to0. Pause freezes current time.",
+    "hidden_page": "Pause and preserve elapsed time, no catch-up jump when returning."
+  },
+  "durations_ms": {
+    "warp_fullbody": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "level_up": [
+      140,
+      140,
+      140,
+      140,
+      140,
+      140
+    ]
+  }
+}

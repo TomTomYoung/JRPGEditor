@@ -1,0 +1,25 @@
+{
+  "reviewed": true,
+  "date_jst": "2026-10-10",
+  "reviewer": "Codex visual inspection",
+  "views": [
+    "evidence/comparison-80.png",
+    "evidence/browser-layout-640-warp_fullbody-eclipse_titan.png",
+    "evidence/browser-layout-320-level_up-brass_wisp.png",
+    "evidence/browser-editor-fixture-160.png",
+    "evidence/browser-library-fixture-80.png",
+    "evidence/browser-layout-320-map_warp-moss_blob.png"
+  ],
+  "findings": [
+    "Largest approved body fits fullbody envelope with a visible UI gap. Floating bodies use their raised visible bottom.",
+    "Probe extent expands around the body; rectangular outlines and white frame markers are explicitly labeled as geometry-only.",
+    "The six-frame strip preserves all frames at native size. Existing references remain four frames and use their original sizes.",
+    "Library/editor carry12 fixture tiles per size and six-frame nonloop definitions. Japanese font reloaded after collection reload for readable native-library evidence.",
+    "Original map-light placements are asserted equal to previous scope for all40 bodies and both sizes, including floating bodies."
+  ],
+  "limits": [
+    "No image generation or new production artwork this phase.",
+    "Readability, shape distinction, actual pixel envelope and motion of future generated art must be reviewed in10.46.",
+    "Level_up uses the same80/160 envelope, deliberately larger than localized buff; check its prominence on small monsters in the art phase."
+  ]
+}
