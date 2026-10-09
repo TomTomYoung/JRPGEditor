@@ -1,0 +1,10 @@
+{
+  "python": "3.12.14",
+  "pillow": "12.3.0",
+  "numpy": "2.3.5",
+  "node": "24.19.0",
+  "chromium": "153.0.8010.0",
+  "base_commit": "8e47091cad9dccc430ee2b6ff0d45d96b575dc90",
+  "local_checkout": "partial reconstruction; only relevant73 Node tests run successfully. Full-suite attempt hit omitted legacy monster/overworld fixtures; complete repository149 tests and18 browser integration tests are verified in exact-head GitHub CI, recorded in PR.",
+  "native_library_timing": "Reload collection before each animation; selection/toggle alone does not reset shared elapsed. Existing behavior unchanged."
+}

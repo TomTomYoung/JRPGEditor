@@ -1,0 +1,23 @@
+{
+  "initial": "palette-initial.json",
+  "final": "palette.json",
+  "reason": "Lift indigo/bluegray midtones and silver cores for32px readability on dark monsters; no shape/alpha changes.",
+  "buff_unchanged": true,
+  "shape_alpha_unchanged": true,
+  "visible_color_limit": 16,
+  "tone": {
+    "gain_numerator": 135,
+    "gain_denominator": 100,
+    "offset": 20,
+    "clamp": [
+      0,
+      255
+    ],
+    "stage": "prepared64 RGB before quantization, alpha preserved",
+    "reason": "Lift indigo/bluegray midtones and silver cores for32px readability on dark monsters; no shape/alpha changes."
+  },
+  "initial_view": [
+    "evidence/atlas-32-initial-4x.png",
+    "evidence/comparison-32-initial-2x.png"
+  ]
+}

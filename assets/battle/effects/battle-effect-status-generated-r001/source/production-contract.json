@@ -1,0 +1,124 @@
+{
+  "status": "candidate-produced",
+  "step": "10.44",
+  "batch": "battle-effect-status-generated-r001",
+  "path": "assets/battle/effects/battle-effect-status-generated-r001",
+  "subjects": [
+    "buff",
+    "debuff"
+  ],
+  "frames_per_use": 4,
+  "master": [
+    64,
+    64
+  ],
+  "derived": [
+    32,
+    32
+  ],
+  "source_pngs": 16,
+  "planned_originals": 2,
+  "generation": "Built-in image_gen, one transparent2x2 four-frame sheet per use. Preserve all versions, references, actual English/Japanese translation. Inspect heal/poison references for distinction.",
+  "anchors32": {
+    "buff": [
+      16,
+      24
+    ],
+    "debuff": [
+      16,
+      16
+    ]
+  },
+  "anchors64": {
+    "buff": [
+      32,
+      48
+    ],
+    "debuff": [
+      32,
+      32
+    ]
+  },
+  "durations_ms": {
+    "buff": [
+      160,
+      160,
+      160,
+      160
+    ],
+    "debuff": [
+      120,
+      120,
+      120,
+      120
+    ]
+  },
+  "total_ms": {
+    "buff": 640,
+    "debuff": 480
+  },
+  "ids": {
+    "buff": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "debuff": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "loop": false,
+  "preview_repeat_gap_ms": 200,
+  "end_policy": "Dedicated preview hides at total and adds200ms hidden gap for repeat. Native library/editor retains last frame.",
+  "atlas": {
+    "columns": 4,
+    "rows": 2,
+    "64": [
+      256,
+      128
+    ],
+    "32": [
+      128,
+      64
+    ]
+  },
+  "sample": {
+    "width": 4,
+    "height": 2
+  },
+  "padding": {
+    "64": 4,
+    "32": 2
+  },
+  "animations_per_size": 2,
+  "autotiles": 0,
+  "collections_added": 2,
+  "catalog_before": 86,
+  "catalog_after": 88,
+  "candidate": true,
+  "user_approved": false,
+  "conversion": "Fixed per-use square crop lattice, common isotropic transform/placement across4frames -> completed64 -> BOX32. No per-frame recenter. Record crop,alpha/palette and all changed pixels.",
+  "palette": "<=16 visible RGB shared by these2 uses, binaryalpha0/255,transparentRGB0,dither off; source colors guided by scope.json. Keep previous effects unchanged.",
+  "required_validation": [
+    "all16 frames distinct/nonempty, padding, alpha, fixed anchors and motion through time; deterministic source reproduction",
+    "40monsters x7backgrounds x2sizes x2uses x4frames=4480 raster cases; original semi-alpha-only tolerance and full-canvas reference hash",
+    "all16 PNG saves/editor exports and timed editor frames; all8 library frames; both loopfalse ends",
+    "Compare actual buff to heal/lightning and debuff to poison/ice for visual distinction at32px; geometry fixtures do not establish artwork quality",
+    "existing86collections and previous source files kept; Node/static/Chromium/exact-headCI"
+  ],
+  "remaining_after": [
+    "full-body warp",
+    "level_up",
+    "optional additional slash",
+    "status icons",
+    "gameplay status/triggers/targeting/sound/adoption"
+  ],
+  "base_commit": "8e47091cad9dccc430ee2b6ff0d45d96b575dc90",
+  "selected_originals": 2,
+  "generation_calls_completed": 3,
+  "raw_versions": 3
+}

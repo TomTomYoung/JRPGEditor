@@ -1,0 +1,326 @@
+{
+  "stages": [
+    {
+      "stage": "debuff-v1-v2-generated-edit",
+      "path": "source/corrections/debuff-v1-v2-generated-edit.jsonl.gz",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "changed_pixels": 145301,
+      "sha256": "390b802f21c47e6bddb9cb1d7e7ae3e11e6c0f40190c088df7b2a1585c291516",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f0-crop-alpha",
+      "path": "source/corrections/buff-f0-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 12658,
+      "sha256": "514e076d07337f106279a7720cf805968e3a4d43f38992cd8c751a86e6949ac8",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f0-64",
+      "path": "source/corrections/buff-f0-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 77,
+      "sha256": "be32b5a428779046cb901abad55fac83f841c7d049922bff0a6fcd306e6840ac",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f0-32",
+      "path": "source/corrections/buff-f0-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 20,
+      "sha256": "3370123792ab81ed045aa542d4dfc48664939e7e0e83de3b0dafcdc8ad8ecf31",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f1-crop-alpha",
+      "path": "source/corrections/buff-f1-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 42723,
+      "sha256": "bc1d4a5ee036c7832003ea39e55018ff62eaea490cd9d7febf3d0a0ac6fcfee4",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f1-64",
+      "path": "source/corrections/buff-f1-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 267,
+      "sha256": "d82529f4ad518a397c28d1317da9073c8f3ae0f01a145baede0009ced9a4dc28",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f1-32",
+      "path": "source/corrections/buff-f1-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 69,
+      "sha256": "2503354c7a5f03a2500393038b872fd564c55c0f68a1d47b78eede67e829ea84",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f2-crop-alpha",
+      "path": "source/corrections/buff-f2-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 69722,
+      "sha256": "6f6e47ff8a203a8131bcf22d6529ff6ec99bd8ee9443439d3c1a222396590b62",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f2-64",
+      "path": "source/corrections/buff-f2-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 514,
+      "sha256": "8194ebe06036a3882d073ea6264ecd4ae06c3a4dd3609d4a3128b407962cc40f",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f2-32",
+      "path": "source/corrections/buff-f2-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 113,
+      "sha256": "594e85c447be46227c655d3d1abf821ef53ed038cba8d3bb853e637c40bb62c6",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f3-crop-alpha",
+      "path": "source/corrections/buff-f3-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 17272,
+      "sha256": "90e4ef13553554b23066e6590b0b0b772671f08812610143b67a6b86c38183a4",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f3-64",
+      "path": "source/corrections/buff-f3-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 98,
+      "sha256": "f9a1abbc72f8b77e547f71973b5f5160a33447057876dc3e86b76a212d11d7e2",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "buff-f3-32",
+      "path": "source/corrections/buff-f3-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 27,
+      "sha256": "60c2a53f95789f907da4952a3828fa130b595d0160b5bdeac77c23aff717ac33",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f0-crop-alpha",
+      "path": "source/corrections/debuff-f0-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 13353,
+      "sha256": "3d19baf2fecb136137df21d6ae47e4a398fb74e0cea5ae8568380db0e5cd6df4",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f0-64-tone",
+      "path": "source/corrections/debuff-f0-64-tone.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 132,
+      "sha256": "aed66131be48312939262469c12100b174eac8e4ac2fb848b7c2c9f706bd324a",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f0-64",
+      "path": "source/corrections/debuff-f0-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 132,
+      "sha256": "898366a5d9c71dec1853942eb661af98c9cef52e1e8f7dd4d3edb870a10dd42f",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f0-32",
+      "path": "source/corrections/debuff-f0-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 29,
+      "sha256": "087739d0b76b37555a2f756adec8a91414fa780e8d3a7c32c06d78e768268318",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f1-crop-alpha",
+      "path": "source/corrections/debuff-f1-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 32476,
+      "sha256": "c24d5843ce809c6362f2c329c11dcc34b8007a19ff11057ce8c671082e66d2c7",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f1-64-tone",
+      "path": "source/corrections/debuff-f1-64-tone.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 305,
+      "sha256": "0b205589a67ac18249c966e66dccaa30652a019c81e7b099b819d195989a15c2",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f1-64",
+      "path": "source/corrections/debuff-f1-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 305,
+      "sha256": "195bb23b00a4e37b99862e2243cea243dc535823370f0ad0d13bb86b2d963722",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f1-32",
+      "path": "source/corrections/debuff-f1-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 79,
+      "sha256": "721920f2149dc82064da640fc91d3673f3497be2e02c42db3313e423cecd066f",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f2-crop-alpha",
+      "path": "source/corrections/debuff-f2-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 56392,
+      "sha256": "2a39ed5bb33409a49d6dedba55a3c4da0741c5a376b596461299fd3e647470d2",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f2-64-tone",
+      "path": "source/corrections/debuff-f2-64-tone.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 512,
+      "sha256": "70dec90921794154ff1c3cb509778d77533af61e150ca327e7e2a9d7edcc1297",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f2-64",
+      "path": "source/corrections/debuff-f2-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 512,
+      "sha256": "c5ace318da44c034ccfa8e267de8ff1a0e29bfadcf5eb12db3bdd8cfdfe70f32",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f2-32",
+      "path": "source/corrections/debuff-f2-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 125,
+      "sha256": "d589ef6fe469e90f2effbdf625dfaedcf0eef51fc2f11d308752f70b912bc02c",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f3-crop-alpha",
+      "path": "source/corrections/debuff-f3-crop-alpha.jsonl.gz",
+      "dimensions": [
+        627,
+        627
+      ],
+      "changed_pixels": 10335,
+      "sha256": "253a986636b2add9ff34f40a0b3fa32ab437f193ab94a9f62ecc45c945ce71d9",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f3-64-tone",
+      "path": "source/corrections/debuff-f3-64-tone.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 108,
+      "sha256": "632f6704665e559a55561553d6d99ef1cc47d1c8a8b8959eeeb0228bdc893384",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f3-64",
+      "path": "source/corrections/debuff-f3-64.jsonl.gz",
+      "dimensions": [
+        64,
+        64
+      ],
+      "changed_pixels": 108,
+      "sha256": "34d7c63c1ca94396c27599d2ac9fa283baf66f2d6df90476590d532c370005f1",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    },
+    {
+      "stage": "debuff-f3-32",
+      "path": "source/corrections/debuff-f3-32.jsonl.gz",
+      "dimensions": [
+        32,
+        32
+      ],
+      "changed_pixels": 23,
+      "sha256": "8203b9d273011ce7d3592aa573e8d590e58d1797bdaebea3f8205e292867b5da",
+      "records": "[x,y,beforeRGBA,afterRGBA], all changed pixels, no omission"
+    }
+  ],
+  "total_changed_pixels": 403787,
+  "manual_paint": false,
+  "no_per_frame_recenter": true
+}

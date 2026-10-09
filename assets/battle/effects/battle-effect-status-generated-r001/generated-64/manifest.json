@@ -1,0 +1,278 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-status-generated-r001-64",
+  "name": "戦闘effect 強化・弱化 / 64px / candidate",
+  "tile_size": {
+    "width": 64,
+    "height": 64
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 256,
+    "height": 128,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "buff_f0",
+      "group": "buff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/buff_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/buff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "buff_f1",
+      "group": "buff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/buff_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/buff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "buff_f2",
+      "group": "buff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/buff_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/buff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "buff_f3",
+      "group": "buff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/buff_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/buff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "debuff_f0",
+      "group": "debuff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/debuff_f0.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/debuff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "debuff_f1",
+      "group": "debuff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/debuff_f1.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/debuff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 6,
+      "name": "debuff_f2",
+      "group": "debuff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/debuff_f2.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/debuff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 7,
+      "name": "debuff_f3",
+      "group": "debuff",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/debuff_f3.png",
+        "derived": false,
+        "original_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/debuff.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-status-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "buff",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durations_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": false
+    },
+    {
+      "id": "debuff",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "buff",
+      "name": "buff"
+    },
+    {
+      "id": "debuff",
+      "name": "debuff"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
