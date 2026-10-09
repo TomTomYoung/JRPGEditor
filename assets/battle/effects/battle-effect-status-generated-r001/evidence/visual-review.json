@@ -1,0 +1,35 @@
+{
+  "reviewed": true,
+  "date_jst": "2026-10-10",
+  "reviewer": "Codex visual inspection",
+  "views": [
+    "evidence/atlas-64-4x.png",
+    "evidence/comparison-32-2x.png",
+    "evidence/comparison-64.png",
+    "evidence/contact-320-field.png",
+    "evidence/contact-320-forest.png",
+    "evidence/contact-320-cave_dungeon.png",
+    "evidence/contact-320-desert.png",
+    "evidence/contact-320-mountain.png",
+    "evidence/contact-320-swamp.png",
+    "evidence/contact-320-castle_interior.png",
+    "evidence/example-320-debuff-f2.png",
+    "evidence/browser-layout-320-buff-brass_wisp.png",
+    "evidence/browser-layout-640-debuff-eclipse_titan.png",
+    "evidence/browser-library-32.png",
+    "evidence/browser-editor-64.png"
+  ],
+  "findings": [
+    "Buff open roof shapes and vertical gold rays rise; unlike mint healing arcs or radial branching lightning.",
+    "Debuff broken blue-gray strokes and downward V shapes descend; unlike purple/green poison droplets and cyan radial ice shards.",
+    "Debuff first generated sheet reversed frame1->2 vertical motion; edited version travels downward. All3 raw versions retained; edited other frames are regenerated, not pixel-identical to first version.",
+    "Initial debuff32 palette was weak on dark monsters; source midtones lifted by deterministic RGB gain1.35+20 before fixed palette conversion. Shape/alpha unchanged; first palette/comparison retained.",
+    "Seven320-background peak contacts reviewed for all40 monsters. Localized effects do not cover full bodies of large monsters.",
+    "Silver cores remain readable on dark characters. At32px the smallest onset/residual strokes are only a few pixels; motion and bright cores carry the cue.",
+    "Native library uses a shared elapsed clock and holds last nonloop frame. Tests reload collection per timeline to reset elapsed; batch preview separately supports restart/hide/repeat."
+  ],
+  "limits": [
+    "Review covers fixed single-target layouts and current backgrounds, not arbitrary effects stacking, motion or gameplay.",
+    "Candidate only; user_approved=false."
+  ]
+}

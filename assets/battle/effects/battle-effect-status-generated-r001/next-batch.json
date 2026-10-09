@@ -1,0 +1,41 @@
+{
+  "status": "scope-next-not-produced",
+  "step": "10.45",
+  "subjects": [
+    "full-body warp",
+    "level_up"
+  ],
+  "purpose": "Define remaining battle-effect coverage and timing before new generation; do not count existing map warp as full-body transfer.",
+  "existing_battle_uses": 8,
+  "catalog_count": 88,
+  "retain": [
+    "approved40",
+    "prior8battleuses",
+    "UI",
+    "7backgrounds",
+    "mapwarp4frames and static marker"
+  ],
+  "must_decide": [
+    "Full-body warp coverage for all40 bounding boxes, shared or size-specific cells, foot/center registration and layering",
+    "Reuse of existing map warp as separate foot light versus additional whole-body transient effect",
+    "Level_up shape/color/motion distinct from heal and buff; localized or full-body coverage",
+    "Fixed frame counts and sizes, nonloop completion and optional repeat preview, palette and catalog layout",
+    "Validation geometry/UI margins before generation, preserve target alpha and prior sources"
+  ],
+  "undecided": [
+    "new original count",
+    "canvas sizes",
+    "frame counts",
+    "new collection count"
+  ],
+  "remaining_separate": [
+    "optional slash",
+    "persistent status icons",
+    "state calculations",
+    "triggers",
+    "targeting",
+    "sound",
+    "adoption",
+    "game runtime"
+  ]
+}

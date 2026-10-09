@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "unique_placements": 160,
+  "seven_theme_cases": 1120,
+  "all_frame_composites": 4480,
+  "monsters": 40,
+  "themes": 7,
+  "subjects": 2,
+  "sizes": [
+    64,
+    32
+  ],
+  "min_ui_gap_320": 8,
+  "per_use_min_ui_gap_320": {
+    "buff": 8,
+    "debuff": 12
+  },
+  "examples": [
+    {
+      "width": 320,
+      "effect": "debuff",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 320,
+      "effect": "buff",
+      "theme": "cave_dungeon",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "debuff",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "buff",
+      "theme": "cave_dungeon",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    }
+  ],
+  "dependency_count": 1223,
+  "prior_scope_files": 78,
+  "prior_background_files": 415,
+  "prior_warp_files": 73
+}

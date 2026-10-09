@@ -1,0 +1,47 @@
+{
+  "status": "design-validated-not-artwork",
+  "base_commit": "6e341b151517880906fa3d481df61086dafa4733",
+  "step": "10.43",
+  "subjects": [
+    "buff",
+    "debuff"
+  ],
+  "catalog_count": 86,
+  "new_artwork": 0,
+  "production_collections_added": 0,
+  "runtime_support": false,
+  "decisions": {
+    "buff": {
+      "target": "visible alpha bottom",
+      "motion": "upward",
+      "color_family": "amber/gold with cream highlights; warm orange edges",
+      "shape": "open upward chevrons and short upright strokes; no closed ring",
+      "distinct_from": "heal: mint open arc and motes; lightning: branching radial yellow discharge",
+      "frame_direction": [
+        "two short strokes low around lower anchor",
+        "separated upright marks rise",
+        "largest upward open chevrons/streaks above anchor",
+        "few small high residual strokes"
+      ]
+    },
+    "debuff": {
+      "target": "visible alpha bbox center",
+      "motion": "downward",
+      "color_family": "desaturated indigo/blue-gray with pale silver highlights; no purple/green mix",
+      "shape": "broken descending strokes and downward chevrons; no droplets or crystals",
+      "distinct_from": "poison: purple/green droplets and curls; ice: cyan radial sharp fragments",
+      "frame_direction": [
+        "small interrupted strokes in upper region",
+        "broken chevrons travel down toward center",
+        "broadest downward set below center",
+        "few short lower residual strokes"
+      ]
+    }
+  },
+  "limits": [
+    "Transient application cues, not persistent status icons or duration indicators.",
+    "No plus/minus text, numbers, skull, ice crystals, toxic droplets, closed healing rings or gameplay metadata.",
+    "Proposed source color families; exact fixed <=16 palette chosen from future generated originals and reviewed after32px conversion.",
+    "No full-body coverage requirement. Fixed64/32 localized cell may be smaller than large monsters."
+  ]
+}

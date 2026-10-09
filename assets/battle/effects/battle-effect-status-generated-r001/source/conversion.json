@@ -1,0 +1,133 @@
+{
+  "base_commit": "8e47091cad9dccc430ee2b6ff0d45d96b575dc90",
+  "subjects": {
+    "buff": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4
+      ],
+      "registration_in_crop": [
+        313.5,
+        492.64285714285717
+      ],
+      "raw_sha256": "6ae973bb8d0066f4a077754318669678812fbcb724376ddbfcdecf81fcc879f7",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    },
+    "debuff": {
+      "cell": 627,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        627,
+        627
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          627,
+          627
+        ],
+        [
+          627,
+          0,
+          1254,
+          627
+        ],
+        [
+          0,
+          627,
+          627,
+          1254
+        ],
+        [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      ],
+      "fit": [
+        56,
+        56
+      ],
+      "offset": [
+        4,
+        4
+      ],
+      "registration_in_crop": [
+        313.5,
+        313.5
+      ],
+      "raw_sha256": "54ed45cb212f6f2e176b981cd6e4aa4ab048f37705281ec8094c628694bb27fd",
+      "raw_size": [
+        1254,
+        1254
+      ]
+    }
+  },
+  "source_alpha_threshold": 128,
+  "output_alpha_threshold": 128,
+  "resize": "Pillow RGBA BOX, premultiplied alpha",
+  "pipeline": "equal square627 quadrant crop -> alpha128/transparentRGB0 -> common56 BOX at(4,4) in64 -> fixed16color/binaryalpha -> completed64 BOX32 -> same palette/alpha",
+  "manual_paint": false,
+  "aipaint_used": false,
+  "registration": "Fixed lattice, fit and offset across4frames, no per-frame crop/recenter. buff local64(32,48),debuff(32,32).",
+  "correction_logging": "Every changed RGBA pixel in source alpha,64 and32 quantization and generated debuff v1/v2 differences, gzip JSONL mtime0.",
+  "debuff_tone": {
+    "gain_numerator": 135,
+    "gain_denominator": 100,
+    "offset": 20,
+    "clamp": [
+      0,
+      255
+    ],
+    "stage": "prepared64 RGB before quantization, alpha preserved",
+    "reason": "Lift indigo/bluegray midtones and silver cores for32px readability on dark monsters; no shape/alpha changes."
+  },
+  "palette_assignment": "buff indices0..7; debuff8..15; shared total16"
+}

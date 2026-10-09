@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "artwork_motion_validated": true,
+  "frames": [
+    {
+      "size": 64,
+      "subject": "buff",
+      "visible_alpha_y_centroids": [
+        48.88636363636363,
+        39.34027777777778,
+        28.597902097902097,
+        16.593220338983052
+      ],
+      "direction": "up",
+      "fixed_anchor": [
+        32,
+        48
+      ]
+    },
+    {
+      "size": 64,
+      "subject": "debuff",
+      "visible_alpha_y_centroids": [
+        21.074626865671643,
+        29.3463687150838,
+        37.82636655948553,
+        44.854166666666664
+      ],
+      "direction": "down",
+      "fixed_anchor": [
+        32,
+        32
+      ]
+    },
+    {
+      "size": 32,
+      "subject": "buff",
+      "visible_alpha_y_centroids": [
+        24.071428571428573,
+        19.428571428571427,
+        13.906976744186046,
+        7.944444444444445
+      ],
+      "direction": "up",
+      "fixed_anchor": [
+        16,
+        24
+      ]
+    },
+    {
+      "size": 32,
+      "subject": "debuff",
+      "visible_alpha_y_centroids": [
+        10.263157894736842,
+        14.104166666666666,
+        18.741573033707866,
+        22.142857142857142
+      ],
+      "direction": "down",
+      "fixed_anchor": [
+        16,
+        16
+      ]
+    }
+  ],
+  "no_per_frame_recenter": true
+}
