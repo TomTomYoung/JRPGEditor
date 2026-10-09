@@ -1,0 +1,268 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-fullbody-scope-r001-fixture-80",
+  "name": "GEOMETRY ONLY / FULL BODY / 80px",
+  "tile_size": {
+    "width": 80,
+    "height": 80
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 480,
+    "height": 160,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "warp_fullbody-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f0.png"
+      }
+    },
+    {
+      "id": 1,
+      "name": "warp_fullbody-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f1.png"
+      }
+    },
+    {
+      "id": 2,
+      "name": "warp_fullbody-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f2.png"
+      }
+    },
+    {
+      "id": 3,
+      "name": "warp_fullbody-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 240,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f3.png"
+      }
+    },
+    {
+      "id": 4,
+      "name": "warp_fullbody-geometry-f4",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f4.png"
+      }
+    },
+    {
+      "id": 5,
+      "name": "warp_fullbody-geometry-f5",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 400,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "warp_fullbody-f5.png"
+      }
+    },
+    {
+      "id": 6,
+      "name": "level_up-geometry-f0",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f0.png"
+      }
+    },
+    {
+      "id": 7,
+      "name": "level_up-geometry-f1",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f1.png"
+      }
+    },
+    {
+      "id": 8,
+      "name": "level_up-geometry-f2",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 160,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f2.png"
+      }
+    },
+    {
+      "id": 9,
+      "name": "level_up-geometry-f3",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 240,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f3.png"
+      }
+    },
+    {
+      "id": 10,
+      "name": "level_up-geometry-f4",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 320,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f4.png"
+      }
+    },
+    {
+      "id": 11,
+      "name": "level_up-geometry-f5",
+      "tags": [
+        "geometry-fixture",
+        "not-artwork"
+      ],
+      "rect": {
+        "x": 400,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "path": "level_up-f5.png"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "warp_fullbody",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "level_up",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": []
+}

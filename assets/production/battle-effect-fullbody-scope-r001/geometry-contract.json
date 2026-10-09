@@ -1,0 +1,65 @@
+{
+  "status": "design-preflight",
+  "basis": [
+    320,
+    240
+  ],
+  "viewport_high": [
+    640,
+    480
+  ],
+  "cell80": 80,
+  "padding": {
+    "80": 4,
+    "160": 8
+  },
+  "anchors80": {
+    "warp_fullbody": [
+      40,
+      68
+    ],
+    "level_up": [
+      40,
+      68
+    ]
+  },
+  "target_rules": {
+    "warp_fullbody": "floor horizontal center and bottom of placed visible alpha bbox, including raised bottom for floating monsters",
+    "level_up": "floor horizontal center and bottom of placed visible alpha bbox, including raised bottom for floating monsters"
+  },
+  "rounding": "Compute at320 and multiply exactly2 for640",
+  "ui_reserved_rect": [
+    16,
+    168,
+    304,
+    232
+  ],
+  "max_cell_bottom": 164,
+  "min_ui_gap": 4,
+  "body_envelope80": [
+    10,
+    5,
+    71,
+    72
+  ],
+  "peak_extent80": [
+    8,
+    4,
+    72,
+    73
+  ],
+  "coverage": "Every actual nonzero-alpha pixel lies inside body_envelope80 with >=4px bbox clearance. Peak artwork extent must reach beyond this envelope; sparse/open center, no requirement of opaque pixel coverage.",
+  "rejected_cell64": "Largest approved alpha bbox height59 cannot fit64 with top/bottom padding4 (usable56).",
+  "layers": [
+    "background",
+    "unchanged approved monster",
+    "transient foreground full-body effect",
+    "existing UI"
+  ],
+  "runtime_support": false,
+  "reference_effects": {
+    "map_warp": "existing16/32 foot light rendered under monster, independent loop, visible alpha bottom anchor, following the original battle comparison",
+    "heal": "existing32/64 mint arc at visible foot, foreground",
+    "buff": "existing32/64 golden upward chevrons at visible foot, foreground"
+  }
+}

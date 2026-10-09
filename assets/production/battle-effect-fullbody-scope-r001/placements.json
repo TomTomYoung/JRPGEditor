@@ -1,0 +1,11209 @@
+{
+  "cases": [
+    {
+      "monster": "moss_blob",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moss_blob",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_moth",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_pod",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "cave_gnawer",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "rust_squire",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "bone_crow",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mud_lizard",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_imp",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lantern_slug",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_gnat",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_jackal",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "quarry_beetle",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ash_monk",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_mushroom",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "reed_serpent",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        120,
+        64
+      ],
+      "cell_rect": [
+        120,
+        64,
+        200,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        240,
+        128
+      ],
+      "cell_rect": [
+        240,
+        128,
+        400,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        152,
+        124
+      ],
+      "cell_rect": [
+        152,
+        124,
+        168,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        304,
+        248
+      ],
+      "cell_rect": [
+        304,
+        248,
+        336,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        132
+      ],
+      "origin": [
+        144,
+        108
+      ],
+      "cell_rect": [
+        144,
+        108,
+        176,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "brass_wisp",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        264
+      ],
+      "origin": [
+        288,
+        216
+      ],
+      "cell_rect": [
+        288,
+        216,
+        352,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "dusk_bandit",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "horned_mole",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mire_crab",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "glass_bat",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "root_witch",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_hound",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "kiln_golem",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "frost_spore",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "iron_toad",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "gale_harpy",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mask_raider",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crypt_warden",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "salt_drake",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "mirror_ooze",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "ember_knight",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "thorn_wyrm",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "moon_horn_beast",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "storm_idol",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "void_mantis",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        120,
+        84
+      ],
+      "cell_rect": [
+        120,
+        84,
+        200,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        240,
+        168
+      ],
+      "cell_rect": [
+        240,
+        168,
+        400,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        152,
+        144
+      ],
+      "cell_rect": [
+        152,
+        144,
+        168,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        304,
+        288
+      ],
+      "cell_rect": [
+        304,
+        288,
+        336,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        160,
+        152
+      ],
+      "origin": [
+        144,
+        128
+      ],
+      "cell_rect": [
+        144,
+        128,
+        176,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "grave_oracle",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        320,
+        304
+      ],
+      "origin": [
+        288,
+        256
+      ],
+      "cell_rect": [
+        288,
+        256,
+        352,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "lava_boar",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        119,
+        64
+      ],
+      "cell_rect": [
+        119,
+        64,
+        199,
+        144
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 24,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        238,
+        128
+      ],
+      "cell_rect": [
+        238,
+        128,
+        398,
+        288
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 48,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        151,
+        124
+      ],
+      "cell_rect": [
+        151,
+        124,
+        167,
+        140
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 28,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        302,
+        248
+      ],
+      "cell_rect": [
+        302,
+        248,
+        334,
+        280
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 56,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        132
+      ],
+      "origin": [
+        143,
+        108
+      ],
+      "cell_rect": [
+        143,
+        108,
+        175,
+        140
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 28,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "crystal_wing",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        264
+      ],
+      "origin": [
+        286,
+        216
+      ],
+      "cell_rect": [
+        286,
+        216,
+        350,
+        280
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 56,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "marsh_colossus",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "warp_fullbody",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "warp_fullbody",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "level_up",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        119,
+        84
+      ],
+      "cell_rect": [
+        119,
+        84,
+        199,
+        164
+      ],
+      "local_anchor": [
+        40,
+        68
+      ],
+      "cell": 80,
+      "ui_gap": 4,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "level_up",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        238,
+        168
+      ],
+      "cell_rect": [
+        238,
+        168,
+        398,
+        328
+      ],
+      "local_anchor": [
+        80,
+        136
+      ],
+      "cell": 160,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "geometry-fixture"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "map_warp",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        151,
+        144
+      ],
+      "cell_rect": [
+        151,
+        144,
+        167,
+        160
+      ],
+      "local_anchor": [
+        8,
+        8
+      ],
+      "cell": 16,
+      "ui_gap": 8,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "map_warp",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        302,
+        288
+      ],
+      "cell_rect": [
+        302,
+        288,
+        334,
+        320
+      ],
+      "local_anchor": [
+        16,
+        16
+      ],
+      "cell": 32,
+      "ui_gap": 16,
+      "layer": "under-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "heal",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "heal",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "buff",
+      "width": 320,
+      "scale": 1,
+      "target": [
+        159,
+        152
+      ],
+      "origin": [
+        143,
+        128
+      ],
+      "cell_rect": [
+        143,
+        128,
+        175,
+        160
+      ],
+      "local_anchor": [
+        16,
+        24
+      ],
+      "cell": 32,
+      "ui_gap": 8,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    },
+    {
+      "monster": "eclipse_titan",
+      "effect": "buff",
+      "width": 640,
+      "scale": 2,
+      "target": [
+        318,
+        304
+      ],
+      "origin": [
+        286,
+        256
+      ],
+      "cell_rect": [
+        286,
+        256,
+        350,
+        320
+      ],
+      "local_anchor": [
+        32,
+        48
+      ],
+      "cell": 64,
+      "ui_gap": 16,
+      "layer": "over-monster",
+      "kind": "existing-art-reference"
+    }
+  ],
+  "fixture_unique_cases": 160,
+  "fixture_seven_theme_cases": 1120,
+  "reference_unique_cases": 240,
+  "all_cases": 400,
+  "passed": true
+}

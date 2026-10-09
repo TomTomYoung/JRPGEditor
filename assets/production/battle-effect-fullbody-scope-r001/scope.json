@@ -1,0 +1,52 @@
+{
+  "status": "design-validated-not-artwork",
+  "base_commit": "fb27ea503a9e0417b005374fb06330f8d05129f7",
+  "step": "10.45",
+  "subjects": [
+    "warp_fullbody",
+    "level_up"
+  ],
+  "catalog_count": 88,
+  "new_artwork": 0,
+  "production_collections_added": 0,
+  "runtime_support": false,
+  "decisions": {
+    "warp_fullbody": {
+      "target": "visible alpha bottom; foreground cell enclosing full visible body",
+      "motion": "gate forms at feet, rises to surround body, closes upward and fades",
+      "color_family": "violet/indigo with pale lavender core, no green droplets",
+      "shape": "paired curved vertical gate edges and segmented elliptical hoops; clear center",
+      "distinct_from": "old map warp is a small looping foot light beneath the monster; poison is localized purple/green droplets",
+      "frame_direction": [
+        "low gate seed",
+        "two sides rise",
+        "full-height gate encloses body",
+        "bright full-height peak",
+        "gate closes upward",
+        "small upper residual motes"
+      ]
+    },
+    "level_up": {
+      "target": "visible alpha bottom; full-body celebratory envelope",
+      "motion": "small spark fans into stars around body, rises and fades",
+      "color_family": "ivory and warm yellow star cores with coral/orange accents",
+      "shape": "separated four-point stars with short diagonal rays, open center, no arrows or closed healing ring",
+      "distinct_from": "buff is a localized gold upward chevron; heal is a mint arc; level_up has six celebratory beats and a larger star envelope",
+      "frame_direction": [
+        "low central spark",
+        "diagonal rays fan outward",
+        "stars expand around body",
+        "largest star envelope peak",
+        "stars rise and separate",
+        "small high residual stars"
+      ]
+    }
+  },
+  "limits": [
+    "Geometry fixtures prove capacity, placement and timing, not artwork quality.",
+    "Full-body means effect extent surrounds the visible bbox; do not fill or erase the character silhouette. No target alpha changes, disappearance, movement or teleport destination.",
+    "Level_up deliberately uses the same full-body envelope to distinguish it from localized buff; small monsters receive the same fixed cell.",
+    "No text, numbers, mechanics, persistent status icon, sound, runtime trigger or adoption.",
+    "Exact <=16 shared visible RGB palette is chosen from future generated originals; source families are proposed here."
+  ]
+}

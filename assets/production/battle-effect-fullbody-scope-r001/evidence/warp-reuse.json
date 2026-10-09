@@ -1,0 +1,21 @@
+{
+  "existing": {
+    "id": "warp-light",
+    "frames": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "durations_ms": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "loop": true
+  },
+  "existing_scope": "16/32px looping map foot light and separate static marker retained",
+  "new_scope": "80/160px foreground fullbody six-frame transient; no automatic stacking/replacement",
+  "source_preservation": "All old batch Git blobs and SHA256 in source-dependencies.json"
+}

@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "outputs": 43,
+  "dependencies": 1398,
+  "new_artwork": 0,
+  "files": [
+    {
+      "path": "consumer-inventory.json",
+      "sha256": "8dda140df2a95be5b6bb74008e8cfa881222ea06efb3a57c8064b41fe9d81695"
+    },
+    {
+      "path": "evidence/body-coverage.json",
+      "sha256": "4cafb68c7a59ac9b66bc3fa10baa068c9d2d1af43861bb31696ffefebcc0552f"
+    },
+    {
+      "path": "evidence/comparison-160.png",
+      "sha256": "510f44677fe5d3f3208b77d6209ae350346e3c733847890a5e2dd21bf280cdbd"
+    },
+    {
+      "path": "evidence/comparison-80.png",
+      "sha256": "d2d1341ebcd169a58c99c09645922844b9024f2ab2f06efaedc2c35b2f625097"
+    },
+    {
+      "path": "evidence/geometry-validation.json",
+      "sha256": "54e7927ed2fa4025f3e1e26c362fc79d3a4488f18ad1bdaa0d4ae8aeabd05a43"
+    },
+    {
+      "path": "evidence/probe-validation.json",
+      "sha256": "5f78087de7a12f2202053cc5e84eb9b533d2616332368c71d56ff4e0053e2367"
+    },
+    {
+      "path": "evidence/timing-oracle.json",
+      "sha256": "b5460edc8edf9ede49e7758c88b41697fb5e3134ac75cb75f7abd63b99661b59"
+    },
+    {
+      "path": "evidence/warp-reuse.json",
+      "sha256": "e3dbac5df2a29d62164dc48102739bfb7ed401340f5798491d57dd1d7d64b942"
+    },
+    {
+      "path": "fixtures/160/atlas.png",
+      "sha256": "f7364666bc6f9a2a29c72cebb6d15967d308ee4d300f361a84db47563d8d8c84"
+    },
+    {
+      "path": "fixtures/160/level_up-f0.png",
+      "sha256": "4053e62d9914e565119bc16ea341b1ebd08978e0e2905cfffb569747d559a3e4"
+    },
+    {
+      "path": "fixtures/160/level_up-f1.png",
+      "sha256": "85e778ff17f64742db9f1eef0f59483d59a2f82e940aa6d8ce3910a83352729f"
+    },
+    {
+      "path": "fixtures/160/level_up-f2.png",
+      "sha256": "cdc76599442d4b9db1f94469d108e45c0a95b5f5a7de6c619eb28e10c6b68f54"
+    },
+    {
+      "path": "fixtures/160/level_up-f3.png",
+      "sha256": "541fb136fef74b5c447b51fd16e802925e89fbaf3f4ecbd8df2629f95b3dc4d4"
+    },
+    {
+      "path": "fixtures/160/level_up-f4.png",
+      "sha256": "c0acfca2d4fb7c39816561dc9798154bd260a3bbdb91f39b23b6bab29fd26d3b"
+    },
+    {
+      "path": "fixtures/160/level_up-f5.png",
+      "sha256": "ffbc25fc821dc8cbd8da87d7e65bf856b1a355a767ef028c04973c5f0d85ba94"
+    },
+    {
+      "path": "fixtures/160/manifest.json",
+      "sha256": "1e55012c6929813e5b29bfe8d1d1d42f383da5824f3308173ecf128419b4eede"
+    },
+    {
+      "path": "fixtures/160/production.json",
+      "sha256": "1f9adae5fc003047f1f3af4522f13c63517bd3610664a73a7699ca1c258061b2"
+    },
+    {
+      "path": "fixtures/160/sample-map.json",
+      "sha256": "8c3abcaa34d7b796fda5380c2ab6a27b4fc32aeb5392b9086b91be14eca0e635"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f0.png",
+      "sha256": "8fb1d263ddc1b5d7104f9a7f075202276300c34e3f5043a003f53ffc727fed3c"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f1.png",
+      "sha256": "9726321850047c8478656ed35e36d871ead5b9be1d4067883d13de9628160131"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f2.png",
+      "sha256": "43f93a29b2bca39ece741a9773d231eab7795497bfe995ff82d6dc0a77f0fc74"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f3.png",
+      "sha256": "b9e95507c2fbb6e3c07bdf1f9f638d73a4fbcd1fbc3dfce58f77d3d9bb368293"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f4.png",
+      "sha256": "5faf4de74cdfe1693ff8d2cc071d4bd84ee810a31136be60cc7f094ca9495114"
+    },
+    {
+      "path": "fixtures/160/warp_fullbody-f5.png",
+      "sha256": "8e43280ad9a2559142c74dee689112d793fc6bf6440565f06485fe90773caebb"
+    },
+    {
+      "path": "fixtures/80/atlas.png",
+      "sha256": "6cff01f9901f9033736cdd4e8d2b2f33de914edfe9bd2e5bcb873a5c8a4df8e4"
+    },
+    {
+      "path": "fixtures/80/level_up-f0.png",
+      "sha256": "e72daf3a6e481ab1b1fa93b99a3fc27ea3ffa89948f6c8614b189fbd93236a8b"
+    },
+    {
+      "path": "fixtures/80/level_up-f1.png",
+      "sha256": "dd922be275986f5dbbd02743c6be42178b44d967d62c465f396cdd98f9cb727b"
+    },
+    {
+      "path": "fixtures/80/level_up-f2.png",
+      "sha256": "255957a41d42644f0adb3962db8f2fcff66fc27d7d7376e8b06c8d644399bc1c"
+    },
+    {
+      "path": "fixtures/80/level_up-f3.png",
+      "sha256": "ab549a5d44f24bd54dcdadbb9769f0df65001429a704a7b6da3f13ecd3e99c40"
+    },
+    {
+      "path": "fixtures/80/level_up-f4.png",
+      "sha256": "bab7da1a2790bf0fc96411acadf90c1dc401f737328323362b8b8384b2ec0ab9"
+    },
+    {
+      "path": "fixtures/80/level_up-f5.png",
+      "sha256": "ff121118ee80cbe8390fa1358282fc39aa1c463ea47e1326e03415034651fffe"
+    },
+    {
+      "path": "fixtures/80/manifest.json",
+      "sha256": "9317bfaa480bd224ab768d22b38b6ae2d1cc4c4db5c67fe0c9a61bef18e309e8"
+    },
+    {
+      "path": "fixtures/80/production.json",
+      "sha256": "1f9adae5fc003047f1f3af4522f13c63517bd3610664a73a7699ca1c258061b2"
+    },
+    {
+      "path": "fixtures/80/sample-map.json",
+      "sha256": "8c3abcaa34d7b796fda5380c2ab6a27b4fc32aeb5392b9086b91be14eca0e635"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f0.png",
+      "sha256": "12a61614327c606e86a34293eea9fb29b20454695d5ba7bc4a5f8e811ae88a41"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f1.png",
+      "sha256": "dcac16b26dbb9be9cd74fb127bb98c1f500694781704ee757d6e0298bfa6c2db"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f2.png",
+      "sha256": "adfac0cd216810a35a1caaf5aa2eac9433e8660fa0a7533add70e66587a72048"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f3.png",
+      "sha256": "aba20c7cf5ffc3f00615d19bde1a99968c57eeb4cf40b86c14241aff56c86fc8"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f4.png",
+      "sha256": "835c8446c1df1ceb15822b954a55c5c6a4a23fce270db7c258763ae15343d64c"
+    },
+    {
+      "path": "fixtures/80/warp_fullbody-f5.png",
+      "sha256": "3517b31222fb6d765b9880e87c68ae550ed63866c9cabb860e6317ce424f315e"
+    },
+    {
+      "path": "fixtures/collections.json",
+      "sha256": "db40fad801581fcfe0a204c37c8ebd2888b114f3d174ce5558bca3a66222040d"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "b0e78d19ff4470c59f88534fd5eac579542c1c503f9c5af0512b4e1cb6f74f87"
+    },
+    {
+      "path": "placements.json",
+      "sha256": "d35d7d600c5b1273546e197756e2c3ebb41a037bcd65d336e238ace0f6d008e8"
+    }
+  ]
+}

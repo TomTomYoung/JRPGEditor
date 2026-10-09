@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "base_commit": "fb27ea503a9e0417b005374fb06330f8d05129f7",
+  "dependencies": 1398,
+  "reproduced_outputs": 43,
+  "catalog_count": 88,
+  "production_collections_added": 0,
+  "new_artwork": 0,
+  "fixture_pngs": 24,
+  "body_coverage_monsters": 40,
+  "max_body320": [
+    53,
+    59
+  ],
+  "min_envelope_clearance80": 4,
+  "min_ui_gap320": 4,
+  "raster_checks": 6720,
+  "all_rasters_exact": true,
+  "node_time_checks": 76,
+  "browser_time_checks": 152,
+  "map_warp_loop_checks": 22,
+  "png_saves": 24,
+  "editor_exports": 24,
+  "library_timed_frames": 24,
+  "editor_timed_frames": 24,
+  "related_node_tests": 73,
+  "static_check": true,
+  "page_errors": [],
+  "http_failures": [],
+  "full_CI": "Exact head, run URLs and test counts recorded in PR body."
+}
