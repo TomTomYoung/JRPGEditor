@@ -1,0 +1,136 @@
+{
+  "status": "scope-verified-not-produced",
+  "step": "10.47",
+  "base_commit": "fbdd686509ad94f05f1123adfbb73efd91a97ceb",
+  "base_pr": 96,
+  "purpose": "Six additional static status indications; not transient battle effects or missing minimum assets.",
+  "subjects": [
+    {
+      "id": 0,
+      "key": "status_poison",
+      "label_ja": "毒",
+      "shape_ja": "丸いしずくと離れた小さな泡",
+      "color_direction_ja": "緑の明暗",
+      "meaning_ja": "毒の付与が続いている表示。ダメージ数や残り時間は表さない。",
+      "required_features_ja": [
+        "しずくの尖った上端",
+        "丸い下部",
+        "本体と離れた泡"
+      ],
+      "avoid_ja": [
+        "回復の弧",
+        "薬瓶",
+        "頭蓋骨"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 1,
+      "key": "status_sleep",
+      "label_ja": "睡眠",
+      "shape_ja": "右へ開いた三日月",
+      "color_direction_ja": "青と淡い水色",
+      "meaning_ja": "睡眠状態の継続表示。夜・時刻の表示には流用しない。",
+      "required_features_ja": [
+        "右に開いた切欠き",
+        "上下の先端"
+      ],
+      "avoid_ja": [
+        "Zなどの文字",
+        "星の粒子",
+        "閉じた円"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 2,
+      "key": "status_silence",
+      "label_ja": "沈黙",
+      "shape_ja": "横長の口に太い斜線",
+      "color_direction_ja": "珊瑚色と象牙色",
+      "meaning_ja": "沈黙状態の継続表示。実際にどの行動を禁止するかは定めない。",
+      "required_features_ja": [
+        "横長の口の輪郭",
+        "右上から左下への斜線"
+      ],
+      "avoid_ja": [
+        "スピーカー",
+        "音量操作",
+        "文字"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 3,
+      "key": "status_curse",
+      "label_ja": "呪い",
+      "shape_ja": "中央に折れた割れ目のある菱形の札",
+      "color_direction_ja": "紫と薄紫",
+      "meaning_ja": "呪い状態の継続表示。効果内容や解除条件は定めない。",
+      "required_features_ja": [
+        "閉じた菱形の外形",
+        "屈折した中央の割れ目"
+      ],
+      "avoid_ja": [
+        "三日月",
+        "文字や魔法陣",
+        "細かな紋様"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 4,
+      "key": "status_buff",
+      "label_ja": "強化",
+      "shape_ja": "軸・上向きの矢じり・下の横台座",
+      "color_direction_ja": "金色とクリーム",
+      "meaning_ja": "何らかの強化状態がある表示。能力別・段階別の区分は別設計。",
+      "required_features_ja": [
+        "上向き矢じり",
+        "縦軸",
+        "下の横台座"
+      ],
+      "avoid_ja": [
+        "軸のない三角形",
+        "能力値や段数",
+        "光条のアニメーション"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 5,
+      "key": "status_debuff",
+      "label_ja": "弱化",
+      "shape_ja": "軸・下向きの矢じり・上の二分した横台座",
+      "color_direction_ja": "青灰色と淡い銀色",
+      "meaning_ja": "何らかの弱化状態がある表示。能力別・段階別の区分は別設計。",
+      "required_features_ja": [
+        "下向き矢じり",
+        "縦軸",
+        "上の台座の中央に切れ目"
+      ],
+      "avoid_ja": [
+        "軸のない三角形",
+        "強化の単なる色替え",
+        "落下アニメーション"
+      ],
+      "frames": 1
+    }
+  ],
+  "new_originals_this_step": 0,
+  "new_production_pngs_this_step": 0,
+  "catalog_count": 90,
+  "existing_minimum_candidates": {
+    "ui_uses": 5,
+    "battle_backgrounds": 7,
+    "battle_effect_uses": 10
+  },
+  "excluded": [
+    "status calculation, duration, stacking and removal",
+    "ability-specific buff/debuff variants",
+    "target selection and triggers",
+    "sound",
+    "item/equipment icons",
+    "formal adoption and game integration"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "status": "planned-not-final-pixels",
+  "max_visible_colors": 16,
+  "colors": [
+    {
+      "name": "outline",
+      "hex": "#081830",
+      "rgb": [
+        8,
+        24,
+        48
+      ],
+      "origin": "existing UI"
+    },
+    {
+      "name": "highlight",
+      "hex": "#F8F0DE",
+      "rgb": [
+        248,
+        240,
+        222
+      ],
+      "origin": "existing UI"
+    },
+    {
+      "name": "gold",
+      "hex": "#D5A95A",
+      "rgb": [
+        213,
+        169,
+        90
+      ],
+      "origin": "existing UI"
+    },
+    {
+      "name": "cream",
+      "hex": "#F8E2AA",
+      "rgb": [
+        248,
+        226,
+        170
+      ],
+      "origin": "existing UI"
+    },
+    {
+      "name": "poison_shadow",
+      "hex": "#37754B",
+      "rgb": [
+        55,
+        117,
+        75
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "poison_main",
+      "hex": "#66AF5C",
+      "rgb": [
+        102,
+        175,
+        92
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "poison_light",
+      "hex": "#B9DA7E",
+      "rgb": [
+        185,
+        218,
+        126
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "sleep_shadow",
+      "hex": "#426A91",
+      "rgb": [
+        66,
+        106,
+        145
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "sleep_main",
+      "hex": "#7FAAC7",
+      "rgb": [
+        127,
+        170,
+        199
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "sleep_light",
+      "hex": "#C4DCEB",
+      "rgb": [
+        196,
+        220,
+        235
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "silence_shadow",
+      "hex": "#985C4D",
+      "rgb": [
+        152,
+        92,
+        77
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "silence_main",
+      "hex": "#D79072",
+      "rgb": [
+        215,
+        144,
+        114
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "curse_shadow",
+      "hex": "#684781",
+      "rgb": [
+        104,
+        71,
+        129
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "curse_main",
+      "hex": "#A775B6",
+      "rgb": [
+        167,
+        117,
+        182
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "debuff_shadow",
+      "hex": "#566681",
+      "rgb": [
+        86,
+        102,
+        129
+      ],
+      "origin": "new"
+    },
+    {
+      "name": "debuff_main",
+      "hex": "#96A6BD",
+      "rgb": [
+        150,
+        166,
+        189
+      ],
+      "origin": "new"
+    }
+  ],
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "shared_by_all_six": true,
+  "locked_common_colors": [
+    "outline",
+    "highlight",
+    "gold",
+    "cream"
+  ],
+  "adjustment_rule": "Start with these16 colors; any production adjustment must preserve common UI colors, stay within16, record old/new palette and recheck all6 icons. Do not alter the existing UI palette.",
+  "limits": [
+    "Not a final palette/readability acceptance result",
+    "The existing frame keeps its own eight colors; the16-color limit applies to new icons only"
+  ]
+}

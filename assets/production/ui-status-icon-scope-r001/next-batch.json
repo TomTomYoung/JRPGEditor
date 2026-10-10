@@ -1,0 +1,188 @@
+{
+  "status": "planned-not-produced",
+  "step": "10.48",
+  "batch": "ui-status-icons-generated-r001",
+  "path": "assets/ui/ui-status-icons-generated-r001",
+  "sizes": [
+    32,
+    16
+  ],
+  "subjects": [
+    {
+      "id": 0,
+      "key": "status_poison",
+      "label_ja": "毒",
+      "shape_ja": "丸いしずくと離れた小さな泡",
+      "color_direction_ja": "緑の明暗",
+      "meaning_ja": "毒の付与が続いている表示。ダメージ数や残り時間は表さない。",
+      "required_features_ja": [
+        "しずくの尖った上端",
+        "丸い下部",
+        "本体と離れた泡"
+      ],
+      "avoid_ja": [
+        "回復の弧",
+        "薬瓶",
+        "頭蓋骨"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 1,
+      "key": "status_sleep",
+      "label_ja": "睡眠",
+      "shape_ja": "右へ開いた三日月",
+      "color_direction_ja": "青と淡い水色",
+      "meaning_ja": "睡眠状態の継続表示。夜・時刻の表示には流用しない。",
+      "required_features_ja": [
+        "右に開いた切欠き",
+        "上下の先端"
+      ],
+      "avoid_ja": [
+        "Zなどの文字",
+        "星の粒子",
+        "閉じた円"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 2,
+      "key": "status_silence",
+      "label_ja": "沈黙",
+      "shape_ja": "横長の口に太い斜線",
+      "color_direction_ja": "珊瑚色と象牙色",
+      "meaning_ja": "沈黙状態の継続表示。実際にどの行動を禁止するかは定めない。",
+      "required_features_ja": [
+        "横長の口の輪郭",
+        "右上から左下への斜線"
+      ],
+      "avoid_ja": [
+        "スピーカー",
+        "音量操作",
+        "文字"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 3,
+      "key": "status_curse",
+      "label_ja": "呪い",
+      "shape_ja": "中央に折れた割れ目のある菱形の札",
+      "color_direction_ja": "紫と薄紫",
+      "meaning_ja": "呪い状態の継続表示。効果内容や解除条件は定めない。",
+      "required_features_ja": [
+        "閉じた菱形の外形",
+        "屈折した中央の割れ目"
+      ],
+      "avoid_ja": [
+        "三日月",
+        "文字や魔法陣",
+        "細かな紋様"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 4,
+      "key": "status_buff",
+      "label_ja": "強化",
+      "shape_ja": "軸・上向きの矢じり・下の横台座",
+      "color_direction_ja": "金色とクリーム",
+      "meaning_ja": "何らかの強化状態がある表示。能力別・段階別の区分は別設計。",
+      "required_features_ja": [
+        "上向き矢じり",
+        "縦軸",
+        "下の横台座"
+      ],
+      "avoid_ja": [
+        "軸のない三角形",
+        "能力値や段数",
+        "光条のアニメーション"
+      ],
+      "frames": 1
+    },
+    {
+      "id": 5,
+      "key": "status_debuff",
+      "label_ja": "弱化",
+      "shape_ja": "軸・下向きの矢じり・上の二分した横台座",
+      "color_direction_ja": "青灰色と淡い銀色",
+      "meaning_ja": "何らかの弱化状態がある表示。能力別・段階別の区分は別設計。",
+      "required_features_ja": [
+        "下向き矢じり",
+        "縦軸",
+        "上の台座の中央に切れ目"
+      ],
+      "avoid_ja": [
+        "軸のない三角形",
+        "強化の単なる色替え",
+        "落下アニメーション"
+      ],
+      "frames": 1
+    }
+  ],
+  "ids": {
+    "status_poison": 0,
+    "status_sleep": 1,
+    "status_silence": 2,
+    "status_curse": 3,
+    "status_buff": 4,
+    "status_debuff": 5
+  },
+  "generation": {
+    "method": "built-in image generation, then deterministic pixel conversion",
+    "planned_original_subjects": 6,
+    "planned_selected_originals": 6,
+    "minimum_calls": 6,
+    "transparent_background": true,
+    "separate_original_per_subject": true,
+    "retain_all_versions": true,
+    "actual_calls_and_versions": "record actual counts during production; retries are not new uses",
+    "reference": "Inspect and supply the existing UI symbol style as reference; record exact referenced paths per call"
+  },
+  "tiles_per_size": 6,
+  "total_png_tiles": 12,
+  "atlas_cells": [
+    3,
+    2
+  ],
+  "sample_cells": [
+    3,
+    2
+  ],
+  "animations_per_size": 0,
+  "autotiles_per_size": 0,
+  "collections_to_add": 2,
+  "catalog_before": 90,
+  "catalog_after": 92,
+  "catalog_kind": "tileset",
+  "production_status": "candidate",
+  "user_approved": false,
+  "sidecar": {
+    "filename": "status-layout.json",
+    "runtime_support": false,
+    "purpose": "fixture mapping from status keys to tile IDs and placement; no runtime state rules"
+  },
+  "pipeline": [
+    "retain raw PNG and submitted English prompt/Japanese translation/references for all versions",
+    "record crop box with all alpha>=128 content, use isotropic shrink and center placement into 32px cell",
+    "quantize to shared fixed <=16 RGB palette, no dithering, alpha 0/255, transparent RGB0",
+    "derive 16px exclusively from final32 with BOX, same palette and binary alpha",
+    "record every geometric or pixel correction with coordinates and before/after RGBA; retain pre-correction data",
+    "verify padding and required shape features at both sizes; retain old UI and effect PNGs without re-quantization"
+  ],
+  "acceptance": [
+    "all12 source PNGs nonempty and distinct per size, size/palette/alpha/padding/anchor/atlas checks",
+    "two valid Manifest definitions and semantic round trips; 3x2 sample contains all6 IDs; animations/autotiles0",
+    "16px native and integer zoom recognition with labels and grayscale comparison; color is supplementary",
+    "compare buff/debuff with existing navigation arrows and poison/buff/debuff with transient effects",
+    "dark/light/checker standalone display plus existing UI frame composition in row and grid layouts, live labels separate",
+    "real asset library all12 downloads and editor all12 exports must decode to identical RGBA",
+    "all existing90 catalog entries preserved; new total92; candidate/user_approved=false",
+    "deterministic reproduction, dependency hashes, correction logs, meaningful regression and exact-head CI"
+  ],
+  "leave_for_later": [
+    "runtime status ordering, collapse, overflow, counters and accessibility binding",
+    "state changes or gameplay rules",
+    "formal adoption"
+  ]
+}

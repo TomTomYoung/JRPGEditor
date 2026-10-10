@@ -1,0 +1,483 @@
+{
+  "passed": true,
+  "scope": "in-memory schema fixtures only; no status PNG or Manifest produced",
+  "catalog_collections": 90,
+  "existing_tileset_manifests": 89,
+  "existing": [
+    {
+      "collection": "overworld",
+      "tiles": 86,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "method-generated-32",
+      "tiles": 16,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "method-generated-16",
+      "tiles": 16,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "method-aipaint-32",
+      "tiles": 16,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "method-aipaint-16",
+      "tiles": 16,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-shoreline-generated-r001-32",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-shoreline-generated-r001-16",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-32",
+      "tiles": 65,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-shoreline-animation-generated-r001-16",
+      "tiles": 65,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-road-generated-r001-32",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-road-generated-r001-16",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-bridge-generated-r001-32",
+      "tiles": 14,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-bridge-generated-r001-16",
+      "tiles": 14,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-swamp-animation-generated-r001-32",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-swamp-animation-generated-r001-16",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-dirt-generated-r001-32",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-dirt-generated-r001-16",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-desert-generated-r001-32",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-desert-generated-r001-16",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-swamp-generated-r001-32",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-swamp-generated-r001-16",
+      "tiles": 17,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-swamp-animation-generated-r001-32",
+      "tiles": 47,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-grass-swamp-animation-generated-r001-16",
+      "tiles": 47,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-entrance-generated-r001-32",
+      "tiles": 6,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-entrance-generated-r001-16",
+      "tiles": 6,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-integrated-generated-r001-32",
+      "tiles": 172,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "overworld-integrated-generated-r001-16",
+      "tiles": 172,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "town-generated-r001-32",
+      "tiles": 158,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "town-generated-r001-16",
+      "tiles": 158,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-generated-r001-32",
+      "tiles": 72,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-generated-r001-16",
+      "tiles": 72,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-generated-r001-32",
+      "tiles": 72,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-generated-r001-16",
+      "tiles": 72,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-generated-r001-32",
+      "tiles": 52,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-generated-r001-16",
+      "tiles": 52,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "objects-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "objects-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "torch-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "torch-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "fireplace-generated-r001-32",
+      "tiles": 32,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "fireplace-generated-r001-16",
+      "tiles": 32,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "brazier-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "brazier-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "warp-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "warp-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "grass-variation-generated-r001-32",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "grass-variation-generated-r001-16",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "forest-variation-generated-r001-32",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "forest-variation-generated-r001-16",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "desert-variation-generated-r001-32",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "desert-variation-generated-r001-16",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "mountain-variation-generated-r001-32",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "mountain-variation-generated-r001-16",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "wood-floor-variation-generated-r001-32",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "wood-floor-variation-generated-r001-16",
+      "tiles": 2,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-floor-variation-generated-r001-32",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-floor-variation-generated-r001-16",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-wall-variation-generated-r001-32",
+      "tiles": 50,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "dungeon-wall-variation-generated-r001-16",
+      "tiles": 50,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-wall-variation-generated-r001-32",
+      "tiles": 50,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "castle-wall-variation-generated-r001-16",
+      "tiles": 50,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-wall-autotile-generated-r001-32",
+      "tiles": 56,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "interior-wall-autotile-generated-r001-16",
+      "tiles": 56,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "ui-basic-generated-r001-32",
+      "tiles": 13,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "ui-basic-generated-r001-16",
+      "tiles": 13,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-background-basic-generated-r001-640",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-background-basic-generated-r001-320",
+      "tiles": 3,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-background-remaining-generated-r001-640",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-background-remaining-generated-r001-320",
+      "tiles": 4,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-basic-generated-r001-64",
+      "tiles": 12,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-basic-generated-r001-32",
+      "tiles": 12,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-64",
+      "tiles": 12,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-32",
+      "tiles": 12,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-64",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-32",
+      "tiles": 8,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-160",
+      "tiles": 12,
+      "semantic_round_trip": true
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-80",
+      "tiles": 12,
+      "semantic_round_trip": true
+    }
+  ],
+  "planned_fixtures": [
+    {
+      "size": 32,
+      "tiles": 6,
+      "atlas": [
+        96,
+        64
+      ],
+      "sample_cells": 6,
+      "all_ids_present": true,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "source_pngs_exist": false,
+      "manifest_registered": false
+    },
+    {
+      "size": 16,
+      "tiles": 6,
+      "atlas": [
+        48,
+        32
+      ],
+      "sample_cells": 6,
+      "all_ids_present": true,
+      "manifest_valid": true,
+      "semantic_round_trip": true,
+      "source_pngs_exist": false,
+      "manifest_registered": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "repository-audit-only",
+  "runtime_support": false,
+  "terms": [
+    "status_poison",
+    "status_sleep",
+    "status_silence",
+    "status_curse",
+    "status_buff",
+    "status_debuff"
+  ],
+  "evidence": [
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "['tileset','monsters'].includes(c.kind)",
+      "meaning": "existing tileset kind accepts the candidate collections"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "sample.cells.length === sample.width * sample.height",
+      "meaning": "flat sample: exactly one tile ID per cell"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "image:t.source?.path",
+      "meaning": "source PNGs are explicit file references"
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "contains": "$('animationSection').hidden=!anims.length",
+      "meaning": "zero-animation icons do not require time playback"
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "contains": "canvas.toBlob(blob=>download(blob,`${manifest.tileset_id}-${tile.id}.png`)",
+      "meaning": "existing selected-tile PNG export"
+    }
+  ],
+  "decisions": [
+    "register static images as independent tileset candidates only during production",
+    "ordinary Manifest/source/sample paths suffice; no schema extension needed",
+    "ui status keys in sidecar are fixture identifiers, not a new gameplay status system",
+    "existing status effects are transient animation assets; their pixels/frames are not repurposed as persistent icons",
+    "none of the six named status keys occurs in the declared36 runtime files; this exact-term scan is not proof about every generic consumer or external application"
+  ]
+}
