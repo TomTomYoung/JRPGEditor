@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #97](https://github.com/TomTomYoung/DQ1Editor/pull/97) のmaster反映を確認しました。基準commitは `d069a27272f77344a223c2e671c619a49429d8fc` です。
+2026-10-10 (JST) に [PR #98](https://github.com/TomTomYoung/DQ1Editor/pull/98) のmaster反映を確認しました。基準commitは `c886eb66755dbc7bdce72220979840eeb4f57581` です。
 
 PR #97反映後のmaster `d069a27272f77344a223c2e671c619a49429d8fc` を基準に、[追加状態アイコン6用途r001](./ui-status-icons-generated-r001.md)を制作しました。毒・睡眠・沈黙・呪い・強化・弱化、32px原稿/16px派生・計12PNG、共通16色・二値透過の独立candidateです。全12PNG保存/編集書出し・96合成のRGBA一致を確認し、素材管理は92件。次は制作計画10.49で残課題の再棚卸しと次バッチ選定を行います。
 
