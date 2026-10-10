@@ -1,0 +1,369 @@
+{
+  "passed": true,
+  "status": "planned bounds only; elder sprite does not exist",
+  "sizes": [
+    {
+      "size": 32,
+      "atlas": [
+        128,
+        64
+      ],
+      "allowed_visible_bounds": [
+        4,
+        4,
+        28,
+        30
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "max_height": 26,
+      "cells": [
+        {
+          "id": 0,
+          "name": "elder_down_0",
+          "cell": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "visible": [
+            4,
+            4,
+            28,
+            30
+          ],
+          "anchor": [
+            16,
+            30
+          ]
+        },
+        {
+          "id": 1,
+          "name": "elder_down_1",
+          "cell": [
+            0,
+            32,
+            32,
+            64
+          ],
+          "visible": [
+            4,
+            36,
+            28,
+            62
+          ],
+          "anchor": [
+            16,
+            62
+          ]
+        },
+        {
+          "id": 2,
+          "name": "elder_left_0",
+          "cell": [
+            32,
+            0,
+            64,
+            32
+          ],
+          "visible": [
+            36,
+            4,
+            60,
+            30
+          ],
+          "anchor": [
+            48,
+            30
+          ]
+        },
+        {
+          "id": 3,
+          "name": "elder_left_1",
+          "cell": [
+            32,
+            32,
+            64,
+            64
+          ],
+          "visible": [
+            36,
+            36,
+            60,
+            62
+          ],
+          "anchor": [
+            48,
+            62
+          ]
+        },
+        {
+          "id": 4,
+          "name": "elder_right_0",
+          "cell": [
+            64,
+            0,
+            96,
+            32
+          ],
+          "visible": [
+            68,
+            4,
+            92,
+            30
+          ],
+          "anchor": [
+            80,
+            30
+          ]
+        },
+        {
+          "id": 5,
+          "name": "elder_right_1",
+          "cell": [
+            64,
+            32,
+            96,
+            64
+          ],
+          "visible": [
+            68,
+            36,
+            92,
+            62
+          ],
+          "anchor": [
+            80,
+            62
+          ]
+        },
+        {
+          "id": 6,
+          "name": "elder_up_0",
+          "cell": [
+            96,
+            0,
+            128,
+            32
+          ],
+          "visible": [
+            100,
+            4,
+            124,
+            30
+          ],
+          "anchor": [
+            112,
+            30
+          ]
+        },
+        {
+          "id": 7,
+          "name": "elder_up_1",
+          "cell": [
+            96,
+            32,
+            128,
+            64
+          ],
+          "visible": [
+            100,
+            36,
+            124,
+            62
+          ],
+          "anchor": [
+            112,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "atlas": [
+        64,
+        32
+      ],
+      "allowed_visible_bounds": [
+        2,
+        2,
+        14,
+        15
+      ],
+      "anchor": [
+        8,
+        15
+      ],
+      "max_height": 13,
+      "cells": [
+        {
+          "id": 0,
+          "name": "elder_down_0",
+          "cell": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "visible": [
+            2,
+            2,
+            14,
+            15
+          ],
+          "anchor": [
+            8,
+            15
+          ]
+        },
+        {
+          "id": 1,
+          "name": "elder_down_1",
+          "cell": [
+            0,
+            16,
+            16,
+            32
+          ],
+          "visible": [
+            2,
+            18,
+            14,
+            31
+          ],
+          "anchor": [
+            8,
+            31
+          ]
+        },
+        {
+          "id": 2,
+          "name": "elder_left_0",
+          "cell": [
+            16,
+            0,
+            32,
+            16
+          ],
+          "visible": [
+            18,
+            2,
+            30,
+            15
+          ],
+          "anchor": [
+            24,
+            15
+          ]
+        },
+        {
+          "id": 3,
+          "name": "elder_left_1",
+          "cell": [
+            16,
+            16,
+            32,
+            32
+          ],
+          "visible": [
+            18,
+            18,
+            30,
+            31
+          ],
+          "anchor": [
+            24,
+            31
+          ]
+        },
+        {
+          "id": 4,
+          "name": "elder_right_0",
+          "cell": [
+            32,
+            0,
+            48,
+            16
+          ],
+          "visible": [
+            34,
+            2,
+            46,
+            15
+          ],
+          "anchor": [
+            40,
+            15
+          ]
+        },
+        {
+          "id": 5,
+          "name": "elder_right_1",
+          "cell": [
+            32,
+            16,
+            48,
+            32
+          ],
+          "visible": [
+            34,
+            18,
+            46,
+            31
+          ],
+          "anchor": [
+            40,
+            31
+          ]
+        },
+        {
+          "id": 6,
+          "name": "elder_up_0",
+          "cell": [
+            48,
+            0,
+            64,
+            16
+          ],
+          "visible": [
+            50,
+            2,
+            62,
+            15
+          ],
+          "anchor": [
+            56,
+            15
+          ]
+        },
+        {
+          "id": 7,
+          "name": "elder_up_1",
+          "cell": [
+            48,
+            16,
+            64,
+            32
+          ],
+          "visible": [
+            50,
+            18,
+            62,
+            31
+          ],
+          "anchor": [
+            56,
+            31
+          ]
+        }
+      ]
+    }
+  ],
+  "planned_cells": 16,
+  "pairwise_nonoverlap_checks": 56,
+  "scale_rule": "min(26/max_height,24/max_width), same isotropic scale for all8, floor integer sizes"
+}

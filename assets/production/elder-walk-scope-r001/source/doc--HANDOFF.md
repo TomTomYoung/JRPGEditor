@@ -1,0 +1,455 @@
+# DQ1Editor 作業引継ぎ
+
+最終更新: 2026-10-10 (JST)
+対象: `master`
+
+この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
+
+2026-10-10 (JST) に [PR #99](https://github.com/TomTomYoung/DQ1Editor/pull/99) のmaster反映を確認しました。基準commitは `9a3f123ecd89f9a47a460d5983593fab4358dd2c` です。
+
+PR #99反映後のmaster `9a3f123ecd89f9a47a460d5983593fab4358dd2c` を基準に、[女性村人4方向歩行r001](./villager-female-generated-r001.md)を制作しました。villager_femaleの4方向×2コマ、32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版・英日プロンプト・共通縮尺・全266補正画素を保存。既存92件を保持し素材管理94件、次は制作計画10.51の老人elderの制作範囲確認です。
+
+詳細進捗:
+
+```text
+doc/progress.md
+```
+
+素材制作正本:
+
+```text
+doc/asset-production-plan.md
+```
+
+---
+
+## 素材制作方式の原則
+
+2026-10-04のユーザー指示により、今後の主な制作方式は「画像生成 → ドット化」です。生成原画を対象寸法へ縮小・減色して仕上げ、必要な画素修正や接続調整にはAIPaintも使います。
+
+対象にはmap chip、character、NPC、object、UI icon、effect、monsterの新規素材と差し替え素材を含みます。
+
+生成原画、英語プロンプトと日本語訳、切り出し・縮小・減色設定、パレット、変換スクリプト、個別PNG、Manifest/Atlas、検証結果を保持します。AIPaintで作成・修正した場合はcommit SHA、編集原稿、描画ジョブも残します。
+
+今回の比較で作成した生成版とAIPaint直接作画版は両方保持します。保存先は `assets/tilesets/method-comparison-r001/` です。32px原稿と同じ方法で縮小した16px派生を区別します。方式の選択は素材個別の正式採用や既存マップの切替とは別で、比較バッチはcandidateです。
+
+比較・再制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md)、現在の不足は [asset-missing-list.md](./asset-missing-list.md) を参照します。旧AIPaint r001の86枚を未制作として数え直しません。
+
+---
+
+## 1. 現在の状態
+
+code上は3トラックです。
+
+```text
+Track A: unified editor
+Track B: monster asset pipeline
+Track C: tileset / map chip / atlas editor
+```
+
+現在はmonster素材が一区切りついたため、code trackとは別に **content-production素材制作フェーズ** を進められます。
+
+---
+
+## 2. Track A — unified editor
+
+現在地:
+
+```text
+forward adapter
+  ↓
+unified v2
+  ↓
+export / preview / migration plan
+  ↓
+gameplay actual apply   完了
+  ↓
+visual actual apply     完了
+  ↓
+visual map/cell JSON v2 non-destructive round-trip   ← 次
+```
+
+次:
+
+1. editor visual DTO v2
+2. map v2 / cell v2 save/load
+3. legacy visual v1 backward compatibility
+4. CELL layer stackのtype/order/name/visible/opacity/blend/affine/filters/text metadata保持
+5. current layer metadata round-trip
+6. semantic round-trip tests
+
+重要:
+
+- gameplayとvisualを互いから推測しない
+- import previewだけではstate変更しない
+- Applyはatomic
+- TOOL / Undo / selection等のruntime-only stateをvisual map/cell永続化へ混ぜない
+
+---
+
+## 3. Track B — monster asset pipeline
+
+production roster:
+
+```text
+40体
+```
+
+正式pixel-art:
+
+```text
+approved            40 / 40
+rejected             0
+current revision    r001 × 40
+r002+                 0
+large/640            40 / 40
+```
+
+高精細rendered:
+
+```text
+rendered high-detail 40 / 40  完了
+```
+
+正本:
+
+```text
+assets/monsters/manifest.json
+assets/monsters/rendered/manifest.json
+doc/monster-rendered-640.md
+```
+
+asset層:
+
+```text
+generated/<batch>/<id>.png
+  = working source
+
+approved/<id>.png
+  = current accepted pixel-art
+
+revisions/rNNN/<id>.png
+  = immutable accepted snapshot
+
+large/640/<id>.png
+  = approved pixel-artからの決定的640派生
+
+rendered/640/<id>.png
+  = approved spriteをidentity referenceに最初から高精細生成した別系統
+```
+
+重要:
+
+- `large/640` と `rendered/640` を混同しない
+- rendered差し替えはapproved revision昇格ではない
+- r002+へ進めるのはユーザーがpixel-art新版を明示採用した時だけ
+- roster未割当extrasをproduction IDへ勝手に割り当てない
+
+extras:
+
+```text
+ember_imp_variant.png
+plague_moth_shaman.png
+```
+
+最終rendered manifest更新commit:
+
+```text
+55e775af4a2255c6dac0c7b9dc2c7b6d31b23eef
+```
+
+Node tests workflow run #139 (`34226508045`) success。
+
+---
+
+## 4. Track C — tileset / map chip / atlas editor
+
+C0〜C7主要機能は実装済みです。
+
+実装済み:
+
+```text
+model / validation / legacy adapter
+slicer / deterministic packing / atlas core
+tileset.html UI
+chip pixel editor
+manifest consumer
+compact / bundle
+animation
+explicit bitmask-4 autotile
+```
+
+hardening未完:
+
+```text
+stable ID allocator永続化 / deleted ID非再利用
+blank tile add
+reference state unknown時のdelete拒否
+複数map横断reference safety
+atlas drag move
+atlas resize / row-column append / empty slot
+browser smoke/E2E
+```
+
+次のcode taskは **post-PR37 spec-gap hardening** です。
+
+C0〜C7を作り直しません。
+
+仕様正本:
+
+```text
+doc/tileset-atlas-editor-spec.md
+```
+
+---
+
+## 5. content-production — 現在の推奨作業
+
+monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在の素材作業は生成版の不足補完と、町・室内・城・ダンジョンの制作です。
+
+正本:
+
+```text
+doc/asset-production-plan.md
+```
+
+直近の完了:
+
+[室内の最低部材r001](./interior-generated-r001.md): 原画12枚、13用途、32px/16px各72枚。矩形室内5室、床別家具組み立て、北壁の扉2状態を検証しました。暖炉は静止画、animations/autotilesは0です。
+
+```text
+overworld-generated-r001: desert / swamp / bridge_vertical / barrier（PR #43 merged）
+32px原稿4枚 + 16px派生4枚、独立2コレクション、candidate
+overworld-shoreline-generated-r001: 水際15形状 + 全面水1形状の静止f0（PR #44 merged）
+32px/16pxの2コレクション、4近傍autotile各1定義、animations 0件
+各コレクションの表示17枚 = 新規水系16枚 + 既存草地の表示補助1枚
+overworld-shoreline-animation-generated-r001: f1〜f3の48枠を追加し、16形状×4フレームが揃った（PR #45 merged）
+32px/16pxの独立2コレクション、各65枚 = 水系64枚 + 既存草地1枚
+各16アニメーション、180ms×4、candidate、f0と岸は静止版から維持
+overworld-road-generated-r001: 不足12形状 + 比較版4形状の接続調整版 = 道路16形状（PR #46 merged）
+32px/16pxの独立2コレクション、各17枚 = 道路16枚 + 既存草地1枚
+各4近傍autotile 1定義、candidate、比較版4形状は元のまま保持
+overworld-bridge-generated-r001: 橋端部N/E/S/Wの4方向、直線岸と道への静止f0接続（PR #47 merged）
+32px/16pxの独立2コレクション、各14枚 = 新規端部4 + 横橋接続調整1 + 既存補助9
+原画2枚から反転派生、川幅3/5/7マス、animations/autotiles 0、candidate
+overworld-swamp-animation-generated-r001: 沼f1/f2を追加、f0を含む3フレーム（PR #48 merged）
+32px/16pxの独立2コレクション、各3枚 = f0再利用1 + 追加2、candidate
+各300msの900msループ、animations 1・autotiles 0、土・草・外周固定
+overworld-grass-dirt-generated-r001: 草／土の境界14形状 + 全面土接続調整1 + 既存草地2（PR #49 merged）
+32px/16pxの独立2コレクション、各17枚、candidate、animations/autotiles 0
+NW1/NE2/SE4/SW8の四隅16状態。既存bitmask-4とは別の手動配置用
+overworld-grass-desert-generated-r001: 草／砂漠境界14形状 + 全面砂漠接続調整1 + 既存草地2
+32px/16pxの独立2コレクション、各17枚、candidate、animations/autotiles 0
+四隅指定の手動配置用。全面砂漠32px外周16画素を補正、16pxは既存砂漠と一致
+overworld-grass-swamp-generated-r001: 草／沼静止境界14形状 + 全面沼接続調整1 + 既存草地2
+32px/16pxの独立2コレクション、各17枚、candidate、animations/autotiles 0
+全面沼の変更は32px外周162画素・16px外周36画素。水面・固定マスクを保存
+overworld-grass-swamp-animation-generated-r001: 境界追加28 + 全面沼位相調整2 + 静止再利用17
+32px/16pxの独立2コレクション、各47枚、15ループ、300ms×3コマ、candidate
+f0と水面・固定マスクを保持、全位相412,704画素の辺照合、autotiles 0
+overworld-entrance-generated-r001: 町・城・洞窟の入口3種、民家との用途を整理
+32px/16pxの独立2コレクション、各6枚 = 入口3 + 草地A/B + 比較民家
+町の新原画1、城の外周32px7画素/16px1画素調整、洞窟・草・民家は再利用
+overworld-integrated-generated-r001: 32px/16px各172枚、代表94、animations31、autotiles2
+元PNG341/344をバイト再利用、森・山の外周調整を保存、保証対象2,112,384画素一致
+静止橋と隣接水全4位相を確認。出典344件・重複対応55件・旧候補保持13件
+town-generated-r001: 32px/16px各158枚、代表110、animations16、autotiles4
+町の18用途、矩形建物の手動組み立て、扉2状態、2×2の木、土道・石道・柵
+生成14回/選択13原画、178PNG再利用、1,492,560画素の接続検査
+interior-generated-r001: 32px/16px各72枚、13用途、矩形室内・北壁扉・家具は手動配置
+castle-generated-r001: 32px/16px各72枚、12用途、壁16形状autotile1、床別物体52部材
+城内原画は新規5枚・再利用5枚。接続206,688画素、壁ブラシ全16mask・正逆順を確認
+dungeon-generated-r001: 32px/16px各52枚、9用途、壁・結界各16形状、床別階段16部材
+hero-generated-r001: 32px/16px各8枚、4方向、180ms×2コマ、透過、5地域比較
+villager-generated-r001: villager_male、32px/16px各8枚、4ループ、主人公と5地域比較
+soldier-generated-r001: soldier_guard、32px/16px各8枚、4ループ、主人公・村人・5地域比較
+merchant-generated-r001: merchant、32px/16px各8枚、4ループ、主人公・村人・兵士・5地域比較
+priest-generated-r001: priest_healer、32px/16px各8枚、4ループ、既存4人物・5地域比較
+最小人物構成: 主人公8枠 + NPC4役32枠 = 各寸法40歩行枠を実ファイル検証済み
+objects-generated-r001: 新規物体4枠、32px/16px、状態差分、再利用8用途の参照、5地域比較
+torch-generated-r001: 32px/16px各4枚、150ms×4コマ、支持部固定、5地域比較
+brazier-generated-r001: 32px/16px各4枚、150ms×4コマ、器固定、5地域比較
+warp-generated-r001: 32px/16px各4枚、200ms×4コマ、光のみ・マーカー別、5地域比較
+grass-variation-generated-r001: 各4ID（再利用A/B、新規C/D）、32px4種類・16px3種類、静止・辺照合40,992画素
+森林・砂漠・山・木床・ダンジョン床の差分も最低種類数をcandidateで充足
+ダンジョン壁と城内壁の損傷・苔: 各地域・各寸法50枚、3壁autotile、candidate
+室内間仕切り16状態: 木床・石床各16形状、各寸法56枚、2壁autotile、candidate
+UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
+戦闘背景初回3題材: 草原・森林・洞窟、640×480/320×240各3枚、独立candidate
+戦闘背景残り4題材: 砂漠・山・沼・城内、640×480/320×240各4枚、独立candidate
+戦闘背景の最低7題材がcandidateで充足
+戦闘effect scope r001: 初回の固定基準点・単発終了/反復の設計履歴を保持
+戦闘effect初回3用途: 打撃・炎・回復各4コマ、64px/32px、24PNG、独立candidate
+戦闘effect属性3用途: 氷・雷・毒各4コマ、64px/32px、24PNG、独立candidate
+強化・弱化scope r001: 基準点・方向・時間の設計検証済み
+強化・弱化generated r001: 各4コマ、64px/32px、計16PNG、独立candidate
+全身ワープ・level_up scope r001: 全身被覆・80/160px・各6コマ・720/840msを検証済み
+全身ワープ・level_up generated r001: 各6コマ160/80px・計24PNG、独立candidate。最低戦闘10用途が充足
+追加状態アイコンgenerated r001: 6用途・32/16px各6枚、計12PNG、96合成・全保存/書出し検証済み、candidate
+再棚卸し r001: 416入力照合、92件・2,441画像参照、既存歩行80PNGを確認。女性村人を次バッチに選定
+女性村人r001: villager_female、32px/16px各8枚、4ループ、既存5人・5地域比較、全保存/編集書出し検証済み
+素材管理は合計94コレクション
+各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
+```
+
+詳細は [生成フィールド補完r001](./overworld-generated-r001.md) 、[生成水際r001](./overworld-shoreline-generated-r001.md)、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)、[生成道路r001](./overworld-road-generated-r001.md)、[生成橋端部r001](./overworld-bridge-generated-r001.md)、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)、[生成草／砂漠境界r001](./overworld-grass-desert-generated-r001.md)、[生成草／沼静止境界r001](./overworld-grass-swamp-generated-r001.md)、[生成草／沼境界アニメーションr001](./overworld-grass-swamp-animation-generated-r001.md)、[生成町・城・洞窟入口r001](./overworld-entrance-generated-r001.md)、[生成フィールド統合r001](./overworld-integrated-generated-r001.md) です。水際は全位相の組合せで中央の通水接続と、同じ角文脈での全辺接続を検査済みです。岸と外周は固定し、素材管理と編集画面での再生を確認しました。斜め内角の制約は記録に残しています。道路はセット内の全接続辺と画像上の出口方向を検査し、全16形状を含む配置見本と素材管理での表示を確認しました。比較版道路4枚との混在接続は保証しません。生成補完4チップも両寸法でPNG取得と編集画面への受渡しを確認済みです。橋端部4方向は直線岸・静止f0で制作済みです。道路の対応出口と既存縦橋、接続調整した横橋の両寸法の辺を検査し、川幅3/5/7マスの配置を確認しました。比較版横橋は保持し、連続配置には今回の調整版を使います。沼はf0を保持して追加2フレームを制作し、3コマ再生を素材管理・編集画面で確認しました。16pxで各遷移4〜6画素が変化し、全位相の反復辺は一致します。草／土の境界14形状は四隅の材質で接続します。全対応辺と24×18の配置を両寸法で確認しました。対角mask5/10の土は分離し、中央の草は接続します。全面土は比較版外周2pxを調整した別候補です。現行N/E/S/Wブラシへは登録せず、手動配置用としています。草／沼静止境界も14形状を制作し、対角の沼2領域・草地1領域と全対応辺を検証しました。草／沼境界14形状と全面沼も3コマ化し、全位相の接続と固定領域0変化、素材管理・編集画面での再生を確認しました。corner型自動ブラシ、角の岸、1マス橋、橋下の水アニメーション、正式採用・既存マップへの適用は未実施です。
+
+次の素材制作工程:
+
+```text
+老人 elder の歩行制作範囲確認（外形・衣装・持物・足元・4方向2コマ・16px派生・catalog容量）
+```
+
+次バッチの制作・検証範囲は [制作計画10.51](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+
+旧AIPaint r001に収録済みの最低構成:
+
+```text
+grass
+forest
+desert
+mountain
+water
+swamp
+bridge_horizontal
+bridge_vertical
+town_entrance
+castle_entrance
+cave_entrance
+barrier
+```
+
+現在の充足と残課題:
+
+```text
+生成フィールド、4地域最低52用途、最小人物40歩行枠、物体12用途、最小構成・補足配置はcandidate制作・表示検証済み
+地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足
+城内・ダンジョンの基本壁と、町の土道・石道は16状態autotile済み
+室内は矩形用の手動配置17壁部材を保持し、同一床用の間仕切り16状態を木床・石床別にcandidate制作済み
+ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。次は老人elderの制作範囲確認（制作計画10.51）
+町・室内の壁差分、窓/扉合成、多方向扉、角の岸・橋下の水は別工程
+追加NPC・特殊動作、地域の追加装飾、追加UI icon、戦闘effect、正式採用・ゲーム適用は残課題
+```
+
+map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
+
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、室内の `interior-generated-r001-32/16` と城内の `castle-generated-r001-32/16` を追加し、この城内基本部材追加時点では旧overworldとmonstersを含めて36コレクションでした。後続バッチを含む現在は94コレクションです。
+
+推奨asset構成:
+
+```text
+assets/tilesets/overworld/
+assets/tilesets/method-comparison-r001/
+assets/tilesets/town/
+assets/tilesets/castle/
+assets/tilesets/dungeon/
+assets/tilesets/interior/
+assets/characters/
+assets/objects/
+assets/ui/
+assets/effects/
+assets/battle/backgrounds/
+```
+
+---
+
+## 6. gameplay側のvisual対応対象
+
+現行terrain:
+
+```text
+grass
+forest
+desert
+mountain
+water
+swamp
+bridge
+town
+castle
+cave
+barrier
+stairs
+floor
+wall
+```
+
+現行event:
+
+```text
+npc
+chest
+sign
+door
+stairs / warp
+boss
+inn
+shop
+healer
+quest_flag
+```
+
+P0素材では、この主要semanticsをplaceholderなしで表現できることを目標にします。
+
+---
+
+## 7. 重要な設計境界
+
+```text
+tile_id = logical visual reference
+atlas rect = physical image location
+terrain/passable/event = gameplay semantics
+```
+
+これらを混同しません。
+
+- atlas repackでtile IDを振り直さない
+- visual画像からterrain/passableを推測しない
+- suggested_gameplayは明示適用専用
+- content制作とTrack C hardeningを混同しない
+
+---
+
+## 8. 検証
+
+基本:
+
+```bash
+node test/p0-static-check.mjs
+node --test test/*.test.mjs
+git diff --check
+```
+
+monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
+
+過去の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。P1の過去の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。室内間仕切りは[制作・検証記録](./interior-wall-autotile-generated-r001.md)に全112PNG保存/書出し、関連Node111件、259ファイル再現を保存しました。過去の[P1/UI範囲確認](./p1-minimum-ui-scope-r001.md)では当時の75 tileset・860PNG・UIのメモリ内定義fixtureを検査しました。今回の[追加状態アイコン範囲確認](./ui-status-icon-scope-r001.md)では、212依存照合・既存89 tilesetの意味往復・72既存PNGのデコード・UI26枚/Atlas一致・次回のメモリ内2定義・24セルの配置を検証しました。寸法図のブラウザ表示、6検査出力再現、関連Node27件・静的検査が成功。続く[状態アイコン制作](./ui-status-icons-generated-r001.md)では223依存・190出力再現・全12PNG保存/編集書出し・96合成のRGBA一致・144ラベル・24 UI条件を検証しました。既存90件を保持しcatalog92件、全91 tileset意味往復、関連Node27件・静的検査成功。全体CIの対象headと結果は今回のPR本文へ記録します。今回の[再棚卸し](./content-inventory-r001.md)では基準入力416件・全91 tileset・2,441画像参照・歩行80PNG/10 Atlasを照合。次バッチのメモリ内2定義・80時間境界・catalog100/101件境界を検査しました。9出力再現・関連Node30件・静的検査成功。最新headの全体CIは今回のPR本文へ記録します。Track A/Cの残課題全体の完了を意味しません。
+
+---
+
+## 9. 次に何をするか
+
+2026-10-04に、画像生成からのドット化とAIPaint直接作画を16種類・32px/16pxで比較しました。ユーザーの指示は、比較と各方式の作り方をdocへ格納すること、両方式の今回分を保持すること、今後の主な制作方式を画像生成からのドット化とすること、不足素材を一覧化することです。[比較記録](./map-chip-method-comparison.md) と [不足台帳](./asset-missing-list.md) を引き継ぎます。
+
+2026-09-13に、`doc/TODO.md`の「デフォルトマップ読込」を完了しました。`index.html`の「デフォルトマップ読込」から、repository内のoverworld Manifest、Atlas、30×20 gameplay mapをatomicに読み込めます。
+
+2026-09-13に、5画面のGUI分類・操作対象・state・feedback・危険操作を`doc/gui-inventory.md`へ棚卸ししました。次のGUI改善では、この文書の対象境界と優先順位を基準にします。
+
+2026-09-13に、素材管理画面でcollectionを素早く切り替えた際、先に開始した非同期読込が後の選択を上書きし得る競合を修正しました。`src/latest-request.mjs`が各操作のrequest-localな`AbortSignal`と世代を同期的に確定し、load後とfingerprint後の両方でstale requestを破棄します。browser回帰テストのclick selectorは、状態を示す`body[data-collection]`とbuttonを混同しないよう`#collections`内へ限定します。回帰テストは`python test/asset-library-browser.py`です。
+
+ユーザーが素材制作を続ける場合:
+
+```text
+doc/asset-missing-list.md
+→ 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
+→ 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。次は老人elderの制作範囲確認（制作計画10.51）
+制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
+```
+
+code実装へ戻る場合:
+
+```text
+unified / visual map/cell → Track A
+tileset editor hardening  → Track C
+monster revision          → Track B
+```

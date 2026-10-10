@@ -1,0 +1,1588 @@
+{
+  "passed": true,
+  "source_pngs": 96,
+  "atlases": 12,
+  "atlas_checks": 96,
+  "phase_pairs": 48,
+  "minimum_lower_half_changes": 14,
+  "row_order": [
+    "hero",
+    "villager",
+    "soldier",
+    "merchant",
+    "priest",
+    "villager-female"
+  ],
+  "column_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "roster": [
+    {
+      "key": "hero",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 13,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "hero",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 10,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    {
+      "key": "villager",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 16,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "villager",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 16,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    {
+      "key": "soldier",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 12,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "soldier",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 10,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    {
+      "key": "merchant",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 15,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "merchant",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 13,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    {
+      "key": "priest",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 15,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "priest",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 16,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    {
+      "key": "villager-female",
+      "size": 32,
+      "frames": 8,
+      "palette_colors": 15,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    {
+      "key": "villager-female",
+      "size": 16,
+      "frames": 8,
+      "palette_colors": 14,
+      "anchor": [
+        8,
+        15
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        10,
+        2,
+        21,
+        30
+      ],
+      "rgba_sha256": "fdecd094fa73de0a368e22300bda43abafd23cc6563372e425ac54f05f7c0188",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        10,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "2a8811bf7177dfbb20c994ceab21a33729d3bbb4d04d790b774cd154e9abef26",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "d2b3ed5ad89c148131b42dd818c14f9a30ef23ba6270a12208d058e68aa095a9",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "167f8a677f9a63e6db75c8b2ef7291a40bc19b19aaa3427587f43d9e8f5a8097",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "f9ca6baa4112965e5b4ded28cc5eb9bdd23c52c168fdff1ef6c29f4b7cc54868",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "3c342086a76024ddba33a63e8ff4556be9a450a08700c21208729818332957dd",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        10,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "56769b18d2b968b97ddb787ca906c284ec5181eaa422cc16d9ef368c47fa7b53",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        10,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "18a4197bb05d766038fb22be5ba9c3c14ad66e7cbbdb7a3b7772252da30379cf",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "ff27903a3843df385f281b4247ed347fedf96e47cd636bbc4ab4e5c3f55b9157",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "514f7bd5416a358fde5b1935cad591435c7ba0907cd6c4dbafcd5d846a75d592",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "21d472e2426d74e2c018b3918ca0a8531e67f7524c10af3263a8121cc8e5806b",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "38700298df87f5ac8991851283e6fe28b7cc2d3e15d946708ac5864cffaf4618",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "90e5a14911df9aed36090b283cf98fa08fc3869ff80927d93ebee30084277efa",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "762038f4cc64d462d5c55a05aec2761718e97b27f15b86941793a3de4a71ff5f",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "2b1bd762a633ce427d1aecb99c0c7b3be7756ef5e25bed749865d36d3a43190e",
+      "atlas_match": true
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "70c6364a5ec564fc6bd0b4a67216a0a7cf3efe000cf655d495b219cc60a0dfa9",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "1fb30cf1f8b0c04421a95fc9c5541579656b02f3f76cfe046cab85fb9ab49fbb",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "d184ab5a986eb50b5ce72e59a53cd10109074551d7cd75b43e220ead8e8fc3bf",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "81733c822e5e5019e8e9edc77fe5d0e67ca7d73ff001b74917f98e059f3ea4a5",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        7,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "2fa302ae1824a201882db67b8da8a9342a6b5d7b143cb50ac45ab1df5e9805e1",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "7e55b856f23159ee43a009115161977224d0545598fcec72d837474d141c04ba",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        7,
+        2,
+        25,
+        30
+      ],
+      "rgba_sha256": "5fe11bb4afb15afdfc83866848c39e028c790c8da5a572fca58c670c7eec070e",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "6b65053cb7d70f09173d2dd3577a48d41683da1d73a7627ec25225e55e0c3163",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "c8b7c7f790ef2b48c83f0ef7ad089edce3a74465768f81dcd90a26338cc5c6e5",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "f5a8d3546815c5c3bf877b0ec3cf9439d2c98cd2646da0f5120633e59046b881",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "99885f285881eb6b1ec9abebcb0c72a4f6eac2e2aae8ba432bcc2eb591947db4",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "eb07ec45b3b7ba7e99fd567becff90e28adbc006350a51c445454493af36ea25",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "328b8369f01031bd4d69019c4f157465054ae4f05fd21f2e66ae6b31681b62fd",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "d72c4ccece79abe54cedb2425dc0ccb8267b671b0872277e11b1447adf9dd01a",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        3,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "eafc7ec6d6a6fab9da6d130ec4f01104afd162ee5587c4a8d5560662da31b79b",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "4e97817825ffa2f2b51c316d22ffdb0d9bff5c46263290fc894cf27495957d33",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "377938571292aa33d962e81ee9b84cd28aba2046838fefe1cd5d9e7af85c07a5",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "395afbf053b0716c376c0881af5f4566ee10fa5906ff7b1fe49b178ee539d4cb",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "7dc48529713e6324c29e016a0aff3f44b9f1617d61f66dd0b8e89efaed7e1927",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "3ca3f295773b86353de5a910c47f5dd71e3ad3dd7c1d78520c3c34127116a8ba",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        10,
+        2,
+        21,
+        30
+      ],
+      "rgba_sha256": "66b2afad504cbc2065726870b241b98e350f5b4b06cfbd249591157f99787f5f",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "166bf1431661044305338dc8ede7a3fdc57894dc70ecc68a112826abcb4a69a6",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "450515707769de31b47a506266fcc64394c4c914a607e53cb9f50981f613fcb2",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "49df79e0419917a22316f545a155b7db4de027604e1e7e9e342c4b4592d4ac87",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "6635f728f7c376ac4995da1acfece3baea0fdcd2dc648e6c7f3a83ce2eaaf715",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "cf88464bb910088fef76edb4606b43d2f342cfa2446c13596f1044217b79b80f",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "04ef577214e191679a5ed32602ba5594adbf052a87ba20dee185f7f7b2a9ff1b",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "1366a1e3e1cdbfeb09270478fccf8bffc3e5948b2238dbec879c8e91079732c0",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "a8ada76f0cf8f420e852eb84e70c2dbc3d408be30fa638c6bf160c5c8ab4af11",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "f14f0dcab2ef863d8df18f49f56dca590243c2f1cfbcff8cfc464a1292e4dc92",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "35d7dae59e377973803deff14f7b17b2d6af535ce11b5b7b6d94371ab9c8e127",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "ac86095d216f6aa9a1bf8d0c3c02560bf6302a662fb646ac345237e6ae2ffdcb",
+      "atlas_match": true
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "063f89be22ead91e938f66833341388d7c5f035f0e566059c893708aa9389151",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "20dc1452f7faaa6e71d6e1caf1462c99dcd5ccec44222ee862d0b6f350d9f1df",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "f061c920289b58ea804efcc3ea502c841c2ac031930a2496f0fb816c22cd8530",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "9aa3bcfc7294ec4cacb91b4e5c6eac327e370b1217dc285f60c8649204be4554",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "4ac763028829edb9cdb1f599e99885e8075839951fabf85619ab38bdeecf76d2",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "04aa5a797a1e9fdc3487479251a7aa3a50edc2b5ad4202324ca020acce2dd379",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        7,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "8834cbace3ddd43928483c1b8fac346db2d8925e1a86e81f6800f2b8f0f11578",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "5c30659e4afa596d8357dd7a9f2c513ff2751281da7eb18e0bb02b8ecca7ca69",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "e1f0fda61d83a57c95acfd4f3bffc1f0e8cad1ec76bbaf6f8b896523341753eb",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "d2d1dfbe04b81d11336b90f1e922f03d276df4651ec42dbbea300821f7af217b",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "62f0985f3f72eb6493d3a939b69bc3e3df5aa1b0f1633213922d14f236ad22fa",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "d47193396aae9675c7237e9488a79ffc1031a7a5bb116717e57f41af1573edc0",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "338c1e2a34063f2d67aea2c25c63df39434733ac9f0d073c4c54f7d88c56f95a",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "91c37463b7a019f9a875c1edb67927d8f1776bc3db6f3a0f56caa6ad860d5161",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        3,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "a8d7ca7f406dfe6711a7de50e42c7ecca878ec4377fae78f3361ae4ec5000de4",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "dab6dfada9a9bc8c74cf3083a85745e1007d745db81c15d000d663f46f041072",
+      "atlas_match": true
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "5b1735e8192f9c4e8e2dfa3f3d78abaa32d7559405a9a4f54c6a358b18d2b1d5",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "a2753232a98c16cd667e750959833285d7a39de1e4baee5330681147dfbce3a4",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "4b90046e7c4f31bef0211b79630c975fcc1bb36c56702c88b5af93361884dabe",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "218e71409a4d9dea7abed22dd84c4f6f38f0b1f9ff7c20d7dd47a26d90ef3174",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        8,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "ce43dc55af232b8db2577b3715e1e10dcb74359a83e55a4a7cc5949001bc1052",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        8,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "7a1cf5ea908b60fb56818593e82a5924f72a05069d20bbb462a224edbc672fa7",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        7,
+        2,
+        24,
+        30
+      ],
+      "rgba_sha256": "e85d3b121773f2fb65caf53b2383ba160fc98e53567c0c6d504d751f9168a79f",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "ad5e6a723c943baa15a78d709a996d454a6bb23bd4e8065a62050630f66dbd88",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        9,
+        2,
+        23,
+        30
+      ],
+      "rgba_sha256": "9baa366fcd36ed1ef39400ca221aeffcb2b318a337afad11cb51975e73d5a028",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "d6661a6ea1d236150172c44aff6438d0d1f1038f82b0ded3b0772fff27fa601f",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "e3a29cdbdab09cdec4b4d07c293c7d12787e7d55e1842045b899409268f2541e",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "255b8c8bf5964678a4ba761c1d3e738f9de7495b1771c0dff5270f88f7a9493b",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "1d265113d5e31063c274fee679a56b90fcc8d4cf4a7109b575c754d06a227b3c",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "2f0cd291fe4a702fdfc8cbd7896feff602df7969757381a2399ebeabcbeb66d9",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "e55c6424a1e5d2eebd0b722ed9579ca856d00bbdda176c189ffb1ee0c5af9746",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "f759ac8cb77675df90174de08fffc82b1eb95fba1883b1e70cc8999c31cd5e50",
+      "atlas_match": true
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        4,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "bd49f6bd3cfca1c80e461500d31a45f1ad9e3b06a4b0c18f015680260ed83b23",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 0,
+      "bounds": [
+        10,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "1d6a0d33c6494e36bdb3c334eb66036826f606202388cfa218aad68543dd00d9",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 1,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "08177a20a9e200ca5fc8a44b66a623befb3afb1aa2952fcbd04ca8d48b22fae4",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 2,
+      "bounds": [
+        9,
+        3,
+        23,
+        30
+      ],
+      "rgba_sha256": "4ad550fa4bfe132fc43f62a787d4e2479516ae78cc0141e7a4b81d949fa803b7",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 3,
+      "bounds": [
+        9,
+        3,
+        22,
+        30
+      ],
+      "rgba_sha256": "dc8c9680998004ab73979f2709eab9f3ae4b361a45e6d05494ebb70f47563d54",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 4,
+      "bounds": [
+        9,
+        3,
+        23,
+        30
+      ],
+      "rgba_sha256": "ce74f11bf09136ba900823e9b7f274c8bff1d0500e1f607baa22b0c6072b7443",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 5,
+      "bounds": [
+        9,
+        3,
+        22,
+        30
+      ],
+      "rgba_sha256": "322a980f168fc52b9c7484677dbb923da3574608fab6d675b11708f487076b1a",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 6,
+      "bounds": [
+        10,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "fae0733a7714eafc5aea440aeafadb144858a1faa88c044cee3c5b35dd3c07f9",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "id": 7,
+      "bounds": [
+        9,
+        2,
+        22,
+        30
+      ],
+      "rgba_sha256": "6b58d2b9757725864b14d4e6b3495baf51e70030269310433441e115ecba9f06",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 0,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "f007ae5353e8f251467e30c9db09caf65c3a2afd828fbe4d3056001cda8a613a",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 1,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "c2bdc197be7e16c6057ef255a2a76018319b105be47e26c5956853156c28628f",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 2,
+      "bounds": [
+        5,
+        1,
+        12,
+        15
+      ],
+      "rgba_sha256": "a8e22bbbc513da93734cd86638aeb3867e8384877196924eef360e4e7b54b4e1",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 3,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "67870292d37f32a9a8209d243fcbb392fafc274a26812de964aec5f7b958ec6b",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 4,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "e16bef63467049d9c22c9a31d46eaa4d5cba9807750a0691919c972a97815a0c",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 5,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "15ed5fc2ce82a17f7931b2de2504d64bcd54da237aab9dc5480d4eb2fa3ab39a",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 6,
+      "bounds": [
+        5,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "23fe4648dd9793a9aba09690ed3bdf5b75ade3f5f381b16f00a9cde03b49d821",
+      "atlas_match": true
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "id": 7,
+      "bounds": [
+        4,
+        1,
+        11,
+        15
+      ],
+      "rgba_sha256": "3fb7aa31c96ab87c9fbe7178021c9f908dad23567fbd84ba45f3c5993f982383",
+      "atlas_match": true
+    }
+  ],
+  "pairs": [
+    {
+      "collection": "hero-generated-r001-32",
+      "animation": "hero-down",
+      "changed_pixels": 95,
+      "lower_half_changed_pixels": 64
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "animation": "hero-left",
+      "changed_pixels": 101,
+      "lower_half_changed_pixels": 67
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "animation": "hero-right",
+      "changed_pixels": 90,
+      "lower_half_changed_pixels": 66
+    },
+    {
+      "collection": "hero-generated-r001-32",
+      "animation": "hero-up",
+      "changed_pixels": 89,
+      "lower_half_changed_pixels": 68
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "animation": "hero-down",
+      "changed_pixels": 24,
+      "lower_half_changed_pixels": 19
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "animation": "hero-left",
+      "changed_pixels": 26,
+      "lower_half_changed_pixels": 18
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "animation": "hero-right",
+      "changed_pixels": 22,
+      "lower_half_changed_pixels": 14
+    },
+    {
+      "collection": "hero-generated-r001-16",
+      "animation": "hero-up",
+      "changed_pixels": 23,
+      "lower_half_changed_pixels": 18
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "animation": "villager-down",
+      "changed_pixels": 154,
+      "lower_half_changed_pixels": 114
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "animation": "villager-left",
+      "changed_pixels": 197,
+      "lower_half_changed_pixels": 154
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "animation": "villager-right",
+      "changed_pixels": 202,
+      "lower_half_changed_pixels": 164
+    },
+    {
+      "collection": "villager-generated-r001-32",
+      "animation": "villager-up",
+      "changed_pixels": 154,
+      "lower_half_changed_pixels": 113
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "animation": "villager-down",
+      "changed_pixels": 42,
+      "lower_half_changed_pixels": 33
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "animation": "villager-left",
+      "changed_pixels": 52,
+      "lower_half_changed_pixels": 38
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "animation": "villager-right",
+      "changed_pixels": 58,
+      "lower_half_changed_pixels": 44
+    },
+    {
+      "collection": "villager-generated-r001-16",
+      "animation": "villager-up",
+      "changed_pixels": 41,
+      "lower_half_changed_pixels": 29
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "animation": "soldier-down",
+      "changed_pixels": 116,
+      "lower_half_changed_pixels": 82
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "animation": "soldier-left",
+      "changed_pixels": 158,
+      "lower_half_changed_pixels": 126
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "animation": "soldier-right",
+      "changed_pixels": 133,
+      "lower_half_changed_pixels": 107
+    },
+    {
+      "collection": "soldier-generated-r001-32",
+      "animation": "soldier-up",
+      "changed_pixels": 117,
+      "lower_half_changed_pixels": 83
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "animation": "soldier-down",
+      "changed_pixels": 33,
+      "lower_half_changed_pixels": 25
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "animation": "soldier-left",
+      "changed_pixels": 43,
+      "lower_half_changed_pixels": 35
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "animation": "soldier-right",
+      "changed_pixels": 40,
+      "lower_half_changed_pixels": 31
+    },
+    {
+      "collection": "soldier-generated-r001-16",
+      "animation": "soldier-up",
+      "changed_pixels": 38,
+      "lower_half_changed_pixels": 28
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "animation": "merchant-down",
+      "changed_pixels": 129,
+      "lower_half_changed_pixels": 102
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "animation": "merchant-left",
+      "changed_pixels": 111,
+      "lower_half_changed_pixels": 81
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "animation": "merchant-right",
+      "changed_pixels": 140,
+      "lower_half_changed_pixels": 106
+    },
+    {
+      "collection": "merchant-generated-r001-32",
+      "animation": "merchant-up",
+      "changed_pixels": 129,
+      "lower_half_changed_pixels": 102
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "animation": "merchant-down",
+      "changed_pixels": 33,
+      "lower_half_changed_pixels": 26
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "animation": "merchant-left",
+      "changed_pixels": 25,
+      "lower_half_changed_pixels": 16
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "animation": "merchant-right",
+      "changed_pixels": 39,
+      "lower_half_changed_pixels": 30
+    },
+    {
+      "collection": "merchant-generated-r001-16",
+      "animation": "merchant-up",
+      "changed_pixels": 37,
+      "lower_half_changed_pixels": 29
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "animation": "priest-down",
+      "changed_pixels": 140,
+      "lower_half_changed_pixels": 92
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "animation": "priest-left",
+      "changed_pixels": 124,
+      "lower_half_changed_pixels": 95
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "animation": "priest-right",
+      "changed_pixels": 132,
+      "lower_half_changed_pixels": 104
+    },
+    {
+      "collection": "priest-generated-r001-32",
+      "animation": "priest-up",
+      "changed_pixels": 109,
+      "lower_half_changed_pixels": 72
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "animation": "priest-down",
+      "changed_pixels": 40,
+      "lower_half_changed_pixels": 27
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "animation": "priest-left",
+      "changed_pixels": 34,
+      "lower_half_changed_pixels": 25
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "animation": "priest-right",
+      "changed_pixels": 32,
+      "lower_half_changed_pixels": 25
+    },
+    {
+      "collection": "priest-generated-r001-16",
+      "animation": "priest-up",
+      "changed_pixels": 32,
+      "lower_half_changed_pixels": 24
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "animation": "villager-female-down",
+      "changed_pixels": 91,
+      "lower_half_changed_pixels": 74
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "animation": "villager-female-left",
+      "changed_pixels": 85,
+      "lower_half_changed_pixels": 77
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "animation": "villager-female-right",
+      "changed_pixels": 94,
+      "lower_half_changed_pixels": 82
+    },
+    {
+      "collection": "villager-female-generated-r001-32",
+      "animation": "villager-female-up",
+      "changed_pixels": 112,
+      "lower_half_changed_pixels": 88
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "animation": "villager-female-down",
+      "changed_pixels": 22,
+      "lower_half_changed_pixels": 18
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "animation": "villager-female-left",
+      "changed_pixels": 23,
+      "lower_half_changed_pixels": 20
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "animation": "villager-female-right",
+      "changed_pixels": 27,
+      "lower_half_changed_pixels": 24
+    },
+    {
+      "collection": "villager-female-generated-r001-16",
+      "animation": "villager-female-up",
+      "changed_pixels": 32,
+      "lower_half_changed_pixels": 26
+    }
+  ]
+}

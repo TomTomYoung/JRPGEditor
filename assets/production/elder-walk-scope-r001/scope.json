@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "status": "scope-validated-not-produced",
+  "milestone": "10.51",
+  "date": "2026-10-11",
+  "base_commit": "c6fcb4388334d68ddd780f53759e74ac4669d769",
+  "catalog": 94,
+  "generation_calls": 0,
+  "production_pngs_added": 0,
+  "planned_collection_ids": [
+    "elder-generated-r001-32",
+    "elder-generated-r001-16"
+  ],
+  "planned_role": "elder",
+  "next_batch": "next-batch.json",
+  "scope_boundaries": [
+    "本バッチは老人の制作設計と既存画像の検証。老人の原画・歩行PNGは次工程10.52。",
+    "設計枠の図は可視上限と足元を示す寸法図。完成人物の外形・識別性・実歩行を検証したものではない。",
+    "次バッチのManifestはメモリ内fixture。catalogやproductionへ登録しない。"
+  ],
+  "current_roster": [
+    {
+      "key": "hero",
+      "archetype": "hero",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "villager",
+      "archetype": "villager_male",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "soldier",
+      "archetype": "soldier_guard",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "merchant",
+      "archetype": "merchant",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "priest",
+      "archetype": "priest_healer",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "villager-female",
+      "archetype": "villager_female",
+      "status": "candidate-produced"
+    }
+  ],
+  "remaining_mobile": [
+    "elder",
+    "mage",
+    "child"
+  ],
+  "future_capacity": {
+    "limit": 100,
+    "current": 94,
+    "planned": 96,
+    "remaining_after_elder": 4
+  },
+  "differences": [
+    {
+      "reference": "hero",
+      "avoid": "青い胴・直立した冒険者",
+      "elder": "白髪と短いひげ、低い姿勢"
+    },
+    {
+      "reference": "villager",
+      "avoid": "茶髪・生成り袖と緑胴",
+      "elder": "白髪と青緑の腰丈上着"
+    },
+    {
+      "reference": "soldier",
+      "avoid": "兜・鎧",
+      "elder": "帽子も鎧もない布の服"
+    },
+    {
+      "reference": "merchant",
+      "avoid": "黄土の帽子・緑服・荷袋",
+      "elder": "頭頂が見える白髪、荷袋なし"
+    },
+    {
+      "reference": "priest",
+      "avoid": "白い長衣と紫の襟・頭部装束",
+      "elder": "青緑の短い上着、独立したズボンと脚"
+    },
+    {
+      "reference": "villager-female",
+      "avoid": "茶色の団子髪・前掛け・長い裾",
+      "elder": "白髪と短いひげ、腰丈の裾"
+    }
+  ]
+}
