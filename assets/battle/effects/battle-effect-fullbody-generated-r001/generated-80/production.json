@@ -1,0 +1,22 @@
+{
+  "format": "dq1editor-content-batch",
+  "version": 1,
+  "batch": "battle-effect-fullbody-generated-r001",
+  "collection_id": "battle-effect-fullbody-generated-r001-80",
+  "status": "candidate",
+  "user_approved": false,
+  "tile_size": 80,
+  "derived": true,
+  "tiles": 12,
+  "representatives": 2,
+  "animations": 2,
+  "autotiles": 0,
+  "generation_calls_completed": 3,
+  "raw_versions": 3,
+  "new_effect_uses": 2,
+  "limitations": [
+    "Foreground full-body envelopes only; approved monster alpha unchanged.",
+    "loop=false holds last frame in native library/editor. Batch preview hides after total and repeats with200ms blank.",
+    "No game triggers,target selection,damage/poison logic,status icons,sound or adoption."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "unique_placements": 160,
+  "seven_theme_cases": 1120,
+  "all_frame_composites": 6720,
+  "monsters": 40,
+  "themes": 7,
+  "subjects": 2,
+  "sizes": [
+    160,
+    80
+  ],
+  "min_ui_gap_320": 4,
+  "per_use_min_ui_gap_320": {
+    "warp_fullbody": 4,
+    "level_up": 4
+  },
+  "examples": [
+    {
+      "width": 320,
+      "effect": "level_up",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 320,
+      "effect": "warp_fullbody",
+      "theme": "castle_interior",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "level_up",
+      "theme": "field",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    },
+    {
+      "width": 640,
+      "effect": "warp_fullbody",
+      "theme": "castle_interior",
+      "monster": "grave_hound",
+      "animation": "source nonloop; GIF adds200ms blank and repeats for review"
+    }
+  ],
+  "dependency_count": 1478,
+  "prior_scope_files": 78,
+  "prior_background_files": 415,
+  "prior_warp_files": 73
+}

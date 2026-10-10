@@ -1,0 +1,148 @@
+{
+  "base_commit": "52e6e361e1c8a57693c95aca803fdb902d34e86d",
+  "subjects": {
+    "warp_fullbody": {
+      "cell": 512,
+      "origin": [
+        0,
+        0
+      ],
+      "stride": [
+        512,
+        512
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          1024,
+          512
+        ],
+        [
+          1024,
+          0,
+          1536,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          1024
+        ],
+        [
+          512,
+          512,
+          1024,
+          1024
+        ],
+        [
+          1024,
+          512,
+          1536,
+          1024
+        ]
+      ],
+      "fit": [
+        152,
+        152
+      ],
+      "offset": [
+        4,
+        8
+      ],
+      "registration_in_crop": [
+        256.0,
+        431.1578947368421
+      ],
+      "raw_sha256": "4ec4dad78679e841ced2c97120985316f0214532e81098126f3606cc7884e03b",
+      "raw_size": [
+        1536,
+        1024
+      ],
+      "lattice_reason": "Exact3x2 square512 grid."
+    },
+    "level_up": {
+      "cell": 512,
+      "origin": [
+        0,
+        -24
+      ],
+      "stride": [
+        512,
+        512
+      ],
+      "crops": [
+        [
+          0,
+          -24,
+          512,
+          488
+        ],
+        [
+          512,
+          -24,
+          1024,
+          488
+        ],
+        [
+          1024,
+          -24,
+          1536,
+          488
+        ],
+        [
+          0,
+          488,
+          512,
+          1000
+        ],
+        [
+          512,
+          488,
+          1024,
+          1000
+        ],
+        [
+          1024,
+          488,
+          1536,
+          1000
+        ]
+      ],
+      "fit": [
+        148,
+        148
+      ],
+      "offset": [
+        6,
+        6
+      ],
+      "registration_in_crop": [
+        256.0,
+        449.72972972972974
+      ],
+      "raw_sha256": "258f136698002d219f430a6a52fd2e4a810a9ec2f6b6f18d0a6c7f1abf196d3b",
+      "raw_size": [
+        1536,
+        1024
+      ],
+      "lattice_reason": "Raw edited second row is24px high relative to nominal grid; one shared y offset aligns all6 cells, transparent outside top. No per-frame crop shift."
+    }
+  },
+  "source_alpha_threshold": 128,
+  "output_alpha_threshold": 128,
+  "resize": "Pillow RGBA BOX, premultiplied alpha",
+  "pipeline": "fixed3x2 square512 lattice -> alpha128/transparentRGB0 -> common isotropic152/148 BOX atfixedoffset in160 ->8colors per use / binaryalpha -> completed160 BOX80 ->same palette/alpha",
+  "manual_paint": false,
+  "aipaint_used": false,
+  "registration": "All6 frames share lattice/scale/offset per use. Both anchors160(80,136)/80(40,68). No per-frame recenter.",
+  "correction_logging": "Every changed RGBA pixel in source-alpha normalization,160/80 quantization and generated level_up v1/v2 differences, deterministicgzip JSONL.",
+  "palette_assignment": "warp_fullbody indices0..7;level_up8..15; shared <=16"
+}

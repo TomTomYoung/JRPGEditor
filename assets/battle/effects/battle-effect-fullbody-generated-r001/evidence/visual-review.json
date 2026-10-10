@@ -1,0 +1,33 @@
+{
+  "reviewed": true,
+  "date_jst": "2026-10-10",
+  "reviewer": "Codex visual inspection",
+  "views": [
+    "evidence/comparison-80.png",
+    "evidence/contact-320-field.png",
+    "evidence/contact-320-forest.png",
+    "evidence/contact-320-cave_dungeon.png",
+    "evidence/contact-320-desert.png",
+    "evidence/contact-320-mountain.png",
+    "evidence/contact-320-swamp.png",
+    "evidence/contact-320-castle_interior.png",
+    "evidence/browser-layout-640-level_up-eclipse_titan.png",
+    "evidence/browser-layout-320-warp_fullbody-brass_wisp.png",
+    "evidence/browser-library-80.png",
+    "evidence/browser-editor-160.png"
+  ],
+  "findings": [
+    "Warp has paired violet/indigo gate edges with pale cores and an open center; its six frames form, rise, peak, contract upward and leave motes.",
+    "Level_up has ivory/coral stars and diagonal rays, distinct from localized golden buff chevrons and mint healing arcs.",
+    "Level_up v1 had insufficient vertical peak range for common isotropic fit; v2 enlarges vertical extent and raises the fade. All3 raw versions and all changed RGBA pixels retained.",
+    "Edited level_up row boundary is24px above nominal grid. A single shared512-square lattice at(0,-24) is applied to all6 frames; no individual recenter or scaling. Alpha>=128 pixels are not clipped.",
+    "Peak bbox encloses all40 bodies with minimum5px at80; central20x30px stays transparent. Peripheral front-facing light can overlap body edges, especially large monsters.",
+    "Seven320-background contacts reviewed for every monster. Warm level_up cores approach the desert background tone, while coral outlines and star shapes remain visible.",
+    "Small monsters have a deliberately larger surrounding effect; the open center keeps them visible. Floating monsters keep their raised visible-bottom anchor.",
+    "Library/editor six-frame timelines, exports and nonloop final-frame hold verified; dedicated preview separately hides and adds a200ms repeat gap."
+  ],
+  "limits": [
+    "Candidate only, user_approved=false.",
+    "No simultaneous multi-effect stacking, moving target, gameplay disappearance/teleport or adoption validation."
+  ]
+}
