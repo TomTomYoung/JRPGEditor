@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "status": "planned-not-produced",
+  "milestone": "10.50",
+  "batch": "villager-female-generated-r001",
+  "path": "assets/characters/villager-female-generated-r001",
+  "role": "villager",
+  "archetype": "villager_female",
+  "sizes": [
+    32,
+    16
+  ],
+  "frames_per_size": 8,
+  "total_png_tiles": 16,
+  "collections_to_add": 2,
+  "catalog_before": 92,
+  "catalog_after": 94,
+  "production_status": "candidate",
+  "user_approved": false,
+  "raw_subjects": 1,
+  "raw_sheet": {
+    "columns": 4,
+    "rows": 2,
+    "columns_mean": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "rows_mean": [
+      "phase0",
+      "phase1"
+    ]
+  },
+  "ids": {
+    "villager_female_down_0": 0,
+    "villager_female_down_1": 1,
+    "villager_female_left_0": 2,
+    "villager_female_left_1": 3,
+    "villager_female_right_0": 4,
+    "villager_female_right_1": 5,
+    "villager_female_up_0": 6,
+    "villager_female_up_1": 7
+  },
+  "atlas_cells": [
+    4,
+    2
+  ],
+  "sample_cells": [
+    4,
+    2
+  ],
+  "animations_per_size": 4,
+  "autotiles_per_size": 0,
+  "durations_ms": [
+    180,
+    180
+  ],
+  "loop": true,
+  "period_ms": 360,
+  "anchor": {
+    "32": [
+      16,
+      30
+    ],
+    "16": [
+      8,
+      15
+    ]
+  },
+  "allowed_visible_bounds": {
+    "32": [
+      4,
+      2,
+      28,
+      30
+    ],
+    "16": [
+      2,
+      1,
+      14,
+      15
+    ]
+  },
+  "bottom_visible_y": {
+    "32": 29,
+    "16": 14
+  },
+  "shared_visible_rgb_limit": 16,
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "derived16": "完成32pxからBOX縮小・同一パレットへ減色・二値alpha。別の16px原画を生成しない。",
+  "design": {
+    "age": "成人",
+    "hair": "濃い茶色のまとめ髪、帽子なし",
+    "clothes": "落ち着いた赤紫の普段着、生成りの前掛け、茶色の靴",
+    "silhouette": "前掛けと膝下丈の裾、見える左右の足。顔の細部より外形と衣装の大きな色面を優先。",
+    "exclude": [
+      "王冠",
+      "鎧",
+      "武器",
+      "杖",
+      "荷袋",
+      "地面へ焼き込んだ影"
+    ],
+    "consistency": "全8コマで人物・衣装・体格を統一。後ろ姿には前掛けの胸当てを描かない。"
+  },
+  "conversion_policy": [
+    "生成された全版・実送信英日プロンプト・参照を保存。未生成のため現時点の生成回数は0。",
+    "原画のセル格子と全8体のalphaを測って共通縮尺を決定し、足元を同じanchorへ固定。コマ別の縦横変形をしない。",
+    "方向ごとの頭・胴の位置を揃え、歩行差は脚・裾・腕を中心に残す。補正は全座標のbefore/afterを保存。",
+    "同じ16色以内で全方向を減色し、完成32pxから16pxを派生。切出しで必要な画素を失っていないことを検査。"
+  ],
+  "references": [
+    "assets/characters/villager-generated-r001/generated-32/atlas.png",
+    "assets/characters/hero-generated-r001/generated-32/atlas.png",
+    "assets/characters/priest-generated-r001/generated-32/atlas.png"
+  ],
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ],
+  "acceptance": [
+    "全16PNG・Atlas切出し・二値透過・透明RGB0・足元・余白・共通16色以内を検査。",
+    "4方向それぞれの2コマは下半身で有意な画素差があり、16pxでも足運びを目視確認。既存5人物との識別を原寸/整数倍で確認。",
+    "5地域の床・開扉・階段との実寸比較。頭・胴の不意の揺れ、裾や足の切れを確認。",
+    "全16PNGの素材管理保存と編集書出しを元PNGと比較。4方向の再生と0/179/180/359/360ms等の切替を確認。",
+    "現在92件を保持し2件追加、catalog94件。全原画・変換・再現手順を保存、最新headの全体CIを確認。"
+  ],
+  "excludes": [
+    "NPC移動AI",
+    "会話",
+    "サービス処理",
+    "接触・通行・遮蔽",
+    "静止特殊NPCへの役割確定",
+    "正式採用・ゲーム適用"
+  ]
+}

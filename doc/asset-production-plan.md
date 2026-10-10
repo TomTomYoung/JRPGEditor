@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #98反映後のmaster `c886eb66755dbc7bdce72220979840eeb4f57581` を基準に、[素材の再棚卸しr001](./content-inventory-r001.md)を完了しました。92コレクション・2,441画像参照・既存人物80PNGを照合し、次バッチを女性村人（villager_female）の4方向×2コマ、32px/16px計16PNGに決定。今回は原画0・production PNG追加0、catalog92件を保持。次は制作計画10.50の原画制作です。
+PR #99反映後のmaster `9a3f123ecd89f9a47a460d5983593fab4358dd2c` を基準に、[女性村人4方向歩行r001](./villager-female-generated-r001.md)を制作しました。villager_femaleの4方向×2コマ、32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版・英日プロンプト・共通縮尺・全266補正画素を保存。既存92件を保持し素材管理94件、次は制作計画10.51の老人elderの制作範囲確認です。
 
 現在の大きな状況:
 
@@ -63,7 +63,8 @@ Battle effect elements r001      氷・雷・毒各4コマ / 64px原稿・32px�
 Battle effect status scope r001 強化・弱化の仕様・配置・時間検証 / 原画0 / catalog86保持
 Battle effect status r001       強化・弱化各4コマ / 64/32px / 計16PNG / candidate
 Battle effect fullbody r001     ワープ・level_up各6コマ / 160/80px / 計24PNG / candidate
-UI status icons r001            静的6用途 / 32/16px各6枚・計12PNG / candidate / catalog92
+UI status icons r001            静的6用途 / 32/16px各6枚・計12PNG / candidate
+female villager r001            4方向2コマ / 32/16px各8枚・計16PNG / candidate / catalog94
 UI / effect                     UI最低5用途・状態6用途・戦闘最低10用途・map光candidate制作済み
 ```
 
@@ -995,13 +996,19 @@ ID0〜3氷、4〜7雷、8〜11毒。各寸法12枚、4列×3行Atlas（256×192/
 
 既存優先順の最初の未制作移動NPC、女性村人を次に選定しました。メモリ内の次バッチ2定義・各8枠・4ループ・80時間境界を検査。catalog上限100件、現在92・次回94を確認し、100受理/101拒否も実コードで検査。原画0・production PNG追加0、既存92件を保持、9出力を再現しました。
 
-### 10.50 次工程: 女性村人の歩行8フレーム制作
+### 10.50 完了: 女性村人の歩行8フレーム制作
 
-[次バッチ定義](../assets/production/content-inventory-r001/next-batch.json)に従い、`assets/characters/villager-female-generated-r001/` を組込み画像生成→ドット化で制作します。成人女性、濃茶のまとめ髪・帽子なし、赤紫の普段着と生成りの前掛け、茶色の靴。同一人物の4方向×2コマを32px原稿8枚と完成32pxからBOX16px派生8枚、計16PNGへ仕上げます。
+PR #99反映後のmaster `9a3f123ecd89f9a47a460d5983593fab4358dd2c` を基準に、[女性村人4方向歩行r001](./villager-female-generated-r001.md)を制作しました。villager_femaleの4方向×2コマ、32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版・英日プロンプト・共通縮尺・全266補正画素を保存。既存92件を保持し素材管理94件、次は制作計画10.51の老人elderの制作範囲確認です。
 
-ID0/1 down・2/3 left・4/5 right・6/7 up、Atlas/sample4×2、180ms×2=360msの4ループ、autotile0。足元(16,30)/(8,15)、最下端y29/y14、可視範囲[4,2,28,30)/[2,1,14,15)、共通16色以内・二値alpha・透明RGB0。共通縮尺と足元を固定し、頭・胴の揺れを抑え、16pxでも足・裾の位相差を残します。
+原画2版から共通縮尺28/440、足元(16,30)/(8,15)、共通16色・二値alpha・透明RGB0で変換しました。頭と胴中央の位相位置を揃え、全266変更画素を保存。完成32pxからBOX16px派生、ID0/1 down・2/3 left・4/5 right・6/7 up、Atlas/sample4×2、180ms×2の4ループ、autotile0です。
 
-全原画版・実送信英日プロンプト・参照・切出し/縮小/減色・全補正を保持。既存5人物と5地域の床・開扉・階段で実寸比較し、全16PNG保存/編集書出し・全方向再生・再現・最新headの全体CIを確認します。独立candidate2件追加でcatalog94、user_approved=false。男性村人や汎用villagerは再発注しません。AI・会話・サービス・正式採用・ゲーム適用は別工程です。
+179基準入力照合・182再現依存、103出力バイト再現。既存5人と5地域比較、全16PNG保存/編集書出し、全方向再生、Node/ブラウザ各80時間境界、比較40条件を確認。既存92件保持、全93 tileset意味往復、関連Node30件・静的検査成功。最新headの全体CIは今回のPR本文へ記録します。
+
+### 10.51 次工程: 老人elderの歩行制作範囲確認
+
+既存優先順の次の未制作移動NPC、老人elderを対象にします。女性村人を含む既存6人物を保持し、衣装・体格・外形・持物の区別、4方向×2コマ、共通縮尺と足元、32px原稿と完成32pxからの16px派生を定義します。現状catalog94件・上限100件を踏まえて追加2件後96件になることを検査し、原画制作前に次バッチの構成・比較条件を記録します。老人のデザインや杖の有無はこの範囲確認で決定します。
+
+AI・会話・サービス・正式採用・ゲーム適用は別工程です。女性村人や汎用villagerを重複発注しません。
 
 ---
 

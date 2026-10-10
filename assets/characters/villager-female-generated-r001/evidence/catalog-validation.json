@@ -1,0 +1,573 @@
+{
+  "passed": true,
+  "collections": 94,
+  "tilesets": 93,
+  "previous_92_preserved": true,
+  "remaining_capacity": 6,
+  "all": [
+    {
+      "id": "overworld",
+      "kind": "tileset",
+      "items": 86,
+      "valid": true
+    },
+    {
+      "id": "monsters",
+      "kind": "monsters",
+      "items": 40,
+      "valid": true
+    },
+    {
+      "id": "method-generated-32",
+      "kind": "tileset",
+      "items": 16,
+      "valid": true
+    },
+    {
+      "id": "method-generated-16",
+      "kind": "tileset",
+      "items": 16,
+      "valid": true
+    },
+    {
+      "id": "method-aipaint-32",
+      "kind": "tileset",
+      "items": 16,
+      "valid": true
+    },
+    {
+      "id": "method-aipaint-16",
+      "kind": "tileset",
+      "items": 16,
+      "valid": true
+    },
+    {
+      "id": "overworld-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "overworld-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-32",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-shoreline-generated-r001-16",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-32",
+      "kind": "tileset",
+      "items": 65,
+      "valid": true
+    },
+    {
+      "id": "overworld-shoreline-animation-generated-r001-16",
+      "kind": "tileset",
+      "items": 65,
+      "valid": true
+    },
+    {
+      "id": "overworld-road-generated-r001-32",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-road-generated-r001-16",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-bridge-generated-r001-32",
+      "kind": "tileset",
+      "items": 14,
+      "valid": true
+    },
+    {
+      "id": "overworld-bridge-generated-r001-16",
+      "kind": "tileset",
+      "items": 14,
+      "valid": true
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-32",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "overworld-swamp-animation-generated-r001-16",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-32",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-dirt-generated-r001-16",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-32",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-desert-generated-r001-16",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-32",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-swamp-generated-r001-16",
+      "kind": "tileset",
+      "items": 17,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-32",
+      "kind": "tileset",
+      "items": 47,
+      "valid": true
+    },
+    {
+      "id": "overworld-grass-swamp-animation-generated-r001-16",
+      "kind": "tileset",
+      "items": 47,
+      "valid": true
+    },
+    {
+      "id": "overworld-entrance-generated-r001-32",
+      "kind": "tileset",
+      "items": 6,
+      "valid": true
+    },
+    {
+      "id": "overworld-entrance-generated-r001-16",
+      "kind": "tileset",
+      "items": 6,
+      "valid": true
+    },
+    {
+      "id": "overworld-integrated-generated-r001-32",
+      "kind": "tileset",
+      "items": 172,
+      "valid": true
+    },
+    {
+      "id": "overworld-integrated-generated-r001-16",
+      "kind": "tileset",
+      "items": 172,
+      "valid": true
+    },
+    {
+      "id": "town-generated-r001-32",
+      "kind": "tileset",
+      "items": 158,
+      "valid": true
+    },
+    {
+      "id": "town-generated-r001-16",
+      "kind": "tileset",
+      "items": 158,
+      "valid": true
+    },
+    {
+      "id": "interior-generated-r001-32",
+      "kind": "tileset",
+      "items": 72,
+      "valid": true
+    },
+    {
+      "id": "interior-generated-r001-16",
+      "kind": "tileset",
+      "items": 72,
+      "valid": true
+    },
+    {
+      "id": "castle-generated-r001-32",
+      "kind": "tileset",
+      "items": 72,
+      "valid": true
+    },
+    {
+      "id": "castle-generated-r001-16",
+      "kind": "tileset",
+      "items": 72,
+      "valid": true
+    },
+    {
+      "id": "dungeon-generated-r001-32",
+      "kind": "tileset",
+      "items": 52,
+      "valid": true
+    },
+    {
+      "id": "dungeon-generated-r001-16",
+      "kind": "tileset",
+      "items": 52,
+      "valid": true
+    },
+    {
+      "id": "hero-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "hero-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "villager-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "villager-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "soldier-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "soldier-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "merchant-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "merchant-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "priest-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "priest-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "objects-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "objects-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "torch-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "torch-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "fireplace-generated-r001-32",
+      "kind": "tileset",
+      "items": 32,
+      "valid": true
+    },
+    {
+      "id": "fireplace-generated-r001-16",
+      "kind": "tileset",
+      "items": 32,
+      "valid": true
+    },
+    {
+      "id": "brazier-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "brazier-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "warp-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "warp-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "grass-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "grass-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "forest-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "forest-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "desert-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "desert-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "mountain-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "mountain-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "wood-floor-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 2,
+      "valid": true
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "dungeon-floor-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 50,
+      "valid": true
+    },
+    {
+      "id": "dungeon-wall-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 50,
+      "valid": true
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-32",
+      "kind": "tileset",
+      "items": 50,
+      "valid": true
+    },
+    {
+      "id": "castle-wall-variation-generated-r001-16",
+      "kind": "tileset",
+      "items": 50,
+      "valid": true
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-32",
+      "kind": "tileset",
+      "items": 56,
+      "valid": true
+    },
+    {
+      "id": "interior-wall-autotile-generated-r001-16",
+      "kind": "tileset",
+      "items": 56,
+      "valid": true
+    },
+    {
+      "id": "ui-basic-generated-r001-32",
+      "kind": "tileset",
+      "items": 13,
+      "valid": true
+    },
+    {
+      "id": "ui-basic-generated-r001-16",
+      "kind": "tileset",
+      "items": 13,
+      "valid": true
+    },
+    {
+      "id": "battle-background-basic-generated-r001-640",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "battle-background-basic-generated-r001-320",
+      "kind": "tileset",
+      "items": 3,
+      "valid": true
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-640",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "battle-background-remaining-generated-r001-320",
+      "kind": "tileset",
+      "items": 4,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-basic-generated-r001-64",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-basic-generated-r001-32",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-elements-generated-r001-64",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-elements-generated-r001-32",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-status-generated-r001-64",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-status-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-fullbody-generated-r001-160",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "battle-effect-fullbody-generated-r001-80",
+      "kind": "tileset",
+      "items": 12,
+      "valid": true
+    },
+    {
+      "id": "ui-status-icons-generated-r001-32",
+      "kind": "tileset",
+      "items": 6,
+      "valid": true
+    },
+    {
+      "id": "ui-status-icons-generated-r001-16",
+      "kind": "tileset",
+      "items": 6,
+      "valid": true
+    },
+    {
+      "id": "villager-female-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "villager-female-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    }
+  ]
+}

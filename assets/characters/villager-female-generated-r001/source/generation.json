@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-10",
+  "tool": "image_gen.imagegen",
+  "method": "built-in image generation then deterministic pixel conversion",
+  "calls": [
+    {
+      "number": 1,
+      "prompt_en": "source/prompt-01-en.txt",
+      "prompt_ja": "source/prompt-01-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/references/villager-atlas-32.png",
+        "source/references/hero-atlas-32.png",
+        "source/references/priest-atlas-32.png"
+      ],
+      "output": "source/generated/female-sheet-initial.png",
+      "sha256": "829768d575bef7c6646058de2bc9288197bb9e4cef6ce4e2f14742cc886a96b7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "selected": false
+    },
+    {
+      "number": 2,
+      "prompt_en": "source/prompt-02-en.txt",
+      "prompt_ja": "source/prompt-02-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/generated/female-sheet-initial.png"
+      ],
+      "output": "source/generated/female-sheet.png",
+      "sha256": "95b2eb6a33458888a25f00f56b317342cd6bf1f435e678deceb30e094ff9d9bd",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "selected": true
+    }
+  ]
+}

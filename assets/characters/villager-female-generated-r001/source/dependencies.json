@@ -1,0 +1,1086 @@
+{
+  "base_commit": "9a3f123ecd89f9a47a460d5983593fab4358dd2c",
+  "repository": {
+    "assets.html": "9fb26d102139ab0318c34ec8610df41f1aa948322e5d3fd30b73d280de93528e",
+    "assets/characters/hero-generated-r001/generated-16/atlas.png": "fa570c1b20ee45d32e034762ddc0e4ac97324e8cda7c901d5670ae164efe1e33",
+    "assets/characters/hero-generated-r001/generated-16/manifest.json": "78a7871bc5632c28869048d1e76aa6cbcc96907a7a7976b54b33f2fa498f68ae",
+    "assets/characters/hero-generated-r001/generated-16/production.json": "a7687c62d48acbc312150803bbaaced97f224befd2e2e639de89ca1e2cfc32ae",
+    "assets/characters/hero-generated-r001/generated-16/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_down_0.png": "67a35186d7591248db6fcb25e7f55760d602730b7edb8cf21db6c588f26f0734",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_down_1.png": "5dbd2ea092fb3850e755549de6ee1e8e749a1372d00eaf6683ae2b3154bd6ca6",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_left_0.png": "d2f20422fef286928d948b92caee29898dc1bd8e24ff45104d097f4f25491bdf",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_left_1.png": "411be0e44729b36827cbbeeccc1b4fad21ab852e6b11b57a0b87acc312bd279b",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_right_0.png": "c0ae9cded340adcbbf292dc3ddc33a2e146b3f194de599650b96d433cc690dd7",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_right_1.png": "d8be406dd7098b4aa50fa441e702e69bb11c47563742cb46d5fad871de00c116",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_up_0.png": "4de0c37c258e2301c3951d28585ac88ebc727f5b8dcfc4917108e68193645b06",
+    "assets/characters/hero-generated-r001/generated-16/source/hero_up_1.png": "15f36caa93a64f6d987f46120902f8b7d6267611da7b42a43968689aff4878a9",
+    "assets/characters/hero-generated-r001/generated-32/atlas.png": "9ca603faa06c540933c969fe845d769a022bcf84dfdbd85a617f3c8202e38609",
+    "assets/characters/hero-generated-r001/generated-32/manifest.json": "25800fc6e25b8c75ce57a2abeb172abbad001b9ebb0c89d28a5d1e30a9031fd3",
+    "assets/characters/hero-generated-r001/generated-32/production.json": "775849f2b5813c11ef871683438fb3f3e150cbff2ad4aadaf783d32de30d491d",
+    "assets/characters/hero-generated-r001/generated-32/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_down_0.png": "088a22546a456f15dc683ad7ab2632270b3932050912d5c4ae77a051ef624807",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_down_1.png": "02227d5544b254988d25f62b2d9f757905096e431e1ccfe77319b5130c402c88",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_left_0.png": "bfcf594ea8982155fd1ffafb3fb8b5798a22d912c113be9da1652b9842c72565",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_left_1.png": "c5a78b4f108bf537b82bdc76c0c422f7948a750cd9a901ccb97c168b68761c12",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_right_0.png": "75448955b0b096305295ee07151476fe4d71977d936bab27930c1ccba620bebc",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_right_1.png": "6195a641cd4a9e4bdf081cecdfc6629cd4d9f0b37667fdeb1a91eb89f3b7cd3f",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_up_0.png": "6a6f8e9a89634a1aa56cfed7f53edcbff0bee1315af588c41a9b57f2beedb694",
+    "assets/characters/hero-generated-r001/generated-32/source/hero_up_1.png": "99ab899c80f29c6cdd34490ad7d8b14d2abfb4a37ea1371cb55ac79d214dd93f",
+    "assets/characters/merchant-generated-r001/generated-16/atlas.png": "c5de1298810c1b41276496835b14be6829b04e79c9e1c9ee7db9c9a680ba8cfa",
+    "assets/characters/merchant-generated-r001/generated-16/manifest.json": "e68dc40e684a0ac8863d003c05476d4cb7c7d70b4ca3ebeb243f98fb65a59a9c",
+    "assets/characters/merchant-generated-r001/generated-16/production.json": "8bd99dfe2808b184bd8a96642939b364f173cab3aaef068b8e4c444f95224f4d",
+    "assets/characters/merchant-generated-r001/generated-16/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_down_0.png": "76b8487843b8008cc36635db46048e5b63970343f2719e6778fb34fe928b7b1c",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_down_1.png": "87fdcd60d4cf501b6b7d89b61e488ca515424714134763fc4a4e23f3c1b0c7f3",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_left_0.png": "c89232b5ef2b29203d59f082166c95bb1aa9df5558a5642b8ac96f4ca1ebaab1",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_left_1.png": "93ccff9eb93e3eca0cdce165eaeba52a19a1ddd9db05e16a7915c3229ba03413",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_right_0.png": "c0b565c241d25b8323a97a8ed8f886c11eeac8cda6d776445c05492c2a72f056",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_right_1.png": "a6b3f07c6289823e56e5f736769d01549d95df1dd11081f7ea9dded32b4749f6",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_up_0.png": "afdffcd2c40cd738a637240d869f4061990527688e6e3543bf993cef52f4dce9",
+    "assets/characters/merchant-generated-r001/generated-16/source/merchant_up_1.png": "48cd4c0342bdbef76915e49234be9f73820fd2810ea27b8af11880ad134a265b",
+    "assets/characters/merchant-generated-r001/generated-32/atlas.png": "bb87a96ca875b7fd2f3e79030a5aae4595946f3a88199b29fb09c6802224725d",
+    "assets/characters/merchant-generated-r001/generated-32/manifest.json": "479b2a4c9651054f8e50adc21bcff2b8a9f0d5df075e17a5f958b1d1ed8107f7",
+    "assets/characters/merchant-generated-r001/generated-32/production.json": "b6f3aaa858012a06111ff76ccd9d32d36396c6cd8c9ade3f7ed493014bc892b2",
+    "assets/characters/merchant-generated-r001/generated-32/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_down_0.png": "e0fe3788fdf9b2b06debbf15d7b9a2989ef0a340af1831aa56408c97aacb168f",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_down_1.png": "a858701af7dce7ce02e9ce6af079702961fc193543cf94095ca6aaec326a7d1c",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_left_0.png": "92a753a69890e3efb132c35ddb46181f8c605527b76fc84d905d1f8257814f47",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_left_1.png": "06826fee584fb1500faaa4f12e8191bf7b6f1a2f5510392753b994f223710cd0",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_right_0.png": "0a8e8f1ef84559e7888c634856c22ac38aef00ab6a6bc484a150f6eef59fd3ed",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_right_1.png": "0aee81e1c7d7728efc1e2276a8e7155178511b5d0f8f992c130becb43ae92ce5",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_up_0.png": "c2e41bbd55e364981ad79876dc9e2c28db5338401cd95cd7bd41960c6f718c1a",
+    "assets/characters/merchant-generated-r001/generated-32/source/merchant_up_1.png": "3bbe0b4b15a72f2ef60752e1e84d0f373cb6df843a97a48ec89dcd710db8bf8a",
+    "assets/characters/priest-generated-r001/generated-16/atlas.png": "320a6df80243bc6a47c445d5b495a56d1dda76a8f6eaf58f03fd36970ee09fb1",
+    "assets/characters/priest-generated-r001/generated-16/manifest.json": "2330c49dd7c6b9b71f5da8b8830de2c9ea2f70a2798495ae3ec0bed1c7e43025",
+    "assets/characters/priest-generated-r001/generated-16/production.json": "a9187f69f328b068e9cbabb4a6fbc0bbaaaa68c03ab48d5b2314ebbc01fda9bd",
+    "assets/characters/priest-generated-r001/generated-16/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_down_0.png": "d99679745aefc1e733ef513609067ea4fc94d77e848834c17438d7467af1c047",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_down_1.png": "18831d1dc01c50c2ed3a61b2af3ae59e421456e0c827769fe84eaeaeb484c383",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_left_0.png": "9eb7752397687187af60e1df977e3bd268cf06ada6c5ed92060490ef5e013acb",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_left_1.png": "c6d7f011b763976ac23c171b461c675b8da8a9c931172567d77f0b4f2a21cd4c",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_right_0.png": "7678d7f7af681cc74b539834edace67720675437241ff02aedf3428e5134e8cf",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_right_1.png": "b265e232cd717ecf85212108b8022405b6982b7977af7cd4baf3594035f6dca3",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_up_0.png": "e359123c4f3c82ec59b9699a817452f0a35fc3d5c4881051c7abf5760e3f7e11",
+    "assets/characters/priest-generated-r001/generated-16/source/priest_up_1.png": "7e882a62569901aa4419e8421d7ff95a758ba269eff5d426fc2388de6c8a3d35",
+    "assets/characters/priest-generated-r001/generated-32/atlas.png": "c360934da419ea99f6d7e324241dc306cfa71c4abc0f65f4c95c32f129a322bc",
+    "assets/characters/priest-generated-r001/generated-32/manifest.json": "336e86a8bc66abc02ff551b0f1954594dd24ba62370d1a3924c3de6022ac75de",
+    "assets/characters/priest-generated-r001/generated-32/production.json": "d984ef4fd5a283afa8d2f13d42d9b65a5e73942a07c6c976ca287d313c4f1907",
+    "assets/characters/priest-generated-r001/generated-32/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_down_0.png": "15f625919b433997b474f06bec2cbd0fcdc485e86eb135d92711b94fea01b47b",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_down_1.png": "b6aea706a44014561a7830f3ab5e3f57ff2400d5610b81eded914f92bf9e1a14",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_left_0.png": "43ed3d7558122f5a840a13632f419885b5e362a23c435e7a5bd83af7d581c827",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_left_1.png": "67934b185d3cb25f170a0f1e96843fa141987a392a8a4727985b1dc7c8ae4166",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_right_0.png": "a73427dc09d0f9a40a9d914f874799190bb8b9829b2ec41e8799970facc1e97d",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_right_1.png": "8e34b1eda3d9f7f58c035bb54123bc2aa648a24188b8e6234a0ac1079f974f7a",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_up_0.png": "f178ef60a8c532df7622b638a5cb233bf4440472a64cf310a09bca3d236236bb",
+    "assets/characters/priest-generated-r001/generated-32/source/priest_up_1.png": "f7d21aea63f366475701584f99086d48d03e7f2216a0568622ef8dd8bad51805",
+    "assets/characters/soldier-generated-r001/generated-16/atlas.png": "a8c82f936cb577a918bd195bbda3e20a878fd60d85e49077ec247f7afa598eba",
+    "assets/characters/soldier-generated-r001/generated-16/manifest.json": "d6d4158bc07f410f1652831b248f15ff39564cd61737afbc5f5a9303d9dcbab3",
+    "assets/characters/soldier-generated-r001/generated-16/production.json": "95aadbf67fcff47798d8fc861cee7ca3a4c822ceaa8bf59cea3b597f0bce6fbd",
+    "assets/characters/soldier-generated-r001/generated-16/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_down_0.png": "7a4c19ed0663b73f3e6a153a41f8a7e74ff164e435ba522fc3596128e9efd4af",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_down_1.png": "59a23166835d81c000d9f75035a0715b2552b943d91f82ee6d8e24aa4eb56cd1",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_left_0.png": "bbdcb91555c3427228a67056e38ebf25289b4335c584ae24efca0738f44bfb68",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_left_1.png": "c4bcd38ef8652108f4c140934294e55cea3f96b37e931b6ae9d4cf5c459f0d33",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_right_0.png": "aef9b14b5da99fd3f45663a2176f701eac3ac921f294dd733a6d1c62fdb51ee5",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_right_1.png": "2dfee9eb2e2506db39558f26fe8334066e3a154269e82210050478efde11bf99",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_up_0.png": "35fd12d9a41f9612249a64ea0eb585e08b6c5d99832fb742e89db7aa0e1f14b7",
+    "assets/characters/soldier-generated-r001/generated-16/source/soldier_up_1.png": "06a3b3b335fc9603be46982c1b1655e8b38d82f583ae736d3da09647866797a2",
+    "assets/characters/soldier-generated-r001/generated-32/atlas.png": "0ead588ef4896b443182c366de494945e1fbf6af1730a8dfb72a183adb5a67c8",
+    "assets/characters/soldier-generated-r001/generated-32/manifest.json": "5ec97dcdecf4784ba3e4b023b6b96a6eda964eed58862c20acfee1736fc9604e",
+    "assets/characters/soldier-generated-r001/generated-32/production.json": "846548af7393c975ca5b6df93e2b9e26173a1be1207ead8c64b4e61179dfe0a5",
+    "assets/characters/soldier-generated-r001/generated-32/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_down_0.png": "7d4cd3b38ab291497bfa07862073574edba191df3aa12d38a5f29f494ea88e0c",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_down_1.png": "f6e94ba45e803fb58a4fd7aff59296363fc407939efd1b19fb5ca1e9c23416c7",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_left_0.png": "8c7abbd53b5fd2c8447e9265d6e68ff74a2ad38cf67e8d3a1f6418d56542c33e",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_left_1.png": "25c0f641665bfe7d5c6594e2f2f952aab6265923ea1ba690fb21b5583abaf0c3",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_right_0.png": "37418d72157eba5ef4467d74d1768c3f27853db1eea6b0eaca97a7376ca1b640",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_right_1.png": "24fd34ff39ae8c2340f35d71c734a7c7d32884fb712dec7188cbf0a55292fc8e",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_up_0.png": "9c5e7fd730ec438fbb771f5ee852d47928f599c65334ace003b84c53e637fa13",
+    "assets/characters/soldier-generated-r001/generated-32/source/soldier_up_1.png": "868e09d5819bf82ecce1e6d2dbba1cfd0e1243a0fa788746d967b7696572169c",
+    "assets/characters/villager-generated-r001/generated-16/atlas.png": "b41e7b6bc48916142df917c29af6ecd2520d28aba7a0ed23af5b802d28601470",
+    "assets/characters/villager-generated-r001/generated-16/manifest.json": "3ead59b00276c39a84bef040b77fd91ea0198c7ae0471be7c39e71ee37bae2fe",
+    "assets/characters/villager-generated-r001/generated-16/production.json": "9f063b856f105884b118501799a83b4cd53e724d7b972eb9510ff93b407993e5",
+    "assets/characters/villager-generated-r001/generated-16/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_down_0.png": "a44661d38da516264fb2b50039cebba7444d1c32afd4b216f57d50d307fcf438",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_down_1.png": "c03f2646e39e769085f69cc3e12c19fd2aa959e599cade1630b520a5d43eb78f",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_left_0.png": "03955815d0efb7d75af7aad9120de619bd545ac7bf8c96457a4424a59d0a5733",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_left_1.png": "993c60fa9dc806249b069156e95f9460b378cda2b1d3f3300b90e46dff734b4f",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_right_0.png": "f334a622559fb8f94c42762a7d24984bca20cd1ec0f922b8abb754862ec17d83",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_right_1.png": "eca586e7e406f8b616db1726c1935866f3ffbf73550e9ec1bc03ba1e397fc7c8",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_up_0.png": "ff821e3f3ac031d844eb9360151af23af1aa27e654ca34331930fc8a860d6425",
+    "assets/characters/villager-generated-r001/generated-16/source/villager_up_1.png": "1966c40362b508c95c4ca66e0b17c621670edec6b0c16cb95c2162adc725c3c2",
+    "assets/characters/villager-generated-r001/generated-32/atlas.png": "0b03c2564fff77ee39ca98ef19811a2f4c2b78c7b01b18e3201c9426050e158d",
+    "assets/characters/villager-generated-r001/generated-32/manifest.json": "7fdd24ee0995be623b2db0b6e73aa2d91b0ac21c60f196669841a7070dc4fb9e",
+    "assets/characters/villager-generated-r001/generated-32/production.json": "46718f44353ca9d8634508c2590898be0ee651ef477acc5b16c7318fc1845bde",
+    "assets/characters/villager-generated-r001/generated-32/sample-map.json": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_down_0.png": "1be978e8bf6f36d595cecb48dce44df918d743aefee360c42698e2b633e93391",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_down_1.png": "e45c421bd2843c50c46d03095ce09b486d0e334b64de612d69582e5a4be76c82",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_left_0.png": "e024937059aa269d0028f2b2310acbb0a5a351833fe57bce626ac6043d141b87",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_left_1.png": "dd20035c78a269e204bccfcd7e827a627b5ecae7c0086aed48af63ae903ffab8",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_right_0.png": "a10ac98ce672dbccacb0aca785062fa328b67b44e3a83f3b76d13df3d249b7dd",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_right_1.png": "2b1fa4469ad6694f6f1d75b5d99ff2de5e5c6412c91b4e1588066fd8b59686d1",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_up_0.png": "ce6a612c0e7ae8e1380539dc6a3867c9ff3f4b2e3a381fbc14a2ebf45a4be1a8",
+    "assets/characters/villager-generated-r001/generated-32/source/villager_up_1.png": "b882117158523e0ed4ac0df19f45649df892c46332a4e319c60c2878cf3deaf6",
+    "assets/tilesets/castle-generated-r001/generated-16/manifest.json": "925838ecedc0ae8e0fd062186a9e08c19db6a5d335d95989d99a8d3f75006342",
+    "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png": "bc7ca39b334d8184857191d82ef678c547e53a7e56bacd9ca97f831f0c9443a3",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png": "fcd7d268095073e514d6b8c216f44f58f116f0853cce23f15aa68c34cd5f3abc",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png": "55e1d5abdf711d42cceb20babc8266abe5e45797116e831078bab7c80dbf8b20",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png": "b3b59b5101601cdf5cf8564a57bbbb09d4121f0dd54df15e86dcda4ce4bbe396",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png": "27d30720def26acd03fd195a27fc53c430844b0a118ee96ab5dd64188faf87b4",
+    "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81",
+    "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png": "35b3f9b969684e55af594b99792f88afe10d685f235928fbcc2ae154fe4818c0",
+    "assets/tilesets/castle-generated-r001/generated-32/manifest.json": "95cb0eb4d82a52b87e40d2301f602be872d29e3bfc43fac5f8351a23ceec10c3",
+    "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png": "4070e8f337ae1dab3acbf0136bc94f4335be1533a48e8510d1725bb8e2d61f2d",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png": "b5560cbe9a04366e1a372d8dd7cdeedbf69c35ae5645a3fdb1a13fbe43f253e9",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png": "3e2d5d1e907c13cefb3bc0fd19c574e92a424b143407f59f5a9f39b03a085dbd",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png": "42dada94d0f1ee4e11cba76ebcc3b47afdd33d8ff49c4296220424f43f5f88e4",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png": "5b027b0a00a5c4c0be8d8d2d289dce66bb824e48bdf2ce9d193dfa0bb498daaf",
+    "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a",
+    "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png": "2a8dd8388419364616f4caa901af4319c71568a965465492e5502e86bc58eaed",
+    "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json": "36de0a778ae4ec3f5e7a1122ae63d1a77a53aab00e685d6df3d370c7a4364e68",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png": "b8899c8873a42475ec67a928255c3b813900c0b841a1763aff3ff79a2ba6a3de",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png": "ed06bff0632585f3875576edda352f7047bf0db7fdba600055599366a7faecda",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png": "05cafce925f7eb108e0efaec2def36e29d76fac259cd9b879e495123c0bda33c",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png": "4bfe9e56f515274db9292314bdc8c5106fe532785b93972c4938547ddc579c68",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png": "74bb84e4716675678cb0ea4059a54db8d2b6c867d6e1ecb7337b442198ccf6ec",
+    "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f",
+    "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json": "8b54cfa4e6488b92d94bb81df131628f3f23b756854dc4821cbd5ee0584bb08d",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png": "ffffc779e58add359790d2d3af349813484b251c28a5b44711a24ace93e00af7",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png": "a4951476f1dfcdfd7f4ebcdd80c8ac3443e72d2332894d1d80b2408ebdd732a9",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png": "8a6b6f61cf13976adc2a44b9ad9de15096a37bd82d21debe4ab83299d0a1da44",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png": "1cf1537fc3d4993a675186d403857e48fc544822ee51e693a8aef293b4dc4f0d",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png": "2d211fd22392b815dd84798bfb9d41fff454bb68c1118c2ccc90a08df2bab711",
+    "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6",
+    "assets/tilesets/interior-generated-r001/generated-16/manifest.json": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32",
+    "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c",
+    "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93",
+    "assets/tilesets/interior-generated-r001/generated-32/manifest.json": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956",
+    "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628",
+    "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json": "bfe091c075baf973cd7af45617c459c061a31fa246e0a28db09855f94858caac",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json": "1d5f542e2393ba9a6186794f826b15f33c2455f66e3f628ae89b88d3170489c3",
+    "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+    "assets/tilesets/town-generated-r001/generated-16/manifest.json": "7f2821f2d3c13e6c298605f2d74925f33bdb75036671a7a73c088d1dcc96ee78",
+    "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82",
+    "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png": "308661d0fca5352017eec1a133bf32006206ef29006663365f269cfb51938fd7",
+    "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png": "590e30e505b2cdf8ff2783fdda3fdf7b254ee3c823082dbb9c7787659f6af018",
+    "assets/tilesets/town-generated-r001/generated-32/manifest.json": "28ceee24d5f21101014d07f7195431a01d10120ced5f94e73a2f29004db42e50",
+    "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416",
+    "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png": "5d2a067c6dc48c9a5b1a2bd8e66278d7f7d22c743848781e7f76c9d30a803665",
+    "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png": "3c6cd7c307ccdd47a3d52fa3022dd55444cd4fd46d6931de65385a4f9e57c3b3",
+    "src/asset-library-model.mjs": "ad7b5e5918f194bece7348f7efe6c8b466a493c35cb54f032a4d5161539355f4",
+    "src/tileset-animation.mjs": "e4fe2c301000af99278e908c690153ae6bf38ab418f1a3c04bc3fa6c789a0004",
+    "src/tileset-validation.mjs": "4f7c5fbf6a517dbcb7d131ceaf692933b7562a1d5e66f6c40c6bfbdbf3cbff29",
+    "tileset.html": "91a94f9e87521e968131f8ff7db96b819734dd54898905c8aa0a5ac28c762f58"
+  },
+  "archived": {
+    "source/baseline-catalog.json": "60f8ca6ed36abb6915e282a757e27e03182d9d7bfd7ae97874d69d76bdb03657",
+    "source/baseline-asset-library.test.mjs": "1af3ec961c296a8e771871d8ebbb571a482b768c047741a7403a97e331c04e7d",
+    "source/references/hero-atlas-32.png": "9ca603faa06c540933c969fe845d769a022bcf84dfdbd85a617f3c8202e38609",
+    "source/references/priest-atlas-32.png": "c360934da419ea99f6d7e324241dc306cfa71c4abc0f65f4c95c32f129a322bc",
+    "source/references/villager-atlas-32.png": "0b03c2564fff77ee39ca98ef19811a2f4c2b78c7b01b18e3201c9426050e158d"
+  },
+  "remote_input_checks": [
+    {
+      "path": "assets.html",
+      "git_blob": "f077582b1d49dbcc958bc3efb1ec4fc8b080261f",
+      "sha256": "9fb26d102139ab0318c34ec8610df41f1aa948322e5d3fd30b73d280de93528e"
+    },
+    {
+      "path": "assets/catalog.json",
+      "git_blob": "6727354e6dec3851f22eed2f70cfd7ffba57a2fc",
+      "sha256": "60f8ca6ed36abb6915e282a757e27e03182d9d7bfd7ae97874d69d76bdb03657"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/atlas.png",
+      "git_blob": "99bf98acc435c35a3c677159d64203dfb239487d",
+      "sha256": "fa570c1b20ee45d32e034762ddc0e4ac97324e8cda7c901d5670ae164efe1e33"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/manifest.json",
+      "git_blob": "5dc3ce7ba9347f1de79ff0d2d40f3993f9032fe4",
+      "sha256": "78a7871bc5632c28869048d1e76aa6cbcc96907a7a7976b54b33f2fa498f68ae"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/production.json",
+      "git_blob": "85373989d08cb30550d31d88adc8890527b97bdb",
+      "sha256": "a7687c62d48acbc312150803bbaaced97f224befd2e2e639de89ca1e2cfc32ae"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_down_0.png",
+      "git_blob": "cb3f49b165070192223e64a5249d4e2f47457813",
+      "sha256": "67a35186d7591248db6fcb25e7f55760d602730b7edb8cf21db6c588f26f0734"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_down_1.png",
+      "git_blob": "b20f6c91b85d154993c9548681e7eebf800bc639",
+      "sha256": "5dbd2ea092fb3850e755549de6ee1e8e749a1372d00eaf6683ae2b3154bd6ca6"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_left_0.png",
+      "git_blob": "c4edcbb0770e584aa7c998d4553ee863fcc8db35",
+      "sha256": "d2f20422fef286928d948b92caee29898dc1bd8e24ff45104d097f4f25491bdf"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_left_1.png",
+      "git_blob": "0deab38cb864a2acee8f737a1e68d2d7989ae709",
+      "sha256": "411be0e44729b36827cbbeeccc1b4fad21ab852e6b11b57a0b87acc312bd279b"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_right_0.png",
+      "git_blob": "38eb4d099706c4d36976e79f80c286bc0b84af7b",
+      "sha256": "c0ae9cded340adcbbf292dc3ddc33a2e146b3f194de599650b96d433cc690dd7"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_right_1.png",
+      "git_blob": "ba2a27dbab19f5bce278fb452f5f97d0079684ab",
+      "sha256": "d8be406dd7098b4aa50fa441e702e69bb11c47563742cb46d5fad871de00c116"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_up_0.png",
+      "git_blob": "c67087809e58abe98993d045bfd1af28e88d548e",
+      "sha256": "4de0c37c258e2301c3951d28585ac88ebc727f5b8dcfc4917108e68193645b06"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/source/hero_up_1.png",
+      "git_blob": "7e0658c8ce9b712790189d3b33c579cb93eb2675",
+      "sha256": "15f36caa93a64f6d987f46120902f8b7d6267611da7b42a43968689aff4878a9"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/atlas.png",
+      "git_blob": "46941f02bf5491d16095b9c75e027469cca48ca2",
+      "sha256": "9ca603faa06c540933c969fe845d769a022bcf84dfdbd85a617f3c8202e38609"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/manifest.json",
+      "git_blob": "f2c5a5c687c45faee5f108694d2b56920d97a51c",
+      "sha256": "25800fc6e25b8c75ce57a2abeb172abbad001b9ebb0c89d28a5d1e30a9031fd3"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/production.json",
+      "git_blob": "a5c9fdf4d413c78e49f46e81ebe51dc9510f847a",
+      "sha256": "775849f2b5813c11ef871683438fb3f3e150cbff2ad4aadaf783d32de30d491d"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_down_0.png",
+      "git_blob": "b825128bcc61d79b74cdf0af622ebddf49a58ff0",
+      "sha256": "088a22546a456f15dc683ad7ab2632270b3932050912d5c4ae77a051ef624807"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_down_1.png",
+      "git_blob": "bf8c60cfd0d8e88356792e3350fee860a6ff4509",
+      "sha256": "02227d5544b254988d25f62b2d9f757905096e431e1ccfe77319b5130c402c88"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_left_0.png",
+      "git_blob": "324b51821c81b021f458496b67f226edd32f97c5",
+      "sha256": "bfcf594ea8982155fd1ffafb3fb8b5798a22d912c113be9da1652b9842c72565"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_left_1.png",
+      "git_blob": "fdf699139e75ac0a36a37e5251803ad0daca4096",
+      "sha256": "c5a78b4f108bf537b82bdc76c0c422f7948a750cd9a901ccb97c168b68761c12"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_right_0.png",
+      "git_blob": "ac66d973599cbac280238adbf95819f6b61ca11d",
+      "sha256": "75448955b0b096305295ee07151476fe4d71977d936bab27930c1ccba620bebc"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_right_1.png",
+      "git_blob": "5fd24adf95b8435dcf1d462519f1481061828275",
+      "sha256": "6195a641cd4a9e4bdf081cecdfc6629cd4d9f0b37667fdeb1a91eb89f3b7cd3f"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_up_0.png",
+      "git_blob": "67738c9f3405c4d4bd7a229eee3136bd95eb1231",
+      "sha256": "6a6f8e9a89634a1aa56cfed7f53edcbff0bee1315af588c41a9b57f2beedb694"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/source/hero_up_1.png",
+      "git_blob": "a2f321a10215b80974d84d1f2fbd3185c3464ed2",
+      "sha256": "99ab899c80f29c6cdd34490ad7d8b14d2abfb4a37ea1371cb55ac79d214dd93f"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/atlas.png",
+      "git_blob": "49cc7a58dac66fdae707ca429c33fd588892984f",
+      "sha256": "c5de1298810c1b41276496835b14be6829b04e79c9e1c9ee7db9c9a680ba8cfa"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/manifest.json",
+      "git_blob": "d0f1c49213fdc39593dc4d3091e0d81468141b70",
+      "sha256": "e68dc40e684a0ac8863d003c05476d4cb7c7d70b4ca3ebeb243f98fb65a59a9c"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/production.json",
+      "git_blob": "424149bfb394f97596c87cd62cdbe0c53389bd9d",
+      "sha256": "8bd99dfe2808b184bd8a96642939b364f173cab3aaef068b8e4c444f95224f4d"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_down_0.png",
+      "git_blob": "114f1e21f2ffa4c96836669ddc186539136d5aff",
+      "sha256": "76b8487843b8008cc36635db46048e5b63970343f2719e6778fb34fe928b7b1c"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_down_1.png",
+      "git_blob": "801adc0c1273ec001d4600c4e19c9f37b8d17f76",
+      "sha256": "87fdcd60d4cf501b6b7d89b61e488ca515424714134763fc4a4e23f3c1b0c7f3"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_left_0.png",
+      "git_blob": "032b2b62e05146cb84a7119e3a5194a6b1aff30c",
+      "sha256": "c89232b5ef2b29203d59f082166c95bb1aa9df5558a5642b8ac96f4ca1ebaab1"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_left_1.png",
+      "git_blob": "6a73ab5f1bb8b4739250c9cf95e59a0dc1105ac9",
+      "sha256": "93ccff9eb93e3eca0cdce165eaeba52a19a1ddd9db05e16a7915c3229ba03413"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_right_0.png",
+      "git_blob": "1525b80a91252d7974cf5365ca4229eece5fbc7f",
+      "sha256": "c0b565c241d25b8323a97a8ed8f886c11eeac8cda6d776445c05492c2a72f056"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_right_1.png",
+      "git_blob": "b129e0e3c2531aeea73bb6b6139168729116bc74",
+      "sha256": "a6b3f07c6289823e56e5f736769d01549d95df1dd11081f7ea9dded32b4749f6"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_up_0.png",
+      "git_blob": "24f96f9f79d87e97b9b16948df62f52524c39211",
+      "sha256": "afdffcd2c40cd738a637240d869f4061990527688e6e3543bf993cef52f4dce9"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/source/merchant_up_1.png",
+      "git_blob": "9c47fff43ba2c77ca7576fe0ac1f06f96ff52987",
+      "sha256": "48cd4c0342bdbef76915e49234be9f73820fd2810ea27b8af11880ad134a265b"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/atlas.png",
+      "git_blob": "6759d3762879168e7aae61b74ae3e5f782a7788a",
+      "sha256": "bb87a96ca875b7fd2f3e79030a5aae4595946f3a88199b29fb09c6802224725d"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/manifest.json",
+      "git_blob": "7e1e1678d356385b3cc036b6317855601c11599b",
+      "sha256": "479b2a4c9651054f8e50adc21bcff2b8a9f0d5df075e17a5f958b1d1ed8107f7"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/production.json",
+      "git_blob": "c476964a8c20bb385b799239cc1fa3c8670a0483",
+      "sha256": "b6f3aaa858012a06111ff76ccd9d32d36396c6cd8c9ade3f7ed493014bc892b2"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_down_0.png",
+      "git_blob": "40de805d9757c2648126056118da9a1a584a40ff",
+      "sha256": "e0fe3788fdf9b2b06debbf15d7b9a2989ef0a340af1831aa56408c97aacb168f"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_down_1.png",
+      "git_blob": "b29ee47438a3efb3916496f1259ad7b9d4ec1d5c",
+      "sha256": "a858701af7dce7ce02e9ce6af079702961fc193543cf94095ca6aaec326a7d1c"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_left_0.png",
+      "git_blob": "08a1a2ba3d6376e78dde70e1b465450345d8743c",
+      "sha256": "92a753a69890e3efb132c35ddb46181f8c605527b76fc84d905d1f8257814f47"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_left_1.png",
+      "git_blob": "aaf601d47cb3463713b49fef7e1f36732da270e8",
+      "sha256": "06826fee584fb1500faaa4f12e8191bf7b6f1a2f5510392753b994f223710cd0"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_right_0.png",
+      "git_blob": "b78c2a32c15a4d118a12d76c1cba353fa7a46eca",
+      "sha256": "0a8e8f1ef84559e7888c634856c22ac38aef00ab6a6bc484a150f6eef59fd3ed"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_right_1.png",
+      "git_blob": "5cbf99bb24f56f499359f96396682a722d135bb5",
+      "sha256": "0aee81e1c7d7728efc1e2276a8e7155178511b5d0f8f992c130becb43ae92ce5"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_up_0.png",
+      "git_blob": "c4863de5a4f1580eae4cc6d5341d87c31b717aa3",
+      "sha256": "c2e41bbd55e364981ad79876dc9e2c28db5338401cd95cd7bd41960c6f718c1a"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/source/merchant_up_1.png",
+      "git_blob": "9db3b30edf00c787ee4fe1c1860792ffd373ee8b",
+      "sha256": "3bbe0b4b15a72f2ef60752e1e84d0f373cb6df843a97a48ec89dcd710db8bf8a"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/atlas.png",
+      "git_blob": "b7f44fd48065ae0b5151b7dfea6fca536f83343a",
+      "sha256": "320a6df80243bc6a47c445d5b495a56d1dda76a8f6eaf58f03fd36970ee09fb1"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/manifest.json",
+      "git_blob": "67cbf3eb736a0e41f1b7caa88ac1959e33171f1f",
+      "sha256": "2330c49dd7c6b9b71f5da8b8830de2c9ea2f70a2798495ae3ec0bed1c7e43025"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/production.json",
+      "git_blob": "a88b1af055a319b832585dcdaa9c8714b80a3373",
+      "sha256": "a9187f69f328b068e9cbabb4a6fbc0bbaaaa68c03ab48d5b2314ebbc01fda9bd"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_down_0.png",
+      "git_blob": "f600101863fccdd43a60b02e9436ea40ce41f535",
+      "sha256": "d99679745aefc1e733ef513609067ea4fc94d77e848834c17438d7467af1c047"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_down_1.png",
+      "git_blob": "a09105046c982cfd343b5c73d2cf3fdcbc5bc68a",
+      "sha256": "18831d1dc01c50c2ed3a61b2af3ae59e421456e0c827769fe84eaeaeb484c383"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_left_0.png",
+      "git_blob": "984b0c00199f8a07351c4ac99c26663f633055da",
+      "sha256": "9eb7752397687187af60e1df977e3bd268cf06ada6c5ed92060490ef5e013acb"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_left_1.png",
+      "git_blob": "358893951976c7dabdf3fb2fbb8db8c173fe6460",
+      "sha256": "c6d7f011b763976ac23c171b461c675b8da8a9c931172567d77f0b4f2a21cd4c"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_right_0.png",
+      "git_blob": "ea560cd3c30da4d69d2b1a6316e80a629364c950",
+      "sha256": "7678d7f7af681cc74b539834edace67720675437241ff02aedf3428e5134e8cf"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_right_1.png",
+      "git_blob": "613a9204ccd753b2dea95c0ee5104db95437d86d",
+      "sha256": "b265e232cd717ecf85212108b8022405b6982b7977af7cd4baf3594035f6dca3"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_up_0.png",
+      "git_blob": "c2a890006ee92f4ea519e835914c36316eaf2de3",
+      "sha256": "e359123c4f3c82ec59b9699a817452f0a35fc3d5c4881051c7abf5760e3f7e11"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/source/priest_up_1.png",
+      "git_blob": "d7f50fee42c5c7aa713515cc557570a67475b081",
+      "sha256": "7e882a62569901aa4419e8421d7ff95a758ba269eff5d426fc2388de6c8a3d35"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/atlas.png",
+      "git_blob": "0d6819b090c44a05d81e0f516b76f28e5321cf73",
+      "sha256": "c360934da419ea99f6d7e324241dc306cfa71c4abc0f65f4c95c32f129a322bc"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/manifest.json",
+      "git_blob": "578c5b970963d3afbab9bf9bbc6aeaeb2f8eddaf",
+      "sha256": "336e86a8bc66abc02ff551b0f1954594dd24ba62370d1a3924c3de6022ac75de"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/production.json",
+      "git_blob": "ecb9d74b53b0f455d0724d7a413b79caa1de752a",
+      "sha256": "d984ef4fd5a283afa8d2f13d42d9b65a5e73942a07c6c976ca287d313c4f1907"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_down_0.png",
+      "git_blob": "605f95944cdada20687f9bc195b4d1b07bc50243",
+      "sha256": "15f625919b433997b474f06bec2cbd0fcdc485e86eb135d92711b94fea01b47b"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_down_1.png",
+      "git_blob": "ef8316f3808f21eefa29f02bb00cf030c4a01a60",
+      "sha256": "b6aea706a44014561a7830f3ab5e3f57ff2400d5610b81eded914f92bf9e1a14"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_left_0.png",
+      "git_blob": "a54ba2ce568c4011c30af237712b7514970c8256",
+      "sha256": "43ed3d7558122f5a840a13632f419885b5e362a23c435e7a5bd83af7d581c827"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_left_1.png",
+      "git_blob": "7d1c2cf58eba0353291f5bde67d57d326af28299",
+      "sha256": "67934b185d3cb25f170a0f1e96843fa141987a392a8a4727985b1dc7c8ae4166"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_right_0.png",
+      "git_blob": "55bd7904d853db8aabeb08fcdfd28a9f28eb87d2",
+      "sha256": "a73427dc09d0f9a40a9d914f874799190bb8b9829b2ec41e8799970facc1e97d"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_right_1.png",
+      "git_blob": "62eebe1750eb2b5386d54b6b2f0dbbc5845d2879",
+      "sha256": "8e34b1eda3d9f7f58c035bb54123bc2aa648a24188b8e6234a0ac1079f974f7a"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_up_0.png",
+      "git_blob": "830d59d197bd30be2544c4985d58db8f3fbc7e55",
+      "sha256": "f178ef60a8c532df7622b638a5cb233bf4440472a64cf310a09bca3d236236bb"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/source/priest_up_1.png",
+      "git_blob": "333cd5a871ef465810e0ab4e52cf05cac7246fcd",
+      "sha256": "f7d21aea63f366475701584f99086d48d03e7f2216a0568622ef8dd8bad51805"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/atlas.png",
+      "git_blob": "4790ad64d525b3b0685581317e9695e0cea0142c",
+      "sha256": "a8c82f936cb577a918bd195bbda3e20a878fd60d85e49077ec247f7afa598eba"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/manifest.json",
+      "git_blob": "92fc7e77fab532fac5b161548b8d42f959394c72",
+      "sha256": "d6d4158bc07f410f1652831b248f15ff39564cd61737afbc5f5a9303d9dcbab3"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/production.json",
+      "git_blob": "7dfdca9b0235718223b4ebac3809560413074736",
+      "sha256": "95aadbf67fcff47798d8fc861cee7ca3a4c822ceaa8bf59cea3b597f0bce6fbd"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_down_0.png",
+      "git_blob": "a71e7013e7346ad1aaf9262d4d9084aee59244ed",
+      "sha256": "7a4c19ed0663b73f3e6a153a41f8a7e74ff164e435ba522fc3596128e9efd4af"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_down_1.png",
+      "git_blob": "95577bfe50d1dafa86e7970151b77bd6e12f3c7e",
+      "sha256": "59a23166835d81c000d9f75035a0715b2552b943d91f82ee6d8e24aa4eb56cd1"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_left_0.png",
+      "git_blob": "926f9ffc2459ab1a6e063ba940315b87e501677d",
+      "sha256": "bbdcb91555c3427228a67056e38ebf25289b4335c584ae24efca0738f44bfb68"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_left_1.png",
+      "git_blob": "042831f7b454e0e4ab7e5f85798668bdce8ab7a4",
+      "sha256": "c4bcd38ef8652108f4c140934294e55cea3f96b37e931b6ae9d4cf5c459f0d33"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_right_0.png",
+      "git_blob": "7b61c72f020230393b60dc3870a4a3e95384ad54",
+      "sha256": "aef9b14b5da99fd3f45663a2176f701eac3ac921f294dd733a6d1c62fdb51ee5"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_right_1.png",
+      "git_blob": "157ada7137a6f2f5b67edfdd3d4f8df9d75871c3",
+      "sha256": "2dfee9eb2e2506db39558f26fe8334066e3a154269e82210050478efde11bf99"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_up_0.png",
+      "git_blob": "57c1cde954e824ead80d6b2a166fc6bc638183e1",
+      "sha256": "35fd12d9a41f9612249a64ea0eb585e08b6c5d99832fb742e89db7aa0e1f14b7"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/source/soldier_up_1.png",
+      "git_blob": "c8d97c298907e513168586d4c6656a2a8e0ca9e2",
+      "sha256": "06a3b3b335fc9603be46982c1b1655e8b38d82f583ae736d3da09647866797a2"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/atlas.png",
+      "git_blob": "4207e33554474f7babde9bf64db6cd221c8f38d4",
+      "sha256": "0ead588ef4896b443182c366de494945e1fbf6af1730a8dfb72a183adb5a67c8"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/manifest.json",
+      "git_blob": "a45dfd7160f81dfd70f7e223b4e06ac9be5a5fc4",
+      "sha256": "5ec97dcdecf4784ba3e4b023b6b96a6eda964eed58862c20acfee1736fc9604e"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/production.json",
+      "git_blob": "5dc6adceddc8639368a82af5c033222bfcb50cfc",
+      "sha256": "846548af7393c975ca5b6df93e2b9e26173a1be1207ead8c64b4e61179dfe0a5"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_down_0.png",
+      "git_blob": "0c31fe30fcc5493f4f164a1f42f79c57099f404b",
+      "sha256": "7d4cd3b38ab291497bfa07862073574edba191df3aa12d38a5f29f494ea88e0c"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_down_1.png",
+      "git_blob": "660de9b78e6d160f0ffa75272b9db0d1e8ede16d",
+      "sha256": "f6e94ba45e803fb58a4fd7aff59296363fc407939efd1b19fb5ca1e9c23416c7"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_left_0.png",
+      "git_blob": "1431b0b6f0d358b03845b1d9d58662839ef0118c",
+      "sha256": "8c7abbd53b5fd2c8447e9265d6e68ff74a2ad38cf67e8d3a1f6418d56542c33e"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_left_1.png",
+      "git_blob": "50f4cada5e48a6fee9bc4a022828d4b44f5bb5f3",
+      "sha256": "25c0f641665bfe7d5c6594e2f2f952aab6265923ea1ba690fb21b5583abaf0c3"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_right_0.png",
+      "git_blob": "200759884bb39da9945f3ba43b4820553ff529da",
+      "sha256": "37418d72157eba5ef4467d74d1768c3f27853db1eea6b0eaca97a7376ca1b640"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_right_1.png",
+      "git_blob": "4398466764327f08d8e742ca8b4f7afa928b5989",
+      "sha256": "24fd34ff39ae8c2340f35d71c734a7c7d32884fb712dec7188cbf0a55292fc8e"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_up_0.png",
+      "git_blob": "df1df62210802c51f413d08ce75b45efe3cb293f",
+      "sha256": "9c5e7fd730ec438fbb771f5ee852d47928f599c65334ace003b84c53e637fa13"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/source/soldier_up_1.png",
+      "git_blob": "3bd2dde59db8b2c5baf3517bb1345f7820503e15",
+      "sha256": "868e09d5819bf82ecce1e6d2dbba1cfd0e1243a0fa788746d967b7696572169c"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/atlas.png",
+      "git_blob": "35abf3e873d6c858c9042670543e543138e70e00",
+      "sha256": "b41e7b6bc48916142df917c29af6ecd2520d28aba7a0ed23af5b802d28601470"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/manifest.json",
+      "git_blob": "b96f3499441b3f8e144b170ae8b9d366b72e8b79",
+      "sha256": "3ead59b00276c39a84bef040b77fd91ea0198c7ae0471be7c39e71ee37bae2fe"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/production.json",
+      "git_blob": "44974dd61ecd0ea2f665bae060f72b3cf2ec7dbc",
+      "sha256": "9f063b856f105884b118501799a83b4cd53e724d7b972eb9510ff93b407993e5"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_down_0.png",
+      "git_blob": "ca37f9a30bfb9ea2f34068ab816859c89ae350d5",
+      "sha256": "a44661d38da516264fb2b50039cebba7444d1c32afd4b216f57d50d307fcf438"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_down_1.png",
+      "git_blob": "c149cfc944d1de08e895fad2559d6cd240253eb1",
+      "sha256": "c03f2646e39e769085f69cc3e12c19fd2aa959e599cade1630b520a5d43eb78f"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_left_0.png",
+      "git_blob": "bbfec55b3bba945073d771bda01a5ff9a3263985",
+      "sha256": "03955815d0efb7d75af7aad9120de619bd545ac7bf8c96457a4424a59d0a5733"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_left_1.png",
+      "git_blob": "50389df8ace6685a2a005bc92f9b4253b3c26b40",
+      "sha256": "993c60fa9dc806249b069156e95f9460b378cda2b1d3f3300b90e46dff734b4f"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_right_0.png",
+      "git_blob": "f685c4380fa436d31efd9cee63d409346cf85118",
+      "sha256": "f334a622559fb8f94c42762a7d24984bca20cd1ec0f922b8abb754862ec17d83"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_right_1.png",
+      "git_blob": "af8c4d98a8bd20fa3886ca3f23535b234d5a215f",
+      "sha256": "eca586e7e406f8b616db1726c1935866f3ffbf73550e9ec1bc03ba1e397fc7c8"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_up_0.png",
+      "git_blob": "838df7d35e8a5390c9eb4d23db8207f13d9ad0ef",
+      "sha256": "ff821e3f3ac031d844eb9360151af23af1aa27e654ca34331930fc8a860d6425"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/source/villager_up_1.png",
+      "git_blob": "51d27e13905e757b8973afd80c5f98f65dd8d3dd",
+      "sha256": "1966c40362b508c95c4ca66e0b17c621670edec6b0c16cb95c2162adc725c3c2"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/atlas.png",
+      "git_blob": "34cf52f656c3a9e1d984a6adc406c1a48a91c61a",
+      "sha256": "0b03c2564fff77ee39ca98ef19811a2f4c2b78c7b01b18e3201c9426050e158d"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/manifest.json",
+      "git_blob": "50ccd3dc5f4804c78846db74dfc03381fc9e7f38",
+      "sha256": "7fdd24ee0995be623b2db0b6e73aa2d91b0ac21c60f196669841a7070dc4fb9e"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/production.json",
+      "git_blob": "847813eee61d962795d866140f0c3377b2333ecf",
+      "sha256": "46718f44353ca9d8634508c2590898be0ee651ef477acc5b16c7318fc1845bde"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/sample-map.json",
+      "git_blob": "e7d268f53aca375f510cf5f33f441ef85f556be8",
+      "sha256": "13c2e59efc133a4e02316e5791dcdd7983005f8a9d07298643bc9804a7c135ac"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_down_0.png",
+      "git_blob": "dea8b404c37055e9e2f3c52ced23860908dc111b",
+      "sha256": "1be978e8bf6f36d595cecb48dce44df918d743aefee360c42698e2b633e93391"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_down_1.png",
+      "git_blob": "bb2feaa194a1fdf44acd382949f9819fdba8c4aa",
+      "sha256": "e45c421bd2843c50c46d03095ce09b486d0e334b64de612d69582e5a4be76c82"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_left_0.png",
+      "git_blob": "57e87725584b0533b22be8a6beceac7047beb2c8",
+      "sha256": "e024937059aa269d0028f2b2310acbb0a5a351833fe57bce626ac6043d141b87"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_left_1.png",
+      "git_blob": "635dcb5dff29951e70b4168b6e0ab863d3fea9c7",
+      "sha256": "dd20035c78a269e204bccfcd7e827a627b5ecae7c0086aed48af63ae903ffab8"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_right_0.png",
+      "git_blob": "33405608d4fce6108da4395b55661450d43f7009",
+      "sha256": "a10ac98ce672dbccacb0aca785062fa328b67b44e3a83f3b76d13df3d249b7dd"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_right_1.png",
+      "git_blob": "d8b110544b382223f5fc636968484d09e9a55340",
+      "sha256": "2b1fa4469ad6694f6f1d75b5d99ff2de5e5c6412c91b4e1588066fd8b59686d1"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_up_0.png",
+      "git_blob": "00996cd94ca9a71e4469c0fa5a6f51a06681d602",
+      "sha256": "ce6a612c0e7ae8e1380539dc6a3867c9ff3f4b2e3a381fbc14a2ebf45a4be1a8"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/source/villager_up_1.png",
+      "git_blob": "07aa6b07a79fa755574df4c84d57faf107278f86",
+      "sha256": "b882117158523e0ed4ac0df19f45649df892c46332a4e319c60c2878cf3deaf6"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "git_blob": "5fb02c795e18af379e3b4476e6f4f674ac0e1b48",
+      "sha256": "925838ecedc0ae8e0fd062186a9e08c19db6a5d335d95989d99a8d3f75006342"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png",
+      "git_blob": "865b1bd2e22ec2f237bb3f1ac28b3428b43e5f6f",
+      "sha256": "bc7ca39b334d8184857191d82ef678c547e53a7e56bacd9ca97f831f0c9443a3"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+      "git_blob": "eab8cd57ebd8b42f194f974e7518f59bdd602df8",
+      "sha256": "fcd7d268095073e514d6b8c216f44f58f116f0853cce23f15aa68c34cd5f3abc"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+      "git_blob": "cdc7a7f967ef904b9fdeb0f7c689786d5e4ef853",
+      "sha256": "55e1d5abdf711d42cceb20babc8266abe5e45797116e831078bab7c80dbf8b20"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+      "git_blob": "4dc94c2e61c5a22b8a0a3cf06190db3987094dd1",
+      "sha256": "b3b59b5101601cdf5cf8564a57bbbb09d4121f0dd54df15e86dcda4ce4bbe396"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+      "git_blob": "477f22ebfebf7f27ca86bd675f3bb1761c599e2e",
+      "sha256": "27d30720def26acd03fd195a27fc53c430844b0a118ee96ab5dd64188faf87b4"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+      "git_blob": "b76413e695b2a84587a44665c118dd93adaf21a8",
+      "sha256": "8f70e951c3c35ecb02d9981399cffad8aab129ff4e9e9d2ff47a24684548fa81"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+      "git_blob": "6097413dd89c96612bc0246f969ee7958b73377d",
+      "sha256": "35b3f9b969684e55af594b99792f88afe10d685f235928fbcc2ae154fe4818c0"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "git_blob": "8b0a680964fb9fc8f09bb32b488aa6e457393c20",
+      "sha256": "95cb0eb4d82a52b87e40d2301f602be872d29e3bfc43fac5f8351a23ceec10c3"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png",
+      "git_blob": "94b6418f36ab1384470a6e629fbb34a8cce4da5e",
+      "sha256": "4070e8f337ae1dab3acbf0136bc94f4335be1533a48e8510d1725bb8e2d61f2d"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+      "git_blob": "10148bee665877fecc107d329584fa288783f20f",
+      "sha256": "b5560cbe9a04366e1a372d8dd7cdeedbf69c35ae5645a3fdb1a13fbe43f253e9"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+      "git_blob": "0b90a0bb8b99515e8b5698237097e5faff49af63",
+      "sha256": "3e2d5d1e907c13cefb3bc0fd19c574e92a424b143407f59f5a9f39b03a085dbd"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+      "git_blob": "8477854583783535d3771282b994bb123ef75036",
+      "sha256": "42dada94d0f1ee4e11cba76ebcc3b47afdd33d8ff49c4296220424f43f5f88e4"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+      "git_blob": "809c4ab544254f72e68a240c741adb8fffd610ec",
+      "sha256": "5b027b0a00a5c4c0be8d8d2d289dce66bb824e48bdf2ce9d193dfa0bb498daaf"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+      "git_blob": "363870a97651ec2316c2e9831df6bffafa46711c",
+      "sha256": "1c9160f80f73acf6a0661e3a8eeb125aaffc8685f217d03ca32819c5cb8a709a"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+      "git_blob": "9f791ce4acaed124ab200b2f179baf2978f1e6d8",
+      "sha256": "2a8dd8388419364616f4caa901af4319c71568a965465492e5502e86bc58eaed"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "git_blob": "16e62291b10fdbcc7bb3550e8864a2fecb233ae0",
+      "sha256": "36de0a778ae4ec3f5e7a1122ae63d1a77a53aab00e685d6df3d370c7a4364e68"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png",
+      "git_blob": "7701bc91a89fdbabc36f0e0c318ad34fb4501798",
+      "sha256": "b8899c8873a42475ec67a928255c3b813900c0b841a1763aff3ff79a2ba6a3de"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+      "git_blob": "93e6e7ab558e6206ccbb1ae4cd554d9a67574ceb",
+      "sha256": "4b7288fa0fa44dd89d126c60f27000c64b4cbe5f0385791200ea075bac92b0f9"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+      "git_blob": "ef41fa70f24a0db336671438eb5a56fed96c7b41",
+      "sha256": "ed06bff0632585f3875576edda352f7047bf0db7fdba600055599366a7faecda"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+      "git_blob": "7a64de2fc7521b046a581955f692c0e9373e20d8",
+      "sha256": "05cafce925f7eb108e0efaec2def36e29d76fac259cd9b879e495123c0bda33c"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+      "git_blob": "fb1bf413ecc8be90e65f9a67175da2f3a3b52433",
+      "sha256": "4bfe9e56f515274db9292314bdc8c5106fe532785b93972c4938547ddc579c68"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+      "git_blob": "c38982b4a39fff158113ca6ce0ac7d58a59ee358",
+      "sha256": "74bb84e4716675678cb0ea4059a54db8d2b6c867d6e1ecb7337b442198ccf6ec"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+      "git_blob": "3e5807f8f097dfa33d4bc85bbd2409a623ac34e5",
+      "sha256": "5fea09658fe1cb1a273bd12d5860187b7c2e0d51b0d1bbb92a9010352d98061f"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "git_blob": "42b1c0b274fd481c245cdb4e328c21aee5676841",
+      "sha256": "8b54cfa4e6488b92d94bb81df131628f3f23b756854dc4821cbd5ee0584bb08d"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png",
+      "git_blob": "e8a8983310f9caad84b6edb94e4be51859050adb",
+      "sha256": "ffffc779e58add359790d2d3af349813484b251c28a5b44711a24ace93e00af7"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+      "git_blob": "e2de338a507e0696871998333e0978c1ef900434",
+      "sha256": "a1f96b412626011956575dec0c9fa34d6515f101fa2348a6bcc74bf3d49797fe"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+      "git_blob": "85340e96cfecd220888b95125d58f83c7c9a467b",
+      "sha256": "a4951476f1dfcdfd7f4ebcdd80c8ac3443e72d2332894d1d80b2408ebdd732a9"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+      "git_blob": "32bf0e1dcb08b2d605c6dbd5922503a746ba422e",
+      "sha256": "8a6b6f61cf13976adc2a44b9ad9de15096a37bd82d21debe4ab83299d0a1da44"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+      "git_blob": "e415cddcd4fc077a38a0a2aa96ce090135a48199",
+      "sha256": "1cf1537fc3d4993a675186d403857e48fc544822ee51e693a8aef293b4dc4f0d"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+      "git_blob": "374596ad36e81a8f64c6a30ba55d0cfa34466317",
+      "sha256": "2d211fd22392b815dd84798bfb9d41fff454bb68c1118c2ccc90a08df2bab711"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+      "git_blob": "65cb02bc08d31b380d66dc52183061d47d923892",
+      "sha256": "24c2056a5d0412e87ed0b7a6ee5edce44ce6d3af8458e0c535bdca20aa69b2a6"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "git_blob": "945672d2ec8e99535717c25c88632511d0213c43",
+      "sha256": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+      "git_blob": "16073ff4e5b5a57eb7897f0e7729b46600c094b2",
+      "sha256": "5eb0963c578428838b2ae36fab2abcf592fca7857cafe21e5cd1924d173f5f25"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+      "git_blob": "4a819a9418e426f5b4a6752365fb3ace7925a3f8",
+      "sha256": "1b36eb81dca70f30201ccc054f5b606abb2393da8ab62390f53462d716c6357c"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+      "git_blob": "107ccaca95bf957953eafba3ee1dfed8310c1f24",
+      "sha256": "ac61e8c3ceb50d0beae193321421f7900f63ac6f6c92ed7a48134f08ad485a93"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "git_blob": "c24f8f05ad4502f9fed995b8e6b051cdcbd79ad5",
+      "sha256": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+      "git_blob": "20020b6d2d9f3ca50ba378ca2b4da2435c2d3090",
+      "sha256": "3ab9a15815179b82b1a6e9f6ae382712cf29e566294000f2edc61654a8c379d3"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+      "git_blob": "c5e3daf82e4addb2fed3624c49dec95012f40cc3",
+      "sha256": "1bcd890d02b4fb129eda7c90ee68617c8618c74f2806f3b0ffc6be352cc5f628"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+      "git_blob": "f9ca4e7e3115bfd3f0778413318a96729c2fc740",
+      "sha256": "eca2d78f8ad47e8c41eb51331297683c775406e1b2042e20a9c9396a77bdbfb6"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "git_blob": "2763a73feeea819eecabc439f8a56e35dbee7041",
+      "sha256": "bfe091c075baf973cd7af45617c459c061a31fa246e0a28db09855f94858caac"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+      "git_blob": "9a7d87b2e7294f06c40b73fb931be4d429684e8e",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "git_blob": "0fab4458ed5ed28083fc2913d48995b1ffc83298",
+      "sha256": "1d5f542e2393ba9a6186794f826b15f33c2455f66e3f628ae89b88d3170489c3"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+      "git_blob": "3bee4d1ead67d37bf6e4e54b947be7623d2c7955",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "git_blob": "2b63285c6b4fc9817d83214545c2444873abc126",
+      "sha256": "7f2821f2d3c13e6c298605f2d74925f33bdb75036671a7a73c088d1dcc96ee78"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png",
+      "git_blob": "9a7d87b2e7294f06c40b73fb931be4d429684e8e",
+      "sha256": "46332073bd108c086a29bd034626153772037dd9cb785e6760d63c5e980abe82"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png",
+      "git_blob": "098847149441aa0a7824710cbc8fff68df79fa13",
+      "sha256": "308661d0fca5352017eec1a133bf32006206ef29006663365f269cfb51938fd7"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+      "git_blob": "7d8557c6d2d6890ede8752206d5f3a99d93bf989",
+      "sha256": "590e30e505b2cdf8ff2783fdda3fdf7b254ee3c823082dbb9c7787659f6af018"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "git_blob": "0e298384b9486e64cc15f3780bbbe3eed7a4ef16",
+      "sha256": "28ceee24d5f21101014d07f7195431a01d10120ced5f94e73a2f29004db42e50"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png",
+      "git_blob": "3bee4d1ead67d37bf6e4e54b947be7623d2c7955",
+      "sha256": "11aca8e39754cf615ee8cae9bc0ed452dcc3015cc8f7f9b8196dd3abed937416"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png",
+      "git_blob": "04fc93c8d27e3314893d7b72c1bcfecbaf9e5d7f",
+      "sha256": "5d2a067c6dc48c9a5b1a2bd8e66278d7f7d22c743848781e7f76c9d30a803665"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+      "git_blob": "f93281b0fb022aaa71e24b2a848938892544205f",
+      "sha256": "3c6cd7c307ccdd47a3d52fa3022dd55444cd4fd46d6931de65385a4f9e57c3b3"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "git_blob": "9fb6046e319832d6394b0d39c8fa9a481b1e0482",
+      "sha256": "ad7b5e5918f194bece7348f7efe6c8b466a493c35cb54f032a4d5161539355f4"
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "git_blob": "a65e031fa9a13ce9eb46cdcaf9715c476147528e",
+      "sha256": "e4fe2c301000af99278e908c690153ae6bf38ab418f1a3c04bc3fa6c789a0004"
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "git_blob": "0bf9b3412286acd512fde7044b0d917ceb750b5f",
+      "sha256": "4f7c5fbf6a517dbcb7d131ceaf692933b7562a1d5e66f6c40c6bfbdbf3cbff29"
+    },
+    {
+      "path": "test/asset-library.test.mjs",
+      "git_blob": "4b0a8a3ae2e6ab7b98fd1e3c47c9bf0747bebf71",
+      "sha256": "1af3ec961c296a8e771871d8ebbb571a482b768c047741a7403a97e331c04e7d"
+    },
+    {
+      "path": "tileset.html",
+      "git_blob": "38c6b9d4f69e82572e28b28584faae34af806aa7",
+      "sha256": "91a94f9e87521e968131f8ff7db96b819734dd54898905c8aa0a5ac28c762f58"
+    }
+  ]
+}
