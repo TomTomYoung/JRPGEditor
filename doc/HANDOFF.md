@@ -5,9 +5,9 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #97](https://github.com/TomTomYoung/DQ1Editor/pull/97) のmaster反映を確認しました。基準commitは `d069a27272f77344a223c2e671c619a49429d8fc` です。
+2026-10-10 (JST) に [PR #98](https://github.com/TomTomYoung/DQ1Editor/pull/98) のmaster反映を確認しました。基準commitは `c886eb66755dbc7bdce72220979840eeb4f57581` です。
 
-PR #97反映後のmaster `d069a27272f77344a223c2e671c619a49429d8fc` を基準に、[追加状態アイコン6用途r001](./ui-status-icons-generated-r001.md)を制作しました。毒・睡眠・沈黙・呪い・強化・弱化、32px原稿/16px派生・計12PNG、共通16色・二値透過の独立candidateです。全12PNG保存/編集書出し・96合成のRGBA一致を確認し、素材管理は92件。次は制作計画10.49で残課題の再棚卸しと次バッチ選定を行います。
+PR #98反映後のmaster `c886eb66755dbc7bdce72220979840eeb4f57581` を基準に、[素材の再棚卸しr001](./content-inventory-r001.md)を完了しました。92コレクション・2,441画像参照・既存人物80PNGを照合し、次バッチを女性村人（villager_female）の4方向×2コマ、32px/16px計16PNGに決定。今回は原画0・production PNG追加0、catalog92件を保持。次は制作計画10.50の原画制作です。
 
 詳細進捗:
 
@@ -286,6 +286,7 @@ UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 全身ワープ・level_up scope r001: 全身被覆・80/160px・各6コマ・720/840msを検証済み
 全身ワープ・level_up generated r001: 各6コマ160/80px・計24PNG、独立candidate。最低戦闘10用途が充足
 追加状態アイコンgenerated r001: 6用途・32/16px各6枚、計12PNG、96合成・全保存/書出し検証済み、candidate
+再棚卸し r001: 416入力照合、92件・2,441画像参照、既存歩行80PNGを確認。女性村人を次バッチに選定
 素材管理は合計92コレクション
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
@@ -295,10 +296,10 @@ UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 次の素材制作工程:
 
 ```text
-残課題の再棚卸しと次バッチ選定（92コレクション・追加NPC・装飾・品目一覧の確認）
+女性村人 villager_female の4方向×2コマ原画制作（32px/16px・計16PNG、制作後94コレクション）
 ```
 
-次工程の確認範囲は [制作計画10.49](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+次バッチの制作・検証範囲は [制作計画10.50](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -324,7 +325,7 @@ barrier
 地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足
 城内・ダンジョンの基本壁と、町の土道・石道は16状態autotile済み
 室内は矩形用の手動配置17壁部材を保持し、同一床用の間仕切り16状態を木床・石床別にcandidate制作済み
-ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。次は残課題の再棚卸しと次バッチ選定（制作計画10.49）
+ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。再棚卸しを完了し、次は女性村人の原画制作（制作計画10.50）
 町・室内の壁差分、窓/扉合成、多方向扉、角の岸・橋下の水は別工程
 追加NPC・特殊動作、地域の追加装飾、追加UI icon、戦闘effect、正式採用・ゲーム適用は残課題
 ```
@@ -420,7 +421,7 @@ git diff --check
 
 monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
 
-過去の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。P1の過去の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。室内間仕切りは[制作・検証記録](./interior-wall-autotile-generated-r001.md)に全112PNG保存/書出し、関連Node111件、259ファイル再現を保存しました。過去の[P1/UI範囲確認](./p1-minimum-ui-scope-r001.md)では当時の75 tileset・860PNG・UIのメモリ内定義fixtureを検査しました。今回の[追加状態アイコン範囲確認](./ui-status-icon-scope-r001.md)では、212依存照合・既存89 tilesetの意味往復・72既存PNGのデコード・UI26枚/Atlas一致・次回のメモリ内2定義・24セルの配置を検証しました。寸法図のブラウザ表示、6検査出力再現、関連Node27件・静的検査が成功。続く[状態アイコン制作](./ui-status-icons-generated-r001.md)では223依存・190出力再現・全12PNG保存/編集書出し・96合成のRGBA一致・144ラベル・24 UI条件を検証しました。既存90件を保持しcatalog92件、全91 tileset意味往復、関連Node27件・静的検査成功。全体CIの対象headと結果は今回のPR本文へ記録します。Track A/Cの残課題全体の完了を意味しません。
+過去の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。P1の過去の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。室内間仕切りは[制作・検証記録](./interior-wall-autotile-generated-r001.md)に全112PNG保存/書出し、関連Node111件、259ファイル再現を保存しました。過去の[P1/UI範囲確認](./p1-minimum-ui-scope-r001.md)では当時の75 tileset・860PNG・UIのメモリ内定義fixtureを検査しました。今回の[追加状態アイコン範囲確認](./ui-status-icon-scope-r001.md)では、212依存照合・既存89 tilesetの意味往復・72既存PNGのデコード・UI26枚/Atlas一致・次回のメモリ内2定義・24セルの配置を検証しました。寸法図のブラウザ表示、6検査出力再現、関連Node27件・静的検査が成功。続く[状態アイコン制作](./ui-status-icons-generated-r001.md)では223依存・190出力再現・全12PNG保存/編集書出し・96合成のRGBA一致・144ラベル・24 UI条件を検証しました。既存90件を保持しcatalog92件、全91 tileset意味往復、関連Node27件・静的検査成功。全体CIの対象headと結果は今回のPR本文へ記録します。今回の[再棚卸し](./content-inventory-r001.md)では基準入力416件・全91 tileset・2,441画像参照・歩行80PNG/10 Atlasを照合。次バッチのメモリ内2定義・80時間境界・catalog100/101件境界を検査しました。9出力再現・関連Node30件・静的検査成功。最新headの全体CIは今回のPR本文へ記録します。Track A/Cの残課題全体の完了を意味しません。
 
 ---
 
@@ -440,7 +441,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
 → 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。次は残課題の再棚卸しと次バッチ選定（制作計画10.49）
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。再棚卸しを完了し、次は女性村人の原画制作（制作計画10.50）
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

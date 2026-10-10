@@ -1,0 +1,64 @@
+{
+  "base_commit": "c886eb66755dbc7bdce72220979840eeb4f57581",
+  "scope": "41 tracked application/build HTML/JS/MJS/JSON files outside assets, doc and tests; source paths are recorded in baseline.json",
+  "files_scanned": 41,
+  "pattern": "item_id|requires_item|shop_id|\\bweapons?\\b|\\barmou?rs?\\b|\\bequipment\\b|道具|武器|防具",
+  "matches": [
+    {
+      "path": "index.html",
+      "line": 305,
+      "text": "type:{ const:\"chest\" }, item_id:{ type:\"string\" }, gold:{ type:\"integer\", minimum:0, default:0 }, flag_id:{ type:\"string\" }"
+    },
+    {
+      "path": "index.html",
+      "line": 310,
+      "text": "{ title:\"door\", type:\"object\", required:[\"type\",\"requires_item\"], properties:{"
+    },
+    {
+      "path": "index.html",
+      "line": 311,
+      "text": "type:{ const:\"door\" }, requires_item:{ type:\"string\", enum:[\"magic_key\"] }, flag_id:{ type:\"string\" }"
+    },
+    {
+      "path": "index.html",
+      "line": 325,
+      "text": "{ title:\"shop\", type:\"object\", required:[\"type\",\"shop_id\"], properties:{"
+    },
+    {
+      "path": "index.html",
+      "line": 326,
+      "text": "type:{ const:\"shop\" }, shop_id:{ type:\"string\" }"
+    },
+    {
+      "path": "index.html",
+      "line": 826,
+      "text": "\"chest\": ()=>{ add(\"item_id\",\"item_id\"); add(\"gold\",\"gold\",\"number\"); add(\"flag_id\",\"flag_id\"); },"
+    },
+    {
+      "path": "index.html",
+      "line": 828,
+      "text": "\"door\": ()=>{ addSel(\"requires_item\",\"requires_item\",[\"magic_key\"]); add(\"flag_id\",\"flag_id\"); },"
+    },
+    {
+      "path": "index.html",
+      "line": 833,
+      "text": "\"shop\": ()=>{ add(\"shop_id\",\"shop_id\"); },"
+    },
+    {
+      "path": "index.html",
+      "line": 855,
+      "text": "chest:[\"item_id\",\"gold\",\"flag_id\"],"
+    },
+    {
+      "path": "index.html",
+      "line": 857,
+      "text": "door:[\"requires_item\",\"flag_id\"],"
+    },
+    {
+      "path": "index.html",
+      "line": 862,
+      "text": "shop:[\"shop_id\"],"
+    }
+  ],
+  "manual_conclusion": "アプリの宝箱item_id・扉requires_item/magic_key・shop_idの参照はある。網羅的な道具/武器/防具の品目表とicon対応表は、この範囲と登録catalogで確認できない。総必要icon数を確定しない。"
+}

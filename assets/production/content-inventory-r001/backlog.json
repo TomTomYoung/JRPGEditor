@@ -1,0 +1,230 @@
+{
+  "minimum_sets": {
+    "field_and_four_regions": "candidate-produced-with-placement-constraints",
+    "hero_and_four_npc_roles": "candidate-produced",
+    "objects_12_roles": "candidate-produced-including-8-reuse-roles",
+    "P1_minimum": "candidate-produced-with-connection-constraints",
+    "UI_minimum_5_and_status_6": "candidate-produced",
+    "battle_backgrounds_7": "candidate-produced",
+    "battle_effects_10": "candidate-produced"
+  },
+  "mobile_npc": [
+    {
+      "archetype": "villager_male",
+      "status": "candidate-produced"
+    },
+    {
+      "archetype": "villager_female",
+      "status": "planned-next"
+    },
+    {
+      "archetype": "soldier_guard",
+      "status": "candidate-produced"
+    },
+    {
+      "archetype": "elder",
+      "status": "not-produced"
+    },
+    {
+      "archetype": "merchant",
+      "status": "candidate-produced"
+    },
+    {
+      "archetype": "priest_healer",
+      "status": "candidate-produced"
+    },
+    {
+      "archetype": "mage",
+      "status": "not-produced"
+    },
+    {
+      "archetype": "child",
+      "status": "not-produced"
+    }
+  ],
+  "special_roles": {
+    "roles": [
+      "king",
+      "princess",
+      "innkeeper",
+      "shopkeeper",
+      "quest_npc"
+    ],
+    "status": "dedicated-art-not-produced; reuse-or-new-design-unresolved",
+    "total_frames": null
+  },
+  "hero_special_actions": {
+    "actions": [
+      "idle",
+      "attack",
+      "item_use",
+      "hurt"
+    ],
+    "status": "not-produced",
+    "total_frames": null
+  },
+  "regional_extra_design_slots": [
+    {
+      "key": "town/barrel",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "town/crate",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "town/lamp",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "town/bench",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "town/small_garden",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "town/stone_border",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/cupboard",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/pot",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/barrel",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/crate",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/bookshelf",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/window",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "interior/plant",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "castle/brazier",
+      "status": "candidate-produced",
+      "note": "透過brazier-generated-r001を共用"
+    },
+    {
+      "key": "castle/banner",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "castle/statue",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "castle/window",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "castle/bookshelf",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/pit",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/crack",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/rubble",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/pillar",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/water_pool",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/moss_floor",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    },
+    {
+      "key": "dungeon/bones",
+      "status": "scope-or-reuse-review",
+      "note": "地域の追加設計枠。既存部材の共用と形状展開を確定するまで新規PNG数を決めない。"
+    }
+  ],
+  "item_equipment": {
+    "status": "roster-and-display-policy-unresolved",
+    "total_icons": null,
+    "evidence": [
+      "index.html: chest.item_id is a free string",
+      "index.html: door.requires_item enum contains magic_key",
+      "index.html: shop.shop_id is a free string"
+    ],
+    "decision": "鍵1参照を全品目表やicon発注数とみなさない。女性村人を先に選ぶ。"
+  },
+  "optional_polish": [
+    "weather_rain",
+    "weather_snow",
+    "weather_fog",
+    "screen_vignette",
+    "water_reflection",
+    "animated_flag",
+    "special_quest_object",
+    "boss_arena_decoration",
+    "opening_key_visual",
+    "ending_key_visual",
+    "portrait_dialogue"
+  ],
+  "implementation_boundaries": [
+    "正式採用とゲーム適用",
+    "NPC移動・会話・各サービス",
+    "状態計算・重ね掛け・解除・effect発火",
+    "角の岸・橋下水・異素材境界・多方向扉などの接続方式",
+    "Track A/Cの実装残課題"
+  ],
+  "reuse_cautions": [
+    "男性村人は汎用villagerの充足に数え、別の未制作villager枠を追加しない。",
+    "城内brazierは既存透過篝火を共用。",
+    "室内shelfは存在するがbookshelf専用品の完了とは自動判定しない。",
+    "町の窓・城内の柱・ダンジョン床の割れや壁の苔を、別地域の追加窓/柱/床苔へ自動計上しない。",
+    "戦闘effectとmap光、静的状態iconを別用途として管理。"
+  ]
+}
