@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "date": "2026-10-10",
+  "commands": [
+    {
+      "command": "node --test test/asset-library.test.mjs test/tileset-validation.test.mjs",
+      "tests": 27,
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "command": "node test/p0-static-check.mjs",
+      "passed": true
+    }
+  ],
+  "full_suite": "Recorded for exact PR head in PR body after GitHub CI; local checkout is partial."
+}

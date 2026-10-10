@@ -1,0 +1,244 @@
+{
+  "method": "alpha128 bounds -> centered integer square crop -> BOX24 -> place(4,4) in32 -> family-limited shared palette/alpha128 -> BOX16 -> same palette/alpha128",
+  "raw_alpha_normalized_before_resizing": false,
+  "alpha_threshold": 128,
+  "dither": false,
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "source_target_sizes": [
+    32,
+    16
+  ],
+  "subjects": {
+    "status_poison": {
+      "raw_path": "source/raw/status_poison.png",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "alpha128_bounds": [
+        340,
+        291,
+        994,
+        1039
+      ],
+      "square_crop": [
+        293,
+        291,
+        1041,
+        1039
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    "status_sleep": {
+      "raw_path": "source/raw/status_sleep.png",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "alpha128_bounds": [
+        206,
+        156,
+        1034,
+        1098
+      ],
+      "square_crop": [
+        149,
+        156,
+        1091,
+        1098
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    "status_silence": {
+      "raw_path": "source/raw/status_silence.png",
+      "raw_size": [
+        1330,
+        1182
+      ],
+      "alpha128_bounds": [
+        172,
+        180,
+        1158,
+        1023
+      ],
+      "square_crop": [
+        172,
+        108,
+        1158,
+        1094
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        10,
+        11
+      ]
+    },
+    "status_curse": {
+      "raw_path": "source/raw/status_curse.png",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "alpha128_bounds": [
+        145,
+        149,
+        1109,
+        1107
+      ],
+      "square_crop": [
+        145,
+        146,
+        1109,
+        1110
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        12,
+        13
+      ]
+    },
+    "status_buff": {
+      "raw_path": "source/raw/status_buff.png",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "alpha128_bounds": [
+        201,
+        145,
+        1053,
+        1113
+      ],
+      "square_crop": [
+        143,
+        145,
+        1111,
+        1113
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "status_debuff": {
+      "raw_path": "source/raw/status_debuff.png",
+      "raw_size": [
+        1254,
+        1254
+      ],
+      "alpha128_bounds": [
+        119,
+        196,
+        1135,
+        1098
+      ],
+      "square_crop": [
+        119,
+        139,
+        1135,
+        1155
+      ],
+      "resize": [
+        24,
+        24
+      ],
+      "placement32": [
+        4,
+        4
+      ],
+      "palette_indices": [
+        0,
+        1,
+        14,
+        15
+      ]
+    }
+  },
+  "pixel_edits": [
+    {
+      "stage": "32-feature-preservation",
+      "subjects": [
+        "status_silence",
+        "status_curse"
+      ],
+      "reason": "BOX16 weakened the generated diagonal and internal crack",
+      "method": "within existing alpha, expand generated ivory slash with four-neighbour dilation inside x+y27..34; expand generated interior navy crack by one neighbour after two alpha erosions",
+      "alpha_changed": false
+    },
+    {
+      "stage": "16-source-footprint-contrast",
+      "subjects": "all6",
+      "method": "on existing16 alpha boundary, restore navy when any source32 2x2 sample has navy; for silence restore ivory when at least2 source32 footprint pixels are ivory",
+      "alpha_changed": false
+    },
+    {
+      "stage": "32-feature-preservation",
+      "subjects": [
+        "status_debuff"
+      ],
+      "reason": "Improve the interior arrow against the existing dark UI panel at16px",
+      "method": "promote existing shadow palette14 to planned lighter palette15 inside one-pixel alpha erosion; keep outline, silhouette and palette unchanged",
+      "alpha_changed": false
+    }
+  ]
+}

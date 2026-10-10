@@ -5,7 +5,7 @@
 
 この文書は、monster 40体のpixel-art / high-detail生成完了後に、ゲームとして実際に画面を成立させるために次に作るvisual assetを整理する正本です。
 
-PR #95反映後のmaster `52e6e361e1c8a57693c95aca803fdb902d34e86d` を基準に、[全身ワープ・レベルアップr001](./battle-effect-fullbody-generated-r001.md)を制作しました。各6コマ・160px原稿/80px派生・計24PNG、共通16色・二値透過の独立candidateです。可視下端基準で全身を囲み、ワープ720ms・レベルアップ840ms。6,720合成、全24PNG保存/編集書出し、素材管理/編集の全時間コマを検証しました。素材管理90件、戦闘effect最低10用途がcandidateで揃いました。次は追加状態アイコン6用途の制作範囲確認です。
+PR #97反映後のmaster `d069a27272f77344a223c2e671c619a49429d8fc` を基準に、[追加状態アイコン6用途r001](./ui-status-icons-generated-r001.md)を制作しました。毒・睡眠・沈黙・呪い・強化・弱化、32px原稿/16px派生・計12PNG、共通16色・二値透過の独立candidateです。全12PNG保存/編集書出し・96合成のRGBA一致を確認し、素材管理は92件。次は制作計画10.49で残課題の再棚卸しと次バッチ選定を行います。
 
 現在の大きな状況:
 
@@ -61,7 +61,10 @@ Battle effect scope r001         初回の配置・時間方式を確定 / 設�
 Battle effect basic r001         打撃・炎・回復各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
 Battle effect elements r001      氷・雷・毒各4コマ / 64px原稿・32px派生 / 計24PNG / candidate
 Battle effect status scope r001 強化・弱化の仕様・配置・時間検証 / 原画0 / catalog86保持
-UI / effect                     UI最低5用途・松明・暖炉・篝火・ワープ光candidate制作済み
+Battle effect status r001       強化・弱化各4コマ / 64/32px / 計16PNG / candidate
+Battle effect fullbody r001     ワープ・level_up各6コマ / 160/80px / 計24PNG / candidate
+UI status icons r001            静的6用途 / 32/16px各6枚・計12PNG / candidate / catalog92
+UI / effect                     UI最低5用途・状態6用途・戦闘最低10用途・map光candidate制作済み
 ```
 
 フィールド用の旧86枚は実在し、水際・アニメーションもあります。2026-10-04の比較素材は生成版とAIPaint直接作画版を両方保持します。地域別の最低部材と主人公の歩行素材はcandidate制作済みで、村人の歩行素材もcandidate制作済みで、兵士もcandidate制作済みで、商人もcandidate制作済みで、僧侶・治療役もcandidate制作済みで、最小構成と補足配置の表示検証が完了し、松明4フレームもcandidate制作済みで、暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済みです。現在の不足は [asset-missing-list.md](./asset-missing-list.md)、今回の比較と制作手順は [map-chip-method-comparison.md](./map-chip-method-comparison.md) に記録します。
@@ -976,13 +979,21 @@ ID0〜3氷、4〜7雷、8〜11毒。各寸法12枚、4列×3行Atlas（256×192/
 
 212依存照合、既存72PNGのデコードとUI26枚/Atlas一致、既存89 tilesetの意味往復、次バッチのメモリ内6枚×2定義を検査。横一列/2段×2寸法の24セル・312領域対は交差0、寸法図の既存枠参照109部材・9画像をChromiumで確認しました。6出力再現、関連Node27件・静的検査成功。原画0・production PNG追加0、catalog90件を保持。図形検査を完成アイコンの識別性判定とはしません。
 
-### 10.48 次工程: 追加状態アイコン6用途の原画制作
+### 10.48 完了: 追加状態アイコン6用途の原画制作
 
-[次バッチ定義](../assets/production/ui-status-icon-scope-r001/next-batch.json)に従い、`assets/ui/ui-status-icons-generated-r001/` に組込み画像生成→ドット化で6原画題材を制作します。完成32pxからBOX16pxを派生し、全12PNGを保存。ID0〜5、Atlas3×2（96×64/48×32）、sample3×2、animation/autotile0、candidate2追加でcatalog92件、user_approved=false。
+[制作・検証記録](./ui-status-icons-generated-r001.md)で毒・睡眠・沈黙・呪い・強化・弱化の原画6点を組込み画像生成し、32px原稿/完成32pxからBOX16px派生、計12PNGを制作しました。全原画・実送信英日プロンプト・参照・固定正方形切出し・減色・30段階2,851変更画素を保持しました。呪いの亀裂、沈黙の斜線、弱化の明度を補正し、16pxの輪郭を原稿の2×2画素に基づき保持しました。
 
-全原画・実送信英日プロンプト・参照・切出し/縮小/減色・全補正座標を保持。16px原寸と整数倍・グレースケールで形を比較し、既存UIの矢印と静的状態記号を見分けます。明暗/市松、既存UI枠の横一列/2段、全6/1/0表示を検証。文字は別描画、全12PNGの素材管理保存/編集書出し、既存90件保持、再現と全体CIを確認します。
+共通16色・二値alpha・透明RGB0・余白4/2px。ID0〜5、Atlas/sample3×2、animation/autotile0、独立candidate2追加でcatalog92件、user_approved=false。既存90件保持、全91 tilesetの意味往復を確認しました。
 
-UI最低5用途・戦闘背景7題材・戦闘effect最低10用途を未制作として数え直しません。状態計算・重ね掛け・解除・能力別強化/弱化・発火・対象選択・音・正式採用/ゲーム適用は別工程です。
+223依存照合、190出力再現、12保存/編集書出し全画素一致。横一列/2段・明暗/市松・全6/各1/0の96合成がPillow参照とRGBA一致、実描画144ラベル、原寸/3倍24 UI条件、モバイル2画面の横溢れ0。16px原寸・4倍・グレースケールと既存三角矢印/effect比較を確認。関連Node27件・静的検査成功。全体CIは今回のPR本文へ記録します。
+
+### 10.49 次工程: 残課題の再棚卸しと次バッチ選定
+
+現在の92コレクション、制作計画と不足一覧を基準masterへ照合し、candidate制作済み・未制作・任意拡張・ゲーム実装待ちを分けます。P0/P1最低素材、UI最低5用途・追加状態6用途、戦闘背景7題材・戦闘effect最低10用途を未制作として数え直しません。
+
+追加NPC・特殊動作、地域装飾、品目アイコンなどの根拠を確認し、次の1バッチを用途・寸法・枚数・再利用・検証条件まで具体化します。道具・武器・防具は実際の品目一覧と表示方式を確認するまで総数を決めません。品目一覧が未定なら、根拠が揃う他の残課題から選定します。現在のcatalog上限などconsumerの制約も確認します。
+
+この棚卸しで原画を先行発注せず、次バッチ定義と検証資料を残します。正式採用・ゲーム適用、状態計算・発火・解除、Track A/Cの実装残課題は素材制作完了と区別します。
 
 ---
 
