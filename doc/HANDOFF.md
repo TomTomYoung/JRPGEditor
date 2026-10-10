@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #98](https://github.com/TomTomYoung/DQ1Editor/pull/98) のmaster反映を確認しました。基準commitは `c886eb66755dbc7bdce72220979840eeb4f57581` です。
+2026-10-10 (JST) に [PR #99](https://github.com/TomTomYoung/DQ1Editor/pull/99) のmaster反映を確認しました。基準commitは `9a3f123ecd89f9a47a460d5983593fab4358dd2c` です。
 
 PR #98反映後のmaster `c886eb66755dbc7bdce72220979840eeb4f57581` を基準に、[素材の再棚卸しr001](./content-inventory-r001.md)を完了しました。92コレクション・2,441画像参照・既存人物80PNGを照合し、次バッチを女性村人（villager_female）の4方向×2コマ、32px/16px計16PNGに決定。今回は原画0・production PNG追加0、catalog92件を保持。次は制作計画10.50の原画制作です。
 
