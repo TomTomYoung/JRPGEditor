@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-10",
+  "reviewer": "Codex",
+  "generation_mode": "built-in",
+  "inspected": [
+    "source/raw/status_poison.png",
+    "source/raw/status_sleep.png",
+    "source/raw/status_silence.png",
+    "source/raw/status_curse.png",
+    "source/raw/status_buff.png",
+    "source/raw/status_debuff.png",
+    "evidence/contact-16.png",
+    "evidence/contact-16-grayscale.png",
+    "evidence/comparison-16.png",
+    "evidence/comparison-32.png",
+    "evidence/preview-16-row-dark-3x.png",
+    "evidence/preview-32-grid-light-1x.png"
+  ],
+  "observations": [
+    "毒の泡が16pxで1px離れ、三日月の右開口・沈黙の明色斜線・呪いの閉じた菱形と内部線が残る。",
+    "強化の連続下台座と弱化の分割上台座は、既存メニューの三角形と形が異なる。",
+    "弱化の軸を計画パレットの明色へ調整後、暗い枠内でも上下方向を確認できる。",
+    "グレースケールでも6用途は外形・開口・台座で区別できる。16pxの呪いの内部線は細部が少なく、状態名を併用する。",
+    "32pxの2段表示と16pxの横一列表示で文字と記号が重ならない。"
+  ],
+  "limitations": [
+    "目視結果はcandidateの制作確認であり、ユーザー承認や全ての表示環境での可読性保証ではない。"
+  ],
+  "user_approved": false,
+  "environment": {
+    "node": "24.19.0",
+    "pillow": "12.3.0",
+    "numpy": "2.3.5",
+    "font": "Noto Sans JP via DQ1_FONT_CSS"
+  }
+}

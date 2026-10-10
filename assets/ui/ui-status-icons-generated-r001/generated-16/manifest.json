@@ -1,0 +1,173 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "ui-status-icons-generated-r001-16",
+  "name": "状態アイコン6用途 / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 48,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "status_poison",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_poison.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_poison.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "status_sleep",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_sleep.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_sleep.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "status_silence",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_silence.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_silence.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "status_curse",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_curse.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_curse.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "status_buff",
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_buff.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_buff.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "status_debuff",
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "tags": [
+        "ui",
+        "status",
+        "static",
+        "candidate"
+      ],
+      "group": "status",
+      "source": {
+        "kind": "generated",
+        "path": "source/status_debuff.png",
+        "derived": true,
+        "original_repository_path": "assets/ui/ui-status-icons-generated-r001/source/raw/status_debuff.png",
+        "conversion_repository_path": "assets/ui/ui-status-icons-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/ui/ui-status-icons-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "groups": [],
+  "animations": [],
+  "autotiles": []
+}

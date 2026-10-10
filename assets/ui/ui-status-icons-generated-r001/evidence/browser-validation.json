@@ -1,0 +1,3264 @@
+{
+  "passed": true,
+  "date": "2026-10-10",
+  "collections": [
+    {
+      "collection": "ui-status-icons-generated-r001-32",
+      "tiles": 6,
+      "animations": 0,
+      "autotiles": 0,
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "ui-status-icons-generated-r001-32-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "ui-status-icons-generated-r001-32-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "filename": "ui-status-icons-generated-r001-32-2.png",
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "filename": "ui-status-icons-generated-r001-32-3.png",
+          "pixel_match": true
+        },
+        {
+          "id": 4,
+          "filename": "ui-status-icons-generated-r001-32-4.png",
+          "pixel_match": true
+        },
+        {
+          "id": 5,
+          "filename": "ui-status-icons-generated-r001-32-5.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 2,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 3,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 4,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 5,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 8,
+      "editor_tiles": 6,
+      "editor_names": [
+        "status_poison",
+        "status_sleep",
+        "status_silence",
+        "status_curse",
+        "status_buff",
+        "status_debuff"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "pixel_match": true
+        },
+        {
+          "id": 4,
+          "pixel_match": true
+        },
+        {
+          "id": 5,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 6
+    },
+    {
+      "collection": "ui-status-icons-generated-r001-16",
+      "tiles": 6,
+      "animations": 0,
+      "autotiles": 0,
+      "png_downloads": [
+        {
+          "id": 0,
+          "filename": "ui-status-icons-generated-r001-16-0.png",
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "filename": "ui-status-icons-generated-r001-16-1.png",
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "filename": "ui-status-icons-generated-r001-16-2.png",
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "filename": "ui-status-icons-generated-r001-16-3.png",
+          "pixel_match": true
+        },
+        {
+          "id": 4,
+          "filename": "ui-status-icons-generated-r001-16-4.png",
+          "pixel_match": true
+        },
+        {
+          "id": 5,
+          "filename": "ui-status-icons-generated-r001-16-5.png",
+          "pixel_match": true
+        }
+      ],
+      "canvas_checks": [
+        {
+          "id": 0,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 1,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 2,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 3,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 4,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        },
+        {
+          "id": 5,
+          "selected": true,
+          "repeat": true,
+          "sample": true
+        }
+      ],
+      "source_url_reads": 8,
+      "editor_tiles": 6,
+      "editor_names": [
+        "status_poison",
+        "status_sleep",
+        "status_silence",
+        "status_curse",
+        "status_buff",
+        "status_debuff"
+      ],
+      "editor_png_exports": [
+        {
+          "id": 0,
+          "pixel_match": true
+        },
+        {
+          "id": 1,
+          "pixel_match": true
+        },
+        {
+          "id": 2,
+          "pixel_match": true
+        },
+        {
+          "id": 3,
+          "pixel_match": true
+        },
+        {
+          "id": 4,
+          "pixel_match": true
+        },
+        {
+          "id": 5,
+          "pixel_match": true
+        }
+      ],
+      "sample_cells": 6
+    }
+  ],
+  "png_downloads": 12,
+  "editor_png_exports": 12,
+  "fixture_rgba_matches": 96,
+  "fixture_checks": [
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-0",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-1",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-2",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-3",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-4",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-5",
+      "dimensions_match": true,
+      "rgba_match": true
+    },
+    {
+      "phase": "status-layout",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "none",
+      "dimensions_match": true,
+      "rgba_match": true
+    }
+  ],
+  "label_checks": [
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 8,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 16,
+      "height": 8,
+      "reserved_width": 16,
+      "reserved_height": 10
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "all",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-0",
+      "id": 0,
+      "text": "毒",
+      "width": 16,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-1",
+      "id": 1,
+      "text": "睡眠",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-2",
+      "id": 2,
+      "text": "沈黙",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-3",
+      "id": 3,
+      "text": "呪い",
+      "width": 32,
+      "height": 15,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-4",
+      "id": 4,
+      "text": "強化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    },
+    {
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "variant": "one-5",
+      "id": 5,
+      "text": "弱化",
+      "width": 32,
+      "height": 16,
+      "reserved_width": 32,
+      "reserved_height": 20
+    }
+  ],
+  "controls": [
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "zoom": 1,
+      "width": 160,
+      "height": 96,
+      "css_width": 160,
+      "css_height": 96
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "dark",
+      "zoom": 3,
+      "width": 160,
+      "height": 96,
+      "css_width": 480,
+      "css_height": 288
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "zoom": 1,
+      "width": 160,
+      "height": 96,
+      "css_width": 160,
+      "css_height": 96
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "light",
+      "zoom": 3,
+      "width": 160,
+      "height": 96,
+      "css_width": 480,
+      "css_height": 288
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "zoom": 1,
+      "width": 160,
+      "height": 96,
+      "css_width": 160,
+      "css_height": 96
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "row",
+      "background": "checker",
+      "zoom": 3,
+      "width": 160,
+      "height": 96,
+      "css_width": 480,
+      "css_height": 288
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "zoom": 1,
+      "width": 112,
+      "height": 112,
+      "css_width": 112,
+      "css_height": 112
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "dark",
+      "zoom": 3,
+      "width": 112,
+      "height": 112,
+      "css_width": 336,
+      "css_height": 336
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "zoom": 1,
+      "width": 112,
+      "height": 112,
+      "css_width": 112,
+      "css_height": 112
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "light",
+      "zoom": 3,
+      "width": 112,
+      "height": 112,
+      "css_width": 336,
+      "css_height": 336
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "zoom": 1,
+      "width": 112,
+      "height": 112,
+      "css_width": 112,
+      "css_height": 112
+    },
+    {
+      "phase": "controls",
+      "size": 16,
+      "layout": "grid",
+      "background": "checker",
+      "zoom": 3,
+      "width": 112,
+      "height": 112,
+      "css_width": 336,
+      "css_height": 336
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "zoom": 1,
+      "width": 320,
+      "height": 192,
+      "css_width": 320,
+      "css_height": 192
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "dark",
+      "zoom": 3,
+      "width": 320,
+      "height": 192,
+      "css_width": 960,
+      "css_height": 576
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "zoom": 1,
+      "width": 320,
+      "height": 192,
+      "css_width": 320,
+      "css_height": 192
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "light",
+      "zoom": 3,
+      "width": 320,
+      "height": 192,
+      "css_width": 960,
+      "css_height": 576
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "zoom": 1,
+      "width": 320,
+      "height": 192,
+      "css_width": 320,
+      "css_height": 192
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "row",
+      "background": "checker",
+      "zoom": 3,
+      "width": 320,
+      "height": 192,
+      "css_width": 960,
+      "css_height": 576
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "zoom": 1,
+      "width": 224,
+      "height": 224,
+      "css_width": 224,
+      "css_height": 224
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "dark",
+      "zoom": 3,
+      "width": 224,
+      "height": 224,
+      "css_width": 672,
+      "css_height": 672
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "zoom": 1,
+      "width": 224,
+      "height": 224,
+      "css_width": 224,
+      "css_height": 224
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "light",
+      "zoom": 3,
+      "width": 224,
+      "height": 224,
+      "css_width": 672,
+      "css_height": 672
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "zoom": 1,
+      "width": 224,
+      "height": 224,
+      "css_width": 224,
+      "css_height": 224
+    },
+    {
+      "phase": "controls",
+      "size": 32,
+      "layout": "grid",
+      "background": "checker",
+      "zoom": 3,
+      "width": 224,
+      "height": 224,
+      "css_width": 672,
+      "css_height": 672
+    }
+  ],
+  "contact_checks": [
+    {
+      "size": 16,
+      "gray": "no",
+      "width": 384,
+      "height": 240,
+      "css_width": 384
+    },
+    {
+      "size": 16,
+      "gray": "yes",
+      "width": 384,
+      "height": 240,
+      "css_width": 384
+    },
+    {
+      "size": 32,
+      "gray": "no",
+      "width": 768,
+      "height": 480,
+      "css_width": 768
+    },
+    {
+      "size": 32,
+      "gray": "yes",
+      "width": 768,
+      "height": 480,
+      "css_width": 768
+    }
+  ],
+  "mobile": {
+    "library": {
+      "viewport": 390,
+      "document_width": 390,
+      "horizontal_overflow_px": 0
+    },
+    "preview": {
+      "viewport": 390,
+      "document_width": 390,
+      "horizontal_overflow_px": 0,
+      "canvas_scrolls_within_surface": true
+    }
+  },
+  "page_errors": [],
+  "http_errors": [],
+  "console_messages": [
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+      "type": "warning",
+      "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    }
+  ]
+}

@@ -1,0 +1,1566 @@
+{
+  "base_commit": "d069a27272f77344a223c2e671c619a49429d8fc",
+  "files": [
+    {
+      "path": "assets.html",
+      "read_from": "assets.html",
+      "bytes": 7820,
+      "git_blob": "f077582b1d49dbcc958bc3efb1ec4fc8b080261f",
+      "sha256": "9fb26d102139ab0318c34ec8610df41f1aa948322e5d3fd30b73d280de93528e"
+    },
+    {
+      "path": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/manifest.json",
+      "read_from": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-320/manifest.json",
+      "bytes": 1491,
+      "git_blob": "fe717500005f6fe7173c4a37377e438fd3bdb3be",
+      "sha256": "da5f41f26c4fda5a4aa532098e5eeae58acb1cea92552fb79a5f942c51f19919"
+    },
+    {
+      "path": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/manifest.json",
+      "read_from": "assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/manifest.json",
+      "bytes": 1492,
+      "git_blob": "07b41641c7c261c31f13674bfb3045283e869863",
+      "sha256": "ecc86c1bab8133d3e5d0b101b7e68b6060ce31c09afd2312cb1008de8602c7da"
+    },
+    {
+      "path": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/manifest.json",
+      "read_from": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-320/manifest.json",
+      "bytes": 1854,
+      "git_blob": "fedec58a4a2fd7860036703bafdb9bcd0e60110e",
+      "sha256": "e9c23fe566f1ff9a138a1ae2364ed16861e573f8ad30a4f9f658767a7467b129"
+    },
+    {
+      "path": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/manifest.json",
+      "read_from": "assets/battle/backgrounds/battle-background-remaining-generated-r001/generated-640/manifest.json",
+      "bytes": 1856,
+      "git_blob": "7daff7390d07a7a39f31206baf902ba8ee57ee21",
+      "sha256": "a7a9a61b4e87abda1d738eb1dcd2a2831657d2b344d33584f155cd6505f22ad9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-basic-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-basic-generated-r001/generated-32/manifest.json",
+      "bytes": 10692,
+      "git_blob": "4b5230b8781574759879c390b199dcb15b46443d",
+      "sha256": "3e0bedebd486e450dfb11845e6afb77d94f8a0d630c4635d227d391845f0b78e"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-basic-generated-r001/generated-64/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-basic-generated-r001/generated-64/manifest.json",
+      "bytes": 10715,
+      "git_blob": "45ce90293dc5bee1ee6da6241ed67b2c8d997c62",
+      "sha256": "091ce0465592893954f96990542831de6a82903bce58c4b6a16ef38da6fb9849"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/atlas.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/atlas.png",
+      "bytes": 2055,
+      "git_blob": "1ea9abd493c545e261ee5dd0b60bd0966e076463",
+      "sha256": "1aef2fefcca881481799d11fa43dfa5cbdf7f1b1ecd9ce18c3a7f6047c575059"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/manifest.json",
+      "bytes": 10759,
+      "git_blob": "c183c02c017fd8d5da207b58217822be53f00bcd",
+      "sha256": "398d1841b53e98b7899e62600573ddb03428f3b85a50430da265b6d0d7e5ffea"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/production.json",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/production.json",
+      "bytes": 732,
+      "git_blob": "3e60c2b72e7c6596e099dbcc7f1f65dcf9d00320",
+      "sha256": "209c33f801050f4334a1020d58cc5a5ce695ec853f1eff98d2bb7dbf777b76c5"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f0.png",
+      "bytes": 117,
+      "git_blob": "82fe1428530725c7ac104dccc3697bd7c599ff36",
+      "sha256": "f2bbd2d5b68bc499e1b455495b9a91563f660fa328b71f43999e18716ced8af6"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f1.png",
+      "bytes": 314,
+      "git_blob": "9b8bcc919bb5f664929b9284e0e9222178ce9aff",
+      "sha256": "fbc95b26a306e50c5c9af43ee1be36c041a47bf8ce530cecba161be8dca1ffea"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f2.png",
+      "bytes": 522,
+      "git_blob": "09563438b6d9a813e466640472c206fb376e2861",
+      "sha256": "4c2a80cb3cf0d68ffbbcd70f72f1fa9856cb44e8e95604c7968f0c782c83eea1"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f3.png",
+      "bytes": 148,
+      "git_blob": "0b0c339609eb6681a450c81b7ba6bef9a9206e04",
+      "sha256": "5f92b78f82dc432ee9a68dd40a1b884e84d4721ee4069d046e61de4d6fe0174e"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f0.png",
+      "bytes": 145,
+      "git_blob": "a50b01c5ac5fe2689bf12be5297574c0b8e31022",
+      "sha256": "e18c05c316ce88f4b51adcb7e06a093ba13fe021daa745947f9215ed0ad5aa42"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f1.png",
+      "bytes": 276,
+      "git_blob": "63cfc8cf73447fc03a3b1ac29e209e50acb203f4",
+      "sha256": "7241d69b2f1e812bd68dcaefb8917d6b8a49fc54042593125c5f8938dc2e3f8b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f2.png",
+      "bytes": 447,
+      "git_blob": "13659d88a61eab0f5739b6bd8a080aab46cc65fd",
+      "sha256": "79f99f70670fcd7e2d93aa3ffabcbedabc3527e84a5e7fd3bf3f351b6b69254e"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f3.png",
+      "bytes": 168,
+      "git_blob": "b946245bb0a0fe12f262bfa3be408c589a0a5535",
+      "sha256": "c487272abd88489cbf608a3e0c46602a84087297159bfc5f00ea26e8f4cd47b6"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f0.png",
+      "bytes": 135,
+      "git_blob": "5bc257fa8763f79665281674a407c3d35a306466",
+      "sha256": "7b8cdf433d4ff76461107f285b985ddac703a8031c013735b7c18f02cdc12041"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f1.png",
+      "bytes": 292,
+      "git_blob": "cd44327929dd16985006994e0c75119c212cd281",
+      "sha256": "2e5dca7958f2387017e92638f98f4644b08867bd7415be138b37aeac54affafd"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f2.png",
+      "bytes": 627,
+      "git_blob": "58650bffe3e55782d18a3bf1846477b235b1c778",
+      "sha256": "ccd70c9c25a439f663f04c4d8f3108838b34234d872d8576ec920f1d7fbf45ac"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f3.png",
+      "bytes": 193,
+      "git_blob": "124847f6fe8acfe7bd25a636952aae5e8674f736",
+      "sha256": "8a7b54c26de28de8f7ffdf0637bf97a34b0b01297f392ef38d5f680d5bcef3b5"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/atlas.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/atlas.png",
+      "bytes": 6544,
+      "git_blob": "df7a8b5a5d46e4eb28120553184d88188f96a6ec",
+      "sha256": "7128d644b4fff3cdb51286055e8628030eb2b6557cfc2c16ff144d3bdbb136e0"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/manifest.json",
+      "bytes": 10782,
+      "git_blob": "33f02279678c0bad2e9e1329ee86a6035cb5b736",
+      "sha256": "4163409fe33af4feb3f9730956f1716e65b42178954501695f09c653f5f37ab7"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/production.json",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/production.json",
+      "bytes": 733,
+      "git_blob": "fbaa122bcb0a4d29d35fdb7169a84fa49cc1a7dc",
+      "sha256": "8fb9940016825cef195c7e8fb58a7e0d7e366555569bdfc90a2bcaa2414e5d60"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f0.png",
+      "bytes": 218,
+      "git_blob": "ffab55dfc80ae7e7ead051e1de7169451403a1ba",
+      "sha256": "fe244f159e6ec36ad25944942ee13081fd89847e23568ad31c8118a7d32af7a1"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f1.png",
+      "bytes": 714,
+      "git_blob": "0982d1fcf19a11acb6d793ec291ade21c6bf62f1",
+      "sha256": "2c347556fdf12b044306b4da8590901d7be7665e1e8439dea819bc27e04306b3"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f2.png",
+      "bytes": 1303,
+      "git_blob": "f933ca0de70e139167364d0e7641cd3fbc5495e8",
+      "sha256": "a4dd5cb80aede64d1a4cd1c393daabee106e914940589e7c3a6a7ca864019411"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f3.png",
+      "bytes": 330,
+      "git_blob": "23df6f1f028a85dde2d329484f1aa3a72cf788aa",
+      "sha256": "8a21130b1b94e35cfb93c94e3034dde3a07b3ef2e988145814014d198163c84a"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f0.png",
+      "bytes": 261,
+      "git_blob": "cce3fda483f051f50151f95a0255bb396b6e1e1f",
+      "sha256": "93515df4c8f5fd11bdbff52df715f6c35eb8692b7437168c4cce50634c9e93e0"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f1.png",
+      "bytes": 579,
+      "git_blob": "528477f64ce88ff9e96f74439d54449d12f5b0b9",
+      "sha256": "83549662f1bb01f5df22f9617eb9dc2ba565b5177ff731e7c5b61adf3f019878"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f2.png",
+      "bytes": 1195,
+      "git_blob": "5df45e27bab13702389c27d01592eb54a65d81e0",
+      "sha256": "afa52d45ae47dffc83501de105099c6f99429aa836da71eba9579e774e7b4ce9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f3.png",
+      "bytes": 376,
+      "git_blob": "2e174cf1bede2c7f9e4fa9722886ffdba7a9d48d",
+      "sha256": "1674039d3ee2f2734ccc23275e134406327b8e99815c1b8a5ea525971e5eceb3"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f0.png",
+      "bytes": 300,
+      "git_blob": "7a70dd6fa3e885f5c95e1bf844df3142f4a12753",
+      "sha256": "2ed84d7f69a71f24a60a61b86ecd79a2c17eea6c03c7827e11248c2b6764dad1"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f1.png",
+      "bytes": 746,
+      "git_blob": "af55eadda03b482634806d59f93c5bf25c45c3ea",
+      "sha256": "18bf9733329c11d5a9af48d545a5b0d3ffe01124e33474b3fc54af2bc76c3bd8"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f2.png",
+      "bytes": 1688,
+      "git_blob": "2fbe811e01d7d02625f114d3fa42a4c711ec1725",
+      "sha256": "716b2fa2d98c6227d30170671a859cc79eafae4b810a146b429608b555971667"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f3.png",
+      "bytes": 519,
+      "git_blob": "413275b98b75d0bdbe0b4bf17fc28c1f450d3cef",
+      "sha256": "c409816de63cb05d526f5a48431174adb98655d1d8444c608963cba2b9ffb82f"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/source/palette.json",
+      "read_from": "assets/battle/effects/battle-effect-elements-generated-r001/source/palette.json",
+      "bytes": 1128,
+      "git_blob": "dc30be3c6a68695267da9b5a92f38999305ad921",
+      "sha256": "4caaf5829b7e720527d327b2a399b843c0522e74e9fc39d115263edc67c97537"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-fullbody-generated-r001/evidence/battle-effect-inventory.json",
+      "read_from": "assets/battle/effects/battle-effect-fullbody-generated-r001/evidence/battle-effect-inventory.json",
+      "bytes": 1891,
+      "git_blob": "ac3fd5a64c054107baa6fb1b86d8d3b010d359b4",
+      "sha256": "ab0d4678ef870da853f9dcd6d8fc6bba9a82c0404939adf87af93b67f3dafcc3"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-fullbody-generated-r001/generated-160/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-fullbody-generated-r001/generated-160/manifest.json",
+      "bytes": 10910,
+      "git_blob": "2ddb325c45f6a91c23fdba4980ed7fb14e8189b2",
+      "sha256": "2513ddd9570b2ad29b002f2eddac845c2ad1d3f02485f636b93498aaca3844e9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-fullbody-generated-r001/generated-80/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-fullbody-generated-r001/generated-80/manifest.json",
+      "bytes": 10862,
+      "git_blob": "0a2238fa7c70c91e61a9136d1903d228da73faec",
+      "sha256": "2c861960f1d4a23a443dd470b08cdc63ac9456d47b93cbf07d5d4a8574132b95"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-fullbody-generated-r001/next-batch.json",
+      "read_from": "assets/battle/effects/battle-effect-fullbody-generated-r001/next-batch.json",
+      "bytes": 1397,
+      "git_blob": "78fc381b687e1c020366830d1b2835d921d0f8b2",
+      "sha256": "67f116a12fb005cdfb09a1fa8023983ec954c622dd6f7d52edbfd208b81644f9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/atlas.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/atlas.png",
+      "bytes": 1205,
+      "git_blob": "a5afd494e6f47d4186914a28518ab73e0aed0259",
+      "sha256": "05e0413a34f2b54bc814d5e422019f34e2d8baa7f9e9a00b21ea84db6ed9339c"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/manifest.json",
+      "bytes": 7271,
+      "git_blob": "3c75948f2643922df8d50da021de2a2064a86010",
+      "sha256": "f85ac693d40b375602f4cd4decf43c5e628a6d515fe9be23f675589f5f9ab6ba"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/production.json",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/production.json",
+      "bytes": 727,
+      "git_blob": "6d635fd76fc1548b3bb17c562a16071d345d537b",
+      "sha256": "f1fb967057cff1571a40af613c13b86d3438163b0aed246917aafd48074ce7aa"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f0.png",
+      "bytes": 154,
+      "git_blob": "bb34fcb5cd7186439a7cdb811fbf02f9999c69b9",
+      "sha256": "1159e28f1acd29f9c076a2a6d59c4b60a250682ac5b9ae855b210871970f1a8b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f1.png",
+      "bytes": 269,
+      "git_blob": "858fe1f5de0844e984b6fcfab51bf261a36daa10",
+      "sha256": "5a4e9bdf87faf7539c665d9e26bfadcf6a0652cf9a1a269ed2d353008ea8d030"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f2.png",
+      "bytes": 408,
+      "git_blob": "0b96533904157515fb30fd41c255acae1af8587c",
+      "sha256": "6a6e16a10958c71039ef5b569dbd56da759938ed303abe0c590ec5ab650e8fe8"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f3.png",
+      "bytes": 163,
+      "git_blob": "f14b109d90be186e97ac43fb2ab4525b981ef11f",
+      "sha256": "b72d07d1cc063f527a4a5ae7a2b693165e0caa4d30c350c4c29b536fa32e35cd"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f0.png",
+      "bytes": 173,
+      "git_blob": "0cb9aaaf0a06f6eb17ac23ba7965600749dba6df",
+      "sha256": "f4eb63d0ff126b2f21d652af1e70dfa669ff3edc2a2adfe8074750a843f9574e"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f1.png",
+      "bytes": 281,
+      "git_blob": "1286690118156c901b82ae7637a4b44891f8f8d4",
+      "sha256": "44d72b38b65bd6f73c111db690f9a017dab28f0a8b2a576558678d32aadf77ad"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f2.png",
+      "bytes": 389,
+      "git_blob": "b91c8c417ae28696be8d22a3a82ac7701e7c97b3",
+      "sha256": "3a417849af53dc799ce0a9d8a2ecf49f76f8592d856a0f302bbd68391de5444d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f3.png",
+      "bytes": 161,
+      "git_blob": "a5c781481390cc073eb1d5a2fe6195cff3caada8",
+      "sha256": "ae2c9ca8999b4777b42d1c33b257eac469d42f1e17d66fa7e26e6569dc2eda2a"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/atlas.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/atlas.png",
+      "bytes": 3751,
+      "git_blob": "6eae708ba2cb4c4352a8d8032eb2677145b22f22",
+      "sha256": "a681a07b6ee4327b87fb07a0a651c4c9789b81d66782b4a5a1aedf8a2a55f164"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/manifest.json",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/manifest.json",
+      "bytes": 7284,
+      "git_blob": "273573c8f68d6188e8b1d26ae06a9fa4b436d6ce",
+      "sha256": "1244b30fdfdecaffc646227a5ff5adf687a8f5d9ca9269b1dfe81d51eac701d9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/production.json",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/production.json",
+      "bytes": 728,
+      "git_blob": "3831a124a75c1fd42618efa4f2200a8a44fbdad5",
+      "sha256": "05b37485a07ba402f8e713faf4675299050f04688a7123dd21893b51b6033bfa"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f0.png",
+      "bytes": 297,
+      "git_blob": "2fcb91a07762b50b99ed99fc10271134d8581c82",
+      "sha256": "a89a1df6f22cdb847de894fff3627827a32db887476999a8e2389ce990219f19"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f1.png",
+      "bytes": 593,
+      "git_blob": "5cd49212700ffee72ffebfaa611dd0da17fefb75",
+      "sha256": "90d467694531d05382f05c62d281f83ce9617c47d4f7f2790488d0899e41ac8a"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f2.png",
+      "bytes": 920,
+      "git_blob": "6ca905e52db8a5bd869a0c2b0ba7e49a6c5dd9f1",
+      "sha256": "f33b45a3748983ff501a9812154d994c79156839823d855956a6918943e34456"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f3.png",
+      "bytes": 375,
+      "git_blob": "8c7ae2e3659f88d74dac0b04a5400f345ccb7cb9",
+      "sha256": "e40e553db3bf9c6cc1943fdf93fadd0781a377d313daebb38b00b2983c83ae3e"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f0.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f0.png",
+      "bytes": 403,
+      "git_blob": "f13243cb40af3e8b0e43cc6861fd508b7b4d13b1",
+      "sha256": "0e97aa54d43b53e4c0d5327388f4d062b4e7ba304a0d8af77253e020324363de"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f1.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f1.png",
+      "bytes": 760,
+      "git_blob": "24da9bbea6eddf5e1ff5663257a1e54dfe5729a3",
+      "sha256": "a46b99673c14d0e7fe9a220c209110fa59f7c5dab568e819df8b11cb95e90960"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f2.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f2.png",
+      "bytes": 1077,
+      "git_blob": "65bb8dc0d85d40ef938da751eac3471da1c52e9b",
+      "sha256": "154725116e0a03842006494e9907a3d50c2c612cb0ddd3f3b05c7f1d2bf1c57d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f3.png",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f3.png",
+      "bytes": 333,
+      "git_blob": "e08eae3daa1b469d102694a40ddc56ae26e6c5e8",
+      "sha256": "cd61c9bc61fbfcdf0eaa7d1db5f81e989e8d37036146c5c30e00642a58128e4d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/source/palette.json",
+      "read_from": "assets/battle/effects/battle-effect-status-generated-r001/source/palette.json",
+      "bytes": 2476,
+      "git_blob": "92abe1291d6aca0fe8c1a004e281f33ab4e71e45",
+      "sha256": "962d91d2a6e1398c19862c113aa1e05a7f22bf4a1939f55fe17149316c924866"
+    },
+    {
+      "path": "assets/catalog.json",
+      "read_from": "assets/ui/ui-status-icons-generated-r001/source/catalog-90.json",
+      "bytes": 39232,
+      "git_blob": "4db39763e8f35e531ddaa0371dc6ed704967adc2",
+      "sha256": "c70b4d6792d2f8af8f47ad281fc09380548db6bac32599ce97ebc8e9c84e399e"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/characters/hero-generated-r001/generated-16/manifest.json",
+      "bytes": 7655,
+      "git_blob": "5dc3ce7ba9347f1de79ff0d2d40f3993f9032fe4",
+      "sha256": "78a7871bc5632c28869048d1e76aa6cbcc96907a7a7976b54b33f2fa498f68ae"
+    },
+    {
+      "path": "assets/characters/hero-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/characters/hero-generated-r001/generated-32/manifest.json",
+      "bytes": 7664,
+      "git_blob": "f2c5a5c687c45faee5f108694d2b56920d97a51c",
+      "sha256": "25800fc6e25b8c75ce57a2abeb172abbad001b9ebb0c89d28a5d1e30a9031fd3"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/characters/merchant-generated-r001/generated-16/manifest.json",
+      "bytes": 7872,
+      "git_blob": "d0f1c49213fdc39593dc4d3091e0d81468141b70",
+      "sha256": "e68dc40e684a0ac8863d003c05476d4cb7c7d70b4ca3ebeb243f98fb65a59a9c"
+    },
+    {
+      "path": "assets/characters/merchant-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/characters/merchant-generated-r001/generated-32/manifest.json",
+      "bytes": 7881,
+      "git_blob": "7e1e1678d356385b3cc036b6317855601c11599b",
+      "sha256": "479b2a4c9651054f8e50adc21bcff2b8a9f0d5df075e17a5f958b1d1ed8107f7"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/characters/priest-generated-r001/generated-16/manifest.json",
+      "bytes": 7858,
+      "git_blob": "67cbf3eb736a0e41f1b7caa88ac1959e33171f1f",
+      "sha256": "2330c49dd7c6b9b71f5da8b8830de2c9ea2f70a2798495ae3ec0bed1c7e43025"
+    },
+    {
+      "path": "assets/characters/priest-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/characters/priest-generated-r001/generated-32/manifest.json",
+      "bytes": 7867,
+      "git_blob": "578c5b970963d3afbab9bf9bbc6aeaeb2f8eddaf",
+      "sha256": "336e86a8bc66abc02ff551b0f1954594dd24ba62370d1a3924c3de6022ac75de"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/characters/soldier-generated-r001/generated-16/manifest.json",
+      "bytes": 7811,
+      "git_blob": "92fc7e77fab532fac5b161548b8d42f959394c72",
+      "sha256": "d6d4158bc07f410f1652831b248f15ff39564cd61737afbc5f5a9303d9dcbab3"
+    },
+    {
+      "path": "assets/characters/soldier-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/characters/soldier-generated-r001/generated-32/manifest.json",
+      "bytes": 7820,
+      "git_blob": "a45dfd7160f81dfd70f7e223b4e06ac9be5a5fc4",
+      "sha256": "5ec97dcdecf4784ba3e4b023b6b96a6eda964eed58862c20acfee1736fc9604e"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/characters/villager-generated-r001/generated-16/manifest.json",
+      "bytes": 7872,
+      "git_blob": "b96f3499441b3f8e144b170ae8b9d366b72e8b79",
+      "sha256": "3ead59b00276c39a84bef040b77fd91ea0198c7ae0471be7c39e71ee37bae2fe"
+    },
+    {
+      "path": "assets/characters/villager-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/characters/villager-generated-r001/generated-32/manifest.json",
+      "bytes": 7881,
+      "git_blob": "50ccd3dc5f4804c78846db74dfc03381fc9e7f38",
+      "sha256": "7fdd24ee0995be623b2db0b6e73aa2d91b0ac21c60f196669841a7070dc4fb9e"
+    },
+    {
+      "path": "assets/monsters/manifest.json",
+      "read_from": "assets/monsters/manifest.json",
+      "bytes": 16190,
+      "git_blob": "c90c58ee8d69719eb18749d91086149002de30ed",
+      "sha256": "b509c7a056936cc4934643126e3bd5d38502d618f0f2cc946ac2b24639c9a119"
+    },
+    {
+      "path": "assets/objects/brazier-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/objects/brazier-generated-r001/generated-16/manifest.json",
+      "bytes": 3759,
+      "git_blob": "2f5f265cc6bae3b2dba8d35b2948a99f72b846e1",
+      "sha256": "8bbb15d220e2c84643612de2aac37ecdda1e80d032b51f2ff8c4168ec4127a01"
+    },
+    {
+      "path": "assets/objects/brazier-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/objects/brazier-generated-r001/generated-32/manifest.json",
+      "bytes": 3764,
+      "git_blob": "d4263b2b590ff0b23ae92ac01e359bb6b7d367e7",
+      "sha256": "2063c03d195d20d1a690406f5e0d525ea8919ec57615e42e1d3be901d38473b0"
+    },
+    {
+      "path": "assets/objects/fireplace-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/objects/fireplace-generated-r001/generated-16/manifest.json",
+      "bytes": 28832,
+      "git_blob": "b8057cd373749654dfeda9837b327642d839b2fe",
+      "sha256": "7da6021b92c1bf7d050c1beea6774f5bf2df69e297f7cd3338629fa3e998bebe"
+    },
+    {
+      "path": "assets/objects/fireplace-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/objects/fireplace-generated-r001/generated-32/manifest.json",
+      "bytes": 28853,
+      "git_blob": "b4e0e0d1b31572125fa4865b836efb5021736a8e",
+      "sha256": "512bee2d46b3759dd8f2beb39c87cb5fbc852231960ad819e02042375cc6ad9d"
+    },
+    {
+      "path": "assets/objects/objects-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/objects/objects-generated-r001/generated-16/manifest.json",
+      "bytes": 3645,
+      "git_blob": "0571a719d3dc3a20b5edd959164033f36331a563",
+      "sha256": "4ddb8d9b0508a3d7a8858b2a9ae25908b86da8ae28a138adca3708e49d1f6e24"
+    },
+    {
+      "path": "assets/objects/objects-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/objects/objects-generated-r001/generated-32/manifest.json",
+      "bytes": 3650,
+      "git_blob": "080afae40e3e340ea1d0a2f4232b1c837f8aac03",
+      "sha256": "50689c13350bd1d9e817d421ea7b118467caac7a5878166cd2da9b96680e59a0"
+    },
+    {
+      "path": "assets/objects/torch-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/objects/torch-generated-r001/generated-16/manifest.json",
+      "bytes": 3689,
+      "git_blob": "49ab8b4384d1994768e72e416db28a690ff71544",
+      "sha256": "c554177760426808255368b4f7f3c8d0b90016798cbd9302dc6b9b5ddad03e1a"
+    },
+    {
+      "path": "assets/objects/torch-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/objects/torch-generated-r001/generated-32/manifest.json",
+      "bytes": 3694,
+      "git_blob": "41f14bcc98ca8b02cf85e1937b4a6addae7531af",
+      "sha256": "4f813329097c7fd952b87430cf444c8c624ec684431576b45c7265e555807d00"
+    },
+    {
+      "path": "assets/objects/warp-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/objects/warp-generated-r001/generated-16/manifest.json",
+      "bytes": 3940,
+      "git_blob": "e7d049d2dd37dfb86c99bbfa9ff5bde115c2c7f0",
+      "sha256": "fdfb41ba4166e7331c56f98527004b8016c879ec6d5f500f7ad14975f8d07f12"
+    },
+    {
+      "path": "assets/objects/warp-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/objects/warp-generated-r001/generated-32/manifest.json",
+      "bytes": 3945,
+      "git_blob": "a137a04078453dc16b7353fa5ca47cc101a8a67d",
+      "sha256": "a7dc589ca2d7c62e368e132d8cc6603cf600903804bc2855743ab16b4b3f2270"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/consumer-contract.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/consumer-contract.json",
+      "bytes": 1741,
+      "git_blob": "6b14aa51d423eafc10c9d3ce820fae86a3337698",
+      "sha256": "62f8ae33f80e38a36ea471d572de0f15d0018505c5bb895986e8034d4b61bb3b"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/consumer-inventory.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/consumer-inventory.json",
+      "bytes": 6909,
+      "git_blob": "e1c63e20f71b1c3eed994849c17f1ce3b0d3f676",
+      "sha256": "0f676827ba16bd274a1a27c44490552b947c96811fd19d9fdfeee444e2bd1b6e"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/geometry-contract.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/geometry-contract.json",
+      "bytes": 3837,
+      "git_blob": "b0cd868412afb4cce47deee33ea2d946fa0ae333",
+      "sha256": "ba8255a2f5960843b4c1bd16c3ebe28ab18824f394afae9565bfd68e8ee2767e"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/inventory.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/inventory.json",
+      "bytes": 20207,
+      "git_blob": "ae9939978a693aa2ccd4d51e46b614c1fedb760f",
+      "sha256": "14d9e01db5caba218f0942f487457a45ad16ec2acbfcd07ab39884fccde8c889"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/next-batch.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/next-batch.json",
+      "bytes": 6453,
+      "git_blob": "8d726cd677b955d1e338da91ea6fe45cf82b9659",
+      "sha256": "d8d9d2e3005943c746b371b952a83a22c5b8c17217bb898f1c5a19cbf5638fa7"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/palette-plan.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/palette-plan.json",
+      "bytes": 3098,
+      "git_blob": "da211564fafb45395dd79159218abbb7c3548deb",
+      "sha256": "4d9d6c7f9bcec2712a2aeafc54f803afa9fb58c034f6b9991512265f5efd6398"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/scope.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/scope.json",
+      "bytes": 4053,
+      "git_blob": "fa3ac7d9c62f06a4a16381eed9177709d1d9864e",
+      "sha256": "b4adc5865cf513c24ce774577b4f193693426f2a44ea1d49cb83360ae4bd5486"
+    },
+    {
+      "path": "assets/production/ui-status-icon-scope-r001/source-dependencies.json",
+      "read_from": "assets/production/ui-status-icon-scope-r001/source-dependencies.json",
+      "bytes": 75187,
+      "git_blob": "34df5735b824ccdb4f8c4387c92f7d429750d288",
+      "sha256": "61718108e0cb66f0fc5f99687cf0d1fb51c12e145efe48eae17db730b4d0e4ff"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/castle-generated-r001/generated-16/manifest.json",
+      "bytes": 76184,
+      "git_blob": "5fb02c795e18af379e3b4476e6f4f674ac0e1b48",
+      "sha256": "925838ecedc0ae8e0fd062186a9e08c19db6a5d335d95989d99a8d3f75006342"
+    },
+    {
+      "path": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/castle-generated-r001/generated-32/manifest.json",
+      "bytes": 62137,
+      "git_blob": "8b0a680964fb9fc8f09bb32b488aa6e457393c20",
+      "sha256": "95cb0eb4d82a52b87e40d2301f602be872d29e3bfc43fac5f8351a23ceec10c3"
+    },
+    {
+      "path": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/castle-wall-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 43394,
+      "git_blob": "e6a0fbedb9c7ec4e029556befd6cfc390bc3094e",
+      "sha256": "15cec8adce64b8f99151d8fb77a5984ccc78ee83eebab83ea76091df954f5aa7"
+    },
+    {
+      "path": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/castle-wall-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 43452,
+      "git_blob": "b8043bc48c0070a66631f447157431714d4a909a",
+      "sha256": "bf4cca33c6ba6ecc019a6a5e7bf6571775e657ef4f4a45db26d6cfb187550422"
+    },
+    {
+      "path": "assets/tilesets/desert-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/desert-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 1919,
+      "git_blob": "aa5157f166d13b7c6b50d60d62349e38fb36d731",
+      "sha256": "71112ba1d1e65eb2a301162f992918b2797b3c372aafab74609fdb499d4f03d3"
+    },
+    {
+      "path": "assets/tilesets/desert-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/desert-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 1920,
+      "git_blob": "7f037be3599cc04468ef6b691242c045f5ea92c8",
+      "sha256": "e1d229e76ffe3f6fca28190fea20d1586ce508f5834aa2426dd700baa99f930d"
+    },
+    {
+      "path": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 2665,
+      "git_blob": "122eef081dfe8b30bd2b3fc6529ef8ede7177034",
+      "sha256": "670d78165cb3f4561792bc8a6911b3c3100383ee66e1ad56f731c7fbd50ffde0"
+    },
+    {
+      "path": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/dungeon-floor-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 2666,
+      "git_blob": "f748db52ae85ef3cd156b40408c07753bbd1f90a",
+      "sha256": "46f487c166ff79ce46c40a2f3dd94fb62ef05e68593c9ac7e00dc4211d1e777d"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/dungeon-generated-r001/generated-16/manifest.json",
+      "bytes": 56169,
+      "git_blob": "16e62291b10fdbcc7bb3550e8864a2fecb233ae0",
+      "sha256": "36de0a778ae4ec3f5e7a1122ae63d1a77a53aab00e685d6df3d370c7a4364e68"
+    },
+    {
+      "path": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/dungeon-generated-r001/generated-32/manifest.json",
+      "bytes": 45980,
+      "git_blob": "42b1c0b274fd481c245cdb4e328c21aee5676841",
+      "sha256": "8b54cfa4e6488b92d94bb81df131628f3f23b756854dc4821cbd5ee0584bb08d"
+    },
+    {
+      "path": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 43615,
+      "git_blob": "29664800d21c7485b099f533e6c00d7c20247e6b",
+      "sha256": "7f753a11f91076ea8d46788f20ca03d66b9a3ea18d6fdac94145e82188ef65f6"
+    },
+    {
+      "path": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/dungeon-wall-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 43673,
+      "git_blob": "eb60d982e066b0d334590a9493f369baf856570d",
+      "sha256": "b43cce0397b165e116923a32f2d912542e5c74186e2998b0b0d6942479a6100f"
+    },
+    {
+      "path": "assets/tilesets/forest-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/forest-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 1886,
+      "git_blob": "e64543e6df9d51342a4f4009598b9b8726b99f35",
+      "sha256": "713a2f748401e3ccc44ec79511ddf6a1de5512a02683c5ae2626353d43683d65"
+    },
+    {
+      "path": "assets/tilesets/forest-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/forest-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 1887,
+      "git_blob": "11121ffad9979da35314cd5166ca29882ed26ce2",
+      "sha256": "f767fb7b592ed102f105abed23f9e131333356f35d7165a13ff95956ab9f7e16"
+    },
+    {
+      "path": "assets/tilesets/grass-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/grass-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 3146,
+      "git_blob": "1836ce3fbef9df2630afb6422546ea090709de2a",
+      "sha256": "f5c79900f4e6e8c84d9a64c0d2c0021d87ef21602e8b711372d44bf25d01b59d"
+    },
+    {
+      "path": "assets/tilesets/grass-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/grass-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 3149,
+      "git_blob": "cad78318295f6da162ba93a2c5255bdc79425dcf",
+      "sha256": "2f206dc61e0faa39aa5c8f3a95f992d8c862532af247441948289eb235d8f392"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/interior-generated-r001/generated-16/manifest.json",
+      "bytes": 73966,
+      "git_blob": "945672d2ec8e99535717c25c88632511d0213c43",
+      "sha256": "2b9390319fd8f5b941429d48220ae35c1aa993041329c8c1e655550b43d1bc32"
+    },
+    {
+      "path": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/interior-generated-r001/generated-32/manifest.json",
+      "bytes": 59781,
+      "git_blob": "c24f8f05ad4502f9fed995b8e6b051cdcbd79ad5",
+      "sha256": "464aa7afbd6084279268cf64a4490b9e8dd1b9704cebbf674306e216ca25d956"
+    },
+    {
+      "path": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/interior-wall-autotile-generated-r001/generated-16/manifest.json",
+      "bytes": 55129,
+      "git_blob": "261764be88dc216f5570f0957221ae57fa7a0347",
+      "sha256": "242f6f05b6cad6c950632db1f6b22b2e076314c4935a684bbbdb9c7778dbfe07"
+    },
+    {
+      "path": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/interior-wall-autotile-generated-r001/generated-32/manifest.json",
+      "bytes": 48390,
+      "git_blob": "61948f904167bc0968e68c39e653c2a0f50d6cc2",
+      "sha256": "948786f150ce472f6827666d01e09e32d06f79ebea878d358499cea9f39bcc47"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/aipaint-16/manifest.json",
+      "read_from": "assets/tilesets/method-comparison-r001/aipaint-16/manifest.json",
+      "bytes": 17325,
+      "git_blob": "7cacd8b446cd87c41a3680d6b6dcea055bc7ef1e",
+      "sha256": "b10ecdfeb25bfa73902060305ea17baee338ab6d39f592fbb93e17afce8e6b7c"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/aipaint-32/manifest.json",
+      "read_from": "assets/tilesets/method-comparison-r001/aipaint-32/manifest.json",
+      "bytes": 12972,
+      "git_blob": "88fefc0b49056eef7242d26d553f3cf9299fbc39",
+      "sha256": "1267860445c33d0908584b6d07860f3aa5afc2051f8f9d416125a278db3b2446"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/method-comparison-r001/generated-16/manifest.json",
+      "bytes": 21197,
+      "git_blob": "574a82c619d7755fe8a19950d2bf5eef9f1e081e",
+      "sha256": "7fb9f4c5a95759567cdcd73626a545b9bc108b56adeb6ab258fdb1a0db7949b5"
+    },
+    {
+      "path": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/method-comparison-r001/generated-32/manifest.json",
+      "bytes": 16098,
+      "git_blob": "102a7ee3e25ed62a11889e219624e643b91f3e40",
+      "sha256": "fd1595e2677ccf55d996ef8953cf0128a352433afd663ac4f7831839ad862b8b"
+    },
+    {
+      "path": "assets/tilesets/mountain-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/mountain-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 2684,
+      "git_blob": "d103d5ed078081aff07b240b0125def9dab54f1d",
+      "sha256": "f9c8cdea70c72f7057de485967b2817263137b492bc0ff74a87e5bee2375d29b"
+    },
+    {
+      "path": "assets/tilesets/mountain-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/mountain-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 2686,
+      "git_blob": "a88d45e8e929c87bc328dc75892c1a3f0e126455",
+      "sha256": "2ac033542504e203cee6939a60f0b558634bc438705715f28f6a4ad210784f63"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-bridge-generated-r001/generated-16/manifest.json",
+      "bytes": 14305,
+      "git_blob": "960144e5f7ee997266c8d7909923a5e50a2514f0",
+      "sha256": "c56d6e99f895a1d1baf2024e2c3b9f4b6127185de4bd2be8eae26681d9eaa953"
+    },
+    {
+      "path": "assets/tilesets/overworld-bridge-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-bridge-generated-r001/generated-32/manifest.json",
+      "bytes": 11447,
+      "git_blob": "76b42e613bf4f495da059e6b8776ccf7a7fd899f",
+      "sha256": "46d0b45c8441175378bac06de460a818c691a99351002b178dd34b35eb1d84c0"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-entrance-generated-r001/generated-16/manifest.json",
+      "bytes": 9867,
+      "git_blob": "619d93796846f1018256f4f31042ddbf116ce2ca",
+      "sha256": "ae7cfd14190218e738b01c31f61eac7ae62759d715ce9d4289102411062300fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-entrance-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-entrance-generated-r001/generated-32/manifest.json",
+      "bytes": 8568,
+      "git_blob": "6af987f306d5878f8109168b4ce84f82fae1b3e6",
+      "sha256": "766308b4c0f60ed09893d9cf58b5362ac07f14ec6bc257e3c7460f8cd94f5369"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-generated-r001/generated-16/manifest.json",
+      "bytes": 4847,
+      "git_blob": "c9637121a6200fc8ca6d043012c6947cde3c209d",
+      "sha256": "bd7f6ff2e1d68f67a3127675196e292720f2e579b64ec88b447524e2a0226b4f"
+    },
+    {
+      "path": "assets/tilesets/overworld-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-generated-r001/generated-32/manifest.json",
+      "bytes": 4061,
+      "git_blob": "a0729cd3b8337d3a6e55fd23bfb6c972b9c4043b",
+      "sha256": "fbc0552f4b13b7fde9f105ec6bf3d3a0c24db9babc224aee75f2be92785ba6fb"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-desert-generated-r001/generated-16/manifest.json",
+      "bytes": 18209,
+      "git_blob": "c48b633417fe7b0cf16e25297182dea27e18f5ef",
+      "sha256": "2176f7ab2bda331ef5a9794ac9829a25d1e2f015fba0e0986a5dba745c8f6a7e"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-desert-generated-r001/generated-32/manifest.json",
+      "bytes": 14635,
+      "git_blob": "db43cb52b4ec38369789b7b3651cea4f0731fdd8",
+      "sha256": "a907eb8cf4ad866e9ccefe265f75ecfe7c988e5e72b50717c7d4b041ddd176e8"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-16/manifest.json",
+      "bytes": 17928,
+      "git_blob": "e28aa607e79e6bfb3547ef675ba7859861f6b705",
+      "sha256": "e3c7090491e83e00d6e739b09db52727ecea8f6ac462f66be21bff329edc8a22"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-dirt-generated-r001/generated-32/manifest.json",
+      "bytes": 14388,
+      "git_blob": "5d831e4fa11df2acead44f37a5819d3a9a667a56",
+      "sha256": "76e9444c8ea041ac7dfe0d9c26270b5df18fdfa23feac935dabc815b5c71f8d9"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-16/manifest.json",
+      "bytes": 65346,
+      "git_blob": "f8c49bd276a31ea964e3ee31f331bc93516e84e8",
+      "sha256": "924a207a74194993cdca68d0daf7ba1f7519ca8a12770c8dab9f329807b417d5"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-swamp-animation-generated-r001/generated-32/manifest.json",
+      "bytes": 55050,
+      "git_blob": "0ce0a77316ce363e5c49af06db4abedf99091318",
+      "sha256": "53da52defff6c029e3809d9444ded005f84669d87c3bc656ab0f429c1ea90dc4"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-16/manifest.json",
+      "bytes": 22485,
+      "git_blob": "e439708b02c51e49d0d064925e7628571580effc",
+      "sha256": "74540d4efa007e1936a37f959b6bdbc6620c3c0eaf4339f01cfb82bfdd5dcc57"
+    },
+    {
+      "path": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-grass-swamp-generated-r001/generated-32/manifest.json",
+      "bytes": 18928,
+      "git_blob": "5c75f00df3f11a39fd424bd54026b53b0102849c",
+      "sha256": "2275e78a9e9190c4f86c8d8f693c50040a4e7739dfd1d6a03918783282f77323"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-integrated-generated-r001/generated-16/manifest.json",
+      "bytes": 238436,
+      "git_blob": "2763a73feeea819eecabc439f8a56e35dbee7041",
+      "sha256": "bfe091c075baf973cd7af45617c459c061a31fa246e0a28db09855f94858caac"
+    },
+    {
+      "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-integrated-generated-r001/generated-32/manifest.json",
+      "bytes": 202442,
+      "git_blob": "0fab4458ed5ed28083fc2913d48995b1ffc83298",
+      "sha256": "1d5f542e2393ba9a6186794f826b15f33c2455f66e3f628ae89b88d3170489c3"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json",
+      "bytes": 20090,
+      "git_blob": "cb5435d2433f17f232e620472102c8c9e9b457e1",
+      "sha256": "9043fe3449c36d5cf33c312f48af3138dfd130692c96c5682e1c026bce9145e9"
+    },
+    {
+      "path": "assets/tilesets/overworld-road-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-road-generated-r001/generated-32/manifest.json",
+      "bytes": 16652,
+      "git_blob": "3e4a782a0d1f40d9c4ad6df8e6467b79f59479a8",
+      "sha256": "1dca64f55a956548273299137e54cf70c88f6a3ab5b033a17a6ad4d54b9b80f9"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-16/manifest.json",
+      "bytes": 82242,
+      "git_blob": "765ddef610591753e846fee85d4f2623f830af4d",
+      "sha256": "b9b550cdc1b0b2054530986bde1cb7490dabbe94a16a6941c5fa209768995f63"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-shoreline-animation-generated-r001/generated-32/manifest.json",
+      "bytes": 68130,
+      "git_blob": "d17b125686a2288a2a49ffbe599b2e950942a9b9",
+      "sha256": "e9e2f6bd297d9a783e1c08b1940c0a8eec35dae98f8cf4126261c6dce4d58cdb"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-shoreline-generated-r001/generated-16/manifest.json",
+      "bytes": 20201,
+      "git_blob": "25c0f53adba63533e87ac69b5d34556206651652",
+      "sha256": "3dca12fa3ddaea1627284ede5b10d4708abc3f126de2d8b704221106984d7faf"
+    },
+    {
+      "path": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-shoreline-generated-r001/generated-32/manifest.json",
+      "bytes": 16678,
+      "git_blob": "74e4c75dbd840f0f43c8a8d46f27f90e6971efcf",
+      "sha256": "c4c480531013d558c15518c5673cf6c0fa050638266a27ab752737b0f2f16e03"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-16/manifest.json",
+      "bytes": 4465,
+      "git_blob": "0740144600269b17575e5ce22ad727b41280be22",
+      "sha256": "64643191fb6c15545de9d1a03cbd2434204444ee9a150bbac7ec330ff02f99fa"
+    },
+    {
+      "path": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/overworld-swamp-animation-generated-r001/generated-32/manifest.json",
+      "bytes": 3826,
+      "git_blob": "9321b7a662de538d0e570db24f631c2c10c12e15",
+      "sha256": "ae5b0fdd8239128d9015068a030383014c7255ff85097dd06ffded7d672bf6a6"
+    },
+    {
+      "path": "assets/tilesets/overworld/manifest.json",
+      "read_from": "assets/tilesets/overworld/manifest.json",
+      "bytes": 49769,
+      "git_blob": "a37fe94acfc711bc1bdc28a9180977ab496a3616",
+      "sha256": "a83c6ce79060997b2d9e2fa33ec48a77aa3221cf3844773e6b96018356cdcde5"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/town-generated-r001/generated-16/manifest.json",
+      "bytes": 204830,
+      "git_blob": "2b63285c6b4fc9817d83214545c2444873abc126",
+      "sha256": "7f2821f2d3c13e6c298605f2d74925f33bdb75036671a7a73c088d1dcc96ee78"
+    },
+    {
+      "path": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/town-generated-r001/generated-32/manifest.json",
+      "bytes": 174284,
+      "git_blob": "0e298384b9486e64cc15f3780bbbe3eed7a4ef16",
+      "sha256": "28ceee24d5f21101014d07f7195431a01d10120ced5f94e73a2f29004db42e50"
+    },
+    {
+      "path": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/tilesets/wood-floor-variation-generated-r001/generated-16/manifest.json",
+      "bytes": 2034,
+      "git_blob": "256d4b52f42b434e4a74e9d7b80403a9a79406fd",
+      "sha256": "734b58965184982cec20ab2d2b4dd3f2c03fae8f95b2652b890e92cce298e47a"
+    },
+    {
+      "path": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/tilesets/wood-floor-variation-generated-r001/generated-32/manifest.json",
+      "bytes": 2035,
+      "git_blob": "af1cffe64867ab08066a3616f4acd40c3897328a",
+      "sha256": "2a5dd457411d18f26793a6a7e783f6cbcca394c4c76915509332fbc3a6cf23cb"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/evidence/contact-32.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/evidence/contact-32.png",
+      "bytes": 10341,
+      "git_blob": "ed760697ce3e3608a5eea560ac4b9ddc8f15d4e4",
+      "sha256": "57ae0ecac08b6cbfbff25d5643f197593b7f0f7fc6d5dd724992ecf64e04127a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/atlas.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/atlas.png",
+      "bytes": 635,
+      "git_blob": "7b483b81927643e70ae32ceb0a4b10096803090c",
+      "sha256": "09edd312287774adbd6fc71f4df59e98d9796990766bab4a591ba1f0a5bb25ff"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/manifest.json",
+      "bytes": 9364,
+      "git_blob": "c54cb03786075e39aa1a1809bf2a4cb93256c7ba",
+      "sha256": "c51ba310672c8a90f67e9ef2ddd4585848e169f7e1143caaa72e3b08f3d40879"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/production.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/production.json",
+      "bytes": 668,
+      "git_blob": "4c1c74d1102ce3d3d80657dba51be78442b20ab2",
+      "sha256": "08f1f6a5ae3fc1e0876edbe09c9ce98ce770d47b1429fbee4240c35f01f958db"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/cursor_right.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/cursor_right.png",
+      "bytes": 153,
+      "git_blob": "73c21f644fe3b7ccd4fc97d9c8d64ea2ec888826",
+      "sha256": "19099503cfcf4419fe3693192cdfb6c37a5bf2cdff841dd019ac6017def02014"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_down.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_down.png",
+      "bytes": 123,
+      "git_blob": "3869ae431bb8af4feb8c9079722ed585452cb88a",
+      "sha256": "de66ec82dc2c4f2c6f59cab2291d881406e63148b2b75afbda78240d23f5369a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_up.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_up.png",
+      "bytes": 130,
+      "git_blob": "17ff4be00f66aa269830f084b7e173156b5d680f",
+      "sha256": "af90503dec02248640e226afda2b826f59e9ab68903d78e333cf2cb7b40fb6be"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/selection_marker.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/selection_marker.png",
+      "bytes": 193,
+      "git_blob": "0abc166ff95617faa5444895324d4cce951a0fb1",
+      "sha256": "eb7fb5b6fee8424028f4fbed5213572be11878643c04b76295b644bd3ec45749"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_center.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_center.png",
+      "bytes": 86,
+      "git_blob": "877c88a0b042d9ef195d9492fbac918e07a709a8",
+      "sha256": "6e7907a6c6fe061a754d55d9f75172406b19c6e7c66f4f09b5295f507614b226"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_e.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_e.png",
+      "bytes": 100,
+      "git_blob": "ba7b9d3557a9bf04c5a2afa7475a7da31945a400",
+      "sha256": "27c40b0ad962c5ba66a7d52730f86fbeb911c02c2d2ef3f44c57456c274ef7a8"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_n.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_n.png",
+      "bytes": 99,
+      "git_blob": "587ba64517003c7ec1dfc1697c6d389f0b2983ec",
+      "sha256": "4519b49fde70b08885060cd7f8f6661e19b644c9364b0b935779bed39b4eac0a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_ne.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_ne.png",
+      "bytes": 123,
+      "git_blob": "32f93826c4fb48746fae036b2da834dcf5b6a923",
+      "sha256": "3ab19bfbc52efe2ec423bd4fca2f5e8d40a721b2c38677cac11920cb284a989c"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_nw.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_nw.png",
+      "bytes": 114,
+      "git_blob": "e70e5209bbd016ce444957f444a831df7dee50df",
+      "sha256": "519c17f1d7c485621e4fd3bceae52a71b3ba9e33803706e88e8fb786cc821f82"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_s.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_s.png",
+      "bytes": 100,
+      "git_blob": "3d49d713b469469df58dc0dbe4d2816ff235d522",
+      "sha256": "cf9cd1f51ada963b58a1068c1399c32e0902a586607b13e4375e0c914edb7313"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_se.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_se.png",
+      "bytes": 124,
+      "git_blob": "5a52920404f49f311d81e0344ef8a02c7d9ff1c7",
+      "sha256": "588cb8cf0b775b693aad6aa0a702e86311f239d44654113d32edc11ab2beea7d"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_sw.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_sw.png",
+      "bytes": 115,
+      "git_blob": "4f4d6097f8dbeb9588cb819d6b4b83278644a84e",
+      "sha256": "106331042dcca278f34af9d663234a40d2aea414489d6f294438b3406648a38f"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_w.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-16/source/window_w.png",
+      "bytes": 97,
+      "git_blob": "286f1fc26a2f7a2ca912d258d2401baa448cd69b",
+      "sha256": "cda94ba7bcf7f613f23abc9b458209eae2400fd7eae54313e3bb7f07e77e0858"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/atlas.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/atlas.png",
+      "bytes": 1347,
+      "git_blob": "e084cffab75cafbb7c889c54e70653a2179688ca",
+      "sha256": "d3ec0dc1af928b67e7f0d20658b4e7a0c1d93690be178df74163c34ceb5ec313"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/manifest.json",
+      "bytes": 9379,
+      "git_blob": "748986a2a7e74c7f0f88efe5ee39ca70c599d0f3",
+      "sha256": "324498f2d3d5dc1707db9145f0400a5b11c449871ad07338b5cfb8a37a1e5090"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/production.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/production.json",
+      "bytes": 669,
+      "git_blob": "bc2d40250b8a48e057209c9300ba441a6911f903",
+      "sha256": "7cfffba5d29c58754e669460296d2772e0675935e469c6860740bc4e76be2439"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/cursor_right.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/cursor_right.png",
+      "bytes": 388,
+      "git_blob": "08244200802beeb2a9d59c3ba096a310356992b6",
+      "sha256": "94fa1aac7b8fb55bfc4af163698118ca93bbfb31634947cc893e8f123a71f91a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_down.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_down.png",
+      "bytes": 236,
+      "git_blob": "65dfeb47c0b0e73fc702b6acac83997ac7625356",
+      "sha256": "6048a5587c3c07c915fe45422cca849d13253fff4ea09163edeaa47b5119f2f9"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_up.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_up.png",
+      "bytes": 217,
+      "git_blob": "62159ba06c3d7ab7c51d4bd4b06129599057278b",
+      "sha256": "7467e226562a344a952a186a0f2d4e8045ba4d53aafe0c91325ba1ce02807a15"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/selection_marker.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/selection_marker.png",
+      "bytes": 398,
+      "git_blob": "88a179ae8448177d6c743f414735d9d4725ba3ab",
+      "sha256": "793a04157ed5b074cb7ce7c3afd314edbad32ec7109c16346fdda13bcc030f25"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_center.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_center.png",
+      "bytes": 110,
+      "git_blob": "303f313c53169ce5c2557fc515b411c2528cb6be",
+      "sha256": "161a1309957e090581cc2e2982ba1328dc41a502f304bb3f157107111ebd25e6"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_e.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_e.png",
+      "bytes": 134,
+      "git_blob": "9e1d2cbb8c243ec82a6da68db41342424625eaf0",
+      "sha256": "51f46eb16cb57f4e593f3fa49487de63ebceabb94ff403c3d1370c72b3770b6f"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_n.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_n.png",
+      "bytes": 132,
+      "git_blob": "8d6722e4aad1732c5aa9d23175ca45dc6dd3bb03",
+      "sha256": "f7ad1ee92840f116f46c0fef6454c1f95d45b980c41b0678da8e54dcb36c5b48"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_ne.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_ne.png",
+      "bytes": 157,
+      "git_blob": "02c739f44bf91a309cb8fc75f166577fa54ea087",
+      "sha256": "39e4e06ebb22a78770c18fd9f530475ae51d560997fbd2619720ab63f4031f08"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_nw.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_nw.png",
+      "bytes": 144,
+      "git_blob": "b244465cb0dd3ffd2c8fbfa5d800a04b8ff93d78",
+      "sha256": "7dad2a71524e1bceb20407ab21e47124b6fe5cac5d2311fd380013cd97fa4581"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_s.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_s.png",
+      "bytes": 133,
+      "git_blob": "a7a6bbf8b7670e978d9baf648ab9ca0f8eee4921",
+      "sha256": "6ec22c542bb5cfe6bffb776d846146d8ca43a6f70c260f896812be4c87b58b49"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_se.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_se.png",
+      "bytes": 154,
+      "git_blob": "2a2401cfcc17ad96e38a3253bd64345158880f8a",
+      "sha256": "752d3c7c88c87cdd60ab8dff1ff85601b6065d862e1c871906525084b40e8db6"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_sw.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_sw.png",
+      "bytes": 157,
+      "git_blob": "187520efed852a81ca7054408e3db7cd17c6a335",
+      "sha256": "be2e9be8f2d46c8193baabdab8e55f4e8685ba9482128b2c44eaddbba4c210f8"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_w.png",
+      "read_from": "assets/ui/ui-basic-generated-r001/generated-32/source/window_w.png",
+      "bytes": 128,
+      "git_blob": "7bdd840d0ac1aeeb99be2d3e39b0a0461c8496ef",
+      "sha256": "373f4141e3afaed76c7767564bfb28f36f333039e41cf5f59b4d0c57e1dc286d"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/source/palette.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/source/palette.json",
+      "bytes": 599,
+      "git_blob": "5533cf63f2837634271c6d778c56112802aab5b5",
+      "sha256": "2e3bd74e92bd9d04bd221a8104506bd74a7dace49d8c40c8841e2b690a612000"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/ui-layout.json",
+      "read_from": "assets/ui/ui-basic-generated-r001/ui-layout.json",
+      "bytes": 4055,
+      "git_blob": "83182852934512c4231ecd7a66d7886c4d62b4fc",
+      "sha256": "9fee8452599b2e015f2158156f3e533a13c9431a39b379a1740d06254eb5048e"
+    },
+    {
+      "path": "doc/asset-missing-list.md",
+      "read_from": "assets/ui/ui-status-icons-generated-r001/source/asset-missing-list.md",
+      "bytes": 51548,
+      "git_blob": "04f1a4561ad4dd2cf16f2b22b64b664c412b3ccb",
+      "sha256": "be598c6d9456a565cb9627bf21c4ee638c7c80110523d694aba9a75d0d7ef46d"
+    },
+    {
+      "path": "doc/asset-production-plan.md",
+      "read_from": "assets/ui/ui-status-icons-generated-r001/source/asset-production-plan.md",
+      "bytes": 90351,
+      "git_blob": "c372296164e2439dab094c8abde5460dbc03805c",
+      "sha256": "7e716ad060f205c91bf3cf0c302c6d0e7c719e4d867177a591ce93639c418af6"
+    },
+    {
+      "path": "doc/ui-status-icon-scope-r001.md",
+      "read_from": "doc/ui-status-icon-scope-r001.md",
+      "bytes": 9433,
+      "git_blob": "2908bec98e6ab180c8802273eae9ebc5c8eb3669",
+      "sha256": "a9fdb26af058a31179915621a515b6b5cd6b4c53c9140ef6c605647d8cbbd764"
+    },
+    {
+      "path": "editor.html",
+      "read_from": "editor.html",
+      "bytes": 220384,
+      "git_blob": "ef3386862c40daff1ebc5d1b0dbed36c16f3a3c6",
+      "sha256": "367d95b005c0a6adb02cdd8ca08838e245286405174da445e02931715f64f598"
+    },
+    {
+      "path": "index.html",
+      "read_from": "index.html",
+      "bytes": 50343,
+      "git_blob": "0fd0cb18ab63d696784802dd7f2e45fb0c944f3b",
+      "sha256": "96aaefec432c1f73b344a3fd960471cffb0b25d66aa04997a8bee44253bdb9c2"
+    },
+    {
+      "path": "minimum-maps.html",
+      "read_from": "minimum-maps.html",
+      "bytes": 2343,
+      "git_blob": "1755fc818a1bd1ab32afc33116b096e9ea8257bd",
+      "sha256": "5a61daf9faf076d20381fd16d3a4aeb243f4ef4d003b69f82bd3cfbeaead42b6"
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "read_from": "src/asset-library-browser.mjs",
+      "bytes": 21200,
+      "git_blob": "673664f96f28253f0c3daec5f7da2de4f1a2772f",
+      "sha256": "cd58ecc4882ce2884b965c2c6ad3fc93972a60cebc1d8e5d7972b4291284ae58"
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "read_from": "src/asset-library-io.mjs",
+      "bytes": 4046,
+      "git_blob": "e12ba2e3af2af5b4028a7dfb18b1bcf049e2db8e",
+      "sha256": "b3e60c7b064d9a5d661c78b39aa5cb2cc971d5fd18e6b372abbbe4f5f040b944"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "read_from": "src/asset-library-model.mjs",
+      "bytes": 9210,
+      "git_blob": "9fb6046e319832d6394b0d39c8fa9a481b1e0482",
+      "sha256": "ad7b5e5918f194bece7348f7efe6c8b466a493c35cb54f032a4d5161539355f4"
+    },
+    {
+      "path": "src/asset-library.css",
+      "read_from": "src/asset-library.css",
+      "bytes": 8480,
+      "git_blob": "17ccc7532b1aef5a267e22ca0f26646903174c99",
+      "sha256": "ed37457637dbb74a14bd32d245cd5053471e813798dc0d454f4ba10166c3ec15"
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "read_from": "src/cell-selection-channel.mjs",
+      "bytes": 1655,
+      "git_blob": "4340c4e5739216b59fb597fdb5db11894df55f83",
+      "sha256": "e65daebca57104fc1c8bec3a24cc6af2a64a5732467b03aa3a79f90e37dba02b"
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "read_from": "src/default-gameplay-assets.mjs",
+      "bytes": 3380,
+      "git_blob": "274aeb01e6530094731203bf211741dbde136bdb",
+      "sha256": "f3b2de7ad85d801283cae61344f9df7772a820718a059c597f2cd2c63b733acd"
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "read_from": "src/latest-request.mjs",
+      "bytes": 383,
+      "git_blob": "cfa32d929ad1d0d6a8a0d281823e9017f1df70ee",
+      "sha256": "d66e0bc688d5fa0cde1ee7dc75beb4e9c948735f151cf7e3d328834905aa89d2"
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "read_from": "src/monster-revision.mjs",
+      "bytes": 3786,
+      "git_blob": "ff8f634f8014b91d8acf122bfb4af2b9761730cd",
+      "sha256": "f402b1c0eac7f3d457466ee188d07537dc1f6fa4cfe496c571cc33b6d40ccf94"
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "read_from": "src/pixel-editor-core.mjs",
+      "bytes": 4908,
+      "git_blob": "5dc7cdabe804389b1027534060e16b5b76e2a79d",
+      "sha256": "2b8624d7544301be237dbd4ed035ffa43ca29d5e953b5719bc1c8859ba589684"
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "read_from": "src/tileset-animation.mjs",
+      "bytes": 3045,
+      "git_blob": "a65e031fa9a13ce9eb46cdcaf9715c476147528e",
+      "sha256": "e4fe2c301000af99278e908c690153ae6bf38ab418f1a3c04bc3fa6c789a0004"
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "read_from": "src/tileset-atlas.mjs",
+      "bytes": 2748,
+      "git_blob": "bffb58aeff6a41f330db3a037395fbf5c4a80b12",
+      "sha256": "e5e3dc1793db73ac943bfa4538f1f23175e14c67f70a79d22bff5574079a3b0d"
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "read_from": "src/tileset-autotile.mjs",
+      "bytes": 3413,
+      "git_blob": "e4661a0bf6cf4d350529638c4ca13658d8fb9b06",
+      "sha256": "2455680e2d398208f26e0fc13e4c2c9a9712c4c517f753d886c82c1a4120c2dc"
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "read_from": "src/tileset-browser.mjs",
+      "bytes": 29892,
+      "git_blob": "818141823ec9ec21dea6ea5a02433880a1d15f50",
+      "sha256": "2ae48d889356fdf7cda23d34d375e2a7f21a71963d7bc272e568e1c7d653745e"
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "read_from": "src/tileset-io.mjs",
+      "bytes": 3521,
+      "git_blob": "b9fc2dc745290d5a0deb8c44aa453d4e869bdf7f",
+      "sha256": "4d2f759611459905afcf721fb31b81df1739ac959240e61de4123910defe67fe"
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "read_from": "src/tileset-legacy-adapter.mjs",
+      "bytes": 1669,
+      "git_blob": "3f0b4f3b6963afcad0757426f8e7d9967856d6be",
+      "sha256": "c1982143988613689f40176a003d57a36ea3e97b7de9b1c5b05144356ee8dfb6"
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "read_from": "src/tileset-library-entry.mjs",
+      "bytes": 3675,
+      "git_blob": "713874c6de8f107bced81a01504284fb9b2677f7",
+      "sha256": "aa3ca2d90a10ca749cdef6e4501cd864fc0168ceaf714c27aa8cb399d75d410e"
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "read_from": "src/tileset-map-refs.mjs",
+      "bytes": 1494,
+      "git_blob": "b03545c42c09f7632be9e85fd9a109d80458fa78",
+      "sha256": "4a61215795e1016112b81aa99595b2494225711375d904884061ff3fbf8dc604"
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "read_from": "src/tileset-model.mjs",
+      "bytes": 2970,
+      "git_blob": "20d62730187697c99946a01684264ba1e0eaf6d6",
+      "sha256": "0d93507cac83aa36278237406abdc92888d944776e7cccfe1c700adc9135899d"
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "read_from": "src/tileset-packer.mjs",
+      "bytes": 3366,
+      "git_blob": "c23b31ad105bf9d3bdbda990a31d7d9bab5a3683",
+      "sha256": "c4538bdf5533890da20c8f7bb8b2936af0ee718d8663ab2a0fda0c8a6a8af833"
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "read_from": "src/tileset-slicer.mjs",
+      "bytes": 3043,
+      "git_blob": "2fbc18ace587692753e973c1dc5cb7b82e97afc3",
+      "sha256": "ef103ba3329059eda50c28f74e70b38b82e3c6de8d41f7b79b6b34f9ff214f66"
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "read_from": "src/tileset-validation.mjs",
+      "bytes": 5171,
+      "git_blob": "0bf9b3412286acd512fde7044b0d917ceb750b5f",
+      "sha256": "4f7c5fbf6a517dbcb7d131ceaf692933b7562a1d5e66f6c40c6bfbdbf3cbff29"
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "read_from": "src/unified-export-browser.mjs",
+      "bytes": 1419,
+      "git_blob": "c091a53cbdc8104944dbbae438c5c0d48ba0a561",
+      "sha256": "775618abcc506dd225313d5a5441de3d28e9f1565a5ab795fd1bdb482a924aed"
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "read_from": "src/unified-gameplay-import.mjs",
+      "bytes": 2114,
+      "git_blob": "7842048ec10abd76f0cd70ae3fb2680432b43c15",
+      "sha256": "8985464f72fd794be645288f01b6ec9416eca30ddb478735d9e58b74c36bb8e3"
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "read_from": "src/unified-import-plan.mjs",
+      "bytes": 2331,
+      "git_blob": "40eadceeaf0413eef0aa26d02aa6e3f006993160",
+      "sha256": "46bb80b829159ace611c9ec119450530f9e341572de454710881adbeb541d342"
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "read_from": "src/unified-import-preview.mjs",
+      "bytes": 3152,
+      "git_blob": "b653fe9cc70eaddc4743a5b54dab66f052fd3d41",
+      "sha256": "b6df492b2666cee203763d0b2efc3d0f987bc4e2de9d3f8710a6b07b08f52666"
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "read_from": "src/unified-map-adapters.mjs",
+      "bytes": 3438,
+      "git_blob": "51614db5ebc9dfb4687c5736e58344cc6e0dbcd5",
+      "sha256": "86caaa0851f12b4e3b58294a36de856b832e2362d11d8d2d0efce1bef4c13eed"
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "read_from": "src/unified-map.mjs",
+      "bytes": 8241,
+      "git_blob": "9a7468fd4c324baf2d09cf10af565cda326fc1ce",
+      "sha256": "caec2873ca32e902d05d47e29c8f8b318ad754432c580b9900709eaadc98b253"
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "read_from": "src/unified-preview-model.mjs",
+      "bytes": 1091,
+      "git_blob": "d138b8d1b5f4b1ed6275b3b22a08051e9b4bfed3",
+      "sha256": "edcb398ece9c70958540e0b7b642f19e5d0c71a9334a22706a2ff1d3bdba74a7"
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "read_from": "src/unified-preview.mjs",
+      "bytes": 6544,
+      "git_blob": "f79c6ae78912398a3523da1c4d9900b512aebc3a",
+      "sha256": "2048900c133d5adf4dc7a80347dbd440fb0f9e41e2dac0fd16cae1c825f0dfe6"
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "read_from": "src/unified-visual-import.mjs",
+      "bytes": 2264,
+      "git_blob": "026f9f8900a3941e2e1f3a4712ad03072e704e8f",
+      "sha256": "be58df975637d6eb078509d502552d5df78ece798b9da30459a167659e1726c5"
+    },
+    {
+      "path": "tileset.html",
+      "read_from": "tileset.html",
+      "bytes": 9947,
+      "git_blob": "38c6b9d4f69e82572e28b28584faae34af806aa7",
+      "sha256": "91a94f9e87521e968131f8ff7db96b819734dd54898905c8aa0a5ac28c762f58"
+    },
+    {
+      "path": "unified-preview.html",
+      "read_from": "unified-preview.html",
+      "bytes": 3746,
+      "git_blob": "ed57d321aff536588f32a3fa169d29e26f3ee844",
+      "sha256": "761f1f28ba008f1807e9be0684b11d8c7255a4f0e136a16552024ba8e62fb6ce"
+    }
+  ]
+}
