@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "anchor32": [
+    16,
+    30
+  ],
+  "anchor16": [
+    8,
+    15
+  ],
+  "visible_bounds32": [
+    4,
+    2,
+    28,
+    30
+  ],
+  "visible_bounds16": [
+    2,
+    1,
+    14,
+    15
+  ],
+  "head_lock_rows32": [
+    0,
+    12
+  ],
+  "central_torso_lock32": [
+    14,
+    12,
+    18,
+    20
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "duration_ms": 180,
+  "cycle_ms": 360,
+  "gameplay_applied": false,
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ]
+}
