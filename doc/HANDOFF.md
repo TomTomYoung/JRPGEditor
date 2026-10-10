@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #94](https://github.com/TomTomYoung/DQ1Editor/pull/94) のmaster反映を確認しました。基準commitは `fb27ea503a9e0417b005374fb06330f8d05129f7` です。
+2026-10-10 (JST) に [PR #95](https://github.com/TomTomYoung/DQ1Editor/pull/95) のmaster反映を確認しました。基準commitは `52e6e361e1c8a57693c95aca803fdb902d34e86d` です。
 
 PR #94反映後のmaster `fb27ea503a9e0417b005374fb06330f8d05129f7` を基準に、[全身ワープ・レベルアップの制作範囲r001](./battle-effect-fullbody-scope-r001.md)を確定しました。全40体の最大可視矩形53×59pxに対し、80pxセル・基準点(40,68)、640表示では160pxセルへ正確に2倍。各6コマ、全身ワープ720ms・レベルアップ840msです。6,720合成と全24検査PNGの保存/編集書出し・時間再生を検証しました。原画制作0、素材管理88件を保持。次は制作計画10.46の原画制作です。
 
