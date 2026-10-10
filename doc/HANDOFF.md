@@ -1,11 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-10 (JST)
+最終更新: 2026-10-11 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #99](https://github.com/TomTomYoung/DQ1Editor/pull/99) のmaster反映を確認しました。基準commitは `9a3f123ecd89f9a47a460d5983593fab4358dd2c` です。
+2026-10-11 (JST) に [PR #100](https://github.com/TomTomYoung/DQ1Editor/pull/100) のmaster反映を確認しました。基準commitは `c6fcb4388334d68ddd780f53759e74ac4669d769` です。
 
 PR #99反映後のmaster `9a3f123ecd89f9a47a460d5983593fab4358dd2c` を基準に、[女性村人4方向歩行r001](./villager-female-generated-r001.md)を制作しました。villager_femaleの4方向×2コマ、32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版・英日プロンプト・共通縮尺・全266補正画素を保存。既存92件を保持し素材管理94件、次は制作計画10.51の老人elderの制作範囲確認です。
 
