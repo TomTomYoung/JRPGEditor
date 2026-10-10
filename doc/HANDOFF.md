@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-11 (JST) に [PR #100](https://github.com/TomTomYoung/DQ1Editor/pull/100) のmaster反映を確認しました。基準commitは `c6fcb4388334d68ddd780f53759e74ac4669d769` です。
+2026-10-11 (JST) に [PR #101](https://github.com/TomTomYoung/DQ1Editor/pull/101) のmaster反映を確認しました。基準commitは `10d5e1f836cd8528e91cdbd9fb4f67f3e73643d5` です。
 
 PR #100反映後のmaster `c6fcb4388334d68ddd780f53759e74ac4669d769` を基準に、[老人elderの歩行制作範囲r001](./elder-walk-scope-r001.md)を確定しました。白髪・短い白ひげ、青緑の腰丈上着、こげ茶のズボン、杖なし。4方向×2コマ・32px/16px計16PNG、共通足元と高さ26/13pxを定義。今回は原画0・production PNG追加0、catalog94件を保持し、次は制作計画10.52の原画制作です。
 
