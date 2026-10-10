@@ -1,0 +1,203 @@
+{
+  "base_commit": "fbdd686509ad94f05f1123adfbb73efd91a97ceb",
+  "runtime_files_scanned": 36,
+  "runtime_files": [
+    {
+      "path": "assets.html",
+      "sha256": "9fb26d102139ab0318c34ec8610df41f1aa948322e5d3fd30b73d280de93528e"
+    },
+    {
+      "path": "editor.html",
+      "sha256": "367d95b005c0a6adb02cdd8ca08838e245286405174da445e02931715f64f598"
+    },
+    {
+      "path": "index.html",
+      "sha256": "96aaefec432c1f73b344a3fd960471cffb0b25d66aa04997a8bee44253bdb9c2"
+    },
+    {
+      "path": "minimum-maps.html",
+      "sha256": "5a61daf9faf076d20381fd16d3a4aeb243f4ef4d003b69f82bd3cfbeaead42b6"
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "sha256": "cd58ecc4882ce2884b965c2c6ad3fc93972a60cebc1d8e5d7972b4291284ae58"
+    },
+    {
+      "path": "src/asset-library-io.mjs",
+      "sha256": "b3e60c7b064d9a5d661c78b39aa5cb2cc971d5fd18e6b372abbbe4f5f040b944"
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "sha256": "ad7b5e5918f194bece7348f7efe6c8b466a493c35cb54f032a4d5161539355f4"
+    },
+    {
+      "path": "src/asset-library.css",
+      "sha256": "ed37457637dbb74a14bd32d245cd5053471e813798dc0d454f4ba10166c3ec15"
+    },
+    {
+      "path": "src/cell-selection-channel.mjs",
+      "sha256": "e65daebca57104fc1c8bec3a24cc6af2a64a5732467b03aa3a79f90e37dba02b"
+    },
+    {
+      "path": "src/default-gameplay-assets.mjs",
+      "sha256": "f3b2de7ad85d801283cae61344f9df7772a820718a059c597f2cd2c63b733acd"
+    },
+    {
+      "path": "src/latest-request.mjs",
+      "sha256": "d66e0bc688d5fa0cde1ee7dc75beb4e9c948735f151cf7e3d328834905aa89d2"
+    },
+    {
+      "path": "src/monster-revision.mjs",
+      "sha256": "f402b1c0eac7f3d457466ee188d07537dc1f6fa4cfe496c571cc33b6d40ccf94"
+    },
+    {
+      "path": "src/pixel-editor-core.mjs",
+      "sha256": "2b8624d7544301be237dbd4ed035ffa43ca29d5e953b5719bc1c8859ba589684"
+    },
+    {
+      "path": "src/tileset-animation.mjs",
+      "sha256": "e4fe2c301000af99278e908c690153ae6bf38ab418f1a3c04bc3fa6c789a0004"
+    },
+    {
+      "path": "src/tileset-atlas.mjs",
+      "sha256": "e5e3dc1793db73ac943bfa4538f1f23175e14c67f70a79d22bff5574079a3b0d"
+    },
+    {
+      "path": "src/tileset-autotile.mjs",
+      "sha256": "2455680e2d398208f26e0fc13e4c2c9a9712c4c517f753d886c82c1a4120c2dc"
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "sha256": "2ae48d889356fdf7cda23d34d375e2a7f21a71963d7bc272e568e1c7d653745e"
+    },
+    {
+      "path": "src/tileset-io.mjs",
+      "sha256": "4d2f759611459905afcf721fb31b81df1739ac959240e61de4123910defe67fe"
+    },
+    {
+      "path": "src/tileset-legacy-adapter.mjs",
+      "sha256": "c1982143988613689f40176a003d57a36ea3e97b7de9b1c5b05144356ee8dfb6"
+    },
+    {
+      "path": "src/tileset-library-entry.mjs",
+      "sha256": "aa3ca2d90a10ca749cdef6e4501cd864fc0168ceaf714c27aa8cb399d75d410e"
+    },
+    {
+      "path": "src/tileset-map-refs.mjs",
+      "sha256": "4a61215795e1016112b81aa99595b2494225711375d904884061ff3fbf8dc604"
+    },
+    {
+      "path": "src/tileset-model.mjs",
+      "sha256": "0d93507cac83aa36278237406abdc92888d944776e7cccfe1c700adc9135899d"
+    },
+    {
+      "path": "src/tileset-packer.mjs",
+      "sha256": "c4538bdf5533890da20c8f7bb8b2936af0ee718d8663ab2a0fda0c8a6a8af833"
+    },
+    {
+      "path": "src/tileset-slicer.mjs",
+      "sha256": "ef103ba3329059eda50c28f74e70b38b82e3c6de8d41f7b79b6b34f9ff214f66"
+    },
+    {
+      "path": "src/tileset-validation.mjs",
+      "sha256": "4f7c5fbf6a517dbcb7d131ceaf692933b7562a1d5e66f6c40c6bfbdbf3cbff29"
+    },
+    {
+      "path": "src/unified-export-browser.mjs",
+      "sha256": "775618abcc506dd225313d5a5441de3d28e9f1565a5ab795fd1bdb482a924aed"
+    },
+    {
+      "path": "src/unified-gameplay-import.mjs",
+      "sha256": "8985464f72fd794be645288f01b6ec9416eca30ddb478735d9e58b74c36bb8e3"
+    },
+    {
+      "path": "src/unified-import-plan.mjs",
+      "sha256": "46bb80b829159ace611c9ec119450530f9e341572de454710881adbeb541d342"
+    },
+    {
+      "path": "src/unified-import-preview.mjs",
+      "sha256": "b6df492b2666cee203763d0b2efc3d0f987bc4e2de9d3f8710a6b07b08f52666"
+    },
+    {
+      "path": "src/unified-map-adapters.mjs",
+      "sha256": "86caaa0851f12b4e3b58294a36de856b832e2362d11d8d2d0efce1bef4c13eed"
+    },
+    {
+      "path": "src/unified-map.mjs",
+      "sha256": "caec2873ca32e902d05d47e29c8f8b318ad754432c580b9900709eaadc98b253"
+    },
+    {
+      "path": "src/unified-preview-model.mjs",
+      "sha256": "edcb398ece9c70958540e0b7b642f19e5d0c71a9334a22706a2ff1d3bdba74a7"
+    },
+    {
+      "path": "src/unified-preview.mjs",
+      "sha256": "2048900c133d5adf4dc7a80347dbd440fb0f9e41e2dac0fd16cae1c825f0dfe6"
+    },
+    {
+      "path": "src/unified-visual-import.mjs",
+      "sha256": "be58df975637d6eb078509d502552d5df78ece798b9da30459a167659e1726c5"
+    },
+    {
+      "path": "tileset.html",
+      "sha256": "91a94f9e87521e968131f8ff7db96b819734dd54898905c8aa0a5ac28c762f58"
+    },
+    {
+      "path": "unified-preview.html",
+      "sha256": "761f1f28ba008f1807e9be0684b11d8c7255a4f0e136a16552024ba8e62fb6ce"
+    }
+  ],
+  "status_key_matches": [],
+  "anchors": [
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "['tileset','monsters'].includes(c.kind)",
+      "meaning": "existing tileset kind accepts the candidate collections",
+      "lines": [
+        25
+      ]
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "sample.cells.length === sample.width * sample.height",
+      "meaning": "flat sample: exactly one tile ID per cell",
+      "lines": [
+        80
+      ]
+    },
+    {
+      "path": "src/asset-library-model.mjs",
+      "contains": "image:t.source?.path",
+      "meaning": "source PNGs are explicit file references",
+      "lines": [
+        46
+      ]
+    },
+    {
+      "path": "src/asset-library-browser.mjs",
+      "contains": "$('animationSection').hidden=!anims.length",
+      "meaning": "zero-animation icons do not require time playback",
+      "lines": [
+        140
+      ]
+    },
+    {
+      "path": "src/tileset-browser.mjs",
+      "contains": "canvas.toBlob(blob=>download(blob,`${manifest.tileset_id}-${tile.id}.png`)",
+      "meaning": "existing selected-tile PNG export",
+      "lines": [
+        91
+      ]
+    }
+  ],
+  "existing_ui_file_count": 187,
+  "existing_status_file_paths": [],
+  "runtime_support": false,
+  "limits": [
+    "register static images as independent tileset candidates only during production",
+    "ordinary Manifest/source/sample paths suffice; no schema extension needed",
+    "ui status keys in sidecar are fixture identifiers, not a new gameplay status system",
+    "existing status effects are transient animation assets; their pixels/frames are not repurposed as persistent icons",
+    "none of the six named status keys occurs in the declared36 runtime files; this exact-term scan is not proof about every generic consumer or external application"
+  ]
+}

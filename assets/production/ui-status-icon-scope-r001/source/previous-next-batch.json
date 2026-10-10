@@ -1,0 +1,48 @@
+{
+  "status": "scope-next-not-produced",
+  "step": "10.47",
+  "subjects": [
+    "status_poison",
+    "status_sleep",
+    "status_silence",
+    "status_curse",
+    "status_buff",
+    "status_debuff"
+  ],
+  "purpose": "Define the six additional UI status icons listed in asset-missing-list, without treating them as missing minimum battle effects.",
+  "existing_minimum_candidates": {
+    "ui_uses": 5,
+    "battle_backgrounds": 7,
+    "battle_effect_uses": 10,
+    "catalog_count": 90
+  },
+  "must_decide": [
+    "Static UI indication versus transient battle effect, symbol meanings and distinction at small size",
+    "Canvas size, shared palette, padding, fixed anchor and transparent background",
+    "Reuse previous UI style, compare poison/buff/debuff effects without duplicating their animation",
+    "Specific original/frame/collection count and native editor validation before generation"
+  ],
+  "undecided": [
+    "source canvas size",
+    "original count",
+    "shared palette",
+    "additional collection count"
+  ],
+  "retain": [
+    "approved40",
+    "all90collections",
+    "all10battleeffects",
+    "7backgrounds",
+    "UI minimum5",
+    "existing mapwarp and marker"
+  ],
+  "remaining_separate": [
+    "state calculations",
+    "runtime status application",
+    "targeting",
+    "triggers",
+    "sound",
+    "optional additional slash",
+    "formal adoption/game integration"
+  ]
+}

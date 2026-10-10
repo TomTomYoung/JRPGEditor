@@ -1,0 +1,689 @@
+{
+  "base_commit": "fbdd686509ad94f05f1123adfbb73efd91a97ceb",
+  "catalog_collections": 90,
+  "new_status_originals": 0,
+  "new_production_pngs": 0,
+  "new_collections": 0,
+  "ui": [
+    {
+      "collection": "ui-basic-generated-r001-32",
+      "tiles": 13,
+      "uses": 5
+    },
+    {
+      "collection": "ui-basic-generated-r001-16",
+      "tiles": 13,
+      "uses": 5
+    }
+  ],
+  "battle_effects": [
+    {
+      "collection": "battle-effect-basic-generated-r001-64",
+      "tiles": 12,
+      "uses": [
+        "physical_hit",
+        "fire",
+        "heal"
+      ]
+    },
+    {
+      "collection": "battle-effect-basic-generated-r001-32",
+      "tiles": 12,
+      "uses": [
+        "physical_hit",
+        "fire",
+        "heal"
+      ]
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-64",
+      "tiles": 12,
+      "uses": [
+        "ice",
+        "lightning",
+        "poison"
+      ]
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-32",
+      "tiles": 12,
+      "uses": [
+        "ice",
+        "lightning",
+        "poison"
+      ]
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-64",
+      "tiles": 8,
+      "uses": [
+        "buff",
+        "debuff"
+      ]
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-32",
+      "tiles": 8,
+      "uses": [
+        "buff",
+        "debuff"
+      ]
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-160",
+      "tiles": 12,
+      "uses": [
+        "warp_fullbody",
+        "level_up"
+      ]
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-80",
+      "tiles": 12,
+      "uses": [
+        "warp_fullbody",
+        "level_up"
+      ]
+    }
+  ],
+  "battle_backgrounds": [
+    {
+      "collection": "battle-background-basic-generated-r001-640",
+      "tiles": 3
+    },
+    {
+      "collection": "battle-background-basic-generated-r001-320",
+      "tiles": 3
+    },
+    {
+      "collection": "battle-background-remaining-generated-r001-640",
+      "tiles": 4
+    },
+    {
+      "collection": "battle-background-remaining-generated-r001-320",
+      "tiles": 4
+    }
+  ],
+  "battle_effect_uses": 10,
+  "battle_effect_pngs": 88,
+  "ui_atlas_tile_matches": 26,
+  "decoded_existing_pngs": 72,
+  "pngs": [
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/atlas.png",
+      "size": [
+        128,
+        96
+      ],
+      "rgba_sha256": "bb8a5148d6f2a1aa936559036df8a20f0fd3a55d902748f128f139da7c0b053d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "bd24f56de80371208d93e9ea75bbb056d2ef8868c8d84386fb16592ce21005b8"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "c1b1f80b9996c66272684be8919a4cef90c76f7407bd93a65d4a6e2171753da5"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "1fe6f6faa8b7fa2bb16c3d78e2e31b6682666dbeda05128daa71f902a4b2282b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/ice_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "9c1bf0d6ed2e764676addd470338db750233039d7a6608a613bd7caead671ab7"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "f41faf812a13a2d04c9e8b2fd3faa39f647eacaa014e011c46fab17b9e98ccd3"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "c5d55a7197fbb964a47191023ca05ce87a1a7bc10cef6795551a19a9c2a7349c"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "12a6e7cc06fa179c6a9d8667b07432c7ab4806012d337c57b074bb3feaa1632b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/lightning_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "1f9a6608e6d1d3f24668d22e473b1c36b6d1218bff8ceb91da52e516ac6f500a"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "6503d50a7c064160f87c3e445efe3a186006a2ca27c8c1fbebdc42b3b71c746f"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "d904f9561880a47d6ea188e55249cc737ab20f6b8d17bc7462d598da9b3726ea"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "d63948611328b23f20470010dc1c660c22788501caa416dbd1a5374da9c3dc59"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-32/source/poison_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "a17ec8c73190a8b5e2214fadd74b5c6a572a5fee6566cac2058fd38db3bba5b6"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/atlas.png",
+      "size": [
+        256,
+        192
+      ],
+      "rgba_sha256": "9c3e37ee3b2ec3a45b4891982139103f46b1bc41bfe8b0f833c68c80e747598d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f0.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "de961b9764178d2a7147cdf7847619d9afa5e8ccc186880c60eafb9dbe213595"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f1.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "79aebde9b9b8a2ae9ca92eb859d10b4a4b74a8e2b49f73c3ce44b00fc918291f"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f2.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "fc44d48e273d47b33bbec2473ceea0017ea06c026947b45554a77d04266ff3c1"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/ice_f3.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "da878bc5c9971e0349e66b7ad739247c5d801b7e2b13636b7b7f705936de5ab0"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f0.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "a218fbb0551c1b3244c56a564e07653eb2fd7ba0ffe27dbaf5c38bc9468e163d"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f1.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "890d217a8c4477a768b670c53ef847072a771f5501197bbd5c912437d10d75d8"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f2.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "466a280969fd027d6d69317f9285520de06fb4e4b0b43eb914a540512731265f"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/lightning_f3.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "be666d43469860b2f3f8975e39e8e939d337df69367fa2b35998f41522dcb832"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f0.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "677b8781861c8bf890e97cb796349315398d767269a0f205e87c918515d3c1aa"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f1.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "91a67de9de19a25b4292e3ee618d4f5d8e59ff7cccc04a4159a987e88692eec5"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f2.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "a2c7308e2392afa95316cb2ec43d6718996ad62f9317c74dde0154de2c14b875"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-elements-generated-r001/generated-64/source/poison_f3.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "be90d03a7f570d0840001cac517eb7da42b65e85748168f9c37b879a3949945c"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/atlas.png",
+      "size": [
+        128,
+        64
+      ],
+      "rgba_sha256": "a64bb2cb61283c6855119c026b24919d662311beee2effb951f440ff2a43d99f"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "c1f363584d30d09b8bd7597aba0bdda7e610242e643bb9671e0a7f64b6ea83ab"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "a532909459d2b46d9ac0954495a010d96bb8b9c7054d440015af7e9d43475fa9"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "647b0e16422a3194afb6b3e7604dd45cdc6514b00e5d7037883546674b58d066"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/buff_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "f3a91e0d654e2add6fc3e22fa786fb99251acadda973d24e7e4a379aaf00edfe"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "dc1768c90253de3a46c2a9688dc903ac2d264d16260c2e2f5409fbb71a0882c6"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "f86a9efcbcd5934192f73a84898028c33f54b0ef4ea37173f6542e8c64e44b9c"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "42061afe9064280eae8aedf25cf1619aecdd6989139222ac07a07471583012a2"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-32/source/debuff_f3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "4ddc9f62328551027475fc54a5f86b81cf0d42ab788480d9d0624596d0d41c13"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/atlas.png",
+      "size": [
+        256,
+        128
+      ],
+      "rgba_sha256": "60741745361c992010129766d07ada4888a263dc4963c462558a2c110154894b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f0.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "16e59ec5f718a21b6f3c12c8d7c7150d356754ae161b067b3e7519db0f7c2494"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f1.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "f58b7b45762e10941e4f95d5ab93aa92792c0744711f85ec5c189069713085e1"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f2.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "1e1d9b5adab73d3ba8d21b62751679bcad3f53b9b9c739fc6fe20ab60a6d97f2"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/buff_f3.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "d7d991a296ccd257a2bc8c8ae4bf7ac6030e92acba4b1c7805f08f4aa4ccb71a"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f0.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "4378baf7859bee4cfe4c4bc0988ccf5c24c4bfbff8dfab1f8b06e453caddd20b"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f1.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "2774b6196516cedf415063094624099142e711bfbf13d1d0b523b028bdf8051c"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f2.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "5e776c5271d9933a2b8e6bee99e18a5353e30371813d81c47079ad99ccb6ffbe"
+    },
+    {
+      "path": "assets/battle/effects/battle-effect-status-generated-r001/generated-64/source/debuff_f3.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "6047e369dee27a0ea268f16e8411472714b5188b0873482ab5925ba7796be3eb"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/atlas.png",
+      "size": [
+        64,
+        64
+      ],
+      "rgba_sha256": "66700c3a8f1f3fc592620cb3439a00b8e3aa4d9562a7493231c706c49691074a"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/cursor_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "3b3cd94eda3f3e18d1a833710663582f7a25a671d59ea41703cc7b80f5cad51b"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_down.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "5c7c4903749bfd6d774ad9d992b8bbcd96e3c382ce4a0d249c4433107bf43cd4"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/menu_arrow_up.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "cf303daa00da0dad9e39edda436fbb573894babbe88e1ed6b276a278b343247c"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/selection_marker.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "b530e73b07158b3c4c2737ad3e03cc7b2d25538a6a7e25f153a7d1b53bf12632"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "2b43466c43f9157656bab944e18f64ae62dfcd470f6371d8bee8f053549937ad"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_e.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "d188b818a548d8322fe5404e1ae3c4f1f706af415daee0db66ecd0b7bafb2f8e"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_n.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "fa4a7b06b4159a32a8d6bf73450f9e36a38d61d4c115c548d1e0eacf8b257e97"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_ne.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "eb676c7747a211c40e7da0a53af937efac5e182af2ef27c16172b78bf6c26745"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_nw.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "21ea4a59fe22a080e1b9135f10f2fdcb7270b168f588ec7b3f9de73ed42bdba9"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_s.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "62858df0e0f3cd04607ca1b5bd6e155aae3f163574fc698b00e5d22eb6b91a03"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_se.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "c31d175a111442933ec50e375b6865bf7cab6d87a08b653051481960e1ce1122"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_sw.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "acf67e5b1f736bdfd6a3bcf8b1e313b1960e26f5f84ce44349fcc37ed1edda03"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-16/source/window_w.png",
+      "size": [
+        16,
+        16
+      ],
+      "rgba_sha256": "82df93494b75c5cfa53c478f44b8231ba34e603cb182b4896ad7b3d050aaff83"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/atlas.png",
+      "size": [
+        128,
+        128
+      ],
+      "rgba_sha256": "bfcd8c0b5227307931ae8912a5eb8cb129c9c47e51a5b1e8372ebba60bdd45c6"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/cursor_right.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "ce84be0cfe9eff2211a8d9cc07d3ecca979d721a37732ecf9b69819353a133b3"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_down.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "a646c66ed75270972311836023b7b02d0cc78a77c5bf70d209a4f900f1e6d508"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/menu_arrow_up.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "0433fe45f74825987ac3892584f4d6bcb28199a0eb60068812fc48750229fa43"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/selection_marker.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "5f5d8b1295a19ccab49a1d89698058722b6bac245a22a98f3cad5d5c720a2f3f"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_center.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "4e5d528c71e15bab68749baa2931e031f56e57eb8504b00047c643ddb230e291"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "aa236a8345493face9093d0aecf0c1329808e73719412aeeb4e88de06150ef4d"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "ccb65dbeb6e5015af216b6587c1df30a389f0e0fcb067a5069d1278f4a4015ce"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_ne.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "f367f80ea993ea4c1eb0fbea217aa5fbfeb64eee404af2e3f65df734730e2909"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_nw.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "135f4f90562ae24cb0a27b1d3fb26f67f1b7085cb9fcdc285626dca511d612bc"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "44e6dbfb7a3a5bd81e3873ba759ae22fbdb05b84a9472229b49601ea8d8d6197"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_se.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "cfa2bde5a98d74bb6b6eaa8a850642f7702dc1cb07b41dd8278a9c616f3a4d3c"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_sw.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "60cc202a2f9c732ea5755dbaf83fd2c6bdb6dc85e317a61c26769ec37d1a6671"
+    },
+    {
+      "path": "assets/ui/ui-basic-generated-r001/generated-32/source/window_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "c3cb5e0e337fe955e931d264c87b9416272c315934812b5951a451bee1a08001"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+✔ asset library: catalogue resolves inside project subpath (12.064858ms)
+✔ asset library: rejects external URLs and all traversal forms (0.705572ms)
+✔ asset library: duplicate or unknown catalogue kind rejected (5.910189ms)
+✔ asset library: repository data is not mutated (9.33731ms)
+✔ asset library: stable logical IDs and source paths are preserved (10.248316ms)
+✔ asset library: representative view excludes only extra frames (14.182459ms)
+✔ asset library: Japanese, ID and multiple term search work (15.817306ms)
+✔ asset library: group and favorite filters intersect (6.158854ms)
+✔ asset library: only current image reviews appear as reviewed (5.03737ms)
+✔ asset library: unset, unknown and stale review states are distinct (1.30837ms)
+✔ asset library: review round trip has no official approval fields (1.581628ms)
+✔ asset library: invalid import rejected before mutating existing records (0.291248ms)
+✔ asset library: duplicate review IDs and malformed fingerprints rejected (0.218092ms)
+✔ asset library: collection and stable ID namespace prevent review collisions (0.286806ms)
+✔ asset library: incoming reviewed image replaces same-ID personal memo only (1.053709ms)
+✔ asset library: sample validates all coordinates and IDs (6.704349ms)
+✔ asset library: duplicate sample coordinates and excessive dimensions rejected (7.918151ms)
+✔ asset library: malformed atlas dimensions and external source rejected (2.430435ms)
+✔ asset library: approved monsters never silently fall back to working paths (0.639942ms)
+✔ asset library: editor links keep subpath and stable ID including zero (0.479601ms)
+✔ asset library: catalogue registers real repository files (4.974215ms)
+✔ asset library: no inline JavaScript or embedded atlas data in manager page (0.362292ms)
+✔ asset library: collection switches capture a request-local abort signal and reject stale commits (0.667524ms)
+✔ accepts and semantically round-trips a valid manifest (4.649187ms)
+✔ rejects duplicate and invalid logical tile IDs (0.60571ms)
+✔ rejects overlap, out-of-bounds rectangles, and non-logical sizes (0.349504ms)
+✔ validates PNG atlas metadata and required extension arrays (0.32048ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.420657
