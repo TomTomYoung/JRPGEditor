@@ -1,0 +1,390 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "battle-effect-fullbody-generated-r001-80",
+  "name": "戦闘effect 全身ワープ・レベルアップ / 80px / candidate",
+  "tile_size": {
+    "width": 80,
+    "height": 80
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 480,
+    "height": 160,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "warp_fullbody_f0",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f0.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 1,
+      "name": "warp_fullbody_f1",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f1.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 2,
+      "name": "warp_fullbody_f2",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 160,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f2.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 3,
+      "name": "warp_fullbody_f3",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 240,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f3.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 4,
+      "name": "warp_fullbody_f4",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f4.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 5,
+      "name": "warp_fullbody_f5",
+      "group": "warp_fullbody",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 400,
+        "y": 0,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/warp_fullbody_f5.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/warp_fullbody.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 6,
+      "name": "level_up_f0",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f0.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 7,
+      "name": "level_up_f1",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f1.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 8,
+      "name": "level_up_f2",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 160,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f2.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 9,
+      "name": "level_up_f3",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 240,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f3.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 10,
+      "name": "level_up_f4",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 320,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f4.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    },
+    {
+      "id": 11,
+      "name": "level_up_f5",
+      "group": "level_up",
+      "tags": [
+        "candidate",
+        "generated",
+        "battle-effect",
+        "animation",
+        "overlay"
+      ],
+      "rect": {
+        "x": 400,
+        "y": 80,
+        "w": 80,
+        "h": 80
+      },
+      "source": {
+        "kind": "generated",
+        "path": "source/level_up_f5.png",
+        "derived": true,
+        "original_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/level_up.raw.png",
+        "conversion_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/battle/effects/battle-effect-fullbody-generated-r001/source/prompts.md"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "warp_fullbody",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": false
+    },
+    {
+      "id": "level_up",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "loop": false
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "warp_fullbody",
+      "name": "warp_fullbody"
+    },
+    {
+      "id": "level_up",
+      "name": "level_up"
+    }
+  ],
+  "provenance": {
+    "method": "generated-image-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

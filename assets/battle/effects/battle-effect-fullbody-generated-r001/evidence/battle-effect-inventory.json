@@ -1,0 +1,98 @@
+{
+  "status": "candidate-inventory",
+  "battle_uses": [
+    "buff",
+    "debuff",
+    "fire",
+    "heal",
+    "ice",
+    "level_up",
+    "lightning",
+    "physical_hit",
+    "poison",
+    "warp_fullbody"
+  ],
+  "battle_use_count": 10,
+  "battle_collections": 8,
+  "battle_source_pngs": 88,
+  "collections": [
+    {
+      "collection": "battle-effect-basic-generated-r001-64",
+      "cell": 64,
+      "uses": [
+        "physical_hit",
+        "fire",
+        "heal"
+      ],
+      "source_pngs": 12
+    },
+    {
+      "collection": "battle-effect-basic-generated-r001-32",
+      "cell": 32,
+      "uses": [
+        "physical_hit",
+        "fire",
+        "heal"
+      ],
+      "source_pngs": 12
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-64",
+      "cell": 64,
+      "uses": [
+        "ice",
+        "lightning",
+        "poison"
+      ],
+      "source_pngs": 12
+    },
+    {
+      "collection": "battle-effect-elements-generated-r001-32",
+      "cell": 32,
+      "uses": [
+        "ice",
+        "lightning",
+        "poison"
+      ],
+      "source_pngs": 12
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-64",
+      "cell": 64,
+      "uses": [
+        "buff",
+        "debuff"
+      ],
+      "source_pngs": 8
+    },
+    {
+      "collection": "battle-effect-status-generated-r001-32",
+      "cell": 32,
+      "uses": [
+        "buff",
+        "debuff"
+      ],
+      "source_pngs": 8
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-160",
+      "cell": 160,
+      "uses": [
+        "warp_fullbody",
+        "level_up"
+      ],
+      "source_pngs": 12
+    },
+    {
+      "collection": "battle-effect-fullbody-generated-r001-80",
+      "cell": 80,
+      "uses": [
+        "warp_fullbody",
+        "level_up"
+      ],
+      "source_pngs": 12
+    }
+  ],
+  "map_warp_counted_separately": true,
+  "user_approved": false
+}
