@@ -1,13 +1,13 @@
 # 追加状態アイコン6用途 r001 — 制作・検証記録
 
-制作日: 2026-10-10 (JST)  
-基準: PR #97反映後のmaster `d069a27272f77344a223c2e671c619a49429d8fc`  
+制作日: 2026-10-10 (JST)
+基準: PR #97反映後のmaster `d069a27272f77344a223c2e671c619a49429d8fc`
 状態: **candidate / user_approved=false**
 
 [制作計画10.48](./asset-production-plan.md)と[確定した次バッチ](../assets/production/ui-status-icon-scope-r001/next-batch.json)に従い、組込みimage_genを6回使用して6原画を生成し、32px原稿と完成32pxから派生する16px、計12PNGを制作しました。独立2コレクションを追加し、素材管理は90→92件です。既存90件の内容は保持しています。
 
-保存先: [`assets/ui/ui-status-icons-generated-r001/`](../assets/ui/ui-status-icons-generated-r001/)  
-表示見本: [状態表示preview](../assets/ui/ui-status-icons-generated-r001/preview.html)（HTTPで開く）  
+保存先: [`assets/ui/ui-status-icons-generated-r001/`](../assets/ui/ui-status-icons-generated-r001/)
+表示見本: [状態表示preview](../assets/ui/ui-status-icons-generated-r001/preview.html)（HTTPで開く）
 定義: [32px Manifest](../assets/ui/ui-status-icons-generated-r001/generated-32/manifest.json) / [16px Manifest](../assets/ui/ui-status-icons-generated-r001/generated-16/manifest.json) / [配置sidecar](../assets/ui/ui-status-icons-generated-r001/status-layout.json)
 
 ## 素材と寸法
