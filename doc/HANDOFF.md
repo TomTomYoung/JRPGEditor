@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-10 (JST) に [PR #95](https://github.com/TomTomYoung/DQ1Editor/pull/95) のmaster反映を確認しました。基準commitは `52e6e361e1c8a57693c95aca803fdb902d34e86d` です。
+2026-10-10 (JST) に [PR #96](https://github.com/TomTomYoung/DQ1Editor/pull/96) のmaster反映を確認しました。基準commitは `fbdd686509ad94f05f1123adfbb73efd91a97ceb` です。
 
 PR #95反映後のmaster `52e6e361e1c8a57693c95aca803fdb902d34e86d` を基準に、[全身ワープ・レベルアップr001](./battle-effect-fullbody-generated-r001.md)を制作しました。各6コマ・160px原稿/80px派生・計24PNG、共通16色・二値透過の独立candidateです。可視下端基準で全身を囲み、ワープ720ms・レベルアップ840ms。6,720合成、全24PNG保存/編集書出し、素材管理/編集の全時間コマを検証しました。素材管理90件、戦闘effect最低10用途がcandidateで揃いました。次は追加状態アイコン6用途の制作範囲確認です。
 
