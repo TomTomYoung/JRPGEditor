@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "status": "planned-not-produced",
+  "milestone": "10.52",
+  "batch": "elder-generated-r001",
+  "path": "assets/characters/elder-generated-r001",
+  "role": "elder",
+  "archetype": "elder",
+  "sizes": [
+    32,
+    16
+  ],
+  "frames_per_size": 8,
+  "total_png_tiles": 16,
+  "collections_to_add": 2,
+  "catalog_before": 94,
+  "catalog_after": 96,
+  "production_status": "candidate",
+  "user_approved": false,
+  "raw_subjects": 1,
+  "raw_sheet": {
+    "columns": 4,
+    "rows": 2,
+    "columns_mean": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "rows_mean": [
+      "phase0",
+      "phase1"
+    ]
+  },
+  "ids": {
+    "elder_down_0": 0,
+    "elder_down_1": 1,
+    "elder_left_0": 2,
+    "elder_left_1": 3,
+    "elder_right_0": 4,
+    "elder_right_1": 5,
+    "elder_up_0": 6,
+    "elder_up_1": 7
+  },
+  "atlas_cells": [
+    4,
+    2
+  ],
+  "sample_cells": [
+    4,
+    2
+  ],
+  "animations_per_size": 4,
+  "autotiles_per_size": 0,
+  "durations_ms": [
+    180,
+    180
+  ],
+  "loop": true,
+  "period_ms": 360,
+  "anchor": {
+    "32": [
+      16,
+      30
+    ],
+    "16": [
+      8,
+      15
+    ]
+  },
+  "allowed_visible_bounds": {
+    "32": [
+      4,
+      4,
+      28,
+      30
+    ],
+    "16": [
+      2,
+      2,
+      14,
+      15
+    ]
+  },
+  "bottom_visible_y": {
+    "32": 29,
+    "16": 14
+  },
+  "shared_visible_rgb_limit": 16,
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "derived16": "完成32pxからBOX縮小・同一パレットへ減色・二値alpha。別の16px原画を生成しない。",
+  "design": {
+    "age": "高齢の成人男性",
+    "hair": "帽子なし。頭頂の薄い髪と、左右から後頭部へ回る白髪。短い白ひげ。",
+    "clothes": "腰丈のくすんだ青緑の上着、細い茶色の腰帯、こげ茶のズボン、茶色の短靴",
+    "silhouette": "頭と肩を少し前へ傾けた立ち姿。裾を腰丈に止め、左右の脚と靴を分離する。",
+    "exclude": [
+      "帽子",
+      "王冠",
+      "鎧",
+      "長いローブ",
+      "前掛け",
+      "荷袋",
+      "武器",
+      "杖",
+      "地面へ焼き込んだ影"
+    ],
+    "consistency": "全8体で髪・ひげ・衣装・体格を共通にする。正面と横からは白ひげ、後ろ姿は後頭部の白髪で区別。ひげを後頭部に描かない。",
+    "handheld_decision": "杖なし。初回は足運びと小さな姿勢の傾きで歩行を表し、杖の接地位相や魔術師との外形重複を増やさない。"
+  },
+  "conversion_policy": [
+    "全原画版・実送信英語プロンプトと日本語訳・参照画像・実際の生成条件を保存する。現時点の原画生成回数は0。",
+    "原画4列×2行のセル格子を記録し、全8体のalphaを測定。全8体共通の等方縮尺 min(26/最大高さ,24/最大幅) を用いる。セル別の縦横変形はしない。",
+    "整数寸法への丸めはfloorとし、32pxセル中央、下端30へ配置。原画のalpha閾値・採用した外形・bbox・縮小寸法・配置座標を保存し、切出しによる欠落を検査。",
+    "頭と胴中央の位置を方向ごとの2コマで揃える。歩行差は脚・腕・腰丈の裾に残す。すべての補正は座標とbefore/after RGBAを保存。",
+    "全8枚で共通16色以内・二値alpha・透明RGB0・ディザーなし。完成32pxからBOX16pxを派生し、同一パレットへ減色・二値化。16pxの可視下端14を確認。"
+  ],
+  "references": [
+    "assets/characters/villager-generated-r001/generated-32/atlas.png",
+    "assets/characters/priest-generated-r001/generated-32/atlas.png",
+    "assets/characters/villager-female-generated-r001/generated-32/atlas.png"
+  ],
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ],
+  "acceptance": [
+    "全16PNG・Atlasの全切出し・寸法・二値透過・透明RGB0・可視範囲・共通16色以内を検査。足元は既存6人と共通。",
+    "4方向とも2コマの頭と胴中央を安定させ、下半身の位相差を残す。16pxでも交互の足運びと白髪/短いひげ/腰丈の上着を目視確認。",
+    "既存6人との識別、5地域の床・開扉・階段との重なりを原寸・整数倍で確認。識別は色だけに依存せず、帽子・ローブ・前掛け・荷袋との外形差を確認。",
+    "素材管理の全16PNG保存と編集の全16PNG書き出しを元RGBAと照合。両画面の4方向再生、Node/ブラウザで0/179/180/359/360ms等の切替を確認。",
+    "既存94コレクションを保持して2件追加、catalog96。全原画版・変換・全補正・再現手順を保存し、最新headの全体CIを確認。"
+  ],
+  "excludes": [
+    "NPC移動AI",
+    "会話",
+    "サービス処理",
+    "接触・通行・遮蔽",
+    "静止特殊NPCへの役割確定",
+    "正式採用・ゲーム適用"
+  ],
+  "target_max_height": {
+    "32": 26,
+    "16": 13
+  },
+  "handheld_item": null
+}

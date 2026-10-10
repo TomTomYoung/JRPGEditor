@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-11",
+  "tool": "image_gen.imagegen",
+  "method": "built-in image generation then deterministic pixel conversion",
+  "calls": [
+    {
+      "number": 1,
+      "prompt_en": "source/prompt-01-en.txt",
+      "prompt_ja": "source/prompt-01-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/references/villager-atlas-32.png",
+        "source/references/priest-atlas-32.png",
+        "source/references/villager-female-atlas-32.png"
+      ],
+      "output": "source/generated/elder-sheet-initial.png",
+      "sha256": "7514346a78989b9106c504625ff644cb0e14ba17e2a8e2698ec8762218d1eb56",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "selected": false
+    },
+    {
+      "number": 2,
+      "prompt_en": "source/prompt-02-en.txt",
+      "prompt_ja": "source/prompt-02-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/generated/elder-sheet-initial.png"
+      ],
+      "output": "source/generated/elder-sheet.png",
+      "sha256": "8abd39b5f5c15fc8af09344618579a854f704afaf9d616a833c42c4d75fc21fe",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "selected": true
+    }
+  ]
+}
