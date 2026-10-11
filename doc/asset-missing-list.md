@@ -4,7 +4,7 @@
 
 この一覧は、既存の素材を残したまま、今後の標準制作方式である画像生成 → ドット化で何を追加するかを整理します。方式の比較と制作手順は[マップチップ制作方式の比較](./map-chip-method-comparison.md)、制作範囲と優先順位の全体像は[素材制作計画](./asset-production-plan.md)を参照してください。
 
-PR #100反映後のmaster `c6fcb4388334d68ddd780f53759e74ac4669d769` を基準に、[老人elderの歩行制作範囲r001](./elder-walk-scope-r001.md)を確定しました。白髪・短い白ひげ、青緑の腰丈上着、こげ茶のズボン、杖なし。4方向×2コマ・32px/16px計16PNG、共通足元と高さ26/13pxを定義。今回は原画0・production PNG追加0、catalog94件を保持し、次は制作計画10.52の原画制作です。
+PR #101反映後のmaster `10d5e1f836cd8528e91cdbd9fb4f67f3e73643d5` を基準に、[老人elderの4方向歩行r001](./elder-generated-r001.md)を制作しました。白髪・短い白ひげ、青緑の腰丈上着、こげ茶のズボン、杖なし。32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版と全324画素の補正を保存。既存94件を保持し素材管理96件、次は制作計画10.53の魔術師mageの制作範囲確認です。
 
 初回棚卸しの基準は master `3d212212a34a56c23da5891fe30d7f975a389bfd` の Git tree、既存 Manifest、比較素材の4つの Manifest です。2026-10-04に master `245533d517f977969574d231945f9c9791179d88` を基準に、[生成フィールド補完r001](./overworld-generated-r001.md)の4種・2寸法を追加しました。続いてPR #43マージ後の master `4ef931b59de3365dc691bacd98d3986fdf9bd437` を基準に、[生成水際r001](./overworld-shoreline-generated-r001.md)の静止16形状・2寸法を制作しました。PR #44マージ後の master `2f2fef86c7f2593e54073fa8d9373c235d7ceeec` を基準に、[生成水際アニメーションr001](./overworld-shoreline-animation-generated-r001.md)で追加48枠・2寸法を制作し、各16アニメーションを登録しました。続くPR #45マージ後の master `fe8bd8cc21ec14448e930d2cbf48c1b4a0794c19` を基準に、[生成道路r001](./overworld-road-generated-r001.md)で不足12形状と比較版4形状の接続調整版を制作しました。PR #46マージ後の master `7c6de64ff512e99ea482120fac6460051601830e` を基準に、[生成橋端部r001](./overworld-bridge-generated-r001.md)で端部4方向と横橋の連続配置用派生を制作しました。PR #47マージ後の master `e93ef9f25959839a55d793f943c99735b9b023ad` を基準に、[生成沼アニメーションr001](./overworld-swamp-animation-generated-r001.md)で追加2フレームを制作し、f0を含む3コマを揃えました。PR #48マージ後の master `a7c4e9a5b20b7638ca430ae003f69f2b13e2bb68` を基準に、[生成草／土境界r001](./overworld-grass-dirt-generated-r001.md)で境界14形状と連続配置用の土派生を制作しました。[棚卸し記録](../assets/tilesets/method-comparison-r001/evidence/asset-inventory-20261004.json)に確認したIDと件数を保存しています。新方式を今後の標準にする決定と、個々の比較チップを完成品として採用する判断は分けて記録します。
 
@@ -444,7 +444,7 @@ characters/merchant_{down,left,right,up}_{0,1}
 characters/priest_healer_{down,left,right,up}_{0,1}
 ```
 
-1系統8フレームで、最小4系統は32フレームです。主人公と合わせた最小歩行枠は40フレームになります。村人は [村人歩行r001](./villager-generated-r001.md) としてvillager_maleを割り当て、各寸法8枚をcandidate制作済みです。兵士も [兵士歩行r001](./soldier-generated-r001.md) としてsoldier_guardの各寸法8枚をcandidate制作済みです。商人も [商人歩行r001](./merchant-generated-r001.md) としてmerchantの各寸法8枚をcandidate制作済みです。僧侶・治療役も [僧侶・治療役歩行r001](./priest-generated-r001.md) としてpriest_healerの各寸法8枚をcandidate制作済みです。最小NPC4役32枠と主人公8枠、各寸法40歩行枠が揃っています。全10コレクションのManifest・アニメーション・実PNG寸法を [充足検証](../assets/characters/priest-generated-r001/evidence/minimum-roster-validation.json) で確認しました。追加NPCの女性村人も[女性村人r001](./villager-female-generated-r001.md)として各寸法8枚をcandidate制作・検証済み。6人物・各寸法48歩行枠になりました。老人は[制作範囲r001](./elder-walk-scope-r001.md)で杖なし・白髪と短いひげ・青緑の腰丈上着・26/13px高を定義済み、原画は次工程10.52です。魔術師・子供は後続です。特殊動作は別工程です。
+1系統8フレームで、最小4系統は32フレームです。主人公と合わせた最小歩行枠は40フレームになります。村人は [村人歩行r001](./villager-generated-r001.md) としてvillager_maleを割り当て、各寸法8枚をcandidate制作済みです。兵士も [兵士歩行r001](./soldier-generated-r001.md) としてsoldier_guardの各寸法8枚をcandidate制作済みです。商人も [商人歩行r001](./merchant-generated-r001.md) としてmerchantの各寸法8枚をcandidate制作済みです。僧侶・治療役も [僧侶・治療役歩行r001](./priest-generated-r001.md) としてpriest_healerの各寸法8枚をcandidate制作済みです。最小NPC4役32枠と主人公8枠、各寸法40歩行枠が揃っています。全10コレクションのManifest・アニメーション・実PNG寸法を [充足検証](../assets/characters/priest-generated-r001/evidence/minimum-roster-validation.json) で確認しました。追加NPCの女性村人も[女性村人r001](./villager-female-generated-r001.md)として各寸法8枚をcandidate制作・検証済み。老人も[老人r001](./elder-generated-r001.md)として各寸法8枚をcandidate制作・検証済み。7人物・各寸法56歩行枠、32/16px計112PNGになりました。次は10.53で魔術師の制作範囲を確認し、子供は後続です。特殊動作は別工程です。
 
 `villager` は村人系の制作枠です。制作計画の `villager_male` または `villager_female` の最初の原稿を割り当てる場合、汎用村人をさらに別の必須素材として重複発注しません。
 
@@ -453,7 +453,7 @@ characters/priest_healer_{down,left,right,up}_{0,1}
 ```text
 characters/villager_male    candidate制作済み
 characters/villager_female  candidate制作済み
-characters/elder           制作範囲確定・原画未生成
+characters/elder           candidate制作済み
 characters/mage
 characters/child
 ```
@@ -575,7 +575,7 @@ ui/status_buff
 ui/status_debuff
 ```
 
-道具・武器・防具アイコンは、実際の品目一覧と表示方式を決めてから必要数を算出します。[10.49のコード確認](./content-inventory-r001.md)では宝箱item_id・扉magic_key・shop_idの参照を確認しましたが、全品目表とicon対応は未確定です。総数は記入せず、次は定義済みの老人elderを原画制作します。
+道具・武器・防具アイコンは、実際の品目一覧と表示方式を決めてから必要数を算出します。[10.49のコード確認](./content-inventory-r001.md)では宝箱item_id・扉magic_key・shop_idの参照を確認しましたが、全品目表とicon対応は未確定です。総数は記入せず、次は魔術師mageの制作範囲を確認します。
 
 ## 8. P2: 戦闘背景とエフェクト
 
@@ -641,7 +641,7 @@ characters/portrait_dialogue
 2. 町・室内・城内・ダンジョンの最低52用途、主人公8枠とNPC最小4役32枠、物体12用途はcandidate制作済みです。5地域の最小構成・補足配置も表示検証済みです。
 3. P1の地形・床7系統の最低数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足しています。室内間仕切りも木床・石床各16状態candidateを制作済みです。
 4. ダンジョン・城内の壁損傷・苔はそれぞれ各16形状を制作済みです。室内間仕切りの各寸法56枚（新規32・再利用24）も制作・表示検証済みです。町・室内の差分と窓/扉合成は別設計で進めます。
-5. P1最低candidate条件を接続・配置制約付きで充足と判定しました。P2 UI最低5用途（各13枚）はcandidate制作済みです。戦闘背景7題材もcandidate制作・検証済みです。制作計画10.40で範囲を検証し、10.41で打撃・炎・回復を各4コマcandidate制作済みです。10.42で氷・雷・毒も制作・検証済みです。10.43で範囲を確認し、10.44で強化・弱化もcandidate制作・検証済みです。10.45で全身ワープ・レベルアップの被覆・配置・再生も検証済みです。10.46で全身ワープ・レベルアップもcandidate制作し、最低戦闘10用途が揃いました。10.47の範囲確認に続き10.48で追加状態アイコン6用途もcandidate制作済みです。10.49で92コレクション・残課題・品目参照を再照合し、女性村人を次に選定しました。10.50で女性村人4方向×2コマ・32/16px計16PNGをcandidate制作済み。10.51で老人elderの外観・杖なし・寸法・4方向2コマを定義済み。次は10.52で原画制作します。マップ用warpは小さな足元光として保持し、新規全身ワープと別計上します。実際の転移・消失処理は未実装です。任意の仕上げを必須素材に混ぜません。
+5. P1最低candidate条件を接続・配置制約付きで充足と判定しました。P2 UI最低5用途（各13枚）はcandidate制作済みです。戦闘背景7題材もcandidate制作・検証済みです。制作計画10.40で範囲を検証し、10.41で打撃・炎・回復を各4コマcandidate制作済みです。10.42で氷・雷・毒も制作・検証済みです。10.43で範囲を確認し、10.44で強化・弱化もcandidate制作・検証済みです。10.45で全身ワープ・レベルアップの被覆・配置・再生も検証済みです。10.46で全身ワープ・レベルアップもcandidate制作し、最低戦闘10用途が揃いました。10.47の範囲確認に続き10.48で追加状態アイコン6用途もcandidate制作済みです。10.49で92コレクション・残課題・品目参照を再照合し、女性村人を次に選定しました。10.50で女性村人4方向×2コマ・32/16px計16PNGをcandidate制作済み。10.51で老人elderの範囲を定義し、10.52で32/16px計16PNGをcandidate制作・検証済み。次は10.53で魔術師mageの範囲を確認します。マップ用warpは小さな足元光として保持し、新規全身ワープと別計上します。実際の転移・消失処理は未実装です。任意の仕上げを必須素材に混ぜません。
 
 画像ファイルが存在したら制作済み候補として記録します。実用セットの完了は、原稿と変換条件が追跡でき、必要な形状・フレームが揃い、ManifestとAtlasが検証を通り、原寸または整数倍の配置で読めることを確認した段階で記録します。正式採用と旧素材の差し替えは、対象キーと実際の参照変更を別に記録します。
 
