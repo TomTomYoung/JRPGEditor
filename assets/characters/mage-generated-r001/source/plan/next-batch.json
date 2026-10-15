@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "status": "planned-not-produced",
+  "milestone": "10.54",
+  "batch": "mage-generated-r001",
+  "path": "assets/characters/mage-generated-r001",
+  "role": "mage",
+  "archetype": "mage",
+  "sizes": [
+    32,
+    16
+  ],
+  "frames_per_size": 8,
+  "total_png_tiles": 16,
+  "collections_to_add": 2,
+  "catalog_before": 96,
+  "catalog_after": 98,
+  "production_status": "candidate",
+  "user_approved": false,
+  "raw_subjects": 1,
+  "raw_sheet": {
+    "columns": 4,
+    "rows": 2,
+    "columns_mean": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "rows_mean": [
+      "phase0",
+      "phase1"
+    ]
+  },
+  "ids": {
+    "mage_down_0": 0,
+    "mage_down_1": 1,
+    "mage_left_0": 2,
+    "mage_left_1": 3,
+    "mage_right_0": 4,
+    "mage_right_1": 5,
+    "mage_up_0": 6,
+    "mage_up_1": 7
+  },
+  "atlas_cells": [
+    4,
+    2
+  ],
+  "sample_cells": [
+    4,
+    2
+  ],
+  "animations_per_size": 4,
+  "autotiles_per_size": 0,
+  "durations_ms": [
+    180,
+    180
+  ],
+  "loop": true,
+  "period_ms": 360,
+  "anchor": {
+    "32": [
+      16,
+      30
+    ],
+    "16": [
+      8,
+      15
+    ]
+  },
+  "allowed_visible_bounds": {
+    "32": [
+      4,
+      2,
+      28,
+      30
+    ],
+    "16": [
+      2,
+      1,
+      14,
+      15
+    ]
+  },
+  "bottom_visible_y": {
+    "32": 29,
+    "16": 14
+  },
+  "shared_visible_rgb_limit": 16,
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "derived16": "完成32pxからBOX縮小・同一パレットへ減色・二値alpha。別の16px原画を生成しない。",
+  "design": {
+    "age": "成人男性",
+    "hair": "帽子の下に短い暗色の髪。ひげなし。正面と横は顔が見える。",
+    "clothes": "濃い青紫のつば付き尖り帽子と膝丈の短いローブ、淡い黄土の縁取りと細い腰帯、こげ茶のズボンと短靴",
+    "silhouette": "尖った帽子とつばを外形に含める。裾は膝丈までとし、切れ目から両脚と両靴が分かれて見える。",
+    "exclude": [
+      "白髪と白ひげ",
+      "白い足首丈の長衣",
+      "鎧",
+      "王冠",
+      "前掛け",
+      "荷袋",
+      "マント",
+      "杖",
+      "魔法書",
+      "武器",
+      "浮遊する魔法光",
+      "地面へ焼き込んだ影"
+    ],
+    "consistency": "全8体で帽子の高さ・つば幅・衣装・体格を共通にする。帽子と頭と胴中央は方向ごとに2コマで揃える。背面に顔やひげを描かない。",
+    "handheld_decision": "初回歩行は持物なし。尖り帽子とローブで魔術師を示し、杖の接地や魔法書の保持を追加しない。杖・魔法書・詠唱は別工程。"
+  },
+  "conversion_policy": [
+    "全原画版・実送信英語プロンプトと日本語訳・参照画像・実際の生成条件を保存する。現時点の原画生成回数は0。",
+    "原画4列×2行のセル格子を記録し、全8体のalphaを測定。全8体共通の等方縮尺 min(28/最大高さ,24/最大幅) を用いる。セル別の縦横変形はしない。",
+    "整数寸法への丸めはfloorとし、32pxセル中央、下端30へ配置。原画のalpha閾値・採用した外形・bbox・縮小寸法・配置座標を保存し、切出しによる欠落を検査。",
+    "帽子と頭と胴中央の位置を方向ごとの2コマで揃える。歩行差は脚・腕・膝丈の裾に残す。すべての補正は座標とbefore/after RGBAを保存。",
+    "全8枚で共通16色以内・二値alpha・透明RGB0・ディザーなし。完成32pxからBOX16pxを派生し、同一パレットへ減色・二値化。16pxの可視下端14を確認。"
+  ],
+  "references": [
+    "assets/characters/merchant-generated-r001/generated-32/atlas.png",
+    "assets/characters/priest-generated-r001/generated-32/atlas.png",
+    "assets/characters/elder-generated-r001/generated-32/atlas.png"
+  ],
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ],
+  "acceptance": [
+    "全16PNG・Atlasの全切出し・寸法・二値透過・透明RGB0・可視範囲・共通16色以内を検査。足元は既存7人と共通。",
+    "4方向とも2コマの帽子と頭と胴中央を安定させ、腕・膝丈の裾・脚に位相差を残す。正面/背面は接地する靴が左右交代することを両寸法で検査。",
+    "16pxでも尖り帽子とつば、青紫の短いローブ、両脚と靴が読めることを目視確認。帽子の先端だけが1コマごとに点滅する形にしない。",
+    "既存7人との識別、5地域の床・開扉・階段との重なりを原寸・整数倍で確認。僧侶の白い長衣、商人の丸い帽子、老人の白髪/ひげとの差は色だけに依存しない。",
+    "素材管理の全16PNG保存と編集の全16PNG書き出しを元RGBAと照合。両画面の4方向再生、Node/ブラウザで0/179/180/359/360ms等の切替を確認。",
+    "既存96コレクションを保持して2件追加、catalog98。全原画版・変換・全補正・再現手順を保存し、最新headの全体CIを確認。"
+  ],
+  "excludes": [
+    "NPC移動AI",
+    "会話",
+    "サービス処理",
+    "接触・通行・遮蔽",
+    "静止特殊NPCへの役割確定",
+    "正式採用・ゲーム適用",
+    "杖・魔法書の保持動作",
+    "詠唱・攻撃・魔法発動"
+  ],
+  "target_max_height": {
+    "32": 28,
+    "16": 14
+  },
+  "handheld_item": null
+}

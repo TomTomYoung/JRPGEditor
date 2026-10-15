@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "batch": "mage-generated-r001",
+  "base_commit": "c5059c85e0be1adda820ccdfcf89c73cd54e330f",
+  "local": {
+    "baseline_inputs": 463,
+    "reproduction_dependencies": 477,
+    "reproduced_files": 103,
+    "byte_identical": true,
+    "atlas_checks": 16,
+    "previous_collections_preserved": 96,
+    "collections": 98,
+    "tilesets": 97,
+    "related_node_tests": 30,
+    "static_checks": true,
+    "full_node_result": {
+      "passed": 136,
+      "failed": 10,
+      "reason": "Incomplete historical local checkout; missing existing monster and overworld assets; authoritative full suite runs in GitHub CI"
+    }
+  },
+  "visual_review": {
+    "pointed_brimmed_hat": true,
+    "short_robe": true,
+    "leg_phase_visible": true,
+    "existing_seven_characters_distinct": true,
+    "regions": [
+      "field",
+      "town",
+      "interior",
+      "castle",
+      "dungeon"
+    ]
+  },
+  "generation": {
+    "calls": 2,
+    "all_versions_archived": true,
+    "pixel_corrections": 610
+  },
+  "status": "candidate",
+  "user_approved": false,
+  "gameplay_applied": false,
+  "ci": {
+    "tested_head": "cde31566ef0d89b2a4614c75b635912860ffe925",
+    "passed": true,
+    "node": {
+      "run": 38755649538,
+      "passed": 149,
+      "failed": 0
+    },
+    "asset_library": {
+      "run": 38755650021,
+      "node_passed": 149,
+      "browser_passed": 18
+    },
+    "mage": {
+      "run": 38755649895,
+      "reproduction": true,
+      "all_png_save_export": 16,
+      "animation_boundary_checks": 80,
+      "comparison_conditions": 40,
+      "page_errors": [],
+      "bad_responses": [],
+      "chromium_sandbox": true
+    },
+    "initial_attempt": {
+      "run": 38755226078,
+      "failure": "Downloaded headless shell cannot start sandbox on runner",
+      "resolution": "Use runner-provided /opt/google/chrome/chrome with chromiumSandbox=true"
+    },
+    "browser_evidence_artifact": 11983072793
+  },
+  "browser": {
+    "date": "2026-10-15",
+    "browser": "155.0.8059.39",
+    "passed": true,
+    "results": [
+      {
+        "collection": "mage-generated-r001-32",
+        "tiles": 8,
+        "representatives": 4,
+        "animation_filter": 4,
+        "animations": 4,
+        "status": "candidate",
+        "png_downloads": [
+          {
+            "id": 0,
+            "filename": "mage-generated-r001-32-0.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 1,
+            "filename": "mage-generated-r001-32-1.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 2,
+            "filename": "mage-generated-r001-32-2.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 3,
+            "filename": "mage-generated-r001-32-3.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 4,
+            "filename": "mage-generated-r001-32-4.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 5,
+            "filename": "mage-generated-r001-32-5.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 6,
+            "filename": "mage-generated-r001-32-6.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          },
+          {
+            "id": 7,
+            "filename": "mage-generated-r001-32-7.png",
+            "dimensions": [
+              32,
+              32
+            ]
+          }
+        ],
+        "source_png_http_reads": 8,
+        "unique_provenance_and_source_urls": 11,
+        "manual_frame_pixel_checks": 8,
+        "repeat_pixel_checks": 8,
+        "autotile_masks": 0,
+        "playbacks": [
+          {
+            "direction": 0,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 35,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 1,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 2,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 35,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 3,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          }
+        ],
+        "editor_png_exports": [
+          {
+            "id": 0,
+            "pixel_match": true
+          },
+          {
+            "id": 1,
+            "pixel_match": true
+          },
+          {
+            "id": 2,
+            "pixel_match": true
+          },
+          {
+            "id": 3,
+            "pixel_match": true
+          },
+          {
+            "id": 4,
+            "pixel_match": true
+          },
+          {
+            "id": 5,
+            "pixel_match": true
+          },
+          {
+            "id": 6,
+            "pixel_match": true
+          },
+          {
+            "id": 7,
+            "pixel_match": true
+          }
+        ],
+        "editor_tiles": 8,
+        "editor_animations": 4,
+        "editor_playback": [
+          {
+            "animation": "mage-down",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-left",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-right",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-up",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          }
+        ]
+      },
+      {
+        "collection": "mage-generated-r001-16",
+        "tiles": 8,
+        "representatives": 4,
+        "animation_filter": 4,
+        "animations": 4,
+        "status": "candidate",
+        "png_downloads": [
+          {
+            "id": 0,
+            "filename": "mage-generated-r001-16-0.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 1,
+            "filename": "mage-generated-r001-16-1.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 2,
+            "filename": "mage-generated-r001-16-2.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 3,
+            "filename": "mage-generated-r001-16-3.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 4,
+            "filename": "mage-generated-r001-16-4.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 5,
+            "filename": "mage-generated-r001-16-5.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 6,
+            "filename": "mage-generated-r001-16-6.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          {
+            "id": 7,
+            "filename": "mage-generated-r001-16-7.png",
+            "dimensions": [
+              16,
+              16
+            ]
+          }
+        ],
+        "source_png_http_reads": 8,
+        "unique_provenance_and_source_urls": 11,
+        "manual_frame_pixel_checks": 8,
+        "repeat_pixel_checks": 8,
+        "autotile_masks": 0,
+        "playbacks": [
+          {
+            "direction": 0,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 1,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 2,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          },
+          {
+            "direction": 3,
+            "phases": [
+              0,
+              1
+            ],
+            "samples": 36,
+            "all_selected_pixels_match": true,
+            "all_map_pixels_match": true
+          }
+        ],
+        "editor_png_exports": [
+          {
+            "id": 0,
+            "pixel_match": true
+          },
+          {
+            "id": 1,
+            "pixel_match": true
+          },
+          {
+            "id": 2,
+            "pixel_match": true
+          },
+          {
+            "id": 3,
+            "pixel_match": true
+          },
+          {
+            "id": 4,
+            "pixel_match": true
+          },
+          {
+            "id": 5,
+            "pixel_match": true
+          },
+          {
+            "id": 6,
+            "pixel_match": true
+          },
+          {
+            "id": 7,
+            "pixel_match": true
+          }
+        ],
+        "editor_tiles": 8,
+        "editor_animations": 4,
+        "editor_playback": [
+          {
+            "animation": "mage-down",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-left",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-right",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          },
+          {
+            "animation": "mage-up",
+            "distinct_frames": 2,
+            "all_pixels_match": true
+          }
+        ]
+      }
+    ],
+    "mobile": {
+      "viewport_width": 390,
+      "document_width": 390,
+      "horizontal_overflow_px": 0,
+      "overflow_elements": [
+        {
+          "id": "sampleCanvas",
+          "right": 401
+        }
+      ]
+    },
+    "animation_boundary_checks": 80,
+    "comparisons": [
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 0,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 0,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 0,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 0,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 0,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 1,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 1,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 1,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 1,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 1,
+        "phase": 1,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 0,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 0,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 0,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 0,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 0,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 1,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 1,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 1,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 1,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 16,
+        "zoom": 4,
+        "phase": 1,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 0,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 0,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 0,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 0,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 0,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 1,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 1,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 1,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 1,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 1,
+        "phase": 1,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 0,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 0,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 0,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 0,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 0,
+        "region": "dungeon",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 1,
+        "region": "field",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 1,
+        "region": "town",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 1,
+        "region": "interior",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 1,
+        "region": "castle",
+        "dimensions_valid": true
+      },
+      {
+        "size": 32,
+        "zoom": 4,
+        "phase": 1,
+        "region": "dungeon",
+        "dimensions_valid": true
+      }
+    ],
+    "page_errors": [],
+    "bad_responses": [],
+    "scope": "All8 transparent sprites per size; all4 directions and both phases; timed sample pixels; editor playback; no gameplay apply."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tested_head": "cde31566ef0d89b2a4614c75b635912860ffe925",
+  "passed": true,
+  "node": {
+    "run": 38755649538,
+    "passed": 149,
+    "failed": 0
+  },
+  "asset_library": {
+    "run": 38755650021,
+    "node_passed": 149,
+    "browser_passed": 18
+  },
+  "mage": {
+    "run": 38755649895,
+    "reproduction": true,
+    "all_png_save_export": 16,
+    "animation_boundary_checks": 80,
+    "comparison_conditions": 40,
+    "page_errors": [],
+    "bad_responses": [],
+    "chromium_sandbox": true
+  },
+  "initial_attempt": {
+    "run": 38755226078,
+    "failure": "Downloaded headless shell cannot start sandbox on runner",
+    "resolution": "Use runner-provided /opt/google/chrome/chrome with chromiumSandbox=true"
+  },
+  "browser_evidence_artifact": 11983072793
+}
