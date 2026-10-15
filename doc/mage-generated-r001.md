@@ -28,7 +28,14 @@
 
 ローカルで477依存（Git blob照合済みの基準463入力を含む）、103出力のバイト一致再現、全16PNG/Atlas切出し、寸法・共通パレット・alpha・歩行位相、全97 tilesetの意味往復、全sample、Nodeの80時間境界、関連テスト30件・静的検査を確認しました。
 
-ローカルの全体テストは既存モンスター等の未取得ファイルで10件失敗し、ブラウザ実行ファイルも取得できませんでした。完全checkoutのGitHub CIで既存の全体Node/ブラウザ統合に加え、今回のバッチ専用の保存・書き出し・再生・比較40条件を検証します。実行結果はPR本文と追加の検証記録へ保存します。
+ローカルの全体テストは既存モンスター等の未取得ファイルで10件失敗し、ブラウザ実行ファイルも取得できませんでした。GitHubの完全checkoutではhead `cde31566ef0d89b2a4614c75b635912860ffe925` の全3workflowが成功しました。Node149件、ブラウザ統合18件、魔術師の全16PNG保存/編集書き出し、素材管理・編集画面の全方向再生、80時間境界、比較40条件、ページ/HTTPエラー0を確認。検証画像9枚とJSONをバッチ内へ保存しました。初回の専用検証はダウンロードしたheadless shellのsandbox起動で停止し、runner標準Chromeをsandbox有効で使用して解決しています。
+
+- [Node149件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38755649538)
+- [既存ブラウザ統合18件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38755650021)
+- [魔術師専用の再現・画面検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38755649895)
+- [検証JSON](../assets/characters/mage-generated-r001/evidence/ci-validation.json)・[画面検証JSON](../assets/characters/mage-generated-r001/evidence/browser-validation.json)
+
+この後の証跡・文書追加commitのCIは [PR #104](https://github.com/TomTomYoung/DQ1Editor/pull/104) に記録します。
 
 ```bash
 python assets/characters/mage-generated-r001/scripts/reproduce.py

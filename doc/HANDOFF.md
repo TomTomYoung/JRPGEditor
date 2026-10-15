@@ -5,7 +5,7 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-15 (JST) に仕様PR [#103](https://github.com/TomTomYoung/DQ1Editor/pull/103) をmasterへ反映しました。今回の制作基準commitは `c5059c85e0be1adda820ccdfcf89c73cd54e330f` です。魔術師制作のCIと反映状況は今回のPR本文を参照してください。
+2026-10-15 (JST) に仕様PR [#103](https://github.com/TomTomYoung/DQ1Editor/pull/103) をmasterへ反映しました。今回の制作基準commitは `c5059c85e0be1adda820ccdfcf89c73cd54e330f` です。魔術師制作のCIと反映状況は [PR #104](https://github.com/TomTomYoung/DQ1Editor/pull/104) を参照してください。
 
 [魔術師mageの4方向歩行r001](./mage-generated-r001.md)を制作しました。青紫のつば付き尖り帽子と膝丈ローブ、ひげ・持物なし。32px原稿8枚と完成32pxからの16px派生8枚、計16PNGのcandidateです。原画全2版・英日プロンプト・変換と全補正を保存し、既存96件を保持して素材管理98件になりました。次は制作計画10.55の子供NPCの制作範囲確認です。
 
