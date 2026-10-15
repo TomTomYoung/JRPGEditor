@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-15",
+  "tool": "image_gen.imagegen",
+  "method": "built-in image generation then deterministic pixel conversion",
+  "calls": [
+    {
+      "number": 1,
+      "prompt_en": "source/prompt-01-en.txt",
+      "prompt_ja": "source/prompt-01-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/references/merchant-atlas-32.png",
+        "source/references/priest-atlas-32.png",
+        "source/references/elder-atlas-32.png"
+      ],
+      "output": "source/generated/mage-sheet-initial.png",
+      "sha256": "5e9d97d0b1445b2ac81c8e3d032f4430dca4b627243d3ccc1391af0de5411982",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "selected": false
+    },
+    {
+      "number": 2,
+      "prompt_en": "source/prompt-02-en.txt",
+      "prompt_ja": "source/prompt-02-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/generated/mage-sheet-initial.png"
+      ],
+      "output": "source/generated/mage-sheet.png",
+      "sha256": "2c70ee01521326f85b660f9fee736a69cb3ecf083f7106f9278e40231c49bb35",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "selected": true
+    }
+  ]
+}
