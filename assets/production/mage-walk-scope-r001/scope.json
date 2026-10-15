@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "status": "scope-validated-not-produced",
+  "milestone": "10.53",
+  "date": "2026-10-11",
+  "base_commit": "124f931541af7d8503d124e790d2a4ebaf193ace",
+  "catalog": 96,
+  "generation_calls": 0,
+  "production_pngs_added": 0,
+  "planned_collection_ids": [
+    "mage-generated-r001-32",
+    "mage-generated-r001-16"
+  ],
+  "planned_role": "mage",
+  "next_batch": "next-batch.json",
+  "scope_boundaries": [
+    "本バッチは魔術師の制作設計と既存画像の検証。魔術師の原画・歩行PNGは次工程10.54。",
+    "設計枠の図は帽子を含む可視上限と足元を示す寸法図。完成人物の外形・識別性・実歩行を検証したものではない。",
+    "次バッチのManifestはメモリ内fixture。catalogやproductionへ登録しない。"
+  ],
+  "current_roster": [
+    {
+      "key": "hero",
+      "archetype": "hero",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "villager",
+      "archetype": "villager_male",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "soldier",
+      "archetype": "soldier_guard",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "merchant",
+      "archetype": "merchant",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "priest",
+      "archetype": "priest_healer",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "villager-female",
+      "archetype": "villager_female",
+      "status": "candidate-produced"
+    },
+    {
+      "key": "elder",
+      "archetype": "elder",
+      "status": "candidate-produced"
+    }
+  ],
+  "remaining_mobile": [
+    "mage",
+    "child"
+  ],
+  "future_capacity": {
+    "limit": 100,
+    "current": 96,
+    "planned": 98,
+    "remaining_after_mage": 2,
+    "child_collections_reserved": 2,
+    "after_child": 100,
+    "remaining_after_child": 0
+  },
+  "differences": [
+    {
+      "reference": "hero",
+      "avoid": "青い短い胴・帽子なし",
+      "mage": "青紫の尖り帽子と膝丈ローブ"
+    },
+    {
+      "reference": "villager",
+      "avoid": "茶髪・生成り袖と緑胴",
+      "mage": "尖り帽子と一体感のある青紫の衣装"
+    },
+    {
+      "reference": "soldier",
+      "avoid": "兜・鎧",
+      "mage": "布の帽子とローブ、金属鎧なし"
+    },
+    {
+      "reference": "merchant",
+      "avoid": "黄土の丸い帽子・緑服・荷袋",
+      "mage": "高い尖り帽子、荷袋なし"
+    },
+    {
+      "reference": "priest",
+      "avoid": "白い長衣と紫の襟・低い頭部装束",
+      "mage": "青紫の尖り帽子と膝丈の裾、両脚を見せる"
+    },
+    {
+      "reference": "villager-female",
+      "avoid": "団子髪・生成り前掛け・赤紫の長い裾",
+      "mage": "尖り帽子、前掛けなし、青紫の短いローブ"
+    },
+    {
+      "reference": "elder",
+      "avoid": "禿頭と白髪・白ひげ・青緑の腰丈上着",
+      "mage": "短い暗色の髪、ひげなし、尖り帽子と膝丈ローブ"
+    }
+  ]
+}

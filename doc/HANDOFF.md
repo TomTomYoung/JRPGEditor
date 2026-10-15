@@ -5,9 +5,9 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-2026-10-11 (JST) に [PR #101](https://github.com/TomTomYoung/DQ1Editor/pull/101) のmaster反映を確認しました。基準commitは `10d5e1f836cd8528e91cdbd9fb4f67f3e73643d5` です。
+2026-10-11 (JST) に [PR #102](https://github.com/TomTomYoung/DQ1Editor/pull/102) のmaster反映を確認しました。基準commitは `124f931541af7d8503d124e790d2a4ebaf193ace` です。
 
-PR #101反映後のmaster `10d5e1f836cd8528e91cdbd9fb4f67f3e73643d5` を基準に、[老人elderの4方向歩行r001](./elder-generated-r001.md)を制作しました。白髪・短い白ひげ、青緑の腰丈上着、こげ茶のズボン、杖なし。32px原稿8枚・完成32pxから16px派生8枚、計16PNGのcandidateです。組込み生成の全2版と全324画素の補正を保存。既存94件を保持し素材管理96件、次は制作計画10.53の魔術師mageの制作範囲確認です。
+PR #102反映後のmaster `124f931541af7d8503d124e790d2a4ebaf193ace` を基準に、[魔術師mageの歩行制作範囲r001](./mage-walk-scope-r001.md)を確定しました。青紫の尖り帽子と膝丈の短いローブ、ひげ・持物なし。4方向×2コマ・32px/16px計16PNG、帽子込み高さ28/14pxと共通足元を定義。今回は原画0・production PNG追加0、catalog96件を保持し、次は制作計画10.54の原画制作です。
 
 詳細進捗:
 

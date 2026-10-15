@@ -1,0 +1,1336 @@
+{
+  "passed": true,
+  "date": "2026-10-11",
+  "browser": "153.0.8010.0",
+  "conditions": [
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 0,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 0,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 0,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 0,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 0,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 1,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 1,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 1,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 1,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 1,
+      "phase": 1,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 64,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 16
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 16
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 0,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 0,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 0,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 0,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 0,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 1,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 1,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/grass_a.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_wall_n.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-16/source/house_door_open.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 1,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wood_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/wall_wood_n.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-16/source/door_wood_open.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 1,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stone_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "zoom": 4,
+      "phase": 1,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 256,
+      "native_width": 64,
+      "native_height": 112,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/dungeon_floor.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/wall_mask_10.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/door_open.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_0.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_0_1.png",
+          "width": 16,
+          "css_width": 64
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-16/source/stairs_up_floor0_1_1.png",
+          "width": 16,
+          "css_width": 64
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 0,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 0,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 0,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 0,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 0,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 1,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 1,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 1,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 1,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 1,
+      "phase": 1,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 128,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 32
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 32
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 0,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 0,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 0,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 0,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 0,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 1,
+      "region": "field",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/overworld-integrated-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 1,
+      "region": "town",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/grass_a.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_wall_n.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/town-generated-r001/generated-32/source/house_door_open.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 1,
+      "region": "interior",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wood_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/wall_wood_n.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/interior-generated-r001/generated-32/source/door_wood_open.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 1,
+      "region": "castle",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stone_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/castle-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    },
+    {
+      "size": 32,
+      "zoom": 4,
+      "phase": 1,
+      "region": "dungeon",
+      "rgba_match": true,
+      "css_width": 512,
+      "native_width": 128,
+      "native_height": 224,
+      "context": [
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/dungeon_floor.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/wall_mask_10.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/door_open.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_0.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_0_1.png",
+          "width": 32,
+          "css_width": 128
+        },
+        {
+          "path": "assets/tilesets/dungeon-generated-r001/generated-32/source/stairs_up_floor0_1_1.png",
+          "width": 32,
+          "css_width": 128
+        }
+      ]
+    }
+  ],
+  "condition_count": 40,
+  "roster_source_pngs": 112,
+  "context_distinct_urls": 42,
+  "planned_animation_boundary_checks": 80,
+  "mobile_horizontal_overflow_px": 0,
+  "page_errors": [],
+  "bad_responses": [],
+  "mage_production_pngs": 0,
+  "scope": "Existing PNG pixels and designed bounds; no validation of generated mage art."
+}
