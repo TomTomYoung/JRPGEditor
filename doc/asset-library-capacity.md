@@ -24,7 +24,7 @@ Nodeで101件・10,001件の受理、ID・登録順・入力不変性、大き�
 
 ### CIと画面確認
 
-証跡採取headは `4b08206d75df9660ac0de0abb1dd1872fbb0da14`。全体[Node](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476841)、[素材管理](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476949)、[子供](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476856)、[魔術師](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476889)が成功しています。文書と専用試験の待機改善を含む最終headの結果は[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106)へ記録します。
+証跡採取headは `4b08206d75df9660ac0de0abb1dd1872fbb0da14`。全体[Node](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476841)、[素材管理](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476949)、[子供](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476856)、[魔術師](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38765476889)が成功しています。文書・専用試験の待機改善・モバイル表示修正を含む最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` でもNode153件・ブラウザ23件・子供/魔術師専用検証が成功しました。[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106)をmaster `5f7302012699e4f51f505520f52aa70ccc774173` へ反映済みです。最終実行リンクは[全体進捗](./project-status.md#最新の検証)を参照します。
 
 1,001件fixtureのJSONは141,209バイト、末尾セットの表示準備まで256.5msでした。素材の初期リクエストは選択した `scale-1000/manifest.json` と `scale-1000/atlas.png` の2件のみです。末尾ページのボタンは1個、通常ページは25個です。CI成果物のデスクトップ・430px幅の画面を目視し、検索、現在位置、選択ボタン、モバイルの折返しを確認しました。これは検証用fixtureの単回測定で、画像全件読込や速度保証ではありません。
 

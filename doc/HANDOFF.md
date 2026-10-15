@@ -5,7 +5,9 @@
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-制作基準はPR [#104](https://github.com/TomTomYoung/DQ1Editor/pull/104) 反映後のmaster `cbd9fe3200389ce2084f9be6d06557286cf6da8c` です。子供制作のCIと反映状況は[PR #105](https://github.com/TomTomYoung/DQ1Editor/pull/105) と[子供制作記録](./child-generated-r001.md)を参照してください。
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+
+過去の子供制作基準はPR [#104](https://github.com/TomTomYoung/DQ1Editor/pull/104) 反映後のmaster `cbd9fe3200389ce2084f9be6d06557286cf6da8c` です。子供制作のCIと反映状況は[PR #105](https://github.com/TomTomYoung/DQ1Editor/pull/105) と[子供制作記録](./child-generated-r001.md)を参照してください。
 
 [子供NPCの4方向歩行r001](./child-generated-r001.md)を制作しました。栗色の短髪、錆橙の上着、短い手足、帽子・持物なし。32px原稿8枚と完成32pxからの16px派生8枚、計16PNGのcandidateです。原画1版・英日プロンプト・変換と全補正を保存し、既存98件を保持して素材管理100件になりました。素材管理の固定100件制限は[10.57](./asset-library-capacity.md)で解消しました。セット検索・種類絞り込み・25件ずつのページ切り替えを追加し、選択したセットだけを読み込む方式と既存ID・個人メモを保持しています。現行登録は100件ですが、101件目以降も追加できます。次は10.58で静止・特殊NPCの制作範囲を確認します。
 
@@ -188,8 +190,10 @@ reference state unknown時のdelete拒否
 複数map横断reference safety
 atlas drag move
 atlas resize / row-column append / empty slot
-browser smoke/E2E
+追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
 ```
+
+素材管理ブラウザ23件と素材別の編集受け渡し・再生試験はあります。上記の全操作を通した安全性の試験は別に残っています。
 
 次のcode taskは **post-PR37 spec-gap hardening** です。
 
@@ -205,7 +209,7 @@ doc/tileset-atlas-editor-spec.md
 
 ## 5. content-production — 現在の推奨作業
 
-monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在の素材作業は生成版の不足補完と、町・室内・城・ダンジョンの制作です。
+monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在は5地域の最低部材、人物9種、UI基本5用途・状態6用途、戦闘背景7題材、戦闘エフェクト10用途をcandidate制作済みです。次は静止・特殊NPCの共用/専用範囲確認です。
 
 正本:
 
@@ -414,6 +418,8 @@ terrain/passable/event = gameplay semantics
 
 ## 8. 検証
 
+[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
+
 基本:
 
 ```bash
@@ -423,6 +429,8 @@ git diff --check
 ```
 
 monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
+
+以下は各バッチ当時の検証履歴です。「今回」「最新head」はそれぞれの制作時点を指し、現在の結果は上記を参照します。
 
 過去の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。P1の過去の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。室内間仕切りは[制作・検証記録](./interior-wall-autotile-generated-r001.md)に全112PNG保存/書出し、関連Node111件、259ファイル再現を保存しました。過去の[P1/UI範囲確認](./p1-minimum-ui-scope-r001.md)では当時の75 tileset・860PNG・UIのメモリ内定義fixtureを検査しました。今回の[追加状態アイコン範囲確認](./ui-status-icon-scope-r001.md)では、212依存照合・既存89 tilesetの意味往復・72既存PNGのデコード・UI26枚/Atlas一致・次回のメモリ内2定義・24セルの配置を検証しました。寸法図のブラウザ表示、6検査出力再現、関連Node27件・静的検査が成功。続く[状態アイコン制作](./ui-status-icons-generated-r001.md)では223依存・190出力再現・全12PNG保存/編集書出し・96合成のRGBA一致・144ラベル・24 UI条件を検証しました。既存90件を保持しcatalog92件、全91 tileset意味往復、関連Node27件・静的検査成功。全体CIの対象headと結果は今回のPR本文へ記録します。今回の[再棚卸し](./content-inventory-r001.md)では基準入力416件・全91 tileset・2,441画像参照・歩行80PNG/10 Atlasを照合。次バッチのメモリ内2定義・80時間境界・catalog100/101件境界を検査しました。9出力再現・関連Node30件・静的検査成功。最新headの全体CIは今回のPR本文へ記録します。[老人の範囲確認](./elder-walk-scope-r001.md)では442入力・既存96PNG/12 Atlas・全93 tileset・42地域参照を照合。計画中2定義、Node/ブラウザ各80時間境界、40表示条件、Python14出力再現を確認しました。原画0・production PNG追加0、catalog94件保持。Track A/Cの残課題全体の完了を意味しません。
 
