@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-15",
+  "tool": "image_gen.imagegen",
+  "method": "built-in image generation then deterministic pixel conversion",
+  "calls": [
+    {
+      "number": 1,
+      "prompt_en": "source/prompt-01-en.txt",
+      "prompt_ja": "source/prompt-01-ja.txt",
+      "transparent_background": true,
+      "references": [
+        "source/references/hero-atlas-32.png",
+        "source/references/villager-atlas-32.png",
+        "source/references/villager-female-atlas-32.png"
+      ],
+      "output": "source/generated/child-sheet.png",
+      "sha256": "987456908f8b7a981bb514286c546e351b58081ecdc66500d1aac0e430d7ad05",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "selected": true
+    }
+  ]
+}

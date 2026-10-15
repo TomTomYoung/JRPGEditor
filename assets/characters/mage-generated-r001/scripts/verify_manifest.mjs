@@ -6,7 +6,7 @@ import {resolveAnimationFrame} from '../../../../src/tileset-animation.mjs';
 const root=new URL('../../../../',import.meta.url),batch=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const catalog=read(new URL('assets/catalog.json',root));validateCatalog(catalog,'https://example.test/DQ1Editor/');
 const before=read(new URL('source/baseline-catalog.json',batch));
-assert.equal(before.collections.length,96);assert.equal(catalog.collections.length,98);
+assert.equal(before.collections.length,96);assert(catalog.collections.length>=98);
 assert.deepEqual(catalog.collections.slice(0,96),before.collections);
 const all=[];
 for(const c of catalog.collections){
@@ -16,8 +16,8 @@ for(const c of catalog.collections){
  if(c.sample)validateSample(read(new URL(c.sample,root)),n);
  all.push({id:c.id,kind:c.kind,items:n.items.length,valid:true});
 }
-assert.equal(all.filter(c=>c.kind==='tileset').length,97);
-fs.writeFileSync(new URL('evidence/catalog-validation.json',batch),JSON.stringify({passed:true,collections:98,tilesets:97,previous_96_preserved:true,remaining_capacity:2,all},null,2)+'\n');
+assert(all.filter(c=>c.kind==='tileset').length>=97);
+fs.writeFileSync(new URL('evidence/catalog-validation.json',batch),JSON.stringify({passed:true,collections:catalog.collections.length,tilesets:all.filter(c=>c.kind==='tileset').length,previous_96_preserved:true,remaining_capacity:100-catalog.collections.length,all},null,2)+'\n');
 const results=[];
 for(const size of [32,16]){
  const c=catalog.collections.find(c=>c.id===`mage-generated-r001-${size}`),m=read(new URL(c.manifest,root)),p=read(new URL(c.production,root));

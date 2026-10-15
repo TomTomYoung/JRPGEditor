@@ -1,0 +1,318 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "child-generated-r001-16",
+  "name": "子供4方向歩行 / 16px / candidate",
+  "tile_size": {
+    "width": 16,
+    "height": 16
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 64,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "child_down_0",
+      "note": "子供 / down / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_down_0.png",
+        "derived": true,
+        "frame": 0,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 1,
+      "name": "child_down_1",
+      "note": "子供 / down / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_down_1.png",
+        "derived": true,
+        "frame": 1,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "child_left_0",
+      "note": "子供 / left / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_left_0.png",
+        "derived": true,
+        "frame": 0,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 3,
+      "name": "child_left_1",
+      "note": "子供 / left / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_left_1.png",
+        "derived": true,
+        "frame": 1,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 4,
+      "name": "child_right_0",
+      "note": "子供 / right / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_right_0.png",
+        "derived": true,
+        "frame": 0,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 5,
+      "name": "child_right_1",
+      "note": "子供 / right / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_right_1.png",
+        "derived": true,
+        "frame": 1,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 6,
+      "name": "child_up_0",
+      "note": "子供 / up / f0 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_up_0.png",
+        "derived": true,
+        "frame": 0,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    {
+      "id": 7,
+      "name": "child_up_1",
+      "note": "子供 / up / f1 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "child",
+        "walk",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/child_up_1.png",
+        "derived": true,
+        "frame": 1,
+        "original_repository_path": "assets/characters/child-generated-r001/source/generated/child-sheet.png",
+        "conversion_repository_path": "assets/characters/child-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/child-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "child-down",
+      "frames": [
+        0,
+        1
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "child-left",
+      "frames": [
+        2,
+        3
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "child-right",
+      "frames": [
+        4,
+        5
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    },
+    {
+      "id": "child-up",
+      "frames": [
+        6,
+        7
+      ],
+      "durations_ms": [
+        180,
+        180
+      ],
+      "loop": true
+    }
+  ],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "down",
+      "name": "down"
+    },
+    {
+      "id": "left",
+      "name": "left"
+    },
+    {
+      "id": "right",
+      "name": "right"
+    },
+    {
+      "id": "up",
+      "name": "up"
+    }
+  ],
+  "provenance": {
+    "method": "generated-sheet-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
