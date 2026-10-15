@@ -258,8 +258,12 @@ class AssetLibraryTests(unittest.TestCase):
     def test_22_large_catalog_mobile_has_bounded_list_and_no_overflow(self):
         self.scale_catalog();self.page.set_viewport_size({'width':430,'height':900});self.open()
         expect(self.page.locator('#collections button')).to_have_count(25)
+        expect(self.page.locator('#collectionCount')).to_be_visible();expect(self.page.locator('#collectionCount')).to_contain_text('1001件')
+        expect(self.page.locator('#currentCollection')).to_be_visible();expect(self.page.locator('#collectionEmpty')).to_be_hidden()
         self.assertLessEqual(self.page.locator('#collections').bounding_box()['height'],360)
+        self.page.locator('#collectionSearch').fill('no-matching-set');expect(self.page.locator('#collectionEmpty')).to_be_visible()
         self.page.locator('#collectionSearch').fill('1000');expect(self.page.locator('#collections button')).to_have_count(1)
+        expect(self.page.locator('#collectionEmpty')).to_be_hidden()
         self.page.locator('#collections button').click();expect(self.page.locator('body')).to_have_attribute('data-collection','scale-1000')
         self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),432)
         self.assertFalse(self.errors)
