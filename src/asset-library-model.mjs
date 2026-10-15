@@ -4,6 +4,7 @@ import { validateTileset } from './tileset-validation.mjs';
 export const REVIEW_FORMAT = 'dq1editor-asset-reviews';
 export const REVIEW_LABELS = Object.freeze({unreviewed:'未確認',keep:'使用候補',revise:'要修正',hold:'保留'});
 export const LIMITS = Object.freeze({jsonBytes:8*1024*1024, imagePixels:16777216, items:2048, reviews:4096});
+export const COLLECTION_PAGE_SIZE = 25;
 const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const id = x => typeof x === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(x);
 function check(ok, message) { if (!ok) throw new Error(message); }
@@ -18,7 +19,8 @@ export function assetURL(value, base, appRoot) {
 }
 export function validateCatalog(catalog, root) {
   check(obj(catalog) && catalog.format === 'dq1editor-asset-catalog' && catalog.version === 1, '未対応の素材カタログです');
-  check(Array.isArray(catalog.collections) && catalog.collections.length > 0 && catalog.collections.length <= 100, 'コレクション数が不正です');
+  // readJSON bounds catalogue bytes; collection count is not a storage limit.
+  check(Array.isArray(catalog.collections) && catalog.collections.length > 0, 'コレクション数が不正です');
   const seen = new Set();
   for (const c of catalog.collections) {
     check(obj(c) && id(c.id) && !seen.has(c.id), 'コレクションIDが不正または重複しています'); seen.add(c.id);
@@ -27,6 +29,19 @@ export function validateCatalog(catalog, root) {
     for (const field of ['production','sample']) if (c[field]) assetURL(c[field], root, root);
   }
   return structuredClone(catalog);
+}
+/** Search metadata only and return one page; never load manifests or change IDs. */
+export function collectionPage(collections, {query='', kind='', page=0} = {}) {
+  const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches=collections.filter(c=>{
+    if(kind && c.kind!==kind)return false;
+    const text=[c.id,c.name,c.kind,c.kind==='tileset'?'マップ チップ アトラス':'モンスター'].join(' ').toLowerCase();
+    return terms.every(term=>text.includes(term));
+  });
+  const total=matches.length,pageCount=Math.max(1,Math.ceil(total/COLLECTION_PAGE_SIZE));
+  page=Math.min(pageCount-1,Number.isSafeInteger(page)?Math.max(0,page):0);
+  const start=page*COLLECTION_PAGE_SIZE,end=Math.min(start+COLLECTION_PAGE_SIZE,total);
+  return {items:matches.slice(start,end),total,page,pageCount,start,end};
 }
 export function normalizeCollection(collection, manifest, {root, production = null} = {}) {
   const manifestURL = assetURL(collection.manifest, root, root), base = new URL('.', manifestURL).href;

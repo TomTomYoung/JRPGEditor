@@ -28,7 +28,9 @@ def quant(im, size=None):
 def build(out):
     images, data, gifs, masters, changes = {}, {}, {}, [], []
     deps = read(B/'source/dependencies.json')
-    for p, h in deps['repository'].items(): assert sha(R/p) == h, p
+    for p, h in deps['repository'].items():
+        original = deps.get('repository_snapshots', {}).get(p)
+        assert sha(B/original if original else R/p) == h, p
     for p, h in deps['archived'].items(): assert sha(B/p) == h, p
     for v in C['sources'].values(): assert sha(B/v['path']) == v['sha256']
     sheet = Image.open(B/'source/generated/child-sheet.png').convert('RGBA')

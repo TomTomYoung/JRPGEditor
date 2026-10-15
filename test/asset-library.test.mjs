@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {assetURL,validateCatalog,normalizeCollection,filterAssets,validateSample,reviewKey,reviewState,validateReviews,mergeReviews,editorLink,REVIEW_FORMAT} from '../src/asset-library-model.mjs';
+import {assetURL,validateCatalog,collectionPage,COLLECTION_PAGE_SIZE,normalizeCollection,filterAssets,validateSample,reviewKey,reviewState,validateReviews,mergeReviews,editorLink,REVIEW_FORMAT} from '../src/asset-library-model.mjs';
 const root='https://example.test/DQ1Editor/';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const catalog=read('assets/catalog.json'),collection=catalog.collections.find(c=>c.id==='overworld');
@@ -9,7 +9,37 @@ const manifest=read(collection.manifest),production=read(collection.production),
 const bundle=()=>normalizeCollection(collection,manifest,{root,production});
 const entry=(change={})=>({collection:'overworld',id:0,status:'keep',favorite:true,note:'岸との接続を確認',fingerprint:'a'.repeat(64),updatedAt:'2026-09-09T00:00:00.000Z',...change});
 const reviews=(records=[])=>({format:REVIEW_FORMAT,version:1,records});
-test('asset library: catalogue resolves inside project subpath',()=>{assert.equal(validateCatalog(catalog,root).collections.length,100);assert.equal(assetURL('atlas.png',new URL('assets/tilesets/overworld/',root),root),root+'assets/tilesets/overworld/atlas.png');});
+test('asset library: catalogue resolves inside project subpath',()=>{assert.equal(validateCatalog(catalog,root).collections.length,catalog.collections.length);assert.equal(assetURL('atlas.png',new URL('assets/tilesets/overworld/',root),root),root+'assets/tilesets/overworld/atlas.png');});
+const largeCatalog=count=>({...catalog,collections:Array.from({length:count},(_,i)=>({...collection,id:`set-${i}`,name:`村人 ${i} / ${i%2?16:32}px`}))});
+test('asset library: 101 and 10001 collections preserve IDs, order and independent data',()=>{
+  for(const count of [101,10001]){
+    const input=largeCatalog(count),valid=validateCatalog(input,root);
+    assert.deepEqual(valid,input);assert.equal(valid.collections.at(-1).id,`set-${count-1}`);
+    valid.collections[0].name='edited';assert.notEqual(input.collections[0].name,'edited');
+    input.collections.at(-1).id=input.collections[0].id;assert.throws(()=>validateCatalog(input,root),/重複/);
+  }
+});
+test('asset library: catalogue shape and local paths remain validated after count cap removal',()=>{
+  for(const collections of [null,{},[]])assert.throws(()=>validateCatalog({...catalog,collections},root),/コレクション数/);
+  const input=largeCatalog(101);input.collections[100].manifest='https://example.test/remote.json';assert.throws(()=>validateCatalog(input,root),/素材パス/);
+});
+test('asset library: collection pages cover all entries exactly once without changing IDs',()=>{
+  const input=largeCatalog(1001).collections,ids=[];
+  for(let page=0;page<41;page++){
+    const view=collectionPage(input,{page});assert(view.items.length<=COLLECTION_PAGE_SIZE);assert.equal(view.page,page);assert.equal(view.total,1001);ids.push(...view.items.map(c=>c.id));
+  }
+  assert.deepEqual(ids,input.map(c=>c.id));assert.equal(collectionPage(input,{page:999}).items[0].id,'set-1000');
+  assert.equal(collectionPage(input,{page:-1}).page,0);assert.equal(collectionPage(input,{page:NaN}).page,0);
+});
+test('asset library: collection metadata search intersects type and clamps pages after filtering',()=>{
+  const input=largeCatalog(101).collections;input.push({...input[0],id:'monster-set',name:'モンスター一覧',kind:'monsters'});
+  const before=JSON.stringify(input);
+  assert.equal(collectionPage(input,{query:'村人 32PX',kind:'tileset',page:999}).total,51);
+  assert.deepEqual(collectionPage(input,{query:'set-100 32px',page:999}).items.map(c=>c.id),['set-100']);
+  assert.equal(collectionPage(input,{query:'モンスター',kind:'monsters'}).items[0].id,'monster-set');
+  const empty=collectionPage(input,{query:'no-match',page:999});assert.deepEqual(empty.items,[]);assert.equal(empty.page,0);assert.equal(empty.total,0);
+  assert.equal(JSON.stringify(input),before);
+});
 test('asset library: rejects external URLs and all traversal forms',()=>{for(const p of ['https://evil.test/a.png','//evil.test/a.png','../a.png','%2e%2e/a.png','assets/../../a.png','assets\\a.png','/assets/a.png','assets/a.png?token=x','assets/a.png#x'])assert.throws(()=>assetURL(p,root,root),p);});
 test('asset library: duplicate or unknown catalogue kind rejected',()=>{const c=structuredClone(catalog);c.collections.push(c.collections[0]);assert.throws(()=>validateCatalog(c,root));c.collections=[{...collection,kind:'scripts'}];assert.throws(()=>validateCatalog(c,root));});
 test('asset library: repository data is not mutated',()=>{const before=JSON.stringify([manifest,production]);const b=bundle();b.items[0].metadata.name='edited';assert.equal(JSON.stringify([manifest,production]),before);});

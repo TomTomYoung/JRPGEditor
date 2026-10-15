@@ -1,10 +1,11 @@
-import {REVIEW_FORMAT, REVIEW_LABELS, filterAssets, reviewKey, reviewState, validateReviews, mergeReviews, editorLink} from './asset-library-model.mjs';
+import {REVIEW_FORMAT, REVIEW_LABELS, COLLECTION_PAGE_SIZE, collectionPage, filterAssets, reviewKey, reviewState, validateReviews, mergeReviews, editorLink} from './asset-library-model.mjs';
 import {APP_ROOT, readCatalog, loadCollection, readImage, tileCanvas, fingerprint, saveJSON, saveURL, saveCanvas} from './asset-library-io.mjs';
 import {resolveAnimationFrame} from './tileset-animation.mjs';
 import {createLatestRequestCoordinator} from './latest-request.mjs';
 const $=id=>document.getElementById(id);
 const storageKey=`dq1editor:asset-reviews:v1:${new URL(APP_ROOT).pathname}`;
 let catalog=null,bundle=null,selected=null,selectionCanvas=null,selectionFingerprint=null,selectionSerial=0;
+let collectionPageIndex=0;
 const collectionRequests=createLatestRequestCoordinator();
 let reviewData={format:REVIEW_FORMAT,version:1,records:[]},storageLocked=false,reviewDirty=false;
 let fingerprints=new Map(),tiles=new Map(),visibleItems=[],galleryDrawables=[],maskDrawables=[];
@@ -24,7 +25,24 @@ function persist(){
   catch{$('storageStatus').textContent='保存領域に書き込めません。今回のメモはこのタブのみです。JSONを書き出してください。';return false;}
 }
 function recordFor(item){return reviewData.records.find(r=>reviewKey(r.collection,r.id)===reviewKey(bundle.collection.id,item.id));}
-function selectCollectionButton(){for(const b of $('collections').children)b.setAttribute('aria-pressed',String(b.dataset.collection===bundle?.collection.id));}
+function selectCollectionButton(){
+  for(const b of $('collections').children)b.setAttribute('aria-pressed',String(b.dataset.collection===bundle?.collection.id));
+  $('currentCollection').textContent=bundle?`表示中: ${bundle.collection.name}`:'';
+  $('showCurrentCollection').disabled=!bundle;
+}
+function collectionFilters(){return {query:$('collectionSearch').value,kind:$('collectionType').value};}
+function renderCollections(){
+  if(!catalog)return;
+  const view=collectionPage(catalog.collections,{...collectionFilters(),page:collectionPageIndex});collectionPageIndex=view.page;
+  $('collections').replaceChildren(...view.items.map(c=>{const b=el('button',c.name);b.type='button';b.dataset.collection=c.id;b.append(el('small',c.kind==='tileset'?'MAP CHIPS / ATLAS':'MONSTER SPRITES'));b.onclick=()=>guarded(()=>requestCollection(c));return b;}));
+  $('collectionCount').textContent=`${view.total?view.start+1:0}–${view.end} / ${view.total}件（全${catalog.collections.length}件） · ${view.page+1}/${view.pageCount}ページ`;
+  $('collectionPrevious').disabled=view.page===0;$('collectionNext').disabled=view.page+1>=view.pageCount;
+  $('collectionEmpty').hidden=view.total>0;$('collections').scrollTop=0;selectCollectionButton();
+}
+function revealCollection(id){
+  $('collectionSearch').value='';$('collectionType').value='';
+  const index=catalog.collections.findIndex(c=>c.id===id);collectionPageIndex=Math.max(0,Math.floor(index/COLLECTION_PAGE_SIZE));renderCollections();
+}
 function fillSelect(node,options,value){node.replaceChildren(...options.map(([v,n])=>new Option(n,v)));node.value=value;}
 function setStats(values){$('stats').replaceChildren(...values.map(([number,label])=>{const s=el('div',undefined,'stat');s.append(el('strong',String(number)),el('span',label));return s;}));}
 function disableSelection(){
@@ -189,7 +207,10 @@ $('background').onchange=()=>document.querySelectorAll('.inspector .preview').fo
 document.addEventListener('visibilitychange',startAnimation);
 async function boot(){
   if(!allowDiscard())return;const next=await readCatalog();catalog=next;
-  $('collections').replaceChildren(...catalog.collections.map(c=>{const b=el('button',c.name);b.dataset.collection=c.id;b.append(el('small',c.kind==='tileset'?'MAP CHIPS / ATLAS':'MONSTER SPRITES'));b.onclick=()=>guarded(()=>requestCollection(c));return b;}));
-  const requested=new URL(location.href).searchParams.get('collection');const found=catalog.collections.find(c=>c.id===(requested||bundle?.collection.id))||catalog.collections[0];await requestCollection(found);
+  const requested=new URL(location.href).searchParams.get('collection');const found=catalog.collections.find(c=>c.id===(requested||bundle?.collection.id))||catalog.collections[0];revealCollection(found.id);await requestCollection(found);
 }
+$('collectionSearch').oninput=$('collectionType').onchange=()=>{collectionPageIndex=0;renderCollections();};
+$('collectionPrevious').onclick=()=>{collectionPageIndex--;renderCollections();};
+$('collectionNext').onclick=()=>{collectionPageIndex++;renderCollections();};
+$('showCurrentCollection').onclick=()=>{if(bundle)revealCollection(bundle.collection.id);};
 $('reload').onclick=()=>guarded(boot);readStorage();guarded(boot);
