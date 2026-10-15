@@ -1,14 +1,21 @@
 # DQ1Editor documentation
 
-最終更新: 2026-10-06 (JST)
+最終更新: 2026-10-16 (JST)
 対象: `master`
 
 この `doc/` は、現行実装・進捗・作業引継ぎ・monster asset pipeline・tileset / map chip・unified editor開発方針を整理するドキュメントです。
+
+## 現在地（2026-10-16）
+
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+
+主要5地域の候補素材、人物9種・計144歩行PNG、UI基本5用途と状態アイコン6用途、戦闘背景7題材、戦闘エフェクト10用途を制作済みです。素材管理は100コレクションで、固定100件制限は解除済みです。正式採用・ゲーム適用とTrack A/Cの残作業は別に管理します。次の素材工程は制作計画10.58の静止・特殊NPCの範囲確認です。
 
 ## 最初に読む文書
 
 作業を引き継ぐ場合は最初に:
 
+- [project-status.md](./project-status.md) — 全体進捗と残作業
 - [HANDOFF.md](./HANDOFF.md) — 現在地、作業トラック、禁止事項、検証方法
 - [progress.md](./progress.md) — 最新進捗と次作業
 
@@ -21,6 +28,8 @@
 を参照します。
 
 2026-10-04以降の主な素材制作方式は「画像生成 → ドット化」です。[両方式の比較と制作手順](./map-chip-method-comparison.md) と [不足素材一覧](./asset-missing-list.md) を合わせて確認します。今回の生成版とAIPaint直接作画版は、どちらも32px版・16px派生版を保持しています。
+
+以下の段落は2026-10-06時点の制作履歴です。56件・次はワープという記述は当時の状態で、現在の件数・次工程は冒頭を参照します。
 
 2026-10-06 (JST) に [PR #69](https://github.com/TomTomYoung/DQ1Editor/pull/69) のmaster反映を確認しました。基準commitは `93f3d40102bb6cab3ab7603706f1fb2142151cb6` です。器付き篝火を画像生成→ドット化で32px原稿・16px派生の各4枚として制作しました。器・支持部を固定した150ms×4コマの600msループです。[篝火r001](./brazier-generated-r001.md) を参照します。素材管理は56コレクションです。素材P0の表示判定を保持し、次はワープ4フレームです。照明・ダメージ・接触・ゲームへの適用・正式採用は別工程です。
 
@@ -115,12 +124,14 @@ stable ID allocator永続化
 blank tile add
 unknown-reference delete safety
 atlas drag / resize / row-column append
-browser smoke/E2E
+追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
 ```
 
 ---
 
-## 次のcontent-production
+## 素材制作の到達点と次工程
+
+現在の次工程は[制作計画10.58](./asset-production-plan.md)です。王・姫・宿屋主人・店主・クエストNPCの共用/専用範囲を確認します。以下に過去の制作順と既存素材の詳細を保持します。
 
 旧AIPaintフィールド16px素材は86枚、水際とアニメーションまであります。今回の比較16種類は2方式・2寸法の4セットとして、[method-comparison-r001](../assets/tilesets/method-comparison-r001/) に保持します。
 
@@ -128,7 +139,7 @@ browser smoke/E2E
 
 統合版では静止橋と直線岸の水全4位相との辺接続を検証しました。橋下の水は静止のままです。草／土・草／砂漠・草／沼境界は四隅の材質を指定する手動配置用で、現行のN/E/S/W自動接続ブラシへは登録していません。詳しい制約と各コレクションの内訳は [素材管理画面](./asset-library.md) と各制作記録を参照してください。
 
-次の制作対象:
+当時の制作対象（制作済み、再制作指示ではありません）:
 
 ```text
 townの最低部材（建物の壁・屋根・開閉扉、道路・水際、井戸・看板・サービス表示）
@@ -151,7 +162,7 @@ cave_entrance
 barrier
 ```
 
-その後:
+当時の後続工程（最小マップ検証、UI、戦闘背景・最低10エフェクトまで制作・検証済み）:
 
 ```text
 town / interior / castle / dungeon の最低部材はcandidate制作済み。追加装飾・正式採用は後続
@@ -211,7 +222,7 @@ read-only unified preview / migration inspection。
 
 ### `assets.html`
 
-32コレクションの検索、原稿・PNG・Atlas・配置見本の確認、アニメーション再生、個人メモ、チップ編集画面への受け渡しを行います。[素材管理画面](./asset-library.md) に登録内容と検証範囲を記載しています。
+100コレクションの閲覧、セット名・ID検索、種類絞り込み、25件ずつのページ切替、原稿・PNG・Atlas・配置見本の確認、アニメーション再生、個人メモ、チップ編集画面への受け渡しを行います。[素材管理画面](./asset-library.md) に登録内容と検証範囲を記載しています。
 
 ---
 
@@ -228,7 +239,7 @@ assets/monsters/
   rendered/640/
 ```
 
-次に増やす推奨構成:
+制作用途別の構成（各generatedバッチの実パスはcatalogから参照）:
 
 ```text
 assets/tilesets/
@@ -248,6 +259,8 @@ assets/battle/backgrounds/
 ---
 
 ## 基本テスト
+
+[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
 
 ```bash
 node test/p0-static-check.mjs

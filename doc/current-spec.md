@@ -1,11 +1,17 @@
 # DQ1Editor 現状仕様
 
-最終更新: 2026-09-05 (JST)
+最終更新: 2026-10-16 (JST)
 対象: `master`
 
 作業引継ぎは `doc/HANDOFF.md` を先に読む。
 
-overall master確認基準:
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+
+[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
+
+以下は2026-09-05時点の主要実装・テスト基準の履歴です。現在の実装確認では、visual専用map/cell出力はversion 1、Track Cの永続IDと参照不明時の削除安全性は引き続き未完了でした。
+
+overall master確認基準（当時）:
 
 ```text
 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
@@ -28,6 +34,8 @@ PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 ## 1. 全体構成
 
 現在の主要UI:
+
+素材管理の `assets.html` と5地域の表示見本 `minimum-maps.html` もあります。素材管理の現行仕様は第17節、配置見本の範囲は[最小構成](./minimum-region-maps-r001.md)を参照します。
 
 | ファイル | 主目的 |
 |---|---|
@@ -636,7 +644,7 @@ C0〜C7主要機能は実装済みだがhardening未完。
 - unknown-reference delete拒否
 - atlas drag / resize / row-column append
 - lifecycle / semantic round-trip tests
-- browser smoke/E2E
+- 追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
 
 ---
 
@@ -674,13 +682,13 @@ PR #37 — C5/C6/C7主要機能:
 - duplicateは `max(existing id)+1` でdeleted-max-IDを再利用し得る
 - reference state unknownでもdelete可能
 - atlas drag / resize / appendなし
-- browser E2E未整備
+- 全操作を通したbrowser lifecycle/E2Eは未完了。素材管理・編集受け渡し・素材別再生の試験は既存
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`
-## 16. Track C — tileset / map chip / atlas editor
+### 16.1 PR #34〜#37の機能履歴
 
-状態: **C0〜C7完了**。
+状態: **C0〜C7主要機能実装済み。上記の仕様gapは未完了**。
 
 PR #34 — C0:
 
@@ -739,7 +747,14 @@ PR #37 — C5/C6/C7主要機能:
 
 C2 UI、C3 pixel editor、C4 index consumerまで完了。
 
-C5はcompact packing、power-of-two option、map usage count、reference-safe delete、duplicate、individual chip export、multi-select rect arrangement、ZIP/source bundleまで完了。C6はanimation validation、編集、preview、gameplay renderingまで完了。C7はexplicit bitmask-4 rule編集とgameplay autotile brushまで完了。
+C5はcompact packing、power-of-two option、map usage count、usage情報で参照が判明した場合のdelete拒否、duplicate、individual chip export、multi-select rect arrangement、ZIP/source bundleまで完了。C6はanimation validation、編集、preview、gameplay renderingまで完了。C7はexplicit bitmask-4 rule編集とgameplay autotile brushまで完了。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`
+
+
+## 17. 素材管理 — PR #106反映後
+
+`assets.html` はcatalog・Manifest・Atlas・原稿・配置見本を読み、素材検索、PNG保存、編集への受け渡し、アニメーション、ブラウザー内の個人メモを提供します。登録数は100コレクション（tileset 99、monsters 1）。固定100件上限を撤廃し、セット名/ID検索、種類絞り込み、25件ページ切替、選択中セットへの復帰に対応します。
+
+検索・ページ移動では現在の素材や未保存メモを切り替えず、実際のセット選択時に確認します。画像は選択セットだけを読み込み、既存のJSON読込上限8MiBとID・パス検査を維持します。1,001件ブラウザfixtureと10,001件モデルを検証済みです。詳細は[素材管理](./asset-library.md)と[件数制限解消](./asset-library-capacity.md)を参照します。
