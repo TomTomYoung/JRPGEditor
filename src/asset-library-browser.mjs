@@ -42,6 +42,9 @@ function renderCollections(){
 function revealCollection(id){
   $('collectionSearch').value='';$('collectionType').value='';
   const index=catalog.collections.findIndex(c=>c.id===id);collectionPageIndex=Math.max(0,Math.floor(index/COLLECTION_PAGE_SIZE));renderCollections();
+  // Reveal the selected button inside the list without scrolling the whole page.
+  const list=$('collections'),button=[...list.children].find(b=>b.dataset.collection===id);
+  if(button)list.scrollTop+=Math.max(0,button.getBoundingClientRect().bottom-list.getBoundingClientRect().bottom);
 }
 function fillSelect(node,options,value){node.replaceChildren(...options.map(([v,n])=>new Option(n,v)));node.value=value;}
 function setStats(values){$('stats').replaceChildren(...values.map(([number,label])=>{const s=el('div',undefined,'stat');s.append(el('strong',String(number)),el('span',label));return s;}));}

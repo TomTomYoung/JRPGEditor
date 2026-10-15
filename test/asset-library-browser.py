@@ -217,6 +217,7 @@ class AssetLibraryTests(unittest.TestCase):
         self.page.locator('#showCurrentCollection').click()
         expect(self.page.locator('#collections button')).to_have_count(25)
         expect(self.page.locator('#collections [data-collection="scale-0999"]')).to_have_attribute('aria-pressed','true')
+        expect(self.page.locator('#collections [data-collection="scale-0999"]')).to_be_in_viewport(ratio=0.9)
         self.assertEqual(requests,['scale-1000/manifest.json','scale-1000/atlas.png','scale-0999/manifest.json','scale-0999/atlas.png'])
         self.assertFalse(self.errors)
 
