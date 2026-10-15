@@ -32,7 +32,9 @@ jobs:
           python assets/characters/mage-generated-r001/scripts/reproduce.py
           python assets/characters/mage-generated-r001/scripts/verify_pixels.py
           node assets/characters/mage-generated-r001/scripts/verify_manifest.mjs
-          CODEX_PRIMARY_RUNTIME_NODE_MODULES="$RUNNER_TEMP/mage-qa/node_modules" node assets/characters/mage-generated-r001/scripts/verify_browser.cjs
+          # Runner-provided Chrome has a configured sandbox; downloaded headless shell does not.
+          test -x /opt/google/chrome/chrome
+          DQ1_CHROMIUM=/opt/google/chrome/chrome CODEX_PRIMARY_RUNTIME_NODE_MODULES="$RUNNER_TEMP/mage-qa/node_modules" node assets/characters/mage-generated-r001/scripts/verify_browser.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
