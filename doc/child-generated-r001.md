@@ -24,7 +24,7 @@
 
 mageの専用検証はcatalog98件固定から追加を許容する検査へ修正しました。既存96件の一致とmage自身のManifest/再生検査を維持し、現行catalog全件を検査します。mage103出力の再現も成功しています。
 
-完全checkoutのGitHub CIで全体Node/ブラウザと子供専用の保存・書出し・再生・比較40条件を検証し、確定結果と画面証跡を追記します。ローカル作業用コピーの過去の未取得素材を全体回帰の結果と混同しません。
+[PR #105](https://github.com/TomTomYoung/DQ1Editor/pull/105) の完全checkoutで、全体Node149件・ブラウザ18件、mage専用検証、子供専用の全16PNG保存/編集書出し・全方向再生・80時間境界・比較40条件が成功しました。ページ例外・HTTP失敗は0。ブラウザ画面9枚と [CI記録](../assets/characters/child-generated-r001/evidence/ci-validation.json) を保存しました。証跡採取headは `91d8ee50f68769c9e89bdbf875af94167c14efe6`、証跡と文書を追加した最新headの結果はPR本文を参照します。
 
 ```bash
 python assets/characters/child-generated-r001/scripts/reproduce.py
