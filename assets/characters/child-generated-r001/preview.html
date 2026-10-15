@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>子供・歩行比較 r001</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17202a;color:#eee;font-family:system-ui,sans-serif}main{max-width:1280px;padding:24px;margin:auto}h1{font-size:24px;margin:0 0 8px}p{color:#bfc8d2}label{display:inline-flex;gap:8px;align-items:center;margin:8px 18px 12px 0}select,button{padding:7px;background:#2d3d4c;color:white;border:1px solid #61707d;border-radius:4px}section{margin:18px 0;padding:16px;background:#222e39;border-radius:8px;overflow:auto}img{image-rendering:pixelated;display:block;background:#cdd0d3}h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+<main><h1>子供の歩行比較</h1><p>candidate / 4方向 × 2コマ / 180ms・360msループ</p>
+<label>寸法<select id="size"><option>16</option><option>32</option></select></label>
+<label>倍率<select id="zoom"><option>1</option><option selected>4</option></select></label>
+<label>コマ<select id="phase"><option value="0">0</option><option value="1">1</option></select></label><button id="play">再生</button>
+<div class="grid"><section><h2>左から 正面・左・右・背面</h2><img id="atlas" alt="子供の2コマAtlas"></section>
+<section><h2>既存8人との比較</h2><p>上から 主人公・男性村人・兵士・商人・僧侶・女性村人・老人・魔術師・子供</p><img id="roster" alt="9人の同寸法比較"></section></div>
+<section><h2>床・開扉・階段との重なり</h2><p>各方向の列は 主人公・男性村人・兵士・商人・僧侶・女性村人・老人・魔術師・子供。透過合成の表示見本です。</p><label>地域<select id="region"><option value="field">フィールド</option><option value="town">町</option><option value="interior">室内</option><option value="castle" selected>城</option><option value="dungeon">ダンジョン</option></select></label><img id="scene" alt="5地域との実寸比較"></section>
+<p>原寸は倍率1。頭と胴の位置を揃え、腕・裾・足の位相差を確認します。</p></main>
+<script>
+const $=id=>document.getElementById(id);let timer=null,generation=0;
+async function draw(){const token=++generation;document.body.dataset.ready='false';const s=Number($('size').value),z=Number($('zoom').value),f=$('phase').value,r=$('region').value;const specs=[['atlas',`generated-${s}/atlas.png`,4*s],['roster',`evidence/roster-${s}-f${f}-native.png`,4*s],['scene',`evidence/context-${r}-${s}-f${f}.png`,38*s]];await Promise.all(specs.map(async([id,src,w])=>{const preload=new Image();preload.src=src;await preload.decode();}));if(token!==generation)return;for(const[id,src,w]of specs){const im=$(id);im.src=src;im.style.width=w*z+'px';}document.body.dataset.ready='true';}
+for(const id of ['size','zoom','phase','region'])$(id).addEventListener('change',draw);
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='再生';}else{timer=setInterval(()=>{$('phase').value=$('phase').value==='0'?'1':'0';draw();},180);$('play').textContent='停止';}};draw();
+</script></html>

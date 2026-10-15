@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "status": "scope-defined",
+  "milestone": "10.56",
+  "batch": "child-generated-r001",
+  "path": "assets/characters/child-generated-r001",
+  "role": "child",
+  "archetype": "child",
+  "sizes": [
+    32,
+    16
+  ],
+  "frames_per_size": 8,
+  "total_png_tiles": 16,
+  "collections_to_add": 2,
+  "catalog_before": 98,
+  "catalog_after": 100,
+  "production_status": "candidate",
+  "user_approved": false,
+  "raw_subjects": 1,
+  "raw_sheet": {
+    "columns": 4,
+    "rows": 2,
+    "columns_mean": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "rows_mean": [
+      "phase0",
+      "phase1"
+    ]
+  },
+  "ids": {
+    "child_down_0": 0,
+    "child_down_1": 1,
+    "child_left_0": 2,
+    "child_left_1": 3,
+    "child_right_0": 4,
+    "child_right_1": 5,
+    "child_up_0": 6,
+    "child_up_1": 7
+  },
+  "atlas_cells": [
+    4,
+    2
+  ],
+  "sample_cells": [
+    4,
+    2
+  ],
+  "animations_per_size": 4,
+  "autotiles_per_size": 0,
+  "durations_ms": [
+    180,
+    180
+  ],
+  "loop": true,
+  "period_ms": 360,
+  "anchor": {
+    "32": [
+      16,
+      30
+    ],
+    "16": [
+      8,
+      15
+    ]
+  },
+  "allowed_visible_bounds": {
+    "32": [
+      6,
+      8,
+      26,
+      30
+    ],
+    "16": [
+      3,
+      4,
+      13,
+      15
+    ]
+  },
+  "bottom_visible_y": {
+    "32": 29,
+    "16": 14
+  },
+  "shared_visible_rgb_limit": 16,
+  "alpha": [
+    0,
+    255
+  ],
+  "transparent_rgb": [
+    0,
+    0,
+    0
+  ],
+  "dither": false,
+  "derived16": "完成32pxからBOX縮小・同一パレットへ減色・二値alpha。別の16px原画を生成しない。",
+  "design": {
+    "age": "8〜10歳程度の村の少年",
+    "hair": "帽子なし、栗色の短髪",
+    "clothes": "錆橙の短い上着、生成りの襟と袖口、紺の膝丈ズボン、茶の短靴",
+    "silhouette": "頭が大きく、肩幅と手足が小さい子供体格。大人の単純縮小にしない。",
+    "consistency": "全8体で同じ体格、頭と胴中央を方向ごとに固定。背面に顔なし。",
+    "handheld_decision": "持物なし"
+  },
+  "conversion_policy": [
+    "全原画・実送信英語と日本語訳・参照・生成条件を保持",
+    "全8体共通の等方縮尺 min(22/最大高さ,18/最大幅)、floor、中央配置・下端30",
+    "頭と胴中央を固定、補正は全before/after RGBAを保存",
+    "共通16色以内、二値alpha、透明RGB0、ディザーなし。完成32pxからBOX16pxを派生"
+  ],
+  "references": [
+    "assets/characters/hero-generated-r001/generated-32/atlas.png",
+    "assets/characters/villager-generated-r001/generated-32/atlas.png",
+    "assets/characters/villager-female-generated-r001/generated-32/atlas.png"
+  ],
+  "contexts": [
+    {
+      "key": "field",
+      "batch": "overworld-integrated-generated-r001",
+      "floor": 0
+    },
+    {
+      "key": "town",
+      "batch": "town-generated-r001",
+      "floor": 0,
+      "wall": 301,
+      "door": 341
+    },
+    {
+      "key": "interior",
+      "batch": "interior-generated-r001",
+      "floor": 0,
+      "wall": 11,
+      "door": 51
+    },
+    {
+      "key": "castle",
+      "batch": "castle-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "key": "dungeon",
+      "batch": "dungeon-generated-r001",
+      "floor": 0,
+      "wall": 20,
+      "door": 51,
+      "stairs": [
+        100,
+        101,
+        102,
+        103
+      ]
+    }
+  ],
+  "acceptance": [
+    "全16PNG/Atlas寸法・透過・領域・パレット",
+    "全方向の頭と胴固定、腕と脚の位相差、正面/背面の接地足交代を両寸法で確認",
+    "既存8人物より低い体格、原寸/整数倍・5地域の比較",
+    "全16PNG保存/編集書出し、両画面全方向再生、80時間境界",
+    "既存98件保持・合計100件受理・101件拒否・最新head CI"
+  ],
+  "excludes": [
+    "NPC移動AI",
+    "会話",
+    "サービス処理",
+    "通行・接触・遮蔽",
+    "正式採用・ゲーム適用"
+  ],
+  "target_max_height": {
+    "32": 22,
+    "16": 11
+  },
+  "handheld_item": null,
+  "target_max_width": {
+    "32": 18,
+    "16": 9
+  }
+}

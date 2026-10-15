@@ -1,0 +1,32 @@
+{
+  "tested_head": "91d8ee50f68769c9e89bdbf875af94167c14efe6",
+  "passed": true,
+  "pr": 105,
+  "node": {
+    "run": 38760676639,
+    "passed": 149,
+    "failed": 0
+  },
+  "asset_library": {
+    "run": 38760676662,
+    "node_passed": 149,
+    "browser_passed": 18
+  },
+  "mage": {
+    "run": 38760676851,
+    "reproduction": true,
+    "browser": true
+  },
+  "child": {
+    "run": 38760676901,
+    "reproduction": true,
+    "all_png_save_export": 16,
+    "animation_boundary_checks": 80,
+    "comparison_conditions": 40,
+    "page_errors": [],
+    "bad_responses": [],
+    "chromium_sandbox": true,
+    "browser": "155.0.8059.39"
+  },
+  "browser_evidence_artifact": 11985582614
+}
