@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "collections": 98,
-  "tilesets": 97,
+  "collections": 100,
+  "tilesets": 99,
   "previous_96_preserved": true,
-  "remaining_capacity": 2,
+  "collection_count_limit": null,
   "all": [
     {
       "id": "overworld",
@@ -589,6 +589,18 @@
     },
     {
       "id": "mage-generated-r001-16",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "child-generated-r001-32",
+      "kind": "tileset",
+      "items": 8,
+      "valid": true
+    },
+    {
+      "id": "child-generated-r001-16",
       "kind": "tileset",
       "items": 8,
       "valid": true

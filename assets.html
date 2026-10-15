@@ -15,7 +15,13 @@
   <aside class="sidebar">
     <p class="eyebrow">COLLECTIONS</p><h1>素材管理</h1>
     <p class="muted">確認して、選んで、編集へ。<br>保存済みの素材を直接読み込みます。</p>
+    <label class="collection-filter">セットを検索<input id="collectionSearch" type="search" placeholder="セット名・ID・32pxなど" autocomplete="off"></label>
+    <label class="collection-filter">種類<select id="collectionType"><option value="">すべて</option><option value="tileset">マップチップ・人物など</option><option value="monsters">モンスター</option></select></label>
+    <p id="collectionCount" class="muted" role="status" aria-live="polite"></p>
+    <nav class="collection-pages" aria-label="コレクションのページ切り替え"><button id="collectionPrevious" disabled>前へ</button><button id="collectionNext" disabled>次へ</button></nav>
     <div id="collections" class="collections" aria-label="素材コレクション"></div>
+    <p id="collectionEmpty" class="muted" hidden>一致するセットがありません。</p>
+    <p id="currentCollection" class="muted"></p><button id="showCurrentCollection" class="quiet" disabled>表示中のセットへ</button>
     <button id="reload" class="quiet">カタログを再読み込み</button>
     <section class="review-tools">
       <h2>個人メモ</h2><p class="muted">お気に入り・確認状態・メモはこのブラウザー内に保存します。正式採用やGitHubへの反映は行いません。</p>

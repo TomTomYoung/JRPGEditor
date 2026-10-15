@@ -17,7 +17,7 @@ for(const c of catalog.collections){
  all.push({id:c.id,kind:c.kind,items:n.items.length,valid:true});
 }
 assert(all.filter(c=>c.kind==='tileset').length>=97);
-fs.writeFileSync(new URL('evidence/catalog-validation.json',batch),JSON.stringify({passed:true,collections:catalog.collections.length,tilesets:all.filter(c=>c.kind==='tileset').length,previous_96_preserved:true,remaining_capacity:100-catalog.collections.length,all},null,2)+'\n');
+fs.writeFileSync(new URL('evidence/catalog-validation.json',batch),JSON.stringify({passed:true,collections:catalog.collections.length,tilesets:all.filter(c=>c.kind==='tileset').length,previous_96_preserved:true,collection_count_limit:null,all},null,2)+'\n');
 const results=[];
 for(const size of [32,16]){
  const c=catalog.collections.find(c=>c.id===`mage-generated-r001-${size}`),m=read(new URL(c.manifest,root)),p=read(new URL(c.production,root));

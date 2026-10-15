@@ -52,6 +52,23 @@ class AssetLibraryTests(unittest.TestCase):
         expect(self.page.locator('#reviewForm')).to_be_enabled()
     def cards(self):
         return self.page.locator('#gallery button.asset')
+    def scale_catalog(self, count=1001):
+        """Synthetic metadata and real sprite pixels; app modules and HTTP IO stay real."""
+        manifest_path=ROOT/'assets/characters/child-generated-r001/generated-32/manifest.json'
+        template=json.loads(manifest_path.read_text());atlas=manifest_path.with_name('atlas.png').read_bytes()
+        collections=[{'id':f'scale-{i:04d}','name':f'検証セット {i:04d} / 32px','kind':'tileset',
+                      'manifest':f'assets/catalog-scale/scale-{i:04d}/manifest.json'} for i in range(count)]
+        catalog={'format':'dq1editor-asset-catalog','version':1,'collections':collections}
+        self.page.route('**/assets/catalog.json',lambda r:r.fulfill(json=catalog))
+        requests=[]
+        def resource(route):
+            path=route.request.url.split('/assets/catalog-scale/')[1];requests.append(path)
+            if path.endswith('/manifest.json'):
+                manifest={**template,'tileset_id':path.split('/')[0]};route.fulfill(json=manifest)
+            elif path.endswith('/atlas.png'):route.fulfill(content_type='image/png',body=atlas)
+            else:route.fulfill(status=404,body='unexpected fixture request')
+        self.page.route('**/assets/catalog-scale/**',resource)
+        return catalog,requests
     def test_01_real_manifest_and_sample(self):
         self.open();expect(self.cards()).to_have_count(36)
         expect(self.page.locator('#stats')).to_contain_text('86')
@@ -172,6 +189,89 @@ class AssetLibraryTests(unittest.TestCase):
             }""")
             self.assertEqual(result['phases'],[0,1]);self.assertEqual(result['failures'],[])
             self.page.locator('#animate').uncheck()
+        self.assertFalse(self.errors)
+
+    def test_19_large_catalog_deep_link_search_and_editor_handoff(self):
+        catalog,requests=self.scale_catalog()
+        self.open('assets.html?collection=scale-1000')
+        expect(self.page.locator('#collections button')).to_have_count(1)
+        expect(self.page.locator('#collections [data-collection="scale-1000"]')).to_have_attribute('aria-pressed','true')
+        expect(self.page.locator('#collectionCount')).to_contain_text('1001–1001 / 1001')
+        self.assertEqual(requests,['scale-1000/manifest.json','scale-1000/atlas.png'])
+        (OUT/'catalog-scale.json').write_text(json.dumps({'collections':1001,'json_bytes':len(json.dumps(catalog,ensure_ascii=False).encode()),'initial_selected':'scale-1000','initial_resource_requests':list(requests),'ready_ms':round(self.page.evaluate('performance.now()'),2),'rendered_collection_buttons':1},ensure_ascii=False,indent=2))
+        self.page.locator('#collectionSearch').fill('検証 0999 32PX')
+        expect(self.page.locator('#collections button')).to_have_count(1)
+        self.page.locator('#collections button').click()
+        expect(self.page.locator('body')).to_have_attribute('data-collection','scale-0999')
+        expect(self.page.locator('#reviewForm')).to_be_enabled()
+        expect(self.page.locator('#editTile')).to_have_attribute('href',self.base+'tileset.html?asset=scale-0999&tile=0')
+        # Use the same fixture endpoints in the new editor tab.
+        self.context.route('**/assets/catalog.json',lambda r:r.fulfill(json=catalog))
+        template=json.loads((ROOT/'assets/characters/child-generated-r001/generated-32/manifest.json').read_text())
+        self.context.route('**/assets/catalog-scale/scale-0999/manifest.json',lambda r:r.fulfill(json={**template,'tileset_id':'scale-0999'}))
+        self.context.route('**/assets/catalog-scale/scale-0999/atlas.png',lambda r:r.fulfill(content_type='image/png',body=(ROOT/'assets/characters/child-generated-r001/generated-32/atlas.png').read_bytes()))
+        with self.context.expect_page() as event:self.page.locator('#editTile').click()
+        editor=event.value;expect(editor.locator('body')).to_have_attribute('data-library-loaded','scale-0999')
+        expect(editor.locator('#tileLibrary .tile')).to_have_count(8);expect(editor.locator('#tileId')).to_have_value('0')
+        editor.close(run_before_unload=False)
+        self.page.locator('#showCurrentCollection').click()
+        expect(self.page.locator('#collections button')).to_have_count(25)
+        expect(self.page.locator('#collections [data-collection="scale-0999"]')).to_have_attribute('aria-pressed','true')
+        expect(self.page.locator('#collections [data-collection="scale-0999"]')).to_be_in_viewport(ratio=0.9)
+        self.assertEqual(requests,['scale-1000/manifest.json','scale-1000/atlas.png','scale-0999/manifest.json','scale-0999/atlas.png'])
+        self.assertFalse(self.errors)
+
+    def test_20_catalog_navigation_does_not_load_or_discard_unsaved_notes(self):
+        _,requests=self.scale_catalog();self.open()
+        self.page.locator('#reviewNote').fill('未保存のメモ')
+        self.page.locator('#collectionNext').click()
+        expect(self.page.locator('#collectionCount')).to_contain_text('26–50 / 1001')
+        expect(self.page.locator('#collections button')).to_have_count(25)
+        self.page.locator('#collectionPrevious').click()
+        self.page.locator('#collectionSearch').fill('not-found');expect(self.page.locator('#collectionEmpty')).to_be_visible()
+        self.page.locator('#collectionSearch').fill('0999');expect(self.page.locator('#collections button')).to_have_count(1)
+        self.page.once('dialog',lambda d:d.dismiss());self.page.locator('#collections button').click()
+        expect(self.page.locator('body')).to_have_attribute('data-collection','scale-0000')
+        expect(self.page.locator('#reviewNote')).to_have_value('未保存のメモ')
+        self.assertEqual(requests,['scale-0000/manifest.json','scale-0000/atlas.png'])
+        self.page.locator('#showCurrentCollection').click()
+        expect(self.page.locator('#collections [data-collection="scale-0000"]')).to_have_attribute('aria-pressed','true')
+        self.page.locator('#reviewNote').fill('');self.page.locator('#saveReview').click()
+        self.assertFalse(self.errors)
+
+    def test_21_catalog_type_filter_failure_and_reload_keep_saved_review(self):
+        self.open('assets.html?collection=child-generated-r001-16')
+        self.page.locator('#reviewNote').fill('末尾セットのメモ');self.page.locator('#saveReview').click()
+        self.page.locator('#collectionType').select_option('monsters');expect(self.page.locator('#collections button')).to_have_count(1)
+        expect(self.page.locator('#collections button')).to_have_attribute('data-collection','monsters')
+        self.page.route('**/assets/catalog.json',lambda r:r.fulfill(status=503,body='temporary failure'))
+        self.page.locator('#reload').click();expect(self.page.locator('#loadError')).to_contain_text('503')
+        expect(self.page.locator('body')).to_have_attribute('data-collection','child-generated-r001-16')
+        expect(self.page.locator('#reviewNote')).to_have_value('末尾セットのメモ')
+        self.page.unroute('**/assets/catalog.json');self.page.locator('#reload').click()
+        expect(self.page.locator('#loadError')).to_be_hidden()
+        expect(self.page.locator('#collections [data-collection="child-generated-r001-16"]')).to_have_attribute('aria-pressed','true')
+        expect(self.page.locator('#reviewNote')).to_have_value('末尾セットのメモ')
+        expect(self.page.locator('#reviewForm')).to_be_enabled()
+        self.assertFalse(self.errors)
+
+    def test_22_large_catalog_mobile_has_bounded_list_and_no_overflow(self):
+        self.scale_catalog();self.page.set_viewport_size({'width':430,'height':900});self.open()
+        expect(self.page.locator('#collections button')).to_have_count(25)
+        expect(self.page.locator('#collectionCount')).to_be_visible();expect(self.page.locator('#collectionCount')).to_contain_text('1001件')
+        expect(self.page.locator('#currentCollection')).to_be_visible();expect(self.page.locator('#collectionEmpty')).to_be_hidden()
+        self.assertLessEqual(self.page.locator('#collections').bounding_box()['height'],360)
+        self.page.locator('#collectionSearch').fill('no-matching-set');expect(self.page.locator('#collectionEmpty')).to_be_visible()
+        self.page.locator('#collectionSearch').fill('1000');expect(self.page.locator('#collections button')).to_have_count(1)
+        expect(self.page.locator('#collectionEmpty')).to_be_hidden()
+        self.page.locator('#collections button').click();expect(self.page.locator('body')).to_have_attribute('data-collection','scale-1000')
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),432)
+        self.assertFalse(self.errors)
+
+    def test_23_catalog_json_byte_limit_still_rejects_oversized_input(self):
+        self.page.route('**/assets/catalog.json',lambda r:r.fulfill(status=200,headers={'content-type':'application/json','content-length':str(8*1024*1024+1)},body='{}'))
+        self.page.goto(self.base+'assets.html');expect(self.page.locator('#loadError')).to_contain_text('JSONが大きすぎます')
+        expect(self.page.locator('#collections button')).to_have_count(0)
         self.assertFalse(self.errors)
 
 if __name__=='__main__':
