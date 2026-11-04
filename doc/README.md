@@ -1,13 +1,13 @@
 # DQ1Editor documentation
 
-最終更新: 2026-10-16 (JST)
+最終更新: 2026-11-05 (JST)
 対象: `master`
 
 この `doc/` は、現行実装・進捗・作業引継ぎ・monster asset pipeline・tileset / map chip・unified editor開発方針を整理するドキュメントです。
 
-## 現在地（2026-10-16）
+## 現在地（2026-11-05）
 
-[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。素材の棚卸し対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
 
 主要5地域の候補素材、人物9種・計144歩行PNG、UI基本5用途と状態アイコン6用途、戦闘背景7題材、戦闘エフェクト10用途を制作済みです。素材管理は100コレクションで、固定100件制限は解除済みです。正式採用・ゲーム適用とTrack A/Cの残作業は別に管理します。次の素材工程は制作計画10.58の静止・特殊NPCの範囲確認です。
 
@@ -84,7 +84,8 @@
 ```text
 gameplay actual apply   完了
 visual actual apply     完了
-visual map/cell JSON v2 non-destructive round-trip   ← 次
+visual map/cell JSON v2 non-destructive round-trip   実装済み
+unified import/export UX整理   ← 次
 ```
 
 ### Track B — monster asset pipeline
@@ -202,6 +203,7 @@ visual / layer / pixel / image / monster editor。
 - image mode / palette / selection / transforms
 - Monsters browser
 - unified v2 export / visual import apply
+- [visual専用マップ／セルJSON v2の保存・復元](./visual-document-v2.md)（v1読込対応）
 
 ### `tileset.html`
 

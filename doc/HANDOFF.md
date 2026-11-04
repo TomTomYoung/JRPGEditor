@@ -1,11 +1,11 @@
 # DQ1Editor 作業引継ぎ
 
-最終更新: 2026-10-16 (JST)
+最終更新: 2026-11-05 (JST)
 対象: `master`
 
 この文書を、別セッション・別担当・Codexへ作業を引き継ぐ際の最初の入口とします。
 
-[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。素材の棚卸し対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
 
 過去の子供制作基準はPR [#104](https://github.com/TomTomYoung/DQ1Editor/pull/104) 反映後のmaster `cbd9fe3200389ce2084f9be6d06557286cf6da8c` です。子供制作のCIと反映状況は[PR #105](https://github.com/TomTomYoung/DQ1Editor/pull/105) と[子供制作記録](./child-generated-r001.md)を参照してください。
 
@@ -68,17 +68,11 @@ gameplay actual apply   完了
   ↓
 visual actual apply     完了
   ↓
-visual map/cell JSON v2 non-destructive round-trip   ← 次
+visual map/cell JSON v2 non-destructive round-trip   実装済み
+unified import/export UX整理   ← 次
 ```
 
-次:
-
-1. editor visual DTO v2
-2. map v2 / cell v2 save/load
-3. legacy visual v1 backward compatibility
-4. CELL layer stackのtype/order/name/visible/opacity/blend/affine/filters/text metadata保持
-5. current layer metadata round-trip
-6. semantic round-trip tests
+[マップ／セルの編集用JSON保存](./visual-document-v2.md)を実装しました。v1入力、CELLレイヤーの型・順序・属性・元画素・現在レイヤーを扱い、復元前にPNGを検査します。次のTrack Aは統合JSON入出力の操作整理、Track Cは引き続きタイルID・参照安全性です。
 
 重要:
 
