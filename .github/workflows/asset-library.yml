@@ -44,10 +44,14 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: HTTP Chromium integration tests at project subpath
         run: python test/asset-library-browser.py
+      - name: Visual document save and restore in Chromium
+        run: python test/visual-document-browser.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: asset-library-browser-results
-          path: artifacts/asset-library/
+          path: |
+            artifacts/asset-library/
+            artifacts/visual-document/
           if-no-files-found: ignore
           retention-days: 7

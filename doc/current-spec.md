@@ -1,15 +1,15 @@
 # DQ1Editor 現状仕様
 
-最終更新: 2026-10-16 (JST)
+最終更新: 2026-11-05 (JST)
 対象: `master`
 
 作業引継ぎは `doc/HANDOFF.md` を先に読む。
 
-[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。確認対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。素材の棚卸し対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
 
 [PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
 
-以下は2026-09-05時点の主要実装・テスト基準の履歴です。現在の実装確認では、visual専用map/cell出力はversion 1、Track Cの永続IDと参照不明時の削除安全性は引き続き未完了でした。
+以下は2026-09-05時点の主要実装・テスト基準の履歴です。当時のvisual専用map/cell出力はversion 1でした。現在は[編集用v2](./visual-document-v2.md)で保存し、v1も読み込めます。Track Cの永続IDと削除安全性は未完了です。
 
 overall master確認基準（当時）:
 
@@ -438,7 +438,7 @@ monster testsはPNG signature/IHDRだけでなくIDAT zlib展開まで確認す�
 
 ## 9. legacy visual map/cell I/O
 
-現行 `editor.html` のmap/cell JSON UIはversion 1 flattened形式。
+現行 `editor.html` は[編集用v2](./visual-document-v2.md)で保存します。以下は現在も読み込める旧version 1形式です。
 
 ### map v1
 
@@ -561,7 +561,7 @@ actual apply:
 - `src/unified-visual-import.mjs`: visual plan→async PNG decode→detached candidate
 - `editor.html`: 明示Apply、CELL runtime reconstruction、rollback、gameplay保持
 
-**gameplay/visual actual applyは両方実装済み。** 次はvisual map/cell JSON v2 non-destructive round-trip。
+**gameplay/visual actual applyは両方実装済み。** visual専用map/cell JSON v2による非破壊保存も実装済みです。
 
 ---
 
@@ -621,15 +621,7 @@ browser実E2Eは限定的。pure Node tests + static assertionsが中心。
 
 ### Track A直近
 
-**visual map/cell JSON v2 non-destructive round-trip**。
-
-- editor visual DTO v2
-- map v2 / cell v2 save/load
-- legacy v1 backward compatibility
-- CELL layersのtype/order/name/visible/opacity/blend/affine/filters/text metadata保持
-- current layer metadataの安全なround-trip
-- TOOL / Undo / selection / asset browser stateは保存しない
-- semantic round-trip tests
+[visual専用の保存・復元](./visual-document-v2.md)は実装済みです。次は統合JSON入出力の操作整理です。
 
 ### Track B直近
 

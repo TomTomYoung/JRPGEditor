@@ -1,6 +1,6 @@
 # DQ1Editor gameplay / visual 統合設計
 
-最終更新: 2026-09-04 (JST)
+最終更新: 2026-11-05 (JST)
 対象: `master`
 
 引継ぎ時は `doc/HANDOFF.md` を先に読む。
@@ -31,10 +31,10 @@ monster asset pipelineは別trackであり、この統合設計と混ぜない�
 - target別application plan
 - gameplay actual apply
 - visual actual apply
+- [visual editor専用non-destructive map/cell JSON v2](./visual-document-v2.md)
 
 未完成:
 
-- visual editor専用non-destructive map/cell JSON v2
 - unified import/export UX整理 / final entry integration
 
 ---
@@ -347,9 +347,9 @@ input stateを変更しない。
 
 ---
 
-## 15. visual map/cell JSON v2 — 次
+## 15. visual map/cell JSON v2 — 実装済み
 
-unified mapとは別にeditor-only non-destructive save formatが必要。
+unified mapとは別に[編集用の保存形式](./visual-document-v2.md)を使用します。
 
 目的:
 
@@ -357,10 +357,10 @@ unified mapとは別にeditor-only non-destructive save formatが必要。
 - editor単独workspaceを正式gameplay semanticsから分離
 - visual DTOをunifiedMap.visualとのadapter境界にする
 
-保存対象候補:
+保存対象:
 
 - cell resolution / map size / background / display settings
-- baked
+- 焼き付け済みレイヤーの元画素（合成キャッシュは再構築）
 - CELL layer order / id / type / name
 - visible / opacity / blend
 - affine / filters
@@ -402,10 +402,10 @@ actual apply tests:
 - visual decode/metadata/atomicity/gameplay preservation
 - browser explicit-apply static checks
 
-次のv2 round-tripで追加:
+v2 round-tripの検証:
 
 - map/cell semantic equality
-- current-layer fallback
+- current-layer保持・コピー時のID衝突解消・不正参照の拒否
 - malformed/unknown version rejection
 - legacy v1 compatibility
 - gameplay preservation
@@ -434,14 +434,14 @@ Track A:
 
 1. gameplay unified import apply（完了）
 2. visual unified import apply（完了）
-3. **editor visual map/cell JSON v2（次）**
+3. editor visual map/cell JSON v2（実装済み）
 4. unified import/export UX
 5. browser regression/E2E強化
 6. 必要なら段階的module分割
 7. 最後に入口/UI統合
 
-データ境界とapply境界は完成済み。次はeditor-only visual persistence境界を完成させる。
-## 20. 実装順序
+次は統合JSONの入出力操作を整理します。
+## 20. 旧実装順序（履歴）
 
 Track A:
 

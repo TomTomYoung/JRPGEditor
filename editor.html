@@ -603,6 +603,7 @@
           <button id="mapJsonExport" type="button">マップJSON書き出し</button>
           <button id="mapJsonImport" type="button">マップJSON読込</button>
         </div>
+        <div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
         <div class="row" style="margin-top: 6px">
           <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
           <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
@@ -631,6 +632,7 @@
           <button id="cellJsonExport" type="button">セルJSON書き出し</button>
           <button id="cellJsonImport" type="button">セルJSON読込</button>
         </div>
+        <div id="cellJsonStatus" class="small muted" role="status">選択セルのレイヤーを保存・復元します。</div>
         <textarea
           id="cellJsonBox"
           class="mono"
@@ -854,10 +856,17 @@
           { value: "color", label: "カラー" },
           { value: "luminosity", label: "輝度" },
         ];
-        const filterIdGen = (() => {
-          let i = 0;
-          return () => "F" + ++i;
-        })();
+        // Reserve imported IDs once per load; adding layers during map creation stays linear.
+        function sequentialIds(prefix) {
+          let next = 0, reserved = new Set();
+          function allocate() {
+            let id; do { id = prefix + ++next; } while (reserved.has(id));
+            return id;
+          }
+          allocate.reserve = ids => { reserved = new Set(ids); };
+          return allocate;
+        }
+        const filterIdGen = sequentialIds("F");
 
         if (backgroundInput)
           backgroundColor = backgroundInput.value || backgroundColor;
@@ -907,10 +916,12 @@
         function isAffineInteractionTool(tool = getActiveTool()) {
           return isBakeTool(tool) || isCellAffineTool(tool);
         }
-        const idgen = (() => {
-          let i = 0;
-          return () => "L" + ++i;
-        })();
+        const idgen = sequentialIds("L");
+        function reserveImportedIds() {
+          const layers = [...toolLayers, ...mapCells.flatMap(c => c.layers)];
+          idgen.reserve(layers.map(l => l.id));
+          filterIdGen.reserve(layers.flatMap(l => (l.filters?.stack || []).map(f => f.id)));
+        }
 
         function newOffscreen(w, h) {
           const c = document.createElement("canvas");
@@ -1352,12 +1363,13 @@
 
         // ===== レイヤー =====
         function createLayerRecord(type, options = {}) {
-          const { canvas, ctx } = newOffscreen(n, n);
+          const resolution = options.resolution ?? n;
+          const { canvas, ctx } = newOffscreen(resolution, resolution);
           const scope = options.scope || LAYER_SCOPE.TOOL;
           const textOptions = options.text || {};
           const affineOptions = options.affine || {};
           const layer = {
-            id: idgen(),
+            id: options.id ?? idgen(),
             type,
             cx: Number.isFinite(options.cx) ? options.cx : 0,
             cy: Number.isFinite(options.cy) ? options.cy : 0,
@@ -1371,7 +1383,7 @@
                 ? options.blendMode
                 : "source-over",
             name:
-              typeof options.name === "string" && options.name
+              typeof options.name === "string"
                 ? options.name
                 : type === "raster"
                 ? scope === LAYER_SCOPE.CELL
@@ -1400,7 +1412,7 @@
               type === "text"
                 ? {
                     str:
-                      typeof textOptions.str === "string" && textOptions.str
+                      typeof textOptions.str === "string"
                         ? textOptions.str
                         : $("#charText").value || "A",
                     font:
@@ -1420,7 +1432,7 @@
                 ? options.cellIndex
                 : null,
           };
-          if (type === "text") paintText(layer);
+          if (type === "text" && !options.image) paintText(layer, resolution);
           return layer;
         }
 
@@ -1681,17 +1693,17 @@
           return result;
         }
 
-        function paintText(L) {
+        function paintText(L, resolution = n) {
           const ctx = L.ctx;
-          clearCanvas(ctx, n, n);
+          clearCanvas(ctx, resolution, resolution);
           ctx.save();
           ctx.imageSmoothingEnabled = true;
           ctx.fillStyle = L.text.color;
           ctx.font = L.text.font;
           ctx.textBaseline = "middle";
           ctx.textAlign = "center";
-          ctx.translate(n / 2, n / 2);
-          ctx.fillText(L.text.str, 0, 0, n * 1.2);
+          ctx.translate(resolution / 2, resolution / 2);
+          ctx.fillText(L.text.str, 0, 0, resolution * 1.2);
           ctx.restore();
           markLayerFilterDirty(L);
         }
@@ -3499,108 +3511,113 @@
           }
         }
 
-        async function applyMapJsonData(data) {
-          if (!data || typeof data !== "object") {
-            throw new Error("JSONの形式が不正です。");
-          }
-          const nextN = Math.round(Number(data.n));
-          const nextCols = Math.round(Number(data.cols));
-          const nextRows = Math.round(Number(data.rows));
-          if (!Number.isFinite(nextN) || !Number.isFinite(nextCols) || !Number.isFinite(nextRows)) {
-            throw new Error("n/cols/rows が存在しません。");
-          }
-          const finalN = clamp(nextN, 1, 512);
-          const finalCols = clamp(nextCols, 1, 256);
-          const finalRows = clamp(nextRows, 1, 256);
-          if (finalN <= 0 || finalCols <= 0 || finalRows <= 0) {
-            throw new Error("マップサイズが不正です。");
-          }
-
-          const expected = finalCols * finalRows;
-          const rawCells = data.cells;
-          if (!Array.isArray(rawCells)) {
-            throw new Error("cells 配列が存在しません。");
-          }
-          let cellsFlat = [];
-          if (rawCells.length === expected && !Array.isArray(rawCells[0])) {
-            cellsFlat = rawCells.slice();
-          } else if (
-            rawCells.length === finalRows &&
-            rawCells.every((row) => Array.isArray(row) && row.length === finalCols)
-          ) {
-            cellsFlat = rawCells.flat();
-          } else {
-            throw new Error("cells の要素数がマップサイズと一致しません。");
-          }
-
-          if (cellsFlat.length !== expected) {
-            throw new Error("cells の要素数が不足しています。");
-          }
-
-          const nInputEl = $("#nPx");
-          const colsInputEl = $("#cols");
-          const rowsInputEl = $("#rows");
-          if (nInputEl) nInputEl.value = String(finalN);
-          if (colsInputEl) colsInputEl.value = String(finalCols);
-          if (rowsInputEl) rowsInputEl.value = String(finalRows);
-
-          n = finalN;
-          cols = finalCols;
-          rows = finalRows;
-          mapScale = null;
-          cellScale = null;
-          editMode = "map";
-          scale = clamp(scale, ZOOM_MIN, ZOOM_MAX);
-          mapScale = scale;
-
-          toolLayers = [];
-          toolCurrentId = null;
-          if (globalCurrent.scope === LAYER_SCOPE.TOOL) {
-            fallbackFromToolScope();
-          }
-          refreshBakeLayerList();
-          refreshPanels();
-
-          buildMap();
-          setSelecting(-1, -1);
-          setCurrentCell(-1, -1);
-
-          if (typeof data.backgroundColor === "string") {
-            backgroundColor = data.backgroundColor;
-            if (backgroundInput) backgroundInput.value = backgroundColor;
-          }
-          if (typeof data.showGrid === "boolean") {
-            showGrid = data.showGrid;
-            if (showGridInput) showGridInput.checked = showGrid;
-          }
-          if (typeof data.showCellGrid === "boolean") {
-            showCellGrid = data.showCellGrid;
-            if (showCellGridInput) showCellGridInput.checked = showCellGrid;
-          }
-
-          const tasks = cellsFlat.map((src, idx) => {
-            const cell = mapCells[idx];
-            if (!cell || !cell.ctx) return Promise.resolve();
-            if (typeof src !== "string" || !src) {
-              clearCanvas(cell.ctx, n, n);
-              return Promise.resolve();
-            }
-            return loadImageFromDataURL(src)
-              .then((img) => {
-                drawImageOntoCell(idx, img);
-              })
-              .catch((err) => {
-                console.error("セル画像の読み込みに失敗しました", err);
-                clearCanvas(cell.ctx, n, n);
-              });
+        // Reconstruct off-screen before touching the live editor. The cached composite is rebuilt.
+        function materializeVisualCells(cells, resolution, width, indices = null) {
+          return cells.map((definition, position) => {
+            const index = indices ? indices[position] : position;
+            const cx = index % width, cy = Math.floor(index / width);
+            const { canvas, ctx } = newOffscreen(resolution, resolution);
+            const layers = definition.layers.map(source => {
+              // Supplying source.image restores the raw pixels (even for hand-painted text layers).
+              const layer = createLayerRecord(source.type, { ...source, resolution, scope: LAYER_SCOPE.CELL, cellIndex: index, cx, cy });
+              layer.filters = structuredClone(source.filters);
+              if (source.image) layer.ctx.drawImage(source.image, 0, 0, resolution, resolution);
+              return layer;
+            });
+            return { canvas, ctx, layers, cellCurrentId: definition.cellCurrentId, dirty: true };
           });
+        }
 
-          await Promise.all(tasks);
+        function visualDocumentState() {
+          return { n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells };
+        }
 
-          resizeView();
-          updateZoomUI();
-          updateEditModeUI();
-          render();
+        function syncVisualDocumentUI() {
+          reserveImportedIds();
+          $("#nPx").value = n; $("#cols").value = cols; $("#rows").value = rows;
+          backgroundInput.value = backgroundColor;
+          showGridInput.checked = showGrid; showCellGridInput.checked = showCellGrid;
+          resizeView(); updateZoomUI(); updateEditModeUI(); updateSelectionInfo();
+          refreshCellLayerList(); refreshBakeLayerList(); refreshPanels(); render();
+        }
+
+        function commitVisualDocument(next, cellIndex = null) {
+          const snapshot = { n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells, baseCan, baseCtx, toolLayers, toolCurrentId, currentCell, nowSelecting: { ...nowSelecting }, globalCurrent: { ...globalCurrent }, editMode, scale, mapScale, cellScale };
+          try {
+            if (cellIndex === null) {
+              ({ n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells, baseCan, baseCtx } = next);
+              toolLayers = []; toolCurrentId = null; currentCell = null;
+              Object.assign(nowSelecting, { cx: -1, cy: -1 });
+              Object.assign(globalCurrent, { scope: null, id: null });
+              editMode = "map"; mapScale = scale; cellScale = null;
+            } else {
+              mapCells = mapCells.slice(); mapCells[cellIndex] = next;
+              if (hasCurrentCell() && cellIndexFromCoords(currentCell) === cellIndex && globalCurrent.scope === LAYER_SCOPE.CELL) setGlobalToCell(next.cellCurrentId);
+            }
+            syncVisualDocumentUI();
+          } catch (error) {
+            ({ n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells, baseCan, baseCtx, toolLayers, toolCurrentId, currentCell, editMode, scale, mapScale, cellScale } = snapshot);
+            Object.assign(nowSelecting, snapshot.nowSelecting); Object.assign(globalCurrent, snapshot.globalCurrent);
+            syncVisualDocumentUI();
+            throw error;
+          }
+        }
+
+        let visualDocumentBusy = false;
+        async function importVisualDocument(text, kind, cellIndex = null) {
+          if (visualDocumentBusy) return;
+          const status = $(kind === "map" ? "#mapJsonStatus" : "#cellJsonStatus");
+          const wasInert = document.body.inert;
+          visualDocumentBusy = true; document.body.inert = true;
+          status.textContent = "読込中…";
+          try {
+            const { decodeVisualDocument, remapVisualLayerIds } = await import("./src/visual-document.mjs");
+            const { document: doc, legacy } = await decodeVisualDocument(text, kind, { decodePng: loadImageFromDataURL, targetResolution: n });
+            if (kind === "map") {
+              const cells = materializeVisualCells(doc.cells, doc.n, doc.cols);
+              // A legacy blank cell had an editable base raster, even without an image.
+              if (legacy) cells.forEach((cell, i) => {
+                if (cell.layers.length) return;
+                const layer = createLayerRecord("raster", { resolution: doc.n, id: `legacy-${i}`, scope: LAYER_SCOPE.CELL, cx: i % doc.cols, cy: Math.floor(i / doc.cols), cellIndex: i });
+                cell.layers.push(layer); cell.cellCurrentId = layer.id;
+              });
+              const { canvas, ctx } = newOffscreen(doc.cols * doc.n, doc.rows * doc.n);
+              commitVisualDocument({ ...doc, mapCells: cells, baseCan: canvas, baseCtx: ctx });
+            } else {
+              const reserved = [...toolLayers, ...mapCells.filter((_, i) => legacy || i !== cellIndex).flatMap(c => c.layers)].map(l => l.id);
+              const cells = remapVisualLayerIds([doc.cell], reserved);
+              const [cell] = materializeVisualCells(cells, n, cols, [cellIndex]);
+              // A v1 cell pasted pixels into the base layer, leaving the rest of the stack intact.
+              if (legacy && mapCells[cellIndex].layers.length) {
+                const [base, ...rest] = mapCells[cellIndex].layers;
+                const raster = cell.layers[0];
+                if (!raster) throw new Error("セル画像が空です。");
+                if (base.type === "text") {
+                  cell.layers = [raster, base, ...rest];
+                } else {
+                  cell.layers = [{ ...base, canvas: raster.canvas, ctx: raster.ctx, filterCache: null }, ...rest];
+                }
+                cell.cellCurrentId = cell.layers[0].id;
+              }
+              commitVisualDocument(cell, cellIndex);
+            }
+            status.textContent = "読込完了";
+          } catch (error) {
+            status.textContent = `読込失敗: ${error.message}`;
+          } finally {
+            document.body.inert = wasInert; visualDocumentBusy = false;
+          }
+        }
+
+        async function exportVisualDocument(kind, index = null) {
+          const status = $(kind === "map" ? "#mapJsonStatus" : "#cellJsonStatus");
+          try {
+            const { captureVisualMap, captureVisualCell } = await import("./src/visual-document.mjs");
+            const options = { serializeCanvas: canvas => canvas.toDataURL("image/png") };
+            const data = kind === "map" ? captureVisualMap(visualDocumentState(), options) : captureVisualCell(visualDocumentState(), index, options);
+            $(kind === "map" ? "#mapJsonBox" : "#cellJsonBox").value = JSON.stringify(data, null, 2);
+            status.textContent = "書き出し完了";
+          } catch (error) { status.textContent = `書き出し失敗: ${error.message}`; }
         }
 
         if (zoomSlider) {
@@ -3844,48 +3861,8 @@
             }
           });
         }
-        if (mapJsonExportBtn && mapJsonBox) {
-          mapJsonExportBtn.addEventListener("click", () => {
-            for (let i = 0; i < mapCells.length; i++) {
-              ensureCellComposite(i);
-            }
-            const data = {
-              version: 1,
-              n,
-              cols,
-              rows,
-              backgroundColor,
-              showGrid,
-              showCellGrid,
-              cells: mapCells.map((cell) =>
-                cell && cell.canvas ? cell.canvas.toDataURL("image/png") : null
-              ),
-            };
-            mapJsonBox.value = JSON.stringify(data, null, 2);
-          });
-        }
-        if (mapJsonImportBtn && mapJsonBox) {
-          mapJsonImportBtn.addEventListener("click", async () => {
-            const text = mapJsonBox.value.trim();
-            if (!text) {
-              alert("JSONテキストを入力してください。");
-              return;
-            }
-            let json;
-            try {
-              json = JSON.parse(text);
-            } catch (err) {
-              alert("JSONの解析に失敗しました。");
-              return;
-            }
-            try {
-              await applyMapJsonData(json);
-            } catch (err) {
-              console.error(err);
-              alert(err && err.message ? err.message : "マップJSONの読み込みに失敗しました。");
-            }
-          });
-        }
+        if (mapJsonExportBtn) mapJsonExportBtn.addEventListener("click", () => exportVisualDocument("map"));
+        if (mapJsonImportBtn) mapJsonImportBtn.addEventListener("click", () => importVisualDocument(mapJsonBox.value, "map"));
         async function buildVisualUnifiedJson() {
           for (let i = 0; i < mapCells.length; i++) ensureCellComposite(i);
           const [{ adaptVisualEditorState }, { serializeUnifiedMap }] = await Promise.all([
@@ -3940,6 +3917,7 @@
               }
               globalCurrent.scope = null; globalCurrent.id = null; setCurrentCell(-1, -1); resizeView(); refreshCellLayerList(); refreshBakeLayerList(); refreshPanels(); render();
             } catch (error) { n=snapshot.n;cols=snapshot.cols;rows=snapshot.rows;backgroundColor=snapshot.backgroundColor;mapCells=snapshot.mapCells;baseCan=snapshot.baseCan;baseCtx=snapshot.baseCtx;toolLayers=snapshot.toolLayers;toolCurrentId=snapshot.toolCurrentId;Object.assign(currentCell,snapshot.currentCell);Object.assign(globalCurrent,snapshot.globalCurrent);throw error; }
+            reserveImportedIds();
             pendingVisualImportPlan = null; visualUnifiedImportApply.disabled = true; visualUnifiedImportStatus.textContent = "visual import applied atomically; gameplay state preserved";
           } catch (error) { visualUnifiedImportStatus.textContent = `Apply rejected: ${error.message}`; }
         });
@@ -3997,75 +3975,19 @@
             }
           });
         }
-        if (cellJsonExportBtn && cellJsonBox) {
-          cellJsonExportBtn.addEventListener("click", () => {
-            const coords = getActiveCellCoords();
-            if (!coords) {
-              alert("セルを選択してください。");
-              return;
-            }
-            const index = cellIndexFromCoords(coords);
-            if (index < 0 || !mapCells[index]) {
-              alert("セルを特定できません。");
-              return;
-            }
-            ensureCellComposite(index);
-            const data = {
-              version: 1,
-              n,
-              cx: coords.cx,
-              cy: coords.cy,
-              data: mapCells[index].canvas.toDataURL("image/png"),
-            };
-            cellJsonBox.value = JSON.stringify(data, null, 2);
-          });
+        function selectedDocumentCellIndex() {
+          const coords = getActiveCellCoords();
+          if (!coords) { $("#cellJsonStatus").textContent = "セルを選択してください。"; return null; }
+          return cellIndexFromCoords(coords);
         }
-        if (cellJsonImportBtn && cellJsonBox) {
-          cellJsonImportBtn.addEventListener("click", async () => {
-            const coords = getActiveCellCoords();
-            if (!coords) {
-              alert("セルを選択してください。");
-              return;
-            }
-            const index = cellIndexFromCoords(coords);
-            if (index < 0 || !mapCells[index]) {
-              alert("セルを特定できません。");
-              return;
-            }
-            const text = cellJsonBox.value.trim();
-            if (!text) {
-              alert("JSONテキストを入力してください。");
-              return;
-            }
-            let json;
-            try {
-              json = JSON.parse(text);
-            } catch (err) {
-              alert("JSONの解析に失敗しました。");
-              return;
-            }
-            const src =
-              typeof json.data === "string"
-                ? json.data
-                : typeof json.canvas === "string"
-                ? json.canvas
-                : typeof json.image === "string"
-                ? json.image
-                : null;
-            if (!src) {
-              alert("JSONに画像データが含まれていません。");
-              return;
-            }
-            try {
-              const img = await loadImageFromDataURL(src);
-              drawImageOntoCell(index, img);
-              render();
-            } catch (err) {
-              console.error(err);
-              alert("セルJSONの読み込みに失敗しました。");
-            }
-          });
-        }
+        if (cellJsonExportBtn) cellJsonExportBtn.addEventListener("click", () => {
+          const index = selectedDocumentCellIndex();
+          if (index !== null) exportVisualDocument("cell", index);
+        });
+        if (cellJsonImportBtn) cellJsonImportBtn.addEventListener("click", () => {
+          const index = selectedDocumentCellIndex();
+          if (index !== null) importVisualDocument(cellJsonBox.value, "cell", index);
+        });
 
         // ===== 軽量画像編集モード（既存レイヤー状態とは独立） =====
         const imageCanvas = $("#imageCanvas");
