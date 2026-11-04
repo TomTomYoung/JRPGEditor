@@ -10,6 +10,8 @@
 
 共用3役は歩行アニメーションを指定せず各ManifestのタイルID 0を参照します。既存画像のコピー、新しい素材登録は不要です。32px・16pxの3役×2寸法について、catalogのcollection ID、Manifestの候補状態・タイル名・向き・位相、PNGの寸法と透明度、Atlasから切り出した画素の完全一致を確認しました。[照合結果](../assets/production/static-npc-scope-r001/verification.json)と[再検証スクリプト](../assets/production/static-npc-scope-r001/verify.py)を保存しています。表示用の素材参照から宿泊・販売・クエストの動作は推定しません。
 
+10.60で[姫の両サイズの原稿と城内での配置見本](./princess-generated-r001.md)を追加しました。
+
 ## 10.59 次に制作する原稿：王
 
 以下は10.58時点の設計です。完成した原稿・配置見本・検証結果は[王の制作記録](./king-generated-r001.md)を参照してください。

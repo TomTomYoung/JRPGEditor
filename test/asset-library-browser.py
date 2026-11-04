@@ -275,8 +275,8 @@ class AssetLibraryTests(unittest.TestCase):
         expect(self.page.locator('#collections button')).to_have_count(0)
         self.assertFalse(self.errors)
 
-    def test_24_static_king_pixel_roundtrip(self):
-        batch = ROOT / 'assets/characters/king-generated-r001'
+    def check_static_character_roundtrip(self, role):
+        batch = ROOT / f'assets/characters/{role}-generated-r001'
         expected = json.loads((batch / 'evidence/pixels.json').read_text())
 
         def check_download(page, button, size):
@@ -298,7 +298,7 @@ class AssetLibraryTests(unittest.TestCase):
 
         for size in (32, 16):
             with self.subTest(size=size):
-                collection = f'king-generated-r001-{size}'
+                collection = f'{role}-generated-r001-{size}'
                 self.open('assets.html?collection=' + collection)
                 expect(self.page.locator('body')).to_have_attribute('data-collection', collection)
                 expect(self.cards()).to_have_count(1)
@@ -313,6 +313,12 @@ class AssetLibraryTests(unittest.TestCase):
                 finally:
                     editor.close(run_before_unload=False)
         self.assertFalse(self.errors)
+
+    def test_24_static_king_pixel_roundtrip(self):
+        self.check_static_character_roundtrip('king')
+
+    def test_25_static_princess_pixel_roundtrip(self):
+        self.check_static_character_roundtrip('princess')
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
