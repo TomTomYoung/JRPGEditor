@@ -67,7 +67,7 @@ def records(size):
                                 group='down', source=dict(kind='generated', path=f'source/{ROLE}.png', derived=size==16, frame=0,
                                     original_repository_path=paths+'generated/king-down.png', conversion_repository_path=paths+'conversion.json',
                                     prompts_repository_path=paths+'prompts.md'), rect=dict(x=0, y=0, w=size, h=size))],
-                    animations=[], autotiles=[], groups=['down'],
+                    animations=[], autotiles=[], groups=[dict(id='down', name='正面')],
                     provenance=dict(method='generated-sprite-to-pixels', status='candidate', user_approved=False))
     production = dict(format='dq1editor-content-batch', version=1, batch=BATCH.name, collection_id=collection,
                       status='candidate', user_approved=False, role='king', archetype='king', tile_size=size, derived=size==16,
