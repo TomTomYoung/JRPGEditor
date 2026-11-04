@@ -1,0 +1,143 @@
+{
+  "status": "scope_only",
+  "source_commit": "baeac091e5598bb0f6c66cd7184ff6e764060bb9",
+  "roles": [
+    {
+      "id": "king",
+      "mode": "dedicated",
+      "direction": "down",
+      "frames": 1,
+      "placement": "castle throne room, stand on the floor one cell south of the 2x2 throne",
+      "sizes": [
+        32,
+        16
+      ],
+      "accessories": [
+        "crown",
+        "short broad mantle"
+      ],
+      "handheld": []
+    },
+    {
+      "id": "princess",
+      "mode": "dedicated",
+      "direction": "down",
+      "frames": 1,
+      "placement": "castle room, stand on clear floor distinct from the king",
+      "sizes": [
+        32,
+        16
+      ],
+      "accessories": [
+        "small tiara",
+        "bell-shaped hem"
+      ],
+      "handheld": []
+    },
+    {
+      "id": "innkeeper",
+      "mode": "reuse",
+      "direction": "down",
+      "frames": 1,
+      "placement": "interior, behind reception counter; inn sign outside",
+      "references": [
+        {
+          "size": 32,
+          "collection": "villager-generated-r001-32",
+          "tile_id": 0,
+          "tile_name": "villager_down_0"
+        },
+        {
+          "size": 16,
+          "collection": "villager-generated-r001-16",
+          "tile_id": 0,
+          "tile_name": "villager_down_0"
+        }
+      ]
+    },
+    {
+      "id": "shopkeeper",
+      "mode": "reuse",
+      "direction": "down",
+      "frames": 1,
+      "placement": "interior, behind shop counter; shop sign outside",
+      "references": [
+        {
+          "size": 32,
+          "collection": "merchant-generated-r001-32",
+          "tile_id": 0,
+          "tile_name": "merchant_down_0"
+        },
+        {
+          "size": 16,
+          "collection": "merchant-generated-r001-16",
+          "tile_id": 0,
+          "tile_name": "merchant_down_0"
+        }
+      ]
+    },
+    {
+      "id": "quest_npc",
+      "mode": "reuse",
+      "direction": "down",
+      "frames": 1,
+      "placement": "town or interior, open floor with a free approach cell",
+      "references": [
+        {
+          "size": 32,
+          "collection": "elder-generated-r001-32",
+          "tile_id": 0,
+          "tile_name": "elder_down_0"
+        },
+        {
+          "size": 16,
+          "collection": "elder-generated-r001-16",
+          "tile_id": 0,
+          "tile_name": "elder_down_0"
+        }
+      ]
+    }
+  ],
+  "next_batch": {
+    "step": "10.59",
+    "role": "king",
+    "poses": [
+      "down_0"
+    ],
+    "new_source_png": 2,
+    "dimensions": [
+      32,
+      16
+    ],
+    "foot_anchor": [
+      [
+        16,
+        30
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    "maximum_visible_bounds": [
+      [
+        4,
+        2,
+        28,
+        30
+      ],
+      [
+        2,
+        1,
+        14,
+        15
+      ]
+    ],
+    "colors_max": 16,
+    "derived_16_from": "finished_32",
+    "animations": 0,
+    "autotiles": 0,
+    "status": "planned_candidate",
+    "user_approved": false
+  }
+}
