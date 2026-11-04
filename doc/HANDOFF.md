@@ -9,7 +9,7 @@
 
 過去の子供制作基準はPR [#104](https://github.com/TomTomYoung/DQ1Editor/pull/104) 反映後のmaster `cbd9fe3200389ce2084f9be6d06557286cf6da8c` です。子供制作のCIと反映状況は[PR #105](https://github.com/TomTomYoung/DQ1Editor/pull/105) と[子供制作記録](./child-generated-r001.md)を参照してください。
 
-[子供NPCの4方向歩行r001](./child-generated-r001.md)を制作しました。栗色の短髪、錆橙の上着、短い手足、帽子・持物なし。32px原稿8枚と完成32pxからの16px派生8枚、計16PNGのcandidateです。原画1版・英日プロンプト・変換と全補正を保存し、既存98件を保持して素材管理100件になりました。素材管理の固定100件制限は[10.57](./asset-library-capacity.md)で解消しました。セット検索・種類絞り込み・25件ずつのページ切り替えを追加し、選択したセットだけを読み込む方式と既存ID・個人メモを保持しています。現行登録は100件ですが、101件目以降も追加できます。次は10.58で静止・特殊NPCの制作範囲を確認します。
+[子供NPCの4方向歩行r001](./child-generated-r001.md)を制作しました。栗色の短髪、錆橙の上着、短い手足、帽子・持物なし。32px原稿8枚と完成32pxからの16px派生8枚、計16PNGのcandidateです。原画1版・英日プロンプト・変換と全補正を保存し、既存98件を保持して素材管理100件になりました。素材管理の固定100件制限は[10.57](./asset-library-capacity.md)で解消しました。セット検索・種類絞り込み・25件ずつのページ切り替えを追加し、選択したセットだけを読み込む方式と既存ID・個人メモを保持しています。王の32px・16pxを追加した現行登録は102件です。[10.58の範囲確認](./static-special-npc-scope-r001.md)では王・姫を専用、残り3役を既存原稿の共用としました。[王の正面静止原稿](./king-generated-r001.md)を10.59で候補登録しました。次は姫の正面静止原稿（10.60）です。
 
 詳細進捗:
 
@@ -203,7 +203,7 @@ doc/tileset-atlas-editor-spec.md
 
 ## 5. content-production — 現在の推奨作業
 
-monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在は5地域の最低部材、人物9種、UI基本5用途・状態6用途、戦闘背景7題材、戦闘エフェクト10用途をcandidate制作済みです。次は静止・特殊NPCの共用/専用範囲確認です。
+monster40体と旧フィールド16px素材86枚は制作済みです。フィールドはcandidateとしてデフォルトマップから利用でき、素材管理UIもあります。現在は5地域の最低部材、人物9種、UI基本5用途・状態6用途、戦闘背景7題材、戦闘エフェクト10用途をcandidate制作済みです。静止・特殊NPCの共用/専用範囲は[10.58](./static-special-npc-scope-r001.md)で決まり、10.59で[王の正面静止原稿](./king-generated-r001.md)を候補登録しました。次は姫です。
 
 正本:
 
@@ -288,7 +288,7 @@ UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 女性村人r001: villager_female、32px/16px各8枚、4ループ、既存5人・5地域比較、全保存/編集書出し検証済み
 老人elder scope r001: 外観・杖なし・26/13px高・足元・4方向2コマを定義、442入力・既存96PNG・計画中2定義を検査。原画0
 老人elderと魔術師mageも各16PNGをcandidate制作済み。子供も16PNGをcandidate制作済み。全9人物・144歩行PNG
-素材管理は合計100コレクション
+素材管理は合計102コレクション（王2件を含む）
 各バッチに原画・英日プロンプト・再現スクリプト・接続/パレット/ブラウザ検証を保存
 ```
 
@@ -297,10 +297,10 @@ UI最低5用途: 枠9部材＋記号4枚、各寸法13枚、独立candidate
 次の素材制作工程:
 
 ```text
-固定100件制限の解除・セット検索・25件ページ切替を実装済み。次は静止・特殊NPCの制作範囲確認（制作計画10.58）。
+固定100件制限の解除・セット検索・25件ページ切替を実装済み。10.58の範囲確認は完了。10.59で王を候補登録。次は姫（10.60）。
 ```
 
-次バッチの制作・検証範囲は [制作計画10.58](./asset-production-plan.md) を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
+王の制作・検証範囲は[王の正面静止原稿](./king-generated-r001.md)を参照します。町のID・組み立て・原画・接続保証は [町の最低部材r001](./town-generated-r001.md) にあります。通行・接触・遷移先の設定と正式採用は別工程です。
 
 旧AIPaint r001に収録済みの最低構成:
 
@@ -326,14 +326,14 @@ barrier
 地形・床7系統の最低種類数、水・沼・松明・暖炉・篝火・ワープの必要フレームはcandidateで充足
 城内・ダンジョンの基本壁と、町の土道・石道は16状態autotile済み
 室内は矩形用の手動配置17壁部材を保持し、同一床用の間仕切り16状態を木床・石床別にcandidate制作済み
-ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。老人elderと魔術師mageもcandidate制作済み。子供もcandidate制作済み。100件制限は解消済み。次は静止・特殊NPCの制作範囲確認（制作計画10.58）
+ダンジョン・城内の壁損傷・苔はそれぞれ各16形状済み。室内間仕切りも各床16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。老人elderと魔術師mageもcandidate制作済み。子供もcandidate制作済み。100件制限は解消済み。静止・特殊NPCの範囲確認10.58は完了。王の正面静止原稿10.59を候補登録。次は姫（10.60）
 町・室内の壁差分、窓/扉合成、多方向扉、角の岸・橋下の水は別工程
 追加NPC・特殊動作、地域の追加装飾、追加UI icon、戦闘effect、正式採用・ゲーム適用は残課題
 ```
 
 map chipは1 chip = 1 source PNGを基本にし、Manifest/Atlasへまとめます。今回の比較4セットは素材管理の独立collectionとして保持します。32pxと16pxを混在させた1セットにまとめません。
 
-生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、室内の `interior-generated-r001-32/16` と城内の `castle-generated-r001-32/16` を追加し、この城内基本部材追加時点では旧overworldとmonstersを含めて36コレクションでした。後続バッチを含む現在は100コレクションです。
+生成補完の素材管理IDは `overworld-generated-r001-32` と `overworld-generated-r001-16` です。比較4コレクションを維持し、水際の `overworld-shoreline-generated-r001-32` と `overworld-shoreline-generated-r001-16` を保持しています。水際アニメーションの `overworld-shoreline-animation-generated-r001-32` と `overworld-shoreline-animation-generated-r001-16` を保持しています。道路の `overworld-road-generated-r001-32` と `overworld-road-generated-r001-16` を保持し、橋端部の `overworld-bridge-generated-r001-32` と `overworld-bridge-generated-r001-16` を追加しました。沼の `overworld-swamp-animation-generated-r001-32` と `overworld-swamp-animation-generated-r001-16` を追加し、草／土境界の `overworld-grass-dirt-generated-r001-32` と `overworld-grass-dirt-generated-r001-16` を追加し、草／砂漠境界の `overworld-grass-desert-generated-r001-32` と `overworld-grass-desert-generated-r001-16` を追加し、草／沼静止境界の `overworld-grass-swamp-generated-r001-32` と `overworld-grass-swamp-generated-r001-16` を追加し、草／沼境界アニメーションの `overworld-grass-swamp-animation-generated-r001-32` と `overworld-grass-swamp-animation-generated-r001-16` を追加し、入口の `overworld-entrance-generated-r001-32` と `overworld-entrance-generated-r001-16` を追加し、統合の `overworld-integrated-generated-r001-32` と `overworld-integrated-generated-r001-16` を追加し、町の `town-generated-r001-32` と `town-generated-r001-16` を追加し、室内の `interior-generated-r001-32/16` と城内の `castle-generated-r001-32/16` を追加し、この城内基本部材追加時点では旧overworldとmonstersを含めて36コレクションでした。後続バッチを含む現在は102コレクションです。
 
 推奨asset構成:
 
@@ -446,7 +446,7 @@ monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmo
 doc/asset-missing-list.md
 → 生成補完4種、水際16形状×4フレーム、道路16形状は制作済みcandidate
 → 町18用途・室内13用途はcandidate制作済み。城内の最低12用途もcandidate制作済み。最小構成・補足配置と松明の表示検証も完了。暖炉もcandidate制作済みで、篝火とワープ光4フレームもcandidate制作・表示検証済み。フィールド統合candidateは制作済み。町・城・洞窟の入口3種もcandidate登録済み。草／沼15ループ、草／沼静止境界14形状、草／砂漠境界14形状、草／土境界14形状、沼3フレーム・橋端部4方向はcandidate制作済み
-→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。老人elderと魔術師mageもcandidate制作済み。子供もcandidate制作済み。100件制限は解消済み。次は静止・特殊NPCの制作範囲確認（制作計画10.58）
+→ 地形差分の最低数とダンジョン壁の損傷・苔各16形状はcandidate制作済み。城内壁の損傷・苔も各16形状済み。室内間仕切りも木床・石床各16形状済み。P1最低candidate条件を制約付きで充足。UI最低5用途はcandidate制作済み。戦闘背景7題材もcandidate制作済み。戦闘effect氷・雷・毒もcandidate制作済み。強化・弱化もcandidate制作・検証済み。全身ワープ・レベルアップもcandidate制作済み。最低戦闘10用途が充足。追加状態アイコン6用途もcandidate制作・検証済み。女性村人もcandidate制作・検証済み。老人elderと魔術師mageもcandidate制作済み。子供もcandidate制作済み。100件制限は解消済み。静止・特殊NPCの範囲確認10.58は完了。王の正面静止原稿10.59を候補登録。次は姫（10.60）
 制作手順はdoc/asset-production-plan.mdとdoc/map-chip-method-comparison.md
 ```
 

@@ -1,4 +1,5 @@
 """Real HTTP/Chromium integration tests; run from repository root, never mocks the app modules."""
+import base64
 import json
 import os
 import struct
@@ -272,6 +273,45 @@ class AssetLibraryTests(unittest.TestCase):
         self.page.route('**/assets/catalog.json',lambda r:r.fulfill(status=200,headers={'content-type':'application/json','content-length':str(8*1024*1024+1)},body='{}'))
         self.page.goto(self.base+'assets.html');expect(self.page.locator('#loadError')).to_contain_text('JSONが大きすぎます')
         expect(self.page.locator('#collections button')).to_have_count(0)
+        self.assertFalse(self.errors)
+
+    def test_24_static_king_pixel_roundtrip(self):
+        batch = ROOT / 'assets/characters/king-generated-r001'
+        expected = json.loads((batch / 'evidence/pixels.json').read_text())
+
+        def check_download(page, button, size):
+            with page.expect_download() as download:
+                page.locator(button).click()
+            data = base64.b64encode(Path(download.value.path()).read_bytes()).decode()
+            pixel_hash = page.evaluate('''async data => {
+                const blob = await (await fetch('data:image/png;base64,' + data)).blob();
+                const image = await createImageBitmap(blob);
+                const canvas = document.createElement('canvas');
+                canvas.width = image.width; canvas.height = image.height;
+                const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
+                const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+                const digest = await crypto.subtle.digest('SHA-256', pixels);
+                return [image.width, image.height, Array.from(new Uint8Array(digest),
+                    byte => byte.toString(16).padStart(2,'0')).join('')];
+            }''', data)
+            self.assertEqual(pixel_hash, [size, size, expected[str(size)]['rgba_sha256']])
+
+        for size in (32, 16):
+            with self.subTest(size=size):
+                collection = f'king-generated-r001-{size}'
+                self.open('assets.html?collection=' + collection)
+                expect(self.page.locator('body')).to_have_attribute('data-collection', collection)
+                expect(self.cards()).to_have_count(1)
+                check_download(self.page, '#savePNG', size)
+                with self.context.expect_page() as event:
+                    self.page.locator('#editTile').click()
+                editor = event.value
+                try:
+                    expect(editor.locator('body')).to_have_attribute('data-library-loaded', collection)
+                    expect(editor.locator('#tileId')).to_have_value('0')
+                    check_download(editor, '#exportTile', size)
+                finally:
+                    editor.close(run_before_unload=False)
         self.assertFalse(self.errors)
 
 if __name__=='__main__':

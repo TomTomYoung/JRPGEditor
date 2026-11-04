@@ -1,0 +1,61 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "king-generated-r001-32",
+  "name": "王・正面静止 / 32px",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 32,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "king_down_0",
+      "note": "王 / 正面静止 / candidate",
+      "tags": [
+        "candidate",
+        "generated",
+        "king",
+        "static",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/king_down_0.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/king-generated-r001/source/generated/king-down.png",
+        "conversion_repository_path": "assets/characters/king-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/king-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "down",
+      "name": "正面"
+    }
+  ],
+  "provenance": {
+    "method": "generated-sprite-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}
