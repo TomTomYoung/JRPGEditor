@@ -26,6 +26,7 @@ function adaptLayer(layer, serializeCanvas, label) {
   const adapted = {
     id: typeof layer.id === "string" ? layer.id : "",
     type: layer.type,
+    name: typeof layer.name === "string" ? layer.name : "",
     visible: layer.visible !== false,
     opacity: Number.isFinite(layer.opacity) ? Math.max(0, Math.min(1, layer.opacity)) : 1,
     blend_mode: typeof layer.blendMode === "string" ? layer.blendMode : "source-over",
@@ -38,7 +39,8 @@ function adaptLayer(layer, serializeCanvas, label) {
       font: typeof layer.text?.font === "string" ? layer.text.font : "",
       color: typeof layer.text?.color === "string" ? layer.text.color : "#000000",
     };
-  } else {
+  }
+  if (layer.type !== "text" || layer.canvas) {
     adapted.content = pngContent(serializeCanvas(layer.canvas), `${label}.canvas`);
   }
   return adapted;
@@ -68,6 +70,7 @@ export function adaptVisualEditorState(state, { serializeCanvas } = {}) {
   adapted.visual.cells.forEach((cell, index) => {
     const layers = state.mapCells[index]?.layers;
     if (!Array.isArray(layers)) throw new Error(`mapCells[${index}].layers must be an array`);
+    cell.current_layer_id = state.mapCells[index].cellCurrentId ?? null;
     cell.layers = layers.map((layer, layerIndex) => adaptLayer(layer, serializeCanvas, `mapCells[${index}].layers[${layerIndex}]`));
   });
   return assertUnifiedMap(adapted);

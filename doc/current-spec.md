@@ -621,7 +621,7 @@ browser実E2Eは限定的。pure Node tests + static assertionsが中心。
 
 ### Track A直近
 
-[visual専用の保存・復元](./visual-document-v2.md)は実装済みです。次は統合JSON入出力の操作整理です。
+[visual専用の保存・復元](./visual-document-v2.md)は実装済みです。[統合JSONの編集と再書き出し](./unified-editor-design.md#統合jsonの編集と再書き出し)を実装しました。次は旧形式入力とファイル切替のブラウザ試験です。
 
 ### Track B直近
 

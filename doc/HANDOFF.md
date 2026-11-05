@@ -71,10 +71,10 @@ gameplay actual apply   完了
 visual actual apply     完了
   ↓
 visual map/cell JSON v2 non-destructive round-trip   実装済み
-unified import/export UX整理   ← 次
+unified import/export UX整理   実装済み
 ```
 
-[マップ／セルの編集用JSON保存](./visual-document-v2.md)を実装しました。v1入力、CELLレイヤーの型・順序・属性・元画素・現在レイヤーを扱い、復元前にPNGを検査します。次のTrack Aは統合JSON入出力の操作整理です。
+[マップ／セルの編集用JSON保存](./visual-document-v2.md)を実装しました。v1入力、CELLレイヤーの型・順序・属性・元画素・現在レイヤーを扱い、復元前にPNGを検査します。[統合JSONの編集と再書き出し](./unified-editor-design.md#統合jsonの編集と再書き出し)を実装しました。次は旧形式入力とファイル切替のブラウザ試験です。
 
 重要:
 
@@ -179,7 +179,7 @@ explicit bitmask-4 autotile
 
 空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)に旧Manifest移行時の制約、検査対象の範囲、失敗時の扱いをまとめました。
 
-次のエディター工程はTrack Aの統合JSON入出力です。
+次のエディター工程はTrack Aの旧形式入力とファイル切替のブラウザ試験です。
 
 C0〜C7を作り直しません。
 

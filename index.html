@@ -55,8 +55,6 @@
     <button class="btn primary" id="loadDefaultMapBtn">デフォルトマップ読込</button>
     <button class="btn primary" id="exportYamlBtn">YAML書き出し</button>
     <button class="btn" id="exportJsonBtn">JSON書き出し</button>
-    <button class="btn" id="exportUnifiedJsonBtn">統合JSON書き出し</button>
-    <button class="btn" id="previewUnifiedBtn">統合プレビューへ送る</button>
     <button class="btn danger" id="newMapBtn">新規マップ</button>
   </div>
   <div id="validateStatus" class="status">未検証</div>
@@ -87,11 +85,16 @@
 
       <hr />
 
-      <details>
-        <summary><strong>統合JSON gameplay import</strong></summary>
-        <label>Unified v2 / legacy gameplay JSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
-        <div id="gameplayUnifiedImportSummary" class="small muted">未選択。ファイル選択だけでは適用されません。</div>
-        <button class="btn primary" id="applyGameplayUnifiedImport" disabled>gameplayへ明示適用</button>
+      <details open>
+        <summary><strong>統合JSONの入出力</strong></summary>
+        <label>統合JSONまたは旧マップJSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
+        <div id="gameplayUnifiedImportSummary" class="small muted" role="status">未選択。ファイル選択だけでは適用されません。</div>
+        <button class="btn primary" id="applyGameplayUnifiedImport" disabled>地形・イベントに適用</button>
+        <div class="toolrow" style="margin-top:8px">
+          <button class="btn" id="exportUnifiedJsonBtn">統合JSON書き出し</button>
+          <button class="btn" id="previewUnifiedBtn">統合プレビューへ送る</button>
+        </div>
+        <div id="gameplayExportScope" class="small muted" role="status"></div>
       </details>
 
       <hr />
@@ -265,7 +268,7 @@
 </main>
 
 <!-- libs -->
-<script src="https://cdn.jsdelivr.net/npm/ajv@8/dist/ajv.min.js"></script>
+<script src="./vendor/ajv-8.17.1/ajv2020.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 
 <script>
@@ -430,7 +433,7 @@ const tilesetCtx = tilesetCanvas.getContext("2d");
 let mouseDown = false;
 let cellSelectionChannel = null;
 let mapAnimationRequest = 0;
-let pendingGameplayImportPlan = null;
+let gameplayIO;
 
 function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
 function startMapAnimation(){
@@ -441,7 +444,7 @@ function startMapAnimation(){
 }
 
 function initAjv(){
-  const ajv = new Ajv({allErrors:true, strict:false});
+  const ajv = new window.ajv2020({allErrors:true, strict:false});
   ajv.addSchema(CELL_SCHEMA);
   const mapValidate = ajv.compile(MAP_SCHEMA);
   const cellValidate = ajv.getSchema("schema_map_cell_dq1.json");
@@ -903,7 +906,7 @@ function currentTilesetReference(){
   return state.tileset.mode === "manifest" ? state.tileset.manifestUrl : state.tileset.url;
 }
 
-function syncMapFormToState(){
+function syncMapFormToState(requireValidJson = false){
   state.map.map_id = D("map_id").value || "new_map";
   state.map.name = D("map_name").value || "";
   state.map.type = D("map_type").value;
@@ -919,7 +922,7 @@ function syncMapFormToState(){
     const tbl = D("encounter_tables").value.trim();
     state.map.encounter_tables = tbl ? JSON.parse(tbl) : {};
   }catch(e){
-    // 無効なJSONは無視（検証時にエラー表示）
+    if (requireValidJson === true) throw new Error("エンカウント表のJSONを確認してください。");
   }
   drawMap();
 }
@@ -928,6 +931,7 @@ function syncMapFormToState(){
    新規マップ
    ======================= */
 D("newMapBtn").addEventListener("click", ()=>{
+  gameplayIO?.reset();
   state.map = {
     map_id:"new_map", name:"新しいマップ", type:"overworld",
     width: parseInt(D("mapWidth").value,10)||16,
@@ -982,6 +986,7 @@ D("loadDefaultMapBtn").addEventListener("click",async()=>{
     ]);
     bundle=await loadDefaultGameplayBundle({decodeAtlas:decodeAtlasBlob,validateMap:state.validators.mapValidate});
     const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
+    gameplayIO?.reset();
     state.map=map;
     state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
       mode:"manifest",manifest,manifestUrl:urls.manifest,tilesById:new Map(manifest.tiles.map(tile=>[tile.id,tile])),
@@ -1018,6 +1023,7 @@ D("mapInput").addEventListener("change", async (e)=>{
     showValidation(false, state.validators.mapValidate.errors);
     return;
   }
+  gameplayIO?.reset();
   state.map = obj;
   // サイズとセルの整合（簡易チェック）
   D("mapWidth").value = state.map.width;
@@ -1028,29 +1034,29 @@ D("mapInput").addEventListener("change", async (e)=>{
   showValidation(true, null);
 });
 
-D("gameplayUnifiedImportFile").addEventListener("change",async event=>{
-  const file=event.target.files[0];if(!file)return;
-  const summary=D("gameplayUnifiedImportSummary"),applyButton=D("applyGameplayUnifiedImport");
-  try{
-    const {createUnifiedImportPlan}=await import("./src/unified-import-plan.mjs");
-    pendingGameplayImportPlan=createUnifiedImportPlan(await file.text(),{target:"gameplay",currentSize:{width:state.map.width,height:state.map.height}});
-    const lines=[`source: ${pendingGameplayImportPlan.sourceKind}`,`size: ${pendingGameplayImportPlan.inputSize?.width??"?"} × ${pendingGameplayImportPlan.inputSize?.height??"?"}`,`replace: metadata / gameplay / cells`,`preserve: ${pendingGameplayImportPlan.preserved.join(", ")}`];
-    if(pendingGameplayImportPlan.warnings.length)lines.push(`warnings: ${pendingGameplayImportPlan.warnings.join(" | ")}`);
-    if(pendingGameplayImportPlan.rejectedReasons.length)lines.push(`rejected: ${pendingGameplayImportPlan.rejectedReasons.join(" | ")}`);
-    summary.textContent=lines.join("\n");summary.style.whiteSpace="pre-wrap";applyButton.disabled=!pendingGameplayImportPlan.applicable;
-  }catch(error){pendingGameplayImportPlan=null;applyButton.disabled=true;summary.textContent=error.message}
-});
-
-D("applyGameplayUnifiedImport").addEventListener("click",async()=>{
-  if(!pendingGameplayImportPlan)return;
-  try{
-    const {applyGameplayImportPlan}=await import("./src/unified-gameplay-import.mjs");
-    const next=applyGameplayImportPlan(state,pendingGameplayImportPlan,{validateMap:candidate=>{const valid=state.validators.mapValidate(candidate);return{valid,errors:(state.validators.mapValidate.errors||[]).map(error=>`${error.instancePath||"/"} ${error.message}`)}}});
-    state.map=next.map;pendingGameplayImportPlan=null;D("applyGameplayUnifiedImport").disabled=true;
-    syncStateToForm();state.ui.selectedCell=null;drawMap();refreshManifestReferenceStatus();showValidation(true,null);
-    D("gameplayUnifiedImportSummary").textContent="gameplay import applied atomically; visual/editor state preserved";
-  }catch(error){D("gameplayUnifiedImportSummary").textContent=`Apply rejected: ${error.message}`}
-});
+const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifiedEditorIO }) =>
+  gameplayIO = bindUnifiedEditorIO({
+    target: "gameplay", fileInput: D("gameplayUnifiedImportFile"), applyButton: D("applyGameplayUnifiedImport"),
+    status: D("gameplayUnifiedImportSummary"), exportScope: D("gameplayExportScope"),
+    getSize: () => ({ width: state.map.width, height: state.map.height }),
+    prepareApply: async plan => {
+      const { applyGameplayImportPlan } = await import("./src/unified-gameplay-import.mjs");
+      const next = applyGameplayImportPlan(state, plan, { validateMap(candidate) {
+        const valid = state.validators.mapValidate(candidate);
+        return { valid, errors: (state.validators.mapValidate.errors || []).map(error => `${error.instancePath || "/"} ${error.message}`) };
+      } });
+      return () => {
+        const selected = state.ui.selectedCell;
+        state.map = next.map;
+        syncStateToForm();
+        state.ui.selectedCell = null;
+        const cell = selected && state.map.cells.find(c => c.x === selected.x && c.y === selected.y);
+        if (cell) selectCell(cell, false, false);
+        drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
+      };
+    },
+  })
+);
 
 /* =======================
    検証 / エラー表示
@@ -1112,13 +1118,17 @@ D("exportJsonBtn").addEventListener("click", ()=>{
 });
 
 async function buildGameplayUnifiedJson(){
-  syncMapFormToState();
-  if(state.tileset.image) state.map.tileset = currentTilesetReference();
+  syncMapFormToState(true);
+  if (!state.validators.mapValidate(state.map)) {
+    showValidation(false, state.validators.mapValidate.errors);
+    throw new Error("マップの検証に失敗しました。検証欄を確認してください。");
+  }
   const [{ adaptGameplayEditorState }, { serializeUnifiedMap }] = await Promise.all([
     import("./src/unified-map-adapters.mjs"),
     import("./src/unified-map.mjs")
   ]);
-  return serializeUnifiedMap(adaptGameplayEditorState(state));
+  const io = await gameplayIOReady;
+  return serializeUnifiedMap(io.forExport(adaptGameplayEditorState(state)));
 }
 
 D("exportUnifiedJsonBtn").addEventListener("click", async ()=>{

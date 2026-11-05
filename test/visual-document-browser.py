@@ -192,5 +192,92 @@ class VisualDocumentTests(unittest.TestCase):
         self.assertEqual(self.page.locator('#nPx').input_value(), '8')
 
 
+    def download_unified(self, page, button):
+        with page.expect_download() as event:
+            page.locator(button).click()
+        return json.loads(Path(event.value.path()).read_text())
+
+    def upload_unified(self, page, control, data, name='map.json'):
+        page.locator(control).set_input_files({'name': name, 'mimeType': 'application/json',
+            'buffer': json.dumps(data, ensure_ascii=False).encode()})
+
+    def test_07_unified_roundtrip_through_both_editors_and_preview(self):
+        visual = self.page
+        original = self.fixture()
+        self.load(original)
+        source = self.download_unified(visual, '#visualUnifiedJsonExport')
+        source['metadata'].update(map_id='harbor', name='港', type='town', bgm_id='port')
+        source['gameplay'].update(tileset='port.manifest.json', default_encounter_rate=7)
+        source['cells'][1].update(tile_id=9, terrain='wall', passable=False, event={'type':'sign','text_id':'pier'})
+        gp = self.context.new_page()
+        gp.on('pageerror', lambda e: self.errors.append(str(e)))
+        # This is a JSON-only scenario. Keep the real locally served Ajv schema validator.
+        gp.route('**/js-yaml@*/**', lambda route: route.abort())
+        gp.goto(self.base + 'index.html')
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('画像は空')
+        gp.locator('#mapWidth').fill('2'); gp.locator('#mapHeight').fill('1'); gp.locator('#newMapBtn').click()
+        self.upload_unified(gp, '#gameplayUnifiedImportFile', source)
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_enabled()
+        self.assertEqual(gp.locator('#map_id').input_value(),'new_map')
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('適用完了')
+        gp.locator('#map_name').fill('編集した港')
+        edited = self.download_unified(gp, '#exportUnifiedJsonBtn')
+        self.assertEqual(edited['metadata']['name'],'編集した港')
+        self.assertEqual(edited['visual'],source['visual'])
+        self.assertEqual(edited['gameplay'],source['gameplay'])
+        self.assertEqual(edited['cells'],source['cells'])
+        self.select(0)
+        visual.locator('#tool').select_option('bakeLayer')
+        visual.locator('#toolLayerEditButton').click()
+        visual.locator('#bakeAddRaster').click()
+        tools_before = visual.locator('#bakeLayerList input[type=radio]').count()
+        self.assertGreater(tools_before,0)
+        self.upload_unified(visual, '#visualUnifiedImportFile', edited, 'edited.json')
+        expect(visual.locator('#visualUnifiedImportApply')).to_be_enabled()
+        visual.locator('#visualUnifiedImportApply').click()
+        expect(visual.locator('#visualUnifiedImportStatus')).to_contain_text('適用完了')
+        expect(visual.locator('#selInfo')).to_contain_text('カレント:(0,0)')
+        self.assertEqual(visual.locator('#bakeLayerList input[type=radio]').count(),tools_before)
+        self.assertEqual(self.export(),original)
+        visual.locator('#backgroundColor').evaluate("e => { e.value='#345678'; e.dispatchEvent(new Event('input',{bubbles:true})); }")
+        current = self.download_unified(visual,'#visualUnifiedJsonExport')
+        self.assertEqual(current['visual']['background'],'#345678')
+        for key in ('metadata','gameplay','cells'):
+            self.assertEqual(current[key],edited[key])
+        with visual.expect_popup() as popup:
+            visual.locator('#visualUnifiedPreview').click()
+        preview = popup.value
+        expect(preview.locator('#previewTitle')).to_contain_text('編集した港')
+        self.assertEqual(json.loads(preview.locator('#unifiedJson').input_value()),current)
+        preview.close()
+        gp.locator('#newMapBtn').click()
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('画像は空')
+        self.assertTrue(all(c['baked'] is None for c in self.download_unified(gp,'#exportUnifiedJsonBtn')['visual']['cells']))
+        gp.close()
+
+    def test_08_failed_visual_apply_keeps_last_source_and_editable_pixels(self):
+        self.load(self.fixture())
+        before = self.export()
+        good = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        good['metadata']['map_id'] = 'original'
+        self.upload_unified(self.page, '#visualUnifiedImportFile', good, 'original.json')
+        apply = self.page.locator('#visualUnifiedImportApply')
+        expect(apply).to_be_enabled()
+        apply.click()
+        expect(self.page.locator('#visualUnifiedImportStatus')).to_contain_text('適用完了')
+        bad = copy.deepcopy(good)
+        bad['metadata']['map_id'] = 'incorrect'
+        bad['visual']['cells'][0]['layers'][2]['content']['data'] = 'data:image/png;base64,QkFE'
+        self.upload_unified(self.page,'#visualUnifiedImportFile',bad,'invalid.json')
+        expect(apply).to_be_enabled()
+        apply.click()
+        expect(self.page.locator('#visualUnifiedImportStatus')).to_contain_text('適用失敗')
+        expect(self.page.locator('#visualExportScope')).to_contain_text('original.json')
+        self.assertEqual(self.export(),before)
+        self.assertEqual(self.download_unified(self.page,'#visualUnifiedJsonExport')['metadata']['map_id'],'original')
+        self.load(before)
+        expect(self.page.locator('#visualExportScope')).to_contain_text('初期値')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

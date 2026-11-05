@@ -23,8 +23,12 @@ export function openUnifiedPreview(text, {
 } = {}) {
   if (typeof text !== "string" || !text) throw new Error("Unified JSON text is required");
   storage.setItem(UNIFIED_PREVIEW_HANDOFF_KEY, text);
-  const preview = openWindow(previewUrl);
-  if (!preview) throw new Error("Preview window was blocked");
+  try {
+    if (!openWindow(previewUrl)) throw new Error("Preview window was blocked");
+  } catch (error) {
+    if (storage.getItem(UNIFIED_PREVIEW_HANDOFF_KEY) === text) storage.removeItem(UNIFIED_PREVIEW_HANDOFF_KEY);
+    throw error;
+  }
 }
 
 export function consumeUnifiedPreviewHandoff(storage) {

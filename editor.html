@@ -604,15 +604,6 @@
           <button id="mapJsonImport" type="button">マップJSON読込</button>
         </div>
         <div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
-        <div class="row" style="margin-top: 6px">
-          <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
-          <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
-        </div>
-        <div class="row" style="margin-top: 6px">
-          <input id="visualUnifiedImportFile" type="file" accept="application/json,.json" />
-          <button id="visualUnifiedImportApply" type="button" disabled>Visualへ明示適用</button>
-        </div>
-        <div id="visualUnifiedImportStatus" class="small muted">ファイル選択だけでは適用されません。</div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -620,6 +611,18 @@
           placeholder="マップJSONはこちらに出力／貼り付け"
           spellcheck="false"
         ></textarea>
+        <details open>
+          <summary><strong>統合JSONの入出力</strong></summary>
+          <div class="row"><label>統合JSONまたは旧画像マップJSON
+            <input id="visualUnifiedImportFile" type="file" accept="application/json,.json" />
+          </label><button id="visualUnifiedImportApply" type="button" disabled>画像・レイヤーに適用</button></div>
+          <div id="visualUnifiedImportStatus" class="small muted" role="status"></div>
+          <div class="row">
+            <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
+            <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
+          </div>
+          <div id="visualExportScope" class="small muted" role="status"></div>
+        </details>
         <div class="hr"></div>
         <div class="row">
           <span class="pill">セル入出力</span>
@@ -765,7 +768,7 @@
         const visualUnifiedImportFile = $("#visualUnifiedImportFile");
         const visualUnifiedImportApply = $("#visualUnifiedImportApply");
         const visualUnifiedImportStatus = $("#visualUnifiedImportStatus");
-        let pendingVisualImportPlan = null;
+        let visualIO;
         const cellImageExportBtn = $("#cellImageExport");
         const cellImageFileInput = $("#cellImageFile");
         const cellJsonExportBtn = $("#cellJsonExport");
@@ -3541,15 +3544,21 @@
           refreshCellLayerList(); refreshBakeLayerList(); refreshPanels(); render();
         }
 
-        function commitVisualDocument(next, cellIndex = null) {
+        function commitVisualDocument(next, cellIndex = null, { keepToolsAndSelection = false } = {}) {
           const snapshot = { n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells, baseCan, baseCtx, toolLayers, toolCurrentId, currentCell, nowSelecting: { ...nowSelecting }, globalCurrent: { ...globalCurrent }, editMode, scale, mapScale, cellScale };
           try {
             if (cellIndex === null) {
               ({ n, cols, rows, backgroundColor, showGrid, showCellGrid, mapCells, baseCan, baseCtx } = next);
-              toolLayers = []; toolCurrentId = null; currentCell = null;
-              Object.assign(nowSelecting, { cx: -1, cy: -1 });
-              Object.assign(globalCurrent, { scope: null, id: null });
-              editMode = "map"; mapScale = scale; cellScale = null;
+              if (keepToolsAndSelection) {
+                if (globalCurrent.scope === LAYER_SCOPE.CELL) {
+                  setGlobalToCell(mapCells[cellIndexFromCoords(currentCell)]?.cellCurrentId ?? null);
+                }
+              } else {
+                toolLayers = []; toolCurrentId = null; currentCell = null;
+                Object.assign(nowSelecting, { cx: -1, cy: -1 });
+                Object.assign(globalCurrent, { scope: null, id: null });
+                editMode = "map"; mapScale = scale; cellScale = null;
+              }
             } else {
               mapCells = mapCells.slice(); mapCells[cellIndex] = next;
               if (hasCurrentCell() && cellIndexFromCoords(currentCell) === cellIndex && globalCurrent.scope === LAYER_SCOPE.CELL) setGlobalToCell(next.cellCurrentId);
@@ -3583,6 +3592,7 @@
               });
               const { canvas, ctx } = newOffscreen(doc.cols * doc.n, doc.rows * doc.n);
               commitVisualDocument({ ...doc, mapCells: cells, baseCan: canvas, baseCtx: ctx });
+              visualIO?.reset();
             } else {
               const reserved = [...toolLayers, ...mapCells.filter((_, i) => legacy || i !== cellIndex).flatMap(c => c.layers)].map(l => l.id);
               const cells = remapVisualLayerIds([doc.cell], reserved);
@@ -3700,6 +3710,7 @@
 
         // 作成/再生成
         $("#rebuild").addEventListener("click", () => {
+          visualIO?.reset();
           n = clamp(parseInt($("#nPx").value || 16, 10), 4, 128);
           cols = clamp(parseInt($("#cols").value || 8, 10), 1, 64);
           rows = clamp(parseInt($("#rows").value || 6, 10), 1, 64);
@@ -3870,7 +3881,8 @@
             import("./src/unified-map.mjs"),
           ]);
           const snapshot = { n, cols, rows, backgroundColor, mapCells };
-          return serializeUnifiedMap(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") }));
+          const io = await visualIOReady;
+          return serializeUnifiedMap(io.forExport(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") })));
         }
         if (visualUnifiedJsonExportBtn) visualUnifiedJsonExportBtn.addEventListener("click", async () => {
           try {
@@ -3884,43 +3896,56 @@
             openUnifiedPreview(text);
           } catch (error) { console.error(error); alert(error.message); }
         });
-        if (visualUnifiedImportFile) visualUnifiedImportFile.addEventListener("change", async () => {
-          const file = visualUnifiedImportFile.files && visualUnifiedImportFile.files[0]; if (!file) return;
-          try {
-            const { createUnifiedImportPlan } = await import("./src/unified-import-plan.mjs");
-            pendingVisualImportPlan = createUnifiedImportPlan(await file.text(), { target: "visual", currentSize: { width: cols, height: rows } });
-            const lines = [`source: ${pendingVisualImportPlan.sourceKind}`, `size: ${pendingVisualImportPlan.inputSize?.width ?? "?"} × ${pendingVisualImportPlan.inputSize?.height ?? "?"}`, "replace: visual cells/layers", `preserve: ${pendingVisualImportPlan.preserved.join(", ")}`];
-            if (pendingVisualImportPlan.warnings.length) lines.push(`warnings: ${pendingVisualImportPlan.warnings.join(" | ")}`);
-            if (pendingVisualImportPlan.rejectedReasons.length) lines.push(`rejected: ${pendingVisualImportPlan.rejectedReasons.join(" | ")}`);
-            visualUnifiedImportStatus.textContent = lines.join("\n"); visualUnifiedImportStatus.style.whiteSpace = "pre-wrap";
-            visualUnifiedImportApply.disabled = !pendingVisualImportPlan.applicable;
-          } catch (error) { pendingVisualImportPlan = null; visualUnifiedImportApply.disabled = true; visualUnifiedImportStatus.textContent = error.message; }
-        });
-        if (visualUnifiedImportApply) visualUnifiedImportApply.addEventListener("click", async () => {
-          if (!pendingVisualImportPlan) return;
-          try {
-            const { buildVisualImportCandidate } = await import("./src/unified-visual-import.mjs");
-            const candidate = await buildVisualImportCandidate(pendingVisualImportPlan, { decodePng: loadImageFromDataURL });
-            const snapshot = { n, cols, rows, backgroundColor, mapCells, baseCan, baseCtx, toolLayers, toolCurrentId, currentCell: { ...currentCell }, globalCurrent: { ...globalCurrent } };
-            try {
-              n = candidate.cellResolution; backgroundColor = candidate.background; if (backgroundInput) backgroundInput.value = backgroundColor;
-              toolLayers = []; toolCurrentId = null; buildMap(); const usedIds = new Set();
-              for (const importedCell of candidate.cells) {
-                const index = importedCell.y * cols + importedCell.x, cell = mapCells[index]; cell.layers = [];
-                const definitions = importedCell.layers.length ? importedCell.layers : importedCell.baked ? [{ id: `baked-${index}`, type: "raster", name: "Imported baked", visible: true, opacity: 1, blendMode: "source-over", affine: [1,0,0,1,0,0], filters: [], content: importedCell.baked, text: null }] : [];
-                for (const definition of definitions) {
-                  const affine = definition.affine, layer = createLayerRecord(definition.type, { scope: LAYER_SCOPE.CELL, cellIndex: index, cx: importedCell.x, cy: importedCell.y, name: definition.name, visible: definition.visible, opacity: definition.opacity, blendMode: definition.blendMode, affine: { a: affine[0], b: affine[1], c: affine[2], d: affine[3], e: affine[4], f: affine[5] }, text: definition.text ? { str: definition.text.text, font: definition.text.font, color: definition.text.color } : undefined });
-                  let id = definition.id || layer.id; while (usedIds.has(id)) id = `${definition.id || "layer"}-${usedIds.size + 1}`; layer.id = id; usedIds.add(id); layer.filters = { stack: structuredClone(definition.filters) };
-                  if (definition.content) layer.ctx.drawImage(definition.content, 0, 0, n, n); cell.layers.push(layer);
-                }
-                cell.cellCurrentId = cell.layers[0]?.id ?? null; cell.dirty = true;
+        const visualIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifiedEditorIO }) =>
+          visualIO = bindUnifiedEditorIO({
+            target: "visual", fileInput: visualUnifiedImportFile, applyButton: visualUnifiedImportApply,
+            status: visualUnifiedImportStatus, exportScope: $("#visualExportScope"),
+            getSize: () => ({ width: cols, height: rows }), prepareApply: prepareVisualUnifiedApply,
+          })
+        );
+
+        async function prepareVisualUnifiedApply(plan) {
+          const [{ buildVisualImportCandidate }, { remapVisualLayerIds }] = await Promise.all([
+            import("./src/unified-visual-import.mjs"), import("./src/visual-document.mjs"),
+          ]);
+          const { width, height } = plan.inputSize, resolution = plan.map.visual.cell_resolution;
+          if (resolution > 512 || resolution * width > 8192 || resolution * height > 8192) {
+            throw new Error("画像マップの寸法が編集画面の上限を超えています。");
+          }
+          const candidate = await buildVisualImportCandidate(plan, { decodePng: async data => {
+            const image = await loadImageFromDataURL(data);
+            if (plan.sourceKind === "unified-v2" && (image.width !== resolution || image.height !== resolution)) {
+              throw new Error("PNGの寸法がセル解像度と一致しません。");
+            }
+            return image;
+          } });
+          const definitions = new Array(width * height);
+          for (const cell of candidate.cells) {
+            const index = cell.y * width + cell.x;
+            const layers = cell.layers.map((layer, i) => {
+              const [a,b,c,d,e,f] = layer.affine;
+              return { ...layer, id: layer.id || `cell-${index}-${i}`, affine: { a,b,c,d,e,f }, filters: { stack: layer.filters },
+                image: layer.content, text: layer.text && { str: layer.text.text, font: layer.text.font, color: layer.text.color } };
+            });
+            if (!layers.length && cell.baked) {
+              const probe = newOffscreen(resolution, resolution);
+              probe.ctx.drawImage(cell.baked, 0, 0, resolution, resolution);
+              const pixels = probe.ctx.getImageData(0, 0, resolution, resolution).data;
+              if (pixels.some((channel, i) => i % 4 === 3 && channel !== 0)) {
+                layers.push({ id: `baked-${index}`, name: "読込画像", type: "raster", filters: { stack: [] }, image: cell.baked });
               }
-              globalCurrent.scope = null; globalCurrent.id = null; setCurrentCell(-1, -1); resizeView(); refreshCellLayerList(); refreshBakeLayerList(); refreshPanels(); render();
-            } catch (error) { n=snapshot.n;cols=snapshot.cols;rows=snapshot.rows;backgroundColor=snapshot.backgroundColor;mapCells=snapshot.mapCells;baseCan=snapshot.baseCan;baseCtx=snapshot.baseCtx;toolLayers=snapshot.toolLayers;toolCurrentId=snapshot.toolCurrentId;Object.assign(currentCell,snapshot.currentCell);Object.assign(globalCurrent,snapshot.globalCurrent);throw error; }
-            reserveImportedIds();
-            pendingVisualImportPlan = null; visualUnifiedImportApply.disabled = true; visualUnifiedImportStatus.textContent = "visual import applied atomically; gameplay state preserved";
-          } catch (error) { visualUnifiedImportStatus.textContent = `Apply rejected: ${error.message}`; }
-        });
+            }
+            const active = cell.currentLayerId === undefined ? (layers[0]?.id ?? null) : cell.currentLayerId;
+            if (active !== null && !layers.some(layer => layer.id === active)) throw new Error("現在レイヤーのIDが見つかりません。");
+            definitions[index] = { layers, cellCurrentId: active };
+          }
+          return () => {
+            const cells = materializeVisualCells(remapVisualLayerIds(definitions, toolLayers.map(layer => layer.id)), resolution, width);
+            const base = newOffscreen(width * resolution, height * resolution);
+            commitVisualDocument({ n: resolution, cols: width, rows: height, backgroundColor: candidate.background,
+              showGrid, showCellGrid, mapCells: cells, baseCan: base.canvas, baseCtx: base.ctx }, null, { keepToolsAndSelection: true });
+          };
+        }
         if (cellImageExportBtn) {
           cellImageExportBtn.addEventListener("click", () => {
             const coords = getActiveCellCoords();
