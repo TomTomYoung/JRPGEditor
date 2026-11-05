@@ -1,0 +1,119 @@
+{
+  "base_commit": "0ae54b979b9c44187b6cebbbf949ece70978bb6b",
+  "source": "generated/hero-item-use-sheet.png",
+  "source_sha256": "436f3ddd40eae65c904eafc04b9ae6008dbab13f33b01b7873edd95153948d6a",
+  "idle_batch": "hero-idle-generated-r001",
+  "generation_reference": "source/generated/hero-idle-sheet.png",
+  "reference_sha256": "d4853ef6b1bab3fe8a7dc7d45b9b89a07e4d40f95be42f9553816fa6c36f03b2",
+  "walk_recipe_sha256": "04f9f5f8df6bc7c38336f3e24ac8103d55df2de62ceab0ab5ed311899ac696b7",
+  "gesture_rows32": [11, 20],
+  "frames": [
+    {
+      "direction": "down",
+      "quadrant": [0, 0, 627, 627],
+      "crop": [216, 45, 398, 574],
+      "left32": 11,
+      "pixel_edits": [
+        [15, 11, 7, 9],
+        [16, 11, 7, 9],
+        [13, 12, 6, 13],
+        [14, 12, 11, 12],
+        [15, 12, 7, 9],
+        [16, 12, 7, 9],
+        [17, 12, 11, 12],
+        [18, 12, 6, 13],
+        [13, 13, 1, 12],
+        [14, 13, 1, 11],
+        [17, 13, 1, 11],
+        [18, 13, 1, 12],
+        [14, 15, 5, 6],
+        [18, 15, 5, 16],
+        [13, 16, 2, 3],
+        [16, 16, 2, 3],
+        [18, 16, 2, 16],
+        [13, 17, 2, 3],
+        [16, 17, 2, 3],
+        [18, 17, 2, 16],
+        [13, 18, 2, 3],
+        [15, 18, 2, 1],
+        [16, 18, 2, 3],
+        [18, 18, 2, 16],
+        [18, 19, 1, 16]
+      ],
+      "idle_sha256": {
+        "32": "f1950d651e30adf93cbedde4d5026550c14097730f475f515b429ba80bb5fd9e",
+        "16": "66f2aefb8eb1274865b282e7de7a4eb86abe1489a92d948467c3b577b3447d71"
+      }
+    },
+    {
+      "direction": "left",
+      "quadrant": [627, 0, 1254, 627],
+      "crop": [849, 46, 995, 575],
+      "left32": 12,
+      "pixel_edits": [
+        [12, 11, 11, 13],
+        [12, 12, 11, 13],
+        [13, 12, 7, 12],
+        [12, 13, 16, 11],
+        [13, 13, 0, 11],
+        [14, 16, 2, 3],
+        [15, 19, 0, 1],
+        [16, 19, 0, 1]
+      ],
+      "idle_sha256": {
+        "32": "734cfb8a90a496b7551b1a08be9b3800fe0f113d115c79113a02a52312df7547",
+        "16": "6faf220aeaad433fd91cc212ae61df2abd7a07571283e2336daff700c83e555c"
+      }
+    },
+    {
+      "direction": "right",
+      "quadrant": [0, 627, 627, 1254],
+      "crop": [237, 671, 383, 1202],
+      "left32": 12,
+      "pixel_edits": [
+        [18, 11, 13, 12],
+        [19, 11, 11, 13],
+        [18, 12, 7, 12],
+        [19, 12, 11, 13],
+        [18, 13, 1, 11],
+        [19, 13, 16, 11],
+        [17, 17, 2, 3],
+        [17, 18, 2, 3],
+        [15, 19, 0, 1],
+        [16, 19, 0, 1]
+      ],
+      "idle_sha256": {
+        "32": "20082fad7494065f576e0d487cd27e985fc94c2c916ea9a04a1e3f57da6ad05f",
+        "16": "08950b8551dcd0bc6b721920a46e102ac981c7ca60fc7b2f2cba712ed925653b"
+      }
+    },
+    {
+      "direction": "up",
+      "quadrant": [627, 627, 1254, 1254],
+      "crop": [846, 672, 1030, 1203],
+      "left32": 11,
+      "pixel_edits": [
+        [13, 15, 0, 5],
+        [17, 15, 6, 5],
+        [18, 15, 5, 16],
+        [14, 16, 2, 3],
+        [16, 16, 2, 3],
+        [18, 16, 2, 16],
+        [13, 17, 2, 3],
+        [16, 17, 2, 3],
+        [18, 17, 2, 16],
+        [13, 18, 2, 3],
+        [15, 18, 2, 1],
+        [16, 18, 2, 3],
+        [18, 18, 2, 16],
+        [18, 19, 1, 16]
+      ],
+      "idle_sha256": {
+        "32": "db5022188f299647eb58e75ec8e4035e3603a80701649ed9044690765b555386",
+        "16": "2f480518200bc6ad4a235a75152ccec861e7b56bb940370d90ba2559f9bf183e"
+      }
+    }
+  ],
+  "pixel_edit_format": "x, y, previous palette index, replacement palette index; 16 = transparent",
+  "pixel_edit_purpose": "Keep the idle belt and tunic visible between the raised elbows; retain hand highlights after the 2x reduction. The two rear-view hands are hidden."
+}

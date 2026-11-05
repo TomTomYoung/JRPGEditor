@@ -14,7 +14,7 @@
 - モンスターはproduction roster 40体のpixel-artが正式採用済みです。採用版からの640px派生、高精細rendered版も各40体あります。renderedの未割当extras 2点は40体へ加算しません。各版の位置付けは[引き継ぎTrack B](./HANDOFF.md#3-track-b--monster-asset-pipeline)を参照します。
 - フィールド・町・室内・城内・ダンジョンの5地域を構成する候補素材と、最小構成・補足配置見本を制作済みです。町18・室内13・城内12・ダンジョン9の最低52用途、マップ物体12用途を満たしています。物体の再利用分を新作枚数へ重複加算しません。
 - 地形・床7系統の最低差分、水・沼・松明・暖炉・篝火・マップ用ワープの必要フレームを制作済みです。城内・ダンジョンの損傷壁／苔壁、木床・石床用の室内間仕切りもあります。P1の最低条件は、各素材の接続・配置制約付きで充足しています。
-- 人物は主人公、男性村人、女性村人、兵士、商人、僧侶・治療役、老人、魔術師、子供の9種です。全員4方向×2コマ、各寸法72枠、32px原稿と16px派生で計144PNG・18コレクションです。全てcandidateで、特殊動作は別工程です。
+- 人物は主人公、男性村人、女性村人、兵士、商人、僧侶・治療役、老人、魔術師、子供の9種です。全員4方向×2コマ、各寸法72枠、32px原稿と16px派生で計144PNG・18コレクションです。全てcandidateです。主人公の[待機](./hero-idle-generated-r001.md)と[道具使用](./hero-item-use-generated-r001.md)は各8PNGで、歩行144PNGの集計とは別です。
 - UIは基本5用途（枠9部材と記号4枚、2寸法で26PNG）と状態アイコン6用途（2寸法で12PNG）を制作済みです。道具・武器・防具の品目別アイコンは未確定です。
 - 戦闘背景は草原・森林・洞窟・砂漠・山・沼・城内の7題材、640×480と320×240で14PNGです。戦闘エフェクトは打撃・炎・氷・雷・回復・毒・強化・弱化・全身ワープ・レベルアップの10用途、4バッチ・2寸法で88PNGです。背景・UI・エフェクトはいずれもcandidateです。
 
@@ -28,13 +28,13 @@ Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しま
 
 `tileset.html` は切出し、Manifest/Atlas編集、ピクセル編集、再配置・compact・ZIP、アニメーション、4近傍autotileなどC0〜C7の主要機能を実装済みです。Track Cでは、永続ID採番と削除済みIDの非再利用、空白タイル追加、参照情報不明時の削除拒否、複数マップの参照確認、Atlasのドラッグ・サイズ変更・行列追加が残っています。現在の複製は最大ID+1で採番し、削除はusage未読込を0件扱いするため、これらを完了扱いにしません。
 
-素材管理は106コレクション（tileset形式105・monsters形式1）です。これは画像100枚という意味ではありません。[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106)で固定100件上限を撤廃し、セット検索・種類絞り込み・25件ずつのページ切替・選択セットへの復帰を実装しました。既存8MiB JSON読込検査を維持し、画像は選択したセットだけを読み込みます。1,001件のブラウザfixtureと10,001件のモデル検証に成功しています。
+素材管理は108コレクション（tileset形式107・monsters形式1）です。これは画像100枚という意味ではありません。[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106)で固定100件上限を撤廃し、セット検索・種類絞り込み・25件ずつのページ切替・選択セットへの復帰を実装しました。既存8MiB JSON読込検査を維持し、画像は選択したセットだけを読み込みます。1,001件のブラウザfixtureと10,001件のモデル検証に成功しています。
 
 素材管理と編集への受け渡しには実ブラウザ試験がありますが、Track Cの追加→参照→削除→再配置→保存復元という全操作の試験完了を意味しません。
 
 ## 残作業と次工程
 
-[静止・特殊NPCの制作範囲（10.58）](./static-special-npc-scope-r001.md)を確認しました。専用原稿は王・姫、宿屋主人・店主・汎用の依頼人は既存人物の正面静止を共用します。[王の正面静止原稿](./king-generated-r001.md)を10.59で32px・16px各1枚登録しました。姫も10.60で候補登録しました。[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を10.61で整理しました。10.62で[主人公の待機4方向](./hero-idle-generated-r001.md)を候補登録しました。次は道具使用の身振りです。品目別アイコンは品目一覧が必要です。
+[静止・特殊NPCの制作範囲（10.58）](./static-special-npc-scope-r001.md)を確認しました。専用原稿は王・姫、宿屋主人・店主・汎用の依頼人は既存人物の正面静止を共用します。[王の正面静止原稿](./king-generated-r001.md)を10.59で32px・16px各1枚登録しました。姫も10.60で候補登録しました。[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を10.61で整理しました。10.62で[主人公の待機4方向](./hero-idle-generated-r001.md)を候補登録しました。10.63で[主人公の道具使用4方向](./hero-item-use-generated-r001.md)（32px・16px各4枚）を候補登録しました。品目別アイコンは品目一覧が必要です。
 
 地形ではcorner型自動ブラシ、4近傍水際で表せない斜め内角、角の岸、1マス橋、橋下の水アニメーション、町・室内の壁差分や窓／扉合成が残ります。雨雪霧・立ち絵などの任意素材は最低構成の不足へ混ぜません。
 
@@ -43,6 +43,8 @@ Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しま
 確認時点の未マージPRは[#19](https://github.com/TomTomYoung/DQ1Editor/pull/19)、[#21](https://github.com/TomTomYoung/DQ1Editor/pull/21)、[#22](https://github.com/TomTomYoung/DQ1Editor/pull/22)、[#24](https://github.com/TomTomYoung/DQ1Editor/pull/24)の4件です。レイヤー対象・選択・保存に関係する旧PRで、現masterへの採否や重複解消は未確認です。今回の文書更新でマージ・クローズはしていません。
 
 ## 最新の検証
+
+[PR #112](https://github.com/TomTomYoung/DQ1Editor/pull/112)で主人公の待機4方向を追加し、反映後の[masterのNode検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41943513929)が成功しました。道具使用4方向の原稿・比較見本と再検証手順は[10.63の制作記録](./hero-item-use-generated-r001.md)にあります。
 
 PR #106最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` では、全体[Node153件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38766718969)、[素材管理ブラウザ23件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38766718830)、[子供専用検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38766718833)、[魔術師専用検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38766718818)が成功しました。マージ後masterの[Node workflow](https://github.com/TomTomYoung/DQ1Editor/actions/runs/38767161936)も成功しています。
 

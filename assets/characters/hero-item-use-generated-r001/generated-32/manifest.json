@@ -1,0 +1,157 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "hero-item-use-generated-r001-32",
+  "name": "主人公4方向道具使用 / 32px",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "hero_item_use_down",
+      "note": "主人公 / down / 道具使用",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "item-use",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_item_use_down.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-item-use-generated-r001/source/generated/hero-item-use-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-item-use-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-item-use-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "hero_item_use_left",
+      "note": "主人公 / left / 道具使用",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "item-use",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_item_use_left.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-item-use-generated-r001/source/generated/hero-item-use-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-item-use-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-item-use-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "hero_item_use_right",
+      "note": "主人公 / right / 道具使用",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "item-use",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_item_use_right.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-item-use-generated-r001/source/generated/hero-item-use-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-item-use-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-item-use-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "hero_item_use_up",
+      "note": "主人公 / up / 道具使用",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "item-use",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_item_use_up.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-item-use-generated-r001/source/generated/hero-item-use-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-item-use-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-item-use-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "down",
+      "name": "down"
+    },
+    {
+      "id": "left",
+      "name": "left"
+    },
+    {
+      "id": "right",
+      "name": "right"
+    },
+    {
+      "id": "up",
+      "name": "up"
+    }
+  ],
+  "provenance": {
+    "method": "generated-item-use-sheet-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

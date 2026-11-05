@@ -327,5 +327,8 @@ class AssetLibraryTests(unittest.TestCase):
     def test_26_four_idle_directions_pixel_roundtrip(self):
         self.check_static_character_roundtrip('hero-idle', ('down','left','right','up'))
 
+    def test_27_four_item_use_directions_pixel_roundtrip(self):
+        self.check_static_character_roundtrip('hero-item-use', ('down', 'left', 'right', 'up'))
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
