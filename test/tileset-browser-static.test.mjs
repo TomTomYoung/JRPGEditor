@@ -9,7 +9,7 @@ test("tileset C2 page exposes the required browser controls", () => {
   for (const id of [
     "tileLibrary", "tileSearch", "tileGroup", "atlasCanvas", "atlasZoom",
     "repackBtn", "sliceFile", "sliceCanvas", "importSlices", "manifestFile",
-    "atlasFile", "exportManifest", "exportAtlas", "dirtyState", "propertiesForm",
+    "atlasFile", "exportManifest", "exportAtlas", "dirtyState", "propertiesForm", "skipTransparentSlices", "sliceSummary",
     "chipCanvas", "chipTool", "chipUndo", "chipRedo", "chipRepeatCanvas",
     "chipCopy", "chipPaste", "chipSelectionCancel",
     "compactBtn", "compactMaxWidth", "usageMapFile", "duplicateTile", "deleteTile", "exportTile", "arrangeSelected", "exportBundle",
@@ -31,7 +31,7 @@ test("tileset C6 exposes validated animation editing and playback", () => {
 
 test("tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs", () => {
   for (const api of [
-    "parseTileset", "serializeTileset", "validateTileset", "sliceImageGrid",
+    "parseTileset", "serializeTileset", "validateTileset", "sliceImageGrid", "classifySliceTransparency",
     "appendTiles", "packRowMajor", "moveTileRect", "swapTileRects",
     "applyAtlasLayout", "buildAtlasPixels",
   ]) assert.match(browserModule, new RegExp(`\\b${api}\\b`), `missing pure API ${api}`);

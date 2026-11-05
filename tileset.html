@@ -52,9 +52,12 @@
     <div class="row"><label>Source PNG/JPEG/WebP<input id="sliceFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
     <div class="row"><label>Tile W<input id="sliceW" type="number" min="1" value="16"></label><label>Tile H<input id="sliceH" type="number" min="1" value="16"></label><label>Offset X<input id="sliceOffsetX" type="number" min="0" value="0"></label><label>Offset Y<input id="sliceOffsetY" type="number" min="0" value="0"></label></div>
     <div class="row"><label>Margin<input id="sliceMargin" type="number" min="0" value="0"></label><label>Spacing X<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>Spacing Y<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>Columns (auto)<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>Rows (auto)<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
+    <div class="row"><label style="display:flex;align-items:center;flex-direction:row"><input id="skipTransparentSlices" type="checkbox" aria-describedby="sliceSkipHint">完全に透明なセルを除外</label></div>
+    <p id="sliceSkipHint" class="hint">全画素が透明なセルだけを除外します。薄い画素も残します。番号は元画像のセル番号です。</p>
     <div class="canvas-wrap"><canvas id="sliceCanvas" width="512" height="180"></canvas></div>
     <div id="sliceChecks" class="checks"></div>
-    <div class="row"><button id="selectAllSlices">Select all</button><button id="importSlices" class="primary" disabled>Import selected</button></div>
+    <p id="sliceSummary" class="hint" role="status">切り出す画像を選択してください。</p>
+    <div class="row"><button id="selectAllSlices" disabled>Select all</button><button id="importSlices" class="primary" disabled>Import selected</button></div>
   </section>
   <section class="properties">
     <h2>Files</h2>
