@@ -35,7 +35,7 @@ monster asset pipelineは別trackであり、この統合設計と混ぜない�
 
 未完成:
 
-- unified import/export UX整理 / final entry integration
+- final entry integration
 
 ---
 
@@ -272,6 +272,17 @@ visual editor単独snapshotで補完されるgameplay defaultは正式gameplay�
 
 ---
 
+### 統合JSONの編集と再書き出し
+
+`index.html` と `editor.html` の「統合JSONの入出力」では、ファイル選択→寸法と置換対象の確認→明示適用の順に進みます。現在のマップと同じ縦横のセル数が必要です。書き出しとプレビューには同じデータを使い、どのファイルからもう片側を引き継ぐかを画面に表示します。
+
+- マップ編集画面は地形・イベント・設定を更新し、適用した統合v2の画像・CELLレイヤーを引き継ぎます。画像編集画面ではその逆に、地形・イベント・マップ設定を引き継ぎます。ファイルを選んだだけでは引継ぎ元は変わりません。
+- 統合v2を適用していない画面では、マップ編集からの出力には空の画像セル、画像編集からの出力には初期地形が入ります。旧形式を適用した場合も同様です。新規作成・再生成・別マップの通常読込で引継ぎ元を解除します。セル単体の編集では引き継ぎます。適用元と縦横の寸法が変わった場合、統合書き出しは停止します。
+- 画像側はレイヤー名、テキストの本文・フォント・色と元PNG、セルの現在レイヤーIDを記録します。旧v2のテキスト属性の両表記と旧画像マップv1を読み込めます。統合v2のPNG寸法不一致・復号失敗では編集状態と直前の引継ぎ元を保持します。TOOLレイヤー・現在セル選択は作業中の画面に保持します。
+- マップ画面のJSON Schema検証には同梱のAjv 8.17.1（draft 2020-12）のブラウザ版を使います。配布元は [ajv-dist](https://github.com/ajv-validator/ajv-dist/blob/d52e15080b05b92646be410f686f86a448054630/dist/ajv2020.min.js)、ライセンスは[同梱の表示](../vendor/ajv-8.17.1/LICENSE.txt)にあります。
+
+2画面の操作は編集時に開いているファイルを介します。別タブの変更は自動で合流しません。順に編集する場合は、先の画面が書き出した統合JSONを次の画面で適用してください。
+
 ## 11. preview handoff
 
 `src/unified-export-browser.mjs`:
@@ -435,12 +446,12 @@ Track A:
 1. gameplay unified import apply（完了）
 2. visual unified import apply（完了）
 3. editor visual map/cell JSON v2（実装済み）
-4. unified import/export UX
+4. 統合JSON入出力と編集往復（実装済み）
 5. browser regression/E2E強化
 6. 必要なら段階的module分割
 7. 最後に入口/UI統合
 
-次は統合JSONの入出力操作を整理します。
+両画面を通す往復・プレビュー・復号失敗の実ブラウザ試験を追加しました。次は旧形式の入力と編集途中のファイル切替を実ブラウザで補強します。
 ## 20. 旧実装順序（履歴）
 
 Track A:

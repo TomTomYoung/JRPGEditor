@@ -19,6 +19,7 @@ export async function buildVisualImportCandidate(plan, { decodePng } = {}) {
   const cells = await Promise.all(visual.cells.map(async cell => ({
     x: cell.x,
     y: cell.y,
+    currentLayerId: cell.current_layer_id,
     baked: await decodeContent(cell.baked, decodePng),
     layers: await Promise.all(cell.layers.map(async layer => ({
       id: layer.id,
@@ -29,8 +30,10 @@ export async function buildVisualImportCandidate(plan, { decodePng } = {}) {
       blendMode: layer.blend_mode ?? "source-over",
       affine: clone(layer.affine ?? [1, 0, 0, 1, 0, 0]),
       filters: clone(layer.filters ?? []),
-      content: layer.type === "text" ? null : await decodeContent(layer.content, decodePng),
-      text: layer.type === "text" ? clone(layer.content ?? {}) : null,
+      content: layer.type !== "text" || layer.content?.encoding ? await decodeContent(layer.content, decodePng) : null,
+      text: layer.type === "text" ? (layer.text ? {
+        text: layer.text.string ?? "", font: layer.text.font, color: layer.text.color,
+      } : clone(layer.content ?? {})) : null,
     }))),
   })));
   return { cellResolution: visual.cell_resolution, background: visual.background, cells };

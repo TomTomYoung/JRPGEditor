@@ -30,6 +30,8 @@ test("hands JSON to preview storage and consumes it once", () => {
 });
 
 test("reports a blocked preview window", () => {
-  const storage = { setItem: () => {} };
+  const values = new Map();
+  const storage = { setItem: (k,v) => values.set(k,v), getItem: k => values.get(k), removeItem: k => values.delete(k) };
   assert.throws(() => openUnifiedPreview("{}", { storage, openWindow: () => null }), /blocked/);
+  assert.equal(values.size, 0);
 });

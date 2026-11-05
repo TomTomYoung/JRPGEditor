@@ -24,7 +24,7 @@
 
 `index.html` は地形・通行・イベント等のマップ編集、JSON/YAML入出力、デフォルトマップの一括読込に対応しています。`editor.html` はCELL/TOOLレイヤー、画像・ピクセル・文字、変換・フィルター等を扱います。unified v2の出力・プレビューと、gameplay/visual両側への明示適用は実装済みです。
 
-Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しました。CELLレイヤーの順序・属性・元画素・文字属性・現在レイヤーを復元します。旧v1合成PNGも読み込めます。次は統合JSON入出力の操作整理です。
+Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しました。CELLレイヤーの順序・属性・元画素・文字属性・現在レイヤーを復元します。旧v1合成PNGも読み込めます。[統合JSONの編集と再書き出し](./unified-editor-design.md#統合jsonの編集と再書き出し)を実装しました。次は旧形式入力とファイル切替のブラウザ試験です。
 
 `tileset.html` は切出し、Manifest/Atlas編集、ピクセル編集、再配置・compact・ZIP、アニメーション、4近傍autotileなどC0〜C7の主要機能を実装済みです。空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 詳細は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
@@ -38,7 +38,7 @@ Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しま
 
 地形ではcorner型自動ブラシ、4近傍水際で表せない斜め内角、角の岸、1マス橋、橋下の水アニメーション、町・室内の壁差分や窓／扉合成が残ります。雨雪霧・立ち絵などの任意素材は最低構成の不足へ混ぜません。
 
-次のエディター作業はTrack Aの統合JSON入出力の操作整理です。正式採用、既存マップの参照差し替え、移動・衝突・イベント・戦闘への接続も別途必要です。全ゲームの完成判定はまだ行っていません。
+次は、旧形式の入力と編集中のファイル切替の実ブラウザ試験を補強します。正式採用、既存マップの参照差し替え、移動・衝突・イベント・戦闘への接続も別途必要です。全ゲームの完成判定はまだ行っていません。
 
 確認時点の未マージPRは[#19](https://github.com/TomTomYoung/DQ1Editor/pull/19)、[#21](https://github.com/TomTomYoung/DQ1Editor/pull/21)、[#22](https://github.com/TomTomYoung/DQ1Editor/pull/22)、[#24](https://github.com/TomTomYoung/DQ1Editor/pull/24)の4件です。レイヤー対象・選択・保存に関係する旧PRで、現masterへの採否や重複解消は未確認です。今回の文書更新でマージ・クローズはしていません。
 
