@@ -14,6 +14,7 @@ test("tileset C2 page exposes the required browser controls", () => {
     "chipCopy", "chipPaste", "chipSelectionCancel",
     "seamPanel", "seamCanvas", "seamNW", "seamN", "seamNE", "seamW", "seamE", "seamSW", "seamS", "seamSE",
     "seamCenter", "seamZoom", "seamGrid", "resetSeamNeighbors", "seamStatus",
+    "showEmptySlots", "atlasSlotStatus", "moveTileToSlot", "duplicateTileToSlot", "addBlankAtSlot", "clearAtlasSlot",
     "compactBtn", "compactMaxWidth", "usageMapFile", "duplicateTile", "deleteTile", "exportTile", "arrangeSelected", "exportBundle",
     "animationList", "animationId", "animationFrames", "animationDurations", "saveAnimation", "playAnimation", "animationPreview",
     "autotileList", "autotileId", "autotileMembers", "saveAutotile", "deleteAutotile",
@@ -36,6 +37,7 @@ test("tileset C2 delegates identity, slicing, packing, atlas changes, and valida
     "parseTileset", "serializeTileset", "validateTileset", "sliceImageGrid", "classifySliceTransparency", "buildSeamPreview",
     "appendTiles", "packRowMajor", "moveTileRect", "swapTileRects",
     "applyAtlasLayout", "buildAtlasPixels",
+    "indexAtlasSlots", "moveTileToEmptySlot", "appendTileAtEmptySlot",
   ]) assert.match(browserModule, new RegExp(`\\b${api}\\b`), `missing pure API ${api}`);
   assert.doesNotMatch(browserModule, /tile_id\s*=/, "C2 must not write gameplay map tile_id values");
 });

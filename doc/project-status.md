@@ -24,9 +24,9 @@
 
 `index.html` は地形・通行・イベント等のマップ編集、JSON/YAML入出力、デフォルトマップの一括読込に対応しています。`editor.html` はCELL/TOOLレイヤー、画像・ピクセル・文字、変換・フィルター等を扱います。unified v2の出力・プレビューと、gameplay/visual両側への明示適用は実装済みです。
 
-Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しました。CELLレイヤーの順序・属性・元画素・文字属性・現在レイヤーを復元します。旧v1合成PNGも読み込めます。[統合JSONの編集と再書き出し](./unified-editor-design.md#統合jsonの編集と再書き出し)を実装しました。旧形式入力とファイル切替のブラウザ試験を追加しました。旧画像JSONの平坦配列・二次元配列・空セルを同じように読み込めます。透明セルを除外する切り出しも実装しました。隣接タイルの継ぎ目プレビューも実装しました。次はアトラスの空き枠操作です。
+Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しました。CELLレイヤーの順序・属性・元画素・文字属性・現在レイヤーを復元します。旧v1合成PNGも読み込めます。[統合JSONの編集と再書き出し](./unified-editor-design.md#統合jsonの編集と再書き出し)を実装しました。旧形式入力とファイル切替のブラウザ試験を追加しました。旧画像JSONの平坦配列・二次元配列・空セルを同じように読み込めます。透明セルを除外する切り出しも実装しました。隣接タイルの継ぎ目プレビューも実装しました。アトラスの空き枠への移動・複製・空白追加も実装しました。次は選択した複数タイルの一括移動です。
 
-`tileset.html` は切出し、Manifest/Atlas編集、ピクセル編集、再配置・compact・ZIP、アニメーション、4近傍autotileなどC0〜C7の主要機能を実装済みです。空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [完全に透明なセルの除外](./tileset-atlas-editor-spec.md#透明セルの除外)も切り出し時に選べます。 [隣接タイルの継ぎ目プレビュー](./tileset-atlas-editor-spec.md#隣接タイルの継ぎ目プレビュー)では周囲8方向を指定できます。 詳細は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
+`tileset.html` は切出し、Manifest/Atlas編集、ピクセル編集、再配置・compact・ZIP、アニメーション、4近傍autotileなどC0〜C7の主要機能を実装済みです。空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [完全に透明なセルの除外](./tileset-atlas-editor-spec.md#透明セルの除外)も切り出し時に選べます。 [隣接タイルの継ぎ目プレビュー](./tileset-atlas-editor-spec.md#隣接タイルの継ぎ目プレビュー)では周囲8方向を指定できます。 [アトラスの空き枠](./tileset-atlas-editor-spec.md#アトラスの空き枠)を選んだ配置にも対応しました。 詳細は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
 素材管理は108コレクション（tileset形式107・monsters形式1）です。これは画像100枚という意味ではありません。[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106)で固定100件上限を撤廃し、セット検索・種類絞り込み・25件ずつのページ切替・選択セットへの復帰を実装しました。既存8MiB JSON読込検査を維持し、画像は選択したセットだけを読み込みます。1,001件のブラウザfixtureと10,001件のモデル検証に成功しています。
 
@@ -38,13 +38,15 @@ Track Aの[visual専用map/cell JSON v2](./visual-document-v2.md)を実装しま
 
 地形ではcorner型自動ブラシ、4近傍水際で表せない斜め内角、角の岸、1マス橋、橋下の水アニメーション、町・室内の壁差分や窓／扉合成が残ります。雨雪霧・立ち絵などの任意素材は最低構成の不足へ混ぜません。
 
-旧形式の入力と編集中のファイル切替の実ブラウザ試験を追加しました。透明セルを除外する切り出しも実装しました。隣接タイルの継ぎ目プレビューも実装しました。次はアトラスの空き枠操作です。正式採用、既存マップの参照差し替え、移動・衝突・イベント・戦闘への接続も別途必要です。全ゲームの完成判定はまだ行っていません。
+旧形式の入力と編集中のファイル切替の実ブラウザ試験を追加しました。透明セルを除外する切り出しも実装しました。隣接タイルの継ぎ目プレビューも実装しました。アトラスの空き枠への移動・複製・空白追加も実装しました。次は選択した複数タイルの一括移動です。正式採用、既存マップの参照差し替え、移動・衝突・イベント・戦闘への接続も別途必要です。全ゲームの完成判定はまだ行っていません。
 
 確認時点の未マージPRは[#19](https://github.com/TomTomYoung/DQ1Editor/pull/19)、[#21](https://github.com/TomTomYoung/DQ1Editor/pull/21)、[#22](https://github.com/TomTomYoung/DQ1Editor/pull/22)、[#24](https://github.com/TomTomYoung/DQ1Editor/pull/24)の4件です。レイヤー対象・選択・保存に関係する旧PRで、現masterへの採否や重複解消は未確認です。今回の文書更新でマージ・クローズはしていません。
 
 ## 最新の検証
 
-[PR #117](https://github.com/TomTomYoung/DQ1Editor/pull/117)で完全透明セルの除外を追加しました。対象head `6e3f6412e479f8c4aea6483077e6f5daa78341fe` の[Node173件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969528043)、[Chromium47件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969527932)、[マージ後のNode検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969880468)が成功しました。隣接タイルの継ぎ目プレビューの検証は今回のPR本文とCIを参照してください。
+[PR #118](https://github.com/TomTomYoung/DQ1Editor/pull/118)で隣接タイルの継ぎ目プレビューを追加しました。対象head `63b3009e3bcb86ce1e0019d559d98eaadf6e64d8` の[Node177件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41971048712)、[Chromium51件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41971048721)、[マージ後のNode検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41971459749)が成功しました。空き枠操作の検証は今回のPR本文とCIを参照してください。
+
+[PR #117](https://github.com/TomTomYoung/DQ1Editor/pull/117)で完全透明セルの除外を追加しました。対象head `6e3f6412e479f8c4aea6483077e6f5daa78341fe` の[Node173件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969528043)、[Chromium47件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969527932)、[マージ後のNode検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41969880468)が成功しました。隣接タイルの継ぎ目プレビューの検証は上記PR #118に記録しました。
 
 [PR #116](https://github.com/TomTomYoung/DQ1Editor/pull/116)で旧画像JSONの二次元配列と空セルの互換性を修正しました。対象head `8b99555f884457ee0389bd6278348f4c2593d144` の[Node170件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41968017578)、[Chromium43件](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41968017538)、[マージ後のNode検証](https://github.com/TomTomYoung/DQ1Editor/actions/runs/41968367017)が成功しました。透明セル除外の検証は上記PR #117に記録しました。
 

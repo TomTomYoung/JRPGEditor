@@ -754,5 +754,144 @@ class AssetLibraryTests(unittest.TestCase):
         expect(page.locator('#dirtyState')).to_have_text('clean')
         self.assertFalse(self.errors)
 
+    def click_atlas_pixel(self, x, y):
+        zoom = int(self.page.locator('#atlasZoom').input_value())
+        self.page.locator('#atlasCanvas').click(position={'x':(x+.5)*zoom,'y':(y+.5)*zoom})
+
+    def test_38_empty_slot_move_copy_blank_and_zip_reload_keep_layout_and_pixels(self):
+        self.load_tile_fixture()
+        page = self.page
+        page.locator('#appendColumn').click(); page.locator('#appendRow').click()
+        page.locator('#showEmptySlots').check()
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('空き枠 4件')
+        page.locator('#tileLibrary button').nth(1).click()
+        before = json.loads(self.download_bytes('#exportManifest'))
+        self.click_atlas_pixel(19,1)
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('選択 (18, 0) / 移動・複製元 #9')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
+        page.locator('#moveTileToSlot').click()
+        expect(page.locator('#tileId')).to_have_value('9')
+        expect(page.locator('#rectX')).to_have_value('18')
+        self.click_atlas_pixel(10,1)
+        page.locator('#addBlankAtSlot').click()
+        expect(page.locator('#tileId')).to_have_value('10')
+        self.click_atlas_pixel(19,10)
+        page.locator('#tileLibrary button').first.click()  # choosing the source retains the destination
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('選択 (18, 9) / 移動・複製元 #2')
+        page.locator('#duplicateTileToSlot').click()
+        expect(page.locator('#tileId')).to_have_value('11')
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('空き枠 2件')
+        self.click_atlas_pixel(10,1)  # the fully transparent registered tile is occupied
+        expect(page.locator('#tileId')).to_have_value('10')
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            saved = json.loads(bundle.read('manifest.json')); atlas_bytes = bundle.read('atlas.png')
+            atlas = Image.open(io.BytesIO(atlas_bytes)).convert('RGBA')
+            self.assertEqual([(t['id'],t['rect']['x'],t['rect']['y']) for t in saved['tiles']],[(2,0,0),(9,18,0),(10,9,0),(11,18,9)])
+            self.assertEqual((saved['atlas']['width'],saved['atlas']['height'],saved['atlas']['packing']),(26,17,'manual'))
+            self.assertEqual(saved['last_tile_id'],11)
+            for tile, color in zip(saved['tiles'],['red','blue',(0,0,0,0),'red']):
+                chip = Image.open(io.BytesIO(bundle.read(f"chips/{tile['id']}.png"))).convert('RGBA')
+                self.assertEqual(chip.tobytes(),Image.new('RGBA',(8,8),color).tobytes())
+                r=tile['rect']; self.assertEqual(atlas.crop((r['x'],r['y'],r['x']+8,r['y']+8)).tobytes(),chip.tobytes())
+        self.upload_json('#manifestFile','town.manifest.json',saved)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('空き枠 2件')
+        self.click_atlas_pixel(1,10); page.locator('#addBlankAtSlot').click()
+        expect(page.locator('#tileId')).to_have_value('12')
+        self.assertFalse(self.errors)
+
+    def test_39_slot_hits_exclude_margins_gaps_partial_edges_and_manual_overlap(self):
+        page = self.page; page.goto(self.base+'tileset.html')
+        doc = {'format':'dq1editor-tileset','version':1,'tileset_id':'offset','name':'Offset',
+            'tile_size':{'width':8,'height':8},'atlas':{'image':'atlas.png','width':31,'height':23,'margin':2,'spacing':2,'packing':'manual'},
+            'tiles':[{'id':2,'rect':{'x':2,'y':2,'w':8,'h':8}},{'id':9,'rect':{'x':7,'y':12,'w':8,'h':8}}],
+            'animations':[],'autotiles':[],'groups':[]}
+        self.upload_json('#manifestFile','offset.json',doc)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        image = Image.new('RGBA',(31,23)); image.paste('blue',(7,12,15,20))
+        stream=io.BytesIO(); image.save(stream,format='PNG')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        page.locator('#atlasZoom').evaluate("e => {e.value='8';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+        page.locator('#showEmptySlots').check()
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('空き枠 1件')
+        for x,y in [(0,1),(10,3),(23,3),(3,13),(3,3)]:
+            self.click_atlas_pixel(x,y)
+            expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        self.click_atlas_pixel(13,3)
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('選択 (12, 2)')
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#showEmptySlots').uncheck()
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        page.locator('#showEmptySlots').check()
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        self.click_atlas_pixel(13,3); page.locator('#clearAtlasSlot').click()
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        self.click_atlas_pixel(13,3); page.locator('#addBlankAtSlot').click()
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('空き枠 0件')
+        result=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(result['tiles'][:2],doc['tiles'])
+        self.assertEqual(result['tiles'][-1]['rect'],{'x':12,'y':2,'w':8,'h':8})
+        self.assertFalse(self.errors)
+
+    def test_40_slot_selection_revalidates_after_resize_repack_and_manifest_change(self):
+        self.load_tile_fixture(); page=self.page
+        page.locator('#appendColumn').click(); page.locator('#showEmptySlots').check()
+        self.click_atlas_pixel(19,1)
+        page.locator('#atlasWidth').fill('17'); page.locator('#resizeAtlas').click()
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        page.locator('#appendRow').click(); self.click_atlas_pixel(1,10)
+        page.locator('#repackBtn').click()
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        page.locator('#appendColumn').click(); self.click_atlas_pixel(19,1)
+        fresh=json.loads(self.download_bytes('#exportManifest')); fresh['tileset_id']='fresh'
+        self.upload_json('#manifestFile','fresh.json',fresh)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        expect(page.locator('#clearAtlasSlot')).to_be_disabled()
+        self.click_atlas_pixel(19,1)
+        expect(page.locator('#atlasSlotStatus')).to_contain_text('Atlas画像の読込が必要')
+        for button in ('moveTileToSlot','duplicateTileToSlot','addBlankAtSlot'):
+            expect(page.locator('#'+button)).to_be_disabled()
+        page.locator('#atlasFile').set_input_files({'name':'bad.png','mimeType':'image/png','buffer':b'broken png'})
+        expect(page.locator('#message')).to_contain_text('画像を読み込めません')
+        expect(page.locator('#addBlankAtSlot')).to_be_disabled()
+        image=Image.new('RGBA',(26,8)); image.paste('red',(0,0,8,8)); image.paste('blue',(9,0,17,8))
+        stream=io.BytesIO(); image.save(stream,format='PNG')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        expect(page.locator('#addBlankAtSlot')).to_be_enabled()
+        page.locator('#addBlankAtSlot').click()
+        expect(page.locator('#tileId')).to_have_value('10')
+        self.assertFalse(self.errors)
+
+    def test_41_failed_slot_allocation_preserves_pixels_but_existing_id_can_move(self):
+        self.load_tile_fixture(); page=self.page
+        page.locator('#appendColumn').click()
+        doc=json.loads(self.download_bytes('#exportManifest')); doc['last_tile_id']=9007199254740991
+        atlas_bytes=self.download_bytes('#exportAtlas')
+        self.upload_json('#manifestFile','town.manifest.json',doc)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        page.locator('#tileLibrary button').nth(1).click(); page.locator('#showEmptySlots').check()
+        self.click_atlas_pixel(19,1)
+        for button in ('addBlankAtSlot','duplicateTileToSlot'):
+            page.locator('#'+button).click()
+            expect(page.locator('#message')).to_contain_text('Tile ID range exhausted')
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),doc)
+            self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),
+                Image.open(io.BytesIO(atlas_bytes)).convert('RGBA').tobytes())
+            expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#moveTileToSlot').click()
+        expect(page.locator('#tileId')).to_have_value('9')
+        moved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(moved['last_tile_id'],doc['last_tile_id'])
+        self.assertEqual(moved['tiles'][1]['rect'],{'x':18,'y':0,'w':8,'h':8})
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').tobytes(),Image.new('RGBA',(8,8),'blue').tobytes())
+        self.assertFalse(self.errors)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
