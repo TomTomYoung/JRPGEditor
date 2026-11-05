@@ -40,8 +40,14 @@
       <button id="addBlankAtSlot" disabled>ここに空白タイル</button><button id="clearAtlasSlot" disabled>枠の選択解除</button>
     </div>
     <p id="atlasSlotStatus" class="hint" role="status">空き枠を表示すると、未使用の枠をクリックして配置できます。</p>
+    <div class="toolbar">
+      <label>移動X (px)<input id="selectionMoveX" type="number" step="1" value="0" style="width:75px"></label>
+      <label>移動Y (px)<input id="selectionMoveY" type="number" step="1" value="0" style="width:75px"></label>
+      <button id="moveSelectedTiles" disabled>選択タイルを一括移動</button><button id="clearTileSelection" disabled>タイル選択解除</button>
+      <span id="atlasSelectionStatus" class="hint" role="status">選択 0枚</span>
+    </div>
     <div class="canvas-wrap"><canvas id="atlasCanvas" width="512" height="320"></canvas></div>
-    <p class="hint">Tileをクリックして選択。ドラッグで移動、Propertiesで座標を指定できます。repack/swap/moveでも論理IDは変わりません。</p>
+    <p class="hint">Ctrl / Cmd＋クリックで複数選択。選択済みタイルのドラッグ、または移動X/Yで位置関係を保って一括移動します。Escでドラッグを中止。IDと画素は保持します。</p>
     <h3>Map Chip Pixel Editor</h3>
     <div class="toolbar">
       <select id="chipTool"><option value="pen">Pen</option><option value="eraser">Eraser</option><option value="picker">Picker</option><option value="fill">Fill</option><option value="line">Line</option><option value="rectangle">Rectangle</option><option value="select">Selection</option></select>

@@ -1,6 +1,27 @@
 import { withTileRects } from "./tileset-model.mjs";
 import { assertTileset } from "./tileset-validation.mjs";
 
+/** Translate a selection atomically, allowing destinations vacated by other selected tiles. */
+export function translateTileRects(tileset, tileIds, { dx, dy } = {}) {
+  assertTileset(tileset);
+  assertAtlasSize(tileset.atlas.width, tileset.atlas.height);
+  if (!Array.isArray(tileIds) || !tileIds.length || new Set(tileIds).size !== tileIds.length) {
+    throw new TypeError("Select distinct tile IDs to move");
+  }
+  if (!Number.isSafeInteger(dx) || !Number.isSafeInteger(dy)) throw new TypeError("dx and dy must be safe integers");
+  const byId = new Map(tileset.tiles.map(tile => [tile.id, tile]));
+  const rects = new Map(tileIds.map(id => {
+    const tile = byId.get(id);
+    if (!tile) throw new Error(`Unknown tile ID ${id}`);
+    const { x, y } = tile.rect;
+    if (!Number.isSafeInteger(x + dx) || !Number.isSafeInteger(y + dy)) throw new RangeError("Move exceeds coordinate range");
+    return [id, { ...tile.rect, x: x + dx, y: y + dy }];
+  }));
+  const result = withTileRects(tileset, rects);
+  result.atlas.packing = "manual";
+  return assertTileset(result);
+}
+
 export function moveTileRect(tileset, tileId, { x, y }) {
   if (!Number.isInteger(x) || x < 0 || !Number.isInteger(y) || y < 0) throw new TypeError("x and y must be non-negative integers");
   const tile = tileset?.tiles?.find(candidate => candidate.id === tileId);
