@@ -126,11 +126,15 @@ export function migrateGameplayMap(legacy, { cellResolution = 16 } = {}) {
 
 export function migrateVisualMap(legacy) {
   if (!legacy || legacy.version !== 1 || !isPositiveInteger(legacy.cols) || !isPositiveInteger(legacy.rows) || !isPositiveInteger(legacy.n) || !Array.isArray(legacy.cells)) throw new Error("Invalid legacy visual map");
-  if (legacy.cells.length !== legacy.cols * legacy.rows) throw new Error("Legacy visual map cell count does not match its size");
   const input = clone(legacy);
+  // The original visual editor accepted row-major flat and rectangular row arrays.
+  if (input.cells.length === input.rows && input.cells.every(row => Array.isArray(row) && row.length === input.cols)) {
+    input.cells = input.cells.flat();
+  }
+  if (input.cells.length !== input.cols * input.rows) throw new Error("Legacy visual map cell count does not match its size");
   const visualCells = emptyVisualCells(input.cols, input.rows);
   input.cells.forEach((data, index) => {
-    if (data != null && (typeof data !== "string" || !data.startsWith("data:image/png;base64,"))) throw new Error(`Invalid legacy visual cell at index ${index}`);
+    if (data != null && data !== "" && (typeof data !== "string" || !data.startsWith("data:image/png;base64,"))) throw new Error(`Invalid legacy visual cell at index ${index}`);
     if (data) visualCells[index].baked = { encoding: IMAGE_ENCODING, data };
   });
   return assertUnifiedMap({

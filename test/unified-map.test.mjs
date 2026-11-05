@@ -32,6 +32,21 @@ test("migrates baked visual cells without inventing layers", () => {
   assert.equal(migrated.visual.cells[1].baked, null);
 });
 
+test("legacy visual row arrays and blank strings match flat input without mutating it", () => {
+  const png = fixture("legacy-visual.json").cells[0];
+  const flat = { version:1, n:8, cols:2, rows:2, cells:[png, null, "", png] };
+  const nested = { ...flat, cells:[[png, null], ["", png]] };
+  const before = structuredClone(nested);
+  const expected = migrateVisualMap({ ...flat, cells:[png, null, null, png] });
+  assert.deepEqual(migrateVisualMap(nested), expected);
+  assert.deepEqual(migrateVisualMap(flat), expected);
+  assert.deepEqual(nested, before);
+  assert.deepEqual(expected.visual.cells.map(({x,y}) => [x,y]), [[0,0],[1,0],[0,1],[1,1]]);
+  for (const cells of [[[png],[null]], [[png,null],[png]], [png], [png,{},null,png]]) {
+    assert.throws(() => migrateVisualMap({...flat,cells}), /Legacy visual map cell count|Invalid legacy visual cell/);
+  }
+});
+
 test("merges equal-sized legacy maps and round-trips version 2 JSON", () => {
   const merged = mergeLegacyMaps(fixture("legacy-gameplay.json"), fixture("legacy-visual.json"));
   const parsed = parseUnifiedMap(serializeUnifiedMap(merged));
