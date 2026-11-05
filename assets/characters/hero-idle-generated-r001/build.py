@@ -9,9 +9,8 @@ from PIL import Image, ImageColor, ImageDraw
 
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent))
+from hero_sprite import DIRECTIONS, collection_files
 from static_sprite import json_bytes, png, quantize
-
-DIRECTIONS = ('down', 'left', 'right', 'up')
 
 
 def digest(data):
@@ -59,43 +58,6 @@ def make_pose(raw, definition, recipe, walking, palette, walk):
     secondary = quantize(primary.resize((16,16),Image.Resampling.BOX),palette,rgb_weights=(1,1,1))
     changed_head = sum(a != b for a,b in zip(head.get_flattened_data(), before_lock.crop(lock).get_flattened_data()))
     return {32:primary,16:secondary}, changed_head
-
-
-def collection_files(size, poses):
-    collection = f'{BATCH.name}-{size}'
-    source_dir = f'assets/characters/{BATCH.name}/source/'
-    atlas = Image.new('RGBA', (size*4,size))
-    tiles = []
-    outputs = {}
-    for idx,direction in enumerate(DIRECTIONS):
-        pose = poses[direction]
-        name = f'hero_idle_{direction}'
-        source_file = f'source/{name}.png'
-        atlas.paste(pose,(idx*size,0))
-        outputs[source_file] = png(pose)
-        tiles.append(dict(id=idx, name=name, note=f'主人公 / {direction} / 待機',
-                          tags=['candidate','generated','hero','idle',direction], group=direction,
-                          source=dict(kind='generated', path=source_file, derived=size==16, frame=0,
-                                      original_repository_path=source_dir+'generated/hero-idle-sheet.png',
-                                      conversion_repository_path=source_dir+'conversion.json',
-                                      prompts_repository_path=source_dir+'prompts.md'),
-                          rect=dict(x=idx*size,y=0,w=size,h=size)))
-    for tile in tiles:
-        x = tile['rect']['x']
-        assert atlas.crop((x,0,x+size,size)).tobytes() == poses[tile['group']].tobytes()
-    manifest = dict(format='dq1editor-tileset', version=1, tileset_id=collection,
-                    name=f'主人公4方向待機 / {size}px', tile_size=dict(width=size,height=size),
-                    atlas=dict(image='atlas.png',width=size*4,height=size,margin=0,spacing=0,packing='row-major'),
-                    tiles=tiles, animations=[], autotiles=[], groups=[dict(id=d,name=d) for d in DIRECTIONS],
-                    provenance=dict(method='generated-idle-sheet-to-pixels',status='candidate',user_approved=False))
-    production = dict(format='dq1editor-content-batch',version=1,batch=BATCH.name,collection_id=collection,
-                      role='hero',action='idle',status='candidate',user_approved=False,tile_size=size,derived=size==16,
-                      tiles=4,representatives=4,animations=0,autotiles=0,generation_calls_completed=1)
-    sample = dict(format='dq1editor-tileset-preview',version=1,width=4,height=1,
-                  cells=[dict(x=i,y=0,tile_id=i) for i in range(4)])
-    outputs.update({'manifest.json':json_bytes(manifest),'production.json':json_bytes(production),
-                    'sample-map.json':json_bytes(sample),'atlas.png':png(atlas)})
-    return {f'generated-{size}/{name}':data for name,data in outputs.items()}
 
 
 def comparison(walk, size, poses):
@@ -189,7 +151,7 @@ def build():
     outputs = {}
     for size, poses in images.items():
         assert len({im.tobytes() for im in poses.values()})==4
-        outputs.update(collection_files(size,poses))
+        outputs.update(collection_files(BATCH, 'idle', '待機', size, poses))
         outputs[f'evidence/walk-idle-{size}.png'] = png(comparison(walk,size,poses))
         outputs[f'evidence/transition-{size}.gif'] = transition(walk,size,poses)
     outputs['evidence/pixels.json'] = json_bytes(report)
