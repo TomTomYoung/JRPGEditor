@@ -52,11 +52,6 @@
     <div class="row"><label>Source PNG/JPEG/WebP<input id="sliceFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
     <div class="row"><label>Tile W<input id="sliceW" type="number" min="1" value="16"></label><label>Tile H<input id="sliceH" type="number" min="1" value="16"></label><label>Offset X<input id="sliceOffsetX" type="number" min="0" value="0"></label><label>Offset Y<input id="sliceOffsetY" type="number" min="0" value="0"></label></div>
     <div class="row"><label>Margin<input id="sliceMargin" type="number" min="0" value="0"></label><label>Spacing X<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>Spacing Y<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>Columns (auto)<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>Rows (auto)<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
-    <div class="toolbar">
-      <label>幅 (px)<input id="atlasWidth" type="number" min="1" style="width:80px"></label>
-      <label>高さ (px)<input id="atlasHeight" type="number" min="1" style="width:80px"></label>
-      <button id="resizeAtlas">寸法を適用</button><button id="appendColumn">列を追加</button><button id="appendRow">行を追加</button>
-    </div>
     <div class="canvas-wrap"><canvas id="sliceCanvas" width="512" height="180"></canvas></div>
     <div id="sliceChecks" class="checks"></div>
     <div class="row"><button id="selectAllSlices">Select all</button><button id="importSlices" class="primary" disabled>Import selected</button></div>
