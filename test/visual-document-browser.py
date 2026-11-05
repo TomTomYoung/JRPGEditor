@@ -1,4 +1,4 @@
-"""Real editor UI/Canvas round-trips at a repository subpath; no application mocks."""
+"""Real editor UI/Canvas at a repository subpath. Race gates delay native I/O only."""
 import copy
 import json
 import os
@@ -278,6 +278,236 @@ class VisualDocumentTests(unittest.TestCase):
         self.assertEqual(self.download_unified(self.page,'#visualUnifiedJsonExport')['metadata']['map_id'],'original')
         self.load(before)
         expect(self.page.locator('#visualExportScope')).to_contain_text('初期値')
+
+    def gameplay_page(self):
+        page = self.context.new_page()
+        page.on('pageerror', lambda e: self.errors.append(str(e)))
+        page.route('**/js-yaml@*/**', lambda route: route.abort())
+        page.goto(self.base + 'index.html')
+        expect(page.locator('#gameplayExportScope')).to_contain_text('画像は空')
+        page.locator('#mapWidth').fill('2')
+        page.locator('#mapHeight').fill('1')
+        page.locator('#newMapBtn').click()
+        return page
+
+    def apply_unified(self, page, data, name, gameplay=False):
+        file, button, status = ('#gameplayUnifiedImportFile', '#applyGameplayUnifiedImport', '#gameplayUnifiedImportSummary') if gameplay else (
+            '#visualUnifiedImportFile', '#visualUnifiedImportApply', '#visualUnifiedImportStatus')
+        self.upload_unified(page, file, data, name)
+        expect(page.locator(button)).to_be_enabled()
+        page.locator(button).click()
+        expect(page.locator(status)).to_have_text('適用完了: ' + name)
+
+    def gate_file_read(self, page, control):
+        # Retain the native File.text result; only its completion order is controlled.
+        page.evaluate('''control => {
+          const native = File.prototype.text, input = document.querySelector(control), change = input.onchange;
+          File.prototype.text = function() {
+            if (this.name !== 'slow.json') return native.call(this);
+            File.prototype.text = native;
+            return new Promise((resolve,reject) => {
+              window.releaseRead = () => native.call(this).then(resolve,reject);
+            });
+          };
+          input.onchange = function(event) {
+            input.onchange = change;
+            window.slowRead = change.call(this,event);
+            return window.slowRead;
+          };
+        }''', control)
+
+    def release_file_read(self, page):
+        page.evaluate('async () => { await window.releaseRead(); await window.slowRead; }')
+
+    def gate_image_decode(self):
+        # Do not replace decode, validation, or commit. Defer one native PNG src assignment.
+        self.page.evaluate('''() => {
+          const proto = HTMLImageElement.prototype, descriptor = Object.getOwnPropertyDescriptor(proto,'src');
+          window.decodeWaiting = false;
+          Object.defineProperty(proto,'src',{...descriptor,set(value) {
+            if (!value.startsWith('data:image/png;')) return descriptor.set.call(this,value);
+            Object.defineProperty(proto,'src',descriptor);
+            window.decodeWaiting = true;
+            window.releaseDecode = () => descriptor.set.call(this,value);
+          }});
+          const button = document.querySelector('#visualUnifiedImportApply'), apply = button.onclick;
+          button.onclick = function(event) {
+            button.onclick = apply;
+            window.slowApply = apply.call(this,event);
+            return window.slowApply;
+          };
+        }''')
+
+    def start_gated_apply(self, data):
+        self.upload_unified(self.page, '#visualUnifiedImportFile', data, 'slow.json')
+        expect(self.page.locator('#visualUnifiedImportApply')).to_be_enabled()
+        self.page.locator('#visualUnifiedImportApply').click()
+        self.page.wait_for_function('window.decodeWaiting')
+
+    def release_image_decode(self):
+        self.page.evaluate('async () => { window.releaseDecode(); await window.slowApply; }')
+
+    def test_09_legacy_gameplay_schema_failure_and_wrong_target(self):
+        self.load(self.fixture())
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        gp = self.gameplay_page()
+        self.apply_unified(gp, source, 'with-images.json', gameplay=True)
+        legacy = {'map_id':'old-town', 'name':'旧町', 'type':'town', 'width':2, 'height':1,
+            'tileset':'town.manifest.json', 'cells':[{'x':1,'y':0,'tile_id':9,'terrain':'wall',
+                'passable':False,'event':{'type':'sign','text_id':'gate'}}]}
+        self.apply_unified(gp, legacy, 'legacy-gameplay.json', gameplay=True)
+        saved = self.download_unified(gp, '#exportUnifiedJsonBtn')
+        self.assertEqual(saved['metadata']['map_id'], 'old-town')
+        self.assertEqual(saved['cells'][1], legacy['cells'][0])
+        self.assertEqual(saved['cells'][0], {'x':0,'y':0,'tile_id':0,'terrain':'grass','passable':True})
+        self.assertTrue(all(c['baked'] is None and not c['layers'] for c in saved['visual']['cells']))
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('画像は空')
+        invalid = copy.deepcopy(legacy)
+        invalid['cells'][0]['event'] = {'type':'not-an-event'}
+        self.upload_unified(gp, '#gameplayUnifiedImportFile', invalid)
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_enabled()
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('適用失敗')
+        self.assertEqual(self.download_unified(gp, '#exportUnifiedJsonBtn'), saved)
+        wrong = {'version':1,'n':8,'cols':2,'rows':1,'cells':[None,None]}
+        self.upload_unified(gp, '#gameplayUnifiedImportFile', wrong, 'visual-only.json')
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('適用できません')
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_disabled()
+        self.assertEqual(self.download_unified(gp, '#exportUnifiedJsonBtn'), saved)
+
+    def test_10_legacy_visual_flat_rows_and_blank_cells(self):
+        fixture = self.fixture()
+        self.load(fixture)
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        source['metadata']['map_id'] = 'previous-gameplay'
+        self.apply_unified(self.page, source, 'previous.json')
+        png = fixture['cells'][0]['layers'][0]['data']
+        legacy = {'version':1,'n':8,'cols':2,'rows':1,'backgroundColor':'#123456'}
+        for name, cells in [('flat.json',[png,None]), ('rows.json',[[png,'']])]:
+            with self.subTest(name=name):
+                self.apply_unified(self.page, {**legacy,'cells':cells}, name)
+                saved = self.export()
+                self.assertEqual(saved['cells'][0]['layers'][0]['data'], png)
+                self.assertEqual(saved['cells'][1]['layers'], [])
+                self.assertEqual(saved['backgroundColor'], '#123456')
+                expect(self.page.locator('#visualExportScope')).to_contain_text('初期値')
+                current = self.download_unified(self.page, '#visualUnifiedJsonExport')
+                self.assertNotEqual(current['metadata']['map_id'], 'previous-gameplay')
+                self.assertTrue(all(c['tile_id'] == 0 and c['passable'] for c in current['cells']))
+        before = self.export()
+        for invalid in ({**legacy,'cells':[[png],[None]]}, {'width':2,'height':1,'cells':[]}):
+            self.upload_unified(self.page, '#visualUnifiedImportFile', invalid, 'invalid.json')
+            expect(self.page.locator('#visualUnifiedImportStatus')).to_contain_text('適用できません')
+            expect(self.page.locator('#visualUnifiedImportApply')).to_be_disabled()
+            self.assertEqual(self.export(), before)
+
+    def test_11_file_read_replacement_clear_and_new_map_in_both_editors(self):
+        self.load(self.fixture())
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        source['metadata']['map_id'] = 'latest'
+        gp = self.gameplay_page()
+        for page, file, button, status, export, reset, gameplay in [
+            (self.page,'#visualUnifiedImportFile','#visualUnifiedImportApply','#visualUnifiedImportStatus',
+                '#visualUnifiedJsonExport','#rebuild',False),
+            (gp,'#gameplayUnifiedImportFile','#applyGameplayUnifiedImport','#gameplayUnifiedImportSummary',
+                '#exportUnifiedJsonBtn','#newMapBtn',True)]:
+            for action in ('replace','invalid-old','clear','reset'):
+                with self.subTest(gameplay=gameplay, action=action):
+                    old = copy.deepcopy(source)
+                    old['metadata']['map_id'] = 'stale'
+                    self.gate_file_read(page, file)
+                    self.upload_unified(page, file, {} if action == 'invalid-old' else old, 'slow.json')
+                    expect(page.locator(status)).to_contain_text('確認中: slow.json')
+                    expect(page.locator(button)).to_be_disabled()
+                    if action in ('replace','invalid-old'):
+                        self.apply_unified(page, source, 'latest.json', gameplay=gameplay)
+                    elif action == 'clear':
+                        page.locator(file).set_input_files([])
+                        expect(page.locator(status)).to_have_text('ファイル未選択')
+                    else:
+                        page.locator(reset).click()
+                    before = self.download_unified(page, export)
+                    message = page.locator(status).inner_text()
+                    self.release_file_read(page)
+                    expect(page.locator(status)).to_have_text(message)
+                    expect(page.locator(button)).to_be_disabled()
+                    self.assertEqual(self.download_unified(page, export), before)
+
+    def test_12_late_png_success_and_failure_cannot_replace_newer_apply(self):
+        self.load(self.fixture())
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        self.select(0)
+        self.page.locator('#tool').select_option('bakeLayer')
+        self.page.locator('#toolLayerEditButton').click()
+        self.page.locator('#bakeAddRaster').click()
+        tools_before = self.page.locator('#bakeLayerList input[type=radio]').count()
+        for fails in (False, True):
+            with self.subTest(late_decode_fails=fails):
+                old = copy.deepcopy(source)
+                old['metadata']['map_id'] = 'stale'
+                old['visual']['background'] = '#ff0000'
+                if fails:
+                    old['visual']['cells'][0]['baked']['data'] = 'data:image/png;base64,QkFE'
+                self.gate_image_decode()
+                self.start_gated_apply(old)
+                current = copy.deepcopy(source)
+                current['metadata']['map_id'] = 'current'
+                current['visual']['background'] = '#007700'
+                self.apply_unified(self.page, current, 'current.json')
+                before = self.export()
+                exported = self.download_unified(self.page, '#visualUnifiedJsonExport')
+                self.release_image_decode()
+                expect(self.page.locator('#visualUnifiedImportStatus')).to_have_text('適用完了: current.json')
+                expect(self.page.locator('#visualExportScope')).to_contain_text('current.json')
+                expect(self.page.locator('#selInfo')).to_contain_text('カレント:(0,0)')
+                self.assertEqual(self.export(), before)
+                self.assertEqual(self.download_unified(self.page, '#visualUnifiedJsonExport'), exported)
+                self.assertEqual(exported['metadata']['map_id'], 'current')
+                self.assertEqual(self.page.locator('#bakeLayerList input[type=radio]').count(), tools_before)
+
+    def test_13_map_replacement_during_png_decode_discards_pending_apply(self):
+        fixture = self.fixture()
+        self.load(fixture)
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        for reset in ('rebuild', 'normal-import'):
+            with self.subTest(reset=reset):
+                self.gate_image_decode()
+                self.start_gated_apply(source)
+                if reset == 'rebuild':
+                    self.page.locator('#rebuild').click()
+                else:
+                    self.load(fixture)
+                before = self.export()
+                self.release_image_decode()
+                self.assertEqual(self.export(), before)
+                expect(self.page.locator('#visualUnifiedImportApply')).to_be_disabled()
+                expect(self.page.locator('#visualExportScope')).to_contain_text('初期値')
+                expect(self.page.locator('#visualUnifiedImportStatus')).to_contain_text('ファイルを選んで')
+
+    def test_14_old_text_layers_without_png_remain_editable(self):
+        self.load(self.fixture())
+        source = self.download_unified(self.page, '#visualUnifiedJsonExport')
+        cell = source['visual']['cells'][0]
+        cell['layers'] = [
+            {'id':'old-text','type':'text','content':{'text':'旧','font':'7px monospace','color':'#ffff00'}},
+            {'id':'canonical-text','type':'text','text':{'string':'字','font':'7px monospace','color':'#00ffff'}},
+        ]
+        cell['current_layer_id'] = 'old-text'
+        self.apply_unified(self.page, source, 'old-text.json')
+        saved = self.export()
+        layers = saved['cells'][0]['layers']
+        self.assertEqual([l['text']['str'] for l in layers], ['旧','字'])
+        self.assertEqual(saved['cells'][0]['cellCurrentId'], 'old-text')
+        for layer in layers:
+            has_pixels = self.page.evaluate('''async data => {
+              const image = new Image(); image.src = data; await image.decode();
+              const canvas = document.createElement('canvas'); canvas.width = canvas.height = 8;
+              const ctx = canvas.getContext('2d'); ctx.drawImage(image,0,0);
+              return ctx.getImageData(0,0,8,8).data.some((v,i) => i%4 === 3 && v > 0);
+            }''', layer['data'])
+            self.assertTrue(has_pixels)
+        self.load(saved)
+        self.assertEqual(self.export(), saved)
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

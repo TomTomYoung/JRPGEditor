@@ -88,6 +88,7 @@ gameplay actual apply   完了
 visual actual apply     完了
 visual map/cell JSON v2 non-destructive round-trip   実装済み
 unified import/export UX整理   実装済み
+旧形式入力・非同期ファイル切替のブラウザ回帰試験   追加済み
 ```
 
 ### Track B — monster asset pipeline
