@@ -893,5 +893,168 @@ class AssetLibraryTests(unittest.TestCase):
         self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').tobytes(),Image.new('RGBA',(8,8),'blue').tobytes())
         self.assertFalse(self.errors)
 
+    def load_group_fixture(self, with_pixels=True):
+        self.page.goto(self.base+'tileset.html')
+        doc={'format':'dq1editor-tileset','version':1,'tileset_id':'group','name':'Group',
+             'tile_size':{'width':4,'height':3},
+             'atlas':{'image':'atlas.png','width':22,'height':13,'margin':1,'spacing':1,'packing':'manual'},
+             'tiles':[{'id':id_,'name':f'Tile {id_}','rect':{'x':x,'y':y,'w':4,'h':3}}
+                      for id_,x,y in [(2,1,1),(9,6,1),(15,16,5)]],
+             'last_tile_id':40,'animations':[{'id':'water','frames':[2,9],'durations_ms':[100,100],'loop':True}],
+             'autotiles':[],'groups':[]}
+        self.upload_json('#manifestFile','group.manifest.json',doc)
+        expect(self.page.locator('#message')).to_contain_text('Manifest loaded')
+        atlas=Image.new('RGBA',(22,13)); atlas.paste('red',(1,1,5,4)); atlas.paste((0,0,255,128),(6,1,10,4))
+        stream=io.BytesIO(); atlas.save(stream,format='PNG')
+        if with_pixels:
+            self.page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()})
+            expect(self.page.locator('#message')).to_contain_text('Atlas loaded')
+        return doc,stream.getvalue()
+
+    def drag_atlas_pixels(self, start, end, cancel=None):
+        canvas=self.page.locator('#atlasCanvas'); canvas.scroll_into_view_if_needed()
+        box=canvas.bounding_box(); zoom=int(self.page.locator('#atlasZoom').input_value())
+        def point(xy):
+            return (box['x']+(xy[0]+.5)*zoom,box['y']+(xy[1]+.5)*zoom)
+        self.page.mouse.move(*point(start)); self.page.mouse.down()
+        self.page.mouse.move(*point(end),steps=3)
+        if cancel == 'Escape':
+            self.page.keyboard.press('Escape')
+        elif cancel == 'pointercancel':
+            canvas.evaluate("c => c.dispatchEvent(new PointerEvent('pointercancel',{pointerId:1,bubbles:true}))")
+        elif cancel == 'lostpointercapture':
+            canvas.evaluate("c => { if(c.hasPointerCapture(1)) c.releasePointerCapture(1); }")
+        self.page.mouse.up()
+
+    def test_42_group_drag_repeated_moves_and_zip_roundtrip_keep_ids_and_rgba(self):
+        original,_=self.load_group_fixture(); page=self.page
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        expect(page.locator('#atlasSelectionStatus')).to_contain_text('選択 2枚')
+        self.drag_atlas_pixels((2,2),(7,2))  # ID 2 enters the old rectangle of selected ID 9
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        expect(page.locator('#tileId')).to_have_value('2')
+        expect(page.locator('#rectX')).to_have_value('6')
+        self.drag_atlas_pixels((12,2),(12,6))  # ID 9 becomes current without collapsing the group
+        expect(page.locator('#tileId')).to_have_value('9')
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); atlas_bytes=bundle.read('atlas.png')
+            atlas=Image.open(io.BytesIO(atlas_bytes)).convert('RGBA')
+            self.assertEqual([(t['id'],t['rect']['x'],t['rect']['y']) for t in doc['tiles']],[(2,6,5),(9,11,5),(15,16,5)])
+            self.assertEqual(doc['atlas'],original['atlas'])
+            self.assertEqual(doc['last_tile_id'],40); self.assertEqual(doc['animations'],original['animations'])
+            expected=Image.new('RGBA',(22,13))
+            for tile,color in zip(doc['tiles'],['red',(0,0,255,128),(0,0,0,0)]):
+                chip=Image.open(io.BytesIO(bundle.read(f"chips/{tile['id']}.png"))).convert('RGBA')
+                self.assertEqual(chip.tobytes(),Image.new('RGBA',(4,3),color).tobytes())
+                r=tile['rect']; expected.paste(chip,(r['x'],r['y']))
+            self.assertEqual(atlas.tobytes(),expected.tobytes())
+        self.upload_json('#manifestFile','group.manifest.json',doc)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),doc)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),expected.tobytes())
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(1)
+        self.assertFalse(self.errors)
+
+    def test_43_numeric_group_move_rejects_partial_collisions_bounds_and_invalid_deltas_atomically(self):
+        original,atlas_bytes=self.load_group_fixture(); page=self.page
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        for dx,dy in [('10','4'),('-2','0'),('0','-2'),('15','0'),('0','10'),('1.5','0'),('','0')]:
+            page.locator('#selectionMoveX').fill(dx); page.locator('#selectionMoveY').fill(dy)
+            page.locator('#moveSelectedTiles').click()
+            expect(page.locator('#message')).to_have_class('message error')
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+            expect(page.locator('#dirtyState')).to_have_text('clean')
+            expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),
+                         Image.open(io.BytesIO(atlas_bytes)).convert('RGBA').tobytes())
+        page.locator('#selectionMoveX').fill('0'); page.locator('#selectionMoveY').fill('0')
+        page.locator('#moveSelectedTiles').click()
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#selectionMoveY').fill('4'); page.locator('#moveSelectedTiles').click()
+        moved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual([(t['rect']['x'],t['rect']['y']) for t in moved['tiles']],[(1,5),(6,5),(16,5)])
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        page.locator('#selectionMoveY').fill('-4'); page.locator('#moveSelectedTiles').click()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        self.assertFalse(self.errors)
+
+    def test_44_group_drag_cancel_and_modifier_selection_leave_document_clean(self):
+        original,_=self.load_group_fixture(); page=self.page
+        page.locator('#atlasCanvas').click(position={'x':15,'y':5},modifiers=['Control'])
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        for cancel in ('Escape','pointercancel','lostpointercapture'):
+            self.drag_atlas_pixels((2,2),(2,6),cancel)
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+            expect(page.locator('#dirtyState')).to_have_text('clean')
+            expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        self.drag_atlas_pixels((2,2),(12,6))  # only the second destination hits transparent ID 15
+        expect(page.locator('#message')).to_contain_text('overlaps')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        self.drag_atlas_pixels((2,2),(-1,2))
+        expect(page.locator('#message')).to_have_class('message error')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Meta'])
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(1)
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Meta'])
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        self.click_atlas_pixel(17,6)  # a non-selected tile replaces the selection
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(1)
+        expect(page.locator('#tileId')).to_have_value('15')
+        page.locator('#clearTileSelection').click()
+        expect(page.locator('#atlasSelectionStatus')).to_have_text('選択 0枚')
+        expect(page.locator('#moveSelectedTiles')).to_be_disabled()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        self.assertFalse(self.errors)
+
+    def test_45_group_move_to_empty_slot_uses_current_anchor_and_validates_whole_group(self):
+        original,_=self.load_group_fixture(); page=self.page
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        page.locator('#showEmptySlots').check()
+        self.click_atlas_pixel(17,2)  # anchor ID 9 -> (16,1), ID 2 -> (11,1)
+        expect(page.locator('#moveTileToSlot')).to_have_text('選択2枚をここへ移動')
+        page.locator('#moveTileToSlot').click()
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        moved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual([(t['rect']['x'],t['rect']['y']) for t in moved['tiles']],[(11,1),(16,1),(16,5)])
+        self.click_atlas_pixel(2,6)  # anchor is free, but the other member would leave the atlas
+        page.locator('#moveTileToSlot').click()
+        expect(page.locator('#message')).to_have_class('message error')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),moved)
+        expect(page.locator('#moveTileToSlot')).to_be_enabled()  # retain the target after failure
+        self.click_atlas_pixel(12,6)  # ID 9 -> (11,5), ID 2 -> (6,5)
+        page.locator('#moveTileToSlot').click()
+        final=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual([(t['rect']['x'],t['rect']['y']) for t in final['tiles']],[(6,5),(11,5),(16,5)])
+        self.assertEqual(final['last_tile_id'],original['last_tile_id'])
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        self.assertFalse(self.errors)
+
+    def test_46_group_move_requires_pixels_and_manifest_switch_clears_selection(self):
+        original,atlas_bytes=self.load_group_fixture(with_pixels=False); page=self.page
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        expect(page.locator('#moveSelectedTiles')).to_be_disabled()
+        expect(page.locator('#atlasSelectionStatus')).to_contain_text('Atlas画像の読込が必要')
+        self.drag_atlas_pixels((2,2),(2,6))
+        expect(page.locator('#message')).to_contain_text('Load the atlas PNG')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        expect(page.locator('#moveSelectedTiles')).to_be_enabled()
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        changed=json.loads(json.dumps(original)); changed['tileset_id']='fresh'; changed['tiles'][0]['id']=3; changed['animations']=[]
+        self.upload_json('#manifestFile','fresh.manifest.json',changed)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        expect(page.locator('#tileLibrary button.selected')).to_have_count(1)
+        expect(page.locator('#tileId')).to_have_value('3')
+        expect(page.locator('#moveSelectedTiles')).to_be_disabled()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),changed)
+        self.assertFalse(self.errors)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

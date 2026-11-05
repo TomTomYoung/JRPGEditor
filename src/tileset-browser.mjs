@@ -2,7 +2,7 @@ import { appendTiles, createTileset, withTileRects } from "./tileset-model.mjs";
 import { parseTileset, serializeTileset, validateTileset } from "./tileset-validation.mjs";
 import { classifySliceTransparency, sliceImageGrid } from "./tileset-slicer.mjs";
 import { packCompact, packRowMajor } from "./tileset-packer.mjs";
-import { moveTileRect, resizeAtlas, assertAtlasSize, swapTileRects, applyAtlasLayout, buildAtlasPixels } from "./tileset-atlas.mjs";
+import { translateTileRects, moveTileRect, resizeAtlas, assertAtlasSize, swapTileRects, applyAtlasLayout, buildAtlasPixels } from "./tileset-atlas.mjs";
 import { drawLine, drawRectangle, flipPixels, floodFill, getPixel, paintPixel, replaceColor, rotatePixels } from "./pixel-editor-core.mjs";
 import { removeAnimation, resolveAnimationFrame, upsertAnimation } from "./tileset-animation.mjs";
 import { removeAutotile, upsertAutotile } from "./tileset-autotile.mjs";
@@ -26,12 +26,14 @@ function refreshAtlasSlotControls() {
   const ready = !!manifest && manifest.tiles.every(tile => pixelsById.has(tile.id));
   const source = selectedTile(), canPlace = ready && !!selectedAtlasSlot;
   $("moveTileToSlot").disabled = !canPlace || !source;
+  $("moveTileToSlot").textContent = selectedIds.size > 1 ? `選択${selectedIds.size}枚をここへ移動` : "選択タイルをここへ移動";
   $("duplicateTileToSlot").disabled = !canPlace || !source;
   $("addBlankAtSlot").disabled = !canPlace;
   $("clearAtlasSlot").disabled = !selectedAtlasSlot;
   let text = error || (index ? `空き枠 ${index.emptyCount}件` : "空き枠を表示すると、未使用の枠をクリックして配置できます。");
   if (index?.emptyCount > 2048) text += "（枠線は先頭2048件。クリックでは全範囲を選択できます）";
   if (selectedAtlasSlot) text += ` / 選択 (${selectedAtlasSlot.rect.x}, ${selectedAtlasSlot.rect.y})` + (source ? ` / 移動・複製元 #${source.id}` : "");
+  if (selectedAtlasSlot && selectedIds.size > 1) text += ` / 移動は選択${selectedIds.size}枚（基準 #${source.id}）、複製は基準1枚`;
   if (index && !ready) text += " / 配置にはAtlas画像の読込が必要です";
   $("atlasSlotStatus").textContent = text;
   return index;
@@ -73,17 +75,17 @@ function download(blob,name){const a=document.createElement("a");a.href=URL.crea
 function extract(image,rect){const c=document.createElement("canvas");c.width=rect.w;c.height=rect.h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(image,rect.x,rect.y,rect.w,rect.h,0,0,rect.w,rect.h);return x.getImageData(0,0,rect.w,rect.h).data}
 function refreshPixels(){if(!manifest||!atlasImage)return;pixelsById.clear();for(const tile of manifest.tiles)pixelsById.set(tile.id,extract(atlasImage,tile.rect))}
 function atlasSource(){if(!manifest)return null;if(pixelsById.size===manifest.tiles.length){const built=buildAtlasPixels(manifest,pixelsById),c=document.createElement("canvas");c.width=built.width;c.height=built.height;c.getContext("2d").putImageData(new ImageData(built.pixels,built.width,built.height),0,0);return c}return atlasImage}
-function drawAtlas(){const c=$("atlasCanvas"),ctx=c.getContext("2d"),z=Number($("atlasZoom").value);if(!manifest){c.width=512;c.height=320;ctx.clearRect(0,0,c.width,c.height);refreshAtlasSlotControls();return}c.width=Math.max(1,manifest.atlas.width*z);c.height=Math.max(1,manifest.atlas.height*z);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,c.width,c.height);const source=atlasSource();if(source)ctx.drawImage(source,0,0,c.width,c.height);drawAtlasSlots(ctx,z);ctx.font="12px sans-serif";for(const tile of manifest.tiles){const r=tile.rect;ctx.strokeStyle=tile.id===selectedId?"#38bdf8":selectedIds.has(tile.id)?"#fbbf24":"rgba(255,255,255,.65)";ctx.lineWidth=selectedIds.has(tile.id)?3:1;ctx.strokeRect(r.x*z+.5,r.y*z+.5,r.w*z-1,r.h*z-1);ctx.fillStyle="rgba(0,0,0,.7)";ctx.fillRect(r.x*z,r.y*z,Math.min(r.w*z,120),16);ctx.fillStyle="#fff";ctx.fillText(`#${tile.id} ${tile.name||""}`,r.x*z+3,r.y*z+12)}}
+function drawAtlas(){const c=$("atlasCanvas"),ctx=c.getContext("2d"),z=Number($("atlasZoom").value);if(!manifest){c.width=512;c.height=320;ctx.clearRect(0,0,c.width,c.height);refreshAtlasSlotControls();refreshAtlasSelectionControls();return}refreshAtlasSelectionControls();c.width=Math.max(1,manifest.atlas.width*z);c.height=Math.max(1,manifest.atlas.height*z);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,c.width,c.height);const source=atlasSource();if(source)ctx.drawImage(source,0,0,c.width,c.height);drawAtlasSlots(ctx,z);ctx.font="12px sans-serif";for(const tile of manifest.tiles){const r=tile.rect;ctx.strokeStyle=tile.id===selectedId?"#38bdf8":selectedIds.has(tile.id)?"#fbbf24":"rgba(255,255,255,.65)";ctx.lineWidth=selectedIds.has(tile.id)?3:1;ctx.strokeRect(r.x*z+.5,r.y*z+.5,r.w*z-1,r.h*z-1);ctx.fillStyle="rgba(0,0,0,.7)";ctx.fillRect(r.x*z,r.y*z,Math.min(r.w*z,120),16);ctx.fillStyle="#fff";ctx.fillText(`#${tile.id} ${tile.name||""}`,r.x*z+3,r.y*z+12)}}
 function tileCanvas(tile){const c=document.createElement("canvas");c.width=tile.rect.w;c.height=tile.rect.h;const source=atlasSource();if(source)c.getContext("2d").drawImage(source,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,0,0,c.width,c.height);return c}
 function renderLibrary(){const root=$("tileLibrary");root.replaceChildren();if(!manifest)return root.innerHTML='<div class="empty">No tiles</div>';const q=$("tileSearch").value.trim().toLowerCase(),g=$("tileGroup").value;const groups=[...new Set(manifest.tiles.map(t=>t.group).filter(Boolean))].sort();const old=g;$("tileGroup").innerHTML='<option value="">All groups</option>'+groups.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("tileGroup").value=groups.includes(old)?old:"";for(const tile of manifest.tiles){const hay=[tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();if(q&&!hay.includes(q)||g&&tile.group!==g)continue;const b=document.createElement("button");b.className="tile"+(selectedIds.has(tile.id)?" selected":"");b.append(tileCanvas(tile));const s=document.createElement("small");s.textContent=`#${tile.id} ${tile.name||"(unnamed)"}`;b.append(s);b.onclick=event=>selectTile(tile.id,event.ctrlKey||event.metaKey);root.append(b)}if(!root.children.length)root.innerHTML='<div class="empty">No matches</div>'}
 function escapeHtml(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function selectTile(id,additive=false){if(!additive)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();refreshSeamChoices();renderChipEditor()}
-function render(){
+function selectTile(id,additive=false,preserveSelection=false){if(!additive&&!preserveSelection)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();refreshSeamChoices();renderChipEditor()}
+function render(preserveSelection=false){
   if (manifest) {
     $("atlasWidth").value = manifest.atlas.width;
     $("atlasHeight").value = manifest.atlas.height;
   }
-  renderLibrary();drawAtlas();renderAnimationList();renderAutotileList();selectTile(selectedId)}
+  renderLibrary();drawAtlas();renderAnimationList();renderAutotileList();selectTile(selectedId,false,preserveSelection)}
 export async function loadManifestFile(file, repositoryPath) {
   const request = ++manifestRequest;
   resetUsage();
@@ -264,10 +266,17 @@ function placeInAtlasSlot(operation) {
   try {
     if (!manifest || !selectedAtlasSlot || !$("showEmptySlots").checked) throw new Error("空き枠を選択してください。");
     requireTilePixels();
+    const target = emptyAtlasSlot(atlasSlots(), selectedAtlasSlot);
+    if (!target) throw new Error("指定位置は空き枠ではありません。選び直してください。");
     const source = selectedTile();
     if (operation !== "blank" && !source) throw new Error("移動・複製するタイルを選択してください。");
     let next, pixels = null, id;
-    if (operation === "move") { next = moveTileToEmptySlot(manifest, source.id, selectedAtlasSlot); id = source.id; }
+    if (operation === "move") {
+      next = selectedIds.size > 1
+        ? translateTileRects(manifest, [...selectedIds], { dx: target.rect.x - source.rect.x, dy: target.rect.y - source.rect.y })
+        : moveTileToEmptySlot(manifest, source.id, selectedAtlasSlot);
+      id = source.id;
+    }
     else {
       const entry = operation === "copy" ? { ...source, name: `${source.name || `tile-${source.id}`} copy` } : { name: "Blank", tags: [], group: "" };
       next = appendTileAtEmptySlot(manifest, selectedAtlasSlot, entry);
@@ -279,8 +288,8 @@ function placeInAtlasSlot(operation) {
     manifest = next;
     if (pixels) pixelsById.set(id, pixels);
     selectedId = id; selectedAtlasSlot = null;
-    setDirty(); render();
-    message(operation === "move" ? `タイル #${id} を空き枠へ移動しました` : `空き枠にタイル #${id} を追加しました`);
+    setDirty(); render(operation === "move");
+    message(operation === "move" ? `選択${selectedIds.size}枚を空き枠へ移動しました（基準 #${id}）` : `空き枠にタイル #${id} を追加しました`);
   } catch (error) { message(error.message, true); }
 }
 $("moveTileToSlot").onclick = () => placeInAtlasSlot("move");
@@ -309,29 +318,32 @@ atlasCanvas.onpointerdown = event => {
     return;
   }
   const additive = event.ctrlKey || event.metaKey;
-  selectTile(tile.id, additive);
+  selectTile(tile.id, additive, !additive && selectedIds.has(tile.id));
   if (!additive) {
     const preview = document.createElement("canvas");
     preview.width = atlasCanvas.width; preview.height = atlasCanvas.height;
     preview.getContext("2d").drawImage(atlasCanvas, 0, 0);
-    atlasDrag = { id: tile.id, rect: tile.rect, start, preview, owner: manifest, pointerId: event.pointerId };
+    atlasDrag = { ids: [...selectedIds], rects: manifest.tiles.filter(item => selectedIds.has(item.id)).map(item => item.rect),
+      start, preview, owner: manifest, pointerId: event.pointerId };
     atlasCanvas.setPointerCapture(event.pointerId);
   }
 };
 function dragTarget(event) {
   const point = atlasPoint(event), drag = atlasDrag;
-  return { x: drag.rect.x + point.x - drag.start.x, y: drag.rect.y + point.y - drag.start.y };
+  return { dx: point.x - drag.start.x, dy: point.y - drag.start.y };
 }
 atlasCanvas.onpointermove = event => {
   if (atlasDrag?.pointerId !== event.pointerId || atlasDrag.owner !== manifest) return;
-  const { x, y } = dragTarget(event), zoom = Number($("atlasZoom").value);
+  const { dx, dy } = dragTarget(event), zoom = Number($("atlasZoom").value);
   const ctx = atlasCanvas.getContext("2d");
   ctx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
   ctx.drawImage(atlasDrag.preview, 0, 0);
   ctx.save();
   ctx.strokeStyle = "#fbbf24";
   ctx.setLineDash([4, 3]);
-  ctx.strokeRect(x * zoom + 0.5, y * zoom + 0.5, atlasDrag.rect.w * zoom - 1, atlasDrag.rect.h * zoom - 1);
+  for (const rect of atlasDrag.rects) {
+    ctx.strokeRect((rect.x + dx) * zoom + 0.5, (rect.y + dy) * zoom + 0.5, rect.w * zoom - 1, rect.h * zoom - 1);
+  }
   ctx.restore();
 };
 atlasCanvas.onpointerup = event => {
@@ -339,17 +351,49 @@ atlasCanvas.onpointerup = event => {
   const drag = atlasDrag, target = dragTarget(event);
   atlasDrag = null;
   try {
-    if (drag.owner !== manifest || (drag.rect.x === target.x && drag.rect.y === target.y)) return;
+    if (drag.owner !== manifest || (!target.dx && !target.dy)) return;
     requireTilePixels();
-    manifest = moveTileRect(manifest, drag.id, target);
+    manifest = translateTileRects(manifest, drag.ids, target);
     setDirty();
-    render();
-    message(`Moved tile #${drag.id} to (${target.x}, ${target.y})`);
+    render(true);
+    message(`選択${drag.ids.length}枚を移動しました (${target.dx}, ${target.dy}) px`);
   } catch (error) { message(error.message, true); }
   finally { drawAtlas(); }
 };
-atlasCanvas.onlostpointercapture = event => {
-  if (atlasDrag?.pointerId === event.pointerId) { atlasDrag = null; drawAtlas(); }
+function cancelAtlasDrag() {
+  const drag = atlasDrag;
+  if (!drag) return;
+  atlasDrag = null;
+  if (atlasCanvas.hasPointerCapture(drag.pointerId)) atlasCanvas.releasePointerCapture(drag.pointerId);
+  drawAtlas();
+}
+atlasCanvas.onlostpointercapture = atlasCanvas.onpointercancel = event => {
+  if (atlasDrag?.pointerId === event.pointerId) cancelAtlasDrag();
+};
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape" && atlasDrag) { event.preventDefault(); cancelAtlasDrag(); }
+});
+function refreshAtlasSelectionControls() {
+  const count = selectedIds.size, ready = !!manifest && manifest.tiles.every(tile => pixelsById.has(tile.id));
+  $("moveSelectedTiles").disabled = !count || !ready;
+  $("clearTileSelection").disabled = !count;
+  $("atlasSelectionStatus").textContent = `選択 ${count}枚` + (count ? ` / 現在 #${selectedId}` : "") +
+    (manifest && !ready ? " / 移動にはAtlas画像の読込が必要です" : "");
+}
+$("clearTileSelection").onclick = () => { cancelAtlasDrag(); selectTile(null); };
+$("moveSelectedTiles").onclick = () => {
+  try {
+    if (!manifest) throw new Error("Load a manifest first");
+    requireTilePixels();
+    const x = $("selectionMoveX").value, y = $("selectionMoveY").value;
+    if (!x.trim() || !y.trim()) throw new Error("移動量を整数で入力してください。");
+    const dx = Number(x), dy = Number(y);
+    const next = translateTileRects(manifest, [...selectedIds], { dx, dy });
+    if (!dx && !dy) { message("移動量は0です。"); return; }
+    manifest = next;
+    setDirty(); render(true);
+    message(`選択${selectedIds.size}枚を移動しました (${dx}, ${dy}) px`);
+  } catch (error) { message(error.message, true); }
 };
 function changeAtlasSize(operation) {
   try {

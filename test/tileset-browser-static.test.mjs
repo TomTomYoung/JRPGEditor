@@ -14,6 +14,7 @@ test("tileset C2 page exposes the required browser controls", () => {
     "chipCopy", "chipPaste", "chipSelectionCancel",
     "seamPanel", "seamCanvas", "seamNW", "seamN", "seamNE", "seamW", "seamE", "seamSW", "seamS", "seamSE",
     "seamCenter", "seamZoom", "seamGrid", "resetSeamNeighbors", "seamStatus",
+    "selectionMoveX", "selectionMoveY", "moveSelectedTiles", "clearTileSelection", "atlasSelectionStatus",
     "showEmptySlots", "atlasSlotStatus", "moveTileToSlot", "duplicateTileToSlot", "addBlankAtSlot", "clearAtlasSlot",
     "compactBtn", "compactMaxWidth", "usageMapFile", "duplicateTile", "deleteTile", "exportTile", "arrangeSelected", "exportBundle",
     "animationList", "animationId", "animationFrames", "animationDurations", "saveAnimation", "playAnimation", "animationPreview",
@@ -35,7 +36,7 @@ test("tileset C6 exposes validated animation editing and playback", () => {
 test("tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs", () => {
   for (const api of [
     "parseTileset", "serializeTileset", "validateTileset", "sliceImageGrid", "classifySliceTransparency", "buildSeamPreview",
-    "appendTiles", "packRowMajor", "moveTileRect", "swapTileRects",
+    "appendTiles", "packRowMajor", "translateTileRects", "moveTileRect", "swapTileRects",
     "applyAtlasLayout", "buildAtlasPixels",
     "indexAtlasSlots", "moveTileToEmptySlot", "appendTileAtEmptySlot",
   ]) assert.match(browserModule, new RegExp(`\\b${api}\\b`), `missing pure API ${api}`);
