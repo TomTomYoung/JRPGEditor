@@ -3,7 +3,7 @@
 最終更新: 2026-09-05 (JST)
 対象ブランチ: `master`
 対象Track: **Track C — tileset / map chip / atlas editor**
-現在工程: **post-PR37 spec-gap hardening**
+この文書はpost-PR37の実装指示です。対応した処理と確認範囲は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
 ## 1. 最初に読む
 

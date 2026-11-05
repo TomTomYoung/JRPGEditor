@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { applyAtlasLayout, buildAtlasPixels, moveTileRect, swapTileRects } from "../src/tileset-atlas.mjs";
+import { resizeAtlas, applyAtlasLayout, buildAtlasPixels, moveTileRect, swapTileRects } from "../src/tileset-atlas.mjs";
 import { createTileset } from "../src/tileset-model.mjs";
 import { packRowMajor } from "../src/tileset-packer.mjs";
 
@@ -33,4 +33,17 @@ test("builds atlas RGBA pixels according to rects, not tile ID order", () => {
   ]));
   assert.deepEqual([...atlas.pixels], [0, 0, 255, 255, 255, 0, 0, 255]);
   assert.throws(() => buildAtlasPixels(manifest(), { 4: new Uint8ClampedArray(4) }), /Tile ID 9/);
+});
+
+test("atlas resizing preserves tile rects and rejects clipping without changing the source", () => {
+  const original = createTileset({ tilesetId: "map", tileWidth: 2, atlasWidth: 4, atlasHeight: 2 });
+  original.tiles = [2, 9].map((id, i) => ({ id, rect: { x: i*2, y: 0, w: 2, h: 2 } }));
+  const larger = resizeAtlas(original, 6, 4);
+  assert.deepEqual(larger.tiles, original.tiles);
+  const moved = moveTileRect(larger, 9, { x: 3, y: 2 });
+  assert.deepEqual(moved.tiles.map(t => t.id), [2,9]);
+  assert.throws(() => resizeAtlas(moved, 4, 4), /outside atlas bounds/);
+  assert.throws(() => moveTileRect(moved, 9, { x: 1, y: 0 }), /overlaps/);
+  assert.throws(() => resizeAtlas(moved, 1e9, 4), /pixel limit/);
+  assert.deepEqual(original.tiles[1].rect, { x: 2, y: 0, w: 2, h: 2 });
 });

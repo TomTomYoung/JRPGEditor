@@ -1,5 +1,5 @@
 /** Open a catalogue selection in a NEW, empty Tileset Editor using its existing file inputs. */
-import './tileset-browser.mjs';
+import { loadManifestFile } from './tileset-browser.mjs';
 import {readCatalog, loadCollection} from './asset-library-io.mjs';
 const params=new URL(location.href).searchParams;
 if(params.has('asset')){
@@ -25,7 +25,7 @@ if(params.has('asset')){
       if(!valid)throw new Error('アトラスの寸法が一致しません');
       const mf=new File([JSON.stringify(bundle.manifest)],'manifest.json',{type:'application/json'}),af=new File([blob],'atlas.png',{type:'image/png'});
       // Both files and the stable ID have been checked before applying either UI input.
-      await document.getElementById('manifestFile').onchange({target:{files:[mf]}});
+      await loadManifestFile(mf, collection.manifest);
       if(document.getElementById('message').classList.contains('error'))throw new Error(document.getElementById('message').textContent);
       await document.getElementById('atlasFile').onchange({target:{files:[af]}});
       if(document.getElementById('message').classList.contains('error'))throw new Error(document.getElementById('message').textContent);

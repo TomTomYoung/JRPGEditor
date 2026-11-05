@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createTileset } from "../src/tileset-model.mjs";
+import { appendTiles, createTileset } from "../src/tileset-model.mjs";
 import { parseTileset, serializeTileset, validateTileset } from "../src/tileset-validation.mjs";
 
 function validTileset() {
@@ -49,4 +49,16 @@ test("validates PNG atlas metadata and required extension arrays", () => {
   assert.match(errors, /reference a PNG/);
   assert.match(errors, /margin and spacing must be non-negative/);
   assert.match(errors, /animations must be an array/);
+});
+
+test("v1 allocator metadata cannot go backwards or lose integer precision", () => {
+  const original = validTileset();
+  for (const value of [null, 26, 0, -2, "30", 30.5, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.match(validateTileset({ ...original, last_tile_id: value }).join("\n"), /last_tile_id/);
+  }
+  assert.deepEqual(validateTileset({ ...original, last_tile_id: 27 }), []);
+  const end = { ...original, last_tile_id: Number.MAX_SAFE_INTEGER - 1 };
+  assert.equal(appendTiles(end, [{}]).last_tile_id, Number.MAX_SAFE_INTEGER);
+  assert.throws(() => appendTiles(end, [{}, {}]), /exhausted/);
+  assert.throws(() => appendTiles({ ...end, last_tile_id: Number.MAX_SAFE_INTEGER }, [{}]), /exhausted/);
 });

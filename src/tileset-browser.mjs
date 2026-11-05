@@ -1,14 +1,29 @@
-import { createTileset, withTileRects } from "./tileset-model.mjs";
+import { appendTiles, createTileset, withTileRects } from "./tileset-model.mjs";
 import { parseTileset, serializeTileset, validateTileset } from "./tileset-validation.mjs";
-import { sliceImageGrid, assignSliceIds } from "./tileset-slicer.mjs";
+import { sliceImageGrid } from "./tileset-slicer.mjs";
 import { packCompact, packRowMajor } from "./tileset-packer.mjs";
-import { moveTileRect, swapTileRects, applyAtlasLayout, buildAtlasPixels } from "./tileset-atlas.mjs";
+import { moveTileRect, resizeAtlas, assertAtlasSize, swapTileRects, applyAtlasLayout, buildAtlasPixels } from "./tileset-atlas.mjs";
 import { drawLine, drawRectangle, flipPixels, floodFill, getPixel, paintPixel, replaceColor, rotatePixels } from "./pixel-editor-core.mjs";
 import { removeAnimation, resolveAnimationFrame, upsertAnimation } from "./tileset-animation.mjs";
 import { removeAutotile, upsertAutotile } from "./tileset-autotile.mjs";
 
+import { deleteUnusedTile, readUsageMaps } from "./tileset-map-refs.mjs";
+
 const $=id=>document.getElementById(id); let manifest=null,atlasImage=null,sliceImage=null,slices=[],selectedId=null,swapFrom=null,dirty=false; const pixelsById=new Map(), selectedIds=new Set();
-let usageCells = null, usageCounts = null;
+let usage = null, usageRequest = 0, manifestRequest = 0, manifestReferences = [];
+let atlasDrag = null;
+function updateUsage() {
+  const tile = selectedTile();
+  $("tileUsage").textContent = usage && tile
+    ? `選択した${usage.mapCount}マップでの参照: ${usage.counts.get(tile.id) ?? 0}セル`
+    : "マップの参照状況は未確認です";
+  $("deleteTile").disabled = !tile || !usage || manifest.tiles.length === 1 || (usage.counts.get(tile.id) ?? 0) > 0;
+}
+function resetUsage() {
+  usageRequest++;
+  usage = null;
+  updateUsage();
+}
 function message(text,error=false){$("message").textContent=text;$("message").classList.toggle("error",error)}
 function setDirty(value=true){dirty=value;$("dirtyState").textContent=value?"working dirty":"clean";$("dirtyState").classList.toggle("dirty",value)}
 window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=""}});
@@ -22,20 +37,189 @@ function drawAtlas(){const c=$("atlasCanvas"),ctx=c.getContext("2d"),z=Number($(
 function tileCanvas(tile){const c=document.createElement("canvas");c.width=tile.rect.w;c.height=tile.rect.h;const source=atlasSource();if(source)c.getContext("2d").drawImage(source,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,0,0,c.width,c.height);return c}
 function renderLibrary(){const root=$("tileLibrary");root.replaceChildren();if(!manifest)return root.innerHTML='<div class="empty">No tiles</div>';const q=$("tileSearch").value.trim().toLowerCase(),g=$("tileGroup").value;const groups=[...new Set(manifest.tiles.map(t=>t.group).filter(Boolean))].sort();const old=g;$("tileGroup").innerHTML='<option value="">All groups</option>'+groups.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("tileGroup").value=groups.includes(old)?old:"";for(const tile of manifest.tiles){const hay=[tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();if(q&&!hay.includes(q)||g&&tile.group!==g)continue;const b=document.createElement("button");b.className="tile"+(selectedIds.has(tile.id)?" selected":"");b.append(tileCanvas(tile));const s=document.createElement("small");s.textContent=`#${tile.id} ${tile.name||"(unnamed)"}`;b.append(s);b.onclick=event=>selectTile(tile.id,event.ctrlKey||event.metaKey);root.append(b)}if(!root.children.length)root.innerHTML='<div class="empty">No matches</div>'}
 function escapeHtml(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function selectTile(id,additive=false){if(!additive)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;$("tileUsage").textContent=usageCounts?`Map usage: ${usageCounts.get(t.id)||0}`:"Map usage: not loaded"}$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();renderChipEditor()}
-function render(){renderLibrary();drawAtlas();renderAnimationList();renderAutotileList();if(selectedId!==null)selectTile(selectedId)}
-$("manifestFile").onchange=async e=>{try{const next=parseTileset(await readFile(e.target.files[0]));if(atlasImage&&(atlasImage.width!==next.atlas.width||atlasImage.height!==next.atlas.height))throw new Error(`Atlas dimension mismatch: expected ${next.atlas.width}×${next.atlas.height}, got ${atlasImage.width}×${atlasImage.height}`);manifest=next;selectedId=manifest.tiles[0]?.id??null;refreshPixels();setDirty(false);message(`Manifest loaded: ${manifest.tiles.length} tiles`);render()}catch(error){message(error.message,true)}};
-$("atlasFile").onchange=async e=>{try{atlasImage=await loadImage(await readFile(e.target.files[0],"url"));if(manifest&&(atlasImage.width!==manifest.atlas.width||atlasImage.height!==manifest.atlas.height))throw new Error(`Atlas dimension mismatch: expected ${manifest.atlas.width}×${manifest.atlas.height}, got ${atlasImage.width}×${atlasImage.height}`);refreshPixels();message(`Atlas loaded: ${atlasImage.width}×${atlasImage.height}`);render()}catch(error){atlasImage=null;pixelsById.clear();message(error.message,true)}};
+function selectTile(id,additive=false){if(!additive)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();renderChipEditor()}
+function render(){
+  if (manifest) {
+    $("atlasWidth").value = manifest.atlas.width;
+    $("atlasHeight").value = manifest.atlas.height;
+  }
+  renderLibrary();drawAtlas();renderAnimationList();renderAutotileList();selectTile(selectedId)}
+export async function loadManifestFile(file, repositoryPath) {
+  const request = ++manifestRequest;
+  resetUsage();
+  const next = parseTileset(await readFile(file));
+  if (request !== manifestRequest) return;
+  // An atlas loaded before the first manifest can be paired with it. Pixels from a
+  // previous document must never be silently reused for another tileset.
+  if (!manifest && atlasImage && (atlasImage.width !== next.atlas.width || atlasImage.height !== next.atlas.height)) {
+    throw new Error("Atlas dimension mismatch: load a PNG that matches the manifest");
+  }
+  const sameCleanAtlas = manifest && !dirty && manifest.tileset_id === next.tileset_id &&
+    atlasImage?.width === next.atlas.width && atlasImage.height === next.atlas.height;
+  if (manifest && !sameCleanAtlas) { atlasImage = null; pixelsById.clear(); }
+  resetUsage();
+  $("usageMapFile").value = "";
+  manifestReferences = repositoryPath ? [repositoryPath, new URL(repositoryPath, document.baseURI).href] : [];
+  if (file.name !== "manifest.json") manifestReferences.push(file.name);
+  manifest = next;
+  atlasDrag = null;
+  swapFrom = null;
+  $("swapBtn").textContent = "Swap with selected…";
+  selectedIds.clear();
+  selectedId = manifest.tiles[0]?.id ?? null;
+  refreshPixels();
+  setDirty(false);
+  render();
+  message(`Manifest loaded: ${manifest.tiles.length} tiles`);
+}
+$("manifestFile").onchange = async event => {
+  try { await loadManifestFile(event.target.files[0]); } catch (error) { message(error.message, true); }
+};
+let atlasRequest = 0;
+$("atlasFile").onchange = async event => {
+  const request = ++atlasRequest, owner = manifestRequest;
+  try {
+    const image = await loadImage(await readFile(event.target.files[0], "url"));
+    if (request !== atlasRequest || owner !== manifestRequest) return;
+    if (manifest && (image.width !== manifest.atlas.width || image.height !== manifest.atlas.height)) {
+      throw new Error("Atlas dimension mismatch");
+    }
+    atlasImage = image;
+    refreshPixels();
+    render();
+    message(`Atlas loaded: ${image.width}×${image.height}`);
+  } catch (error) { if (request === atlasRequest && owner === manifestRequest) message(error.message, true); }
+};
 function sliceOptions(){const optional=id=>$(id).value?Number($(id).value):undefined;return{imageWidth:sliceImage.width,imageHeight:sliceImage.height,tileWidth:Number($("sliceW").value),tileHeight:Number($("sliceH").value),offsetX:Number($("sliceOffsetX").value),offsetY:Number($("sliceOffsetY").value),margin:Number($("sliceMargin").value),spacingX:Number($("sliceSpacingX").value),spacingY:Number($("sliceSpacingY").value),columns:optional("sliceColumns"),rows:optional("sliceRows")}}
 function previewSlices(){if(!sliceImage)return;try{const result=sliceImageGrid(sliceOptions());slices=result.slices;const c=$("sliceCanvas"),ctx=c.getContext("2d"),scale=Math.min(1,700/sliceImage.width);c.width=Math.max(1,sliceImage.width*scale);c.height=Math.max(1,sliceImage.height*scale);ctx.drawImage(sliceImage,0,0,c.width,c.height);ctx.strokeStyle="#38bdf8";ctx.fillStyle="rgba(0,0,0,.65)";ctx.font="11px sans-serif";for(const s of slices){ctx.strokeRect(s.rect.x*scale+.5,s.rect.y*scale+.5,s.rect.w*scale-1,s.rect.h*scale-1);ctx.fillText(s.index,s.rect.x*scale+2,s.rect.y*scale+11)}const checks=$("sliceChecks");checks.replaceChildren(...slices.map(s=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.checked=true;i.dataset.index=s.index;l.append(i,` ${s.index}`);return l}));$("importSlices").disabled=!slices.length;message(`${result.columns} × ${result.rows} slices`)}catch(error){slices=[];$("importSlices").disabled=true;message(error.message,true)}}
 $("sliceFile").onchange=async e=>{try{sliceImage=await loadImage(await readFile(e.target.files[0],"url"));previewSlices()}catch(error){message(error.message,true)}};for(const id of ["sliceW","sliceH","sliceOffsetX","sliceOffsetY","sliceMargin","sliceSpacingX","sliceSpacingY","sliceColumns","sliceRows"])$(id).oninput=previewSlices;
 $("selectAllSlices").onclick=()=>$("sliceChecks").querySelectorAll("input").forEach(i=>i.checked=true);
-$("importSlices").onclick=()=>{try{const chosen=slices.filter(s=>$("sliceChecks").querySelector(`[data-index="${s.index}"]`)?.checked);if(!chosen.length)throw new Error("Select at least one slice");const assigned=assignSliceIds(chosen,{existingIds:manifest?.tiles.map(t=>t.id)||[]});const w=Number($("sliceW").value),h=Number($("sliceH").value);if(!manifest)manifest=createTileset({tilesetId:"new_tileset",name:"New Tileset",tileWidth:w,tileHeight:h,atlasWidth:1,atlasHeight:1});if(manifest.tile_size.width!==w||manifest.tile_size.height!==h)throw new Error("Slice tile size must match manifest tile_size");for(const s of assigned)pixelsById.set(s.id,extract(sliceImage,s.rect));manifest.tiles.push(...assigned.map(s=>({id:s.id,name:`tile-${s.id}`,tags:[],group:"",rect:{x:0,y:0,w,h}})));const layout=packRowMajor(manifest.tiles,{tileWidth:w,tileHeight:h,columns:Number($("packColumns").value)});manifest=applyAtlasLayout(manifest,layout);selectedId=assigned[0].id;setDirty();message(`Imported ${assigned.length} slices`);render()}catch(error){message(error.message,true)}};
+function packEditedTiles(candidate) {
+  const layout = packRowMajor(candidate.tiles, {
+    tileWidth: candidate.tile_size.width, tileHeight: candidate.tile_size.height,
+    columns: Number($("packColumns").value), margin: candidate.atlas.margin, spacing: candidate.atlas.spacing,
+  });
+  assertAtlasSize(layout.width, layout.height);
+  return applyAtlasLayout(candidate, layout);
+}
+function requireTilePixels() {
+  if (manifest && manifest.tiles.some(tile => !pixelsById.has(tile.id))) {
+    throw new Error("Load the atlas PNG before changing the layout");
+  }
+}
+function newSliceTileset() {
+  return createTileset({ tilesetId: "new_tileset", name: "New Tileset",
+    tileWidth: Number($("sliceW").value), tileHeight: Number($("sliceH").value), atlasWidth: 1, atlasHeight: 1 });
+}
+function addTilePixels(base, entries, buffers) {
+  requireTilePixels();
+  const packed = packEditedTiles(appendTiles(base, entries));
+  const added = packed.tiles.slice(base.tiles.length);
+  // Commit after allocation, pixel extraction and layout validation all succeed.
+  manifest = packed;
+  added.forEach((tile, i) => pixelsById.set(tile.id, buffers[i]));
+  selectedId = added[0].id;
+  setDirty();
+  render();
+}
+$("importSlices").onclick = () => {
+  try {
+    const chosen = slices.filter(slice => $("sliceChecks").querySelector(`[data-index="${slice.index}"]`)?.checked);
+    if (!chosen.length) throw new Error("Select at least one slice");
+    const base = manifest ?? newSliceTileset();
+    const { width: w, height: h } = base.tile_size;
+    if (chosen.some(slice => slice.rect.w !== w || slice.rect.h !== h)) throw new Error("Slice tile size must match manifest tile_size");
+    const entries = chosen.map(() => ({ tags: [], group: "", rect: { x: 0, y: 0, w, h } }));
+    addTilePixels(base, entries, chosen.map(slice => extract(sliceImage, slice.rect)));
+    message(`Imported ${chosen.length} slices`);
+  } catch (error) { message(error.message, true); }
+};
+$("addBlankTile").onclick = () => {
+  try {
+    const base = manifest ?? newSliceTileset();
+    const { width: w, height: h } = base.tile_size;
+    assertAtlasSize(w, h);
+    addTilePixels(base, [{ name: "Blank", tags: [], group: "", rect: { x: 0, y: 0, w, h } }],
+      [new Uint8ClampedArray(w * h * 4)]);
+    message(`Added blank tile ID ${selectedId}`);
+  } catch (error) { message(error.message, true); }
+};
 $("repackBtn").onclick=()=>{try{if(!manifest)throw new Error("Load a manifest first");const layout=packRowMajor(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,columns:Number($("packColumns").value),margin:manifest.atlas.margin,spacing:manifest.atlas.spacing});manifest=applyAtlasLayout(manifest,layout);setDirty();render();message("Row-major layout applied; tile IDs preserved") }catch(error){message(error.message,true)}};
 $("compactBtn").onclick=()=>{try{if(!manifest)throw new Error("Load a manifest first");const layout=packCompact(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,margin:manifest.atlas.margin,spacing:manifest.atlas.spacing,maxWidth:Number($("compactMaxWidth").value),powerOfTwo:$("compactPowerOfTwo").checked});manifest=applyAtlasLayout(manifest,layout,{packing:"compact"});setDirty();render();message("Compact layout applied deterministically; tile IDs preserved")}catch(error){message(error.message,true)}};
 $("swapBtn").onclick=()=>{if(swapFrom===null){swapFrom=selectedId;$("swapBtn").textContent=`Swap #${swapFrom} with…`;message("Select another tile, then press Swap again");return}try{if(selectedId===swapFrom)throw new Error("Select a different tile");manifest=swapTileRects(manifest,swapFrom,selectedId);swapFrom=null;$("swapBtn").textContent="Swap with selected…";setDirty();render()}catch(error){message(error.message,true)}};
 $("applyProperties").onclick=()=>{try{const i=manifest.tiles.findIndex(t=>t.id===selectedId),old=manifest.tiles[i],updated=structuredClone(manifest);updated.tiles[i]={...updated.tiles[i],name:$("tileName").value,tags:$("tileTags").value.split(",").map(x=>x.trim()).filter(Boolean),group:$("tileGroupEdit").value};manifest=moveTileRect(updated,selectedId,{x:Number($("rectX").value),y:Number($("rectY").value)});setDirty();render();message(`Updated tile #${old.id}; stable ID unchanged`)}catch(error){message(error.message,true)}};
-$("atlasCanvas").onclick=e=>{if(!manifest)return;const r=e.target.getBoundingClientRect(),z=Number($("atlasZoom").value),x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;const tile=[...manifest.tiles].reverse().find(t=>x>=t.rect.x&&x<t.rect.x+t.rect.w&&y>=t.rect.y&&y<t.rect.y+t.rect.h);if(tile)selectTile(tile.id,e.ctrlKey||e.metaKey)};
+const atlasCanvas = $("atlasCanvas");
+function atlasPoint(event) {
+  const bounds = atlasCanvas.getBoundingClientRect();
+  const zoom = Number($("atlasZoom").value);
+  return { x: Math.floor((event.clientX - bounds.left) / zoom), y: Math.floor((event.clientY - bounds.top) / zoom) };
+}
+atlasCanvas.onpointerdown = event => {
+  if (!manifest || event.button !== 0 || atlasDrag) return;
+  const start = atlasPoint(event);
+  const tile = manifest.tiles.find(({ rect }) => start.x >= rect.x && start.x < rect.x + rect.w &&
+    start.y >= rect.y && start.y < rect.y + rect.h);
+  if (!tile) return;
+  const additive = event.ctrlKey || event.metaKey;
+  selectTile(tile.id, additive);
+  if (!additive) {
+    const preview = document.createElement("canvas");
+    preview.width = atlasCanvas.width; preview.height = atlasCanvas.height;
+    preview.getContext("2d").drawImage(atlasCanvas, 0, 0);
+    atlasDrag = { id: tile.id, rect: tile.rect, start, preview, owner: manifest, pointerId: event.pointerId };
+    atlasCanvas.setPointerCapture(event.pointerId);
+  }
+};
+function dragTarget(event) {
+  const point = atlasPoint(event), drag = atlasDrag;
+  return { x: drag.rect.x + point.x - drag.start.x, y: drag.rect.y + point.y - drag.start.y };
+}
+atlasCanvas.onpointermove = event => {
+  if (atlasDrag?.pointerId !== event.pointerId || atlasDrag.owner !== manifest) return;
+  const { x, y } = dragTarget(event), zoom = Number($("atlasZoom").value);
+  const ctx = atlasCanvas.getContext("2d");
+  ctx.clearRect(0, 0, atlasCanvas.width, atlasCanvas.height);
+  ctx.drawImage(atlasDrag.preview, 0, 0);
+  ctx.save();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.setLineDash([4, 3]);
+  ctx.strokeRect(x * zoom + 0.5, y * zoom + 0.5, atlasDrag.rect.w * zoom - 1, atlasDrag.rect.h * zoom - 1);
+  ctx.restore();
+};
+atlasCanvas.onpointerup = event => {
+  if (atlasDrag?.pointerId !== event.pointerId) return;
+  const drag = atlasDrag, target = dragTarget(event);
+  atlasDrag = null;
+  try {
+    if (drag.owner !== manifest || (drag.rect.x === target.x && drag.rect.y === target.y)) return;
+    requireTilePixels();
+    manifest = moveTileRect(manifest, drag.id, target);
+    setDirty();
+    render();
+    message(`Moved tile #${drag.id} to (${target.x}, ${target.y})`);
+  } catch (error) { message(error.message, true); }
+  finally { drawAtlas(); }
+};
+atlasCanvas.onlostpointercapture = event => {
+  if (atlasDrag?.pointerId === event.pointerId) { atlasDrag = null; drawAtlas(); }
+};
+function changeAtlasSize(operation) {
+  try {
+    if (!manifest) throw new Error("Load a manifest first");
+    requireTilePixels();
+    let { width, height, spacing } = manifest.atlas;
+    if (operation === "column") width += manifest.tile_size.width + spacing;
+    else if (operation === "row") height += manifest.tile_size.height + spacing;
+    else { width = Number($("atlasWidth").value); height = Number($("atlasHeight").value); }
+    manifest = resizeAtlas(manifest, width, height);
+    setDirty();
+    render();
+    message(`Atlas: ${width} × ${height} px`);
+  } catch (error) { message(error.message, true); }
+}
+$("resizeAtlas").onclick = () => changeAtlasSize("resize");
+$("appendColumn").onclick = () => changeAtlasSize("column");
+$("appendRow").onclick = () => changeAtlasSize("row");
 $("arrangeSelected").onclick=()=>{try{const ids=[...selectedIds].sort((a,b)=>a-b),rects=manifest.tiles.filter(tile=>selectedIds.has(tile.id)).map(tile=>tile.rect).sort((a,b)=>a.y-b.y||a.x-b.x),byId=new Map(ids.map((id,index)=>[id,rects[index]]));manifest=withTileRects(manifest,byId);setDirty();render();message(`Arranged ${ids.length} selected tiles by stable ID`)}catch(error){message(error.message,true)}};
 $("atlasZoom").oninput=drawAtlas;$("tileSearch").oninput=renderLibrary;$("tileGroup").onchange=renderLibrary;
 $("exportManifest").onclick=()=>{try{const json=serializeTileset(manifest);download(new Blob([json],{type:"application/json"}),`${manifest.tileset_id}.manifest.json`);message("Validated manifest exported")}catch(error){message(error.message,true)}};
@@ -85,9 +269,43 @@ $("chipCopy").onclick=()=>{const tile=selectedTile(),pixels=selectedPixels();if(
 $("chipPaste").onclick=()=>{const tile=selectedTile();if(!tile||!selectedPixels()||!chipClipboard)return;pushChipHistory();let output=new Uint8ClampedArray(selectedPixels()),origin=chipSelection??{x:0,y:0};for(let y=0;y<chipClipboard.h;y++)for(let x=0;x<chipClipboard.w;x++){const offset=(y*chipClipboard.w+x)*4;output=paintPixel(output,tile.rect.w,tile.rect.h,origin.x+x,origin.y+y,[...chipClipboard.data.subarray(offset,offset+4)])}commitChipPixels(output)};
 $("chipSelectionCancel").onclick=()=>{chipSelection=null;renderChipEditor()};
 
-$("usageMapFile").onchange=async event=>{try{if(!manifest)throw new Error("Load a manifest first");const map=JSON.parse(await readFile(event.target.files[0]));if(!Array.isArray(map.cells))throw new Error("Map JSON must contain cells[]");const {countTileReferences}=await import("./tileset-map-refs.mjs");usageCells=map.cells;const result=countTileReferences(usageCells,manifest);usageCounts=result.counts;selectTile(selectedId);message(result.valid?"Map usage loaded":`Map contains missing IDs: ${result.missingIds.join(", ")}`,!result.valid)}catch(error){message(error.message,true)}};
-$("duplicateTile").onclick=()=>{try{const tile=selectedTile(),pixels=selectedPixels();if(!tile||!pixels)throw new Error("Select a tile with pixels first");const id=manifest.tiles.length?Math.max(...manifest.tiles.map(item=>item.id))+1:0;manifest.tiles.push({...structuredClone(tile),id,name:`${tile.name||`tile-${tile.id}`} copy`,rect:{x:0,y:0,w:tile.rect.w,h:tile.rect.h}});pixelsById.set(id,new Uint8ClampedArray(pixels));const layout=packRowMajor(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,columns:Number($("packColumns").value),margin:manifest.atlas.margin,spacing:manifest.atlas.spacing});manifest=applyAtlasLayout(manifest,layout);selectedId=id;setDirty();render();message(`Duplicated as stable tile ID ${id}`)}catch(error){message(error.message,true)}};
-$("deleteTile").onclick=()=>{try{const tile=selectedTile();if(!tile)throw new Error("Select a tile first");if(manifest.tiles.length===1)throw new Error("The final tile cannot be deleted");const references=usageCounts?.get(tile.id)||0;if(references)throw new Error(`Tile ID ${tile.id} is referenced by ${references} map cell(s)`);manifest.tiles=manifest.tiles.filter(item=>item.id!==tile.id);pixelsById.delete(tile.id);usageCounts?.delete(tile.id);const layout=packRowMajor(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,columns:Number($("packColumns").value),margin:manifest.atlas.margin,spacing:manifest.atlas.spacing});manifest=applyAtlasLayout(manifest,layout);selectedId=manifest.tiles[0]?.id??null;setDirty();render();message(`Deleted unreferenced tile ID ${tile.id}`)}catch(error){message(error.message,true)}};
+$("usageMapFile").onchange = async event => {
+  resetUsage();
+  const request = usageRequest;
+  try {
+    if (!manifest) throw new Error("Load a manifest first");
+    const files = Array.from(event.target.files);
+    const maps = await Promise.all(files.map(async file => JSON.parse(await readFile(file))));
+    if (request !== usageRequest) return;
+    usage = readUsageMaps(maps, manifest, manifestReferences);
+    updateUsage();
+    message(`参照確認済み: ${files.map(file => file.name).join(", ")}`);
+  } catch (error) {
+    if (request === usageRequest) message(error.message, true);
+  }
+};
+$("duplicateTile").onclick = () => {
+  try {
+    const tile = selectedTile(), pixels = selectedPixels();
+    if (!tile || !pixels) throw new Error("Select a tile with pixels first");
+    addTilePixels(manifest, [{ ...tile, name: `${tile.name || `tile-${tile.id}`} copy` }], [new Uint8ClampedArray(pixels)]);
+    message(`Duplicated as stable tile ID ${selectedId}`);
+  } catch (error) { message(error.message, true); }
+};
+$("deleteTile").onclick = () => {
+  try {
+    const id = selectedId;
+    const candidate = deleteUnusedTile(manifest, id, usage);
+    requireTilePixels();
+    const packed = packEditedTiles(candidate);
+    manifest = packed;
+    pixelsById.delete(id);
+    selectedId = packed.tiles[0].id;
+    setDirty();
+    render();
+    message(`Deleted unused tile ID ${id} (${usage.mapCount} checked maps)`);
+  } catch (error) { message(error.message, true); }
+};
 $("exportTile").onclick=()=>{try{const tile=selectedTile(),pixels=selectedPixels();if(!tile||!pixels)throw new Error("Select a tile with pixels first");const canvas=document.createElement("canvas");canvas.width=tile.rect.w;canvas.height=tile.rect.h;canvas.getContext("2d").putImageData(new ImageData(pixels,tile.rect.w,tile.rect.h),0,0);canvas.toBlob(blob=>download(blob,`${manifest.tileset_id}-${tile.id}.png`),"image/png")}catch(error){message(error.message,true)}};
 
 let animationPlaying=false, animationStarted=0, animationRequest=0;

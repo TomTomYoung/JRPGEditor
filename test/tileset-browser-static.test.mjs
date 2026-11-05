@@ -32,7 +32,7 @@ test("tileset C6 exposes validated animation editing and playback", () => {
 test("tileset C2 delegates identity, slicing, packing, atlas changes, and validation to pure APIs", () => {
   for (const api of [
     "parseTileset", "serializeTileset", "validateTileset", "sliceImageGrid",
-    "assignSliceIds", "packRowMajor", "moveTileRect", "swapTileRects",
+    "appendTiles", "packRowMajor", "moveTileRect", "swapTileRects",
     "applyAtlasLayout", "buildAtlasPixels",
   ]) assert.match(browserModule, new RegExp(`\\b${api}\\b`), `missing pure API ${api}`);
   assert.doesNotMatch(browserModule, /tile_id\s*=/, "C2 must not write gameplay map tile_id values");
@@ -48,9 +48,9 @@ test("tileset C3 exposes non-destructive chip editing through shared pixel primi
 
 test("tileset C5 exposes compact packing and reference-safe tile operations", () => {
   assert.match(browserModule, /\bpackCompact\b/);
-  assert.match(browserModule, /countTileReferences/);
-  assert.match(browserModule, /is referenced by/);
-  assert.match(browserModule, /Math\.max\(\.\.\.manifest\.tiles\.map/);
+  assert.match(browserModule, /readUsageMaps/);
+  assert.match(browserModule, /deleteUnusedTile/);
+  assert.doesNotMatch(browserModule, /Math\.max\(\.\.\.manifest\.tiles\.map/);
   assert.match(browserModule, /buildTilesetBundle/);
   assert.match(browserModule, /selectedIds/);
 });

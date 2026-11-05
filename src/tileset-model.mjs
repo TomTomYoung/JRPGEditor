@@ -75,3 +75,18 @@ export function withTileRects(tileset, rectsById) {
   result.tiles = result.tiles.map(tile => entries.has(tile.id) ? { ...tile, rect: clone(entries.get(tile.id)) } : tile);
   return result;
 }
+
+/** Legacy v1 files know only the IDs still present. Capture that maximum before removing a tile. */
+export function lastTileId(tileset) {
+  return tileset.last_tile_id ?? tileset.tiles.reduce((max, tile) => Math.max(max, tile.id), -1);
+}
+
+/** Allocate one consecutive range for an edit and return a detached candidate for packing. */
+export function appendTiles(tileset, entries) {
+  if (!entries.length) throw new Error("Select at least one tile to add");
+  const first = lastTileId(tileset) + 1;
+  const last = first + (entries.length - 1);
+  if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last)) throw new RangeError("Tile ID range exhausted");
+  const additions = entries.map((entry, index) => ({ ...clone(entry), name: entry.name ?? `tile-${first + index}`, id: first + index }));
+  return { ...tileset, tiles: [...tileset.tiles, ...additions], last_tile_id: last };
+}

@@ -1,5 +1,8 @@
 """Real HTTP/Chromium integration tests; run from repository root, never mocks the app modules."""
 import base64
+import io
+import zipfile
+from PIL import Image
 import json
 import os
 import struct
@@ -329,6 +332,123 @@ class AssetLibraryTests(unittest.TestCase):
 
     def test_27_four_item_use_directions_pixel_roundtrip(self):
         self.check_static_character_roundtrip('hero-item-use', ('down', 'left', 'right', 'up'))
+
+    def load_tile_fixture(self):
+        self.page.goto(self.base + 'tileset.html')
+        manifest = {
+            'format': 'dq1editor-tileset', 'version': 1, 'tileset_id': 'town', 'name': 'Town',
+            'tile_size': {'width': 8, 'height': 8},
+            'atlas': {'image':'atlas.png', 'width':17, 'height':8, 'spacing':1, 'margin':0, 'packing':'row-major'},
+            'tiles': [{'id': id_, 'rect': {'x': x, 'y': 0, 'w': 8, 'h': 8}} for id_, x in ((2,0),(9,9))],
+            'animations': [], 'autotiles': [], 'groups': [],
+        }
+        self.upload_json('#manifestFile', 'town.manifest.json', manifest)
+        expect(self.page.locator('#tileId')).to_have_value('2')
+        atlas = Image.new('RGBA', (17,8))
+        atlas.paste('red', (0,0,8,8)); atlas.paste('blue', (9,0,17,8))
+        stream = io.BytesIO()
+        atlas.save(stream, format='PNG')
+        self.page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(self.page.locator('#message')).to_contain_text('Atlas loaded')
+        self.page.locator('#packColumns').fill('2')
+
+    def upload_json(self, selector, name, value):
+        self.page.locator(selector).set_input_files({'name': name, 'mimeType':'application/json', 'buffer':json.dumps(value).encode()})
+
+    def download_bytes(self, button):
+        with self.page.expect_download() as event:
+            self.page.locator(button).click()
+        return Path(event.value.path()).read_bytes()
+
+    def test_28_tile_id_lifecycle_and_map_scope(self):
+        self.load_tile_fixture()
+        page = self.page
+        delete = page.locator('#deleteTile')
+        page.locator('#tileLibrary button').nth(1).click()
+        expect(delete).to_be_disabled()
+        def usage(id_):
+            return {'width':1,'height':1,'tileset':'town','cells':[{'x':0,'y':0,'tile_id':id_}]}
+        def payload(name, val):
+            return {'name':name,'mimeType':'application/json','buffer':json.dumps(val).encode()}
+        files = page.locator('#usageMapFile')
+        files.set_input_files([payload('a.json',usage(2)), payload('b.json',usage(9))])
+        expect(page.locator('#tileUsage')).to_contain_text('2マップでの参照: 1セル')
+        expect(delete).to_be_disabled()
+        files.set_input_files([payload('a.json',usage(2)), payload('bad.json',usage(77))])
+        expect(page.locator('#message')).to_contain_text('invalid or missing tile IDs')
+        expect(delete).to_be_disabled()
+        self.upload_json('#usageMapFile','a.json',usage(2))
+        expect(delete).to_be_enabled()
+        page.locator('#packColumns').fill('0')
+        delete.click()
+        expect(page.locator('#message')).to_contain_text('positive integer')
+        self.assertEqual([t['id'] for t in json.loads(self.download_bytes('#exportManifest'))['tiles']], [2,9])
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)), (0,0,255,255))
+        page.locator('#packColumns').fill('2')
+        delete.click()
+        expect(page.locator('#tileLibrary button')).to_have_count(1)
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            saved = json.loads(bundle.read('manifest.json'))
+            image = bundle.read('atlas.png')
+        self.assertEqual(saved['last_tile_id'],9)
+        self.upload_json('#manifestFile','town.manifest.json',saved)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        expect(page.locator('#tileUsage')).to_contain_text('未確認')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':image})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tileId')).to_have_value('10')
+        blank = Image.open(io.BytesIO(self.download_bytes('#exportTile')))
+        self.assertEqual(blank.size,(8,8))
+        self.assertEqual(blank.convert('RGBA').tobytes(),bytes(8*8*4))
+        expect(delete).to_be_disabled()
+        page.locator('#tileLibrary button').first.click()
+        page.locator('#duplicateTile').click()
+        expect(page.locator('#tileId')).to_have_value('11')
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)), (255,0,0,255))
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        stream = io.BytesIO(); Image.new('RGBA',(16,8),'green').save(stream,format='PNG')
+        page.locator('#sliceFile').set_input_files({'name':'slice.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(page.locator('#sliceChecks input')).to_have_count(2)
+        page.locator('#importSlices').click()
+        result = json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual([t['id'] for t in result['tiles']], [2,10,11,12,13])
+        self.assertEqual(result['last_tile_id'],13)
+        self.assertFalse(self.errors)
+
+    def test_29_drag_and_resize_preserve_atlas_pixels(self):
+        self.load_tile_fixture()
+        page = self.page
+        page.locator('#appendColumn').click(); page.locator('#appendRow').click()
+        expect(page.locator('#atlasWidth')).to_have_value('26')
+        expect(page.locator('#atlasHeight')).to_have_value('17')
+        canvas = page.locator('#atlasCanvas')
+        def drag(src, dest):
+            canvas.scroll_into_view_if_needed()
+            box = canvas.bounding_box()
+            zoom = int(page.locator('#atlasZoom').input_value())
+            def point(xy):
+                return (box['x']+(xy[0]+0.5)*zoom, box['y']+(xy[1]+0.5)*zoom)
+            page.mouse.move(*point(src)); page.mouse.down()
+            page.mouse.move(*point(dest), steps=3); page.mouse.up()
+        drag((10,1), (19,10))
+        expect(page.locator('#rectDisplay')).to_contain_text('18, 9')
+        drag((19,10), (2,2))
+        expect(page.locator('#message')).to_contain_text('overlaps')
+        drag((19,10), (24,16))
+        expect(page.locator('#message')).to_contain_text('outside atlas bounds')
+        page.locator('#atlasWidth').fill('24'); page.locator('#resizeAtlas').click()
+        expect(page.locator('#message')).to_contain_text('outside atlas bounds')
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc = json.loads(bundle.read('manifest.json'))
+            pixels = Image.open(io.BytesIO(bundle.read('atlas.png'))).convert('RGBA')
+            chip = Image.open(io.BytesIO(bundle.read('chips/9.png'))).convert('RGBA')
+        self.assertEqual((doc['atlas']['width'], doc['atlas']['height']), (26,17))
+        self.assertEqual([(t['id'], t['rect']['x'], t['rect']['y']) for t in doc['tiles']], [(2,0,0),(9,18,9)])
+        self.assertEqual(pixels.crop((18,9,26,17)).tobytes(),chip.tobytes())
+        self.assertEqual(pixels.getpixel((9,0)),(0,0,0,0))
+        self.assertEqual(pixels.getpixel((0,0)),(255,0,0,255))
+        self.assertFalse(self.errors)
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
