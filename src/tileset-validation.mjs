@@ -49,15 +49,20 @@ export function validateTileset(tileset) {
   else {
     const seenIds = new Set();
     const validRects = [];
+    const lastId = tileset.last_tile_id;
+    if (lastId !== undefined && (!Number.isSafeInteger(lastId) || lastId < -1)) {
+      errors.push("last_tile_id must be a safe integer >= -1");
+    }
     tileset.tiles.forEach((tile, index) => {
       const path = `tiles[${index}]`;
       if (!isObject(tile)) {
         errors.push(`${path} must be an object`);
         return;
       }
-      if (!isNonNegativeInteger(tile.id)) errors.push(`${path}.id must be a non-negative integer`);
+      if (!Number.isSafeInteger(tile.id) || tile.id < 0) errors.push(`${path}.id must be a non-negative integer`);
       else if (seenIds.has(tile.id)) errors.push(`tiles has duplicate ID ${tile.id}`);
       else seenIds.add(tile.id);
+      if (tile.id > lastId) errors.push(`${path}.id exceeds last_tile_id`);
       if (tile.name !== undefined && typeof tile.name !== "string") errors.push(`${path}.name must be a string`);
       if (tile.tags !== undefined && (!Array.isArray(tile.tags) || tile.tags.some(tag => typeof tag !== "string"))) errors.push(`${path}.tags must be an array of strings`);
       if (tile.group !== undefined && typeof tile.group !== "string") errors.push(`${path}.group must be a string`);

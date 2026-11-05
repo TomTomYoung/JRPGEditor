@@ -19,7 +19,7 @@ C4 index.html manifest consumer                        主要実装済み
 C5 advanced atlas / bundle                             主要実装済み
 C6 animation                                           主要実装済み
 C7 explicit bitmask-4 autotile                         主要実装済み
-post-PR37 spec-gap hardening                           次
+post-PR37 ID / delete / atlas hardening               実装済み
 ```
 
 Track C runtime: `0f959dc57a8054a36a87af0c42dd3d875ab15005` (PR #37 merge)。overall masterは `9cda49dfb94180c327fc1f98c45cdd48fc695a6c` (PR #38) だがPR #38はTrack Cコードを変更していない。latest full CI run #111 `33963398550` は116 tests pass。
@@ -28,19 +28,17 @@ PR #37でC5 compact packing / power-of-two / ZIP bundle / usage count、C6 anima
 
 ただし、**工程ラベルC0〜C7が埋まったことと本仕様のacceptance criteria完全達成は同義ではない。**
 
-現時点の主な未充足・hardening対象:
+### タイルIDと参照確認
 
-- blank tile add
-- deleted ID非再利用の永続保証。現duplicateの `max(existing id)+1` は最大ID削除後に旧IDを再利用し得る
-- deleteはusage map未読込時にreference state unknownでも実行可能。P0 safetyとして未完成
-- 複数map横断のreference safety
-- atlas drag move
-- atlas canvas resize / row-column append / empty-slot操作
-- slicerのtransparent/empty skip、explicit ID等の一部高度option
-- neighboring ghost等のseam preview補助の一部
-- browser smoke/E2E
+Manifest v1の任意項目 `last_tile_id` に最終発行番号を保存します。既存のIDと穴はそのままです。履歴のない旧Manifestでは現存IDの最大値（空なら−1）を起点にします。空白追加・複製・スライス追加は同じ採番処理を使い、複数枚なら連番を発行します。最大IDを削除する場合も、削除前の最大値を保存します。Manifest・ZIPの再読込後も続きから採番します。旧ファイルを読み込む以前に消えた最大IDは復元できません。
 
-次工程はC番号追加ではなく **post-PR37 spec-gap hardening** とする。
+`tileset.html` の **参照元マップJSON** で、このセットを使う全マップをまとめて選びます。通常のマップと統合v2に対応し、格子全体の座標とタイルID、セットの参照先を検査します。タイルセットのID、ID付きの書き出しファイル名、読み込んだ固有のManifest名、または素材管理から開いたManifestのパス・URLで照合します。単独の `manifest.json` だけではセットを特定できないため、マップ側にセットのIDまたは固有の参照先を指定してください。
+
+ファイル再選択は確認対象の全件を置き換えます。未読込・確認中・読込失敗・Manifest切替時は削除を止めます。選択した全ファイルで0参照でも、アニメーション・オートタイルの定義で使うIDと最後の1枚は削除を拒否します。対象ファイルの選択は利用者が行います。リポジトリ全マップの自動列挙は対象外です。
+
+アトラスではタイルをドラッグして移動でき、右または下へ1列・1行ずつ追加できます。幅・高さを適用するときは全タイルが収まることを検査します。重なり・領域外への移動・タイルが欠ける縮小を拒否し、失敗時はID・座標・画素を保持します。
+
+残りの拡張候補はスライスの透明・空チップ除外、空き枠操作、近傍チップを重ねる継ぎ目確認です。
 
 ## 2. 設計上の最重要原則
 
@@ -293,7 +291,7 @@ preview:
 ID assignment:
 
 - 新規tileset: 0から連番
-- 既存tileset追加: `max(existing id)+1` 以降
+- 既存tileset追加: `last_tile_id + 1` 以降（旧Manifestは現存IDの最大値から開始）
 - explicit ID指定可能
 
 empty tile skipでも既存importのrow-major compatibility modeではID穴を保持できる。
@@ -841,7 +839,7 @@ P0 gap closureで追加すべき重点:
 
 ## 24. acceptance criteria
 
-### 現在のP0判定 (2026-09-05)
+### 2026-09-05時点のP0判定（履歴）
 
 実装済み/概ね到達:
 

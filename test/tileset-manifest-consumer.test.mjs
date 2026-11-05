@@ -28,7 +28,8 @@ test("manifest animations resolve representative logical IDs at render time", ()
   assert.match(html, /resolveAnimationFrame/);
   assert.match(html, /item\.frames\[0\]===id/);
   assert.match(html, /requestAnimationFrame\(tick\)/);
-  assert.match(html, /cell\.tile_id\|0/);
+  assert.match(html, /const logicalId = cell\.tile_id;/);
+  assert.doesNotMatch(html, /(?:cell\.tile_id|tileId)\s*\|\s*0/);
 });
 
 test("manifest autotile brush explicitly applies bitmask results to map cells", () => {

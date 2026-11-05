@@ -49,5 +49,6 @@ export function adaptLegacyGridTileset({
       });
     }
   }
+  manifest.last_tile_id = columns * rows - 1;
   return assertTileset(manifest);
 }

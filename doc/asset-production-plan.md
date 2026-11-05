@@ -1123,19 +1123,7 @@ wall
 
 素材制作とeditor実装を混同しません。
 
-Track C hardeningとして別途残っているもの:
-
-```text
-stable ID allocator永続化
-blank tile add
-unknown-reference delete拒否
-atlas drag / resize / row-column append
-browser smoke/E2E
-```
-
-素材が先に増えても、これらのcode taskは未完のままです。
-
-逆に、Track C hardening完了を待たずともsource chip PNGとmanifest作成は開始できます。
+空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)に編集側の仕様を記載します。
 
 関連文書:
 

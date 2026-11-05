@@ -16,6 +16,20 @@ export function swapTileRects(tileset, firstId, secondId) {
   return assertTileset(withTileRects(tileset, { [firstId]: second.rect, [secondId]: first.rect }));
 }
 
+/** Bound bitmap allocations before allocating a new chip or backing canvas. */
+export function assertAtlasSize(width, height) {
+  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1 ||
+      width > 16384 || height > 16384 || width * height > 16777216) {
+    throw new RangeError("Atlas dimensions must be positive and fit the canvas pixel limit");
+  }
+}
+
+/** Change only the canvas extent. Validate every existing rect before publishing the change. */
+export function resizeAtlas(tileset, width, height) {
+  assertAtlasSize(width, height);
+  return assertTileset({ ...tileset, atlas: { ...tileset.atlas, width, height } });
+}
+
 /** Apply packed geometry to a detached manifest; IDs and library order remain unchanged. */
 export function applyAtlasLayout(tileset, layout, { packing = "row-major", image = tileset?.atlas?.image } = {}) {
   if (!layout || !Array.isArray(layout.tiles)) throw new TypeError("layout.tiles must be an array");

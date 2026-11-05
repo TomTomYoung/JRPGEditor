@@ -23,7 +23,7 @@ doc/progress.md
 doc/asset-production-plan.md
 ```
 
-素材工程10.61で[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を決定しました。10.62で[主人公の待機4方向](./hero-idle-generated-r001.md)（32px・16px各4枚）を候補登録しました。10.63で[主人公の道具使用4方向](./hero-item-use-generated-r001.md)（32px・16px各4枚）を候補登録しました。次のエディター作業はTrack CのタイルID永続化と参照不明時の削除防止です。
+素材工程10.61で[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を決定しました。10.62で[主人公の待機4方向](./hero-idle-generated-r001.md)（32px・16px各4枚）を候補登録しました。10.63で[主人公の道具使用4方向](./hero-item-use-generated-r001.md)（32px・16px各4枚）を候補登録しました。
 
 ---
 
@@ -74,7 +74,7 @@ visual map/cell JSON v2 non-destructive round-trip   実装済み
 unified import/export UX整理   ← 次
 ```
 
-[マップ／セルの編集用JSON保存](./visual-document-v2.md)を実装しました。v1入力、CELLレイヤーの型・順序・属性・元画素・現在レイヤーを扱い、復元前にPNGを検査します。次のTrack Aは統合JSON入出力の操作整理、Track Cは引き続きタイルID・参照安全性です。
+[マップ／セルの編集用JSON保存](./visual-document-v2.md)を実装しました。v1入力、CELLレイヤーの型・順序・属性・元画素・現在レイヤーを扱い、復元前にPNGを検査します。次のTrack Aは統合JSON入出力の操作整理です。
 
 重要:
 
@@ -177,21 +177,9 @@ animation
 explicit bitmask-4 autotile
 ```
 
-hardening未完:
+空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)に旧Manifest移行時の制約、検査対象の範囲、失敗時の扱いをまとめました。
 
-```text
-stable ID allocator永続化 / deleted ID非再利用
-blank tile add
-reference state unknown時のdelete拒否
-複数map横断reference safety
-atlas drag move
-atlas resize / row-column append / empty slot
-追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
-```
-
-素材管理ブラウザ23件と素材別の編集受け渡し・再生試験はあります。上記の全操作を通した安全性の試験は別に残っています。
-
-次のcode taskは **post-PR37 spec-gap hardening** です。
+次のエディター工程はTrack Aの統合JSON入出力です。
 
 C0〜C7を作り直しません。
 

@@ -118,17 +118,7 @@ Node tests workflow run #139 (`34226508045`) success。
 
 ### Track C — tileset / map chip / atlas editor
 
-C0〜C7主要機能実装済み。hardening未完です。
-
-残り:
-
-```text
-stable ID allocator永続化
-blank tile add
-unknown-reference delete safety
-atlas drag / resize / row-column append
-追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
-```
+C0〜C7の主要機能に加え、空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 詳細は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
 ---
 

@@ -9,7 +9,7 @@
 
 [PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
 
-以下は2026-09-05時点の主要実装・テスト基準の履歴です。当時のvisual専用map/cell出力はversion 1でした。現在は[編集用v2](./visual-document-v2.md)で保存し、v1も読み込めます。Track Cの永続IDと削除安全性は未完了です。
+以下は2026-09-05時点の主要実装・テスト基準の履歴です。当時のvisual専用map/cell出力はversion 1でした。現在は[編集用v2](./visual-document-v2.md)で保存し、v1も読み込めます。Track Cの現行仕様は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
 overall master確認基準（当時）:
 
@@ -629,20 +629,13 @@ browser実E2Eは限定的。pure Node tests + static assertionsが中心。
 
 ### Track C直近
 
-C0〜C7主要機能は実装済みだがhardening未完。
-
-- stable ID allocator永続化 / deleted ID非再利用
-- blank tile add
-- unknown-reference delete拒否
-- atlas drag / resize / row-column append
-- lifecycle / semantic round-trip tests
-- 追加・削除・参照・再配置・保存復元を通したbrowser lifecycle/E2E
+空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。 [タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)に保存形式と参照確認の範囲を記載します。
 
 ---
 
 ## 16. Track C — tileset / map chip / atlas editor
 
-状態: **C0〜C7主要機能実装済み。spec-gap hardening未完。**
+状態: **C0〜C7とタイルID・削除・アトラスの追加要件を実装済み。**
 
 PR #34 — C0: model / validation / legacy adapter。
 
@@ -668,19 +661,13 @@ PR #37 — C5/C6/C7主要機能:
 - gameplay semanticsをvisual tileから推測しない
 - deleted IDを自動再利用しない
 
-現実装のgap:
-
-- blank addなし
-- duplicateは `max(existing id)+1` でdeleted-max-IDを再利用し得る
-- reference state unknownでもdelete可能
-- atlas drag / resize / appendなし
-- 全操作を通したbrowser lifecycle/E2Eは未完了。素材管理・編集受け渡し・素材別再生の試験は既存
+空白追加・複製・画像の切り出しは、Manifestに記録した最終発行IDの続きから採番します。削除は明示選択された全マップで参照が0件のときだけ可能です。アトラスではドラッグ移動、寸法変更、行・列の追加に対応しました。
 
 仕様: `doc/tileset-atlas-editor-spec.md`
 Codex工程指示: `doc/codex-track-c-instructions.md`
 ### 16.1 PR #34〜#37の機能履歴
 
-状態: **C0〜C7主要機能実装済み。上記の仕様gapは未完了**。
+以下はPR #34〜#37時点の機能履歴です。
 
 PR #34 — C0:
 

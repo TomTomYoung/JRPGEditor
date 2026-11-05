@@ -621,7 +621,7 @@ function drawMap(animationElapsed=0){
     const dx = cell.x * tileSize * zoom;
     const dy = cell.y * tileHeight * zoom;
     if(image){
-      const logicalId = cell.tile_id|0;
+      const logicalId = cell.tile_id;
       const id = state.tileset.resolveAnimatedId ? state.tileset.resolveAnimatedId(logicalId,animationElapsed) : logicalId;
       const tile = state.tileset.mode==="manifest" ? state.tileset.tilesById.get(id) : null;
       if(tile) mapCtx.drawImage(image,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,dx,dy,tileSize*zoom,tileHeight*zoom);
@@ -695,7 +695,7 @@ function cellAtCanvasPoint(clientX, clientY){
 
 function paintCell(cell, tileId){
   if(tileId < 0) return;
-  cell.tile_id = tileId|0;
+  cell.tile_id = tileId;
 }
 
 mapCanvas.addEventListener("mousedown", e=>{
@@ -711,7 +711,7 @@ mapCanvas.addEventListener("mousedown", e=>{
   } else if(state.ui.tool==="start"){
     state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
   } else if(state.ui.tool==="picker"){
-    state.ui.currentTileId = cell.tile_id|0;
+    state.ui.currentTileId = cell.tile_id;
     D("currentTileId").textContent = state.ui.currentTileId;
   }
   selectCell(cell);
@@ -761,7 +761,7 @@ function selectCell(cell, focus=true, broadcast=true){
   if(focus && broadcast) cellSelectionChannel?.publish(cell.x, cell.y);
   D("cell_x").value = cell.x;
   D("cell_y").value = cell.y;
-  D("cell_tile_id").value = cell.tile_id|0;
+  D("cell_tile_id").value = cell.tile_id;
   D("cell_terrain").value = cell.terrain || "grass";
   D("cell_passable").value = String(!!cell.passable);
   D("cell_encounter_zone").value = cell.encounter_zone || "";
