@@ -1,0 +1,157 @@
+{
+  "format": "dq1editor-tileset",
+  "version": 1,
+  "tileset_id": "hero-idle-generated-r001-32",
+  "name": "主人公4方向待機 / 32px",
+  "tile_size": {
+    "width": 32,
+    "height": 32
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "width": 128,
+    "height": 32,
+    "margin": 0,
+    "spacing": 0,
+    "packing": "row-major"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "name": "hero_idle_down",
+      "note": "主人公 / down / 待機",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "idle",
+        "down"
+      ],
+      "group": "down",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_idle_down.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-idle-generated-r001/source/generated/hero-idle-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-idle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-idle-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 1,
+      "name": "hero_idle_left",
+      "note": "主人公 / left / 待機",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "idle",
+        "left"
+      ],
+      "group": "left",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_idle_left.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-idle-generated-r001/source/generated/hero-idle-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-idle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-idle-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 2,
+      "name": "hero_idle_right",
+      "note": "主人公 / right / 待機",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "idle",
+        "right"
+      ],
+      "group": "right",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_idle_right.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-idle-generated-r001/source/generated/hero-idle-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-idle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-idle-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    {
+      "id": 3,
+      "name": "hero_idle_up",
+      "note": "主人公 / up / 待機",
+      "tags": [
+        "candidate",
+        "generated",
+        "hero",
+        "idle",
+        "up"
+      ],
+      "group": "up",
+      "source": {
+        "kind": "generated",
+        "path": "source/hero_idle_up.png",
+        "derived": false,
+        "frame": 0,
+        "original_repository_path": "assets/characters/hero-idle-generated-r001/source/generated/hero-idle-sheet.png",
+        "conversion_repository_path": "assets/characters/hero-idle-generated-r001/source/conversion.json",
+        "prompts_repository_path": "assets/characters/hero-idle-generated-r001/source/prompts.md"
+      },
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    }
+  ],
+  "animations": [],
+  "autotiles": [],
+  "groups": [
+    {
+      "id": "down",
+      "name": "down"
+    },
+    {
+      "id": "left",
+      "name": "left"
+    },
+    {
+      "id": "right",
+      "name": "right"
+    },
+    {
+      "id": "up",
+      "name": "up"
+    }
+  ],
+  "provenance": {
+    "method": "generated-idle-sheet-to-pixels",
+    "status": "candidate",
+    "user_approved": false
+  }
+}

@@ -275,11 +275,11 @@ class AssetLibraryTests(unittest.TestCase):
         expect(self.page.locator('#collections button')).to_have_count(0)
         self.assertFalse(self.errors)
 
-    def check_static_character_roundtrip(self, role):
+    def check_static_character_roundtrip(self, role, directions=()):
         batch = ROOT / f'assets/characters/{role}-generated-r001'
         expected = json.loads((batch / 'evidence/pixels.json').read_text())
 
-        def check_download(page, button, size):
+        def check_download(page, button, size, expected_hash):
             with page.expect_download() as download:
                 page.locator(button).click()
             data = base64.b64encode(Path(download.value.path()).read_bytes()).decode()
@@ -294,24 +294,28 @@ class AssetLibraryTests(unittest.TestCase):
                 return [image.width, image.height, Array.from(new Uint8Array(digest),
                     byte => byte.toString(16).padStart(2,'0')).join('')];
             }''', data)
-            self.assertEqual(pixel_hash, [size, size, expected[str(size)]['rgba_sha256']])
+            self.assertEqual(pixel_hash, [size, size, expected_hash])
 
         for size in (32, 16):
             with self.subTest(size=size):
                 collection = f'{role}-generated-r001-{size}'
                 self.open('assets.html?collection=' + collection)
                 expect(self.page.locator('body')).to_have_attribute('data-collection', collection)
-                expect(self.cards()).to_have_count(1)
-                check_download(self.page, '#savePNG', size)
-                with self.context.expect_page() as event:
-                    self.page.locator('#editTile').click()
-                editor = event.value
-                try:
-                    expect(editor.locator('body')).to_have_attribute('data-library-loaded', collection)
-                    expect(editor.locator('#tileId')).to_have_value('0')
-                    check_download(editor, '#exportTile', size)
-                finally:
-                    editor.close(run_before_unload=False)
+                frames = ([expected[str(size)][d] for d in directions] if directions else [expected[str(size)]])
+                expect(self.cards()).to_have_count(len(frames))
+                for tile_id, frame in enumerate(frames):
+                    with self.subTest(tile=tile_id):
+                        self.page.locator(f'#gallery button[data-id="{tile_id}"]').click()
+                        check_download(self.page, '#savePNG', size, frame['rgba_sha256'])
+                        with self.context.expect_page() as event:
+                            self.page.locator('#editTile').click()
+                        editor = event.value
+                        try:
+                            expect(editor.locator('body')).to_have_attribute('data-library-loaded', collection)
+                            expect(editor.locator('#tileId')).to_have_value(str(tile_id))
+                            check_download(editor, '#exportTile', size, frame['rgba_sha256'])
+                        finally:
+                            editor.close(run_before_unload=False)
         self.assertFalse(self.errors)
 
     def test_24_static_king_pixel_roundtrip(self):
@@ -319,6 +323,9 @@ class AssetLibraryTests(unittest.TestCase):
 
     def test_25_static_princess_pixel_roundtrip(self):
         self.check_static_character_roundtrip('princess')
+
+    def test_26_four_idle_directions_pixel_roundtrip(self):
+        self.check_static_character_roundtrip('hero-idle', ('down','left','right','up'))
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,9 @@
+# 主人公の待機原画
+
+既存の歩行4方向の位相0を2×2に並べた[参照画像](./walk-reference.png)を入力に、画像生成で歩幅と腕の振りを待機姿勢へ変更しました。左上が下、右上が左、左下が右、右下が上です。[生成原画](./generated/hero-idle-sheet.png)は1点です。
+
+```text
+Edit this four-view reference sheet of a single RPG hero into four standing idle poses. Preserve the identity, apparent height, head shape and position, upper-torso proportions and the plain color blocks of the reference hero in each matching quadrant. Keep the exact two-by-two layout and four facing directions: upper left looks toward the viewer (south), upper right is a strict left-facing profile (west), lower left is a strict right-facing profile (east), lower right shows the full back of the head and tunic (north). Replace the stride in every quadrant with a balanced, stationary stance, legs directly under the hips, knees straight but relaxed, both boot soles level at the same ground line. Front and rear views show two separate boots planted next to each other; side profiles show the boots almost overlapping with the toes pointing toward the facing direction. Let both bare hands hang quietly at the sides. Short side-parted chestnut hair, cobalt-blue long tunic, brick-red neck scarf, tan belt and brass buckle, navy trousers, brown mid-calf boots. Single coherent pixel-art sheet, same slightly elevated parallel view, character centered in each equal square cell, generous clearance between the figures and equal foot baseline within every cell. Transparent background.
+```
+
+同じRPG主人公の4方向の参照シートを、4方向の立ち止まった待機姿勢に編集します。各区画に対応する主人公の同一性、見た目の身長、頭の形と位置、上半身の比率、簡潔な色面を保ちます。2×2の配置と向きはそのままに、左上は手前の南向き、右上は西向きの真横、左下は東向きの真横、右下は髪とチュニックの背中が見える北向きです。全区画で歩幅を閉じ、両脚は腰の下、膝は自然に伸ばし、両足の靴底は同じ高さに接地させます。正面と背面では2足を横に並べ、横向きでは靴がほぼ重なり、つま先は顔と同じ方向を向きます。両手は体の脇に自然に下ろします。栗色の短い横分け髪、コバルトブルーの長いチュニック、赤茶色の首巻き、真鍮の留め金があるベルト、濃紺のズボン、茶色のブーツ、素手で統一します。少し高い平行投影で、同じ大きさの正方形の各区画の中央に人物を置き、間隔と足元の基準を揃えたひとつのドット絵シートにします。背景は透過です。

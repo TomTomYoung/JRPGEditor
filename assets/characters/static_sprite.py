@@ -18,14 +18,15 @@ def png(image):
     return stream.getvalue()
 
 
-def quantize(source, palette):
+def quantize(source, palette, *, rgb_weights=(3, 4, 2)):
+    wr, wg, wb = rgb_weights
     output = Image.new('RGBA', source.size)
     for y in range(source.height):
         for x in range(source.width):
             r, g, b, alpha = source.getpixel((x, y))
             if alpha < 128:
                 continue
-            rgb = min(palette, key=lambda c: 3*(r-c[0])**2 + 4*(g-c[1])**2 + 2*(b-c[2])**2)
+            rgb = min(palette, key=lambda c: wr*(r-c[0])**2 + wg*(g-c[1])**2 + wb*(b-c[2])**2)
             output.putpixel((x, y), (*rgb, 255))
     return output
 
