@@ -1,0 +1,196 @@
+{
+  "baseline": "86a419a87750537b0e0cf201f21538688343e988",
+  "catalog_count": 104,
+  "hero": [
+    {
+      "size": 16,
+      "direction": "down",
+      "ids": [
+        0,
+        1
+      ],
+      "changed_pixels": 24,
+      "rgba_sha256": [
+        "ff27903a3843df385f281b4247ed347fedf96e47cd636bbc4ab4e5c3f55b9157",
+        "514f7bd5416a358fde5b1935cad591435c7ba0907cd6c4dbafcd5d846a75d592"
+      ]
+    },
+    {
+      "size": 16,
+      "direction": "left",
+      "ids": [
+        2,
+        3
+      ],
+      "changed_pixels": 26,
+      "rgba_sha256": [
+        "21d472e2426d74e2c018b3918ca0a8531e67f7524c10af3263a8121cc8e5806b",
+        "38700298df87f5ac8991851283e6fe28b7cc2d3e15d946708ac5864cffaf4618"
+      ]
+    },
+    {
+      "size": 16,
+      "direction": "right",
+      "ids": [
+        4,
+        5
+      ],
+      "changed_pixels": 22,
+      "rgba_sha256": [
+        "90e5a14911df9aed36090b283cf98fa08fc3869ff80927d93ebee30084277efa",
+        "762038f4cc64d462d5c55a05aec2761718e97b27f15b86941793a3de4a71ff5f"
+      ]
+    },
+    {
+      "size": 16,
+      "direction": "up",
+      "ids": [
+        6,
+        7
+      ],
+      "changed_pixels": 23,
+      "rgba_sha256": [
+        "2b1bd762a633ce427d1aecb99c0c7b3be7756ef5e25bed749865d36d3a43190e",
+        "70c6364a5ec564fc6bd0b4a67216a0a7cf3efe000cf655d495b219cc60a0dfa9"
+      ]
+    },
+    {
+      "size": 32,
+      "direction": "down",
+      "ids": [
+        0,
+        1
+      ],
+      "changed_pixels": 95,
+      "rgba_sha256": [
+        "fdecd094fa73de0a368e22300bda43abafd23cc6563372e425ac54f05f7c0188",
+        "2a8811bf7177dfbb20c994ceab21a33729d3bbb4d04d790b774cd154e9abef26"
+      ]
+    },
+    {
+      "size": 32,
+      "direction": "left",
+      "ids": [
+        2,
+        3
+      ],
+      "changed_pixels": 101,
+      "rgba_sha256": [
+        "d2b3ed5ad89c148131b42dd818c14f9a30ef23ba6270a12208d058e68aa095a9",
+        "167f8a677f9a63e6db75c8b2ef7291a40bc19b19aaa3427587f43d9e8f5a8097"
+      ]
+    },
+    {
+      "size": 32,
+      "direction": "right",
+      "ids": [
+        4,
+        5
+      ],
+      "changed_pixels": 90,
+      "rgba_sha256": [
+        "f9ca6baa4112965e5b4ded28cc5eb9bdd23c52c168fdff1ef6c29f4b7cc54868",
+        "3c342086a76024ddba33a63e8ff4556be9a450a08700c21208729818332957dd"
+      ]
+    },
+    {
+      "size": 32,
+      "direction": "up",
+      "ids": [
+        6,
+        7
+      ],
+      "changed_pixels": 89,
+      "rgba_sha256": [
+        "56769b18d2b968b97ddb787ca906c284ec5181eaa422cc16d9ef368c47fa7b53",
+        "18a4197bb05d766038fb22be5ba9c3c14ad66e7cbbdb7a3b7772252da30379cf"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "size": 32,
+      "effect": "physical_hit",
+      "ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "total_ms": 400,
+      "rgba_sha256": [
+        "36d244a10af32233d1b65259c91cd82c326bf8c4ec14f771b967b890de609d99",
+        "c0df910618f430606810b04c7cd8300f087039206fd727aa1e584a2d32bdd7db",
+        "a3c1f36f20df5c31b82dd7a6ca9fe822e3d449991221dbeaa5b1d1f87cea7c9a",
+        "01a1505c82ba3210bd9fba859e81e1cfe6977b6b9c85ac34cbd7864560a5a51a"
+      ]
+    },
+    {
+      "size": 32,
+      "effect": "heal",
+      "ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "anchor": [
+        16,
+        24
+      ],
+      "total_ms": 640,
+      "rgba_sha256": [
+        "8054c920107e1af08ea201f207675301307eee81a6c385ceaa2838f8884ca0c1",
+        "06b2b641063f40f7e6fa1f70e33ae7cb45ef6d88d24591c63c9241a0ca692be3",
+        "b6aaf963808021e3d8fd79a1b1ec311916cc1f01afc72850b0aa7d73cc85fd0b",
+        "d78bef90e261dac6cd3cac2bab160419954d0608d1694d49a1d42fb2c07a6c3f"
+      ]
+    },
+    {
+      "size": 64,
+      "effect": "physical_hit",
+      "ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "total_ms": 400,
+      "rgba_sha256": [
+        "0fe2a4a1041191a4d2c65f6920b0765a49e55641e8016c384bc295332f87dbd7",
+        "5f12611b199db02024e8304becc17e540a4fb028963815e56c18bf2d55b3e1c5",
+        "9fadb023ec32e6c7eec094090ef65d8415889bfa8f03d5cad9097b6df90611ae",
+        "fd8bbcca5a457bff8bb384500cd24722d955b3e087ed8c9220199d79ba3d67f5"
+      ]
+    },
+    {
+      "size": 64,
+      "effect": "heal",
+      "ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "anchor": [
+        32,
+        48
+      ],
+      "total_ms": 640,
+      "rgba_sha256": [
+        "543584dde513a414fddbb559203f874deefa697d9829e4c409efdc3b71fc14eb",
+        "a2cd7c2dc9e3fcae924e59d44ac6ef5bbaec10446b141d52ebb98ac44fb7901f",
+        "c83c29672ab323c684f8784025bca1c48ef37a2f675d51bce86ad92c2218ca6f",
+        "2c1125c5e435b977e9ce14a19d51a6004a37c6725798c36e944811a4a96b4d80"
+      ]
+    }
+  ]
+}

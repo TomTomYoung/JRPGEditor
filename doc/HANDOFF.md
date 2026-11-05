@@ -23,6 +23,8 @@ doc/progress.md
 doc/asset-production-plan.md
 ```
 
+素材工程10.61で[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を決定しました。次の10.62では、歩行と同じ足元の基準で待機4方向の候補原稿（32px・16px各4枚）を制作します。
+
 ---
 
 ## 素材制作方式の原則

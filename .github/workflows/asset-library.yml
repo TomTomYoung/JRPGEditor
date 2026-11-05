@@ -35,6 +35,8 @@ jobs:
         run: |
           python assets/characters/king-generated-r001/build.py --check
           python assets/characters/princess-generated-r001/build.py --check
+      - name: Verify hero action source references
+        run: python assets/production/hero-actions-scope-r001/verify.py
       - name: Bound Ubuntu dependency downloads
         run: |
           # The Azure HTTP mirror can stall before Playwright reaches browser tests.

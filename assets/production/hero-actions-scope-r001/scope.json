@@ -1,0 +1,152 @@
+{
+  "base_commit": "86a419a87750537b0e0cf201f21538688343e988",
+  "stage": "10.61",
+  "status": "production_plan",
+  "gameplay_applied": false,
+  "walk": {
+    "collections": {
+      "16": "hero-generated-r001-16",
+      "32": "hero-generated-r001-32"
+    },
+    "directions": {
+      "down": [
+        0,
+        1
+      ],
+      "left": [
+        2,
+        3
+      ],
+      "right": [
+        4,
+        5
+      ],
+      "up": [
+        6,
+        7
+      ]
+    },
+    "durations_ms": [
+      180,
+      180
+    ],
+    "loop": true
+  },
+  "effects": {
+    "collections": {
+      "32": "battle-effect-basic-generated-r001-32",
+      "64": "battle-effect-basic-generated-r001-64"
+    },
+    "layout": "assets/battle/effects/battle-effect-basic-generated-r001/battle-effect-layout.json",
+    "selected": {
+      "physical_hit": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "durations_ms": [
+          80,
+          80,
+          120,
+          120
+        ],
+        "anchor": "target_center"
+      },
+      "heal": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "durations_ms": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "anchor": "target_bottom_center"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "surface": "map",
+      "facing": "retain",
+      "entry": "movement stops",
+      "temporary": "hold facing walk phase 0 without advancing",
+      "sustained": "one grounded idle pose per facing",
+      "exit": "on movement or another visual action"
+    },
+    {
+      "id": "attack",
+      "surface": "enemy-focused battle preview",
+      "facing": "target effect has no actor facing",
+      "entry": "melee action begins",
+      "on_confirmed_hit": "play physical_hit at target center once",
+      "exit": "hide effect after 400 ms",
+      "actor_visible_extension": "only if a separate actor view is specified: facing idle -> windup -> strike -> facing idle"
+    },
+    {
+      "id": "item_use",
+      "surface": "map with hero visible",
+      "facing": "retain",
+      "entry": "confirmed use",
+      "sequence": [
+        "facing idle",
+        "one chest-level hand gesture",
+        "facing idle"
+      ],
+      "exit": "restore current facing on completion or cancellation",
+      "props": "separate item art only when item and display are defined",
+      "healing_effect": "optional heal on its target only for a successful heal in the battle layout"
+    },
+    {
+      "id": "hurt",
+      "surface": "map with hero visible",
+      "facing": "retain",
+      "entry": "positive damage confirmed",
+      "sequence": [
+        "hold displayed pose",
+        "lower actor opacity once",
+        "restore pose and original opacity"
+      ],
+      "feedback_ms": 120,
+      "feedback_opacity_multiplier": 0.5,
+      "exit": "restore on timeout, interruption, or map change"
+    }
+  ],
+  "next_batch": {
+    "stage": "10.62",
+    "subject": "hero_idle",
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "new_poses_per_direction": 1,
+    "sizes": [
+      32,
+      16
+    ],
+    "new_png_count": 8,
+    "foot_anchors": {
+      "16": [
+        8,
+        15
+      ],
+      "32": [
+        16,
+        30
+      ]
+    },
+    "derive_16_from": "completed_32",
+    "palette_reference": "assets/characters/hero-generated-r001/source/conversion.json",
+    "status": "planned_candidate",
+    "user_approved": false
+  }
+}
