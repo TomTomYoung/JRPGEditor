@@ -616,5 +616,143 @@ class AssetLibraryTests(unittest.TestCase):
         expect(page.locator('#dirtyState')).to_have_text('clean')
         self.assertFalse(self.errors)
 
+    def open_seam_preview(self, zoom=1):
+        self.page.locator('#seamPanel summary').click()
+        self.page.locator('#seamZoom').evaluate("(e,z) => { e.value=z; e.dispatchEvent(new Event('input',{bubbles:true})); }",str(zoom))
+        expect(self.page.locator('#seamStatus')).to_contain_text('中央 #')
+
+    def seam_image(self):
+        data = self.page.locator('#seamCanvas').evaluate('''c => ({width:c.width,height:c.height,
+            pixels:Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data)})''')
+        return Image.frombytes('RGBA',(data['width'],data['height']),bytes(data['pixels']))
+
+    def test_34_seam_neighbors_zoom_grid_and_reset_do_not_modify_tiles(self):
+        self.load_tile_fixture()
+        page = self.page
+        manifest_before = json.loads(self.download_bytes('#exportManifest'))
+        atlas_before = Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes()
+        self.open_seam_preview()
+        choices = {'NW':'9','N':'blank','NE':'2','W':'9','E':'9','SW':'blank','S':'2','SE':'9'}
+        for position, value in choices.items(): page.locator('#seam'+position).select_option(value)
+        expected = Image.new('RGBA',(24,24))
+        for i, color in enumerate(['blue',None,'red','blue','red','blue',None,'red','blue']):
+            if color: expected.paste(color,((i%3)*8,(i//3)*8,(i%3+1)*8,(i//3+1)*8))
+        self.assertEqual(self.seam_image().tobytes(),expected.tobytes())
+        page.locator('#seamZoom').evaluate("e => { e.value='6'; e.dispatchEvent(new Event('input',{bubbles:true})); }")
+        enlarged = expected.resize((144,144),Image.Resampling.NEAREST)
+        self.assertEqual(self.seam_image().tobytes(),enlarged.tobytes())
+        page.locator('#seamGrid').check()
+        self.assertNotEqual(self.seam_image().tobytes(),enlarged.tobytes())
+        page.locator('#seamGrid').uncheck()
+        self.assertEqual(self.seam_image().tobytes(),enlarged.tobytes())
+        page.locator('#resetSeamNeighbors').click()
+        self.assertEqual(self.seam_image().tobytes(),Image.new('RGBA',(144,144),'red').tobytes())
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),manifest_before)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),atlas_before)
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        self.assertFalse(self.errors)
+
+    def test_35_seam_preview_tracks_pixel_edits_undo_redo_and_repacking(self):
+        self.load_tile_fixture()
+        page = self.page
+        self.open_seam_preview()
+        page.locator('#seamN').select_option('blank'); page.locator('#seamE').select_option('9')
+        before = self.seam_image().tobytes()
+        def paint(x,y,color):
+            page.locator('#chipColor').evaluate('(e,color) => e.value=color',color)
+            page.locator('#chipTool').select_option('pen')
+            zoom = int(page.locator('#chipZoom').input_value())
+            page.locator('#chipCanvas').click(position={'x':(x+.5)*zoom,'y':(y+.5)*zoom})
+        paint(7,4,'#00ff00')
+        edited = self.seam_image()
+        self.assertEqual(edited.getpixel((15,12)),(0,255,0,255))  # center right edge
+        self.assertEqual(edited.getpixel((7,12)),(0,255,0,255))   # linked-to-center neighbor
+        self.assertEqual(edited.getpixel((23,12)),(0,0,255,255))  # fixed ID 9
+        page.locator('#chipUndo').click()
+        self.assertEqual(self.seam_image().tobytes(),before)
+        page.locator('#chipRedo').click()
+        self.assertEqual(self.seam_image().tobytes(),edited.tobytes())
+        page.locator('#tileLibrary button').nth(1).click()
+        expect(page.locator('#seamCenter')).to_contain_text('#9')
+        paint(0,4,'#ffff00')
+        page.locator('#tileLibrary button').first.click()
+        current = self.seam_image()
+        self.assertEqual(current.getpixel((16,12)),(255,255,0,255))
+        self.assertEqual(current.getpixel((15,12)),(0,255,0,255))
+        page.locator('#packColumns').fill('1'); page.locator('#repackBtn').click()
+        self.assertEqual(self.seam_image().tobytes(),current.tobytes())
+        expect(page.locator('#seamE')).to_have_value('9')
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc = json.loads(bundle.read('manifest.json'))
+            red = Image.open(io.BytesIO(bundle.read('chips/2.png'))).convert('RGBA')
+            blue = Image.open(io.BytesIO(bundle.read('chips/9.png'))).convert('RGBA')
+        self.assertEqual([t['id'] for t in doc['tiles']],[2,9])
+        self.assertEqual(red.getpixel((7,4)),(0,255,0,255))
+        self.assertEqual(blue.getpixel((0,4)),(255,255,0,255))
+        self.assertNotIn('seam',json.dumps(doc))
+        self.assertFalse(self.errors)
+
+    def test_36_deleted_neighbors_and_document_switch_cannot_show_old_pixels(self):
+        self.load_tile_fixture()
+        page = self.page
+        self.open_seam_preview()
+        page.locator('#seamN').select_option('9'); page.locator('#seamE').select_option('blank')
+        page.locator('#tileLibrary button').nth(1).click()
+        self.upload_json('#usageMapFile','usage.json',{'width':1,'height':1,'tileset':'town',
+            'cells':[{'x':0,'y':0,'tile_id':2}]})
+        expect(page.locator('#deleteTile')).to_be_enabled()
+        page.locator('#deleteTile').click()
+        expect(page.locator('#seamN')).to_have_value('9')
+        expect(page.locator('#seamN option:checked')).to_contain_text('削除済み')
+        expect(page.locator('#seamStatus')).to_contain_text('画像なし: 上 #9')
+        self.assertEqual(self.seam_image().getpixel((8,0)),(0,0,0,0))
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tileId')).to_have_value('10')
+        expect(page.locator('#seamStatus')).to_contain_text('上 #9')
+        fresh = {'format':'dq1editor-tileset','version':1,'tileset_id':'fresh','name':'Fresh',
+            'tile_size':{'width':8,'height':8},'atlas':{'image':'atlas.png','width':8,'height':8,'margin':0,'spacing':0,'packing':'manual'},
+            'tiles':[{'id':9,'rect':{'x':0,'y':0,'w':8,'h':8}}], 'animations':[],'autotiles':[],'groups':[]}
+        self.upload_json('#manifestFile','fresh.json',fresh)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        for position in ('NW','N','NE','W','E','SW','S','SE'):
+            expect(page.locator('#seam'+position)).to_have_value('center')
+        expect(page.locator('#seamStatus')).to_contain_text('画像なし:')
+        self.assertEqual(self.seam_image().tobytes(),bytes(24*24*4))
+        stream = io.BytesIO(); Image.new('RGBA',(8,8),'cyan').save(stream,format='PNG')
+        page.locator('#atlasFile').set_input_files({'name':'fresh.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        self.assertEqual(self.seam_image().tobytes(),Image.new('RGBA',(24,24),'cyan').tobytes())
+        page.locator('#tileLibrary button').first.click(modifiers=['Control'])
+        expect(page.locator('#seamCenter')).to_have_text('タイル未選択')
+        self.assertEqual(self.seam_image().size,(1,1))
+        expect(page.locator('#seamN')).to_be_disabled()
+        self.assertFalse(self.errors)
+
+    def test_37_rectangular_tiles_and_transparency_keep_their_shape_in_seam_preview(self):
+        page = self.page
+        page.goto(self.base+'tileset.html')
+        doc = {'format':'dq1editor-tileset','version':1,'tileset_id':'rectangular','name':'Rectangular',
+            'tile_size':{'width':4,'height':2},'atlas':{'image':'atlas.png','width':8,'height':2,'margin':0,'spacing':0,'packing':'manual'},
+            'tiles':[{'id':i,'rect':{'x':i*4,'y':0,'w':4,'h':2}} for i in (0,1)],'animations':[],'autotiles':[],'groups':[]}
+        self.upload_json('#manifestFile','rectangular.json',doc)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        atlas = Image.new('RGBA',(8,2))
+        atlas.putpixel((0,0),(255,0,0,255)); atlas.putpixel((3,1),(255,255,0,128))
+        atlas.paste('blue',(4,0,8,2))
+        stream=io.BytesIO(); atlas.save(stream,format='PNG')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        self.open_seam_preview(2)
+        page.locator('#seamE').select_option('1')
+        expected = Image.new('RGBA',(12,6))
+        for i in range(9):
+            crop = atlas.crop((4,0,8,2) if i == 5 else (0,0,4,2))
+            expected.paste(crop,((i%3)*4,(i//3)*2))
+        actual = self.seam_image()
+        self.assertEqual(actual.size,(24,12))
+        self.assertEqual(actual.tobytes(),expected.resize((24,12),Image.Resampling.NEAREST).tobytes())
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        self.assertFalse(self.errors)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

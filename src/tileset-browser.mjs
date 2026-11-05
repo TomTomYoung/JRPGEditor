@@ -6,6 +6,7 @@ import { moveTileRect, resizeAtlas, assertAtlasSize, swapTileRects, applyAtlasLa
 import { drawLine, drawRectangle, flipPixels, floodFill, getPixel, paintPixel, replaceColor, rotatePixels } from "./pixel-editor-core.mjs";
 import { removeAnimation, resolveAnimationFrame, upsertAnimation } from "./tileset-animation.mjs";
 import { removeAutotile, upsertAutotile } from "./tileset-autotile.mjs";
+import { buildSeamPreview } from "./tileset-seam-preview.mjs";
 
 import { deleteUnusedTile, readUsageMaps } from "./tileset-map-refs.mjs";
 
@@ -14,6 +15,8 @@ let usage = null, usageRequest = 0, manifestRequest = 0, manifestReferences = []
 let atlasDrag = null;
 let slicePixels = null, sliceRequest = 0;
 const selectedSliceIndices = new Set();
+const seamPositions = { nw: "左上", n: "上", ne: "右上", w: "左", e: "右", sw: "左下", s: "下", se: "右下" };
+let seamNeighbors = Object.fromEntries(Object.keys(seamPositions).map(position => [position, "center"]));
 function updateUsage() {
   const tile = selectedTile();
   $("tileUsage").textContent = usage && tile
@@ -39,7 +42,7 @@ function drawAtlas(){const c=$("atlasCanvas"),ctx=c.getContext("2d"),z=Number($(
 function tileCanvas(tile){const c=document.createElement("canvas");c.width=tile.rect.w;c.height=tile.rect.h;const source=atlasSource();if(source)c.getContext("2d").drawImage(source,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,0,0,c.width,c.height);return c}
 function renderLibrary(){const root=$("tileLibrary");root.replaceChildren();if(!manifest)return root.innerHTML='<div class="empty">No tiles</div>';const q=$("tileSearch").value.trim().toLowerCase(),g=$("tileGroup").value;const groups=[...new Set(manifest.tiles.map(t=>t.group).filter(Boolean))].sort();const old=g;$("tileGroup").innerHTML='<option value="">All groups</option>'+groups.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("tileGroup").value=groups.includes(old)?old:"";for(const tile of manifest.tiles){const hay=[tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();if(q&&!hay.includes(q)||g&&tile.group!==g)continue;const b=document.createElement("button");b.className="tile"+(selectedIds.has(tile.id)?" selected":"");b.append(tileCanvas(tile));const s=document.createElement("small");s.textContent=`#${tile.id} ${tile.name||"(unnamed)"}`;b.append(s);b.onclick=event=>selectTile(tile.id,event.ctrlKey||event.metaKey);root.append(b)}if(!root.children.length)root.innerHTML='<div class="empty">No matches</div>'}
 function escapeHtml(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function selectTile(id,additive=false){if(!additive)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();renderChipEditor()}
+function selectTile(id,additive=false){if(!additive)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();refreshSeamChoices();renderChipEditor()}
 function render(){
   if (manifest) {
     $("atlasWidth").value = manifest.atlas.width;
@@ -64,6 +67,7 @@ export async function loadManifestFile(file, repositoryPath) {
   manifestReferences = repositoryPath ? [repositoryPath, new URL(repositoryPath, document.baseURI).href] : [];
   if (file.name !== "manifest.json") manifestReferences.push(file.name);
   manifest = next;
+  seamNeighbors = Object.fromEntries(Object.keys(seamPositions).map(position => [position, "center"]));
   atlasDrag = null;
   swapFrom = null;
   $("swapBtn").textContent = "Swap with selected…";
@@ -314,6 +318,7 @@ function colorHex(rgba) { return `#${rgba.slice(0,3).map(value => value.toString
 function commitChipPixels(pixels) { pixelsById.set(selectedId, pixels); setDirty(); renderChipEditor(); drawAtlas(); renderLibrary(); }
 function chipPoint(event) { const tile = selectedTile(), rect = chipCanvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(tile.rect.w - 1, Math.floor((event.clientX - rect.left) / rect.width * tile.rect.w))), y: Math.max(0, Math.min(tile.rect.h - 1, Math.floor((event.clientY - rect.top) / rect.height * tile.rect.h))) }; }
 function renderChipEditor() {
+  drawSeamPreview();
   const tile = selectedTile(), pixels = selectedPixels(), zoom = Number($("chipZoom").value);
   if (!tile || !pixels) { chipCanvas.width = 192; chipCanvas.height = 192; chipContext.clearRect(0,0,192,192); $("chipPalette").replaceChildren(); return; }
   chipCanvas.width = tile.rect.w * zoom; chipCanvas.height = tile.rect.h * zoom;
@@ -328,6 +333,61 @@ function renderChipEditor() {
   const colors = new Map(); for(let i=0;i<pixels.length;i+=4){if(!pixels[i+3])continue;const rgba=[...pixels.subarray(i,i+4)],key=rgba.join(",");colors.set(key,rgba)}
   $("chipPalette").replaceChildren(...[...colors.values()].slice(0,32).map(rgba=>{const button=document.createElement("button");button.title=rgba.join(", ");button.style.cssText=`background:${colorHex(rgba)};width:28px;height:28px;padding:0`;button.onclick=()=>{$("chipColor").value=colorHex(rgba)};return button}));
 }
+function refreshSeamChoices() {
+  const tile = selectedTile(), tiles = manifest?.tiles ?? [];
+  $("seamCenter").textContent = tile ? `中央 #${tile.id}${tile.name ? " " + tile.name : ""}` : "タイル未選択";
+  for (const position of Object.keys(seamPositions)) {
+    const select = $("seam" + position.toUpperCase()), choice = seamNeighbors[position];
+    const options = [new Option("中央と同じ", "center"), new Option("空白", "blank"),
+      ...tiles.map(tile => new Option(`#${tile.id}${tile.name ? " " + tile.name : ""}`, String(tile.id)))];
+    if (typeof choice === "number" && !tiles.some(tile => tile.id === choice)) options.push(new Option(`#${choice}（削除済み）`, String(choice)));
+    select.replaceChildren(...options); select.value = choice === null ? "blank" : String(choice);
+    select.disabled = !tile;
+  }
+  $("resetSeamNeighbors").disabled = !tile;
+}
+function drawSeamPreview() {
+  if (!$("seamPanel").open) return;
+  const canvas = $("seamCanvas"), tile = selectedTile(), zoom = Number($("seamZoom").value);
+  $("seamZoomValue").textContent = `${zoom}×`;
+  if (!tile) { canvas.width = canvas.height = 1; $("seamStatus").textContent = "タイルと画像を読み込んでください。"; return; }
+  try {
+    const preview = buildSeamPreview({ tileWidth: tile.rect.w, tileHeight: tile.rect.h,
+      centerId: tile.id, neighbors: seamNeighbors, pixelsById });
+    assertAtlasSize(preview.width * zoom, preview.height * zoom);
+    canvas.width = preview.width * zoom; canvas.height = preview.height * zoom;
+    const source = document.createElement("canvas"); source.width = preview.width; source.height = preview.height;
+    source.getContext("2d").putImageData(new ImageData(preview.pixels, preview.width, preview.height), 0, 0);
+    const context = canvas.getContext("2d"); context.imageSmoothingEnabled = false;
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    if ($("seamGrid").checked) {
+      context.strokeStyle = "#fbbf24"; context.lineWidth = 1; context.beginPath();
+      for (let i = 1; i < 3; i++) {
+        context.moveTo(i * tile.rect.w * zoom + .5, 0); context.lineTo(i * tile.rect.w * zoom + .5, canvas.height);
+        context.moveTo(0, i * tile.rect.h * zoom + .5); context.lineTo(canvas.width, i * tile.rect.h * zoom + .5);
+      }
+      context.stroke();
+    }
+    $("seamStatus").textContent = preview.missing.length
+      ? "画像なし: " + preview.missing.map(({position,id}) => `${position === "center" ? "中央" : seamPositions[position]} #${id}`).join(" / ")
+      : `中央 #${tile.id} / ${tile.rect.w} × ${tile.rect.h}px / ${zoom}倍`;
+  } catch (error) { canvas.width = canvas.height = 1; $("seamStatus").textContent = `表示できません: ${error.message}`; }
+}
+for (const position of Object.keys(seamPositions)) {
+  $("seam" + position.toUpperCase()).onchange = event => {
+    const value = event.target.value;
+    seamNeighbors[position] = value === "center" ? "center" : value === "blank" ? null : Number(value);
+    drawSeamPreview();
+  };
+}
+$("seamZoom").oninput = drawSeamPreview;
+$("seamPanel").ontoggle = drawSeamPreview;
+$("seamGrid").onchange = drawSeamPreview;
+$("resetSeamNeighbors").onclick = () => {
+  seamNeighbors = Object.fromEntries(Object.keys(seamPositions).map(position => [position, "center"]));
+  refreshSeamChoices(); drawSeamPreview();
+};
+refreshSeamChoices();
 function applyChipTool(from, to, tool) { const tile=selectedTile(), pixels=selectedPixels(), color=tool==="eraser"?[0,0,0,0]:rgbaFromInput(); if(!tile||!pixels)return pixels; if(tool==="pen"||tool==="eraser")return drawLine(pixels,tile.rect.w,tile.rect.h,from,to,color); if(tool==="line")return drawLine(pixels,tile.rect.w,tile.rect.h,from,to,color); if(tool==="rectangle")return drawRectangle(pixels,tile.rect.w,tile.rect.h,from,to,color); return pixels; }
 chipCanvas.addEventListener("mousedown", event => { if(event.button!==0||!selectedPixels())return; const point=chipPoint(event),tool=$("chipTool").value; if(tool==="picker"){const rgba=getPixel(selectedPixels(),selectedTile().rect.w,selectedTile().rect.h,point.x,point.y);if(rgba)$("chipColor").value=colorHex(rgba);return} pushChipHistory(); chipDragStart=chipLastPoint=point; if(tool==="fill"){commitChipPixels(floodFill(selectedPixels(),selectedTile().rect.w,selectedTile().rect.h,point.x,point.y,rgbaFromInput()));return} chipDragging=true; if(tool==="pen"||tool==="eraser")commitChipPixels(applyChipTool(point,point,tool)); });
 chipCanvas.addEventListener("mousemove", event => { if(!selectedTile())return; const point=chipPoint(event); $("chipPoint").textContent=`(${point.x}, ${point.y})`; if(!chipDragging)return; const tool=$("chipTool").value;if(tool==="pen"||tool==="eraser"){commitChipPixels(applyChipTool(chipLastPoint,point,tool));chipLastPoint=point} });
