@@ -34,6 +34,12 @@
       <label>高さ (px)<input id="atlasHeight" type="number" min="1" style="width:80px"></label>
       <button id="resizeAtlas">寸法を適用</button><button id="appendColumn">列を追加</button><button id="appendRow">行を追加</button>
     </div>
+    <div class="toolbar">
+      <label><input id="showEmptySlots" type="checkbox">空き枠を表示・選択</label>
+      <button id="moveTileToSlot" disabled>選択タイルをここへ移動</button><button id="duplicateTileToSlot" disabled>ここへ複製</button>
+      <button id="addBlankAtSlot" disabled>ここに空白タイル</button><button id="clearAtlasSlot" disabled>枠の選択解除</button>
+    </div>
+    <p id="atlasSlotStatus" class="hint" role="status">空き枠を表示すると、未使用の枠をクリックして配置できます。</p>
     <div class="canvas-wrap"><canvas id="atlasCanvas" width="512" height="320"></canvas></div>
     <p class="hint">Tileをクリックして選択。ドラッグで移動、Propertiesで座標を指定できます。repack/swap/moveでも論理IDは変わりません。</p>
     <h3>Map Chip Pixel Editor</h3>
