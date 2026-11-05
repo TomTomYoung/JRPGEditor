@@ -56,6 +56,29 @@ export function sliceImageGrid({
   return { columns: columnCount, rows: rowCount, slices };
 }
 
+/** Inspect source RGBA at full resolution. RGB never determines whether a cell is empty. */
+export function classifySliceTransparency(slices, { imageWidth, imageHeight, pixels } = {}) {
+  integer(imageWidth, "imageWidth", { positive: true });
+  integer(imageHeight, "imageHeight", { positive: true });
+  if (!Array.isArray(slices)) throw new TypeError("slices must be an array");
+  if (!(pixels instanceof Uint8Array || pixels instanceof Uint8ClampedArray) || pixels.length !== imageWidth * imageHeight * 4) {
+    throw new TypeError("pixels must contain exactly imageWidth × imageHeight RGBA bytes");
+  }
+  return slices.map(slice => {
+    const rect = slice.rect;
+    integer(rect?.x, "rect.x"); integer(rect?.y, "rect.y");
+    integer(rect?.w, "rect.w", { positive: true }); integer(rect?.h, "rect.h", { positive: true });
+    if (rect.x + rect.w > imageWidth || rect.y + rect.h > imageHeight) throw new RangeError("Slice exceeds image bounds");
+    let transparent = true;
+    for (let y = rect.y; y < rect.y + rect.h && transparent; y++) {
+      for (let x = rect.x; x < rect.x + rect.w; x++) {
+        if (pixels[(y * imageWidth + x) * 4 + 3] !== 0) { transparent = false; break; }
+      }
+    }
+    return { ...slice, transparent };
+  });
+}
+
 /** Assign stable IDs to selected slices. Compatibility mode retains row-major holes. */
 export function assignSliceIds(slices, { existingIds = [], firstId, preserveIndexGaps = false } = {}) {
   if (!Array.isArray(slices) || !Array.isArray(existingIds)) throw new TypeError("slices and existingIds must be arrays");

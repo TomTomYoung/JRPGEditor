@@ -451,5 +451,170 @@ class AssetLibraryTests(unittest.TestCase):
         self.assertEqual(pixels.getpixel((0,0)),(255,0,0,255))
         self.assertFalse(self.errors)
 
+    def upload_slice_image(self, image, name='slice.png', format='PNG'):
+        stream = io.BytesIO(); image.save(stream, format=format)
+        self.page.locator('#sliceFile').set_input_files({'name':name,
+            'mimeType':'image/jpeg' if format == 'JPEG' else 'image/png', 'buffer':stream.getvalue()})
+
+    def test_30_transparent_slices_keep_source_indices_ids_and_exported_pixels(self):
+        self.load_tile_fixture()
+        page = self.page
+        for field, value in [('sliceW',8),('sliceH',8),('sliceOffsetX',1),('sliceOffsetY',1),
+                ('sliceMargin',1),('sliceSpacingX',2),('sliceSpacingY',2)]:
+            page.locator('#'+field).fill(str(value))
+        source = Image.new('RGBA',(31,21))
+        source.paste((100,150,200,0),(2,2,10,10))  # invisible RGB must not keep a cell
+        source.paste((255,0,255,255),(12,2,20,10))
+        source.putpixel((29,9),(255,255,255,1))  # last pixel of cell 2, faint but present
+        source.paste((0,255,0,255),(12,12,20,20))
+        source.putpixel((0,0),(255,255,255,255))  # margin
+        source.putpixel((10,12),(255,255,255,255))  # spacing next to empty cell 3
+        self.upload_slice_image(source)
+        expect(page.locator('#sliceChecks input')).to_have_count(6)
+        expect(page.locator('#skipTransparentSlices')).not_to_be_checked()
+        expect(page.locator('#sliceSummary')).to_have_text('全6セル / 透明除外0セル / 取込予定6セル')
+        page.locator('#skipTransparentSlices').check()
+        expect(page.locator('#sliceSummary')).to_have_text('全6セル / 透明除外3セル / 取込予定3セル')
+        for i in (0,3,5):
+            expect(page.locator(f'#sliceChecks input[data-index="{i}"]')).to_be_disabled()
+            expect(page.locator(f'#sliceChecks input[data-index="{i}"]')).not_to_be_checked()
+        page.locator('#sliceChecks input[data-index="4"]').uncheck()
+        page.locator('#skipTransparentSlices').uncheck()
+        expect(page.locator('#sliceSummary')).to_contain_text('取込予定5セル')
+        page.locator('#skipTransparentSlices').check()
+        expect(page.locator('#sliceSummary')).to_contain_text('取込予定2セル')
+        page.locator('#selectAllSlices').click()
+        expect(page.locator('#sliceSummary')).to_contain_text('取込予定3セル')
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#importSlices').click()
+        expect(page.locator('#message')).to_have_text('Imported 3 slices')
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            saved = json.loads(bundle.read('manifest.json'))
+            atlas_bytes = bundle.read('atlas.png')
+            atlas = Image.open(io.BytesIO(atlas_bytes)).convert('RGBA')
+            self.assertEqual([t['id'] for t in saved['tiles']],[2,9,10,11,12])
+            self.assertEqual(saved['last_tile_id'],12)
+            expected = {2:Image.new('RGBA',(8,8),'red'), 9:Image.new('RGBA',(8,8),'blue'),
+                10:source.crop((12,2,20,10)),11:source.crop((22,2,30,10)),12:source.crop((12,12,20,20))}
+            for tile in saved['tiles']:
+                id_ = tile['id']; r = tile['rect']
+                chip = Image.open(io.BytesIO(bundle.read(f'chips/{id_}.png'))).convert('RGBA')
+                self.assertEqual(chip.tobytes(),expected[id_].tobytes())
+                self.assertEqual(atlas.crop((r['x'],r['y'],r['x']+r['w'],r['y']+r['h'])).tobytes(),chip.tobytes())
+        self.upload_json('#manifestFile','town.manifest.json',saved)
+        expect(page.locator('#message')).to_contain_text('Manifest loaded')
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('Atlas loaded')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tileId')).to_have_value('13')
+        self.assertFalse(self.errors)
+
+    def test_31_empty_selection_all_transparent_and_opaque_black_source(self):
+        page = self.page
+        page.goto(self.base + 'tileset.html')
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        self.upload_slice_image(Image.new('RGBA',(16,8)))
+        expect(page.locator('#sliceSummary')).to_contain_text('取込予定2セル')
+        page.locator('#skipTransparentSlices').check()
+        expect(page.locator('#sliceSummary')).to_have_text('全2セル / 透明除外2セル / 取込予定0セル')
+        expect(page.locator('#importSlices')).to_be_disabled()
+        expect(page.locator('#selectAllSlices')).to_be_disabled()
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#skipTransparentSlices').uncheck()
+        for checkbox in page.locator('#sliceChecks input').all(): checkbox.uncheck()
+        expect(page.locator('#importSlices')).to_be_disabled()
+        page.locator('#selectAllSlices').click()
+        page.locator('#importSlices').click()
+        self.assertEqual([t['id'] for t in json.loads(self.download_bytes('#exportManifest'))['tiles']],[0,1])
+        page.locator('#sliceColumns').fill('3')
+        expect(page.locator('#sliceSummary')).to_contain_text('exceeds image bounds')
+        expect(page.locator('#sliceChecks input')).to_have_count(0)
+        expect(page.locator('#importSlices')).to_be_disabled()
+        page.locator('#sliceColumns').fill('')
+        expect(page.locator('#sliceChecks input')).to_have_count(2)
+        page.locator('#skipTransparentSlices').check()
+        self.upload_slice_image(Image.new('RGB',(16,8),'black'),'black.jpg','JPEG')
+        expect(page.locator('#sliceSummary')).to_have_text('全2セル / 透明除外0セル / 取込予定2セル')
+        page.locator('#importSlices').click()
+        self.assertEqual([t['id'] for t in json.loads(self.download_bytes('#exportManifest'))['tiles']],[0,1,2,3])
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)),(0,0,0,255))
+        self.assertFalse(self.errors)
+
+    def test_32_failed_slice_import_preserves_existing_pixels_and_id_watermark(self):
+        self.load_tile_fixture()
+        page = self.page
+        before = json.loads(self.download_bytes('#exportManifest'))
+        atlas_before = Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes()
+        page.locator('#sliceW').fill('4'); page.locator('#sliceH').fill('4')
+        page.locator('#skipTransparentSlices').check()
+        self.upload_slice_image(Image.new('RGBA',(16,8),'green'))
+        expect(page.locator('#sliceSummary')).to_contain_text('取込予定8セル')
+        page.locator('#importSlices').click()
+        expect(page.locator('#message')).to_contain_text('must match manifest tile_size')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        page.locator('#packColumns').fill('0')
+        page.locator('#importSlices').click()
+        expect(page.locator('#message')).to_contain_text('positive integer')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),atlas_before)
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        page.locator('#packColumns').fill('2')
+        page.locator('#importSlices').click()
+        saved = json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual([t['id'] for t in saved['tiles']],[2,9,10,11])
+        self.assertEqual(saved['last_tile_id'],11)
+        self.assertFalse(self.errors)
+
+    def test_33_slice_source_switch_clear_and_failure_discard_old_preview(self):
+        self.load_tile_fixture()
+        page = self.page
+        before = json.loads(self.download_bytes('#exportManifest'))
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        page.locator('#skipTransparentSlices').check()
+        for action in ('replace','clear'):
+            with self.subTest(action=action):
+                # Hold one native image src assignment; decoding and the app handler stay real.
+                page.evaluate('''() => {
+                  const proto = HTMLImageElement.prototype, d = Object.getOwnPropertyDescriptor(proto,'src');
+                  window.sliceDecodeWaiting = false;
+                  Object.defineProperty(proto,'src',{...d,set(value) {
+                    if (!value.startsWith('data:image/')) return d.set.call(this,value);
+                    Object.defineProperty(proto,'src',d);
+                    window.sliceDecodeWaiting = true;
+                    window.releaseSliceDecode = () => d.set.call(this,value);
+                  }});
+                  const input = document.querySelector('#sliceFile'), change = input.onchange;
+                  input.onchange = function(event) {
+                    input.onchange = change;
+                    window.slowSlice = change.call(this,event); return window.slowSlice;
+                  };
+                }''')
+                self.upload_slice_image(Image.new('RGBA',(8,8),'red'),'slow.png')
+                page.wait_for_function('window.sliceDecodeWaiting')
+                expect(page.locator('#sliceChecks input')).to_have_count(0)
+                expect(page.locator('#importSlices')).to_be_disabled()
+                if action == 'replace':
+                    newer = Image.new('RGBA',(16,8)); newer.paste('blue',(8,0,16,8))
+                    self.upload_slice_image(newer,'newer.png')
+                    expect(page.locator('#sliceSummary')).to_have_text('全2セル / 透明除外1セル / 取込予定1セル')
+                else:
+                    page.locator('#sliceFile').set_input_files([])
+                    expect(page.locator('#sliceSummary')).to_have_text('切り出す画像を選択してください。')
+                message = page.locator('#sliceSummary').inner_text()
+                canvas = page.locator('#sliceCanvas').evaluate('c => c.toDataURL()')
+                page.evaluate('async () => { window.releaseSliceDecode(); await window.slowSlice; }')
+                expect(page.locator('#sliceSummary')).to_have_text(message)
+                self.assertEqual(page.locator('#sliceCanvas').evaluate('c => c.toDataURL()'),canvas)
+        self.upload_slice_image(Image.new('RGBA',(8,8),'green'))
+        expect(page.locator('#importSlices')).to_be_enabled()
+        page.locator('#sliceFile').set_input_files({'name':'broken.png','mimeType':'image/png','buffer':b'broken png'})
+        expect(page.locator('#sliceSummary')).to_contain_text('画像を読み込めません')
+        expect(page.locator('#sliceChecks input')).to_have_count(0)
+        expect(page.locator('#importSlices')).to_be_disabled()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
+        expect(page.locator('#dirtyState')).to_have_text('clean')
+        self.assertFalse(self.errors)
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

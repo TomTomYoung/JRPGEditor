@@ -1,6 +1,6 @@
 import { appendTiles, createTileset, withTileRects } from "./tileset-model.mjs";
 import { parseTileset, serializeTileset, validateTileset } from "./tileset-validation.mjs";
-import { sliceImageGrid } from "./tileset-slicer.mjs";
+import { classifySliceTransparency, sliceImageGrid } from "./tileset-slicer.mjs";
 import { packCompact, packRowMajor } from "./tileset-packer.mjs";
 import { moveTileRect, resizeAtlas, assertAtlasSize, swapTileRects, applyAtlasLayout, buildAtlasPixels } from "./tileset-atlas.mjs";
 import { drawLine, drawRectangle, flipPixels, floodFill, getPixel, paintPixel, replaceColor, rotatePixels } from "./pixel-editor-core.mjs";
@@ -12,6 +12,8 @@ import { deleteUnusedTile, readUsageMaps } from "./tileset-map-refs.mjs";
 const $=id=>document.getElementById(id); let manifest=null,atlasImage=null,sliceImage=null,slices=[],selectedId=null,swapFrom=null,dirty=false; const pixelsById=new Map(), selectedIds=new Set();
 let usage = null, usageRequest = 0, manifestRequest = 0, manifestReferences = [];
 let atlasDrag = null;
+let slicePixels = null, sliceRequest = 0;
+const selectedSliceIndices = new Set();
 function updateUsage() {
   const tile = selectedTile();
   $("tileUsage").textContent = usage && tile
@@ -91,9 +93,81 @@ $("atlasFile").onchange = async event => {
   } catch (error) { if (request === atlasRequest && owner === manifestRequest) message(error.message, true); }
 };
 function sliceOptions(){const optional=id=>$(id).value?Number($(id).value):undefined;return{imageWidth:sliceImage.width,imageHeight:sliceImage.height,tileWidth:Number($("sliceW").value),tileHeight:Number($("sliceH").value),offsetX:Number($("sliceOffsetX").value),offsetY:Number($("sliceOffsetY").value),margin:Number($("sliceMargin").value),spacingX:Number($("sliceSpacingX").value),spacingY:Number($("sliceSpacingY").value),columns:optional("sliceColumns"),rows:optional("sliceRows")}}
-function previewSlices(){if(!sliceImage)return;try{const result=sliceImageGrid(sliceOptions());slices=result.slices;const c=$("sliceCanvas"),ctx=c.getContext("2d"),scale=Math.min(1,700/sliceImage.width);c.width=Math.max(1,sliceImage.width*scale);c.height=Math.max(1,sliceImage.height*scale);ctx.drawImage(sliceImage,0,0,c.width,c.height);ctx.strokeStyle="#38bdf8";ctx.fillStyle="rgba(0,0,0,.65)";ctx.font="11px sans-serif";for(const s of slices){ctx.strokeRect(s.rect.x*scale+.5,s.rect.y*scale+.5,s.rect.w*scale-1,s.rect.h*scale-1);ctx.fillText(s.index,s.rect.x*scale+2,s.rect.y*scale+11)}const checks=$("sliceChecks");checks.replaceChildren(...slices.map(s=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.checked=true;i.dataset.index=s.index;l.append(i,` ${s.index}`);return l}));$("importSlices").disabled=!slices.length;message(`${result.columns} × ${result.rows} slices`)}catch(error){slices=[];$("importSlices").disabled=true;message(error.message,true)}}
-$("sliceFile").onchange=async e=>{try{sliceImage=await loadImage(await readFile(e.target.files[0],"url"));previewSlices()}catch(error){message(error.message,true)}};for(const id of ["sliceW","sliceH","sliceOffsetX","sliceOffsetY","sliceMargin","sliceSpacingX","sliceSpacingY","sliceColumns","sliceRows"])$(id).oninput=previewSlices;
-$("selectAllSlices").onclick=()=>$("sliceChecks").querySelectorAll("input").forEach(i=>i.checked=true);
+function sliceExcluded(slice) { return $("skipTransparentSlices").checked && slice.transparent; }
+function chosenSlices() { return slices.filter(slice => !sliceExcluded(slice) && selectedSliceIndices.has(slice.index)); }
+function updateSliceSummary() {
+  const excluded = slices.filter(sliceExcluded).length, chosen = chosenSlices().length;
+  $("sliceSummary").textContent = `全${slices.length}セル / 透明除外${excluded}セル / 取込予定${chosen}セル`;
+  $("importSlices").disabled = chosen === 0;
+  $("selectAllSlices").disabled = slices.length === excluded;
+}
+function drawSlicePreview() {
+  const canvas = $("sliceCanvas"), ctx = canvas.getContext("2d"), scale = Math.min(1, 700 / sliceImage.width);
+  canvas.width = Math.max(1, sliceImage.width * scale); canvas.height = Math.max(1, sliceImage.height * scale);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sliceImage, 0, 0, canvas.width, canvas.height);
+  ctx.font = "11px sans-serif";
+  for (const slice of slices) {
+    const { x, y, w, h } = slice.rect, excluded = sliceExcluded(slice);
+    ctx.strokeStyle = excluded ? "#64748b" : "#38bdf8";
+    ctx.strokeRect(x * scale + .5, y * scale + .5, w * scale - 1, h * scale - 1);
+    ctx.fillStyle = excluded ? "#94a3b8" : "#38bdf8";
+    ctx.fillText(slice.index, x * scale + 2, y * scale + 11);
+  }
+}
+function renderSliceChoices() {
+  $("sliceChecks").replaceChildren(...slices.map(slice => {
+    const label = document.createElement("label"), input = document.createElement("input"), excluded = sliceExcluded(slice);
+    input.type = "checkbox"; input.dataset.index = slice.index;
+    input.disabled = excluded; input.checked = !excluded && selectedSliceIndices.has(slice.index);
+    input.onchange = () => {
+      if (input.checked) selectedSliceIndices.add(slice.index); else selectedSliceIndices.delete(slice.index);
+      updateSliceSummary();
+    };
+    label.append(input, ` ${slice.index}${excluded ? "（透明・除外）" : slice.transparent ? "（透明）" : ""}`);
+    return label;
+  }));
+  if (sliceImage) drawSlicePreview();
+  updateSliceSummary();
+}
+function clearSlicePreview(text) {
+  slices = []; selectedSliceIndices.clear();
+  $("sliceChecks").replaceChildren();
+  const canvas = $("sliceCanvas"); canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+  $("importSlices").disabled = true; $("selectAllSlices").disabled = true;
+  $("sliceSummary").textContent = text;
+}
+function previewSlices() {
+  if (!sliceImage) return;
+  try {
+    const options = sliceOptions(), result = sliceImageGrid(options);
+    slices = classifySliceTransparency(result.slices, { ...options, pixels: slicePixels });
+    selectedSliceIndices.clear(); slices.forEach(slice => selectedSliceIndices.add(slice.index));
+    renderSliceChoices();
+    message(`${result.columns} × ${result.rows} slices`);
+  } catch (error) { clearSlicePreview(error.message); message(error.message, true); }
+}
+$("sliceFile").onchange = async event => {
+  const request = ++sliceRequest, file = event.target.files[0];
+  sliceImage = slicePixels = null;
+  clearSlicePreview(file ? "画像を読み込み中…" : "切り出す画像を選択してください。");
+  if (!file) return;
+  try {
+    const image = await loadImage(await readFile(file, "url"));
+    if (request !== sliceRequest) return;
+    const pixels = extract(image, { x: 0, y: 0, w: image.width, h: image.height });
+    sliceImage = image; slicePixels = pixels;
+    previewSlices();
+  } catch (error) {
+    if (request === sliceRequest) { clearSlicePreview(error.message); message(error.message, true); }
+  }
+};
+for (const id of ["sliceW","sliceH","sliceOffsetX","sliceOffsetY","sliceMargin","sliceSpacingX","sliceSpacingY","sliceColumns","sliceRows"]) $(id).oninput = previewSlices;
+$("skipTransparentSlices").onchange = () => { if (sliceImage && slices.length) renderSliceChoices(); };
+$("selectAllSlices").onclick = () => {
+  slices.filter(slice => !sliceExcluded(slice)).forEach(slice => selectedSliceIndices.add(slice.index));
+  renderSliceChoices();
+};
 function packEditedTiles(candidate) {
   const layout = packRowMajor(candidate.tiles, {
     tileWidth: candidate.tile_size.width, tileHeight: candidate.tile_size.height,
@@ -124,7 +198,7 @@ function addTilePixels(base, entries, buffers) {
 }
 $("importSlices").onclick = () => {
   try {
-    const chosen = slices.filter(slice => $("sliceChecks").querySelector(`[data-index="${slice.index}"]`)?.checked);
+    const chosen = chosenSlices();
     if (!chosen.length) throw new Error("Select at least one slice");
     const base = manifest ?? newSliceTileset();
     const { width: w, height: h } = base.tile_size;
