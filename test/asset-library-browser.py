@@ -43,6 +43,9 @@ class AssetLibraryTests(unittest.TestCase):
         cls.browser.close();cls.play.stop();cls.server.shutdown();cls.server.server_close()
     def setUp(self):
         self.context=self.browser.new_context(viewport={'width':1500,'height':1000},accept_downloads=True)
+        # This legacy suite exercises advanced controls directly. The beginner suite
+        # separately checks their collapsed default and guide-based navigation.
+        self.context.add_init_script("document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.dq-advanced').forEach(d=>d.open=true))")
         self.page=self.context.new_page();self.errors=[]
         self.page.on('pageerror',lambda e:self.errors.append(str(e)))
     def tearDown(self):
@@ -1058,3 +1061,4 @@ class AssetLibraryTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
+

@@ -1,3 +1,7 @@
+# 初めて使う方へ
+
+[できること・画面の選び方・最初の操作・保存方法](../start.html)から始めてください。地図の絵と通行・仕掛けの設定は別です。編集画面の上部からも同じ案内を開けます。
+
 # DQ1Editor documentation
 
 最終更新: 2026-11-05 (JST)
@@ -274,3 +278,4 @@ git diff --check
 - map chip制作とTrack C editor hardeningは別作業
 
 詳細は [progress.md](./progress.md) と [asset-production-plan.md](./asset-production-plan.md) を参照します。
+

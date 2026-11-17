@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>素材管理 | DQ1Editor</title>
   <link rel="stylesheet" href="./src/asset-library.css">
+<link rel="stylesheet" href="./src/editor-guide.css">
 </head>
-<body>
+<body class="dq-page dq-assets">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" aria-current="page">素材を探す</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>使う素材を探す</strong><p>草地・建物・人物・モンスターなど、登録済みの絵を見て選べます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#collectionSearch">素材セットを選ぶ</a><p>セット名や種類で探し、左のセットをクリックします。</p></li><li><a href="#search">絵を選ぶ</a><p>中央の一覧で絵をクリックすると、右に拡大表示と保存ボタンが出ます。</p></li><li><a href="#savePNG">保存・編集へ進む</a><p>「この絵をPNG保存」で1枚を保存します。チップなら「このチップを編集」で素材入りの編集画面が別タブに開きます。</p></li></ol><p class="dq-note">素材を選ぶだけでは地図に配置されません。お気に入りと個人メモだけがこのブラウザーに保存されます。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
 <header class="topbar">
-  <a class="brand" href="./assets.html">DQ1EDITOR <span>ASSET LIBRARY</span></a>
-  <nav aria-label="エディター"><a href="./index.html" target="_blank" rel="noopener">マップ編集 ↗</a><a href="./tileset.html" target="_blank" rel="noopener">チップ・アトラス編集 ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像編集 ↗</a></nav>
+  <a class="brand" href="./assets.html">DQ1EDITOR <span>素材を探す</span></a>
+
 </header>
 <div class="workspace">
   <aside class="sidebar">
-    <p class="eyebrow">COLLECTIONS</p><h1>素材管理</h1>
+    <p class="eyebrow">素材セット</p><h1>素材を探す</h1>
     <p class="muted">確認して、選んで、編集へ。<br>保存済みの素材を直接読み込みます。</p>
     <label class="collection-filter">セットを検索<input id="collectionSearch" type="search" placeholder="セット名・ID・32pxなど" autocomplete="off"></label>
     <label class="collection-filter">種類<select id="collectionType"><option value="">すべて</option><option value="tileset">マップチップ・人物など</option><option value="monsters">モンスター</option></select></label>
@@ -35,7 +37,7 @@
   <main>
     <div id="notice" class="notice" role="status" aria-live="polite">素材カタログを読み込んでいます…</div>
     <div id="loadError" class="error" role="alert" hidden></div>
-    <div class="collection-head"><div><p class="eyebrow" id="collectionKind">REPOSITORY ASSETS</p><h2 id="collectionTitle">読み込み中</h2><p id="collectionInfo" class="muted"></p></div><span id="sourceStatus" class="badge"></span></div>
+    <div class="collection-head"><div><p class="eyebrow" id="collectionKind">登録済みの素材</p><h2 id="collectionTitle">読み込み中</h2><p id="collectionInfo" class="muted"></p></div><span id="sourceStatus" class="badge"></span></div>
     <div id="stats" class="stats" aria-label="コレクションの概要"></div>
     <section id="mapSection" class="panel" hidden>
       <div class="section-head"><h3>配置サンプル</h3><span class="muted">見た目の確認用・ゲームデータには適用しません</span></div>
@@ -50,7 +52,7 @@
         <label>表示<select id="mode"><option value="representatives">代表チップ</option><option value="all">全チップ・全フレーム</option><option value="animation">アニメーション</option></select></label>
         <label>個人確認<select id="reviewFilter"><option value="">すべて</option><option value="unreviewed">未確認</option><option value="keep">使用候補</option><option value="revise">要修正</option><option value="hold">保留</option><option value="stale">素材更新・再確認</option><option value="unchecked">画像未照合</option></select></label>
       </div>
-      <div class="controls"><label><input id="favoritesOnly" type="checkbox"> お気に入りのみ</label><label><input id="animate" type="checkbox"> アニメーションを再生</label><label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label>サムネイル <select id="thumbSize"><option value="48">小</option><option value="64" selected>中</option><option value="96">大</option></select></label><button id="exportList" class="quiet">表示中の一覧JSON</button></div>
+      <div class="controls"><label><input id="favoritesOnly" type="checkbox"> お気に入りのみ</label><label><input id="animate" type="checkbox"> アニメーションを再生</label><label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label>サムネイル <select id="thumbSize"><option value="48">小</option><option value="64" selected>中</option><option value="96">大</option></select></label><button id="exportList" class="quiet">表示中の素材情報をJSON保存</button></div>
       <div id="gallery" class="gallery" aria-label="素材一覧"></div>
       <p id="empty" class="empty" hidden>一致する素材がありません。検索や絞り込み条件を変更してください。</p>
     </section>
@@ -61,7 +63,7 @@
     </section>
   </main>
   <aside class="inspector" aria-label="選択素材の詳細">
-    <p class="eyebrow">INSPECTOR</p><h2 id="selectedTitle">素材を選択してください</h2><p id="selectedMeta" class="muted"></p>
+    <p class="eyebrow">選んだ絵の詳細</p><h2 id="selectedTitle">素材を選択してください</h2><p id="selectedMeta" class="muted"></p>
     <div class="preview checker"><canvas id="selectedCanvas" width="192" height="192" aria-label="選択素材の拡大表示"></canvas></div>
     <div class="controls"><label>背景 <select id="background"><option value="checker">透過市松</option><option value="dark">暗色</option><option value="light">明色</option></select></label><button id="copyId" disabled>IDをコピー</button></div>
     <div id="repeatSection"><h3>3×3 繰り返し</h3><div class="preview checker"><canvas id="repeatCanvas" width="192" height="192" aria-label="選択チップの3×3繰り返し表示"></canvas></div></div>
@@ -69,12 +71,14 @@
     <div id="assetTags" class="tags"></div>
     <a id="editTile" class="button primary" href="./tileset.html" target="_blank" rel="noopener" hidden>このチップを編集 ↗</a>
     <p id="editHint" class="muted">編集画面は別タブで開きます。開いているマップや原稿を上書きしません。</p>
-    <div class="downloads"><button id="savePNG" disabled>原寸PNG</button><button id="saveProject" disabled>AIPaint原稿</button><button id="saveJob" disabled>描画ジョブ</button><button id="saveAtlas" disabled>アトラスPNG</button><button id="saveManifest" disabled>Manifest JSON</button></div>
+    <div class="downloads"><button id="savePNG" disabled>この絵をPNG保存</button><button id="saveProject" disabled>AIPaint用の編集原稿</button><button id="saveJob" disabled>AIPaint用の描画手順</button><button id="saveAtlas" disabled>部品画像PNGを保存</button><button id="saveManifest" disabled>部品定義JSONを保存</button></div>
     <fieldset id="reviewForm" disabled><legend>個人メモ（正式採用とは別）</legend><p id="reviewState" class="muted">画像の読み込み後に記録できます。</p><label><input id="favorite" type="checkbox"> お気に入り</label><label>確認状態<select id="reviewStatus"><option value="unreviewed">未確認</option><option value="keep">使用候補</option><option value="revise">要修正</option><option value="hold">保留</option></select></label><label>メモ<textarea id="reviewNote" maxlength="2000" rows="4" placeholder="用途、直したい箇所など"></textarea></label><button id="saveReview">この画像にメモを保存</button><p class="muted">編集後は保存ボタンを押してください。画像更新時は過去メモを残し、再確認を求めます。</p></fieldset>
     <details><summary>元のメタデータ</summary><pre id="metadata"></pre></details>
   </aside>
 </div>
 <noscript>素材管理にはJavaScriptが必要です。</noscript>
 <script type="module" src="./src/asset-library-browser.mjs"></script>
+<script type="module" src="./src/editor-guide.mjs"></script>
 </body>
 </html>
+

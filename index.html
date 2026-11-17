@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<title>DQ1 Map Editor – HTML+JS (Cells & Map Schemas)</title>
+<title>地図と仕掛け | DQ1Editor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
   :root { --bg:#0f1115; --panel:#161a22; --ink:#e8eaf1; --muted:#a6accd; --acc:#6aa9ff; --grid:#2a2f3a; --ok:#20bf6b; --bad:#eb4d4b; }
@@ -35,27 +35,20 @@
   .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
   .dangerText { color:#ff6b6b; }
 </style>
+<link rel="stylesheet" href="./src/editor-guide.css">
 </head>
-<body>
+<body class="dq-page dq-index">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#loadDefaultMapBtn">見本を開く</a><p>素材と地図をまとめて読み込みます。編集中の地図は置き換わります。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
 <header>
-  <h1>DQ1 マップエディタ</h1>
+  <h1>地図の読み込み・保存</h1>
   <div class="toolrow">
     <label class="btn">
-      タイルセット画像読み込み <input type="file" id="tilesetInput" accept="image/*" hidden>
+      保存した地図を開く (JSON / YAML) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
     </label>
-    <label class="btn">
-      Manifest読込 <input type="file" id="tilesetManifestInput" accept="application/json,.json" hidden>
-    </label>
-    <label class="btn">
-      Manifest Atlas読込 <input type="file" id="tilesetAtlasInput" accept="image/png" hidden>
-    </label>
-    <label class="btn">
-      マップ読み込み (YAML/JSON) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
-    </label>
-    <button class="btn primary" id="loadDefaultMapBtn">デフォルトマップ読込</button>
-    <button class="btn primary" id="exportYamlBtn">YAML書き出し</button>
-    <button class="btn" id="exportJsonBtn">JSON書き出し</button>
-    <button class="btn danger" id="newMapBtn">新規マップ</button>
+    <button class="btn primary" id="loadDefaultMapBtn">見本の地図を開く</button>
+    <button class="btn primary" id="exportYamlBtn">地図YAMLを保存</button>
+    <button class="btn" id="exportJsonBtn">地図JSONを保存</button>
+    <button class="btn danger" id="newMapBtn">地図を新しく作る</button>
   </div>
   <div id="validateStatus" class="status">未検証</div>
 </header>
@@ -63,36 +56,46 @@
 <main>
   <!-- 左：タイル/ツール -->
   <section>
-    <h2>タイル & ツール</h2>
+    <h2>1. 絵と道具を選ぶ</h2>
     <div class="panel">
+      <details class="dq-advanced"><summary>自分の部品セットを読み込む</summary><p class="dq-note">部品定義JSONを先に、対応する部品画像PNGを次に選びます。等間隔に並んだ画像だけを使う場合は、画像のみ読み込んで1枚の大きさを指定します。</p>    <label class="btn">
+      画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden>
+    </label>
+    <label class="btn">
+      部品定義JSONを開く <input type="file" id="tilesetManifestInput" accept="application/json,.json" hidden>
+    </label>
+    <label class="btn">
+      部品画像PNGを開く <input type="file" id="tilesetAtlasInput" accept="image/png" hidden>
+    </label>
+</details>
       <div class="row">
         <div>
-          <label>タイルサイズ（px）</label>
+          <label>部品1枚の大きさ（px）</label>
           <input type="number" id="tileSize" min="8" step="1" value="16">
         </div>
         <div>
-          <label>タイル列数（自動計算）</label>
+          <label>画像の横の部品数（自動）</label>
           <input type="number" id="tilesPerRow" min="1" step="1" value="1" disabled>
         </div>
       </div>
 
-      <label>タイルセットプレビュー（クリックで選択）</label>
+      <label>使う絵をクリックして選ぶ</label>
       <canvas id="tilesetCanvas" width="288" height="288"></canvas>
-      <div class="gridNote small">選択タイルID: <span id="currentTileId">-</span></div>
-      <div id="tilesetModeStatus" class="gridNote small">Legacy grid mode</div>
-      <div class="row"><input id="manifestTileSearch" placeholder="Manifest tile ID / name / tag" disabled><select id="manifestTileGroup" disabled><option value="">All groups</option></select></div>
+      <div class="gridNote small">選んだ絵の番号: <span id="currentTileId">-</span></div>
+      <div id="tilesetModeStatus" class="gridNote small">等間隔の画像を使用中</div>
+      <div class="row"><input id="manifestTileSearch" placeholder="部品の番号・名前・タグで検索" disabled><select id="manifestTileGroup" disabled><option value="">すべてのグループ</option></select></div>
       <div id="manifestTileList" class="small"></div>
 
       <hr />
 
       <details open>
-        <summary><strong>統合JSONの入出力</strong></summary>
+        <summary><strong>画像も含めた統合JSON（別画面と受け渡す）</strong></summary>
         <label>統合JSONまたは旧マップJSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
         <div id="gameplayUnifiedImportSummary" class="small muted" role="status">未選択。ファイル選択だけでは適用されません。</div>
         <button class="btn primary" id="applyGameplayUnifiedImport" disabled>地形・イベントに適用</button>
         <div class="toolrow" style="margin-top:8px">
-          <button class="btn" id="exportUnifiedJsonBtn">統合JSON書き出し</button>
-          <button class="btn" id="previewUnifiedBtn">統合プレビューへ送る</button>
+          <button class="btn" id="exportUnifiedJsonBtn">画像と設定をまとめて保存</button>
+          <button class="btn" id="previewUnifiedBtn">保存する中身を別画面で確認</button>
         </div>
         <div id="gameplayExportScope" class="small muted" role="status"></div>
       </details>
@@ -100,28 +103,30 @@
       <hr />
 
       <div class="toolrow">
-        <button class="btn" id="toolPaint">ペイント</button>
-        <button class="btn" id="toolRect">矩形塗り</button>
-        <button class="btn" id="toolStartPos">開始位置</button>
-        <button class="btn" id="toolPicker">スポイト</button>
-        <button class="btn" id="toolAutotile">オートタイル</button>
-        <select id="autotileBrush" disabled><option value="">Autotile rule</option></select>
+        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
+        <button class="btn" id="toolPaint">絵を塗る</button>
+        <button class="btn" id="toolRect">四角くまとめて塗る</button>
+        <button class="btn" id="toolStartPos">開始位置を置く</button>
+        <button class="btn" id="toolPicker">地図から絵を拾う</button>
+        <button class="btn" id="toolAutotile">つながる形で塗る</button>
+        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
       </div>
-      <div class="muted small">ショートカット: 1=ペイント, 2=矩形, 3=開始位置, 4=スポイト</div>
+      <p id="toolHelp" class="dq-note" role="status"></p>
+      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
     </div>
   </section>
 
   <!-- 中央：マップキャンバス -->
   <section>
-    <h2>マップ</h2>
+    <h2>2. 地図をクリックする</h2>
     <div class="panel">
       <div class="row">
         <div>
-          <label>幅（セル）</label>
+          <label>横のマス数</label>
           <input type="number" id="mapWidth" min="1" value="16">
         </div>
         <div>
-          <label>高さ（セル）</label>
+          <label>縦のマス数</label>
           <input type="number" id="mapHeight" min="1" value="12">
         </div>
       </div>
@@ -134,7 +139,7 @@
           <span class="muted small">グリッド描画</span>
           <input type="checkbox" id="showGrid" checked />
           <span class="spacer"></span>
-          <span class="gridNote">クリックで編集、ドラッグで塗り</span>
+          <span class="gridNote">道具を選んでから地図を操作</span>
         </div>
       </div>
       <canvas id="mapCanvas" width="512" height="384"></canvas>
@@ -144,123 +149,123 @@
 
   <!-- 右：プロパティ -->
   <section>
-    <h2>プロパティ</h2>
+    <h2>3. 選んだマスの設定</h2>
     <div class="panel">
       <details open>
         <summary><strong>マップ情報</strong></summary>
-        <label>map_id</label>
+        <label>地図の識別名（map_id）</label>
         <input type="text" id="map_id" value="new_map">
-        <label>name</label>
+        <label>地図の表示名</label>
         <input type="text" id="map_name" value="新しいマップ">
-        <label>type</label>
+        <label>場所の種類</label>
         <select id="map_type">
-          <option>overworld</option>
-          <option>town</option>
-          <option>castle</option>
-          <option>dungeon</option>
-          <option>interior</option>
+          <option value="overworld">屋外・フィールド</option>
+          <option value="town">町</option>
+          <option value="castle">城</option>
+          <option value="dungeon">洞窟・迷宮</option>
+          <option value="interior">建物の中</option>
         </select>
-        <label>tileset（保存時はデータURLを埋め込み）</label>
+        <label>部品画像の参照先</label>
         <input type="text" id="tilesetPath" placeholder="tiles/overworld.png">
-        <label>bgm_id</label>
+        <label>BGMの識別名（音声は別途用意）</label>
         <input type="text" id="bgm_id" placeholder="bgm/field.ogg">
 
         <div class="row">
           <div>
-            <label>encounter_enabled</label>
-            <select id="encounter_enabled"><option>true</option><option>false</option></select>
+            <label>歩くと敵が出るか</label>
+            <select id="encounter_enabled"><option value="true">出る</option><option value="false">出ない</option></select>
           </div>
           <div>
-            <label>default_encounter_rate</label>
+            <label>敵の出やすさ（0〜255）</label>
             <input type="number" id="default_encounter_rate" min="0" max="255" value="24">
           </div>
         </div>
 
-        <label>encounter_tables（JSON編集）</label>
+        <label>出現する敵の表（JSON）</label>
         <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
 
-        <label>start_position</label>
+        <label>開始位置（左から・上から／0始まり）</label>
         <div class="row">
           <input type="number" id="start_x" placeholder="x" min="0">
           <input type="number" id="start_y" placeholder="y" min="0">
         </div>
         <select id="start_facing">
-          <option>N</option><option>S</option><option>E</option><option>W</option>
+          <option value="N">北（上）</option><option value="S">南（下）</option><option value="E">東（右）</option><option value="W">西（左）</option>
         </select>
       </details>
 
       <hr />
 
       <details open>
-        <summary><strong>セル情報（選択中）</strong></summary>
+        <summary><strong>選んだ1マスの設定</strong></summary><p class="dq-note">地図をクリックして選びます。入力後は下の「このマスに設定を反映」を押してください。マウスを動かすだけでは選択は変わりません。</p>
         <div class="row">
           <div>
-            <label>x</label>
+            <label>左から何マス目（0始まり）</label>
             <input type="number" id="cell_x" disabled>
           </div>
           <div>
-            <label>y</label>
+            <label>上から何マス目（0始まり）</label>
             <input type="number" id="cell_y" disabled>
           </div>
         </div>
 
-        <label>tile_id</label>
+        <label>置く絵の番号</label>
         <input type="number" id="cell_tile_id" min="0">
 
-        <label>terrain</label>
+        <label>地形の種類</label>
         <select id="cell_terrain">
-          <option>grass</option><option>forest</option><option>desert</option>
-          <option>mountain</option><option>water</option><option>swamp</option>
-          <option>bridge</option><option>town</option><option>castle</option>
-          <option>cave</option><option>barrier</option><option>stairs</option>
-          <option>floor</option><option>wall</option>
+          <option value="grass">草地</option><option value="forest">森</option><option value="desert">砂漠</option>
+          <option value="mountain">山</option><option value="water">水</option><option value="swamp">沼</option>
+          <option value="bridge">橋</option><option value="town">町</option><option value="castle">城</option>
+          <option value="cave">洞窟入口</option><option value="barrier">結界</option><option value="stairs">階段</option>
+          <option value="floor">床</option><option value="wall">壁</option>
         </select>
 
-        <label>passable</label>
-        <select id="cell_passable"><option>true</option><option>false</option></select>
+        <label>このマスを歩けるか</label>
+        <select id="cell_passable"><option value="true">歩ける</option><option value="false">歩けない</option></select>
 
-        <label>encounter_zone</label>
+        <label>このマスで使う敵の表の名前</label>
         <input type="text" id="cell_encounter_zone" placeholder="plains / forest ...">
         <div class="row">
           <div>
-            <label>encounter_rate</label>
+            <label>このマスの敵の出やすさ</label>
             <input type="number" id="cell_encounter_rate" min="0" max="255" value="0">
           </div>
           <div>
-            <label>damage_per_step</label>
+            <label>1歩ごとに受けるダメージ</label>
             <input type="number" id="cell_damage_per_step" min="0" value="0">
           </div>
         </div>
 
-        <label>event.type</label>
+        <label>このマスの仕掛け</label>
         <select id="cell_event_type">
           <option value="">(なし)</option>
-          <option>npc</option>
-          <option>chest</option>
-          <option>sign</option>
-          <option>door</option>
-          <option>stairs</option>
-          <option>warp</option>
-          <option>boss</option>
-          <option>inn</option>
-          <option>shop</option>
-          <option>healer</option>
-          <option>quest_flag</option>
+          <option value="npc">人物・会話</option>
+          <option value="chest">宝箱</option>
+          <option value="sign">看板</option>
+          <option value="door">扉</option>
+          <option value="stairs">階段</option>
+          <option value="warp">別の場所へ移動</option>
+          <option value="boss">ボス戦</option>
+          <option value="inn">宿屋</option>
+          <option value="shop">店</option>
+          <option value="healer">回復施設</option>
+          <option value="quest_flag">進行状態を記録</option>
         </select>
 
         <div id="eventFields" class="event-grid"></div>
 
         <div class="toolrow" style="margin-top:8px;">
-          <button class="btn" id="applyCellBtn">セルへ反映</button>
-          <button class="btn" id="clearCellEventBtn">eventクリア</button>
+          <button class="btn" id="applyCellBtn">このマスに設定を反映</button>
+          <button class="btn" id="clearCellEventBtn">このマスの仕掛けを消す</button>
         </div>
       </details>
 
       <hr />
 
       <div class="toolrow">
-        <button class="btn primary" id="validateBtn">スキーマ検証</button>
-        <span class="muted small">保存前に検証推奨</span>
+        <button class="btn primary" id="validateBtn">保存データの形式を確認</button>
+        <span class="muted small">形式と必須項目を確認します（試遊ではありません）</span>
       </div>
       <div id="errors" class="small dangerText"></div>
     </div>
@@ -467,7 +472,7 @@ D("tilesetInput").addEventListener("change", e=>{
     state.tileset.tilesById = new Map();
     state.tileset.resolveAnimatedId = null;
     state.tileset.applyAutotile = null;
-    D("autotileBrush").replaceChildren(new Option("Autotile rule", "")); D("autotileBrush").disabled=true;
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", "")); D("autotileBrush").disabled=true;
     stopMapAnimation();
     const ts = parseInt(D("tileSize").value,10) || 16;
     state.tileset.tileSize = ts;
@@ -475,7 +480,7 @@ D("tilesetInput").addEventListener("change", e=>{
     D("tileSize").disabled = false;
     state.tileset.tilesPerRow = Math.max(1, Math.floor(img.width / ts));
     D("tilesPerRow").value = state.tileset.tilesPerRow;
-    D("tilesetModeStatus").textContent = "Legacy grid mode";
+    D("tilesetModeStatus").textContent = "等間隔の画像を使用中";
     renderManifestTileList();
     drawTileset();
     drawMap();
@@ -513,7 +518,7 @@ function renderManifestTileList(){
   const query = D("manifestTileSearch").value.trim().toLowerCase();
   const group = D("manifestTileGroup").value;
   const groups = [...new Set(state.tileset.manifest.tiles.map(tile=>tile.group).filter(Boolean))].sort();
-  D("manifestTileGroup").replaceChildren(new Option("All groups", ""), ...groups.map(value=>new Option(value,value)));
+  D("manifestTileGroup").replaceChildren(new Option("すべてのグループ", ""), ...groups.map(value=>new Option(value,value)));
   if(groups.includes(group)) D("manifestTileGroup").value = group;
   for(const tile of state.tileset.manifest.tiles){
     const searchable = [tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();
@@ -536,7 +541,7 @@ D("tilesetManifestInput").addEventListener("change",async event=>{
     state.tileset.tilesById=new Map(manifest.tiles.map(tile=>[tile.id,tile]));
     state.tileset.resolveAnimatedId=(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id};
     state.tileset.applyAutotile=(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y);
-    D("autotileBrush").replaceChildren(new Option("Autotile rule", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
     state.tileset.tileSize=manifest.tile_size.width; state.tileset.tileHeight=manifest.tile_size.height;
     D("tileSize").value=manifest.tile_size.width; D("tileSize").disabled=true; D("tilesPerRow").value="-";
     state.map.tileset=file.name; D("tilesetPath").value=file.name;
@@ -651,6 +656,13 @@ function drawMap(animationElapsed=0){
     }
   }
 
+  const selected = state.ui.selectedCell;
+  if(selected){
+    mapCtx.strokeStyle="#ffe081"; mapCtx.lineWidth=3;
+    mapCtx.strokeRect(selected.x*tileSize*zoom+1.5,selected.y*tileHeight*zoom+1.5,tileSize*zoom-3,tileHeight*zoom-3);
+    mapCtx.lineWidth=1;
+  }
+
   // start position
   if(start_position){
     const { x,y } = start_position;
@@ -726,6 +738,7 @@ mapCanvas.addEventListener("mousemove", e=>{
   if(!cell) return;
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
+    selectCell(cell, false);
     drawMap();
   } else if(state.ui.tool==="autotile"){
     const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);drawMap()}
@@ -753,7 +766,7 @@ window.addEventListener("mouseup", ()=>{
 });
 mapCanvas.addEventListener("mousemove", e=>{
   const cell = cellAtCanvasPoint(e.clientX, e.clientY);
-  if(cell){ selectCell(cell, false); }
+  if(cell && mouseDown && state.ui.tool === "rect"){ selectCell(cell, false); }
 });
 
 /* =======================
@@ -810,16 +823,18 @@ D("cell_event_type").addEventListener("change", e=>{
 
 function renderEventFields(type, current){
   const wrap = D("eventFields"); wrap.innerHTML = "";
+  const fieldLabels = {npc_id:"人物の識別名",dialog_id:"会話の識別名",facing:"向き",move_type:"動き方",item_id:"中に入れる道具の識別名",gold:"中に入れるお金",flag_id:"状態を記録する識別名",text_id:"表示文の識別名",requires_item:"開くための道具",to_map:"移動先の地図の識別名",to_x:"移動先・左から（0始まり）",to_y:"移動先・上から（0始まり）",battle_id:"戦闘の識別名",price:"料金",shop_id:"商品の表の識別名",value:"記録する状態"};
+  if(type){const hint=document.createElement("p");hint.className="dq-note";hint.style.gridColumn="1 / -1";hint.textContent="識別名は別のデータを指す名前です。ここに会話文や商品そのものを書く欄ではありません。指定先の会話・道具・地図などは別途必要です。";wrap.append(hint);}
   const add = (label, id, type="text", attrs={})=>{
-    const l = document.createElement("label"); l.textContent = label;
+    const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
     const i = document.createElement("input"); i.type = type; i.id = id; i.value = current[id]??"";
     if(type==="number") i.min = attrs.min ?? 0;
     wrap.appendChild(l); wrap.appendChild(i);
   };
   const addSel = (label, id, opts)=>{
-    const l = document.createElement("label"); l.textContent = label;
+    const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
     const s = document.createElement("select"); s.id = id;
-    for(const o of opts){ const op = document.createElement("option"); op.textContent=o; s.appendChild(op); }
+    for(const o of opts){ const op = document.createElement("option"); op.value=o; op.textContent=({N:"北（上）",S:"南（下）",E:"東（右）",W:"西（左）",static:"その場にいる",random:"ランダムに歩く",patrol:"巡回する",true:"有効にする",false:"無効にする",magic_key:"魔法の鍵"})[o] || o; s.appendChild(op); }
     if(current[id]) s.value = String(current[id]);
     wrap.appendChild(l); wrap.appendChild(s);
   };
@@ -875,20 +890,33 @@ function gatherEvent(type){
    ======================= */
 function setTool(t){
   state.ui.tool = t;
+  D("toolSelect").classList.toggle("primary", t==="select");
+  for (const [id,tool] of [["toolSelect","select"],["toolPaint","paint"],["toolRect","rect"],["toolStartPos","start"],["toolPicker","picker"],["toolAutotile","autotile"]]) D(id).setAttribute("aria-pressed", String(t===tool));
+  D("toolHelp").textContent = {
+    select:"地図をクリックすると、そのマスの設定が右に出ます。絵は変わりません。黄色い枠が編集中のマスです。",
+    paint:"上で使う絵を選び、地図をクリック・ドラッグすると絵を置けます。通行や仕掛けは右で別に設定します。",
+    rect:"地図の始点から終点までドラッグすると、選んだ絵で四角い範囲を塗ります。",
+    start:"地図をクリックすると、主人公が最初にいる場所をそこへ移します。",
+    picker:"地図をクリックすると、そのマスの絵を選べます。続いて「絵を塗る」で別の場所へ置きます。",
+    autotile:"接続ルールを選び、地図を塗ると周囲のつながりに合わせて絵が変わります。ルール入りの部品セットが必要です。"
+  }[t];
   D("toolPaint").classList.toggle("primary", t==="paint");
   D("toolRect").classList.toggle("primary", t==="rect");
   D("toolStartPos").classList.toggle("primary", t==="start");
   D("toolPicker").classList.toggle("primary", t==="picker");
   D("toolAutotile").classList.toggle("primary", t==="autotile");
 }
+D("toolSelect").onclick=()=>setTool("select");
 D("toolPaint").onclick=()=>setTool("paint");
 D("toolRect").onclick=()=>setTool("rect");
 D("toolStartPos").onclick=()=>setTool("start");
 D("toolPicker").onclick=()=>setTool("picker");
 D("toolAutotile").onclick=()=>setTool("autotile");
-setTool("paint");
+setTool("select");
 
 window.addEventListener("keydown", e=>{
+  if(e.target.closest("input,textarea,select,[contenteditable=true]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key==="0") setTool("select");
   if(e.key==="1") setTool("paint");
   if(e.key==="2") setTool("rect");
   if(e.key==="3") setTool("start");
@@ -928,7 +956,7 @@ function syncMapFormToState(requireValidJson = false){
 }
 
 /* =======================
-   新規マップ
+   地図を新しく作る
    ======================= */
 D("newMapBtn").addEventListener("click", ()=>{
   gameplayIO?.reset();
@@ -945,6 +973,7 @@ D("newMapBtn").addEventListener("click", ()=>{
     cells:[]
   };
   resetCells();
+  state.ui.selectedCell=null; setTool("select");
   syncStateToForm();
   drawMap();
 });
@@ -978,7 +1007,7 @@ function decodeAtlasBlob(blob){
 }
 
 D("loadDefaultMapBtn").addEventListener("click",async()=>{
-  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="デフォルトマップ読込中…";
+  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="見本の地図を開く中…";
   let bundle=null;
   try{
     const [{loadDefaultGameplayBundle},{resolveAnimationFrame},{applyAutotileBrush}]=await Promise.all([
@@ -993,14 +1022,14 @@ D("loadDefaultMapBtn").addEventListener("click",async()=>{
       resolveAnimatedId:(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id},
       applyAutotile:(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y)};
     if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
-    state.ui.selectedCell=null;state.ui.currentTileId=manifest.tiles[0]?.id??-1;
+    state.ui.selectedCell=null;setTool("select");state.ui.currentTileId=manifest.tiles[0]?.id??-1;
     D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
-    D("autotileBrush").replaceChildren(new Option("Autotile rule", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
     syncStateToForm();renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();showValidation(true,null);
   }catch(error){
     if(bundle?.atlas?.url)URL.revokeObjectURL(bundle.atlas.url);
     showValidation(false,[{instancePath:"/default-assets",message:error.message}]);
-  }finally{button.disabled=false;button.textContent="デフォルトマップ読込"}
+  }finally{button.disabled=false;button.textContent="見本の地図を開く"}
 });
 
 /* =======================
@@ -1100,7 +1129,7 @@ D("exportYamlBtn").addEventListener("click", ()=>{
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
-  if(!valid){ alert("スキーマ検証に失敗。エクスポートを中止します。"); return; }
+  if(!valid){ alert("保存データの形式を確認に失敗。エクスポートを中止します。"); return; }
   const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
   download(`${state.map.map_id||"map"}.yaml`, yaml, "text/yaml");
 });
@@ -1112,7 +1141,7 @@ D("exportJsonBtn").addEventListener("click", ()=>{
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
-  if(!valid){ alert("スキーマ検証に失敗。エクスポートを中止します。"); return; }
+  if(!valid){ alert("保存データの形式を確認に失敗。エクスポートを中止します。"); return; }
   const json = JSON.stringify(state.map, null, 2);
   download(`${state.map.map_id||"map"}.json`, json, "application/json");
 });
@@ -1161,5 +1190,7 @@ import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel })
   });
 }).catch(error => console.warn("Current cell sync is unavailable.", error));
 </script>
+<script type="module" src="./src/editor-guide.mjs"></script>
 </body>
 </html>
+
