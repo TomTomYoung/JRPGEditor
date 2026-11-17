@@ -1007,7 +1007,7 @@ function decodeAtlasBlob(blob){
 }
 
 D("loadDefaultMapBtn").addEventListener("click",async()=>{
-  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="見本の地図を開く中…";
+  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="見本の地図を読み込んでいます…";
   let bundle=null;
   try{
     const [{loadDefaultGameplayBundle},{resolveAnimationFrame},{applyAutotileBrush}]=await Promise.all([
@@ -1129,7 +1129,7 @@ D("exportYamlBtn").addEventListener("click", ()=>{
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
-  if(!valid){ alert("保存データの形式を確認に失敗。エクスポートを中止します。"); return; }
+  if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
   const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
   download(`${state.map.map_id||"map"}.yaml`, yaml, "text/yaml");
 });
@@ -1141,7 +1141,7 @@ D("exportJsonBtn").addEventListener("click", ()=>{
   }
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
-  if(!valid){ alert("保存データの形式を確認に失敗。エクスポートを中止します。"); return; }
+  if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
   const json = JSON.stringify(state.map, null, 2);
   download(`${state.map.map_id||"map"}.json`, json, "application/json");
 });
@@ -1193,4 +1193,3 @@ import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel })
 <script type="module" src="./src/editor-guide.mjs"></script>
 </body>
 </html>
-

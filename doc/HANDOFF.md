@@ -463,4 +463,3 @@ unified / visual map/cell → Track A
 tileset editor hardening  → Track C
 monster revision          → Track B
 ```
-

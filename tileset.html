@@ -13,7 +13,7 @@
 </head>
 <body class="dq-page dq-tileset">
 <div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" aria-current="page">地図の部品を作る</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図に並べる部品を作る</strong><p>草地や壁などの小さな絵を編集し、地図で使う部品セットを作ります。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#manifestFile">部品を用意する</a><p>「素材を探す」の「このチップを編集」から来るか、部品定義JSONと部品画像PNGを読み込みます。新しい画像は「画像を切り分ける」で追加できます。</p></li><li><a href="#chipCanvas">1枚を選んで描く</a><p>左の一覧で部品を選び、中央の「選んだ部品にドットを描く」で修正します。</p></li><li><a href="#exportBundle">セットを保存する</a><p>「部品セットをZIP保存」で定義JSONと画像PNGを一緒に保存します。地図へ使うにはZIPを展開して2ファイルを読み込みます。</p></li></ol><p class="dq-note">大きな一覧画像をアトラス、部品の番号と位置を書いたJSONをManifestと呼びます。画像だけでは部品番号を引き継げません。編集しても既存の地図やGitHubは自動更新されません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
-<header><h1>地図の部品を作る</h1><span>絵を直す → セットで保存 → 地図で使う</span><span id="dirtyState" class="status">clean</span></header>
+<header><h1>地図の部品を作る</h1><span>絵を直す → セットで保存 → 地図で使う</span><span id="dirtyState" class="status">変更なし</span></header>
 <main class="layout">
   <section>
     <h2>部品セットを開く・保存する</h2><p class="dq-note">読み込みは①定義JSON → ②対応する画像PNGの順です。保存にはZIPが便利です。</p>
@@ -134,4 +134,3 @@
 <script type="module" src="./src/tileset-library-entry.mjs"></script>
 <script type="module" src="./src/editor-guide.mjs"></script>
 </body></html>
-

@@ -278,4 +278,3 @@ git diff --check
 - map chip制作とTrack C editor hardeningは別作業
 
 詳細は [progress.md](./progress.md) と [asset-production-plan.md](./asset-production-plan.md) を参照します。
-
