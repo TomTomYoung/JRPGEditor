@@ -58,6 +58,7 @@ class BeginnerUITests(unittest.TestCase):
         self.default_map()
         page = self.page
         expect(page.locator('#toolSelect')).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#applyCellBtn')).to_be_disabled()
         original = page.evaluate('JSON.parse(JSON.stringify(state.map.cells.find(c=>c.x===1&&c.y===1)))')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
         self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).tile_id'), original['tile_id'])
@@ -77,6 +78,7 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#mapInput').set_input_files({'name':'saved.json','mimeType':'application/json','buffer':file.read_bytes()})
         expect(page.locator('#validateStatus')).to_have_text('検証OK')
         self.assertFalse(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).passable'))
+        expect(page.locator('#applyCellBtn')).to_be_disabled()
     def test_02_typing_numbers_does_not_switch_tools_and_rectangle_still_paints(self):
         self.default_map(); page=self.page
         page.locator('#map_name').fill(''); page.locator('#map_name').press_sequentially('1234')
@@ -114,8 +116,9 @@ class BeginnerUITests(unittest.TestCase):
                 with self.subTest(width=width,page=name):
                     self.open(name+'.html')
                     expect(self.page.locator('.dq-nav')).to_be_visible()
-                    self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),f'{name}: horizontal page overflow at {width}')
                     self.page.screenshot(path=str(OUT/f'{name}-{width}.png'),full_page=True)
+                    overflow = self.page.evaluate('Array.from(document.querySelectorAll("body *")).filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.id||e.tagName).slice(0,15)')
+                    self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),f'{name}: horizontal page overflow at {width}: {overflow}')
     def test_06_open_real_asset_edit_and_download_bundle(self):
         self.open('tileset.html?asset=overworld&tile=0')
         expect(self.page.locator('body')).to_have_attribute('data-library-loaded','overworld')

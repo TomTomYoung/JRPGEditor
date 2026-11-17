@@ -58,6 +58,20 @@
   <section>
     <h2>1. 絵と道具を選ぶ</h2>
     <div class="panel">
+      <div class="toolrow">
+        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
+        <button class="btn" id="toolPaint">絵を塗る</button>
+        <button class="btn" id="toolRect">四角くまとめて塗る</button>
+        <button class="btn" id="toolStartPos">開始位置を置く</button>
+        <button class="btn" id="toolPicker">地図から絵を拾う</button>
+        <button class="btn" id="toolAutotile">つながる形で塗る</button>
+        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
+      </div>
+      <p id="toolHelp" class="dq-note" role="status"></p>
+      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
+
+      <p class="small muted">絵が表示されていない場合は、上の「見本の地図を開く」から始めてください。</p>
+
       <details class="dq-advanced"><summary>自分の部品セットを読み込む</summary><p class="dq-note">部品定義JSONを先に、対応する部品画像PNGを次に選びます。等間隔に並んだ画像だけを使う場合は、画像のみ読み込んで1枚の大きさを指定します。</p>    <label class="btn">
       画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden>
     </label>
@@ -88,7 +102,7 @@
 
       <hr />
 
-      <details open>
+      <details>
         <summary><strong>画像も含めた統合JSON（別画面と受け渡す）</strong></summary>
         <label>統合JSONまたは旧マップJSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
         <div id="gameplayUnifiedImportSummary" class="small muted" role="status">未選択。ファイル選択だけでは適用されません。</div>
@@ -102,17 +116,6 @@
 
       <hr />
 
-      <div class="toolrow">
-        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
-        <button class="btn" id="toolPaint">絵を塗る</button>
-        <button class="btn" id="toolRect">四角くまとめて塗る</button>
-        <button class="btn" id="toolStartPos">開始位置を置く</button>
-        <button class="btn" id="toolPicker">地図から絵を拾う</button>
-        <button class="btn" id="toolAutotile">つながる形で塗る</button>
-        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
-      </div>
-      <p id="toolHelp" class="dq-note" role="status"></p>
-      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
     </div>
   </section>
 
@@ -152,52 +155,7 @@
     <h2>3. 選んだマスの設定</h2>
     <div class="panel">
       <details open>
-        <summary><strong>マップ情報</strong></summary>
-        <label>地図の識別名（map_id）</label>
-        <input type="text" id="map_id" value="new_map">
-        <label>地図の表示名</label>
-        <input type="text" id="map_name" value="新しいマップ">
-        <label>場所の種類</label>
-        <select id="map_type">
-          <option value="overworld">屋外・フィールド</option>
-          <option value="town">町</option>
-          <option value="castle">城</option>
-          <option value="dungeon">洞窟・迷宮</option>
-          <option value="interior">建物の中</option>
-        </select>
-        <label>部品画像の参照先</label>
-        <input type="text" id="tilesetPath" placeholder="tiles/overworld.png">
-        <label>BGMの識別名（音声は別途用意）</label>
-        <input type="text" id="bgm_id" placeholder="bgm/field.ogg">
-
-        <div class="row">
-          <div>
-            <label>歩くと敵が出るか</label>
-            <select id="encounter_enabled"><option value="true">出る</option><option value="false">出ない</option></select>
-          </div>
-          <div>
-            <label>敵の出やすさ（0〜255）</label>
-            <input type="number" id="default_encounter_rate" min="0" max="255" value="24">
-          </div>
-        </div>
-
-        <label>出現する敵の表（JSON）</label>
-        <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
-
-        <label>開始位置（左から・上から／0始まり）</label>
-        <div class="row">
-          <input type="number" id="start_x" placeholder="x" min="0">
-          <input type="number" id="start_y" placeholder="y" min="0">
-        </div>
-        <select id="start_facing">
-          <option value="N">北（上）</option><option value="S">南（下）</option><option value="E">東（右）</option><option value="W">西（左）</option>
-        </select>
-      </details>
-
-      <hr />
-
-      <details open>
-        <summary><strong>選んだ1マスの設定</strong></summary><p class="dq-note">地図をクリックして選びます。入力後は下の「このマスに設定を反映」を押してください。マウスを動かすだけでは選択は変わりません。</p>
+        <summary><strong>選んだ1マスの設定</strong></summary><p class="dq-note">地図をクリックして選びます。入力後は下の「このマスに設定を反映」を押してください。マウスを動かすだけでは選択は変わりません。</p><p id="cellSelectionHint" class="small muted" role="status">地図のマスを選ぶと、下の設定を編集できます。</p><fieldset id="cellSettings" disabled style="border:0;padding:0;margin:0;min-width:0">
         <div class="row">
           <div>
             <label>左から何マス目（0始まり）</label>
@@ -258,8 +216,53 @@
         <div class="toolrow" style="margin-top:8px;">
           <button class="btn" id="applyCellBtn">このマスに設定を反映</button>
           <button class="btn" id="clearCellEventBtn">このマスの仕掛けを消す</button>
-        </div>
+        </div></fieldset>
       </details>
+      <hr />
+      <details open>
+        <summary><strong>地図全体の設定（名前・開始位置など）</strong></summary>
+        <label>地図の識別名（map_id）</label>
+        <input type="text" id="map_id" value="new_map">
+        <label>地図の表示名</label>
+        <input type="text" id="map_name" value="新しいマップ">
+        <label>場所の種類</label>
+        <select id="map_type">
+          <option value="overworld">屋外・フィールド</option>
+          <option value="town">町</option>
+          <option value="castle">城</option>
+          <option value="dungeon">洞窟・迷宮</option>
+          <option value="interior">建物の中</option>
+        </select>
+        <label>部品画像の参照先</label>
+        <input type="text" id="tilesetPath" placeholder="tiles/overworld.png">
+        <label>BGMの識別名（音声は別途用意）</label>
+        <input type="text" id="bgm_id" placeholder="bgm/field.ogg">
+
+        <div class="row">
+          <div>
+            <label>歩くと敵が出るか</label>
+            <select id="encounter_enabled"><option value="true">出る</option><option value="false">出ない</option></select>
+          </div>
+          <div>
+            <label>敵の出やすさ（0〜255）</label>
+            <input type="number" id="default_encounter_rate" min="0" max="255" value="24">
+          </div>
+        </div>
+
+        <label>出現する敵の表（JSON）</label>
+        <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
+
+        <label>開始位置（左から・上から／0始まり）</label>
+        <div class="row">
+          <input type="number" id="start_x" placeholder="x" min="0">
+          <input type="number" id="start_y" placeholder="y" min="0">
+        </div>
+        <select id="start_facing">
+          <option value="N">北（上）</option><option value="S">南（下）</option><option value="E">東（右）</option><option value="W">西（左）</option>
+        </select>
+      </details>
+
+      <hr />
 
       <hr />
 
@@ -772,7 +775,14 @@ mapCanvas.addEventListener("mousemove", e=>{
 /* =======================
    選択セル → プロパティパネル
    ======================= */
+function clearCellSelection(){
+  state.ui.selectedCell = null;
+  D("cellSettings").disabled = true;
+  D("cellSelectionHint").textContent = "地図のマスを選ぶと、下の設定を編集できます。";
+}
 function selectCell(cell, focus=true, broadcast=true){
+  D("cellSettings").disabled = false;
+  D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）`;
   state.ui.selectedCell = cell;
   if(focus && broadcast) cellSelectionChannel?.publish(cell.x, cell.y);
   D("cell_x").value = cell.x;
@@ -808,6 +818,7 @@ D("applyCellBtn").addEventListener("click", ()=>{
   // 単セル検証
   const valid = state.validators.cellValidate(c);
   showValidation(valid, state.validators.cellValidate.errors);
+  if(valid) D("cellSelectionHint").textContent = `設定を反映しました：左から ${c.x}、上から ${c.y} のマス。ファイル保存で変更を残せます。`;
 });
 
 D("clearCellEventBtn").addEventListener("click", ()=>{
@@ -973,7 +984,7 @@ D("newMapBtn").addEventListener("click", ()=>{
     cells:[]
   };
   resetCells();
-  state.ui.selectedCell=null; setTool("select");
+  clearCellSelection(); setTool("select");
   syncStateToForm();
   drawMap();
 });
@@ -1022,7 +1033,7 @@ D("loadDefaultMapBtn").addEventListener("click",async()=>{
       resolveAnimatedId:(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id},
       applyAutotile:(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y)};
     if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
-    state.ui.selectedCell=null;setTool("select");state.ui.currentTileId=manifest.tiles[0]?.id??-1;
+    clearCellSelection();setTool("select");state.ui.currentTileId=manifest.tiles[0]?.id??-1;
     D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
     syncStateToForm();renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();showValidation(true,null);
@@ -1054,6 +1065,7 @@ D("mapInput").addEventListener("change", async (e)=>{
   }
   gameplayIO?.reset();
   state.map = obj;
+  clearCellSelection(); setTool("select");
   // サイズとセルの整合（簡易チェック）
   D("mapWidth").value = state.map.width;
   D("mapHeight").value = state.map.height;
@@ -1078,7 +1090,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
         const selected = state.ui.selectedCell;
         state.map = next.map;
         syncStateToForm();
-        state.ui.selectedCell = null;
+        clearCellSelection();
         const cell = selected && state.map.cells.find(c => c.x === selected.x && c.y === selected.y);
         if (cell) selectCell(cell, false, false);
         drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
