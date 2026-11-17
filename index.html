@@ -109,10 +109,9 @@
   </section>
 
   <!-- 中央：マップキャンバス -->
-  <section>
+  <section id="mapWorkspace">
     <h2>2. 道具を選んで地図をクリックする</h2>
-    <div class="panel">
-      <div class="toolrow">
+      <div class="toolrow" id="mapTools" role="group" aria-label="地図を編集する道具">
         <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
         <button class="btn" id="toolPaint">絵を塗る</button>
         <button class="btn" id="toolRect">四角くまとめて塗る</button>
@@ -121,6 +120,7 @@
         <button class="btn" id="toolAutotile">つながる形で塗る</button>
         <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
       </div>
+    <div class="panel" id="mapViewport">
       <p id="toolHelp" class="dq-note" role="status"></p>
       <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
 
