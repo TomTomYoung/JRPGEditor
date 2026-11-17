@@ -48,6 +48,8 @@ class VisualDocumentTests(unittest.TestCase):
 
     def setUp(self):
         self.context = self.browser.new_context(viewport={'width': 1500, 'height': 1000})
+        # Cross-screen scenarios explicitly use the optional unified-file panel.
+        self.context.add_init_script("document.addEventListener('DOMContentLoaded', () => { const panel=document.querySelector('#gameplayUnifiedImportFile')?.closest('details'); if(panel) panel.open=true; })")
         self.page = self.context.new_page()
         self.errors = []
         self.page.on('pageerror', lambda e: self.errors.append(str(e)))

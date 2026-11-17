@@ -79,6 +79,21 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#validateStatus')).to_have_text('検証OK')
         self.assertFalse(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).passable'))
         expect(page.locator('#applyCellBtn')).to_be_disabled()
+    def test_07_disabled_progress_flag_stays_disabled_when_reselected(self):
+        self.default_map(); page=self.page
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#cell_event_type').select_option('quest_flag')
+        page.locator('#flag_id').fill('gate_open')
+        page.locator('#value').select_option('false')
+        page.locator('#applyCellBtn').click()
+        page.locator('#mapCanvas').click(position={'x':80,'y':80})
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        expect(page.locator('#value')).to_have_value('false')
+        page.locator('#applyCellBtn').click()
+        with page.expect_download() as downloaded:page.locator('#exportJsonBtn').click()
+        saved=json.loads(Path(downloaded.value.path()).read_text())
+        cell=next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))
+        self.assertEqual(cell['event'],{'type':'quest_flag','flag_id':'gate_open','value':False})
     def test_02_typing_numbers_does_not_switch_tools_and_rectangle_still_paints(self):
         self.default_map(); page=self.page
         page.locator('#map_name').fill(''); page.locator('#map_name').press_sequentially('1234')

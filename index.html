@@ -835,7 +835,20 @@ D("cell_event_type").addEventListener("change", e=>{
 function renderEventFields(type, current){
   const wrap = D("eventFields"); wrap.innerHTML = "";
   const fieldLabels = {npc_id:"人物の識別名",dialog_id:"会話の識別名",facing:"向き",move_type:"動き方",item_id:"中に入れる道具の識別名",gold:"中に入れるお金",flag_id:"状態を記録する識別名",text_id:"表示文の識別名",requires_item:"開くための道具",to_map:"移動先の地図の識別名",to_x:"移動先・左から（0始まり）",to_y:"移動先・上から（0始まり）",battle_id:"戦闘の識別名",price:"料金",shop_id:"商品の表の識別名",value:"記録する状態"};
-  if(type){const hint=document.createElement("p");hint.className="dq-note";hint.style.gridColumn="1 / -1";hint.textContent="識別名は別のデータを指す名前です。ここに会話文や商品そのものを書く欄ではありません。指定先の会話・道具・地図などは別途必要です。";wrap.append(hint);}
+  const eventHelp = {
+    npc:"人物と会話の識別名、向き、動き方を指定します。表示する会話文は、別途その識別名に対応するデータを用意します。",
+    chest:"宝箱に入れる道具の識別名・お金と、開けたことを記録する識別名を設定します。宝箱の絵は別に選びます。",
+    sign:"看板に表示する文章の識別名を指定します。ここは文章そのものを書く欄ではありません。",
+    door:"扉を開ける道具と、開けたことを記録する識別名を指定します。開閉する扉の処理はゲーム本体が行います。",
+    stairs:"移動先の地図の識別名と、到着するマスの座標を指定します。座標は左上が横0・縦0です。移動先の地図も別途作成します。",
+    warp:"別の場所へ移動する設定です。移動先の地図の識別名と、到着するマスの座標を指定します。座標は左上が横0・縦0です。",
+    boss:"呼び出す戦闘の識別名と、倒したことを記録する識別名を指定します。敵や戦闘内容は別のデータで用意します。",
+    inn:"このマスを宿屋として扱う設定と宿泊料金を保存します。回復や料金の支払いはゲーム本体が行います。",
+    shop:"この店で使う商品表の識別名を指定します。商品そのものや価格の一覧は、別途対応するデータを用意します。",
+    healer:"このマスを回復施設として扱う設定と利用料金を保存します。回復や料金の支払いはゲーム本体が行います。",
+    quest_flag:"進行状態の識別名を指定し、有効または無効を選びます。例として、門を開けた状態を記録できます。状態を読む処理はゲーム本体で用意します。"
+  };
+  if(type){const hint=document.createElement("p");hint.className="dq-note";hint.style.gridColumn="1 / -1";hint.textContent=eventHelp[type] || "仕掛けの設定を入力してください。";wrap.append(hint);}
   const add = (label, id, type="text", attrs={})=>{
     const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
     const i = document.createElement("input"); i.type = type; i.id = id; i.value = current[id]??"";
@@ -846,7 +859,7 @@ function renderEventFields(type, current){
     const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
     const s = document.createElement("select"); s.id = id;
     for(const o of opts){ const op = document.createElement("option"); op.value=o; op.textContent=({N:"北（上）",S:"南（下）",E:"東（右）",W:"西（左）",static:"その場にいる",random:"ランダムに歩く",patrol:"巡回する",true:"有効にする",false:"無効にする",magic_key:"魔法の鍵"})[o] || o; s.appendChild(op); }
-    if(current[id]) s.value = String(current[id]);
+    if(current[id] !== undefined && current[id] !== null) s.value = String(current[id]);
     wrap.appendChild(l); wrap.appendChild(s);
   };
 

@@ -553,7 +553,7 @@ class AssetLibraryTests(unittest.TestCase):
         self.upload_slice_image(Image.new('RGBA',(16,8),'green'))
         expect(page.locator('#sliceSummary')).to_contain_text('取込予定8セル')
         page.locator('#importSlices').click()
-        expect(page.locator('#message')).to_contain_text('must match manifest tile_size')
+        expect(page.locator('#message')).to_contain_text('切り出す1枚の大きさを、今の部品セットとそろえてください')
         self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
         page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
         page.locator('#packColumns').fill('0')
