@@ -174,6 +174,7 @@ class BeginnerUITests(unittest.TestCase):
         with page.expect_download() as downloaded:page.locator('#exportJsonBtn').click()
         saved=json.loads(Path(downloaded.value.path()).read_text())
         self.assertEqual(saved['map_id'],'new_map')
+        self.assertEqual(saved['tileset'],'assets/tilesets/overworld/manifest.json')
         self.assertEqual(next(c for c in saved['cells'] if c['x']==1 and c['y']==1)['tile_id'],tile['id'])
     def test_09_failed_initial_materials_disable_paint_and_retry_preserves_edits(self):
         page=self.page;pattern='**/assets/tilesets/overworld/atlas.png'
@@ -185,6 +186,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#toolRect')).to_be_disabled()
         expect(page.locator('#toolAutotile')).to_be_disabled()
         page.locator('body').press('1')
+        page.locator('body').press('4')
         expect(page.locator('#toolSelect')).to_have_attribute('aria-pressed','true')
         page.locator('#map_name').fill('読み込み失敗中の編集')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
