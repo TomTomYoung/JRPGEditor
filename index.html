@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
 <body class="dq-page dq-index">
-<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#loadDefaultMapBtn">見本を開く</a><p>素材と地図をまとめて読み込みます。編集中の地図は置き換わります。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#tilesetCanvas">使う絵を選ぶ</a><p>標準の絵は自動で読み込まれます。絵を選び、「絵を塗る」で地図をクリックします。「見本の地図を開く」は完成例を見るための操作です。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
 <header>
   <h1>地図の読み込み・保存</h1>
   <div class="toolrow">
@@ -56,21 +56,17 @@
 <main>
   <!-- 左：タイル/ツール -->
   <section>
-    <h2>1. 絵と道具を選ぶ</h2>
+    <h2>1. 使う絵を選ぶ</h2>
     <div class="panel">
-      <div class="toolrow">
-        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
-        <button class="btn" id="toolPaint">絵を塗る</button>
-        <button class="btn" id="toolRect">四角くまとめて塗る</button>
-        <button class="btn" id="toolStartPos">開始位置を置く</button>
-        <button class="btn" id="toolPicker">地図から絵を拾う</button>
-        <button class="btn" id="toolAutotile">つながる形で塗る</button>
-        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
-      </div>
-      <p id="toolHelp" class="dq-note" role="status"></p>
-      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
+      <p id="paintReadyStatus" class="dq-note" role="status">標準の絵を読み込んでいます…</p>
+      <button class="btn primary" id="loadDefaultTilesBtn" hidden>標準の絵を読み込む</button>
+      <label>使う絵をクリックして選ぶ</label>
+      <canvas id="tilesetCanvas" width="288" height="288"></canvas>
+      <div class="gridNote small">選んだ絵の番号: <span id="currentTileId">-</span></div>
+      <div id="tilesetModeStatus" class="gridNote small">等間隔の画像を使用中</div>
+      <details><summary>絵を名前や番号から探す</summary><div class="row"><input id="manifestTileSearch" placeholder="部品の番号・名前・タグで検索" disabled><select id="manifestTileGroup" disabled><option value="">すべてのグループ</option></select></div>
+      <div id="manifestTileList" class="small"></div></details>
 
-      <p class="small muted">絵が表示されていない場合は、上の「見本の地図を開く」から始めてください。</p>
 
       <details class="dq-advanced"><summary>自分の部品セットを読み込む</summary><p class="dq-note">部品定義JSONを先に、対応する部品画像PNGを次に選びます。等間隔に並んだ画像だけを使う場合は、画像のみ読み込んで1枚の大きさを指定します。</p>    <label class="btn">
       画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden>
@@ -93,13 +89,6 @@
         </div>
       </div>
 
-      <label>使う絵をクリックして選ぶ</label>
-      <canvas id="tilesetCanvas" width="288" height="288"></canvas>
-      <div class="gridNote small">選んだ絵の番号: <span id="currentTileId">-</span></div>
-      <div id="tilesetModeStatus" class="gridNote small">等間隔の画像を使用中</div>
-      <div class="row"><input id="manifestTileSearch" placeholder="部品の番号・名前・タグで検索" disabled><select id="manifestTileGroup" disabled><option value="">すべてのグループ</option></select></div>
-      <div id="manifestTileList" class="small"></div>
-
       <hr />
 
       <details>
@@ -121,8 +110,21 @@
 
   <!-- 中央：マップキャンバス -->
   <section>
-    <h2>2. 地図をクリックする</h2>
+    <h2>2. 道具を選んで地図をクリックする</h2>
     <div class="panel">
+      <div class="toolrow">
+        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
+        <button class="btn" id="toolPaint">絵を塗る</button>
+        <button class="btn" id="toolRect">四角くまとめて塗る</button>
+        <button class="btn" id="toolStartPos">開始位置を置く</button>
+        <button class="btn" id="toolPicker">地図から絵を拾う</button>
+        <button class="btn" id="toolAutotile">つながる形で塗る</button>
+        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
+      </div>
+      <p id="toolHelp" class="dq-note" role="status"></p>
+      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
+
+
       <div class="row">
         <div>
           <label>横のマス数</label>
@@ -442,6 +444,9 @@ let mouseDown = false;
 let cellSelectionChannel = null;
 let mapAnimationRequest = 0;
 let gameplayIO;
+let defaultAssetRequest = 0;
+let defaultAssetsLoading = false;
+let paintLoadError = "";
 
 function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
 function startMapAnimation(){
@@ -463,11 +468,41 @@ initAjv();
 /* =======================
    タイルセットハンドリング
    ======================= */
+function hasPaintTile(id = state.ui.currentTileId){
+  if(defaultAssetsLoading || !state.tileset.image || !Number.isInteger(id) || id < 0) return false;
+  if(state.tileset.mode === "manifest") return state.tileset.tilesById.has(id);
+  return id < state.tileset.tilesPerRow * Math.floor(state.tileset.image.height / state.tileset.tileSize);
+}
+function updatePaintControls(){
+  const ready = hasPaintTile();
+  D("toolPaint").disabled = D("toolRect").disabled = !ready;
+  D("toolPicker").disabled = defaultAssetsLoading || !state.tileset.image;
+  const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
+  D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
+  const status = D("paintReadyStatus");
+  status.dataset.state = defaultAssetsLoading ? "loading" : ready ? "ready" : "unavailable";
+  status.textContent = defaultAssetsLoading ? "標準の絵を読み込んでいます…" : ready
+    ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
+    : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
+  D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || ready;
+  for(const id of ["toolPaint","toolRect","toolAutotile"]) D(id).setAttribute("aria-describedby", "paintReadyStatus");
+}
+function cancelDefaultAssetLoad(){
+  defaultAssetRequest++;
+  defaultAssetsLoading = false;
+  paintLoadError = "";
+  D("loadDefaultMapBtn").disabled=false; D("loadDefaultMapBtn").textContent="見本の地図を開く";
+  mouseDown = false; state.ui.rectStart = null;
+  updatePaintControls();
+}
+
 D("tilesetInput").addEventListener("change", e=>{
   const file = e.target.files[0]; if(!file) return;
+  cancelDefaultAssetLoad();
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = ()=>{
+    state.ui.currentTileId = 0; D("currentTileId").textContent = "0";
     state.tileset.image = img;
     state.tileset.url = url;
     state.tileset.mode = "legacy";
@@ -537,9 +572,12 @@ D("manifestTileSearch").addEventListener("input",renderManifestTileList);
 D("manifestTileGroup").addEventListener("change",renderManifestTileList);
 D("tilesetManifestInput").addEventListener("change",async event=>{
   const file=event.target.files[0]; if(!file)return;
+  cancelDefaultAssetLoad();
   try{
     const [{ parseTileset }, { resolveAnimationFrame }, { applyAutotileBrush }] = await Promise.all([import("./src/tileset-validation.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")]);
     const manifest=parseTileset(await file.text());
+    state.tileset.image=null;
+    state.ui.currentTileId=manifest.tiles[0]?.id??-1; D("currentTileId").textContent=state.ui.currentTileId;
     state.tileset.mode="manifest"; state.tileset.manifest=manifest; state.tileset.manifestUrl=file.name;
     state.tileset.tilesById=new Map(manifest.tiles.map(tile=>[tile.id,tile]));
     state.tileset.resolveAnimatedId=(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id};
@@ -552,11 +590,12 @@ D("tilesetManifestInput").addEventListener("change",async event=>{
   }catch(error){alert(error.message)}
 });
 D("tilesetAtlasInput").addEventListener("change",event=>{
-  const file=event.target.files[0]; if(!file)return; const url=URL.createObjectURL(file),image=new Image();
+  const file=event.target.files[0]; if(!file)return; cancelDefaultAssetLoad(); const url=URL.createObjectURL(file),image=new Image();
   image.onload=()=>{if(!state.tileset.manifest){URL.revokeObjectURL(url);alert("Manifestを先に読み込んでください");return}if(image.width!==state.tileset.manifest.atlas.width||image.height!==state.tileset.manifest.atlas.height){URL.revokeObjectURL(url);alert(`Atlas dimension mismatch: expected ${state.tileset.manifest.atlas.width}×${state.tileset.manifest.atlas.height}`);return}state.tileset.image=image;state.tileset.url=url;drawTileset();drawMap();startMapAnimation()}; image.src=url;
 });
 
 function drawTileset(){
+  updatePaintControls();
   tilesetCtx.clearRect(0,0,tilesetCanvas.width, tilesetCanvas.height);
   const { image, tileSize } = state.tileset;
   if(!image) return;
@@ -588,13 +627,16 @@ tilesetCanvas.addEventListener("click", e=>{
   if(!image) return;
   const rect = tilesetCanvas.getBoundingClientRect();
   const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
-  const px=(e.clientX-rect.left)/scale,py=(e.clientY-rect.top)/scale;
+  const px=(e.clientX-rect.left-tilesetCanvas.clientLeft)*tilesetCanvas.width/tilesetCanvas.clientWidth/scale;
+  const py=(e.clientY-rect.top-tilesetCanvas.clientTop)*tilesetCanvas.height/tilesetCanvas.clientHeight/scale;
+  if(px<0 || py<0 || px>=image.width || py>=image.height)return;
   const manifestTile=state.tileset.mode==="manifest"?[...state.tileset.manifest.tiles].reverse().find(tile=>px>=tile.rect.x&&px<tile.rect.x+tile.rect.w&&py>=tile.rect.y&&py<tile.rect.y+tile.rect.h):null;
   const x = Math.floor(px / tileSize), y = Math.floor(py / tileSize);
   const id = manifestTile?.id ?? (state.tileset.mode==="legacy" ? y * tilesPerRow + x : -1);
   if(id<0)return;
   state.ui.currentTileId = id;
   D("currentTileId").textContent = id;
+  drawTileset();
 });
 
 /* =======================
@@ -712,11 +754,12 @@ function cellAtCanvasPoint(clientX, clientY){
 }
 
 function paintCell(cell, tileId){
-  if(tileId < 0) return;
+  if(!hasPaintTile(tileId)) return;
   cell.tile_id = tileId;
 }
 
 mapCanvas.addEventListener("mousedown", e=>{
+  if(["paint","rect","autotile"].includes(state.ui.tool) && !hasPaintTile()) return;
   mouseDown = true;
   let cell = cellAtCanvasPoint(e.clientX, e.clientY);
   if(!cell) return;
@@ -731,6 +774,7 @@ mapCanvas.addEventListener("mousedown", e=>{
   } else if(state.ui.tool==="picker"){
     state.ui.currentTileId = cell.tile_id;
     D("currentTileId").textContent = state.ui.currentTileId;
+    drawTileset();
   }
   selectCell(cell);
   drawMap();
@@ -913,12 +957,17 @@ function gatherEvent(type){
    ツール切替
    ======================= */
 function setTool(t){
+  if(["paint","rect","autotile"].includes(t) && !hasPaintTile()) return;
+  if(t === "autotile"){
+    if(!state.tileset.manifest?.autotiles.length) return;
+    if(!D("autotileBrush").value) D("autotileBrush").value=state.tileset.manifest.autotiles[0].id;
+  }
   state.ui.tool = t;
   D("toolSelect").classList.toggle("primary", t==="select");
   for (const [id,tool] of [["toolSelect","select"],["toolPaint","paint"],["toolRect","rect"],["toolStartPos","start"],["toolPicker","picker"],["toolAutotile","autotile"]]) D(id).setAttribute("aria-pressed", String(t===tool));
   D("toolHelp").textContent = {
     select:"地図をクリックすると、そのマスの設定が右に出ます。絵は変わりません。黄色い枠が編集中のマスです。",
-    paint:"上で使う絵を選び、地図をクリック・ドラッグすると絵を置けます。通行や仕掛けは右で別に設定します。",
+    paint:"使う絵を選び、地図をクリック・ドラッグすると絵を置けます。通行や仕掛けは右で別に設定します。",
     rect:"地図の始点から終点までドラッグすると、選んだ絵で四角い範囲を塗ります。",
     start:"地図をクリックすると、主人公が最初にいる場所をそこへ移します。",
     picker:"地図をクリックすると、そのマスの絵を選べます。続いて「絵を塗る」で別の場所へ置きます。",
@@ -983,6 +1032,7 @@ function syncMapFormToState(requireValidJson = false){
    地図を新しく作る
    ======================= */
 D("newMapBtn").addEventListener("click", ()=>{
+  cancelDefaultAssetLoad();
   gameplayIO?.reset();
   state.map = {
     map_id:"new_map", name:"新しいマップ", type:"overworld",
@@ -1030,37 +1080,57 @@ function decodeAtlasBlob(blob){
   });
 }
 
-D("loadDefaultMapBtn").addEventListener("click",async()=>{
-  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="見本の地図を読み込んでいます…";
+async function loadBuiltinAssets(replaceMap = false){
+  const request = ++defaultAssetRequest;
+  defaultAssetsLoading = true; paintLoadError = "";
+  mouseDown = false; state.ui.rectStart = null;
+  updatePaintControls();
+  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="標準素材を読み込んでいます…";
   let bundle=null;
   try{
     const [{loadDefaultGameplayBundle},{resolveAnimationFrame},{applyAutotileBrush}]=await Promise.all([
       import("./src/default-gameplay-assets.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")
     ]);
     bundle=await loadDefaultGameplayBundle({decodeAtlas:decodeAtlasBlob,validateMap:state.validators.mapValidate});
+    if(request !== defaultAssetRequest){URL.revokeObjectURL(bundle.atlas.url);return;}
     const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
-    gameplayIO?.reset();
-    state.map=map;
+    if(replaceMap){gameplayIO?.reset();state.map=map;clearCellSelection();setTool("select");}
     state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
       mode:"manifest",manifest,manifestUrl:urls.manifest,tilesById:new Map(manifest.tiles.map(tile=>[tile.id,tile])),
       resolveAnimatedId:(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id},
       applyAutotile:(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y)};
     if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
-    clearCellSelection();setTool("select");state.ui.currentTileId=manifest.tiles[0]?.id??-1;
+    // The automatic load and retry supply pictures, never replace the user's map.
+    if(!state.map.tileset) state.map.tileset=urls.manifest;
+    D("tilesetPath").value=state.map.tileset;
+    state.ui.currentTileId=manifest.tiles[0]?.id??-1;
     D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
-    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
-    syncStateToForm();renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();showValidation(true,null);
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));
+    if(replaceMap)syncStateToForm();
+    renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();
+    if(replaceMap)showValidation(true,null);
   }catch(error){
     if(bundle?.atlas?.url)URL.revokeObjectURL(bundle.atlas.url);
-    showValidation(false,[{instancePath:"/default-assets",message:error.message}]);
-  }finally{button.disabled=false;button.textContent="見本の地図を開く"}
-});
+    if(request === defaultAssetRequest){
+      paintLoadError="絵を読み込めませんでした。「標準の絵を読み込む」で再試行できます。"+error.message;
+      if(replaceMap)showValidation(false,[{instancePath:"/default-assets",message:error.message}]);
+    }
+  }finally{
+    if(request === defaultAssetRequest){
+      defaultAssetsLoading=false;updatePaintControls();
+      button.disabled=false;button.textContent="見本の地図を開く";
+    }
+  }
+}
+D("loadDefaultMapBtn").addEventListener("click",()=>loadBuiltinAssets(true));
+D("loadDefaultTilesBtn").addEventListener("click",()=>loadBuiltinAssets(false));
 
 /* =======================
    読み込み（YAML/JSON）
    ======================= */
 D("mapInput").addEventListener("change", async (e)=>{
   const file = e.target.files[0]; if(!file) return;
+  cancelDefaultAssetLoad();
   const text = await file.text();
   let obj = null;
   try{
@@ -1100,6 +1170,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
         return { valid, errors: (state.validators.mapValidate.errors || []).map(error => `${error.instancePath || "/"} ${error.message}`) };
       } });
       return () => {
+        cancelDefaultAssetLoad();
         const selected = state.ui.selectedCell;
         state.map = next.map;
         syncStateToForm();
@@ -1205,6 +1276,7 @@ D("previewUnifiedBtn").addEventListener("click", async ()=>{
 syncStateToForm();
 drawTileset();
 drawMap();
+loadBuiltinAssets();
 import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
   cellSelectionChannel = createCellSelectionChannel({
     source: "gameplay-editor",
