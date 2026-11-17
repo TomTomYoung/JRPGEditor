@@ -43,6 +43,8 @@ doc/asset-production-plan.md
 
 ゲームの試遊、会話文・商品表・戦闘データの作成、複数画面の編集データの自動共有は今回追加していません。実装済みとして説明しないでください。
 
+検証: [PR #121](https://github.com/TomTomYoung/DQ1Editor/pull/121)。機能変更head `c39bd0c9119475ea79039044c6ea2581833cd454` の [Actions](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44107310888) でNode187件、初心者操作7件、素材編集46件、画像保存復元14件が成功しました。後続差分は部品未読込時の案内文の表示幅とこの記録です。最終headの再検証と画面キャプチャはPRのChecksから参照できます。
+
 ---
 
 ## 素材制作方式の原則
