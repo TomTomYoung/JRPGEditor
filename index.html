@@ -806,6 +806,7 @@ window.addEventListener("mouseup", ()=>{
       }
     }
     state.ui.rectStart = null;
+    if(endCell) selectCell(endCell, false, false);
     drawMap();
   }
   mouseDown = false;
