@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DQ1Editor 統合マッププレビュー</title>
+    <title>保存データを確認する | DQ1Editor</title>
     <style>
       :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1020; color: #e5e7eb; }
       body { margin: 0; padding: 20px; }
@@ -25,19 +25,22 @@
       .preview-image img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
       .preview-cell strong, .preview-cell span, .preview-cell small { display: block; margin-top: 4px; overflow-wrap: anywhere; }
     </style>
-  </head>
-  <body>
-    <h1>DQ1Editor 統合マッププレビュー</h1>
-    <p>version 2統合JSON、または旧gameplay / visual JSONを読み込んで表示します。この画面からデータは編集できません。</p>
+  <link rel="stylesheet" href="./src/editor-guide.css">
+</head>
+  <body class="dq-page dq-unified-preview">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" aria-current="page">データを確認する</a></nav><div class="dq-intro"><strong>保存データを確認する</strong><p>地図の設定と画像が、保存ファイルにどう入っているかを確認します。ゲームの試遊画面ではありません。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#unifiedFile">ファイルを開く</a><p>統合JSONを選択するか、下の欄にJSONを貼り付けます。</p></li><li><a href="#renderUnified">中身を表示する</a><p>「保存データを表示」を押すと、マスごとの画像や通行設定を確認できます。</p></li><li><a href="./index.html">修正する画面へ戻る</a><p>設定の変更は「地図と仕掛け」、画像の変更は「画像を描く・加工する」でファイルを読み込みます。</p></li></ol><p class="dq-note">この画面は確認専用です。「取込前チェック」はデータ形式の確認で、ゲームが最後まで動くことの確認ではありません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+    <h1>保存データを確認する | DQ1Editor</h1>
+    <p>地図の設定と画像をまとめたJSONを確認できます。地図の設定だけ・画像だけの旧JSONを結合する場合は、対応する2つの欄を使います。</p>
     <div class="inputs">
-      <section><h2>旧 gameplay JSON</h2><input id="gameplayFile" type="file" accept="application/json,.json" /><textarea id="gameplayJson" spellcheck="false"></textarea></section>
-      <section><h2>旧 visual JSON</h2><input id="visualFile" type="file" accept="application/json,.json" /><textarea id="visualJson" spellcheck="false"></textarea><button id="mergeLegacy">旧形式を結合して表示</button></section>
-      <section><h2>version 2／移行対象JSON</h2><input id="unifiedFile" type="file" accept="application/json,.json" /><textarea id="unifiedJson" spellcheck="false"></textarea><button id="analyzeImport">取込前チェック</button><button id="renderUnified">統合JSONを表示</button></section>
+      <section><h2>地図の設定だけのJSON（旧形式）</h2><input id="gameplayFile" type="file" accept="application/json,.json" /><textarea id="gameplayJson" spellcheck="false"></textarea></section>
+      <section><h2>地図の画像だけのJSON（旧形式）</h2><input id="visualFile" type="file" accept="application/json,.json" /><textarea id="visualJson" spellcheck="false"></textarea><button id="mergeLegacy">旧形式を結合して表示</button></section>
+      <section><h2>画像と設定をまとめたJSON</h2><input id="unifiedFile" type="file" accept="application/json,.json" /><textarea id="unifiedJson" spellcheck="false"></textarea><button id="analyzeImport">取込前チェック</button><button id="renderUnified">保存データを表示</button></section>
     </div>
     <p id="previewStatus">JSONを選択または貼り付けてください。</p>
     <section><h2>取込前チェック</h2><div id="importAnalysis">未確認</div></section>
-    <section><h2>適用計画（読取専用）</h2><label>取込先 <select id="importTarget"><option value="gameplay">gameplay</option><option value="visual">visual</option></select></label> <label>現在幅 <input id="importCurrentWidth" type="number" min="1" value="2" /></label> <label>現在高さ <input id="importCurrentHeight" type="number" min="1" value="1" /></label> <button id="buildImportPlan">適用計画を作成</button><div id="importPlan">未作成</div></section>
+    <section><h2>読み込むと何が置き換わるか確認する</h2><label>取込先 <select id="importTarget"><option value="gameplay">地図と仕掛け</option><option value="visual">画像・レイヤー</option></select></label> <label>現在幅 <input id="importCurrentWidth" type="number" min="1" value="2" /></label> <label>現在高さ <input id="importCurrentHeight" type="number" min="1" value="1" /></label> <button id="buildImportPlan">適用計画を作成</button><div id="importPlan">未作成</div></section>
     <section><h2 id="previewTitle">プレビュー</h2><p id="previewMeta"></p><div id="previewGrid"></div></section>
     <script type="module" src="./src/unified-preview.mjs"></script>
-  </body>
+  <script type="module" src="./src/editor-guide.mjs"></script>
+</body>
 </html>

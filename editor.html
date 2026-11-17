@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>
-      セル／マップ常時統合レンダラ（レイヤー保持・破壊的操作まで非破壊）
+      画像を描く・加工する | DQ1Editor
     </title>
     <style>
       :root {
@@ -309,12 +309,14 @@
       #monsterRepoSearch { flex: 1 1 120px; min-width: 0; }
       #monsterRepoFamily, #monsterRepoStatus, #monsterRepoSource { flex: 1 1 100px; min-width: 0; }
     </style>
-  </head>
+  <link rel="stylesheet" href="./src/editor-guide.css">
+</head>
 
-  <body>
+  <body class="dq-page dq-editor">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" aria-current="page">画像を描く・加工する</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>画像を描く・加工する</strong><p>1枚の画像をドット絵にしたり、マスごとに絵や文字を重ねて地図の見た目を描いたりできます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#modeImageBtn">作業を選ぶ</a><p>画像の加工は「1枚の画像」、地図の見た目を描くときは「地図全体」か「選んだ1マス」を選びます。</p></li><li><a href="#imageSourceFile">読み込んで編集する</a><p>1枚の画像なら画像ファイルを選び、幅・高さ・色数を決めて「ドット化」を押します。そのあとペンで修正できます。</p></li><li><a href="#imagePngExport">目的に合う形式で保存</a><p>絵として使うならPNG。地図の重ねた絵を再編集するなら「地図の編集用JSONを保存」を使います。</p></li></ol><p class="dq-note">この画面が変えるのは見た目です。通行・宝箱・会話の設定は「地図と仕掛け」で行います。レイヤーとは、絵を重ねるための透明なシートです。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
     <header>
-      <h1>常時統合表示：マップ基礎キャンバス ← 全レイヤー合成（非破壊保持）</h1>
-      <span class="pill" id="selInfo">選択セル:(-,-)</span>
+      <h1>画像を描く・加工する</h1>
+      <span class="pill" id="selInfo">選んだマス:(-,-)</span>
     </header>
 
     <aside id="left">
@@ -328,7 +330,7 @@
         <div class="row" style="margin-top:8px"><label class="file-button">素材フォルダを選択<input id="imageAssetDirectory" type="file" accept="image/png,image/jpeg,image/webp" webkitdirectory multiple style="display:none" /></label><button id="imageAssetClear">素材一覧をクリア</button></div>
         <div id="imageAssetList" aria-label="画像素材一覧"></div>
         <div class="hr"></div>
-        <div class="row"><span class="pill">Monsters</span><button id="monsterRepoReload" type="button">manifest再読込</button></div>
+        <div class="row"><span class="pill">登録済みモンスターを開く</span><button id="monsterRepoReload" type="button">manifest再読込</button></div>
         <div class="row" style="margin-top:6px">
           <input id="monsterRepoSearch" type="search" placeholder="名前 / ID / tag検索" aria-label="モンスター素材検索" />
           <select id="monsterRepoFamily" aria-label="モンスターfamily"><option value="">全family</option></select>
@@ -338,8 +340,8 @@
         </div>
         <div id="monsterRepoAssetStatus" class="muted small" style="margin-top:6px">manifest未読込</div>
         <div id="monsterRepoAssetList" aria-label="リポジトリ内モンスター素材一覧"></div>
-        <div class="row" style="margin-top:8px"><span class="pill">Review queue</span><button id="monsterReviewPrev" type="button">← 前</button><span id="monsterReviewProgress" class="mono small">0 / 0</span><button id="monsterReviewNext" type="button">次 →</button><button id="monsterReviewNextUnreviewed" type="button">次の未判定</button><button id="monsterReviewNextChanged" type="button">次の変更あり</button></div>
-        <div class="row" style="margin-top:6px"><button id="monsterReviewCandidate" type="button">candidate</button><button id="monsterReviewNeedsEdit" type="button">要修正</button><button id="monsterReviewHold" type="button">保留</button><button id="monsterReviewClear" type="button">判定解除</button></div>
+        <div class="row" style="margin-top:8px"><span class="pill">モンスターの確認記録</span><button id="monsterReviewPrev" type="button">← 前</button><span id="monsterReviewProgress" class="mono small">0 / 0</span><button id="monsterReviewNext" type="button">次 →</button><button id="monsterReviewNextUnreviewed" type="button">次の未判定</button><button id="monsterReviewNextChanged" type="button">次の変更あり</button></div>
+        <div class="row" style="margin-top:6px"><button id="monsterReviewCandidate" type="button">使用候補</button><button id="monsterReviewNeedsEdit" type="button">要修正</button><button id="monsterReviewHold" type="button">保留</button><button id="monsterReviewClear" type="button">判定解除</button></div>
         <div class="row" style="margin-top:6px"><input id="monsterReviewNote" type="text" placeholder="レビュー注記（任意）" style="flex:1 1 180px;min-width:0" /><button id="monsterReviewExport" type="button">review JSON</button><label class="file-button">review JSON読込<input id="monsterReviewImportFile" type="file" accept="application/json" style="display:none" /></label></div>
         <div id="monsterReviewCurrent" class="muted small" style="margin-top:6px">レビュー対象未読込</div>
         <div id="monsterReviewSummary" class="muted small" style="margin-top:3px">candidate 0 / 要修正 0 / 保留 0 / 未判定 0</div>
@@ -351,13 +353,13 @@
         </div>
         <div class="row" style="margin-top:6px">
           <label><input id="imageKeepAspect" type="checkbox" checked />比率維持</label>
-          <select id="imageSampling"><option value="nearest">nearest</option><option value="bilinear">bilinear</option></select>
+          <select id="imageSampling"><option value="nearest">輪郭をくっきり縮小</option><option value="bilinear">なめらかに縮小</option></select>
           <label>色数</label><select id="imageColors"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>256</option></select>
         </div>
-        <div class="row" style="margin-top:6px"><label>量子化</label><select id="imageQuantization"><option value="simple">単純量子化</option><option value="medianCut">median cut</option><option value="custom">カスタムパレット</option></select></div>
+        <div class="row" style="margin-top:6px"><label>色の減らし方</label><select id="imageQuantization"><option value="simple">均等に色をまとめる</option><option value="medianCut">画像に合わせて色を選ぶ</option><option value="custom">カスタムパレット</option></select></div>
         <div class="row" style="margin-top:6px">
-          <label><input id="imageKeepAlpha" type="checkbox" checked />alpha保持</label>
-          <label><input id="imageDither" type="checkbox" />Floyd–Steinberg</label>
+          <label><input id="imageKeepAlpha" type="checkbox" checked />透明な部分を残す</label>
+          <label><input id="imageDither" type="checkbox" />点の散らし方で中間色を表現</label>
           <button id="imagePixelate" class="primary">ドット化</button>
         </div>
         <div class="row" style="margin-top:6px"><input id="imageCustomColor" type="color" value="#000000" /><button id="imagePaletteAdd">追加</button><button id="imagePaletteEdit">編集</button><button id="imagePaletteRemove">削除</button><button id="imagePaletteExtract">画像から抽出</button></div>
@@ -367,7 +369,7 @@
         <div class="row" style="margin-top:6px">
           <select id="imageTool"><option value="pen">ペン</option><option value="eraser">消しゴム</option><option value="picker">スポイト</option><option value="fill">塗りつぶし</option><option value="line">直線</option><option value="rect">矩形</option><option value="select">範囲選択／移動</option></select>
           <input id="imageColor" type="color" value="#000000" />
-          <button id="imageUndo">Undo</button><button id="imageRedo">Redo</button>
+          <button id="imageUndo">元に戻す</button><button id="imageRedo">やり直す</button>
         </div>
         <div class="row" style="margin-top:6px">
           <label>ズーム</label><input id="imageZoom" type="range" min="2" max="40" value="20" />
@@ -382,16 +384,16 @@
         <div class="row" style="margin-top:6px"><label>置換元</label><input id="imageReplaceFrom" type="color" value="#000000" /><label>置換先</label><input id="imageReplaceTo" type="color" value="#ffffff" /><button id="imageReplaceColor">色置換</button><button id="imageMakeTransparent">置換元を透過</button></div>
         <p class="muted small">変形は選択範囲、未選択時は画像全体に適用します。</p>
         <div class="hr"></div>
-        <div class="row"><button id="imageToCell" class="primary">現在セルへ送る</button><button id="imageToTool">ツールレイヤーへ送る</button></div>
+        <div class="row"><button id="imageToCell" class="primary">選んだマスに画像を追加</button><button id="imageToTool">地図へ仮置きする</button></div>
         <div class="hr"></div>
-        <div class="row"><button id="imagePngExport">PNG書き出し</button><button id="imageJsonExport">JSON書き出し</button><button id="imageJsonImport">JSON読込</button></div>
-        <div class="row" style="margin-top:6px"><span id="monsterEditTarget" class="muted small">Monster未選択</span><button id="monsterApprovedPngExport" type="button" disabled>approved PNG</button><button id="monsterApprovedManifestExport" type="button" disabled>manifest更新JSON</button></div>
-        <textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
+        <div class="row"><button id="imagePngExport">この画像をPNG保存</button><button id="imageJsonExport">画像JSONを下の欄に出す</button><button id="imageJsonImport">下の欄の画像JSONを開く</button></div>
+        <div class="row" style="margin-top:6px"><span id="monsterEditTarget" class="muted small">Monster未選択</span><button id="monsterApprovedPngExport" type="button" disabled>差し替え候補PNGを保存</button><button id="monsterApprovedManifestExport" type="button" disabled>差し替え用定義JSONを保存</button></div>
+        <p class="dq-note">画像JSONは下の欄に表示されます。内容をコピーしてファイルに保存してください。元画像は含まれません。PCへ画像として保存するにはPNG保存を使います。</p><textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
         <p id="imageStatus" class="muted small">画像を読み込んでください。</p>
       </div>
       <div class="section">
         <div class="row">
-          <label>セル解像度 n×n</label
+          <label>1マスの絵の大きさ（px）</label
           ><input
             id="nPx"
             type="number"
@@ -402,21 +404,21 @@
           />
         </div>
         <div class="row" style="margin-top: 6px">
-          <label>マップ l×m（列×行）</label
+          <label>地図の横・縦のマス数</label
           ><input id="cols" type="number" min="1" max="64" value="8" />
           <input id="rows" type="number" min="1" max="64" value="6" />
         </div>
         <div class="row" style="margin-top: 6px">
           <label>表示倍率</label
           ><input id="scale" type="number" min="2" max="40" value="20" />
-          <button id="rebuild" class="primary">作成/再生成</button>
+          <button id="rebuild" class="primary">指定サイズで地図を作り直す</button>
         </div>
         <div class="row" style="margin-top: 6px">
           <label
             ><input
               type="checkbox"
               id="bilinear"
-            />双一次補間（アフィン時）</label
+            />変形した絵をなめらかにする</label
           >
         </div>
         <div class="row" style="margin-top: 6px">
@@ -430,7 +432,7 @@
             />グリッド線を表示</label
           >
           <label
-            ><input type="checkbox" id="showCellGrid" />セル内グリッド線</label
+            ><input type="checkbox" id="showCellGrid" />マスの中にドットの区切り線</label
           >
         </div>
       </div>
@@ -439,11 +441,11 @@
         <div class="row">
           <label>ツール</label>
           <select id="tool">
-            <option value="rasterPen">ラスターペン</option>
-            <option value="gridPen">グリッドペン</option>
+            <option value="rasterPen">絵を描くペン</option>
+            <option value="gridPen">マス目に沿って描くペン</option>
             <option value="picker">スポイト</option>
-            <option value="bakeLayer">焼き付けレイヤーツール</option>
-            <option value="cellAffine">セルアフィン（ドラッグ操作）</option>
+            <option value="bakeLayer">仮置きした絵を地図へ写す</option>
+            <option value="cellAffine">選んだ絵を移動・拡大・回転</option>
           </select>
           <label>ブラシ</label
           ><input id="brush" type="number" min="1" max="64" value="1" />
@@ -454,20 +456,20 @@
             ><input
               type="checkbox"
               id="snap"
-            />グリッドペン：整数スナップ</label
+            />マス目に沿って描くペン：整数スナップ</label
           >
         </div>
       </div>
 
-      <div class="section" id="cellPropertyPanel">
+      <div class="section" id="cellPropertyPanel"><p class="dq-note">レイヤーは透明なシートです。絵と文字を別のシートに描けば、あとから片方だけ移動・修正できます。上のシートほど手前に表示されます。</p>
         <div class="row">
-          <span class="pill">セルプロパティ</span>
-          <span class="muted small" id="cellPropertyStatus">セル未選択</span>
+          <span class="pill">選んだマスに重ねる絵</span>
+          <span class="muted small" id="cellPropertyStatus">マスを選んでください</span>
         </div>
         <div class="row" style="margin-top: 6px" id="cellLayerButtons">
-          <button id="cellAddRaster">セルレイヤー追加：ラスタ</button>
-          <button id="cellAddGrid">セルレイヤー追加：グリッド</button>
-          <button id="cellAddText">セルレイヤー追加：文字</button>
+          <button id="cellAddRaster">描くための透明シートを追加</button>
+          <button id="cellAddGrid">マス目で描くシートを追加</button>
+          <button id="cellAddText">文字のシートを追加</button>
         </div>
         <div class="hr"></div>
         <div class="list" id="cellLayerList"></div>
@@ -479,21 +481,21 @@
         </div>
       </div>
 
-      <div class="section" id="bakeToolPanel">
+      <div class="section" id="bakeToolPanel"><p class="dq-note">仮置きの絵は移動してから地図へ写せます。仮置きのままの絵は地図の編集用JSONに含まれません。保存前に地図へ写してください。</p>
         <div class="row">
-          <span class="pill">焼き付けレイヤーツール</span>
-          <span class="muted small">セルへ焼き付ける移動レイヤー</span>
+          <span class="pill">仮置きした絵を地図へ写す</span>
+          <span class="muted small">移動できる仮置きの絵</span>
         </div>
         <div class="row" style="margin-top: 6px">
           <button id="toolLayerEditButton" type="button">
-            ツールレイヤーを編集
+            仮置きの絵を編集
           </button>
         </div>
         <div id="bakeToolPanelBody" style="display: none">
           <div class="row" style="margin-top: 6px">
-            <button id="bakeAddRaster">レイヤー追加：ラスタ</button>
-            <button id="bakeAddGrid">レイヤー追加：グリッド</button>
-            <button id="bakeAddText">レイヤー追加：文字</button>
+            <button id="bakeAddRaster">絵のシートを追加</button>
+            <button id="bakeAddGrid">マス目のシートを追加</button>
+            <button id="bakeAddText">文字のシートを追加</button>
           </div>
           <div class="hr"></div>
           <div class="list" id="bakeLayerList"></div>
@@ -509,20 +511,20 @@
                 type="checkbox"
                 id="bakeRespectAlpha"
                 checked
-              />焼き付け時にレイヤー不透明度を反映</label
+              />地図へ写すときに絵の薄さを反映</label
             >
           </div>
           <div class="row" style="margin-top: 6px">
             <button id="bakeLayerNonDestructive" class="primary">
-              選択レイヤー→セルに非破壊焼き付け
+              選んだ仮置きの絵を地図へ写す
             </button>
             <button id="bakeLayerAndRemove">
-              選択レイヤー→セルに焼き付け後レイヤー削除（破壊）
+              地図へ写して仮置きの絵を削除
             </button>
           </div>
           <div class="row" style="margin-top: 6px">
             <button id="bakeAllVisible" class="primary">
-              可視レイヤーを全て非破壊焼き付け
+              表示中の仮置きの絵を全部写す
             </button>
             <button id="clearMap">マップ全消去（破壊）</button>
           </div>
@@ -545,22 +547,22 @@
 
       <div class="section" id="affinePanel" style="display: none">
         <div class="row">
-          <span class="pill">アフィン（選択レイヤーへ適用・非破壊）</span>
+          <span class="pill">選んだシートの移動・拡大・回転</span>
         </div>
         <div class="row" style="margin-top: 6px">
-          <label>tx</label><input id="tx" type="number" step="0.1" value="0" />
-          <label>ty</label><input id="ty" type="number" step="0.1" value="0" />
-          <label>sx</label
+          <label>横移動</label><input id="tx" type="number" step="0.1" value="0" />
+          <label>縦移動</label><input id="ty" type="number" step="0.1" value="0" />
+          <label>横倍率</label
           ><input id="sx" type="number" step="0.05" value="1" />
-          <label>sy</label><input id="sy" type="number" step="0.05" value="1" />
+          <label>縦倍率</label><input id="sy" type="number" step="0.05" value="1" />
         </div>
         <div class="row" style="margin-top: 6px">
-          <label>rot(deg)</label
-          ><input id="rot" type="number" step="1" value="0" /> <label>kx</label
+          <label>回転角度</label
+          ><input id="rot" type="number" step="1" value="0" /> <label>横の傾き</label
           ><input id="kx" type="number" step="0.05" value="0" />
-          <label>ky</label><input id="ky" type="number" step="0.05" value="0" />
-          <label><input type="checkbox" id="mirrorX" />鏡像X</label>
-          <label><input type="checkbox" id="mirrorY" />鏡像Y</label>
+          <label>縦の傾き</label><input id="ky" type="number" step="0.05" value="0" />
+          <label><input type="checkbox" id="mirrorX" />左右反転</label>
+          <label><input type="checkbox" id="mirrorY" />上下反転</label>
           <button id="applyAffine" class="primary">適用</button>
         </div>
         <div class="row" style="margin-top: 6px">
@@ -582,9 +584,9 @@
           <select id="filterAddType">
             <option value="grayscale">グレースケール</option>
             <option value="binarize">２値化</option>
-            <option value="erosion">Erosion</option>
-            <option value="dilation">Dilation</option>
-            <option value="gaussian">ガウス</option>
+            <option value="erosion">明るい部分を縮める</option>
+            <option value="dilation">明るい部分を広げる</option>
+            <option value="gaussian">ぼかす</option>
           </select>
           <button id="filterAdd">追加</button>
         </div>
@@ -593,17 +595,17 @@
 
       <div class="section">
         <div class="row">
-          <span class="pill">マップ入出力</span>
+          <span class="pill">地図の見た目を保存・復元</span>
         </div>
         <div class="row" style="margin-top: 6px">
-          <button id="mapImageExport" type="button">マップ画像を書き出し</button>
+          <button id="mapImageExport" type="button">地図の絵をPNG保存</button>
           <input id="mapImageFile" type="file" accept="image/*" />
         </div>
         <div class="row" style="margin-top: 6px">
-          <button id="mapJsonExport" type="button">マップJSON書き出し</button>
-          <button id="mapJsonImport" type="button">マップJSON読込</button>
+          <button id="mapJsonExport" type="button">地図の編集用JSONを保存</button>
+          <button id="mapJsonImport" type="button">欄のJSONから地図を復元</button>
         </div>
-        <div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
+        <p class="dq-note">PNGは見た目の画像です。JSON保存はPCへダウンロードされ、下の欄にも出ます。重ねたシートも復元できます。読込は下の欄へJSONを貼り付けてから押します。</p><div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -612,28 +614,28 @@
           spellcheck="false"
         ></textarea>
         <details open>
-          <summary><strong>統合JSONの入出力</strong></summary>
+          <summary><strong>通行・仕掛けの設定も含めた統合JSON</strong></summary>
           <div class="row"><label>統合JSONまたは旧画像マップJSON
             <input id="visualUnifiedImportFile" type="file" accept="application/json,.json" />
           </label><button id="visualUnifiedImportApply" type="button" disabled>画像・レイヤーに適用</button></div>
           <div id="visualUnifiedImportStatus" class="small muted" role="status"></div>
           <div class="row">
-            <button id="visualUnifiedJsonExport" type="button">統合JSON書き出し</button>
-            <button id="visualUnifiedPreview" type="button">統合プレビューへ送る</button>
+            <button id="visualUnifiedJsonExport" type="button">画像と設定をまとめて保存</button>
+            <button id="visualUnifiedPreview" type="button">保存する中身を別画面で確認</button>
           </div>
           <div id="visualExportScope" class="small muted" role="status"></div>
         </details>
         <div class="hr"></div>
         <div class="row">
-          <span class="pill">セル入出力</span>
+          <span class="pill">選んだ1マスだけ保存・復元</span>
         </div>
         <div class="row" style="margin-top: 6px">
-          <button id="cellImageExport" type="button">セル画像を書き出し</button>
+          <button id="cellImageExport" type="button">このマスの絵をPNG保存</button>
           <input id="cellImageFile" type="file" accept="image/*" />
         </div>
         <div class="row" style="margin-top: 6px">
-          <button id="cellJsonExport" type="button">セルJSON書き出し</button>
-          <button id="cellJsonImport" type="button">セルJSON読込</button>
+          <button id="cellJsonExport" type="button">このマスの編集用JSONを保存</button>
+          <button id="cellJsonImport" type="button">欄のJSONからマスを復元</button>
         </div>
         <div id="cellJsonStatus" class="small muted" role="status">選択セルのレイヤーを保存・復元します。</div>
         <textarea
@@ -673,7 +675,7 @@
             id="modeMapBtn"
             data-mode="map"
           >
-            マップ
+            地図全体
           </button>
           <button
             class="toggle"
@@ -681,13 +683,13 @@
             id="modeCellBtn"
             data-mode="cell"
           >
-            セル
+            選んだ1マス
           </button>
-          <button class="toggle" type="button" id="modeImageBtn" data-mode="image">画像編集</button>
+          <button class="toggle" type="button" id="modeImageBtn" data-mode="image">1枚の画像</button>
         </div>
       </div>
       <div class="toolbar-hint" id="modeHint">
-        マップモード: クリックしたセルを選択しながら編集できます
+        地図全体：左でペンと色を選び、マスをクリックして絵を描きます。通行や仕掛けの設定は別画面です。
       </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
@@ -711,8 +713,7 @@
 
     <div id="foot">
       <span class="hint"
-        >常時統合：基礎マップキャンバス =
-        「焼き付け済みセル」＋「可視レイヤー全合成」。データ（セル／レイヤー）は破壊命令まで保持。</span
+        >見えている地図は、各マスに描いた絵と重ねたシートを合わせたものです。保存形式ごとの範囲は「この画面の使い方」で確認できます。</span
       >
     </div>
 
@@ -810,9 +811,9 @@
         let mapScale = scale;
         let cellScale = null;
         const modeHintText = {
-          map: "マップモード: クリックしたセルを選択しながら編集できます",
-          cell: "セルモード: 選択セル内のみ編集します",
-          image: "画像編集モード: 素材をドット化し、ピクセル単位で修正できます",
+          map: "地図全体：左でペンと色を選び、マスをクリックして絵を描きます。通行や仕掛けの設定は別画面です。",
+          cell: "選んだ1マス：そのマスだけを拡大して描きます。先に「地図全体」で編集するマスを選んでください。",
+          image: "1枚の画像：画像を開く → 大きさと色数を決めてドット化 → ペンで修正 → PNG保存。",
         };
         const filterTypeDefs = {
           grayscale: { label: "グレースケール" },
@@ -881,7 +882,7 @@
         // マップ全体の基礎キャンバス（常時統合結果をここに描く）
         let baseCan, baseCtx;
 
-        // 焼き付けレイヤーツール用レイヤー（編集保持用：非破壊）
+        // 仮置きした絵を地図へ写す用レイヤー（編集保持用：非破壊）
         // 各レイヤーは「対象セル座標 (cx,cy)」と「内部キャンバス n×n」を持つ
         // type: 'raster'|'grid'|'text'
         // affine: {a,b,c,d,e,f}
@@ -961,7 +962,7 @@
           const curText = hasCurrentCell()
             ? `(${currentCell.cx},${currentCell.cy})`
             : "(-,-)";
-          selInfo.textContent = `選択セル:${selText} / カレント:${curText}`;
+          selInfo.textContent = `選んだマス:${selText} / カレント:${curText}`;
         }
 
         function setSelecting(cx, cy) {
@@ -3251,7 +3252,7 @@
           const data = getCurrentCellData();
           if (!data) {
             cellPanel.list.innerHTML = "";
-            if (cellPanel.status) cellPanel.status.textContent = "セル未選択";
+            if (cellPanel.status) cellPanel.status.textContent = "マスを選んでください";
             controls.forEach((btn) => btn && (btn.disabled = true));
             return;
           }
@@ -3626,6 +3627,10 @@
             const options = { serializeCanvas: canvas => canvas.toDataURL("image/png") };
             const data = kind === "map" ? captureVisualMap(visualDocumentState(), options) : captureVisualCell(visualDocumentState(), index, options);
             $(kind === "map" ? "#mapJsonBox" : "#cellJsonBox").value = JSON.stringify(data, null, 2);
+            const text = JSON.stringify(data, null, 2);
+            const url = URL.createObjectURL(new Blob([text + "\n"], {type:"application/json"}));
+            downloadDataURL(kind === "map" ? `visual_map_${cols}x${rows}.json` : "visual_cell.json", url);
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
             status.textContent = "書き出し完了";
           } catch (error) { status.textContent = `書き出し失敗: ${error.message}`; }
         }
@@ -3708,7 +3713,7 @@
           });
         }
 
-        // 作成/再生成
+        // 指定サイズで地図を作り直す
         $("#rebuild").addEventListener("click", () => {
           visualIO?.reset();
           n = clamp(parseInt($("#nPx").value || 16, 10), 4, 128);
@@ -3730,7 +3735,7 @@
           render();
         });
 
-        // 焼き付けレイヤーツール：レイヤー追加/操作
+        // 仮置きした絵を地図へ写す：レイヤー追加/操作
         if (bakePanel.addRaster)
           bakePanel.addRaster.addEventListener("click", () =>
             addLayer("raster")
@@ -4997,5 +5002,6 @@
       })();
 
       </script>
-  </body>
+  <script type="module" src="./src/editor-guide.mjs"></script>
+</body>
 </html>

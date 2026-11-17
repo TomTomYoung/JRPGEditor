@@ -16,7 +16,7 @@ if(params.has('asset')){
       if(!bundle.items.some(i=>i.id===tileId))throw new Error(`チップID ${tileId} は存在しません`);
       // Reject replacement of ANY existing document, even if its dirty flag is false.
       // The management screen always uses target=_blank; this is a one-shot startup adapter.
-      if(document.querySelector('#tileLibrary .tile')||document.getElementById('dirtyState').textContent!=='clean')throw new Error('既存の原稿は置き換えません。空の編集画面を新しいタブで開いてください');
+      if(document.querySelector('#tileLibrary .tile')||document.getElementById('dirtyState').classList.contains('dirty'))throw new Error('既存の原稿は置き換えません。空の編集画面を新しいタブで開いてください');
       const response=await fetch(bundle.atlasURL,{cache:'no-cache',credentials:'same-origin'});
       if(!response.ok)throw new Error(`アトラスの取得に失敗しました: HTTP ${response.status}`);
       const blob=await response.blob();

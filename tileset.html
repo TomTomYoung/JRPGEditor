@@ -3,31 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>DQ1Editor Tileset Editor</title>
+  <title>地図の部品を作る | DQ1Editor</title>
   <style>
     :root{color-scheme:dark;--bg:#111827;--panel:#1f2937;--line:#475569;--accent:#38bdf8;--text:#e5e7eb;--muted:#94a3b8;--danger:#f87171}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}header{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}header h1{font-size:18px;margin:0}.status{margin-left:auto;color:var(--muted)}.status.dirty{color:#fbbf24}.layout{display:grid;grid-template-columns:300px minmax(420px,1fr) 300px;gap:10px;padding:10px;height:calc(100vh - 54px)}section{background:var(--panel);border:1px solid #334155;border-radius:8px;padding:12px;overflow:auto}h2{font-size:15px;margin:0 0 10px}h3{font-size:13px;margin:14px 0 8px;color:#bae6fd}.row{display:flex;gap:7px;align-items:end;margin:7px 0;flex-wrap:wrap}label{display:grid;gap:3px;color:var(--muted);font-size:12px;flex:1}input,select,button{background:#0f172a;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:7px;min-width:0}button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#075985}.danger{color:var(--danger)}.library{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tile{padding:5px;text-align:left;overflow:hidden}.tile.selected{outline:2px solid var(--accent)}.tile canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:repeating-conic-gradient(#334155 0 25%,#1e293b 0 50%) 50%/12px 12px}.tile small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.canvas-wrap{position:relative;overflow:auto;min-height:260px;background:#0b1020;border:1px solid var(--line)}canvas{image-rendering:pixelated}.canvas-wrap canvas{display:block}.hint,.message{color:var(--muted);font-size:12px}.message.error{color:var(--danger);white-space:pre-wrap}.checks{max-height:130px;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr)}.checks label{display:flex;flex-direction:row;align-items:center}.checks input{width:auto}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.toolbar label{flex:0 0 auto}.grow{flex:1}.empty{padding:20px;color:var(--muted);text-align:center}@media(max-width:1000px){.layout{grid-template-columns:260px 1fr;height:auto}.properties{grid-column:1/-1}}@media(max-width:700px){.layout{display:block}.layout section{margin-bottom:10px}}
     #atlasCanvas{touch-action:none}header{flex-wrap:wrap}header nav{display:flex;gap:14px}header a{color:#bae6fd;text-underline-offset:4px}
     #seamPanel{margin:12px 0}#seamPanel summary{cursor:pointer;color:#bae6fd}.seam-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.seam-choices label{min-width:0}.seam-center{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:5px;overflow-wrap:anywhere}#seamCanvas{background:repeating-conic-gradient(#334155 0 25%,#1e293b 0 50%) 50%/12px 12px}#seamStatus{overflow-wrap:anywhere}
   </style>
+<link rel="stylesheet" href="./src/editor-guide.css">
 </head>
-<body>
-<header><h1>Tileset Editor</h1><span>Track C2 · stable tile IDs</span><nav aria-label="画面切り替え"><a href="./assets.html" target="_blank" rel="noopener">素材管理 ↗</a><a href="./index.html" target="_blank" rel="noopener">マップ編集 ↗</a></nav><span id="dirtyState" class="status">clean</span></header>
+<body class="dq-page dq-tileset">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" aria-current="page">地図の部品を作る</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図に並べる部品を作る</strong><p>草地や壁などの小さな絵を編集し、地図で使う部品セットを作ります。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#manifestFile">部品を用意する</a><p>「素材を探す」の「このチップを編集」から来るか、部品定義JSONと部品画像PNGを読み込みます。新しい画像は「画像を切り分ける」で追加できます。</p></li><li><a href="#chipCanvas">1枚を選んで描く</a><p>左の一覧で部品を選び、中央の「選んだ部品にドットを描く」で修正します。</p></li><li><a href="#exportBundle">セットを保存する</a><p>「部品セットをZIP保存」で定義JSONと画像PNGを一緒に保存します。地図へ使うにはZIPを展開して2ファイルを読み込みます。</p></li></ol><p class="dq-note">大きな一覧画像をアトラス、部品の番号と位置を書いたJSONをManifestと呼びます。画像だけでは部品番号を引き継げません。編集しても既存の地図やGitHubは自動更新されません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<header><h1>地図の部品を作る</h1><span>絵を直す → セットで保存 → 地図で使う</span><span id="dirtyState" class="status">変更なし</span></header>
 <main class="layout">
   <section>
-    <h2>Tile Library</h2>
-    <div class="row"><input id="tileSearch" class="grow" placeholder="ID / name / tag"><select id="tileGroup"><option value="">All groups</option></select></div>
+    <h2>部品セットを開く・保存する</h2><p class="dq-note">読み込みは①定義JSON → ②対応する画像PNGの順です。保存にはZIPが便利です。</p>
+    <div class="row"><label>① 部品定義JSON（Manifest）<input id="manifestFile" type="file" accept="application/json,.json"></label></div>
+    <div class="row"><label>② 部品画像PNG（Atlas）<input id="atlasFile" type="file" accept="image/png"></label></div>
+    <div class="row"><button id="exportManifest">定義JSONを保存</button><button id="exportAtlas">部品画像PNGを保存</button><button id="exportBundle">部品セットをZIP保存</button></div>
+<hr>
+    <h2>使う部品を選ぶ</h2>
+    <div class="row"><input id="tileSearch" class="grow" placeholder="番号・名前・タグで検索"><select id="tileGroup"><option value="">すべてのグループ</option></select></div>
     <button id="addBlankTile">空白タイルを追加</button>
-    <div id="tileLibrary" class="library"><div class="empty">Manifestを読み込むかsliceをimportしてください</div></div>
+    <div id="tileLibrary" class="library"><div class="empty">最初に部品セットを開くか、下の「画像を切り分ける」から部品を追加してください。</div></div>
   </section>
   <section>
-    <h2>Atlas</h2>
-    <div class="toolbar">
-      <label>Zoom <input id="atlasZoom" type="range" min="1" max="8" value="2"></label>
-      <label>Columns <input id="packColumns" type="number" min="1" value="8" style="width:70px"></label>
-      <button id="repackBtn">Row-major repack</button><button id="swapBtn" disabled>Swap with selected…</button>
-      <label>Max width <input id="compactMaxWidth" type="number" min="1" value="4096" style="width:90px"></label>
-      <label><input id="compactPowerOfTwo" type="checkbox"> Power of 2</label><button id="compactBtn">Compact repack</button>
-      <button id="arrangeSelected" disabled>Arrange selected</button>
+    <h2>部品をまとめた画像（アトラス）</h2><p class="dq-note">地図ではなく、部品の保管場所です。部品をクリックして選ぶと、下の拡大画面で描き直せます。ここで並べ替えても部品番号は変わりません。</p>
+<details class="dq-advanced"><summary>部品の並べ替え・画像の大きさを変更する</summary>    <div class="toolbar">
+      <label>表示倍率 <input id="atlasZoom" type="range" min="1" max="8" value="2"></label>
+      <label>横に並べる数 <input id="packColumns" type="number" min="1" value="8" style="width:70px"></label>
+      <button id="repackBtn">左上から並べ直す</button><button id="swapBtn" disabled>別の部品と位置を交換…</button>
+      <label>まとめる幅の上限 <input id="compactMaxWidth" type="number" min="1" value="4096" style="width:90px"></label>
+      <label><input id="compactPowerOfTwo" type="checkbox"> 幅と高さを2の累乗にそろえる</label><button id="compactBtn">隙間を詰めてまとめる</button>
+      <button id="arrangeSelected" disabled>選択した部品を並べ直す</button>
     </div>
     <div class="toolbar">
       <label>幅 (px)<input id="atlasWidth" type="number" min="1" style="width:80px"></label>
@@ -46,20 +53,20 @@
       <button id="moveSelectedTiles" disabled>選択タイルを一括移動</button><button id="clearTileSelection" disabled>タイル選択解除</button>
       <span id="atlasSelectionStatus" class="hint" role="status">選択 0枚</span>
     </div>
-    <div class="canvas-wrap"><canvas id="atlasCanvas" width="512" height="320"></canvas></div>
+</details>    <div class="canvas-wrap"><canvas id="atlasCanvas" width="512" height="320"></canvas></div>
     <p class="hint">Ctrl / Cmd＋クリックで複数選択。選択済みタイルのドラッグ、または移動X/Yで位置関係を保って一括移動します。Escでドラッグを中止。IDと画素は保持します。</p>
-    <h3>Map Chip Pixel Editor</h3>
+    <h3>選んだ部品にドットを描く</h3>
     <div class="toolbar">
-      <select id="chipTool"><option value="pen">Pen</option><option value="eraser">Eraser</option><option value="picker">Picker</option><option value="fill">Fill</option><option value="line">Line</option><option value="rectangle">Rectangle</option><option value="select">Selection</option></select>
+      <select id="chipTool"><option value="pen">ペン</option><option value="eraser">消しゴム</option><option value="picker">色を拾う</option><option value="fill">同じ色の範囲を塗る</option><option value="line">直線</option><option value="rectangle">四角形</option><option value="select">範囲選択</option></select>
       <input id="chipColor" type="color" value="#ffffff" title="Color">
-      <label>Zoom <input id="chipZoom" type="range" min="4" max="24" value="12"></label>
-      <button id="chipUndo" disabled>Undo</button><button id="chipRedo" disabled>Redo</button>
-      <button id="chipFlipH">Flip H</button><button id="chipFlipV">Flip V</button>
-      <button id="chipRotateCW">Rotate 90°</button><button id="chipTransparent">Color → transparent</button>
-      <button id="chipCopy">Copy</button><button id="chipPaste" disabled>Paste</button><button id="chipSelectionCancel">Clear selection</button>
+      <label>表示倍率 <input id="chipZoom" type="range" min="4" max="24" value="12"></label>
+      <button id="chipUndo" disabled>元に戻す</button><button id="chipRedo" disabled>やり直す</button>
+      <button id="chipFlipH">左右反転</button><button id="chipFlipV">上下反転</button>
+      <button id="chipRotateCW">90度回転</button><button id="chipTransparent">選んだ色を透明に</button>
+      <button id="chipCopy">選択範囲をコピー</button><button id="chipPaste" disabled>貼り付け</button><button id="chipSelectionCancel">範囲選択を解除</button>
     </div>
     <div class="canvas-wrap" style="min-height:220px"><canvas id="chipCanvas" width="192" height="192"></canvas></div>
-    <div class="row"><canvas id="chipRepeatCanvas" width="144" height="144" title="3×3 seamless repeat preview"></canvas><span class="hint">3×3 repeat preview<br><span id="chipPoint">(-, -)</span></span></div>
+    <div class="row"><canvas id="chipRepeatCanvas" width="144" height="144" title="3×3 seamless repeat preview"></canvas><span class="hint">同じ部品を縦横3枚並べた見本<br><span id="chipPoint">(-, -)</span></span></div>
     <details id="seamPanel">
       <summary>隣接タイルの継ぎ目（3×3）</summary>
       <p class="hint">中央は編集中のタイルです。周囲の並びはプレビュー専用で、ファイルには保存されません。</p>
@@ -77,53 +84,53 @@
       <p id="seamStatus" class="hint" role="status">タイルと画像を読み込んでください。</p>
     </details>
     <div id="chipPalette" class="toolbar" aria-label="Current tile palette"></div>
-    <h3>Image Slicer</h3>
-    <div class="row"><label>Source PNG/JPEG/WebP<input id="sliceFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
-    <div class="row"><label>Tile W<input id="sliceW" type="number" min="1" value="16"></label><label>Tile H<input id="sliceH" type="number" min="1" value="16"></label><label>Offset X<input id="sliceOffsetX" type="number" min="0" value="0"></label><label>Offset Y<input id="sliceOffsetY" type="number" min="0" value="0"></label></div>
-    <div class="row"><label>Margin<input id="sliceMargin" type="number" min="0" value="0"></label><label>Spacing X<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>Spacing Y<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>Columns (auto)<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>Rows (auto)<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
+<details class="dq-advanced" id="slicePanel"><summary>画像を切り分けて部品にする</summary><p class="dq-note">画像を選ぶ → 1枚の幅と高さを指定 → 欲しい部分を選ぶ → 「選んだ部分を部品に追加」。部品番号は自動で付きます。</p>    <h3>画像を切り分けて部品にする</h3>
+    <div class="row"><label>切り分ける画像（PNG / JPEG / WebP）<input id="sliceFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+    <div class="row"><label>1枚の幅（px）<input id="sliceW" type="number" min="1" value="16"></label><label>1枚の高さ（px）<input id="sliceH" type="number" min="1" value="16"></label><label>開始位置・横<input id="sliceOffsetX" type="number" min="0" value="0"></label><label>開始位置・縦<input id="sliceOffsetY" type="number" min="0" value="0"></label></div>
+    <div class="row"><label>外側の余白<input id="sliceMargin" type="number" min="0" value="0"></label><label>横の隙間<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>縦の隙間<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>横に並べる数 (auto)<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>縦の枚数（空欄で自動）<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
     <div class="row"><label style="display:flex;align-items:center;flex-direction:row"><input id="skipTransparentSlices" type="checkbox" aria-describedby="sliceSkipHint">完全に透明なセルを除外</label></div>
     <p id="sliceSkipHint" class="hint">全画素が透明なセルだけを除外します。薄い画素も残します。番号は元画像のセル番号です。</p>
     <div class="canvas-wrap"><canvas id="sliceCanvas" width="512" height="180"></canvas></div>
     <div id="sliceChecks" class="checks"></div>
     <p id="sliceSummary" class="hint" role="status">切り出す画像を選択してください。</p>
-    <div class="row"><button id="selectAllSlices" disabled>Select all</button><button id="importSlices" class="primary" disabled>Import selected</button></div>
+    <div class="row"><button id="selectAllSlices" disabled>全部選ぶ</button><button id="importSlices" class="primary" disabled>選んだ部分を部品に追加</button></div>
+</details>
   </section>
   <section class="properties">
-    <h2>Files</h2>
-    <div class="row"><label>Manifest JSON<input id="manifestFile" type="file" accept="application/json,.json"></label></div>
-    <div class="row"><label>Atlas PNG<input id="atlasFile" type="file" accept="image/png"></label></div>
-    <div class="row"><button id="exportManifest">Export manifest</button><button id="exportAtlas">Export atlas PNG</button><button id="exportBundle">Export ZIP bundle</button></div>
     <div class="row"><label>参照元マップJSON（複数選択可）<input id="usageMapFile" type="file" multiple accept="application/json,.json"></label></div>
     <p class="hint">このセットを使う全マップをまとめて選択してください。削除時に確認するのは選択したファイルだけです。</p>
     <div id="message" class="message" role="status"></div>
-    <h2 style="margin-top:18px">Properties</h2>
-    <div id="propertiesEmpty" class="empty">Tileを選択してください</div>
+    <h2 style="margin-top:18px">選んだ部品の設定</h2>
+    <div id="propertiesEmpty" class="empty">左の一覧で部品を選んでください</div>
     <div id="propertiesForm" hidden>
-      <label>Stable ID<input id="tileId" readonly></label>
-      <label>Name<input id="tileName"></label>
-      <label>Tags (comma separated)<input id="tileTags"></label>
-      <label>Group<input id="tileGroupEdit"></label>
-      <div class="row"><label>Rect X<input id="rectX" type="number" min="0"></label><label>Rect Y<input id="rectY" type="number" min="0"></label></div>
-      <label>Rect (read-only)<input id="rectDisplay" readonly></label>
-      <button id="applyProperties" class="primary">Apply properties / move</button>
-      <div class="row"><button id="duplicateTile">Duplicate tile</button><button id="exportTile">Export tile PNG</button><button id="deleteTile" class="danger" disabled>Delete tile</button></div>
+      <label>部品番号（変更できません）<input id="tileId" readonly></label>
+      <label>部品の名前<input id="tileName"></label>
+      <label>検索用タグ（カンマ区切り）<input id="tileTags"></label>
+      <label>グループ名<input id="tileGroupEdit"></label>
+      <div class="row"><label>画像内の横位置（px）<input id="rectX" type="number" min="0"></label><label>画像内の縦位置（px）<input id="rectY" type="number" min="0"></label></div>
+      <label>切り出し位置と大きさ（確認用）<input id="rectDisplay" readonly></label>
+      <button id="applyProperties" class="primary">名前・位置の変更を反映</button>
+      <div class="row"><button id="duplicateTile">この部品を複製</button><button id="exportTile">この部品だけPNG保存</button><button id="deleteTile" class="danger" disabled>この部品を削除</button></div>
       <div id="tileUsage" class="hint">マップの参照状況は未確認です</div>
     </div>
-    <h2 style="margin-top:18px">Animations</h2>
+<details class="dq-advanced"><summary>アニメーションを作る</summary><p class="dq-note">例：部品番号12・13・14を180ミリ秒ずつ表示すると、水面などの動きを作れます。「追加・変更を反映」のあとセットを保存します。</p>    <h2 style="margin-top:18px">絵を順番に切り替える（アニメーション）</h2>
     <select id="animationList" size="4" style="width:100%"></select>
-    <label>Animation ID<input id="animationId" placeholder="water"></label>
-    <label>Frame tile IDs<input id="animationFrames" placeholder="12, 13, 14, 13"></label>
-    <label>Durations ms<input id="animationDurations" placeholder="180, 180, 180, 180"></label>
-    <label><input id="animationLoop" type="checkbox" checked> Loop</label>
-    <div class="row"><button id="saveAnimation" class="primary">Add / Update</button><button id="deleteAnimation">Delete</button><button id="playAnimation">Play</button></div>
+    <label>アニメーションの識別名<input id="animationId" placeholder="water"></label>
+    <label>表示する部品番号（例：12,13,14）<input id="animationFrames" placeholder="12, 13, 14, 13"></label>
+    <label>各絵の表示時間（1000で1秒）<input id="animationDurations" placeholder="180, 180, 180, 180"></label>
+    <label><input id="animationLoop" type="checkbox" checked> 繰り返す</label>
+    <div class="row"><button id="saveAnimation" class="primary">追加・変更を反映</button><button id="deleteAnimation">削除</button><button id="playAnimation">再生する</button></div>
     <canvas id="animationPreview" width="192" height="192"></canvas>
-    <h2 style="margin-top:18px">Autotiles (4-neighbor)</h2>
+</details>
+<details class="dq-advanced"><summary>つながる形で塗るための接続ルール</summary><p class="dq-note">上=1、右=2、下=4、左=8を足した値と、使う部品番号を対応させます。例：上下につながる形は5です。定義を保存して、地図画面の「つながる形で塗る」で使います。</p>    <h2 style="margin-top:18px">周囲に合わせて絵を変える（接続ルール）</h2>
     <select id="autotileList" size="4" style="width:100%"></select>
-    <label>Rule ID<input id="autotileId" placeholder="water-edge"></label>
-    <label>Mask → tile ID JSON<textarea id="autotileMembers" placeholder='{"0":100,"1":101,"2":102}'></textarea></label>
-    <div class="row"><button id="saveAutotile" class="primary">Add / Update</button><button id="deleteAutotile">Delete</button></div>
+    <label>接続ルールの識別名<input id="autotileId" placeholder="water-edge"></label>
+    <label>周囲のつながり → 部品番号（JSON）<textarea id="autotileMembers" placeholder='{"0":100,"1":101,"2":102}'></textarea></label>
+    <div class="row"><button id="saveAutotile" class="primary">追加・変更を反映</button><button id="deleteAutotile">削除</button></div>
+</details>
   </section>
 </main>
 <script type="module" src="./src/tileset-browser.mjs"></script>
 <script type="module" src="./src/tileset-library-entry.mjs"></script>
+<script type="module" src="./src/editor-guide.mjs"></script>
 </body></html>

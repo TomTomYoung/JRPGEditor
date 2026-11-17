@@ -51,6 +51,8 @@ jobs:
           Acquire::Retries "2";
           EOF
       - run: python -m playwright install --with-deps chromium
+      - name: Beginner tasks and responsive UI in Chromium
+        run: python test/beginner-ui-browser.py
       - name: HTTP Chromium integration tests at project subpath
         run: python test/asset-library-browser.py
       - name: Visual document save and restore in Chromium
@@ -62,5 +64,6 @@ jobs:
           path: |
             artifacts/asset-library/
             artifacts/visual-document/
+            artifacts/beginner-ui/
           if-no-files-found: ignore
           retention-days: 7
