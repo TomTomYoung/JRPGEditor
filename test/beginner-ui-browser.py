@@ -143,4 +143,85 @@ class BeginnerUITests(unittest.TestCase):
         with self.page.expect_download() as downloaded:self.page.locator('#exportBundle').click()
         self.assertTrue(Path(downloaded.value.path()).read_bytes().startswith(b'PK'))
 
+
+    def test_08_fresh_page_paints_and_rectangle_fills_without_opening_sample(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(page.evaluate('[state.map.map_id,state.map.width,state.map.height]'),['new_map',16,12])
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        tile=json.loads((ROOT/'assets/tilesets/overworld/manifest.json').read_text())['tiles'][1]
+        # Hit the real, CSS-scaled picture palette, not a state mutation or hidden list.
+        point=page.locator('#tilesetCanvas').evaluate('''(c,tile) => {
+            const box=c.getBoundingClientRect(),image=state.tileset.image;
+            const scale=Math.min(c.width/image.width,c.height/image.height);
+            return {x:box.x+c.clientLeft+(tile.rect.x+tile.rect.w/2)*scale*c.clientWidth/c.width,
+                    y:box.y+c.clientTop+(tile.rect.y+tile.rect.h/2)*scale*c.clientHeight/c.height};
+        }''',tile)
+        page.mouse.click(point['x'],point['y'])
+        expect(page.locator('#currentTileId')).to_have_text(str(tile['id']))
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        before=page.locator('#mapCanvas').evaluate('c=>c.toDataURL()')
+        page.locator('#toolPaint').click()
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).tile_id'),tile['id'])
+        self.assertNotEqual(before,page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'))
+        page.locator('#toolRect').click(); page.locator('#mapCanvas').scroll_into_view_if_needed()
+        box=page.locator('#mapCanvas').bounding_box()
+        page.mouse.move(box['x']+80,box['y']+80);page.mouse.down()
+        page.mouse.move(box['x']+112,box['y']+112,steps=3);page.mouse.up()
+        ids=page.evaluate('state.map.cells.filter(c=>c.x>=2&&c.x<=3&&c.y>=2&&c.y<=3).map(c=>c.tile_id)')
+        self.assertEqual(ids,[tile['id']]*4)
+        expect(page.locator('#cell_tile_id')).to_have_value(str(tile['id']))
+        page.locator('#applyCellBtn').click()
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===3&&c.y===3).tile_id'),tile['id'])
+        with page.expect_download() as downloaded:page.locator('#exportJsonBtn').click()
+        saved=json.loads(Path(downloaded.value.path()).read_text())
+        self.assertEqual(saved['map_id'],'new_map')
+        self.assertEqual(saved['tileset'],'assets/tilesets/overworld/manifest.json')
+        self.assertEqual(next(c for c in saved['cells'] if c['x']==1 and c['y']==1)['tile_id'],tile['id'])
+    def test_09_failed_initial_materials_disable_paint_and_retry_preserves_edits(self):
+        page=self.page;pattern='**/assets/tilesets/overworld/atlas.png'
+        page.route(pattern,lambda route:route.abort())
+        self.open('index.html')
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','unavailable')
+        expect(page.locator('#paintReadyStatus')).to_contain_text('絵を読み込めませんでした')
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        expect(page.locator('#toolRect')).to_be_disabled()
+        expect(page.locator('#toolAutotile')).to_be_disabled()
+        page.locator('body').press('1')
+        page.locator('body').press('4')
+        expect(page.locator('#toolSelect')).to_have_attribute('aria-pressed','true')
+        page.locator('#map_name').fill('読み込み失敗中の編集')
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#cell_passable').select_option('false');page.locator('#applyCellBtn').click()
+        page.unroute(pattern)
+        page.locator('#loadDefaultTilesBtn').click()
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#map_name')).to_have_value('読み込み失敗中の編集')
+        self.assertEqual(page.evaluate('state.map.name'),'読み込み失敗中の編集')
+        self.assertFalse(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).passable'))
+        self.assertEqual(page.evaluate('[state.map.width,state.map.height]'),[16,12])
+        expect(page.locator('#toolPaint')).to_be_enabled()
+    def test_10_late_standard_materials_cannot_replace_uploaded_picture(self):
+        import io
+        from PIL import Image
+        page=self.page;pending=[]
+        page.route('**/assets/tilesets/overworld/atlas.png',lambda route:pending.append(route))
+        page.goto(self.base+'index.html',wait_until='domcontentloaded')
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','loading')
+        page.wait_for_function('document.querySelector("#loadDefaultMapBtn").disabled')
+        for _ in range(100):
+            if pending: break
+            page.wait_for_timeout(20)
+        self.assertEqual(len(pending),1)
+        image=io.BytesIO();Image.new('RGBA',(16,16),'red').save(image,format='PNG')
+        page.locator('#tilesetInput').set_input_files({'name':'my-tile.png','mimeType':'image/png','buffer':image.getvalue()})
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(len(pending),1)
+        pending[0].continue_()
+        page.wait_for_load_state('networkidle')
+        self.assertEqual(page.evaluate('[state.tileset.mode,state.tileset.image.width,state.ui.currentTileId]'),['legacy',16,0])
+        expect(page.locator('#loadDefaultMapBtn')).to_be_enabled()
+        expect(page.locator('#toolPaint')).to_be_enabled()
+
 if __name__ == '__main__':unittest.main(verbosity=2)
