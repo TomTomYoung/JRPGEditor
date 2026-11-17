@@ -224,4 +224,31 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#loadDefaultMapBtn')).to_be_enabled()
         expect(page.locator('#toolPaint')).to_be_enabled()
 
+
+    def test_11_map_tools_remain_visible_and_clickable_after_scrolling(self):
+        page=self.page
+        for width,height in [(1440,760),(1051,650),(390,844)]:
+            with self.subTest(width=width):
+                page.set_viewport_size({'width':width,'height':height})
+                self.open('index.html')
+                expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+                if width>700:
+                    page.locator('#mapWorkspace').scroll_into_view_if_needed()
+                    page.locator('#mapViewport').evaluate('p=>p.scrollTop=p.scrollHeight')
+                    self.assertGreater(page.locator('#mapViewport').evaluate('p=>p.scrollTop'),0)
+                else:
+                    page.locator('#mapCanvas').evaluate('c=>window.scrollTo(0,c.getBoundingClientRect().top+scrollY+120)')
+                for tool in ['toolPaint','toolRect']:
+                    button=page.locator('#'+tool)
+                    expect(button).to_be_in_viewport(ratio=1)
+                    self.assertTrue(button.evaluate('''b=>{
+                        const r=b.getBoundingClientRect();
+                        return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b;
+                    }'''))
+                    # Click screen coordinates: locator.click() would auto-scroll a hidden toolbar into view.
+                    box=button.bounding_box()
+                    page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+                    expect(button).to_have_attribute('aria-pressed','true')
+                page.screenshot(path=str(OUT/f'map-tools-scrolled-{width}.png'),full_page=False)
+
 if __name__ == '__main__':unittest.main(verbosity=2)
