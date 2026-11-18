@@ -634,4 +634,120 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#newMapBtn').click()
         expect(page.locator('#mapImportStatus')).to_be_hidden()
 
+    def map_for_other_material(self, reference='assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json'):
+        data=self.page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        data['tileset']=reference
+        data['cells'][0]['event']={'type':'quest_flag','flag_id':'keep_material_test','value':False}
+        return data
+
+    def download_gameplay_json(self):
+        with self.page.expect_download() as downloaded: self.page.locator('#exportJsonBtn').click()
+        return json.loads(Path(downloaded.value.path()).read_text())
+
+    def test_21_other_material_map_keeps_reference_and_loads_its_pictures(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        data=self.map_for_other_material()
+        self.upload_map(data,'road-map.json')
+        expect(page.locator('#mapTilesetStatus')).to_contain_text('必要な参照先')
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        self.assertEqual(page.locator('#mapCanvas').evaluate("c=>Array.from(c.getContext('2d').getImageData(48,48,1,1).data)"),[17,21,31,255])
+        self.assertEqual(self.download_gameplay_json()['tileset'],data['tileset'])
+        page.locator('#loadMapTilesetBtn').click()
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(page.evaluate('state.tileset.manifest.tileset_id'),'overworld-road-generated-r001-16')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),data)
+        page.locator('#manifestTileList').locator('xpath=ancestor::details/summary').click()
+        page.locator('#manifestTileList button').nth(1).click()
+        selected=page.evaluate('state.ui.currentTileId')
+        page.locator('#toolPaint').click()
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['tileset'],data['tileset'])
+        self.assertEqual(next(c for c in saved['cells'] if c['x']==1 and c['y']==1)['tile_id'],selected)
+        self.assertFalse(saved['cells'][0]['event']['value'])
+        self.upload_map(saved,'road-reopened.json')
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertEqual(page.evaluate('state.map.tileset'),data['tileset'])
+        page.screenshot(path=str(OUT/'map-reference-loaded.png'),full_page=True)
+
+    def test_22_material_download_failure_keeps_map_and_supports_retry(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        data=self.map_for_other_material()
+        self.upload_map(data,'road-map.json')
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#cell_encounter_rate').fill('37')
+        pattern='**/overworld-road-generated-r001/generated-16/atlas.png'
+        page.route(pattern,lambda route:route.abort())
+        page.locator('#loadMapTilesetBtn').click()
+        expect(page.locator('#mapTilesetStatus')).to_contain_text('読み込めませんでした')
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),data)
+        self.assertEqual(self.download_gameplay_json()['tileset'],data['tileset'])
+        page.screenshot(path=str(OUT/'map-reference-load-failed.png'),full_page=True)
+        page.unroute(pattern)
+        page.locator('#loadMapTilesetBtn').click()
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json()
+        self.assertEqual(next(c for c in saved['cells'] if c['x']==1 and c['y']==1)['encounter_rate'],37)
+        self.assertEqual(saved['tileset'],data['tileset'])
+
+    def test_23_late_material_response_cannot_replace_newly_opened_map_pictures(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        original=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        self.upload_map(self.map_for_other_material(),'road-map.json')
+        held=[]
+        pattern='**/overworld-road-generated-r001/generated-16/atlas.png'
+        page.route(pattern,lambda route:held.append(route))
+        page.evaluate("""() => {
+            const decode=decodeAtlasBlob, revoke=URL.revokeObjectURL.bind(URL);
+            window.releasedMaterialUrls=[];
+            URL.revokeObjectURL=url=>{window.releasedMaterialUrls.push(url);revoke(url)};
+            decodeAtlasBlob=async blob=>{const result=await decode(blob);window.lateMaterialUrl=result.url;return result;};
+        }""")
+        with page.expect_request(pattern): page.locator('#loadMapTilesetBtn').click()
+        page.wait_for_function('referencedTilesetLoading')
+        self.upload_map(original,'original-map.json')
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(len(held),1)
+        held[0].continue_()
+        page.wait_for_function('window.lateMaterialUrl && window.releasedMaterialUrls.includes(window.lateMaterialUrl)')
+        self.assertEqual(page.evaluate('state.map.tileset'),original['tileset'])
+        self.assertEqual(page.evaluate('state.tileset.manifestUrl'),original['tileset'])
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),original)
+
+    def test_24_local_material_files_keep_the_map_path_and_switch_only_on_explicit_choice(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        data=self.map_for_other_material('portable/road/manifest.json')
+        self.upload_map(data,'portable-map.json')
+        page.locator('#openMapTilesetFilesBtn').click()
+        folder=ROOT/'assets/tilesets/overworld-road-generated-r001/generated-16'
+        page.locator('#tilesetManifestInput').set_input_files(str(folder/'manifest.json'))
+        expect(page.locator('#tilesetPath')).to_have_value(data['tileset'])
+        page.locator('#tilesetAtlasInput').set_input_files(str(folder/'atlas.png'))
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(self.download_gameplay_json()['tileset'],data['tileset'])
+        other=dict(data,tileset='assets/tilesets/overworld/manifest.json')
+        self.upload_map(other,'other-map.json')
+        page.once('dialog',lambda d:d.dismiss())
+        page.locator('#useLoadedTilesetBtn').click()
+        self.assertEqual(page.evaluate('state.map.tileset'),other['tileset'])
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        page.once('dialog',lambda d:d.accept())
+        page.locator('#useLoadedTilesetBtn').click()
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['tileset'],data['tileset'])
+        self.assertEqual(saved['cells'],data['cells'])
+        page.locator('#tilesetInput').set_input_files(str(folder/'atlas.png'))
+        expect(page.locator('#tilesetPath')).to_have_value('atlas.png')
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(self.download_gameplay_json()['tileset'],'atlas.png')
+
 if __name__ == '__main__':unittest.main(verbosity=2)
