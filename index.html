@@ -1368,17 +1368,22 @@ function focusMapFormField(id){
 }
 function updateMapFormIssues(issues){
   const hadIssues=mapFormIssues.length;
+  const changed=JSON.stringify(issues)!==JSON.stringify(mapFormIssues);
   mapFormIssues=issues;
   D("mapFormNotice").hidden=!issues.length;
-  D("mapFormErrors").replaceChildren();
-  for(const id of Object.keys(MAP_FORM_FIELDS)) D(id).removeAttribute("aria-invalid");
-  for(const issue of issues){
-    D(issue.field).setAttribute("aria-invalid","true");
-    const item=document.createElement("li"), button=document.createElement("button");
-    button.type="button";button.className="btn";button.dataset.field=issue.field;
-    button.textContent=MAP_FORM_FIELDS[issue.field]+"を直す： "+issue.message;
-    button.addEventListener("click",()=>focusMapFormField(issue.field));
-    item.append(button);D("mapFormErrors").append(item);
+  // Blurring an input fires change before a correction button receives click.
+  // Keep that button alive when the same issues were already shown by input.
+  if(changed){
+    D("mapFormErrors").replaceChildren();
+    for(const id of Object.keys(MAP_FORM_FIELDS)) D(id).removeAttribute("aria-invalid");
+    for(const issue of issues){
+      D(issue.field).setAttribute("aria-invalid","true");
+      const item=document.createElement("li"), button=document.createElement("button");
+      button.type="button";button.className="btn";button.dataset.field=issue.field;
+      button.textContent=MAP_FORM_FIELDS[issue.field]+"を直す： "+issue.message;
+      button.addEventListener("click",()=>focusMapFormField(issue.field));
+      item.append(button);D("mapFormErrors").append(item);
+    }
   }
   D("mapFormStatus").textContent=issues.length
     ? "誤りがあるため、この欄の入力はまだ地図に反映していません。入力は残しています。上の案内から直してください。"

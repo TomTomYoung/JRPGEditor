@@ -1007,6 +1007,9 @@ class BeginnerUITests(unittest.TestCase):
         self.default_map(); page=self.page
         page.set_viewport_size({'width':390,'height':844})
         page.locator('#default_encounter_rate').fill('1.5')
+        # The input's blur/change must not remove the correction button mid-click.
+        page.locator('#mapFormErrors button[data-field="default_encounter_rate"]').click()
+        expect(page.locator('#default_encounter_rate')).to_be_focused()
         page.locator('#default_encounter_rate').evaluate("e=>e.closest('details').open=false")
         page.locator('#exportJsonBtn').click()
         button=page.locator('#mapFormErrors button[data-field="default_encounter_rate"]')
