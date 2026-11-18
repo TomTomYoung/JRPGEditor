@@ -21,7 +21,7 @@ test('image mode exposes monster approval export workflow', () => {
 
 test('repository monster load preserves identity and source provenance in image mode', () => {
   assert.ok(editor.includes('loadImageSource(file, { monsterAsset: { ...item, source_kind: source } })'));
-  assert.ok(editor.includes('monsterAsset:monsterMetadataSnapshot(imageState.monsterAsset)'));
+  assert.match(editor, /monsterAsset\s*:\s*monsterMetadataSnapshot\(imageState\.monsterAsset\)/);
   assert.ok(editor.includes('imageState.monsterAsset=importedMonster?monsterMetadataSnapshot(importedMonster):null'));
   assert.ok(editor.includes('approved_revision: Number.isInteger(item.approved_revision) ? item.approved_revision : null'));
   assert.ok(editor.includes('item.source_kind === "large640" ? "large640"'));
