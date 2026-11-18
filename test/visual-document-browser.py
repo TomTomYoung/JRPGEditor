@@ -790,5 +790,45 @@ class VisualDocumentTests(unittest.TestCase):
         self.apply_unified(gp,after,'saved-draft.json',gameplay=True)
         self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),after)
 
+
+    def test_24_invalid_map_settings_preserve_unified_images_and_block_async_export(self):
+        self.load(self.fixture())
+        source=self.download_unified(self.page,'#visualUnifiedJsonExport')
+        gp=self.gameplay_page()
+        self.apply_unified(gp,source,'retained-form-source.json',gameplay=True)
+        before=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        original=gp.evaluate('JSON.parse(JSON.stringify(state.map))')
+        gp.locator('#encounter_tables').fill('{broken')
+        gp.locator('#map_name').fill('修正した地図')
+        downloads=[]; popups=[]
+        gp.on('download',lambda d:downloads.append(d))
+        gp.on('popup',lambda p:popups.append(p))
+        for button in ['#exportUnifiedJsonBtn','#previewUnifiedBtn']:
+            gp.locator(button).click()
+            expect(gp.locator('#mapFormNotice')).to_be_visible()
+            self.assertEqual(gp.evaluate('JSON.parse(JSON.stringify(state.map))'),original)
+        self.assertEqual(downloads,[]); self.assertEqual(popups,[])
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('retained-form-source.json')
+        table={'field':{'entries':[{'monster_id':'slime','weight':1}]}}
+        gp.locator('#encounter_tables').fill(json.dumps(table))
+        gp.locator('#encounter_tables').press('Tab')
+        # Edit after the first check while the real async export is awaiting modules.
+        self.assertIsNone(gp.evaluate("""async () => {
+            const pending=buildGameplayUnifiedJson();
+            const input=document.getElementById('encounter_tables');
+            input.value='{changed-during-export';
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+            return await pending;
+        }"""))
+        expect(gp.locator('#mapFormNotice')).to_be_visible()
+        gp.locator('#encounter_tables').fill(json.dumps(table))
+        after=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(after['visual'],before['visual'])
+        self.assertEqual(after['cells'],before['cells'])
+        self.assertEqual(after['metadata']['name'],'修正した地図')
+        self.assertEqual(after['gameplay']['encounter_tables'],table)
+        self.apply_unified(gp,after,'fixed-unified-form.json',gameplay=True)
+        self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),after)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -584,9 +584,10 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#errors')).to_contain_text('開始位置')
         messages=[]; downloads=[]
         page.on('download',lambda d:downloads.append(d))
-        page.once('dialog',lambda d:(messages.append(d.message),d.accept()))
+        page.on('dialog',lambda d:(messages.append(d.message),d.accept()))
         page.locator('#exportJsonBtn').click()
-        self.assertEqual(len(messages),1)
+        expect(page.locator('#mapFormNotice')).to_be_visible()
+        self.assertEqual(messages,[])
         self.assertEqual(downloads,[])
         page.locator('#start_x').fill('2'); page.locator('#start_x').press('Tab')
         with page.expect_download() as saved_file: page.locator('#exportJsonBtn').click()
@@ -907,5 +908,118 @@ class BeginnerUITests(unittest.TestCase):
         page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
         expect(page.locator('#cellDraftNotice')).to_be_hidden()
         self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).encounter_rate'),37)
+
+
+    def test_31_bad_map_json_blocks_every_export_and_keeps_previous_data(self):
+        self.default_map(); page=self.page
+        page.locator('#validateBtn').click()
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        page.locator('#encounter_tables').fill('{broken')
+        page.locator('#map_name').fill('直した後に保存する名前')
+        page.locator('#map_name').press('Tab')
+        downloads=[]; popups=[]
+        page.on('download',lambda d:downloads.append(d))
+        page.on('popup',lambda p:popups.append(p))
+        page.locator('#exportUnifiedJsonBtn').evaluate("e=>e.closest('details').open=true")
+        for button in ['exportJsonBtn','exportYamlBtn','exportUnifiedJsonBtn','previewUnifiedBtn','validateBtn']:
+            page.locator('#'+button).click()
+            expect(page.locator('#mapFormNotice')).to_be_visible()
+            expect(page.locator('#encounter_tables')).to_have_value('{broken')
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        self.assertEqual(downloads,[]); self.assertEqual(popups,[])
+        expect(page.locator('#encounter_tables')).to_have_attribute('aria-invalid','true')
+        page.locator('#mapFormErrors button[data-field="encounter_tables"]').click()
+        expect(page.locator('#encounter_tables')).to_be_focused()
+        table={'plains':{'entries':[{'monster_id':'slime','weight':5},{'monster_id':'bat','weight':2}]}}
+        page.locator('#encounter_tables').fill(json.dumps(table))
+        page.locator('#encounter_tables').press('Tab')
+        expect(page.locator('#mapFormNotice')).to_be_hidden()
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['encounter_tables'],table)
+        self.assertEqual(saved['name'],'直した後に保存する名前')
+        self.assertEqual(saved['cells'],before['cells'])
+        self.upload_map(saved,'fixed-map-settings.json')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),saved)
+
+    def test_32_map_numbers_are_not_truncated_or_replaced_with_old_values(self):
+        self.default_map(); page=self.page
+        page.locator('#validateBtn').click()
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        for field,values in [
+            ('default_encounter_rate',['','-1','256','1.5']),
+            ('start_x',['','-1',str(before['width']),'1.5']),
+            ('start_y',['','-1',str(before['height']),'1.5'])
+        ]:
+            for value in values:
+                page.locator('#'+field).fill(value); page.locator('#'+field).press('Tab')
+                expect(page.locator('#'+field)).to_have_attribute('aria-invalid','true')
+                page.locator('#exportJsonBtn').click()
+                expect(page.locator('#mapFormErrors button[data-field="'+field+'"]')).to_contain_text('整数')
+                self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+            original=before['default_encounter_rate'] if field=='default_encounter_rate' else before['start_position'][field[-1]]
+            page.locator('#'+field).fill(str(original)); page.locator('#'+field).press('Tab')
+        expect(page.locator('#mapFormNotice')).to_be_hidden()
+        page.locator('#default_encounter_rate').fill('0')
+        page.locator('#start_x').fill('0'); page.locator('#start_y').fill('0')
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['default_encounter_rate'],0)
+        self.assertEqual(saved['start_position']['x'],0)
+        self.assertEqual(saved['start_position']['y'],0)
+        page.locator('#default_encounter_rate').fill('1.5')
+        page.locator('#mapWidth').fill('20')
+        page.locator('#resizeMapBtn').click()
+        self.assertEqual(page.evaluate('state.map.width'),before['width'])
+        expect(page.locator('#mapFormNotice')).to_be_visible()
+
+    def test_33_table_structure_errors_are_explained_and_blank_clears_the_table(self):
+        self.default_map(); page=self.page
+        page.locator('#validateBtn').click()
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        cases=[
+            (None,'囲んで'),({'plains':{}},'出現する敵が必要'),
+            ({'plains':{'entries':[]}},'1件以上'),
+            ({'plains':{'entries':[{'monster_id':'slime','weight':0}]}},'1以上'),
+            ({'plains':{'entries':[{'weight':1}]}},'敵の識別名が必要'),
+            ({'<img src=x onerror=alert(1)>':{}},'出現する敵が必要')
+        ]
+        for table,message in cases:
+            page.locator('#encounter_tables').fill(json.dumps(table))
+            page.locator('#encounter_tables').press('Tab')
+            expect(page.locator('#mapFormErrors')).to_contain_text(message)
+            page.locator('#exportJsonBtn').click()
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        expect(page.locator('#mapFormErrors img')).to_have_count(0)
+        page.locator('#encounter_tables').fill('')
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['encounter_tables'],{})
+        self.upload_map(saved,'no-encounter-table.json')
+        expect(page.locator('#mapFormNotice')).to_be_hidden()
+        # Optional fields in legacy files initialize usable form defaults.
+        for key in ['encounter_tables','default_encounter_rate','encounter_enabled','bgm_id','start_position']:
+            saved.pop(key,None)
+        self.upload_map(saved,'legacy-defaults.json')
+        expect(page.locator('#default_encounter_rate')).to_have_value('24')
+        expect(page.locator('#encounter_tables')).to_have_value('{}')
+        expect(page.locator('#bgm_id')).to_have_value('')
+        self.assertEqual(self.download_gameplay_json()['default_encounter_rate'],24)
+
+    def test_34_map_form_errors_link_to_visible_inputs_on_narrow_screens(self):
+        self.default_map(); page=self.page
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('#default_encounter_rate').fill('1.5')
+        page.locator('#default_encounter_rate').evaluate("e=>e.closest('details').open=false")
+        page.locator('#exportJsonBtn').click()
+        button=page.locator('#mapFormErrors button[data-field="default_encounter_rate"]')
+        box=button.bounding_box()
+        self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+        self.assertGreaterEqual(box['y'],0); self.assertLessEqual(box['y']+box['height'],844)
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'map-settings-error-390.png'),full_page=True)
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        expect(page.locator('#default_encounter_rate')).to_be_focused()
+        self.assertTrue(page.locator('#default_encounter_rate').evaluate("e=>e.closest('details').open"))
+        page.locator('#default_encounter_rate').fill('24')
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['default_encounter_rate'],24)
 
 if __name__ == '__main__':unittest.main(verbosity=2)
