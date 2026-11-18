@@ -1141,4 +1141,20 @@ class BeginnerUITests(unittest.TestCase):
         page.screenshot(path=str(OUT/'map-unsaved-status-390.png'),full_page=True)
         self.assertEqual(self.download_gameplay_json()['tileset'],'my-pictures.png')
 
+    def test_40_initial_materials_do_not_turn_size_input_into_a_discarded_map_edit(self):
+        page=self.page; held=[]; pattern='**/assets/tilesets/overworld/atlas.png'
+        page.route(pattern,lambda route:held.append(route))
+        with page.expect_request(pattern): page.goto(self.base+'index.html',wait_until='domcontentloaded')
+        page.locator('#mapWidth').fill('2'); page.locator('#mapHeight').fill('1')
+        held[0].continue_()
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','pending')
+        self.assertFalse(page.evaluate('mapSaveRecord.isDirty(state.map)'))
+        messages=[]
+        page.on('dialog',lambda d:(messages.append(d.message),d.dismiss()))
+        page.locator('#newMapBtn').click()
+        self.assertEqual(page.evaluate('[state.map.width,state.map.height]'),[2,1])
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
+        self.assertEqual(messages,[])
+
 if __name__ == '__main__':unittest.main(verbosity=2)

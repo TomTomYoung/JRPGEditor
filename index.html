@@ -1547,7 +1547,9 @@ async function loadBuiltinAssets(replaceMap = false){
     if(request !== defaultAssetRequest){URL.revokeObjectURL(bundle.atlas.url);return;}
     if(replaceMap && !requireAppliedCellDraft("見本の地図への置き換え")){URL.revokeObjectURL(bundle.atlas.url);return;}
     if(replaceMap && mapChangedSince(replacementCheckpoint) && !confirmMapReplacement("見本の地図に置き換える")){URL.revokeObjectURL(bundle.atlas.url);return;}
-    const pristineNewMap=!replaceMap && mapSaveRecord?.origin==="new" && !mapSaveRecord.lastExport && !hasUnsavedMapWork();
+    // Pending form/size inputs do not change the saved map yet. Supplying the
+    // initial material reference must not turn those inputs into a map edit.
+    const pristineNewMap=!replaceMap && mapSaveRecord?.origin==="new" && !mapSaveRecord.lastExport && !mapSaveRecord.isDirty(state.map);
     const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
     if(replaceMap){gameplayIO?.reset();state.map=map;clearCellSelection();setTool("select");}
     state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
