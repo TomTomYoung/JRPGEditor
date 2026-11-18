@@ -251,4 +251,114 @@ class BeginnerUITests(unittest.TestCase):
                     expect(button).to_have_attribute('aria-pressed','true')
                 page.screenshot(path=str(OUT/f'map-tools-scrolled-{width}.png'),full_page=False)
 
+    def road_map(self):
+        self.open('index.html')
+        page = self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
+        folder = ROOT / 'assets/tilesets/overworld-road-generated-r001/generated-16'
+        page.locator('#tilesetManifestInput').locator('xpath=ancestor::details/summary').click()
+        page.locator('#tilesetManifestInput').set_input_files(str(folder / 'manifest.json'))
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'unavailable')
+        page.locator('#tilesetAtlasInput').set_input_files(str(folder / 'atlas.png'))
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
+        manifest = json.loads((folder / 'manifest.json').read_text())
+        grass = next(tile['id'] for tile in manifest['tiles'] if tile['name'] == 'grass_context')
+        data = page.evaluate('structuredClone(state.map)')
+        for cell in data['cells']:
+            cell['tile_id'] = grass
+        page.locator('#mapInput').set_input_files({
+            'name': 'road-map.json', 'mimeType': 'application/json',
+            'buffer': json.dumps(data).encode()})
+        expect(page.locator('#validateStatus')).to_have_text('検証OK')
+        return manifest['autotiles'][0]
+
+    def test_12_connected_drag_settings_save_and_reopen(self):
+        rule = self.road_map()
+        page = self.page
+        # Existing gameplay settings on the first stroke cell must survive neighbor updates.
+        page.locator('#mapCanvas').click(position={'x': 48, 'y': 48})
+        page.locator('#cell_passable').select_option('false')
+        page.locator('#cell_terrain').select_option('forest')
+        page.locator('#cell_event_type').select_option('quest_flag')
+        page.locator('#flag_id').fill('road_open')
+        page.locator('#value').select_option('false')
+        page.locator('#applyCellBtn').click()
+        page.locator('#toolAutotile').click()
+        page.locator('#mapCanvas').scroll_into_view_if_needed()
+        box = page.locator('#mapCanvas').bounding_box()
+        page.mouse.move(box['x'] + 48, box['y'] + 48)
+        page.mouse.down()
+        for x, y in [(80, 48), (80, 80), (112, 80)]:
+            page.mouse.move(box['x'] + x, box['y'] + y)
+        page.mouse.up()
+        path = [(1, 1, 2), (2, 1, 12), (2, 2, 3), (3, 2, 8)]
+        for x, y, mask in path:
+            tile = page.evaluate('([x,y]) => state.map.cells.find(c=>c.x===x&&c.y===y).tile_id', [x, y])
+            self.assertEqual(tile, rule['members'][str(mask)])
+        self.assertTrue(page.evaluate('state.map.cells.includes(state.ui.selectedCell)'),
+                        'After connected painting, the settings must refer to a cell in the current map.')
+        expect(page.locator('#cell_x')).to_have_value('3')
+        expect(page.locator('#cell_y')).to_have_value('2')
+        expect(page.locator('#cell_tile_id')).to_have_value(str(rule['members']['8']))
+        page.locator('#cell_passable').select_option('false')
+        page.locator('#cell_encounter_rate').fill('23')
+        page.locator('#cell_event_type').select_option('stairs')
+        page.locator('#to_map').fill('town')
+        page.locator('#to_x').fill('2')
+        page.locator('#to_y').fill('3')
+        page.locator('#applyCellBtn').click()
+        with page.expect_download() as downloaded:
+            page.locator('#exportJsonBtn').click()
+        file = Path(downloaded.value.path())
+        saved = json.loads(file.read_text())
+        first = next(c for c in saved['cells'] if (c['x'], c['y']) == (1, 1))
+        last = next(c for c in saved['cells'] if (c['x'], c['y']) == (3, 2))
+        self.assertFalse(first['passable'])
+        self.assertEqual(first['terrain'], 'forest')
+        self.assertEqual(first['event'], {'type': 'quest_flag', 'flag_id': 'road_open', 'value': False})
+        self.assertFalse(last['passable'])
+        self.assertEqual(last['encounter_rate'], 23)
+        self.assertEqual(last['event'], {'type': 'stairs', 'to_map': 'town', 'to_x': 2, 'to_y': 3})
+        for x, y, mask in path:
+            self.assertEqual(next(c for c in saved['cells'] if (c['x'], c['y']) == (x, y))['tile_id'],
+                             rule['members'][str(mask)])
+        page.locator('#mapInput').set_input_files(str(file))
+        expect(page.locator('#validateStatus')).to_have_text('検証OK')
+        page.locator('#mapCanvas').click(position={'x': 112, 'y': 80})
+        expect(page.locator('#cell_passable')).to_have_value('false')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('23')
+        expect(page.locator('#to_map')).to_have_value('town')
+        self.assertEqual(page.evaluate('structuredClone(state.map.cells)'), saved['cells'])
+
+    def test_13_connected_brush_same_cell_motion_keeps_edit_target(self):
+        rule = self.road_map()
+        page = self.page
+        page.locator('#toolAutotile').click()
+        page.locator('#mapCanvas').scroll_into_view_if_needed()
+        box = page.locator('#mapCanvas').bounding_box()
+        page.mouse.move(box['x'] + 48, box['y'] + 48)
+        page.mouse.down()
+        # Even a small hand movement inside one cell produces a new brush result.
+        page.mouse.move(box['x'] + 50, box['y'] + 50)
+        page.mouse.up()
+        page.locator('#cell_passable').select_option('false')
+        page.locator('#applyCellBtn').click()
+        with page.expect_download() as downloaded:
+            page.locator('#exportJsonBtn').click()
+        saved = json.loads(Path(downloaded.value.path()).read_text())
+        cell = next(c for c in saved['cells'] if (c['x'], c['y']) == (1, 1))
+        self.assertFalse(cell['passable'], 'Settings applied after a small brush movement must be saved.')
+        self.assertEqual(cell['tile_id'], rule['members']['0'])
+        # A second stroke reconnects the first cell and keeps its gameplay setting.
+        page.locator('#mapCanvas').click(position={'x': 80, 'y': 48})
+        page.locator('#cell_passable').select_option('false')
+        page.locator('#applyCellBtn').click()
+        cells = page.evaluate('structuredClone(state.map.cells)')
+        first = next(c for c in cells if (c['x'], c['y']) == (1, 1))
+        second = next(c for c in cells if (c['x'], c['y']) == (2, 1))
+        self.assertEqual((first['tile_id'], second['tile_id']),
+                         (rule['members']['2'], rule['members']['8']))
+        self.assertFalse(first['passable'])
+        self.assertFalse(second['passable'])
+
 if __name__ == '__main__':unittest.main(verbosity=2)
