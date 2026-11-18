@@ -588,7 +588,10 @@ class VisualDocumentTests(unittest.TestCase):
             'name': 'resume-source.png', 'mimeType': 'image/png', 'buffer': png.getvalue()})
         expect(page.locator('#imageStatus')).to_contain_text('resume-source.png')
         page.locator('#imageWidth').fill('8')
-        page.locator('#imageHeight').fill('8')
+        page.locator('#imageWidth').press('Tab')
+        # Keeping the aspect ratio updates height when width is committed.
+        expect(page.locator('#imageWidth')).to_have_value('8')
+        expect(page.locator('#imageHeight')).to_have_value('8')
         page.locator('#imageColors').select_option('8')
         page.locator('#imageSampling').select_option('nearest')
         page.locator('#imageDither').check()
