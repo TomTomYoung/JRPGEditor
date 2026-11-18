@@ -37,6 +37,10 @@
   [aria-invalid="true"] { outline:2px solid #ff9e80; outline-offset:2px; }
   #mapFormErrors { margin:8px 0; padding-left:20px; max-height:160px; overflow:auto; }
   #mapFormErrors .btn { text-align:left; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+  #mapSaveStatus { margin:8px 14px; padding:10px 12px; border-left:4px solid #6aa9ff; background:#152535; color:#dbeafe; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+  #mapSaveStatus[data-state="dirty"], #mapSaveStatus[data-state="pending"] { border-color:#f0b44c; background:#30271a; color:#ffe6ba; }
+  #mapSaveStatus[data-state="exported"] { border-color:#40d28b; background:#142c23; color:#c6f6dc; }
+  #mapSaveStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -55,7 +59,7 @@
   </div>
   <div id="validateStatus" class="status">未検証</div>
 </header>
-<p id="mapSaveStatus" class="gridNote" role="status" data-state="new" style="margin:8px 14px">新しい地図です。変更を残すにはファイルへ書き出してください。</p>
+<p id="mapSaveStatus" role="status" data-state="new">新しい地図です。変更を残すにはファイルへ書き出してください。</p>
 <p id="mapImportStatus" class="dq-note" role="status" hidden style="margin:10px 14px;white-space:pre-wrap"></p>
 <div id="mapFormNotice" class="dq-note" hidden style="margin:10px 14px">
   <p role="status">地図全体の設定に誤りがあります。入力は残しています。下の項目を押して直してください。直るまで保存・プレビューはできません。</p>
