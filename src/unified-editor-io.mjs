@@ -1,5 +1,6 @@
 import { createUnifiedImportPlan } from "./unified-import-plan.mjs";
 import { assertUnifiedMap } from "./unified-map.mjs";
+import { resizeUnifiedDocument, validateMapSize } from "./gameplay-map-resize.mjs";
 
 const scope = {
   gameplay: { here: "地形・イベント・マップ設定", other: "画像・レイヤー", defaults: "画像は空のセルになります。" },
@@ -86,5 +87,22 @@ export function bindUnifiedEditorIO({ target, fileInput, applyButton, status, ex
       }
     }
   };
-  return { reset, forExport: snapshot => combineUnifiedSnapshot(snapshot, applied?.map, target) };
+  function prepareResize(width, height, tileId = 0) {
+    validateMapSize(width, height);
+    const request = version;
+    const next = applied
+      ? { ...applied, map: assertUnifiedMap(resizeUnifiedDocument(applied.map, width, height, tileId)) }
+      : null;
+    return () => {
+      if (request !== version) throw new Error("読込状態が変わりました。大きさの変更をやり直してください。");
+      version++;
+      pending = null; applied = next;
+      fileInput.value = ""; applyButton.disabled = true;
+      status.textContent = applied
+        ? `大きさを変更しました。「${applied.name}」から引き継ぐ${labels.other}も同じ範囲で保持します。`
+        : "大きさを変更しました。統合JSONを開く場合はファイルを選び直してください。";
+      showExportScope();
+    };
+  }
+  return { reset, prepareResize, forExport: snapshot => combineUnifiedSnapshot(snapshot, applied?.map, target) };
 }

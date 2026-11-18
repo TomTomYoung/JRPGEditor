@@ -129,13 +129,16 @@
       <div class="row">
         <div>
           <label>横のマス数</label>
-          <input type="number" id="mapWidth" min="1" value="16">
+          <input type="number" id="mapWidth" min="1" max="256" step="1" value="16">
         </div>
         <div>
           <label>縦のマス数</label>
-          <input type="number" id="mapHeight" min="1" value="12">
+          <input type="number" id="mapHeight" min="1" max="256" step="1" value="12">
         </div>
       </div>
+      <button class="btn" id="resizeMapBtn" type="button" disabled>この大きさに変更</button>
+      <p class="gridNote small">横・縦を入力して「この大きさに変更」を押します（各1〜256マス）。左上を基準に右・下へ増減します。増えたマスは選んでいる絵・歩ける草地になります。縮小すると範囲外の絵・仕掛けが消えるため、実行前に確認します。</p>
+      <p id="mapSizeStatus" class="gridNote small" role="status"></p>
       <div class="row">
         <div>
           <label>ズーム</label>
@@ -745,10 +748,59 @@ function drawMap(animationElapsed=0){
   }
 }
 
-["mapWidth","mapHeight","zoom","showGrid"].forEach(id=>{
+function requestedMapSize() {
+  const width = D("mapWidth").valueAsNumber, height = D("mapHeight").valueAsNumber;
+  if (![width, height].every(value => Number.isInteger(value) && value >= 1 && value <= 256)) return null;
+  return { width, height };
+}
+function updateMapSizeDraft() {
+  const size = requestedMapSize();
+  const changed = size && (size.width !== state.map.width || size.height !== state.map.height);
+  D("resizeMapBtn").disabled = !changed;
+  D("mapSizeStatus").textContent = !size ? "横・縦は1〜256の整数で入力してください。地図は変更していません。"
+    : changed ? `まだ変更していません。現在 ${state.map.width}×${state.map.height} → 指定 ${size.width}×${size.height} マス。`
+    : `現在の地図は横${state.map.width}×縦${state.map.height}マスです。`;
+}
+function syncMapSizeForm() {
+  D("mapWidth").value = state.map.width; D("mapHeight").value = state.map.height;
+  updateMapSizeDraft();
+}
+["mapWidth","mapHeight"].forEach(id => D(id).addEventListener("input", updateMapSizeDraft));
+D("resizeMapBtn").addEventListener("click", async () => {
+  const size = requestedMapSize();
+  if (!size || (size.width === state.map.width && size.height === state.map.height)) return;
+  const wasInert = document.body.inert;
+  document.body.inert = true;
+  try {
+    const [{ resizeGameplayMap }, io] = await Promise.all([
+      import("./src/gameplay-map-resize.mjs"), gameplayIOReady
+    ]);
+    const tileId = hasPaintTile() ? state.ui.currentTileId : 0;
+    const next = resizeGameplayMap(state.map, size.width, size.height, tileId);
+    const removed = state.map.cells.filter(cell => cell.x >= size.width || cell.y >= size.height).length;
+    const startMoved = state.map.start_position && (next.start_position.x !== state.map.start_position.x || next.start_position.y !== state.map.start_position.y);
+    const commitSourceResize = io.prepareResize(size.width, size.height, tileId);
+    if ((size.width < state.map.width || size.height < state.map.height) && !confirm(`地図を${state.map.width}×${state.map.height}から${size.width}×${size.height}マスに変更します。\n右・下の範囲外にある${removed}マスの絵・仕掛けを削除します。統合JSONから引き継いだ範囲外の画像・レイヤーも削除します。${startMoved ? `\n開始位置は左から${next.start_position.x}、上から${next.start_position.y}のマスへ移ります。` : ""}\n変更しますか？`)) {
+      syncMapSizeForm(); D("mapSizeStatus").textContent = "変更を取り消しました。地図は変更していません。"; return;
+    }
+    if (!state.validators.mapValidate(next)) throw new Error("地図の設定にエラーがあります。保存データの形式を確認してください。");
+    const selected = state.ui.selectedCell;
+    commitSourceResize();
+    state.map = next;
+    mouseDown = false; state.ui.rectStart = null;
+    state.ui.selectedCell = selected && next.cells.find(cell => cell.x === selected.x && cell.y === selected.y);
+    if (!state.ui.selectedCell) clearCellSelection();
+    if (startMoved) {
+      D("start_x").value = next.start_position.x; D("start_y").value = next.start_position.y;
+    }
+    syncMapSizeForm(); drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
+    D("mapSizeStatus").textContent = `横${size.width}×縦${size.height}マスに変更しました。${startMoved ? "開始位置も地図の内側へ移しました。" : ""}ファイル保存で変更を残せます。`;
+  } catch (error) {
+    D("mapSizeStatus").textContent = `大きさを変更できません: ${error.message}`;
+  } finally { document.body.inert = wasInert; }
+});
+["zoom","showGrid"].forEach(id=>{
   D(id).addEventListener("change", ()=>{
-    state.map.width = parseInt(D("mapWidth").value,10)||state.map.width;
-    state.map.height = parseInt(D("mapHeight").value,10)||state.map.height;
     state.ui.zoom = parseInt(D("zoom").value,10)||state.ui.zoom;
     state.ui.showGrid = D("showGrid").checked;
     drawMap();
@@ -795,6 +847,7 @@ mapCanvas.addEventListener("mousedown", e=>{
     state.ui.rectStart = { x:cell.x, y:cell.y };
   } else if(state.ui.tool==="start"){
     state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
+    D("start_x").value = cell.x; D("start_y").value = cell.y;
   } else if(state.ui.tool==="picker"){
     state.ui.currentTileId = cell.tile_id;
     D("currentTileId").textContent = state.ui.currentTileId;
@@ -1063,12 +1116,14 @@ function syncMapFormToState(requireValidJson = false){
    地図を新しく作る
    ======================= */
 D("newMapBtn").addEventListener("click", ()=>{
+  const size = requestedMapSize();
+  if (!size) { updateMapSizeDraft(); return; }
   cancelDefaultAssetLoad();
   gameplayIO?.reset();
   state.map = {
     map_id:"new_map", name:"新しいマップ", type:"overworld",
-    width: parseInt(D("mapWidth").value,10)||16,
-    height: parseInt(D("mapHeight").value,10)||12,
+    width: size.width,
+    height: size.height,
     tileset: currentTilesetReference() || "",
     bgm_id:"",
     encounter_enabled:true,
@@ -1094,8 +1149,7 @@ function syncStateToForm(){
   D("start_x").value = state.map.start_position?.x ?? 0;
   D("start_y").value = state.map.start_position?.y ?? 0;
   D("start_facing").value = state.map.start_position?.facing ?? "S";
-  D("mapWidth").value = state.map.width;
-  D("mapHeight").value = state.map.height;
+  syncMapSizeForm();
   try{ D("encounter_tables").value = JSON.stringify(state.map.encounter_tables, null, 2); }catch{ }
 }
 
