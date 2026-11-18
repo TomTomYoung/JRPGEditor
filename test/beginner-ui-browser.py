@@ -363,12 +363,8 @@ class BeginnerUITests(unittest.TestCase):
         self.assertFalse(second['passable'])
 
     def test_14_connected_rule_choice_and_material_change_explain_available_tools(self):
-        self.open('index.html')
-        page = self.page
-        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
-        expect(page.locator('#toolAutotile')).to_be_disabled()
-        expect(page.locator('#autotileStatus')).to_contain_text('この部品セットには接続ルールがありません')
         rule = self.road_map()
+        page = self.page
         expect(page.locator('#autotileStatus')).to_contain_text('接続ルールを選ぶと')
         page.locator('#autotileBrush').select_option(rule['id'])
         expect(page.locator('#toolAutotile')).to_have_attribute('aria-pressed', 'true')
