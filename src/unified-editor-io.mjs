@@ -75,7 +75,11 @@ export function bindUnifiedEditorIO({ target, fileInput, applyButton, status, ex
       if (size.width !== plan.inputSize.width || size.height !== plan.inputSize.height) {
         throw new Error("マップ寸法が変わりました。ファイルを選び直してください。");
       }
-      commit();
+      if(commit() === false){
+        status.textContent = `適用を取り消しました: ${name}。編集中の内容は残しています。`;
+        applyButton.disabled = false;
+        return;
+      }
       applied = plan.sourceKind === "unified-v2" ? { map: plan.map, name } : null;
       pending = null;
       status.textContent = `適用完了: ${name}`;
