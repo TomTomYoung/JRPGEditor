@@ -11,6 +11,24 @@ function deferred() {
   const promise = new Promise(done => { resolve = done; });
   return { promise, resolve };
 }
+test("cancelled replacement keeps the applied source and permits an explicit retry", async()=>{
+  const fileInput={},applyButton={},status={},exportScope={};let accept=true;
+  const io=bindUnifiedEditorIO({target:"gameplay",fileInput,applyButton,status,exportScope,
+    getSize:()=>({width:1,height:1}),prepareApply:async()=>()=>accept});
+  const first=fixture("first");first.visual.background="#123456";
+  fileInput.files=[{name:"first.json",text:async()=>JSON.stringify(first)}];
+  await fileInput.onchange();await applyButton.onclick();
+  const next=fixture("next");next.visual.background="#abcdef";
+  fileInput.files=[{name:"next.json",text:async()=>JSON.stringify(next)}];
+  await fileInput.onchange();accept=false;await applyButton.onclick();
+  assert.match(status.textContent,/取り消しました/);
+  assert.match(exportScope.textContent,/first.json/);
+  assert.equal(applyButton.disabled,false);
+  assert.deepEqual(io.forExport(fixture("edited")).visual,first.visual);
+  accept=true;await applyButton.onclick();
+  assert.match(status.textContent,/適用完了/);
+  assert.deepEqual(io.forExport(fixture("edited")).visual,next.visual);
+});
 test("a replaced file or a reset during decoding cannot commit or change export context", async () => {
   const fileInput = {}, applyButton = {}, status = {}, exportScope = {};
   const decode = deferred(), committed = [];

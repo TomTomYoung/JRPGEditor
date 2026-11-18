@@ -830,5 +830,64 @@ class VisualDocumentTests(unittest.TestCase):
         self.apply_unified(gp,after,'fixed-unified-form.json',gameplay=True)
         self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),after)
 
+    def test_25_partial_export_and_cancel_preserve_retained_images_and_changes(self):
+        self.load(self.fixture())
+        source=self.download_unified(self.page,'#visualUnifiedJsonExport')
+        gp=self.gameplay_page()
+        self.apply_unified(gp,source,'images-to-keep.json',gameplay=True)
+        gp.locator('#map_name').fill('画像と一緒に保存する名前'); gp.locator('#map_name').press('Tab')
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        normal=self.download_unified(gp,'#exportJsonBtn')
+        self.assertEqual(normal['name'],'画像と一緒に保存する名前')
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        expect(gp.locator('#mapSaveStatus')).to_contain_text('地図設定だけ')
+        self.upload_unified(gp,'#gameplayUnifiedImportFile',source,'replace-images.json')
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_enabled()
+        gp.once('dialog',lambda d:d.dismiss())
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('取り消し')
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_enabled()
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('images-to-keep.json')
+        expect(gp.locator('#map_name')).to_have_value('画像と一緒に保存する名前')
+        saved=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(saved['visual'],source['visual'])
+        self.assertEqual(saved['metadata']['name'],normal['name'])
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','exported')
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('適用完了')
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','opened')
+        self.apply_unified(gp,saved,'reopened-images.json',gameplay=True)
+        self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),saved)
+        gp.screenshot(path=str(OUT/'map-saved-with-images.png'),full_page=True)
+
+    def test_26_late_export_does_not_mark_newer_edits_or_another_map_saved(self):
+        gp=self.gameplay_page()
+        gp.locator('#map_name').fill('先に書き出す名前'); gp.locator('#map_name').press('Tab')
+        gp.evaluate('''() => {
+            window.nativePrepareExport=prepareGameplayUnifiedExport;
+            prepareGameplayUnifiedExport=async () => {
+                const result=await window.nativePrepareExport();
+                return await new Promise(resolve=>{window.releasePreparedExport=()=>{window.releasePreparedExport=null;resolve(result);};});
+            };
+        }''')
+        gp.locator('#exportUnifiedJsonBtn').click()
+        gp.wait_for_function('typeof window.releasePreparedExport === "function"')
+        gp.locator('#map_name').fill('書出し開始後の追加編集'); gp.locator('#map_name').press('Tab')
+        with gp.expect_download() as event: gp.evaluate('window.releasePreparedExport()')
+        saved=json.loads(Path(event.value.path()).read_text())
+        self.assertEqual(saved['metadata']['name'],'先に書き出す名前')
+        self.assertEqual(gp.evaluate('state.map.name'),'書出し開始後の追加編集')
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        gp.locator('#exportUnifiedJsonBtn').click()
+        gp.wait_for_function('typeof window.releasePreparedExport === "function"')
+        gp.once('dialog',lambda d:d.accept())
+        gp.locator('#newMapBtn').click()
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
+        with gp.expect_download() as event: gp.evaluate('window.releasePreparedExport()')
+        self.assertEqual(json.loads(Path(event.value.path()).read_text())['metadata']['name'],'書出し開始後の追加編集')
+        expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
+        self.assertEqual(gp.evaluate('state.map.map_id'),'new_map')
+        gp.evaluate('prepareGameplayUnifiedExport=window.nativePrepareExport')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

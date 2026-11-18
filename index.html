@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
 <body class="dq-page dq-index">
-<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#tilesetCanvas">使う絵を選ぶ</a><p>標準の絵は自動で読み込まれます。絵を選び、「絵を塗る」で地図をクリックします。「見本の地図を開く」は完成例を見るための操作です。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。未反映の入力がある間は保存やマスの切替を止め、入力を残します。取り消す場合は「入力を元に戻す」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#tilesetCanvas">使う絵を選ぶ</a><p>標準の絵は自動で読み込まれます。絵を選び、「絵を塗る」で地図をクリックします。「見本の地図を開く」は完成例を見るための操作です。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。未反映の入力がある間は保存やマスの切替を止め、入力を残します。取り消す場合は「入力を元に戻す」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面上部に未保存の変更と最後に書き出したファイルを表示します。検証OKは形式の確認です。画面を閉じる前にファイルへ保存し、ダウンロード先を確認してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
 <header>
   <h1>地図の読み込み・保存</h1>
   <div class="toolrow">
@@ -55,6 +55,7 @@
   </div>
   <div id="validateStatus" class="status">未検証</div>
 </header>
+<p id="mapSaveStatus" class="gridNote" role="status" data-state="new" style="margin:8px 14px">新しい地図です。変更を残すにはファイルへ書き出してください。</p>
 <p id="mapImportStatus" class="dq-note" role="status" hidden style="margin:10px 14px;white-space:pre-wrap"></p>
 <div id="mapFormNotice" class="dq-note" hidden style="margin:10px 14px">
   <p role="status">地図全体の設定に誤りがあります。入力は残しています。下の項目を押して直してください。直るまで保存・プレビューはできません。</p>
@@ -479,6 +480,8 @@ let mouseDown = false;
 let cellSelectionChannel = null;
 let mapAnimationRequest = 0;
 let gameplayIO;
+let mapSaveRecord = null;
+let mapHasRetainedImages = false;
 let defaultAssetRequest = 0;
 let defaultAssetsLoading = false;
 let defaultMapLoadPending = false;
@@ -814,6 +817,7 @@ resetCells();
    マップ描画
    ======================= */
 function drawMap(animationElapsed=0){
+  if(animationElapsed === 0) refreshMapSaveStatus();
   const { width, height, cells, start_position } = state.map;
   updatePaintControls();
   const { tileSize, tileHeight, tilesPerRow } = state.tileset;
@@ -898,6 +902,7 @@ function updateMapSizeDraft() {
   D("mapSizeStatus").textContent = !size ? "横・縦は1〜256の整数で入力してください。地図は変更していません。"
     : changed ? `まだ変更していません。現在 ${state.map.width}×${state.map.height} → 指定 ${size.width}×${size.height} マス。`
     : `現在の地図は横${state.map.width}×縦${state.map.height}マスです。`;
+  refreshMapSaveStatus();
 }
 function syncMapSizeForm() {
   D("mapWidth").value = state.map.width; D("mapHeight").value = state.map.height;
@@ -1061,6 +1066,7 @@ function updateCellDraftStatus(message = ""){
   } else if(cell){
     D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）。未反映の入力はありません。ファイル保存は別の操作です。`;
   }
+  refreshMapSaveStatus();
 }
 function requireAppliedCellDraft(action){
   if(!hasCellDraft()) return true;
@@ -1071,7 +1077,7 @@ function requireAppliedCellDraft(action){
 }
 ["input","change"].forEach(event => D("cellSettings").addEventListener(event, () => updateCellDraftStatus()));
 window.addEventListener("beforeunload", event => {
-  if(hasCellDraft() || mapFormIssues.length){ event.preventDefault(); event.returnValue = ""; }
+  if(hasUnsavedMapWork()){ event.preventDefault(); event.returnValue = ""; }
 });
 function clearCellSelection(){
   state.ui.selectedCell = null;
@@ -1390,6 +1396,7 @@ function updateMapFormIssues(issues){
     : "入力を終えると地図全体の設定に反映します。ファイルへ残すには保存ボタンを押してください。";
   if(issues.length) showValidation(false,issues.map(issue=>({instancePath:MAP_FORM_FIELDS[issue.field],message:issue.message})));
   else if(hadIssues){D("validateStatus").textContent="未検証";D("validateStatus").className="status";D("errors").textContent="";}
+  refreshMapSaveStatus();
 }
 function syncMapFormToState(revealErrors = false){
   const {candidate,issues}=readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate);
@@ -1411,6 +1418,8 @@ D("newMapBtn").addEventListener("click", ()=>{
   if(!requireAppliedCellDraft("新しい地図の作成")) return;
   const size = requestedMapSize();
   if (!size) { updateMapSizeDraft(); return; }
+  // The requested size is used by the new map, so that input is not discarded.
+  if(!confirmMapReplacement("新しい地図に置き換える",false)) return;
   cancelMapFileRead();
   cancelDefaultAssetLoad();
   gameplayIO?.reset();
@@ -1429,6 +1438,7 @@ D("newMapBtn").addEventListener("click", ()=>{
   resetCells();
   clearCellSelection(); setTool("select");
   syncStateToForm();
+  resetMapSaveState("new");
   drawMap();
 });
 
@@ -1514,6 +1524,8 @@ D("loadMapTilesetBtn").addEventListener("click", async () => {
 
 async function loadBuiltinAssets(replaceMap = false){
   if(replaceMap && !requireAppliedCellDraft("見本の地図への置き換え")) return;
+  if(replaceMap && !confirmMapReplacement("見本の地図に置き換える")) return;
+  const replacementCheckpoint=replaceMap ? mapReplacementCheckpoint() : null;
   referencedTilesetLoading=false; referencedTilesetError=""; localTilesetBinding=null;
   if (replaceMap) cancelMapFileRead();
   defaultMapLoadPending = replaceMap;
@@ -1530,6 +1542,8 @@ async function loadBuiltinAssets(replaceMap = false){
     bundle=await loadDefaultGameplayBundle({decodeAtlas:decodeAtlasBlob,validateMap:state.validators.mapValidate});
     if(request !== defaultAssetRequest){URL.revokeObjectURL(bundle.atlas.url);return;}
     if(replaceMap && !requireAppliedCellDraft("見本の地図への置き換え")){URL.revokeObjectURL(bundle.atlas.url);return;}
+    if(replaceMap && mapChangedSince(replacementCheckpoint) && !confirmMapReplacement("見本の地図に置き換える")){URL.revokeObjectURL(bundle.atlas.url);return;}
+    const pristineNewMap=!replaceMap && mapSaveRecord?.origin==="new" && !mapSaveRecord.lastExport && !hasUnsavedMapWork();
     const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
     if(replaceMap){gameplayIO?.reset();state.map=map;clearCellSelection();setTool("select");}
     state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
@@ -1543,7 +1557,8 @@ async function loadBuiltinAssets(replaceMap = false){
     state.ui.currentTileId=manifest.tiles[0]?.id??-1;
     D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));
-    if(replaceMap)syncStateToForm();
+    if(replaceMap){syncStateToForm();resetMapSaveState("sample");}
+    else if(pristineNewMap){mapSaveRecord.baseline=gameplaySaveSignature(state.map);}
     renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();
     if(replaceMap)showValidation(true,null);
   }catch(error){
@@ -1617,11 +1632,15 @@ D("mapInput").addEventListener("change", async (e)=>{
       status.textContent = `地図を開く操作を止めました: ${file.name}。未反映の入力を反映するか元に戻してから、同じファイルを選び直してください。`;
       return;
     }
+    if(!confirmMapReplacement("選んだ地図ファイルに置き換える")){
+      status.textContent=`地図を開く操作を取り消しました: ${file.name}。編集中の地図と入力は残しています。`;
+      return;
+    }
     cancelDefaultAssetLoad();
     io.reset();
     state.map = obj;
     clearCellSelection(); setTool("select");
-    syncStateToForm(); drawMap(); refreshManifestReferenceStatus();
+    syncStateToForm(); resetMapSaveState("opened",file.name); drawMap(); refreshManifestReferenceStatus();
     showValidation(true, null);
     status.textContent = `地図を開きました: ${file.name}（横${obj.width}×縦${obj.height}マス）。「マスを選ぶ」で設定、「絵を塗る」で絵を変えられます。`;
   } catch (error) {
@@ -1637,6 +1656,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
     status: D("gameplayUnifiedImportSummary"), exportScope: D("gameplayExportScope"),
     getSize: () => ({ width: state.map.width, height: state.map.height }),
     prepareApply: async plan => {
+      const sourceName=D("gameplayUnifiedImportFile").files[0]?.name || "統合JSON";
       if(!requireAppliedCellDraft("統合JSONの適用")) throw new Error("未反映のマス設定を反映するか、入力を元に戻してから適用してください。");
       const { applyGameplayImportPlan } = await import("./src/unified-gameplay-import.mjs");
       const next = applyGameplayImportPlan(state, plan, { validateMap(candidate) {
@@ -1645,6 +1665,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
       } });
       return () => {
         if(!requireAppliedCellDraft("統合JSONの適用")) throw new Error("未反映のマス設定を反映するか、入力を元に戻してから適用してください。");
+        if(!confirmMapReplacement("選んだ統合JSONに置き換える")) return false;
         cancelMapFileRead();
         cancelDefaultAssetLoad();
         const selected = state.ui.selectedCell;
@@ -1653,6 +1674,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
         clearCellSelection();
         const cell = selected && state.map.cells.find(c => c.x === selected.x && c.y === selected.y);
         if (cell) selectCell(cell, false, false);
+        resetMapSaveState("opened",sourceName,plan.sourceKind==="unified-v2");
         drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
       };
     },
@@ -1687,12 +1709,89 @@ function showValidation(ok, errors){
 /* =======================
    エクスポート（YAML/JSON）
    ======================= */
+function mapSettingsForSave(map){
+  return {map_id:map.map_id,name:map.name,type:map.type,tileset:map.tileset,
+    bgm_id:map.bgm_id ?? "",encounter_enabled:map.encounter_enabled ?? true,
+    default_encounter_rate:map.default_encounter_rate ?? 24,
+    encounter_tables:map.encounter_tables ?? {},start_position:map.start_position ?? {x:0,y:0,facing:"S"}};
+}
+function stableMapJson(value){
+  return JSON.stringify(value,(_key,item)=>item && typeof item === "object" && !Array.isArray(item)
+    ? Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])) : item);
+}
+function gameplaySaveSignature(map){
+  return stableMapJson({...map,...mapSettingsForSave(map)});
+}
+class GameplaySaveState {
+  constructor(map,origin="new",name=""){
+    this.baseline=gameplaySaveSignature(map);this.origin=origin;this.name=name;this.lastExport=null;
+  }
+  isDirty(map){return gameplaySaveSignature(map)!==this.baseline;}
+  capture(map){return {map,signature:gameplaySaveSignature(map)};}
+  exported(checkpoint,currentMap,filename,includesImages,hasImages){
+    if(checkpoint.map!==currentMap) return false;
+    const partial=hasImages && !includesImages;
+    if(!partial) this.baseline=checkpoint.signature;
+    this.lastExport={filename,partial};
+    return true;
+  }
+}
+function hasPendingMapInputs(includeSize=true){
+  if(hasCellDraft()) return true;
+  const form=readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate);
+  if(form.issues.length || stableMapJson(mapSettingsForSave(form.candidate))!==stableMapJson(mapSettingsForSave(state.map))) return true;
+  const size=requestedMapSize();
+  return includeSize && (!size || size.width!==state.map.width || size.height!==state.map.height);
+}
+function hasUnsavedMapWork(includeSize=true){
+  return !!mapSaveRecord && (mapSaveRecord.isDirty(state.map) || hasPendingMapInputs(includeSize));
+}
+function refreshMapSaveStatus(){
+  if(!mapSaveRecord) return;
+  const status=D("mapSaveStatus"), dirty=mapSaveRecord.isDirty(state.map), pending=hasPendingMapInputs();
+  if(pending){status.dataset.state="pending";status.textContent="入力中・未反映の設定があります。マスの設定は反映し、大きさは「この大きさに変更」で適用してから、ファイルへ書き出してください。";}
+  else if(dirty){status.dataset.state="dirty";status.textContent="未保存の変更があります。検証OK・設定の反映だけではファイルに残りません。";}
+  else if(mapSaveRecord.lastExport){status.dataset.state="exported";status.textContent="最後の書き出し以降、地図設定の変更はありません。";}
+  else if(mapSaveRecord.origin==="opened"){status.dataset.state="opened";status.textContent=`開いたファイルから変更していません: ${mapSaveRecord.name}`;}
+  else{status.dataset.state="new";status.textContent=mapSaveRecord.origin==="sample" ? "見本の地図です。変更を残すにはファイルへ書き出してください。" : "新しい地図です。変更を残すにはファイルへ書き出してください。";}
+  if(mapSaveRecord.lastExport){
+    status.textContent+=` 最後にダウンロードを開始したファイル: ${mapSaveRecord.lastExport.filename}。保存先でファイルを確認してください。`;
+    if(mapSaveRecord.lastExport.partial) status.textContent+=" このファイルは地図設定だけです。引き継いだ画像も残すには「画像と設定をまとめて保存」を使ってください。";
+  }
+}
+function resetMapSaveState(origin,name="",hasImages=false){
+  mapHasRetainedImages=hasImages;
+  mapSaveRecord=new GameplaySaveState(state.map,origin,name);
+  refreshMapSaveStatus();
+}
+function mapReplacementCheckpoint(){
+  return {map:state.map,signature:gameplaySaveSignature(state.map),form:JSON.stringify(mapFormValues()),size:[D("mapWidth").value,D("mapHeight").value].join(",")};
+}
+function mapChangedSince(checkpoint){
+  const now=mapReplacementCheckpoint();
+  return now.map!==checkpoint.map || now.signature!==checkpoint.signature || now.form!==checkpoint.form || now.size!==checkpoint.size;
+}
+function confirmMapReplacement(action,includeSize=true){
+  if(!hasUnsavedMapWork(includeSize)) return true;
+  const accepted=confirm(`未保存の変更があります。${action}と、今の地図の変更と入力を失います。\n保存する場合は「キャンセル」で戻り、ファイルへ書き出してください。\n保存せず置き換える場合は「OK」を押してください。`);
+  if(!accepted){refreshMapSaveStatus();D("mapSaveStatus").textContent+=" 地図の置き換えを取り消し、編集を残しました。";}
+  return accepted;
+}
+function recordMapExport(checkpoint,filename,includesImages=false){
+  if(mapSaveRecord.exported(checkpoint,state.map,filename,includesImages,mapHasRetainedImages)) refreshMapSaveStatus();
+}
+function showMapDownloadError(){
+  D("mapSaveStatus").dataset.state="error";
+  D("mapSaveStatus").textContent="ダウンロードを開始できませんでした。編集内容は残っています。もう一度保存してください。";
+}
 function download(filename, text, mime="text/plain"){
-  const blob = new Blob([text], {type:mime});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
+  let url, a;
+  try{
+    url=URL.createObjectURL(new Blob([text], {type:mime}));
+    a=document.createElement("a");a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();return true;
+  }catch{showMapDownloadError();return false;}
+  finally{a?.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }
 
 D("exportYamlBtn").addEventListener("click", ()=>{
@@ -1706,7 +1805,8 @@ D("exportYamlBtn").addEventListener("click", ()=>{
     return;
   }
   const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
-  download(`${state.map.map_id||"map"}.yaml`, yaml, "text/yaml");
+  const checkpoint=mapSaveRecord.capture(state.map), filename=`${state.map.map_id||"map"}.yaml`;
+  if(download(filename,yaml,"text/yaml")) recordMapExport(checkpoint,filename);
 });
 
 D("exportJsonBtn").addEventListener("click", ()=>{
@@ -1715,10 +1815,11 @@ D("exportJsonBtn").addEventListener("click", ()=>{
   showValidation(valid, state.validators.mapValidate.errors);
   if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
   const json = JSON.stringify(state.map, null, 2);
-  download(`${state.map.map_id||"map"}.json`, json, "application/json");
+  const checkpoint=mapSaveRecord.capture(state.map), filename=`${state.map.map_id||"map"}.json`;
+  if(download(filename,json,"application/json")) recordMapExport(checkpoint,filename);
 });
 
-async function buildGameplayUnifiedJson(){
+async function prepareGameplayUnifiedExport(){
   if(!requireAppliedCellDraft("統合JSONの保存・確認")) return null;
   if(!syncMapFormToState(true)) return null;
   if (!state.validators.mapValidate(state.map)) {
@@ -1731,15 +1832,20 @@ async function buildGameplayUnifiedJson(){
   ]);
   const io = await gameplayIOReady;
   if(!requireAppliedCellDraft("統合JSONの保存・確認") || !syncMapFormToState(true)) return null;
-  return serializeUnifiedMap(io.forExport(adaptGameplayEditorState(state)));
+  return {text:serializeUnifiedMap(io.forExport(adaptGameplayEditorState(state))),
+    checkpoint:mapSaveRecord.capture(state.map),filename:`${state.map.map_id||"map"}_unified_v2.json`};
+}
+async function buildGameplayUnifiedJson(){
+  return (await prepareGameplayUnifiedExport())?.text ?? null;
 }
 
 D("exportUnifiedJsonBtn").addEventListener("click", async ()=>{
   try {
-    const [text, { downloadUnifiedJson }] = await Promise.all([buildGameplayUnifiedJson(), import("./src/unified-export-browser.mjs")]);
-    if(text === null) return;
-    downloadUnifiedJson(text, `${state.map.map_id||"map"}_unified_v2.json`);
-  } catch(error) { console.error(error); alert(error.message); }
+    const [result, { downloadUnifiedJson }] = await Promise.all([prepareGameplayUnifiedExport(), import("./src/unified-export-browser.mjs")]);
+    if(result === null) return;
+    downloadUnifiedJson(result.text,result.filename);
+    recordMapExport(result.checkpoint,result.filename,true);
+  } catch(error) { showMapDownloadError(); console.error(error); alert(error.message); }
 });
 
 D("previewUnifiedBtn").addEventListener("click", async ()=>{
@@ -1754,6 +1860,7 @@ D("previewUnifiedBtn").addEventListener("click", async ()=>{
    初期描画
    ======================= */
 syncStateToForm();
+resetMapSaveState("new");
 drawTileset();
 drawMap();
 loadBuiltinAssets();

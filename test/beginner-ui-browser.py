@@ -266,6 +266,7 @@ class BeginnerUITests(unittest.TestCase):
         data = page.evaluate('structuredClone(state.map)')
         for cell in data['cells']:
             cell['tile_id'] = grass
+        page.once('dialog',lambda d:d.accept())
         page.locator('#mapInput').set_input_files({
             'name': 'road-map.json', 'mimeType': 'application/json',
             'buffer': json.dumps(data).encode()})
@@ -558,6 +559,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
         # A repaired file with the same name is processed and can be edited and saved.
         page.locator('#discardCellDraftBtn').click()
+        page.once('dialog',lambda d:d.accept())
         self.upload_map(before,'syntax.json')
         expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
@@ -881,6 +883,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapImportStatus')).to_contain_text('未反映')
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
         page.locator('#discardCellDraftBtn').click()
+        page.once('dialog',lambda d:d.accept())
         self.upload_map(dict(before,name='別の地図'),'replacement.json')
         expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
         held=[]; pattern='**/assets/tilesets/overworld/atlas.png'
@@ -1024,5 +1027,115 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#default_encounter_rate').fill('24')
         saved=self.download_gameplay_json()
         self.assertEqual(saved['default_encounter_rate'],24)
+
+    def test_35_saved_status_tracks_content_not_view_or_validation(self):
+        self.open('index.html'); page=self.page; status=page.locator('#mapSaveStatus')
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        expect(status).to_have_attribute('data-state','new')
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#zoom').fill('1'); page.locator('#zoom').press('Tab')
+        expect(status).to_have_attribute('data-state','new')
+        self.assertFalse(page.evaluate('hasUnsavedMapWork()'))
+        page.locator('#map_name').fill('保存前の地図'); page.locator('#map_name').press('Tab')
+        expect(status).to_have_attribute('data-state','dirty')
+        page.locator('#validateBtn').click()
+        expect(page.locator('#validateStatus')).to_have_text('検証OK')
+        expect(status).to_have_attribute('data-state','dirty')
+        page.locator('#previewUnifiedBtn').evaluate("e=>e.closest('details').open=true")
+        with page.expect_popup() as popup: page.locator('#previewUnifiedBtn').click()
+        popup.value.close()
+        expect(status).to_have_attribute('data-state','dirty')
+        saved=self.download_gameplay_json()
+        expect(status).to_have_attribute('data-state','exported')
+        expect(status).to_contain_text('new_map.json')
+        self.assertFalse(page.evaluate('hasUnsavedMapWork()'))
+        self.upload_map(saved,'saved-status.json')
+        expect(status).to_have_attribute('data-state','opened')
+        page.locator('#toolStartPos').click()
+        page.locator('#mapCanvas').click(position={'x':40,'y':40})
+        expect(status).to_have_attribute('data-state','dirty')
+        self.assertTrue(page.evaluate('hasUnsavedMapWork()'))
+
+    def test_36_new_map_cancel_keeps_changes_and_accept_resets_status(self):
+        self.default_map(); page=self.page
+        page.locator('#map_name').fill('消さない名前'); page.locator('#map_name').press('Tab')
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        messages=[]
+        page.once('dialog',lambda d:(messages.append(d.message),d.dismiss()))
+        page.locator('#newMapBtn').click()
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        expect(page.locator('#map_name')).to_have_value('消さない名前')
+        expect(page.locator('#mapSaveStatus')).to_contain_text('取り消し')
+        self.assertIn('未保存',messages[0])
+        page.once('dialog',lambda d:d.accept())
+        page.locator('#newMapBtn').click()
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
+        self.assertEqual(page.evaluate('state.map.map_id'),'new_map')
+        self.assertFalse(page.evaluate('hasUnsavedMapWork()'))
+
+    def test_37_file_and_delayed_sample_replacement_keep_new_edits_on_cancel(self):
+        self.default_map(); page=self.page
+        page.locator('#map_name').fill('残す地図'); page.locator('#map_name').press('Tab')
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        self.upload_map('{broken','broken.json',raw=True)
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        incoming=dict(before,name='読み込む地図')
+        page.once('dialog',lambda d:d.dismiss())
+        self.upload_map(incoming,'replace.json')
+        expect(page.locator('#mapImportStatus')).to_contain_text('取り消し')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.once('dialog',lambda d:d.accept())
+        self.upload_map(incoming,'replace.json')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','opened')
+        held=[]; pattern='**/assets/tilesets/overworld/atlas.png'
+        page.route(pattern,lambda route:held.append(route))
+        with page.expect_request(pattern): page.locator('#loadDefaultMapBtn').click()
+        page.locator('#map_name').fill('読込中に追加した編集'); page.locator('#map_name').press('Tab')
+        page.once('dialog',lambda d:d.dismiss())
+        held[0].continue_()
+        expect(page.locator('#loadDefaultMapBtn')).to_be_enabled()
+        self.assertEqual(page.evaluate('state.map.name'),'読込中に追加した編集')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        page.unroute(pattern)
+        page.once('dialog',lambda d:d.accept())
+        page.locator('#loadDefaultMapBtn').click()
+        expect(page.locator('#loadDefaultMapBtn')).to_be_enabled()
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
+
+    def test_38_download_failure_does_not_clear_unsaved_changes(self):
+        self.default_map(); page=self.page
+        page.locator('#map_name').fill('再保存する地図'); page.locator('#map_name').press('Tab')
+        page.evaluate('''() => {
+            window.nativeAnchorClick=HTMLAnchorElement.prototype.click;
+            HTMLAnchorElement.prototype.click=function(){if(this.download) throw new Error('download blocked'); return window.nativeAnchorClick.call(this);};
+        }''')
+        page.locator('#exportJsonBtn').click()
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','error')
+        self.assertTrue(page.evaluate('hasUnsavedMapWork()'))
+        self.assertEqual(page.evaluate('state.map.name'),'再保存する地図')
+        page.evaluate('HTMLAnchorElement.prototype.click=window.nativeAnchorClick')
+        saved=self.download_gameplay_json()
+        self.assertEqual(saved['name'],'再保存する地図')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','exported')
+
+    def test_39_size_draft_and_material_reference_stay_unsaved_on_narrow_screen(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('#mapWidth').fill('17')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','pending')
+        self.assertEqual(self.download_gameplay_json()['width'],16)
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','pending')
+        page.locator('#resizeMapBtn').click()
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        self.assertEqual(self.download_gameplay_json()['width'],17)
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','exported')
+        page.locator('#tilesetPath').fill('my-pictures.png'); page.locator('#tilesetPath').press('Tab')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','dirty')
+        status=page.locator('#mapSaveStatus'); status.scroll_into_view_if_needed()
+        box=status.bounding_box()
+        self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+        page.screenshot(path=str(OUT/'map-unsaved-status-390.png'),full_page=True)
+        self.assertEqual(self.download_gameplay_json()['tileset'],'my-pictures.png')
 
 if __name__ == '__main__':unittest.main(verbosity=2)
