@@ -9,9 +9,9 @@
 
 直近の依頼は、DQ1EditorのUIを初めて触る人にも分かるようにし、「何ができ、何を使うと何が変わるか」をその場で説明することです。続いて、素材未読込で塗れないこと、地図をスクロールすると「絵を塗る」が見えなくなることがユーザーの画面で指摘され、それぞれ修正しました。次回もこの操作導線の改善を引き継ぎます。下記の古い素材制作工程や整列機能を、今回のUI改善の次工程と取り違えないでください。
 
-実装基準は [PR #125](https://github.com/TomTomYoung/DQ1Editor/pull/125) 統合後の `master`、`8a4b7ebf0d8dab054bc8187ae94f8e3891dbee7c` です。このハンドオフ更新は文書だけの変更です。再開時はリモートの最新masterを確認してください。
+実装基準は [PR #126](https://github.com/TomTomYoung/DQ1Editor/pull/126) 統合後の `master`、`c00a6c5e6c8efb5ffec966984f1bd84b77a04200` です。このハンドオフ更新は文書だけの変更です。再開時はリモートの最新masterを確認してください。
 
-[PR #121](https://github.com/TomTomYoung/DQ1Editor/pull/121) は説明・目的別ナビゲーション・選択操作を整理し、`09cb9e10acd84dfe30b13470fa9eb98fa87c972b` で統合済みです。[PR #122](https://github.com/TomTomYoung/DQ1Editor/pull/122) は初期素材の自動読込・塗り操作・矩形塗り後の設定欄を修正し、`f17045d604e6bd6badad65838ce566a32f771954` で統合済みです。PR #123は道具の固定表示です。この3件は未着手・未マージ扱いに戻しません。PR #124で画像・地図・1マスの編集用JSONのファイル保存／再読込も整えました。PR #125では自動接続で塗った後の設定反映と保存を修正しました。
+[PR #121](https://github.com/TomTomYoung/DQ1Editor/pull/121) は説明・目的別ナビゲーション・選択操作を整理し、`09cb9e10acd84dfe30b13470fa9eb98fa87c972b` で統合済みです。[PR #122](https://github.com/TomTomYoung/DQ1Editor/pull/122) は初期素材の自動読込・塗り操作・矩形塗り後の設定欄を修正し、`f17045d604e6bd6badad65838ce566a32f771954` で統合済みです。PR #123は道具の固定表示です。この3件は未着手・未マージ扱いに戻しません。PR #124で画像・地図・1マスの編集用JSONのファイル保存／再読込も整えました。PR #125では自動接続で塗った後の設定反映と保存を修正しました。PR #126では地図の拡大・縮小と、開始位置を置いた後の保存を修正しました。
 
 ## 現在の使い始めと保存
 
@@ -23,13 +23,15 @@
 
 「つながる形で塗る」は接続ルール付きの部品セットで使います。接続ルールを選ぶとこの道具へ切り替わり、クリック・ドラッグで周囲の絵もつなぎ直します。右の設定欄には最後に塗ったマスが表示されます。絵が接続しても通行や仕掛けは自動設定されません。ルールを未選択へ戻すか、ルールのない素材へ切り替えると「マスを選ぶ」に戻ります。道具が使えない理由は道具欄の説明に表示します。
 
+地図の横・縦は1〜256の整数を入力し、「この大きさに変更」で適用します。入力だけでは地図は変わりません。左上を基準に右・下へ広がり、追加マスは選択中の絵・歩ける草地になります。縮小は削除されるマス数を確認してから実行し、範囲外の開始位置は残る範囲の端へ移します。取消時は元の地図を維持します。保存は変更後に行います。
+
 通行・宝箱・階段などは選択マスの設定を入力し、「このマスに設定を反映」を押します。絵を壁にすることと、歩けなくすることは別です。保存はPCへのファイル出力です。別画面への引継ぎは統合JSONを保存し、送り先で読込内容を確認して適用します。画面間で絵や設定は自動同期されません。
 
 利用案内は [start.html](../start.html)、各画面の説明と目的別リンクは `index.html` / `editor.html` / `assets.html` / `tileset.html` / `unified-preview.html` にあります。共通の表示は `src/editor-guide.css`、説明から操作欄を開く処理は `src/editor-guide.mjs` です。
 
 ## 次回の確認範囲と未実装の区別
 
-次のUI作業では、初期表示だけでなく、素材選択、描画、スクロール、選択マスの設定反映、保存、再読込までを続けて確認します。説明にあるボタンが実画面内に見えているか、押して実際の絵や保存データが変わるかを確認してください。利用者から追加の画面や指摘が来た場合は、その状態を優先して再現します。保存・再読込はPR #124でファイル選択からの実操作を検証しました。自動接続のドラッグ後に設定が保存されない問題はPR #125でブラウザ再現・修正・保存再読込の確認まで完了しました。次は地図の横・縦のマス数を変更する操作と、表示範囲・選択中のマス・保存するcellsの整合性を確認してください。現行の寸法入力ハンドラーではwidth/heightを変更して描画する経路があり、セル配列と範囲の扱いは次の調査対象です。この寸法変更の問題を今回修正済みとして扱いません。
+次のUI作業では、初期表示だけでなく、素材選択、描画、スクロール、選択マスの設定反映、保存、再読込までを続けて確認します。説明にあるボタンが実画面内に見えているか、押して実際の絵や保存データが変わるかを確認してください。利用者から追加の画面や指摘が来た場合は、その状態を優先して再現します。保存・再読込はPR #124でファイル選択からの実操作を検証しました。自動接続のドラッグ後に設定が保存されない問題はPR #125でブラウザ再現・修正・保存再読込の確認まで完了しました。地図の横・縦の変更はPR #126で、マス配列・選択欄・開始位置・統合JSONの画像保持を含めて修正しました。次は通常の地図JSON読込で、横・縦とcellsの座標・重複・欠落・範囲外の開始位置をどこまで検査しているか確認してください。既存の形式検査だけで編集不能な地図が通らないか、読込失敗時に編集中の地図を維持するかが調査対象です。この読込検査全体をPR #126で修正済みとは扱いません。
 
 道具が見えるかの検証を `locator.click()` だけで済ませません。Playwrightが隠れたボタンまで自動スクロールし、利用者の見失う状態を隠してしまうためです。最新試験は画面内への収まりと重なりを検査し、画面座標で塗り・矩形のボタンを押します。
 
@@ -62,6 +64,18 @@ doc/asset-production-plan.md
 素材工程10.61で[主人公の特殊動作の制作範囲](./hero-actions-scope-r001.md)を決定しました。10.62で[主人公の待機4方向](./hero-idle-generated-r001.md)（32px・16px各4枚）を候補登録しました。10.63で[主人公の道具使用4方向](./hero-item-use-generated-r001.md)（32px・16px各4枚）を候補登録しました。
 
 ---
+
+## 地図の大きさ変更と開始位置の保存（2026-11-18）
+
+[PR #126](https://github.com/TomTomYoung/DQ1Editor/pull/126) で、横・縦の入力値だけが変わり、追加範囲を塗れず、削除したはずの範囲が保存される問題を修正しました。寸法入力は下書きとし、「この大きさに変更」でマス配列と同時に反映します。ズーム・グリッドの変更では寸法の下書きを適用しません。各辺1〜256マスを入力範囲とし、新規地図も同じ検査を通します。
+
+`src/gameplay-map-resize.mjs` は左上基準で既存マスの全設定を保持し、増えた座標だけ追加します。縮小前に削除するマス数・画像・仕掛け・統合JSONのレイヤー削除を説明し、範囲外になる開始位置の移動も確認します。取消は元データと統合JSONの引継ぎ状態を保持します。選択マスが残る場合は新配列のマスへ参照を更新し、設定欄の未反映の入力も維持します。選択マスが削除された場合は設定欄を無効にします。
+
+統合JSONから引き継いだ画像・レイヤーも同じ座標で拡大・縮小し、新しい座標は空の画像セルにします。保存時に寸法不一致で停止しません。`prepareResize` は準備中に状態を書き換えず、確定時にだけ読込待ちを無効化し、適用済みの元ファイルを差し替えます。その他のメタデータを保持します。
+
+開始位置を地図上に置く道具は、開始位置フォームの座標も同期します。従来は保存時のフォーム同期で古い座標へ戻る経路がありました。
+
+追加検証はNode7件、初心者操作3件、画像保存1件です。座標保持、拡大先で別の絵を実際に塗ること、未反映の設定入力の維持、縮小の取消／実行、開始位置の移動、通常JSONと統合JSONの保存・再読込、保持した画像レイヤーの画像側エディターでの復元、不正寸法、遅延読込の失効を確認します。
 
 ## 自動接続で塗った後の設定反映（2026-11-18）
 
@@ -488,13 +502,15 @@ terrain/passable/event = gameplay semantics
 
 ## 8. 検証
 
-最新の実装検証は [PR #125](https://github.com/TomTomYoung/DQ1Editor/pull/125) の最終head `ae7c0038d102981f660a2cd0a1cfdff763d68d74` です。[Asset library tests 44273676758](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44273676758) と [Node tests 44273676776](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44273676776) はともにsuccessでした。検証対象のツリーは統合済みです。masterへ直接pushされた別runの完了確認とは区別します。
+最新の実装検証は [PR #126](https://github.com/TomTomYoung/DQ1Editor/pull/126) の最終head `faaa62e362c7603b7d341b23a365a1e2590cf730` です。[Asset library tests 44277295958](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44277295958) と [Node tests 44277295938](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44277295938) はともにsuccessでした。検証対象のツリーは統合済みです。masterへ直接pushされた別runの完了確認とは区別します。
 
-全体Node187件、初心者操作14件、素材編集46件、画像保存復元19件が成功しています。自動接続のドラッグ後・同じマス内の小さな動きの後の設定反映と保存、接続ルールの選択と素材変更時の道具切替を今回追加しました。初心者操作試験には、選択維持、通行・階段設定の保存再読込、矩形塗り、数字入力、画像モード、JSON・ZIP保存、無効の進行状態の保持、見本を開かない起動からの実描画、素材失敗と再試行、遅延読込と手動素材の競合、スクロール後の道具の表示・クリックを含みます。全6画面の1440/390幅と、道具について1440/1051/390幅を確認しています。
+全体Node194件、初心者操作17件、素材編集46件、画像保存復元20件の計277件が成功しています。今回は地図の拡大・縮小、未反映の設定入力の保持、開始位置、画像レイヤーを含めた保存・再読込、不正寸法と遅延読込の扱いを追加しました。既存の初心者操作試験には、選択維持、通行・階段設定の保存再読込、矩形塗り、数字入力、画像モード、JSON・ZIP保存、無効の進行状態の保持、見本を開かない起動からの実描画、素材失敗と再試行、遅延読込と手動素材の競合、スクロール後の道具の表示・クリック、自動接続のドラッグ後の設定反映を含みます。全6画面の1440/390幅と、道具について1440/1051/390幅を確認しています。
+
+[PR #125](https://github.com/TomTomYoung/DQ1Editor/pull/125) の最終head `ae7c0038d102981f660a2cd0a1cfdff763d68d74`、[Actions 44273676758](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44273676758) ではNode187件、初心者操作14件、素材編集46件、画像保存復元19件が成功しました。
 
 [PR #122](https://github.com/TomTomYoung/DQ1Editor/pull/122) の最終head `d57ac6a3a2039379e5e65323668f81d48063b484`、[Actions 44112332474](https://github.com/TomTomYoung/DQ1Editor/actions/runs/44112332474) では、Node187件、初心者操作10件、素材編集46件、画像保存復元14件が成功しています。PR #123でスクロール後の道具確認を1件追加しました。
 
-画面キャプチャは最新Actionsの `asset-library-browser-results` artifact（ID `14414555218`）にあります。`beginner-ui/map-tools-scrolled-1440.png`、`map-tools-scrolled-1051.png`、`map-tools-scrolled-390.png` が固定表示の確認用です。`beginner-ui/test_12_connected_drag_settings_save_and_reopen.png` と `test_14_connected_rule_choice_and_material_change_explain_available_tools.png` は今回の自動接続と道具説明の確認用です。`visual-document/test_15_saved_map_file_reopens_after_reload_and_rejects_wrong_files.png` と `test_17_image_paint_download_and_file_reopen_preserve_pixels_and_settings.png` は今回のファイル復元後の画面です。artifactの保持期間は7日なので、期限切れ後は試験を再実行して取得します。
+画面キャプチャは最新Actionsの `asset-library-browser-results` artifact（ID `14414473805`）にあります。`beginner-ui/map-tools-scrolled-1440.png`、`map-tools-scrolled-1051.png`、`map-tools-scrolled-390.png` が固定表示の確認用です。`beginner-ui/test_15_expansion_adds_paintable_cells_and_preserves_edits.png`、`test_16_shrink_cancel_crop_start_position_and_save.png` は今回の拡大・縮小後の画面です。`visual-document/test_20_gameplay_resize_preserves_retained_visual_cells_and_layers.png` は縮小後の画像レイヤーを復元した画面です。artifactの保持期間は7日なので、期限切れ後は試験を再実行して取得します。
 
 ブラウザ試験の実行コマンド:
 
@@ -520,7 +536,7 @@ git diff --check
 
 monster PNGを追加/差し替えた場合はIDAT zlib展開まで検証するmonster asset testsを必ず通します。
 
-以下は各バッチ当時の検証履歴です。「今回」「最新head」はそれぞれの制作時点を指し、現在の結果はこの節の冒頭にあるPR #125の結果を参照します。
+以下は各バッチ当時の検証履歴です。「今回」「最新head」はそれぞれの制作時点を指し、現在の結果はこの節の冒頭にあるPR #126の結果を参照します。
 
 過去の素材バッチ[PR #80](https://github.com/TomTomYoung/DQ1Editor/pull/80)では、head `13af5caae77debf83088988d3f777fbf51f0bc54` の [Node tests #240](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077898)（149件）と [Asset library tests #45](https://github.com/TomTomYoung/DQ1Editor/actions/runs/37593077923)（ブラウザ統合18件）が成功しました。[ダンジョン壁差分の検証記録](./dungeon-wall-variation-generated-r001.md)は同バッチの結果です。P1の過去の棚卸し検証は[P1範囲確認r001](./p1-scope-r001.md)を参照します。室内間仕切りは[制作・検証記録](./interior-wall-autotile-generated-r001.md)に全112PNG保存/書出し、関連Node111件、259ファイル再現を保存しました。過去の[P1/UI範囲確認](./p1-minimum-ui-scope-r001.md)では当時の75 tileset・860PNG・UIのメモリ内定義fixtureを検査しました。今回の[追加状態アイコン範囲確認](./ui-status-icon-scope-r001.md)では、212依存照合・既存89 tilesetの意味往復・72既存PNGのデコード・UI26枚/Atlas一致・次回のメモリ内2定義・24セルの配置を検証しました。寸法図のブラウザ表示、6検査出力再現、関連Node27件・静的検査が成功。続く[状態アイコン制作](./ui-status-icons-generated-r001.md)では223依存・190出力再現・全12PNG保存/編集書出し・96合成のRGBA一致・144ラベル・24 UI条件を検証しました。既存90件を保持しcatalog92件、全91 tileset意味往復、関連Node27件・静的検査成功。全体CIの対象headと結果は今回のPR本文へ記録します。今回の[再棚卸し](./content-inventory-r001.md)では基準入力416件・全91 tileset・2,441画像参照・歩行80PNG/10 Atlasを照合。次バッチのメモリ内2定義・80時間境界・catalog100/101件境界を検査しました。9出力再現・関連Node30件・静的検査成功。最新headの全体CIは今回のPR本文へ記録します。[老人の範囲確認](./elder-walk-scope-r001.md)では442入力・既存96PNG/12 Atlas・全93 tileset・42地域参照を照合。計画中2定義、Node/ブラウザ各80時間境界、40表示条件、Python14出力再現を確認しました。原画0・production PNG追加0、catalog94件保持。Track A/Cの残課題全体の完了を意味しません。
 
