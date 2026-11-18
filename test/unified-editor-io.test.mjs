@@ -53,3 +53,44 @@ test("editing over an applied document preserves the other domain and rejects si
   assert.deepEqual(result.visual,base.visual);
   assert.throws(() => combineUnifiedSnapshot({...edited,size:{width:2,height:1}},base,"visual"), /寸法/);
 });
+
+test("prepared resize keeps applied images and invalidates an in-flight file read only on commit", async () => {
+  let size = {width: 1, height: 1};
+  const fileInput = {}, applyButton = {}, status = {}, exportScope = {};
+  const io = bindUnifiedEditorIO({ target:"gameplay", fileInput, applyButton, status, exportScope,
+    getSize: () => size, prepareApply: async () => () => {} });
+  const base = fixture("base");
+  base.visual.background = "#123456";
+  base.visual.cells[0].layers = [{id:"text-1",type:"text",text:{string:"字"}}];
+  fileInput.files = [{name:"original.json",text:async () => JSON.stringify(base)}];
+  await fileInput.onchange(); await applyButton.onclick();
+  const slow = deferred();
+  fileInput.files = [{name:"late.json",text:() => slow.promise}];
+  const reading = fileInput.onchange();
+  const commit = io.prepareResize(2, 1, 7);
+  assert.deepEqual(io.forExport(fixture("before")).visual, base.visual);
+  commit(); size = {width:2,height:1};
+  slow.resolve(JSON.stringify(fixture("late"))); await reading;
+  assert.equal(applyButton.disabled, true);
+  const edited = migrateGameplayMap({width:2,height:1,cells:[{x:0,y:0,tile_id:9},{x:1,y:0,tile_id:7}]});
+  const result = io.forExport(edited);
+  assert.deepEqual(result.visual.cells[0], base.visual.cells[0]);
+  assert.deepEqual(result.visual.cells[1], {x:1,y:0,baked:null,layers:[]});
+  assert.equal(result.visual.background, "#123456");
+  assert.match(exportScope.textContent, /original.json/);
+});
+
+test("invalid or stale resize preparation cannot replace the retained document", async () => {
+  const fileInput = {}, applyButton = {}, status = {}, exportScope = {};
+  const io = bindUnifiedEditorIO({ target:"gameplay", fileInput, applyButton, status, exportScope,
+    getSize: () => ({width:1,height:1}), prepareApply: async () => () => {} });
+  const source = fixture("source"); source.visual.background = "#abcdef";
+  fileInput.files = [{name:"source.json",text:async () => JSON.stringify(source)}];
+  await fileInput.onchange(); await applyButton.onclick();
+  assert.throws(() => io.prepareResize(0, 1), /1〜256/);
+  assert.deepEqual(io.forExport(fixture("edited")).visual, source.visual);
+  const commit = io.prepareResize(2, 1);
+  io.reset();
+  assert.throws(commit, /読込状態/);
+  assert.deepEqual(io.forExport(fixture("fresh")), fixture("fresh"));
+});
