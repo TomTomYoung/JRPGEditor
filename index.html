@@ -651,8 +651,10 @@ D("tileSize").addEventListener("change", ()=>{
 async function refreshManifestReferenceStatus(){
   if(state.tileset.mode !== "manifest" || !state.tileset.manifest) return;
   if(!mapTilesetMatches()){D("tilesetModeStatus").textContent="一覧の絵は、この地図の参照先と一致していません。";return;}
+  const map = state.map, cells = map.cells, manifest = state.tileset.manifest;
   const { validateMapTileReferences } = await import("./src/tileset-map-refs.mjs");
-  const result = validateMapTileReferences(state.map.cells, state.tileset.manifest);
+  if (state.map !== map || state.map.cells !== cells || state.tileset.manifest !== manifest || !mapTilesetMatches()) return;
+  const result = validateMapTileReferences(cells, manifest);
   const suffix = result.valid ? "references OK" : `missing tile ID: ${result.missingIds.join(", ")}`;
   D("tilesetModeStatus").textContent = `Manifest: ${state.tileset.manifest.name || state.tileset.manifest.tileset_id} · ${suffix}`;
   D("tilesetModeStatus").classList.toggle("dangerText", !result.valid);

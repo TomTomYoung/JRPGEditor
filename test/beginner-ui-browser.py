@@ -747,6 +747,17 @@ class BeginnerUITests(unittest.TestCase):
         saved=self.download_gameplay_json()
         self.assertEqual(saved['tileset'],data['tileset'])
         self.assertEqual(saved['cells'],data['cells'])
+        # Force the same interleaving as an image-only load completing during the
+        # asynchronous reference check; its old result must be discarded.
+        page.evaluate("""async () => {
+            const previous=state.tileset.manifest;
+            const pending=refreshManifestReferenceStatus();
+            state.tileset.manifest=null;
+            const status=document.getElementById('tilesetModeStatus');
+            status.textContent='新しい画像の状態';
+            try { await pending; } finally { state.tileset.manifest=previous; }
+            if(status.textContent!=='新しい画像の状態') throw new Error('古い素材の結果が表示を上書きしました');
+        }""")
         page.locator('#tilesetInput').set_input_files(str(folder/'atlas.png'))
         expect(page.locator('#tilesetPath')).to_have_value('atlas.png')
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
