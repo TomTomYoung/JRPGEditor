@@ -118,7 +118,8 @@
         <button class="btn" id="toolStartPos">開始位置を置く</button>
         <button class="btn" id="toolPicker">地図から絵を拾う</button>
         <button class="btn" id="toolAutotile">つながる形で塗る</button>
-        <select id="autotileBrush" disabled><option value="">接続ルールを選ぶ</option></select>
+        <select id="autotileBrush" aria-label="つながる形で塗る接続ルール" aria-describedby="autotileStatus" disabled><option value="">接続ルールを選ぶ</option></select>
+        <p id="autotileStatus" class="gridNote small" role="status" style="margin:0"></p>
       </div>
     <div class="panel" id="mapViewport">
       <p id="toolHelp" class="dq-note" role="status"></p>
@@ -479,13 +480,27 @@ function updatePaintControls(){
   D("toolPicker").disabled = defaultAssetsLoading || !state.tileset.image;
   const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
   D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
+  D("autotileStatus").textContent = defaultAssetsLoading
+    ? "つながる形で塗る：部品セットを読み込んでいます…"
+    : !state.tileset.image
+      ? "つながる形で塗る：部品定義JSONと対応する画像PNGを読み込んでください。"
+      : !state.tileset.manifest?.autotiles.length
+        ? "つながる形で塗る：この部品セットには接続ルールがありません。"
+        : !ready
+          ? "つながる形で塗る：左の一覧から使える絵を選んでください。"
+          : "接続ルールを選ぶと「つながる形で塗る」に切り替わります。";
+  if(state.ui.tool === "autotile" && !rulesReady){
+    mouseDown = false; state.ui.rectStart = null;
+    setTool("select");
+  }
   const status = D("paintReadyStatus");
   status.dataset.state = defaultAssetsLoading ? "loading" : ready ? "ready" : "unavailable";
   status.textContent = defaultAssetsLoading ? "標準の絵を読み込んでいます…" : ready
     ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
     : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
   D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || ready;
-  for(const id of ["toolPaint","toolRect","toolAutotile"]) D(id).setAttribute("aria-describedby", "paintReadyStatus");
+  for(const id of ["toolPaint","toolRect"]) D(id).setAttribute("aria-describedby", "paintReadyStatus");
+  D("toolAutotile").setAttribute("aria-describedby", "autotileStatus");
 }
 function cancelDefaultAssetLoad(){
   defaultAssetRequest++;
@@ -758,6 +773,15 @@ function paintCell(cell, tileId){
   cell.tile_id = tileId;
 }
 
+function paintConnectedCell(cell){
+  const ruleId = D("autotileBrush").value;
+  if(!ruleId || !state.tileset.applyAutotile) return cell;
+  state.map.cells = state.tileset.applyAutotile(
+    state.map.cells, state.map.width, state.map.height, ruleId, cell.x, cell.y);
+  // The brush returns new cell objects, including neighbors. Select from that map.
+  return state.map.cells.find(item => item.x === cell.x && item.y === cell.y);
+}
+
 mapCanvas.addEventListener("mousedown", e=>{
   if(["paint","rect","autotile"].includes(state.ui.tool) && !hasPaintTile()) return;
   mouseDown = true;
@@ -766,7 +790,7 @@ mapCanvas.addEventListener("mousedown", e=>{
   if(state.ui.tool==="paint"){
     paintCell(cell, state.ui.currentTileId);
   } else if(state.ui.tool==="autotile"){
-    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);cell=state.map.cells.find(item=>item.x===cell.x&&item.y===cell.y)}
+    cell = paintConnectedCell(cell);
   } else if(state.ui.tool==="rect"){
     state.ui.rectStart = { x:cell.x, y:cell.y };
   } else if(state.ui.tool==="start"){
@@ -788,7 +812,8 @@ mapCanvas.addEventListener("mousemove", e=>{
     selectCell(cell, false);
     drawMap();
   } else if(state.ui.tool==="autotile"){
-    const ruleId=D("autotileBrush").value;if(ruleId&&state.tileset.applyAutotile){state.map.cells=state.tileset.applyAutotile(state.map.cells,state.map.width,state.map.height,ruleId,cell.x,cell.y);drawMap()}
+    selectCell(paintConnectedCell(cell), false);
+    drawMap();
   }
 });
 window.addEventListener("mouseup", ()=>{
@@ -973,7 +998,7 @@ function setTool(t){
     rect:"地図の始点から終点までドラッグすると、選んだ絵で四角い範囲を塗ります。",
     start:"地図をクリックすると、主人公が最初にいる場所をそこへ移します。",
     picker:"地図をクリックすると、そのマスの絵を選べます。続いて「絵を塗る」で別の場所へ置きます。",
-    autotile:"接続ルールを選び、地図を塗ると周囲のつながりに合わせて絵が変わります。ルール入りの部品セットが必要です。"
+    autotile:"地図をクリック・ドラッグすると、接続ルールに合わせて道や水辺の絵がつながります。周囲のマスの絵も変わります。右の設定欄は最後に塗ったマスです。通行や仕掛けは別に設定します。"
   }[t];
   D("toolPaint").classList.toggle("primary", t==="paint");
   D("toolRect").classList.toggle("primary", t==="rect");
@@ -987,6 +1012,10 @@ D("toolRect").onclick=()=>setTool("rect");
 D("toolStartPos").onclick=()=>setTool("start");
 D("toolPicker").onclick=()=>setTool("picker");
 D("toolAutotile").onclick=()=>setTool("autotile");
+D("autotileBrush").addEventListener("change", ()=>{
+  if(D("autotileBrush").value) setTool("autotile");
+  else if(state.ui.tool === "autotile") setTool("select");
+});
 setTool("select");
 
 window.addEventListener("keydown", e=>{

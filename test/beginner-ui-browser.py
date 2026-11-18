@@ -322,7 +322,8 @@ class BeginnerUITests(unittest.TestCase):
         for x, y, mask in path:
             self.assertEqual(next(c for c in saved['cells'] if (c['x'], c['y']) == (x, y))['tile_id'],
                              rule['members'][str(mask)])
-        page.locator('#mapInput').set_input_files(str(file))
+        page.locator('#mapInput').set_input_files({
+            'name': 'saved-road.json', 'mimeType': 'application/json', 'buffer': file.read_bytes()})
         expect(page.locator('#validateStatus')).to_have_text('検証OK')
         page.locator('#mapCanvas').click(position={'x': 112, 'y': 80})
         expect(page.locator('#cell_passable')).to_have_value('false')
@@ -360,5 +361,32 @@ class BeginnerUITests(unittest.TestCase):
                          (rule['members']['2'], rule['members']['8']))
         self.assertFalse(first['passable'])
         self.assertFalse(second['passable'])
+
+    def test_14_connected_rule_choice_and_material_change_explain_available_tools(self):
+        self.open('index.html')
+        page = self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
+        expect(page.locator('#toolAutotile')).to_be_disabled()
+        expect(page.locator('#autotileStatus')).to_contain_text('この部品セットには接続ルールがありません')
+        rule = self.road_map()
+        expect(page.locator('#autotileStatus')).to_contain_text('接続ルールを選ぶと')
+        page.locator('#autotileBrush').select_option(rule['id'])
+        expect(page.locator('#toolAutotile')).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#toolHelp')).to_contain_text('最後に塗ったマス')
+        page.locator('#autotileBrush').select_option('')
+        expect(page.locator('#toolSelect')).to_have_attribute('aria-pressed', 'true')
+        page.locator('#autotileBrush').select_option(rule['id'])
+        page.locator('#tilesetInput').set_input_files(str(
+            ROOT / 'assets/tilesets/overworld-road-generated-r001/generated-16/atlas.png'))
+        expect(page.locator('#tilesetModeStatus')).to_have_text('等間隔の画像を使用中')
+        expect(page.locator('#toolAutotile')).to_be_disabled()
+        expect(page.locator('#autotileStatus')).to_contain_text('この部品セットには接続ルールがありません')
+        expect(page.locator('#toolSelect')).to_have_attribute('aria-pressed', 'true')
+        before = page.evaluate('structuredClone(state.map.cells)')
+        page.locator('#mapCanvas').click(position={'x': 48, 'y': 48})
+        self.assertEqual(page.evaluate('structuredClone(state.map.cells)'), before)
+        page.locator('#toolPaint').click()
+        page.locator('#mapCanvas').click(position={'x': 48, 'y': 48})
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).tile_id'), 0)
 
 if __name__ == '__main__':unittest.main(verbosity=2)
