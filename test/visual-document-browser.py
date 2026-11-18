@@ -887,7 +887,7 @@ class VisualDocumentTests(unittest.TestCase):
         self.assertEqual(json.loads(Path(event.value.path()).read_text())['metadata']['name'],'書出し開始後の追加編集')
         expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
         self.assertEqual(gp.evaluate('state.map.map_id'),'new_map')
-        gp.evaluate('prepareGameplayUnifiedExport=window.nativePrepareExport')
+        gp.evaluate('() => { prepareGameplayUnifiedExport=window.nativePrepareExport; }')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
