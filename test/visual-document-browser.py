@@ -719,5 +719,29 @@ class VisualDocumentTests(unittest.TestCase):
         self.apply_unified(self.page,cropped,'cropped-unified.json')
         self.assertEqual(self.download_unified(self.page,'#visualUnifiedJsonExport')['visual'],cropped['visual'])
 
+
+    def test_21_invalid_gameplay_file_keeps_retained_visual_source(self):
+        self.load(self.fixture())
+        source=self.download_unified(self.page,'#visualUnifiedJsonExport')
+        gp=self.gameplay_page()
+        self.apply_unified(gp,source,'retained-source.json',gameplay=True)
+        before=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        normal=gp.evaluate('structuredClone(state.map)')
+        invalid=copy.deepcopy(normal); invalid['cells'][1]=copy.deepcopy(invalid['cells'][0])
+        gp.locator('#mapInput').set_input_files({'name':'duplicate.json','mimeType':'application/json','buffer':json.dumps(invalid).encode()})
+        expect(gp.locator('#mapImportStatus')).to_contain_text('1件重複')
+        gp.wait_for_function('!document.body.inert')
+        self.assertEqual(gp.evaluate('structuredClone(state.map)'),normal)
+        self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),before)
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('retained-source.json')
+        normal['name']='通常の地図として開き直す'
+        gp.locator('#mapInput').set_input_files({'name':'normal.json','mimeType':'application/json','buffer':json.dumps(normal).encode()})
+        expect(gp.locator('#mapImportStatus')).to_contain_text('地図を開きました')
+        gp.wait_for_function('!document.body.inert')
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('画像は空')
+        standalone=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(standalone['metadata']['name'],normal['name'])
+        self.assertTrue(all(c['baked'] is None and c['layers']==[] for c in standalone['visual']['cells']))
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

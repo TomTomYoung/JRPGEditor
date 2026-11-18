@@ -52,6 +52,7 @@
   </div>
   <div id="validateStatus" class="status">未検証</div>
 </header>
+<p id="mapImportStatus" class="dq-note" role="status" hidden style="margin:10px 14px;white-space:pre-wrap"></p>
 
 <main>
   <!-- 左：タイル/ツール -->
@@ -363,8 +364,8 @@ const MAP_SCHEMA = {
     map_id:{ type:"string" },
     name:{ type:"string" },
     type:{ type:"string", enum:["overworld","town","castle","dungeon","interior"] },
-    width:{ type:"integer", minimum:1 },
-    height:{ type:"integer", minimum:1 },
+    width:{ type:"integer", minimum:1, maximum:256 },
+    height:{ type:"integer", minimum:1, maximum:256 },
     tileset:{ type:"string" },
     bgm_id:{ type:"string" },
     encounter_enabled:{ type:"boolean", default:true },
@@ -450,6 +451,9 @@ let mapAnimationRequest = 0;
 let gameplayIO;
 let defaultAssetRequest = 0;
 let defaultAssetsLoading = false;
+let defaultMapLoadPending = false;
+let mapFileReadVersion = 0;
+let mapFilePreviousInert = null;
 let paintLoadError = "";
 
 function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
@@ -460,10 +464,49 @@ function startMapAnimation(){
   mapAnimationRequest=requestAnimationFrame(tick);
 }
 
+function mapLayoutErrors(map) {
+  const errors = [];
+  const add = (instancePath, message) => errors.push({ instancePath, message });
+  if (!map || typeof map !== "object") return errors;
+  if (![map.width, map.height].every(n => Number.isSafeInteger(n) && n >= 1 && n <= 256)) {
+    add("/width・height", "横・縦のマス数は1〜256の整数にしてください。");
+    return errors;
+  }
+  if (!Array.isArray(map.cells)) return errors;
+  const seen = new Set();
+  let duplicate = 0, outside = 0, invalid = 0, firstDuplicate, firstOutside;
+  for (const cell of map.cells) {
+    if (!cell || !Number.isSafeInteger(cell.x) || !Number.isSafeInteger(cell.y)) { invalid++; continue; }
+    if (cell.x < 0 || cell.y < 0 || cell.x >= map.width || cell.y >= map.height) {
+      outside++; firstOutside ??= cell; continue;
+    }
+    const key = `${cell.x},${cell.y}`;
+    if (seen.has(key)) { duplicate++; firstDuplicate ??= cell; }
+    seen.add(key);
+  }
+  if (invalid) add("/cells", `整数の座標を持たないマスが${invalid}件あります。`);
+  if (duplicate) add("/cells", `同じ座標のマスが${duplicate}件重複しています（例: 左から${firstDuplicate.x}、上から${firstDuplicate.y}／0始まり）。`);
+  if (outside) add("/cells", `地図の範囲外のマスが${outside}件あります（例: 左から${firstOutside.x}、上から${firstOutside.y}／0始まり）。`);
+  const missing = map.width * map.height - seen.size;
+  if (missing) add("/cells", `横${map.width}×縦${map.height}に必要なマスが${missing}個不足しています。空の場所にもマスのデータが必要です。`);
+  const start = map.start_position;
+  if (start && (!Number.isSafeInteger(start.x) || !Number.isSafeInteger(start.y) ||
+      start.x < 0 || start.y < 0 || start.x >= map.width || start.y >= map.height)) {
+    add("/start_position", `開始位置は左から0〜${map.width - 1}、上から0〜${map.height - 1}の範囲で指定してください。`);
+  }
+  return errors;
+}
+
 function initAjv(){
   const ajv = new window.ajv2020({allErrors:true, strict:false});
   ajv.addSchema(CELL_SCHEMA);
-  const mapValidate = ajv.compile(MAP_SCHEMA);
+  const schemaValidate = ajv.compile(MAP_SCHEMA);
+  function mapValidate(map) {
+    const schemaValid = schemaValidate(map);
+    const layoutErrors = mapLayoutErrors(map);
+    mapValidate.errors = [...layoutErrors, ...(schemaValid ? [] : schemaValidate.errors)];
+    return mapValidate.errors.length === 0;
+  }
   const cellValidate = ajv.getSchema("schema_map_cell_dq1.json");
   state.validators = { ajv, mapValidate, cellValidate };
 }
@@ -508,6 +551,7 @@ function updatePaintControls(){
 function cancelDefaultAssetLoad(){
   defaultAssetRequest++;
   defaultAssetsLoading = false;
+  defaultMapLoadPending = false;
   paintLoadError = "";
   D("loadDefaultMapBtn").disabled=false; D("loadDefaultMapBtn").textContent="見本の地図を開く";
   mouseDown = false; state.ui.rectStart = null;
@@ -1118,6 +1162,7 @@ function syncMapFormToState(requireValidJson = false){
 D("newMapBtn").addEventListener("click", ()=>{
   const size = requestedMapSize();
   if (!size) { updateMapSizeDraft(); return; }
+  cancelMapFileRead();
   cancelDefaultAssetLoad();
   gameplayIO?.reset();
   state.map = {
@@ -1166,6 +1211,8 @@ function decodeAtlasBlob(blob){
 }
 
 async function loadBuiltinAssets(replaceMap = false){
+  if (replaceMap) cancelMapFileRead();
+  defaultMapLoadPending = replaceMap;
   const request = ++defaultAssetRequest;
   defaultAssetsLoading = true; paintLoadError = "";
   mouseDown = false; state.ui.rectStart = null;
@@ -1202,7 +1249,7 @@ async function loadBuiltinAssets(replaceMap = false){
     }
   }finally{
     if(request === defaultAssetRequest){
-      defaultAssetsLoading=false;updatePaintControls();
+      defaultAssetsLoading=false;defaultMapLoadPending=false;updatePaintControls();
       button.disabled=false;button.textContent="見本の地図を開く";
     }
   }
@@ -1213,34 +1260,66 @@ D("loadDefaultTilesBtn").addEventListener("click",()=>loadBuiltinAssets(false));
 /* =======================
    読み込み（YAML/JSON）
    ======================= */
+function finishMapFileRead() {
+  if (mapFilePreviousInert !== null) document.body.inert = mapFilePreviousInert;
+  mapFilePreviousInert = null;
+  D("mapInput").value = "";
+}
+function cancelMapFileRead() {
+  mapFileReadVersion++;
+  if (mapFilePreviousInert !== null) {
+    D("mapImportStatus").textContent = "読込を取り消しました。新しい地図の操作を優先しました。";
+    finishMapFileRead();
+  } else {
+    D("mapImportStatus").hidden = true;
+    D("mapImportStatus").textContent = "";
+  }
+}
+function formatMapErrors(errors) {
+  return (errors || []).slice(0, 8).map(error => `${error.instancePath || "/"}: ${error.message}`).join("\n") +
+    ((errors || []).length > 8 ? "\nほかにも形式のエラーがあります。" : "");
+}
 D("mapInput").addEventListener("change", async (e)=>{
-  const file = e.target.files[0]; if(!file) return;
-  cancelDefaultAssetLoad();
-  const text = await file.text();
-  let obj = null;
-  try{
-    if(file.name.endsWith(".json")) obj = JSON.parse(text);
-    else obj = jsyaml.load(text);
-  }catch(err){
-    alert("ファイルのパースに失敗:\n"+err.message);
-    return;
+  const file = e.target.files[0]; if (!file) return;
+  const request = ++mapFileReadVersion;
+  if (mapFilePreviousInert === null) mapFilePreviousInert = document.body.inert;
+  document.body.inert = true;
+  const status = D("mapImportStatus");
+  status.hidden = false;
+  status.textContent = `地図を確認しています: ${file.name}`;
+  // A later file choice takes precedence over an earlier request to open the sample.
+  // Automatic picture loading may continue; it does not replace the map.
+  if (defaultMapLoadPending) cancelDefaultAssetLoad();
+  try {
+    const text = await file.text();
+    if (request !== mapFileReadVersion) return;
+    let obj;
+    if (/\.json$/i.test(file.name)) {
+      try { obj = JSON.parse(text); }
+      catch { throw new Error("JSONの書き方に誤りがあります。地図JSONとして保存したファイルを選んでください。"); }
+    } else if (/\.ya?ml$/i.test(file.name)) {
+      if (!window.jsyaml) throw new Error("YAMLを読む機能を読み込めませんでした。再読込するか、地図JSONを選んでください。");
+      try { obj = jsyaml.load(text); }
+      catch { throw new Error("YAMLの書き方に誤りがあります。地図YAMLとして保存したファイルを選んでください。"); }
+    } else {
+      throw new Error("地図JSON（.json）または地図YAML（.yaml / .yml）を選んでください。");
+    }
+    if (obj?.format === "dq1editor-map") throw new Error("これは画像も含めた統合JSONです。左欄の「画像も含めた統合JSON」から開いてください。");
+    if (!state.validators.mapValidate(obj)) throw new Error(formatMapErrors(state.validators.mapValidate.errors));
+    const io = await gameplayIOReady;
+    if (request !== mapFileReadVersion) return;
+    cancelDefaultAssetLoad();
+    io.reset();
+    state.map = obj;
+    clearCellSelection(); setTool("select");
+    syncStateToForm(); drawMap(); refreshManifestReferenceStatus();
+    showValidation(true, null);
+    status.textContent = `地図を開きました: ${file.name}（横${obj.width}×縦${obj.height}マス）。「マスを選ぶ」で設定、「絵を塗る」で絵を変えられます。`;
+  } catch (error) {
+    if (request === mapFileReadVersion) status.textContent = `地図を開けませんでした: ${file.name}\n編集中の地図は変更していません。\n${error.message || "ファイルを読み取れませんでした。もう一度選んでください。"}`;
+  } finally {
+    if (request === mapFileReadVersion) finishMapFileRead();
   }
-  // バリデーション
-  const valid = state.validators.mapValidate(obj);
-  if(!valid){
-    showValidation(false, state.validators.mapValidate.errors);
-    return;
-  }
-  gameplayIO?.reset();
-  state.map = obj;
-  clearCellSelection(); setTool("select");
-  // サイズとセルの整合（簡易チェック）
-  D("mapWidth").value = state.map.width;
-  D("mapHeight").value = state.map.height;
-  syncStateToForm();
-  drawMap();
-  refreshManifestReferenceStatus();
-  showValidation(true, null);
 });
 
 const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifiedEditorIO }) =>
@@ -1255,6 +1334,7 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
         return { valid, errors: (state.validators.mapValidate.errors || []).map(error => `${error.instancePath || "/"} ${error.message}`) };
       } });
       return () => {
+        cancelMapFileRead();
         cancelDefaultAssetLoad();
         const selected = state.ui.selectedCell;
         state.map = next.map;
@@ -1287,7 +1367,8 @@ function showValidation(ok, errors){
   }else{
     s.textContent = "検証エラー";
     s.className = "status bad";
-    box.innerHTML = (errors||[]).map(e=>`• ${e.instancePath || "/"} ${e.message}`).join("<br>");
+    box.style.whiteSpace = "pre-wrap";
+    box.textContent = formatMapErrors(errors);
   }
 }
 

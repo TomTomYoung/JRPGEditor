@@ -514,4 +514,124 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#mapWidth').fill('16')
         expect(page.locator('#resizeMapBtn')).to_be_disabled()
 
+    def upload_map(self, data, name='map.json', raw=False):
+        payload=data if raw else json.dumps(data,ensure_ascii=False)
+        self.page.locator('#mapInput').set_input_files({'name':name,'mimeType':'application/json','buffer':payload.encode()})
+        expect(self.page.locator('#mapImportStatus')).to_contain_text(name)
+        self.page.wait_for_function('!document.body.inert')
+        expect(self.page.locator('#mapInput')).to_have_value('')
+
+    def test_18_invalid_map_files_keep_map_selection_and_pending_settings(self):
+        import copy
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#cell_passable').select_option('false')
+        page.locator('#applyCellBtn').click()
+        page.locator('#cell_encounter_rate').fill('37')
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        canvas=page.locator('#mapCanvas').evaluate('c=>c.toDataURL()')
+        cases=[]
+        bad=copy.deepcopy(before); bad['cells'].pop(); cases.append(('missing.json',bad,'1個不足'))
+        bad=copy.deepcopy(before); bad['cells'][-1]=copy.deepcopy(bad['cells'][0]); cases.append(('duplicate.json',bad,'1件重複'))
+        bad=copy.deepcopy(before); bad['cells'][-1]['x']=bad['width']; cases.append(('outside.json',bad,'範囲外'))
+        bad=copy.deepcopy(before); bad['start_position']['x']=bad['width']; cases.append(('start.json',bad,'開始位置'))
+        bad=copy.deepcopy(before); bad['width']=257; cases.append(('size.json',bad,'1〜256'))
+        bad=copy.deepcopy(before); bad['encounter_tables']={'<img src=x onerror=alert(1)>':{}}; cases.append(('text.json',bad,'required'))
+        cases.append(('unified.json',{'format':'dq1editor-map'},'画像も含めた統合JSON'))
+        cases.append(('null.json',None,'object'))
+        for name,data,message in cases:
+            self.upload_map(data,name)
+            expect(page.locator('#mapImportStatus')).to_contain_text('編集中の地図は変更していません')
+            expect(page.locator('#mapImportStatus')).to_contain_text(message)
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+            self.assertEqual(page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'),canvas)
+            expect(page.locator('#cell_x')).to_have_value('1')
+            expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+            expect(page.locator('#applyCellBtn')).to_be_enabled()
+            if name=='duplicate.json':
+                expect(page.locator('#mapImportStatus')).to_be_visible()
+                page.screenshot(path=str(OUT/'map-file-duplicate-error.png'),full_page=True)
+        expect(page.locator('#mapImportStatus img')).to_have_count(0)
+        self.upload_map('{broken','syntax.json',raw=True)
+        expect(page.locator('#mapImportStatus')).to_contain_text('JSONの書き方')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        # A repaired file with the same name is processed and can be edited and saved.
+        self.upload_map(before,'syntax.json')
+        expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        expect(page.locator('#cell_passable')).to_have_value('false')
+
+    def test_19_valid_uppercase_file_preserves_shuffled_cells_and_checks_start_before_save(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        incoming=page.evaluate('structuredClone(state.map)')
+        incoming.update(width=3,height=2,name='順序を変えた地図',start_position={'x':2,'y':1,'facing':'W'})
+        incoming['cells']=[c for c in incoming['cells'] if c['x']<3 and c['y']<2][::-1]
+        incoming['cells'][0]['passable']=False
+        incoming['cells'][0]['event']={'type':'quest_flag','flag_id':'retained','value':False}
+        self.upload_map(incoming,'VALID.JSON')
+        expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),incoming)
+        page.locator('#mapCanvas').click(position={'x':80,'y':48})
+        expect(page.locator('#cell_passable')).to_have_value('false')
+        expect(page.locator('#value')).to_have_value('false')
+        page.locator('#cell_encounter_rate').fill('23')
+        page.locator('#applyCellBtn').click()
+        page.locator('#start_x').fill('3'); page.locator('#start_x').press('Tab')
+        page.locator('#validateBtn').click()
+        expect(page.locator('#errors')).to_contain_text('開始位置')
+        messages=[]; downloads=[]
+        page.on('download',lambda d:downloads.append(d))
+        page.once('dialog',lambda d:(messages.append(d.message),d.accept()))
+        page.locator('#exportJsonBtn').click()
+        self.assertEqual(len(messages),1)
+        self.assertEqual(downloads,[])
+        page.locator('#start_x').fill('2'); page.locator('#start_x').press('Tab')
+        with page.expect_download() as saved_file: page.locator('#exportJsonBtn').click()
+        saved=json.loads(Path(saved_file.value.path()).read_text())
+        self.assertEqual(saved['start_position'],{'x':2,'y':1,'facing':'W'})
+        self.assertEqual(saved['cells'][0]['encounter_rate'],23)
+        self.assertFalse(saved['cells'][0]['event']['value'])
+        self.upload_map(saved,'reopened.json')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),saved)
+
+    def test_20_map_file_read_failure_and_late_results_release_the_editor(self):
+        self.open('index.html'); page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        original=page.evaluate('structuredClone(state.map)')
+        page.evaluate("""() => {
+            const native=File.prototype.text;
+            File.prototype.text=function() {
+                if(this.name==='unreadable.json') return Promise.reject(new Error('ファイルを読み取れませんでした'));
+                if(this.name==='slow.json') return new Promise(resolve=>{window.releaseMapFile=()=>native.call(this).then(resolve)});
+                return native.call(this);
+            };
+        }""")
+        self.upload_map(original,'unreadable.json')
+        expect(page.locator('#mapImportStatus')).to_contain_text('読み取れませんでした')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),original)
+        slow=dict(original,name='古い読込')
+        page.locator('#mapInput').set_input_files({'name':'slow.json','mimeType':'application/json','buffer':json.dumps(slow).encode()})
+        expect(page.locator('#mapImportStatus')).to_have_text('地図を確認しています: slow.json')
+        self.assertTrue(page.evaluate('document.body.inert'))
+        latest=dict(original,name='最後に選んだ地図')
+        self.upload_map(latest,'latest.json')
+        page.evaluate('async () => {await window.releaseMapFile();}')
+        self.assertEqual(page.evaluate('state.map.name'),'最後に選んだ地図')
+        self.assertFalse(page.evaluate('document.body.inert'))
+        page.locator('#mapInput').set_input_files({'name':'slow.json','mimeType':'application/json','buffer':json.dumps(slow).encode()})
+        expect(page.locator('#mapImportStatus')).to_have_text('地図を確認しています: slow.json')
+        # Simulate another map-replacement request while the OS file read is pending.
+        page.locator('#newMapBtn').evaluate('e=>e.click()')
+        expect(page.locator('#mapImportStatus')).to_contain_text('読込を取り消しました')
+        page.evaluate('async () => {await window.releaseMapFile();}')
+        self.assertEqual(page.evaluate('state.map.name'),'新しいマップ')
+        self.assertFalse(page.evaluate('document.body.inert'))
+        expect(page.locator('#mapInput')).to_have_value('')
+        self.upload_map(latest,'latest.json')
+        self.assertEqual(page.evaluate('state.map.name'),'最後に選んだ地図')
+        page.locator('#newMapBtn').click()
+        expect(page.locator('#mapImportStatus')).to_be_hidden()
+
 if __name__ == '__main__':unittest.main(verbosity=2)
