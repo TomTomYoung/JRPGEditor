@@ -13,7 +13,9 @@ export async function loadReferencedGameplayTileset({ reference, baseUrl, fetchI
   if (!reference) throw new Error("この地図には部品画像の参照先がありません。");
   const url = assetUrl(reference, baseUrl);
   const get = async target => {
-    const response = await fetchImpl(target.href);
+    let response;
+    try { response = await fetchImpl(target.href); }
+    catch { throw new Error("絵のファイルと通信できませんでした。接続や参照先を確認して再試行するか、PCの部品ファイルを選んでください。"); }
     if (!response.ok) throw new Error(`絵のファイルを取得できません（HTTP ${response.status}）。参照先を確認するか、PCの部品ファイルを選んでください。`);
     return response;
   };

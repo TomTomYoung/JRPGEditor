@@ -549,7 +549,7 @@ function updateMapTilesetHelp() {
   D("openMapTilesetFilesBtn").disabled = !needed || referencedTilesetLoading;
   D("useLoadedTilesetBtn").hidden = !mismatch || referencedTilesetLoading;
   D("mapTilesetStatus").textContent = referencedTilesetLoading ? "この地図の絵を読み込んでいます…"
-    : referencedTilesetError || `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
+    : referencedTilesetError ? `${referencedTilesetError} 必要な参照先: ${shortTilesetReference(state.map.tileset)}` : `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
 }
 function hasPaintTile(id = state.ui.currentTileId){
   if(defaultAssetsLoading || referencedTilesetLoading || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
@@ -565,6 +565,8 @@ function updatePaintControls(){
   D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
   D("autotileStatus").textContent = defaultAssetsLoading
     ? "つながる形で塗る：部品セットを読み込んでいます…"
+    : state.tileset.image && !mapTilesetMatches()
+      ? "つながる形で塗る：この地図の絵を読み込んでください。"
     : !state.tileset.image
       ? "つながる形で塗る：部品定義JSONと対応する画像PNGを読み込んでください。"
       : !state.tileset.manifest?.autotiles.length

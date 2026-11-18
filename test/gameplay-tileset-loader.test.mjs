@@ -46,3 +46,9 @@ test("old temporary URLs and local file paths require explicit file selection",a
   }
   assert.equal(fetched,0);
 });
+
+test("network failures explain retry and local file selection in Japanese",async()=>{
+  await assert.rejects(loadReferencedGameplayTileset({reference,baseUrl,
+    fetchImpl:async()=>{throw new TypeError("Failed to fetch");},decodeAtlas:async()=>atlas}),
+    /通信できませんでした.*再試行.*PCの部品ファイル/);
+});

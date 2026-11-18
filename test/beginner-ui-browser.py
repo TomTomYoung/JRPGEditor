@@ -682,6 +682,8 @@ class BeginnerUITests(unittest.TestCase):
         page.route(pattern,lambda route:route.abort())
         page.locator('#loadMapTilesetBtn').click()
         expect(page.locator('#mapTilesetStatus')).to_contain_text('読み込めませんでした')
+        expect(page.locator('#mapTilesetStatus')).to_contain_text('通信できませんでした')
+        expect(page.locator('#mapTilesetStatus')).to_contain_text(data['tileset'])
         expect(page.locator('#toolPaint')).to_be_disabled()
         expect(page.locator('#cell_encounter_rate')).to_have_value('37')
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),data)
