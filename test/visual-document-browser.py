@@ -761,5 +761,34 @@ class VisualDocumentTests(unittest.TestCase):
         self.assertEqual(after,before)
         expect(gp.locator('#gameplayExportScope')).to_contain_text('road-with-layers.json')
 
+    def test_23_pending_gameplay_settings_keep_retained_images_and_reject_replacement(self):
+        self.load(self.fixture())
+        source=self.download_unified(self.page,'#visualUnifiedJsonExport')
+        gp=self.gameplay_page()
+        self.apply_unified(gp,source,'retained-draft-source.json',gameplay=True)
+        before=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        gp.locator('#mapCanvas').click(position={'x':16,'y':16})
+        gp.locator('#cell_passable').select_option('false')
+        gp.locator('#cell_event_type').select_option('quest_flag')
+        gp.locator('#flag_id').fill('preserved_draft'); gp.locator('#value').select_option('false')
+        gp.locator('#gameplayUnifiedImportFile').set_input_files({
+            'name':'replacement.json','mimeType':'application/json','buffer':json.dumps(source).encode()})
+        expect(gp.locator('#applyGameplayUnifiedImport')).to_be_enabled()
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('未反映')
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('retained-draft-source.json')
+        expect(gp.locator('#flag_id')).to_have_value('preserved_draft')
+        gp.locator('#applyCellDraftBtn').click()
+        after=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(after['visual'],before['visual'])
+        self.assertFalse(after['cells'][0]['passable'])
+        self.assertEqual(after['cells'][0]['event'],{'type':'quest_flag','flag_id':'preserved_draft','value':False})
+        # The rejected incoming file remains available for an explicit retry.
+        gp.locator('#applyGameplayUnifiedImport').click()
+        expect(gp.locator('#gameplayUnifiedImportSummary')).to_contain_text('適用完了')
+        self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn')['visual'],source['visual'])
+        self.apply_unified(gp,after,'saved-draft.json',gameplay=True)
+        self.assertEqual(self.download_unified(gp,'#exportUnifiedJsonBtn'),after)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
