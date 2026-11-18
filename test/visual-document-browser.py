@@ -511,5 +511,176 @@ class VisualDocumentTests(unittest.TestCase):
         self.load(saved)
         self.assertEqual(self.export(), saved)
 
+    def open_saved_file(self, kind, file):
+        with self.page.expect_file_chooser() as chooser:
+            self.page.locator(f'#{kind}JsonOpen').click()
+        chooser.value.set_files(file)
+        if kind == 'image':
+            expect(self.page.locator('#imageStatus')).to_contain_text('画像JSONを読み込みました')
+        else:
+            expect(self.page.locator(f'#{kind}JsonStatus')).to_have_text('読込完了')
+        expect(self.page.locator(f'#{kind}JsonFile')).to_have_value('')
+        self.assertFalse(self.page.evaluate('document.body.inert'))
+
+    def test_15_saved_map_file_reopens_after_reload_and_rejects_wrong_files(self):
+        self.load(self.fixture())
+        before = self.page.locator('#view').evaluate('c => c.toDataURL()')
+        with self.page.expect_download() as downloaded:
+            self.page.locator('#mapJsonExport').click()
+        file = downloaded.value
+        self.assertEqual(file.suggested_filename, 'visual_map_2x1.json')
+        saved = json.loads(Path(file.path()).read_text())
+        self.page.reload(wait_until='networkidle')
+        self.open_saved_file('map', file.path())
+        self.assertEqual(self.export(), saved)
+        self.assertEqual(self.page.locator('#view').evaluate('c => c.toDataURL()'), before)
+        for bad in ['{', json.dumps({'type': 'dq1editor-image', 'version': 1})]:
+            self.page.locator('#mapJsonFile').set_input_files({
+                'name': 'wrong.json', 'mimeType': 'application/json', 'buffer': bad.encode()})
+            expect(self.page.locator('#mapJsonStatus')).to_contain_text('読込失敗:')
+            expect(self.page.locator('#mapJsonFile')).to_have_value('')
+            self.assertFalse(self.page.evaluate('document.body.inert'))
+            self.assertEqual(self.export(), saved)
+            self.assertEqual(self.page.locator('#view').evaluate('c => c.toDataURL()'), before)
+        self.open_saved_file('map', file.path())
+
+    def test_16_saved_cell_file_changes_only_chosen_cell(self):
+        self.load(self.fixture())
+        self.page.locator('#cellJsonOpen').click()
+        expect(self.page.locator('#cellJsonStatus')).to_contain_text('選択してください')
+        self.select(0)
+        with self.page.expect_download() as downloaded:
+            self.page.locator('#cellJsonExport').click()
+        file = downloaded.value
+        self.assertEqual(file.suggested_filename, 'visual_cell.json')
+        saved = json.loads(Path(file.path()).read_text())
+        original = self.export()['cells'][0]
+        self.select(1)
+        self.open_saved_file('cell', file.path())
+        after = self.export()
+        self.assertEqual(after['cells'][0], original)
+        for old, new in zip(saved['cell']['layers'], after['cells'][1]['layers']):
+            self.assertNotEqual(old['id'], new['id'])
+            self.assertEqual({k: v for k, v in old.items() if k != 'id'},
+                             {k: v for k, v in new.items() if k != 'id'})
+        self.assertEqual(len(after['cells'][1]['layers']), len(saved['cell']['layers']))
+        # Reopening the same file must fire change again and preserve unrelated cells.
+        self.open_saved_file('cell', file.path())
+        self.assertEqual(self.export(), after)
+        self.page.locator('#cellJsonFile').set_input_files({
+            'name': 'map.json', 'mimeType': 'application/json',
+            'buffer': json.dumps(after).encode()})
+        expect(self.page.locator('#cellJsonStatus')).to_contain_text('読込失敗:')
+        self.assertEqual(self.export(), after)
+
+    def test_17_image_paint_download_and_file_reopen_preserve_pixels_and_settings(self):
+        import base64
+        import io
+        from PIL import Image
+        page = self.page
+        page.locator('#modeImageBtn').click()
+        page.locator('#imageJsonExport').click()
+        expect(page.locator('#imageStatus')).to_have_text('先に画像を開いてください。')
+        image = Image.new('RGBA', (8, 8), (221, 34, 51, 255))
+        png = io.BytesIO()
+        image.save(png, format='PNG')
+        page.locator('#imageSourceFile').set_input_files({
+            'name': 'resume-source.png', 'mimeType': 'image/png', 'buffer': png.getvalue()})
+        expect(page.locator('#imageStatus')).to_contain_text('resume-source.png')
+        page.locator('#imageWidth').fill('8')
+        page.locator('#imageHeight').fill('8')
+        page.locator('#imageColors').select_option('8')
+        page.locator('#imageSampling').select_option('nearest')
+        page.locator('#imageDither').check()
+        page.locator('#imageKeepAlpha').uncheck()
+        page.locator('#imagePixelate').click()
+        page.locator('#imageTool').select_option('pen')
+        page.locator('#imageColor').fill('#00cc44')
+        page.locator('#imageCanvas').click(position={'x': 30, 'y': 30})
+        with page.expect_download() as downloaded:
+            page.locator('#imageJsonExport').click()
+        file = downloaded.value
+        self.assertEqual(file.suggested_filename, 'pixel-art.json')
+        saved = json.loads(Path(file.path()).read_text())
+        self.assertEqual(json.loads(page.locator('#imageJsonBox').input_value()), saved)
+        self.assertEqual((saved['width'], saved['height']), (8, 8))
+        pixels = base64.b64decode(saved['pixels'])
+        self.assertEqual(pixels[(8 + 1) * 4:(8 + 1) * 4 + 4], bytes([0, 204, 68, 255]))
+        self.assertEqual(saved['metadata']['sourceName'], 'resume-source.png')
+        page.reload(wait_until='networkidle')
+        page.locator('#modeImageBtn').click()
+        self.open_saved_file('image', file.path())
+        expect(page.locator('#imageColors')).to_have_value('8')
+        expect(page.locator('#imageDither')).to_be_checked()
+        expect(page.locator('#imageKeepAlpha')).not_to_be_checked()
+        expect(page.locator('#imageSourcePreview')).not_to_be_visible()
+        with page.expect_download() as restored:
+            page.locator('#imageJsonExport').click()
+        self.assertEqual(json.loads(Path(restored.value.path()).read_text()), saved)
+        with page.expect_download() as png_download:
+            page.locator('#imagePngExport').click()
+        with Image.open(png_download.value.path()) as restored_png:
+            self.assertEqual(restored_png.convert('RGBA').tobytes(), pixels)
+        page.on('dialog', lambda dialog: dialog.accept())
+        for bad in ['{', json.dumps(self.fixture())]:
+            page.locator('#imageJsonFile').set_input_files({
+                'name': 'wrong.json', 'mimeType': 'application/json', 'buffer': bad.encode()})
+            expect(page.locator('#imageStatus')).to_contain_text('読込失敗:')
+            expect(page.locator('#imageJsonFile')).to_have_value('')
+            self.assertFalse(page.evaluate('document.body.inert'))
+            with page.expect_download() as unchanged:
+                page.locator('#imageJsonExport').click()
+            self.assertEqual(json.loads(Path(unchanged.value.path()).read_text()), saved)
+        self.open_saved_file('image', file.path())
+
+    def test_18_file_read_failure_unlocks_and_allows_retry(self):
+        self.load(self.fixture())
+        saved = self.export()
+        self.page.evaluate("""() => {
+          const original = File.prototype.text;
+          File.prototype.text = function() {
+            File.prototype.text = original;
+            return Promise.reject(new Error('read failed'));
+          };
+        }""")
+        file = {'name': 'saved.json', 'mimeType': 'application/json',
+                'buffer': json.dumps(saved).encode()}
+        self.page.locator('#mapJsonFile').set_input_files(file)
+        expect(self.page.locator('#mapJsonStatus')).to_contain_text('読込失敗:')
+        expect(self.page.locator('#mapJsonFile')).to_have_value('')
+        self.assertFalse(self.page.evaluate('document.body.inert'))
+        self.assertEqual(self.export(), saved)
+        self.open_saved_file('map', file)
+
+    def test_19_delayed_cell_file_keeps_original_destination(self):
+        self.load(self.fixture())
+        self.select(0)
+        saved = self.export('cell')
+        self.select(1)
+        self.page.evaluate("""() => {
+          const original = File.prototype.text;
+          File.prototype.text = function() {
+            return new Promise(resolve => {
+              window.releaseJsonRead = () => {
+                File.prototype.text = original;
+                resolve(original.call(this));
+              };
+            });
+          };
+        }""")
+        self.page.locator('#cellJsonFile').set_input_files({
+            'name': 'cell.json', 'mimeType': 'application/json',
+            'buffer': json.dumps(saved).encode()})
+        expect(self.page.locator('#cellJsonStatus')).to_have_text('読込中…')
+        self.assertTrue(self.page.evaluate('document.body.inert'))
+        # Another tab may send a selection while native file reading is pending.
+        self.select(0)
+        self.page.evaluate('window.releaseJsonRead()')
+        expect(self.page.locator('#cellJsonStatus')).to_have_text('読込完了')
+        self.assertFalse(self.page.evaluate('document.body.inert'))
+        after = self.export()
+        self.assertEqual(after['cells'][0], saved['cell'])
+        self.assertEqual(len(after['cells'][1]['layers']), len(saved['cell']['layers']))
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

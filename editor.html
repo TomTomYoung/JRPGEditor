@@ -313,7 +313,7 @@
 </head>
 
   <body class="dq-page dq-editor">
-<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" aria-current="page">画像を描く・加工する</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>画像を描く・加工する</strong><p>1枚の画像をドット絵にしたり、マスごとに絵や文字を重ねて地図の見た目を描いたりできます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#modeImageBtn">作業を選ぶ</a><p>画像の加工は「1枚の画像」、地図の見た目を描くときは「地図全体」か「選んだ1マス」を選びます。</p></li><li><a href="#imageSourceFile">読み込んで編集する</a><p>1枚の画像なら画像ファイルを選び、幅・高さ・色数を決めて「ドット化」を押します。そのあとペンで修正できます。</p></li><li><a href="#imagePngExport">目的に合う形式で保存</a><p>絵として使うならPNG。地図の重ねた絵を再編集するなら「地図の編集用JSONを保存」を使います。</p></li></ol><p class="dq-note">この画面が変えるのは見た目です。通行・宝箱・会話の設定は「地図と仕掛け」で行います。レイヤーとは、絵を重ねるための透明なシートです。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" aria-current="page">画像を描く・加工する</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>画像を描く・加工する</strong><p>1枚の画像をドット絵にしたり、マスごとに絵や文字を重ねて地図の見た目を描いたりできます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#modeImageBtn">作業を選ぶ</a><p>画像の加工は「1枚の画像」、地図の見た目を描くときは「地図全体」か「選んだ1マス」を選びます。</p></li><li><a href="#imageSourceFile">読み込んで編集する</a><p>1枚の画像なら画像ファイルを選び、幅・高さ・色数を決めて「ドット化」を押します。そのあとペンで修正できます。</p></li><li><a href="#imagePngExport">目的に合う形式で保存</a><p>絵として使うならPNG。続きを編集するなら、画像・地図・1マスそれぞれの編集用JSONを保存し、対応する「保存した〜JSONを開く」で戻します。</p></li></ol><p class="dq-note">この画面が変えるのは見た目です。通行・宝箱・会話の設定は「地図と仕掛け」で行います。レイヤーとは、絵を重ねるための透明なシートです。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
     <header>
       <h1>画像を描く・加工する</h1>
       <span class="pill" id="selInfo">選んだマス:(-,-)</span>
@@ -386,10 +386,11 @@
         <div class="hr"></div>
         <div class="row"><button id="imageToCell" class="primary">選んだマスに画像を追加</button><button id="imageToTool">地図へ仮置きする</button></div>
         <div class="hr"></div>
-        <div class="row"><button id="imagePngExport">この画像をPNG保存</button><button id="imageJsonExport">画像JSONを下の欄に出す</button><button id="imageJsonImport">下の欄の画像JSONを開く</button></div>
+        <div class="row"><button id="imagePngExport">この画像をPNG保存</button><button id="imageJsonExport">画像の編集用JSONを保存</button><button id="imageJsonOpen" type="button">保存した画像JSONを開く</button><input id="imageJsonFile" type="file" accept=".json,application/json" hidden /></div>
         <div class="row" style="margin-top:6px"><span id="monsterEditTarget" class="muted small">Monster未選択</span><button id="monsterApprovedPngExport" type="button" disabled>差し替え候補PNGを保存</button><button id="monsterApprovedManifestExport" type="button" disabled>差し替え用定義JSONを保存</button></div>
-        <p class="dq-note">画像JSONは下の欄に表示されます。内容をコピーしてファイルに保存してください。元画像は含まれません。PCへ画像として保存するにはPNG保存を使います。</p><textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
-        <p id="imageStatus" class="muted small">画像を読み込んでください。</p>
+        <p class="dq-note">絵として使うならPNG保存。続きを編集するなら画像の編集用JSONを保存し、「保存した画像JSONを開く」で戻します。開くと編集中の1枚画像を置き換えます。編集した画素・色数などの設定を保存しますが、加工前の元画像と操作履歴は含まれません。</p>
+        <button id="imageJsonImport" type="button">下の欄に貼り付けた画像JSONを開く</button><textarea id="imageJsonBox" class="mono" rows="5" placeholder="画像JSONはこちらに出力／貼り付け" spellcheck="false"></textarea>
+        <p id="imageStatus" class="muted small" role="status">画像を読み込んでください。</p>
       </div>
       <div class="section">
         <div class="row">
@@ -603,9 +604,11 @@
         </div>
         <div class="row" style="margin-top: 6px">
           <button id="mapJsonExport" type="button">地図の編集用JSONを保存</button>
-          <button id="mapJsonImport" type="button">欄のJSONから地図を復元</button>
+          <button id="mapJsonOpen" type="button">保存した地図JSONを開く</button>
+          <input id="mapJsonFile" type="file" accept=".json,application/json" hidden />
         </div>
-        <p class="dq-note">PNGは見た目の画像です。JSON保存はPCへダウンロードされ、下の欄にも出ます。重ねたシートも復元できます。読込は下の欄へJSONを貼り付けてから押します。</p><div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
+        <p class="dq-note">PNGは見た目の画像です。続きを編集するなら地図の編集用JSONを保存し、「保存した地図JSONを開く」で戻します。開くと地図全体を置き換え、重ねたシートも復元します。仮置きの絵は「地図へ写す」で反映してから保存してください。</p>
+        <button id="mapJsonImport" type="button">下の欄に貼り付けた地図JSONを開く</button><div id="mapJsonStatus" class="small muted" role="status">レイヤーと属性を保存します。旧形式も読み込めます。</div>
         <textarea
           id="mapJsonBox"
           class="mono"
@@ -635,9 +638,12 @@
         </div>
         <div class="row" style="margin-top: 6px">
           <button id="cellJsonExport" type="button">このマスの編集用JSONを保存</button>
-          <button id="cellJsonImport" type="button">欄のJSONからマスを復元</button>
+          <button id="cellJsonOpen" type="button">保存した1マスのJSONを開く</button>
+          <input id="cellJsonFile" type="file" accept=".json,application/json" hidden />
         </div>
-        <div id="cellJsonStatus" class="small muted" role="status">選択セルのレイヤーを保存・復元します。</div>
+        <p class="dq-note">先に地図で1マスを選びます。このマスの編集用JSONを保存すると、重ねたシートも残ります。「保存した1マスのJSONを開く」は選んだマスだけを置き換えます。</p>
+        <button id="cellJsonImport" type="button">下の欄に貼り付けた1マスのJSONを開く</button>
+        <div id="cellJsonStatus" class="small muted" role="status">選んだ1マスの重ねたシートを保存・復元します。</div>
         <textarea
           id="cellJsonBox"
           class="mono"
@@ -3574,13 +3580,14 @@
         }
 
         let visualDocumentBusy = false;
-        async function importVisualDocument(text, kind, cellIndex = null) {
+        async function importVisualDocument(source, kind, cellIndex = null) {
           if (visualDocumentBusy) return;
           const status = $(kind === "map" ? "#mapJsonStatus" : "#cellJsonStatus");
           const wasInert = document.body.inert;
           visualDocumentBusy = true; document.body.inert = true;
           status.textContent = "読込中…";
           try {
+            const text = typeof source === "string" ? source : await source.text();
             const { decodeVisualDocument, remapVisualLayerIds } = await import("./src/visual-document.mjs");
             const { document: doc, legacy } = await decodeVisualDocument(text, kind, { decodePng: loadImageFromDataURL, targetResolution: n });
             if (kind === "map") {
@@ -3612,6 +3619,7 @@
               }
               commitVisualDocument(cell, cellIndex);
             }
+            $(kind === "map" ? "#mapJsonBox" : "#cellJsonBox").value = text;
             status.textContent = "読込完了";
           } catch (error) {
             status.textContent = `読込失敗: ${error.message}`;
@@ -4019,6 +4027,23 @@
           if (index !== null) importVisualDocument(cellJsonBox.value, "cell", index);
         });
 
+        for (const kind of ["map", "cell"]) {
+          const input = $(`#${kind}JsonFile`);
+          $(`#${kind}JsonOpen`).addEventListener("click", () => {
+            if (kind === "cell" && selectedDocumentCellIndex() === null) return;
+            input.click();
+          });
+          input.addEventListener("change", async () => {
+            const file = input.files?.[0];
+            if (!file) return;
+            const index = kind === "cell" ? selectedDocumentCellIndex() : null;
+            try {
+              if (kind === "cell" && index === null) return;
+              await importVisualDocument(file, kind, index);
+            } finally { input.value = ""; }
+          });
+        }
+
         // ===== 軽量画像編集モード（既存レイヤー状態とは独立） =====
         const imageCanvas = $("#imageCanvas");
         const imageCtx = imageCanvas.getContext("2d");
@@ -4407,10 +4432,35 @@
         window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="select"){if(imageState.movingSelection)moveImageSelection(end);else imageState.selection=selectionFromPoints(imageState.start,end);imageState.movingSelection=false;}if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
         $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
         $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
-        $("#imageJsonExport").addEventListener("click",()=>{if(!imageWork.width)return;const data=imageSnapshot().data,palette=[...new Set(Array.from({length:data.length/4},(_,i)=>Array.from(data.slice(i*4,i*4+4)).join(",")))];$("#imageJsonBox").value=JSON.stringify({version:1,type:"dq1editor-image",width:imageState.width,height:imageState.height,pixels:bytesToBase64(data),encoding:"base64-rgba",palette,alpha:$("#imageKeepAlpha").checked,settings:{sampling:$("#imageSampling").value,colors:Number($("#imageColors").value),dithering:$("#imageDither").checked,quantization:$("#imageQuantization").value,customPalette:imageState.customPalette},metadata:{sourceName:imageState.sourceName,monsterAsset:monsterMetadataSnapshot(imageState.monsterAsset)}},null,2);});
-        $("#imageJsonImport").addEventListener("click",()=>{
+        $("#imageJsonExport").addEventListener("click", () => {
+          if (!imageWork.width) { imageStatus("先に画像を開いてください。"); return; }
+          const data = imageSnapshot().data;
+          const palette = [...new Set(Array.from({ length: data.length / 4 },
+            (_, i) => Array.from(data.slice(i * 4, i * 4 + 4)).join(",")))];
+          const saved = {
+            version: 1, type: "dq1editor-image",
+            width: imageState.width, height: imageState.height,
+            pixels: bytesToBase64(data), encoding: "base64-rgba", palette,
+            alpha: $("#imageKeepAlpha").checked,
+            settings: {
+              sampling: $("#imageSampling").value, colors: Number($("#imageColors").value),
+              dithering: $("#imageDither").checked, quantization: $("#imageQuantization").value,
+              customPalette: imageState.customPalette,
+            },
+            metadata: { sourceName: imageState.sourceName, monsterAsset: monsterMetadataSnapshot(imageState.monsterAsset) },
+          };
+          $("#imageJsonBox").value = JSON.stringify(saved, null, 2);
+          downloadJsonObject("pixel-art.json", saved);
+          imageStatus("画像の編集用JSONを保存しました。「保存した画像JSONを開く」で続きから編集できます。");
+        });
+        async function importImageDocument(source) {
+          if (visualDocumentBusy) return;
+          const wasInert = document.body.inert;
+          visualDocumentBusy = true; document.body.inert = true;
+          imageStatus("読込中…");
           try {
-            const j=JSON.parse($("#imageJsonBox").value);
+            const text = typeof source === "string" ? source : await source.text();
+            const j=JSON.parse(text);
             if(j.version!==1||j.type!=="dq1editor-image"||!Number.isInteger(j.width)||!Number.isInteger(j.height)||j.width<1||j.height<1||j.width>512||j.height>512||typeof j.pixels!=="string")throw new Error();
             const bytes=base64ToBytes(j.pixels);
             if(bytes.length!==j.width*j.height*4)throw new Error();
@@ -4431,11 +4481,22 @@
             }
             if(typeof j.alpha==="boolean")$("#imageKeepAlpha").checked=j.alpha;
             const preview=$("#imageSourcePreview");preview.removeAttribute("src");preview.style.display="none";
-            imageState.customPaletteIndex=imageState.customPalette.length?0:-1;renderCustomPalette();renderImageEditor();updateImagePalette();imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
+            imageState.customPaletteIndex=imageState.customPalette.length?0:-1;renderCustomPalette();renderImageEditor();updateImagePalette();$("#imageJsonBox").value=text;imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
           } catch(e) {
             console.error(e);
+            imageStatus("読込失敗: 画像JSONを開けませんでした。「画像の編集用JSONを保存」で保存したファイルを選んでください。");
             alert("画像JSONの形式が正しくありません。");
+          } finally {
+            document.body.inert = wasInert; visualDocumentBusy = false;
           }
+        }
+        $("#imageJsonImport").addEventListener("click", () => importImageDocument($("#imageJsonBox").value));
+        $("#imageJsonOpen").addEventListener("click", () => $("#imageJsonFile").click());
+        $("#imageJsonFile").addEventListener("change", async e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try { await importImageDocument(file); }
+          finally { e.target.value = ""; }
         });
 
         // 表示設定
