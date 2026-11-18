@@ -35,5 +35,5 @@ test("manifest animations resolve representative logical IDs at render time", ()
 test("manifest autotile brush explicitly applies bitmask results to map cells", () => {
   for (const id of ["toolAutotile", "autotileBrush"]) assert.match(html,new RegExp(`id=["']${id}["']`));
   assert.match(html,/applyAutotileBrush/);
-  assert.match(html,/state\.map\.cells=state\.tileset\.applyAutotile/);
+  assert.match(html,/state\.map\.cells\s*=\s*state\.tileset\.applyAutotile/);
 });
