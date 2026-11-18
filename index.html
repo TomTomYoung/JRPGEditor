@@ -34,6 +34,9 @@
   .small { font-size:12px; }
   .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
   .dangerText { color:#ff6b6b; }
+  [aria-invalid="true"] { outline:2px solid #ff9e80; outline-offset:2px; }
+  #mapFormErrors { margin:8px 0; padding-left:20px; max-height:160px; overflow:auto; }
+  #mapFormErrors .btn { text-align:left; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -53,6 +56,10 @@
   <div id="validateStatus" class="status">未検証</div>
 </header>
 <p id="mapImportStatus" class="dq-note" role="status" hidden style="margin:10px 14px;white-space:pre-wrap"></p>
+<div id="mapFormNotice" class="dq-note" hidden style="margin:10px 14px">
+  <p role="status">地図全体の設定に誤りがあります。入力は残しています。下の項目を押して直してください。直るまで保存・プレビューはできません。</p>
+  <ul id="mapFormErrors"></ul>
+</div>
 <div id="cellDraftNotice" class="dq-note" hidden style="margin:10px 14px">
   <p id="cellDraftMessage" role="status"></p>
   <div class="toolrow">
@@ -244,6 +251,7 @@
       <hr />
       <details open>
         <summary><strong>地図全体の設定（名前・開始位置など）</strong></summary>
+        <p id="mapFormStatus" class="dq-note" role="status">入力を終えると地図全体の設定に反映します。ファイルへ残すには保存ボタンを押してください。</p>
         <label>地図の識別名（map_id）</label>
         <input type="text" id="map_id" value="new_map">
         <label>地図の表示名</label>
@@ -274,11 +282,17 @@
 
         <label>出現する敵の表（JSON）</label>
         <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
+        <p class="gridNote">空欄または {} は敵の表なしです。JSONが正しくない間は地図に反映せず、保存も止めます。</p>
+        <details><summary>敵の表の書き方を見る</summary>
+          <p class="gridNote">plains は表の名前です。マスの「このマスで使う敵の表の名前」に同じ名前を指定します。entries に候補を並べ、monster_id に敵の識別名、weight に選ばれやすさを1以上の整数で書きます。敵そのもののデータは別途用意します。</p>
+          <pre style="white-space:pre-wrap;overflow-wrap:anywhere">{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}</pre>
+          <p class="gridNote">項目名と文字列は半角の二重引用符で囲み、最後の項目の後ろにカンマを付けません。entries には候補を1件以上入れます。</p>
+        </details>
 
         <label>開始位置（左から・上から／0始まり）</label>
         <div class="row">
-          <input type="number" id="start_x" placeholder="x" min="0">
-          <input type="number" id="start_y" placeholder="y" min="0">
+          <input type="number" id="start_x" placeholder="x" min="0" aria-label="開始位置・左から（0始まり）">
+          <input type="number" id="start_y" placeholder="y" min="0" aria-label="開始位置・上から（0始まり）">
         </div>
         <select id="start_facing">
           <option value="N">北（上）</option><option value="S">南（下）</option><option value="E">東（右）</option><option value="W">西（左）</option>
@@ -527,7 +541,8 @@ function initAjv(){
     return mapValidate.errors.length === 0;
   }
   const cellValidate = ajv.getSchema("schema_map_cell_dq1.json");
-  state.validators = { ajv, mapValidate, cellValidate };
+  const encounterTablesValidate = ajv.compile(MAP_SCHEMA.properties.encounter_tables);
+  state.validators = { ajv, mapValidate, cellValidate, encounterTablesValidate };
 }
 initAjv();
 
@@ -892,6 +907,7 @@ function syncMapSizeForm() {
 D("resizeMapBtn").addEventListener("click", async () => {
   const size = requestedMapSize();
   if (!size || (size.width === state.map.width && size.height === state.map.height)) return;
+  if(!syncMapFormToState(true)) return;
   const selectedBeforeResize = state.ui.selectedCell;
   if (selectedBeforeResize && (selectedBeforeResize.x >= size.width || selectedBeforeResize.y >= size.height) &&
       !requireAppliedCellDraft("このマスを含む範囲の削除")) return;
@@ -975,6 +991,7 @@ mapCanvas.addEventListener("mousedown", e=>{
   } else if(state.ui.tool==="start"){
     state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
     D("start_x").value = cell.x; D("start_y").value = cell.y;
+    updateMapFormIssues(readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate).issues);
   } else if(state.ui.tool==="picker"){
     state.ui.currentTileId = cell.tile_id;
     D("currentTileId").textContent = state.ui.currentTileId;
@@ -1054,7 +1071,7 @@ function requireAppliedCellDraft(action){
 }
 ["input","change"].forEach(event => D("cellSettings").addEventListener(event, () => updateCellDraftStatus()));
 window.addEventListener("beforeunload", event => {
-  if(hasCellDraft()){ event.preventDefault(); event.returnValue = ""; }
+  if(hasCellDraft() || mapFormIssues.length){ event.preventDefault(); event.returnValue = ""; }
 });
 function clearCellSelection(){
   state.ui.selectedCell = null;
@@ -1281,35 +1298,110 @@ window.addEventListener("keydown", e=>{
 /* =======================
    マップ情報フォームと同期
    ======================= */
-["map_id","map_name","map_type","tilesetPath","bgm_id","encounter_enabled","default_encounter_rate","start_x","start_y","start_facing","encounter_tables"].forEach(id=>{
-  D(id).addEventListener("change", syncMapFormToState);
+const MAP_FORM_FIELDS = {
+  map_id:"地図の識別名",map_name:"地図の表示名",map_type:"場所の種類",tilesetPath:"部品画像の参照先",
+  bgm_id:"BGMの識別名",encounter_enabled:"歩くと敵が出るか",default_encounter_rate:"敵の出やすさ",
+  start_x:"開始位置・左から",start_y:"開始位置・上から",start_facing:"開始位置の向き",encounter_tables:"出現する敵の表"
+};
+let mapFormIssues = [];
+Object.keys(MAP_FORM_FIELDS).forEach(id=>{
+  D(id).addEventListener("input", () => {
+    updateMapFormIssues(readMapFormCandidate(state.map, mapFormValues(), state.validators.encounterTablesValidate).issues);
+    if(!mapFormIssues.length) { D("validateStatus").textContent="未検証"; D("validateStatus").className="status"; }
+  });
+  D(id).addEventListener("change", () => syncMapFormToState());
 });
 
 function currentTilesetReference(){
   return state.tileset.mode === "manifest" ? state.tileset.manifestUrl : state.tileset.reference || "";
 }
 
-function syncMapFormToState(requireValidJson = false){
-  state.map.map_id = D("map_id").value || "new_map";
-  state.map.name = D("map_name").value || "";
-  state.map.type = D("map_type").value;
-  const reference = D("tilesetPath").value;
-  if (reference !== state.map.tileset) { cancelDefaultAssetLoad(); localTilesetBinding=null; }
-  state.map.tileset = reference;
-  state.map.bgm_id = D("bgm_id").value || "";
-  state.map.encounter_enabled = (D("encounter_enabled").value === "true");
-  state.map.default_encounter_rate = parseInt(D("default_encounter_rate").value,10)||0;
-  const sx = parseInt(D("start_x").value,10); const sy = parseInt(D("start_y").value,10);
-  if(Number.isInteger(sx) && Number.isInteger(sy)){
-    state.map.start_position = { x:sx, y:sy, facing:D("start_facing").value || "S" };
+/** Parse all map-wide inputs together; never mutate the map on partial or invalid input. */
+function readMapFormCandidate(map, values, validateTables){
+  const issues=[];
+  const add=(field,message)=>issues.push({field,message});
+  const integer=(field,min,max,label)=>{
+    const text=values[field].trim(), number=Number(text);
+    if(!text || !Number.isSafeInteger(number) || number<min || number>max){
+      add(field, label+"は"+min+"〜"+max+"の整数で入力してください。空欄や小数は使えません。");
+      return null;
+    }
+    return number;
+  };
+  const rate=integer("default_encounter_rate",0,255,"敵の出やすさ");
+  const x=integer("start_x",0,map.width-1,"開始位置・左から");
+  const y=integer("start_y",0,map.height-1,"開始位置・上から");
+  let tables;
+  try { tables=values.encounter_tables.trim() ? JSON.parse(values.encounter_tables) : {}; }
+  catch { add("encounter_tables","JSONの書き方に誤りがあります。下の「敵の表の書き方を見る」の例を確認してください。"); }
+  if(tables !== undefined && !validateTables(tables)){
+    const labels={entries:"出現する敵",monster_id:"敵の識別名",weight:"選ばれやすさ"};
+    for(const error of (validateTables.errors || []).slice(0,8)){
+      const path=(error.instancePath || "").split("/").slice(1).map(part=>part.replace(/~1/g,"/").replace(/~0/g,"~"));
+      const location=path.map((part,index)=>index>0 && /^\d+$/.test(part) ? Number(part)+1+"番目" : (index>0 && Object.hasOwn(labels,part) ? labels[part] : part)).join(" → ");
+      const name=labels[error.params?.missingProperty] || error.params?.missingProperty;
+      const messages={
+        required: name+"が必要です。",
+        type: {object:"項目名と値を { } で囲んでください。",array:"候補を [ ] の中に並べてください。",integer:"整数で入力してください。",string:"文字列を半角の二重引用符で囲んでください。"}[error.params?.type],
+        minimum:"選ばれやすさは1以上の整数で入力してください。",
+        minItems:"候補を1件以上入れてください。",
+        additionalProperties:"使えない項目があります: "+error.params?.additionalProperty
+      };
+      add("encounter_tables",(location ? location+"： " : "")+(messages[error.keyword] || "敵の表の書き方を確認してください。"));
+    }
   }
-  try{
-    const tbl = D("encounter_tables").value.trim();
-    state.map.encounter_tables = tbl ? JSON.parse(tbl) : {};
-  }catch(e){
-    if (requireValidJson === true) throw new Error("エンカウント表のJSONを確認してください。");
+  if(issues.length) return {candidate:null,issues};
+  return {candidate:{...map,
+    map_id:values.map_id, name:values.map_name, type:values.map_type, tileset:values.tilesetPath,
+    bgm_id:values.bgm_id, encounter_enabled:values.encounter_enabled==="true",
+    default_encounter_rate:rate, start_position:{x,y,facing:values.start_facing},
+    encounter_tables:tables
+  },issues};
+}
+function mapFormValues(){
+  return Object.fromEntries(Object.keys(MAP_FORM_FIELDS).map(id=>[id,D(id).value]));
+}
+function focusMapFormField(id){
+  const field=D(id);
+  for(let parent=field.parentElement;parent;parent=parent.parentElement) if(parent.tagName==="DETAILS") parent.open=true;
+  field.scrollIntoView({block:"center"}); field.focus({preventScroll:true});
+}
+function updateMapFormIssues(issues){
+  const hadIssues=mapFormIssues.length;
+  const changed=JSON.stringify(issues)!==JSON.stringify(mapFormIssues);
+  mapFormIssues=issues;
+  D("mapFormNotice").hidden=!issues.length;
+  // Blurring an input fires change before a correction button receives click.
+  // Keep that button alive when the same issues were already shown by input.
+  if(changed){
+    D("mapFormErrors").replaceChildren();
+    for(const id of Object.keys(MAP_FORM_FIELDS)) D(id).removeAttribute("aria-invalid");
+    for(const issue of issues){
+      D(issue.field).setAttribute("aria-invalid","true");
+      const item=document.createElement("li"), button=document.createElement("button");
+      button.type="button";button.className="btn";button.dataset.field=issue.field;
+      button.textContent=MAP_FORM_FIELDS[issue.field]+"を直す： "+issue.message;
+      button.addEventListener("click",()=>focusMapFormField(issue.field));
+      item.append(button);D("mapFormErrors").append(item);
+    }
   }
+  D("mapFormStatus").textContent=issues.length
+    ? "誤りがあるため、この欄の入力はまだ地図に反映していません。入力は残しています。上の案内から直してください。"
+    : "入力を終えると地図全体の設定に反映します。ファイルへ残すには保存ボタンを押してください。";
+  if(issues.length) showValidation(false,issues.map(issue=>({instancePath:MAP_FORM_FIELDS[issue.field],message:issue.message})));
+  else if(hadIssues){D("validateStatus").textContent="未検証";D("validateStatus").className="status";D("errors").textContent="";}
+}
+function syncMapFormToState(revealErrors = false){
+  const {candidate,issues}=readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate);
+  updateMapFormIssues(issues);
+  if(issues.length){
+    if(revealErrors === true) D("mapFormNotice").scrollIntoView({block:"nearest"});
+    return false;
+  }
+  if(candidate.tileset !== state.map.tileset){cancelDefaultAssetLoad();localTilesetBinding=null;}
+  Object.assign(state.map,candidate);
   drawMap();
+  return true;
 }
 
 /* =======================
@@ -1345,14 +1437,15 @@ function syncStateToForm(){
   D("map_name").value = state.map.name;
   D("map_type").value = state.map.type;
   D("tilesetPath").value = state.map.tileset;
-  D("bgm_id").value = state.map.bgm_id;
-  D("encounter_enabled").value = String(state.map.encounter_enabled);
-  D("default_encounter_rate").value = state.map.default_encounter_rate;
+  D("bgm_id").value = state.map.bgm_id ?? "";
+  D("encounter_enabled").value = String(state.map.encounter_enabled ?? true);
+  D("default_encounter_rate").value = state.map.default_encounter_rate ?? 24;
   D("start_x").value = state.map.start_position?.x ?? 0;
   D("start_y").value = state.map.start_position?.y ?? 0;
   D("start_facing").value = state.map.start_position?.facing ?? "S";
   syncMapSizeForm();
-  try{ D("encounter_tables").value = JSON.stringify(state.map.encounter_tables, null, 2); }catch{ }
+  D("encounter_tables").value = JSON.stringify(state.map.encounter_tables ?? {}, null, 2);
+  updateMapFormIssues([]);
 }
 
 /* =======================
@@ -1570,13 +1663,13 @@ const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifie
    検証 / エラー表示
    ======================= */
 D("validateBtn").addEventListener("click", ()=>{
-  if(!requireAppliedCellDraft("設定の確認")) return;
-  syncMapFormToState();
+  if(!requireAppliedCellDraft("設定の確認") || !syncMapFormToState(true)) return;
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
 });
 
 function showValidation(ok, errors){
+  if(ok && mapFormIssues.length){ok=false;errors=mapFormIssues.map(issue=>({instancePath:MAP_FORM_FIELDS[issue.field],message:issue.message}));}
   const s = D("validateStatus");
   const box = D("errors");
   if(ok){
@@ -1603,18 +1696,21 @@ function download(filename, text, mime="text/plain"){
 }
 
 D("exportYamlBtn").addEventListener("click", ()=>{
-  if(!requireAppliedCellDraft("ファイル保存")) return;
-  syncMapFormToState();
+  if(!requireAppliedCellDraft("ファイル保存") || !syncMapFormToState(true)) return;
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
   if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
+  if(!window.jsyaml){
+    showValidation(false,[{instancePath:"YAML保存",message:"YAMLを保存する機能を読み込めませんでした。「地図JSONを保存」を使ってください。"}]);
+    alert("YAMLを保存する機能を読み込めませんでした。「地図JSONを保存」を使ってください。");
+    return;
+  }
   const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
   download(`${state.map.map_id||"map"}.yaml`, yaml, "text/yaml");
 });
 
 D("exportJsonBtn").addEventListener("click", ()=>{
-  if(!requireAppliedCellDraft("ファイル保存")) return;
-  syncMapFormToState();
+  if(!requireAppliedCellDraft("ファイル保存") || !syncMapFormToState(true)) return;
   const valid = state.validators.mapValidate(state.map);
   showValidation(valid, state.validators.mapValidate.errors);
   if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
@@ -1624,7 +1720,7 @@ D("exportJsonBtn").addEventListener("click", ()=>{
 
 async function buildGameplayUnifiedJson(){
   if(!requireAppliedCellDraft("統合JSONの保存・確認")) return null;
-  syncMapFormToState(true);
+  if(!syncMapFormToState(true)) return null;
   if (!state.validators.mapValidate(state.map)) {
     showValidation(false, state.validators.mapValidate.errors);
     throw new Error("マップの検証に失敗しました。検証欄を確認してください。");
@@ -1634,7 +1730,7 @@ async function buildGameplayUnifiedJson(){
     import("./src/unified-map.mjs")
   ]);
   const io = await gameplayIOReady;
-  if(!requireAppliedCellDraft("統合JSONの保存・確認")) return null;
+  if(!requireAppliedCellDraft("統合JSONの保存・確認") || !syncMapFormToState(true)) return null;
   return serializeUnifiedMap(io.forExport(adaptGameplayEditorState(state)));
 }
 
