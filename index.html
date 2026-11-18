@@ -1270,6 +1270,9 @@ function cancelMapFileRead() {
   if (mapFilePreviousInert !== null) {
     D("mapImportStatus").textContent = "読込を取り消しました。新しい地図の操作を優先しました。";
     finishMapFileRead();
+  } else {
+    D("mapImportStatus").hidden = true;
+    D("mapImportStatus").textContent = "";
   }
 }
 function formatMapErrors(errors) {

@@ -631,5 +631,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapInput')).to_have_value('')
         self.upload_map(latest,'latest.json')
         self.assertEqual(page.evaluate('state.map.name'),'最後に選んだ地図')
+        page.locator('#newMapBtn').click()
+        expect(page.locator('#mapImportStatus')).to_be_hidden()
 
 if __name__ == '__main__':unittest.main(verbosity=2)
