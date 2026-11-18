@@ -743,5 +743,23 @@ class VisualDocumentTests(unittest.TestCase):
         self.assertEqual(standalone['metadata']['name'],normal['name'])
         self.assertTrue(all(c['baked'] is None and c['layers']==[] for c in standalone['visual']['cells']))
 
+
+    def test_22_referenced_material_loading_keeps_unified_images_and_reference(self):
+        self.load(self.fixture())
+        source=self.download_unified(self.page,'#visualUnifiedJsonExport')
+        reference='assets/tilesets/overworld-road-generated-r001/generated-16/manifest.json'
+        source['gameplay']['tileset']=reference
+        gp=self.gameplay_page()
+        self.apply_unified(gp,source,'road-with-layers.json',gameplay=True)
+        expect(gp.locator('#toolPaint')).to_be_disabled()
+        before=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(before['gameplay']['tileset'],reference)
+        self.assertEqual(before['visual'],source['visual'])
+        gp.locator('#loadMapTilesetBtn').click()
+        expect(gp.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        after=self.download_unified(gp,'#exportUnifiedJsonBtn')
+        self.assertEqual(after,before)
+        expect(gp.locator('#gameplayExportScope')).to_contain_text('road-with-layers.json')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
