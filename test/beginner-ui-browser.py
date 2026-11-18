@@ -417,8 +417,21 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#cell_encounter_rate')).to_have_value('27')
         page.locator('#applyCellBtn').click()
         self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).encounter_rate'),27)
+        tile=json.loads((ROOT/'assets/tilesets/overworld/manifest.json').read_text())['tiles'][1]
+        old_tile=page.evaluate('state.map.cells.find(c=>c.x===17&&c.y===13).tile_id')
+        self.assertNotEqual(old_tile,tile['id'])
+        page.locator('#tilesetCanvas').scroll_into_view_if_needed()
+        point=page.locator('#tilesetCanvas').evaluate('''(c,tile) => {
+            const box=c.getBoundingClientRect(),image=state.tileset.image;
+            const scale=Math.min(c.width/image.width,c.height/image.height);
+            return {x:box.x+c.clientLeft+(tile.rect.x+tile.rect.w/2)*scale*c.clientWidth/c.width,
+                    y:box.y+c.clientTop+(tile.rect.y+tile.rect.h/2)*scale*c.clientHeight/c.height};
+        }''',tile)
+        page.mouse.click(point['x'],point['y'])
+        expect(page.locator('#currentTileId')).to_have_text(str(tile['id']))
         page.locator('#toolPaint').click()
         page.locator('#mapCanvas').click(position={'x':560,'y':432})
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===17&&c.y===13).tile_id'),tile['id'])
         expect(page.locator('#cell_x')).to_have_value('17')
         expect(page.locator('#cell_y')).to_have_value('13')
         page.locator('#cell_passable').select_option('false')
@@ -427,6 +440,7 @@ class BeginnerUITests(unittest.TestCase):
             page.locator('#exportJsonBtn').click()
         saved = json.loads(Path(downloaded.value.path()).read_text())
         self.assertEqual((saved['width'],saved['height'],len(saved['cells'])),(18,14,252))
+        self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(17,13))['tile_id'],tile['id'])
         self.assertFalse(next(c for c in saved['cells'] if (c['x'],c['y'])==(17,13))['passable'])
         self.assertFalse(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))['event']['value'])
         page.locator('#mapInput').set_input_files({'name':'expanded.json','mimeType':'application/json','buffer':json.dumps(saved).encode()})

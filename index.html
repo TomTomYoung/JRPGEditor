@@ -780,7 +780,7 @@ D("resizeMapBtn").addEventListener("click", async () => {
     const removed = state.map.cells.filter(cell => cell.x >= size.width || cell.y >= size.height).length;
     const startMoved = state.map.start_position && (next.start_position.x !== state.map.start_position.x || next.start_position.y !== state.map.start_position.y);
     const commitSourceResize = io.prepareResize(size.width, size.height, tileId);
-    if (removed && !confirm(`地図を${state.map.width}×${state.map.height}から${size.width}×${size.height}マスに変更します。\n右・下の範囲外にある${removed}マスの絵・仕掛けを削除します。統合JSONから引き継いだ範囲外の画像・レイヤーも削除します。${startMoved ? `\n開始位置は左から${next.start_position.x}、上から${next.start_position.y}のマスへ移ります。` : ""}\n変更しますか？`)) {
+    if ((size.width < state.map.width || size.height < state.map.height) && !confirm(`地図を${state.map.width}×${state.map.height}から${size.width}×${size.height}マスに変更します。\n右・下の範囲外にある${removed}マスの絵・仕掛けを削除します。統合JSONから引き継いだ範囲外の画像・レイヤーも削除します。${startMoved ? `\n開始位置は左から${next.start_position.x}、上から${next.start_position.y}のマスへ移ります。` : ""}\n変更しますか？`)) {
       syncMapSizeForm(); D("mapSizeStatus").textContent = "変更を取り消しました。地図は変更していません。"; return;
     }
     if (!state.validators.mapValidate(next)) throw new Error("地図の設定にエラーがあります。保存データの形式を確認してください。");
