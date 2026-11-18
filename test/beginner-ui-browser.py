@@ -557,6 +557,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapImportStatus')).to_contain_text('JSONの書き方')
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
         # A repaired file with the same name is processed and can be edited and saved.
+        page.locator('#discardCellDraftBtn').click()
         self.upload_map(before,'syntax.json')
         expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
@@ -687,7 +688,11 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#toolPaint')).to_be_disabled()
         expect(page.locator('#cell_encounter_rate')).to_have_value('37')
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),data)
-        self.assertEqual(self.download_gameplay_json()['tileset'],data['tileset'])
+        downloads=[]
+        page.on('download',lambda download:downloads.append(download))
+        page.locator('#exportJsonBtn').click()
+        expect(page.locator('#cellDraftMessage')).to_contain_text('ファイル保存を止めました')
+        self.assertEqual(downloads,[])
         page.screenshot(path=str(OUT/'map-reference-load-failed.png'),full_page=True)
         page.unroute(pattern)
         page.locator('#loadMapTilesetBtn').click()
@@ -762,5 +767,145 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#tilesetPath')).to_have_value('atlas.png')
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         self.assertEqual(self.download_gameplay_json()['tileset'],'atlas.png')
+
+    def draft_cell(self, x=1, y=1):
+        self.open('index.html')
+        expect(self.page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        self.page.locator('#mapCanvas').click(position={'x':x*32+16,'y':y*32+16})
+        self.page.locator('#applyCellBtn').click()
+        expect(self.page.locator('#cellSelectionHint')).to_contain_text('設定を反映しました')
+        self.page.locator('#cell_encounter_rate').fill('37')
+        expect(self.page.locator('#cellSelectionHint')).to_contain_text('未反映')
+
+    def test_25_pending_settings_block_all_exports_until_applied(self):
+        self.draft_cell(); page=self.page
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        downloads=[]; popups=[]
+        page.on('download',lambda d:downloads.append(d))
+        page.on('popup',lambda p:popups.append(p))
+        page.locator('#exportUnifiedJsonBtn').evaluate("e=>e.closest('details').open=true")
+        for button in ['exportJsonBtn','exportYamlBtn','exportUnifiedJsonBtn','previewUnifiedBtn','validateBtn']:
+            page.locator('#'+button).click()
+            expect(page.locator('#cellDraftMessage')).to_contain_text('止めました')
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+            expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        self.assertEqual(downloads,[]); self.assertEqual(popups,[])
+        self.assertTrue(page.evaluate("() => { const e=new Event('beforeunload',{cancelable:true});dispatchEvent(e);return e.defaultPrevented; }"))
+        page.locator('#applyCellDraftBtn').click()
+        expect(page.locator('#cellDraftNotice')).to_be_hidden()
+        saved=self.download_gameplay_json()
+        self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))['encounter_rate'],37)
+        self.upload_map(saved,'applied-draft.json')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),saved)
+
+    def test_26_pending_settings_block_selection_paint_and_other_tab(self):
+        self.draft_cell(); page=self.page
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        for tool in ['toolSelect','toolPaint','toolRect','toolStartPos','toolPicker']:
+            page.locator('#'+tool).click()
+            page.locator('#mapCanvas').click(position={'x':80,'y':80})
+            expect(page.locator('#cell_x')).to_have_value('1')
+            expect(page.locator('#cell_y')).to_have_value('1')
+            expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.evaluate("""() => {
+            const channel=new BroadcastChannel('dq1editor-current-cell');
+            channel.postMessage({type:'dq1editor-cell-selection',version:1,source:'draft-test',x:2,y:2});
+            setTimeout(()=>channel.close(),100);
+        }""")
+        expect(page.locator('#cellDraftMessage')).to_contain_text('マスの選択を止めました')
+        expect(page.locator('#cell_x')).to_have_value('1')
+        page.locator('#discardCellDraftBtn').click()
+        expect(page.locator('#cellDraftNotice')).to_be_hidden()
+        page.locator('#toolPaint').click()
+        page.locator('#mapCanvas').click(position={'x':80,'y':80})
+        expect(page.locator('#cell_x')).to_have_value('2')
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).encounter_rate'),0)
+
+    def test_27_invalid_settings_never_overwrite_map_and_can_be_corrected(self):
+        self.draft_cell(); page=self.page
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        for value in ['-1','256','1.5']:
+            page.locator('#cell_encounter_rate').fill(value)
+            page.locator('#applyCellBtn').click()
+            expect(page.locator('#cellDraftMessage')).to_contain_text('反映できません')
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.locator('#cell_encounter_rate').fill('37')
+        page.locator('#cell_event_type').select_option('stairs')
+        page.locator('#to_x').fill('2'); page.locator('#to_y').fill('3')
+        page.locator('#applyCellBtn').click()
+        expect(page.locator('#cellDraftMessage')).to_contain_text('移動先の地図')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.locator('#to_map').fill('destination')
+        page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json()
+        cell=next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))
+        self.assertEqual(cell['encounter_rate'],37)
+        self.assertEqual(cell['event'],{'type':'stairs','to_map':'destination','to_x':2,'to_y':3})
+        self.upload_map(saved,'corrected-settings.json')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),saved)
+
+    def test_28_clear_event_is_a_draft_and_revert_preserves_false_flag(self):
+        self.draft_cell(); page=self.page
+        page.locator('#cell_encounter_rate').fill('0')
+        expect(page.locator('#cellDraftNotice')).to_be_hidden()
+        expect(page.locator('#cellSelectionHint')).not_to_contain_text('設定を反映しました')
+        page.locator('#cell_event_type').select_option('quest_flag')
+        page.locator('#flag_id').fill('gate_open'); page.locator('#value').select_option('false')
+        page.locator('#applyCellBtn').click()
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        page.locator('#cell_encounter_rate').fill('23')
+        page.locator('#clearCellEventBtn').click()
+        expect(page.locator('#cellDraftNotice')).to_be_visible()
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.locator('#discardCellBtn').click()
+        expect(page.locator('#value')).to_have_value('false')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('0')
+        page.locator('#clearCellEventBtn').click()
+        page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json()
+        self.assertNotIn('event',next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1)))
+
+    def test_29_pending_settings_survive_map_replacement_crop_and_delayed_sample(self):
+        self.draft_cell(15,11); page=self.page
+        before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
+        for button in ['newMapBtn','loadDefaultMapBtn']:
+            page.locator('#'+button).click()
+            expect(page.locator('#cellDraftMessage')).to_contain_text('止めました')
+            self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        self.set_map_size(8,6)
+        expect(page.locator('#cellDraftMessage')).to_contain_text('範囲の削除を止めました')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        self.upload_map(dict(before,name='別の地図'),'replacement.json')
+        expect(page.locator('#mapImportStatus')).to_contain_text('未反映')
+        self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
+        page.locator('#discardCellDraftBtn').click()
+        self.upload_map(dict(before,name='別の地図'),'replacement.json')
+        expect(page.locator('#mapImportStatus')).to_contain_text('地図を開きました')
+        held=[]; pattern='**/assets/tilesets/overworld/atlas.png'
+        page.route(pattern,lambda route:held.append(route))
+        with page.expect_request(pattern): page.locator('#loadDefaultMapBtn').click()
+        page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        page.locator('#cell_encounter_rate').fill('41')
+        self.assertEqual(len(held),1)
+        held[0].continue_()
+        expect(page.locator('#loadDefaultMapBtn')).to_be_enabled()
+        expect(page.locator('#cellDraftMessage')).to_contain_text('見本の地図への置き換えを止めました')
+        self.assertEqual(page.evaluate('state.map.name'),'別の地図')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('41')
+
+    def test_30_draft_actions_are_visible_and_clickable_on_narrow_screen(self):
+        self.draft_cell(); page=self.page
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('#exportJsonBtn').click()
+        expect(page.locator('#cellDraftNotice')).to_be_visible()
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        box=page.locator('#applyCellDraftBtn').bounding_box()
+        self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+        self.assertGreaterEqual(box['y'],0); self.assertLessEqual(box['y']+box['height'],844)
+        page.screenshot(path=str(OUT/'pending-settings-390.png'),full_page=True)
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        expect(page.locator('#cellDraftNotice')).to_be_hidden()
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).encounter_rate'),37)
 
 if __name__ == '__main__':unittest.main(verbosity=2)
