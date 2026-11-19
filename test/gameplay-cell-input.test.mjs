@@ -12,7 +12,7 @@ const read=vm.runInContext("readCellInteger",context);
 const input=(id,value,{required=true,max="",type="number",badInput=false}={})=>({id,value,type,required,max,tagName:"INPUT",validity:{badInput},labels:[{textContent:id}],checkValidity:()=>!required||!!value});
 
 test("required cell numbers reject empty input, fractions, negatives and unsafe integers",()=>{
-  for(const value of [""," ","-1","1.5","Infinity","NaN","1x","0x10","9007199254740992"]){
+  for(const value of [""," ","-1","1.5","1.0000000000000001","9007199254740991.1","1e-999","Infinity","NaN","1x","0x10","9007199254740992"]){
     assert.throws(()=>read(value,"絵番号"),/絵番号/);
   }
   assert.equal(read("0","絵番号"),0);assert.equal(read("9007199254740991","絵番号"),Number.MAX_SAFE_INTEGER);
@@ -20,6 +20,7 @@ test("required cell numbers reject empty input, fractions, negatives and unsafe 
 });
 test("numeric notation keeps its full value and optional blank is distinct from explicit zero",()=>{
   assert.equal(read("1e3","料金"),1000);assert.equal(read("2.5e2","料金"),250);
+  assert.equal(read("1.000","料金"),1);assert.equal(read("100e-2","料金"),1);assert.equal(read("0e-999","料金"),0);
   assert.equal(read("","お金",false),undefined);assert.equal(read("0","お金",false),0);
   assert.throws(()=>read("1e-2","お金",false),/整数/);
 });

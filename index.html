@@ -1343,7 +1343,13 @@ function readCellInteger(value, label, required=true, max=Number.MAX_SAFE_INTEGE
     throw new Error(`${label}は入力必須です。0を設定する場合も0と入力してください。`);
   }
   const number=Number(text);
-  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) || !Number.isSafeInteger(number) || number<0 || number>max){
+  const [coefficient,exponent="0"]=text.replace(/^[+-]/,"").toLowerCase().split("e");
+  const fractionPlaces=(coefficient.split(".")[1] || "").length-Number(exponent);
+  const digits=coefficient.replace(".","");
+  // Number() can round a tiny fraction to an integer (or underflow to zero).
+  // Check the decimal digits as entered too, without constructing huge powers.
+  const hasFraction=fractionPlaces>0 && /[1-9]/.test(digits.slice(-Math.min(fractionPlaces,digits.length)));
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) || hasFraction || !Number.isSafeInteger(number) || number<0 || number>max){
     const range=max===Number.MAX_SAFE_INTEGER ? "0以上" : `0〜${max}`;
     throw new Error(number>max ? `${label}の数が大きすぎます。${max}以下の整数にしてください。` : `${label}は${range}の整数で入力してください。小数は使えません。`);
   }

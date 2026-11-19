@@ -1678,7 +1678,7 @@ class BeginnerUITests(unittest.TestCase):
     def test_62_cell_number_bounds_and_numeric_notation_save_exact_values(self):
         self.draft_cell();page=self.page;page.locator('#applyCellBtn').click()
         before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
-        for field,value in [('cell_tile_id','9007199254740992'),('cell_damage_per_step','-1'),('cell_damage_per_step','1.5'),('cell_encounter_rate','256')]:
+        for field,value in [('cell_tile_id','9007199254740992'),('cell_damage_per_step','-1'),('cell_damage_per_step','1.5'),('cell_damage_per_step','1.0000000000000001'),('cell_encounter_rate','256')]:
             old=page.locator('#'+field).input_value();page.locator('#'+field).fill(value);page.locator('#applyCellBtn').click()
             expect(page.locator('#cellInputErrors button[data-field="'+field+'"]')).to_be_visible()
             self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),before)
