@@ -1095,6 +1095,9 @@ class VisualDocumentTests(unittest.TestCase):
             expect(status).to_have_attribute('data-state','dirty')
             box=status.bounding_box()
             self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+            self.assertLess(box['height'],160,'保存案内が描画領域の高さまで引き伸ばされていないこと')
+            canvas=page.locator('#canvasWrap').bounding_box()
+            self.assertLessEqual(canvas['y']-(box['y']+box['height']),16)
             self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
             page.screenshot(path=str(OUT/(selector[1:]+'-390.png')),full_page=True)
 

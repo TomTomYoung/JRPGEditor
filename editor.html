@@ -701,11 +701,13 @@
           <button class="toggle" type="button" id="modeImageBtn" data-mode="image">1枚の画像</button>
         </div>
       </div>
+      <div class="editor-guidance">
       <div class="toolbar-hint" id="modeHint">
         地図全体：左でペンと色を選び、マスをクリックして絵を描きます。通行や仕掛けの設定は別画面です。
       </div>
       <p id="visualSaveStatus" class="editor-save-status" role="status">地図の絵は、地図全体の編集用JSONで残します。</p>
       <p id="imageSaveStatus" class="editor-save-status" role="status">1枚の画像は、画像の編集用JSONで残します。</p>
+      </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
         <canvas id="imageCanvas" width="320" height="320"></canvas>
