@@ -740,6 +740,7 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#openMapTilesetFilesBtn').click()
         folder=ROOT/'assets/tilesets/overworld-road-generated-r001/generated-16'
         page.locator('#tilesetManifestInput').set_input_files(str(folder/'manifest.json'))
+        page.wait_for_function('(reference) => state.tileset.manifestUrl === reference',arg=data['tileset'])
         expect(page.locator('#tilesetPath')).to_have_value(data['tileset'])
         page.locator('#tilesetAtlasInput').set_input_files(str(folder/'atlas.png'))
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')

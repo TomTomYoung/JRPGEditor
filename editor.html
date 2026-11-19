@@ -308,6 +308,13 @@
       #monsterRepoAssetStatus[data-state="ok"] { color: #9fe0ae; }
       #monsterRepoSearch { flex: 1 1 120px; min-width: 0; }
       #monsterRepoFamily, #monsterRepoStatus, #monsterRepoSource { flex: 1 1 100px; min-width: 0; }
+      .editor-save-status { margin:8px 10px; padding:10px 12px; border-left:4px solid #6aa9ff; background:#152535; color:#dbeafe; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+      .editor-save-status[data-state="dirty"] { border-color:#f0b44c; background:#30271a; color:#ffe6ba; }
+      .editor-save-status[data-state="exported"] { border-color:#40d28b; background:#142c23; color:#c6f6dc; }
+      .editor-save-status[data-state="error"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
+      #imageSaveStatus { display:none; }
+      body.image-mode #imageSaveStatus { display:block; }
+      body.image-mode #visualSaveStatus { display:none; }
     </style>
   <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -694,8 +701,12 @@
           <button class="toggle" type="button" id="modeImageBtn" data-mode="image">1枚の画像</button>
         </div>
       </div>
+      <div class="editor-guidance">
       <div class="toolbar-hint" id="modeHint">
         地図全体：左でペンと色を選び、マスをクリックして絵を描きます。通行や仕掛けの設定は別画面です。
+      </div>
+      <p id="visualSaveStatus" class="editor-save-status" role="status">地図の絵は、地図全体の編集用JSONで残します。</p>
+      <p id="imageSaveStatus" class="editor-save-status" role="status">1枚の画像は、画像の編集用JSONで残します。</p>
       </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
@@ -741,6 +752,95 @@
         let showGrid = true;
         let showCellGrid = false;
         const $ = (s) => document.querySelector(s);
+        // Save records compare document content, independently of the active mode.
+        class VisualSaveRecord {
+          constructor(signature, name = "") { this.reset(signature, name); }
+          reset(signature, name = "") { this.token = {}; this.baseline = signature; this.name = name; this.last = null; this.lastFull = null; }
+          dirty(signature) { return signature !== this.baseline; }
+          capture(signature) { return { token:this.token, signature }; }
+          exported(checkpoint, filename, partial = false) {
+            if (checkpoint.token !== this.token) return false;
+            if (!partial) { this.baseline = checkpoint.signature; this.lastFull = filename; }
+            this.last = { filename, partial };
+            return true;
+          }
+        }
+        // Canvas encodings are reused until a drawing operation invalidates them.
+        const saveCanvasCache = new WeakMap();
+        let visualSaveRecord = null, imageSaveRecord = null, visualHasGameplay = false;
+        let savedToolTemplates = new Map();
+        function saveCanvasPixels(canvas) {
+          if (!saveCanvasCache.has(canvas)) saveCanvasCache.set(canvas, canvas.toDataURL("image/png"));
+          return saveCanvasCache.get(canvas);
+        }
+        function saveLayerContent(layer) {
+          return { id:layer.id, type:layer.type, name:layer.name, visible:layer.visible,
+            opacity:layer.opacity, blendMode:layer.blendMode, affine:layer.affine,
+            filters:layer.filters, text:layer.text, pixels:saveCanvasPixels(layer.canvas) };
+        }
+        function visualSaveSignature() {
+          return JSON.stringify({ n, cols, rows, backgroundColor,
+            cells:mapCells.map(cell => cell.layers.map(saveLayerContent)) });
+        }
+        function hasUnsavedTools() {
+          return toolLayers.some(layer => savedToolTemplates.get(layer.id) !== JSON.stringify(saveLayerContent(layer)));
+        }
+        function imageSaveSignature() {
+          if (!imageWork.width) return "empty";
+          return JSON.stringify({ width:imageWork.width, height:imageWork.height,
+            pixels:imageWork.toDataURL("image/png"), alpha:$("#imageKeepAlpha").checked,
+            settings:{ sampling:$("#imageSampling").value, colors:Number($("#imageColors").value),
+              dithering:$("#imageDither").checked, quantization:$("#imageQuantization").value,
+              customPalette:imageState.customPalette },
+            metadata:{ sourceName:imageState.sourceName, monsterAsset:monsterMetadataSnapshot(imageState.monsterAsset) } });
+        }
+        function showEditorSaveStatus(element, record, dirty, label, scope) {
+          element.dataset.state = dirty ? "dirty" : record.lastFull ? "exported" : record.name ? "opened" : "new";
+          element.textContent = `${label}：` + (dirty ? "未保存の変更があります。" : record.lastFull
+            ? "最後の編集用JSONの書き出しから変更していません。" : record.name ? `開いた内容から変更していません（${record.name}）。` : "編集内容を残すにはJSONを保存してください。") + scope;
+          if (record.last) element.textContent += ` 最後にダウンロードを開始したファイル：${record.last.filename}。保存先でファイルを確認してください。`;
+          if (record.last?.partial) element.textContent += " この書き出しだけでは、編集内容全体を再開できません。";
+        }
+        function refreshVisualSaveStatus() {
+          if (!visualSaveRecord) return;
+          const tools = hasUnsavedTools();
+          showEditorSaveStatus($("#visualSaveStatus"), visualSaveRecord, visualSaveRecord.dirty(visualSaveSignature()) || tools,
+            "地図の絵", visualHasGameplay ? "設定も引き継ぐには「画像と設定をまとめて保存」を使います。" : "続きを編集するには「地図の編集用JSONを保存」を使います。");
+          if (tools) $("#visualSaveStatus").textContent += " 仮置きした絵はJSONに入りません。残す絵を地図へ写してから、不要な仮置きを削除してください。";
+        }
+        function refreshImageSaveStatus() {
+          if (!imageSaveRecord) return;
+          showEditorSaveStatus($("#imageSaveStatus"), imageSaveRecord, imageSaveRecord.dirty(imageSaveSignature()),
+            "1枚の画像", "PNGは見た目だけです。画素と加工設定を残すには「画像の編集用JSONを保存」を使います。");
+        }
+        function confirmEditorReplacement(kind, action, includeTools = false) {
+          const dirty = kind === "image" ? imageSaveRecord?.dirty(imageSaveSignature())
+            : visualSaveRecord?.dirty(visualSaveSignature()) || (includeTools && hasUnsavedTools());
+          if (!dirty) return true;
+          return confirm(`${kind === "image" ? "1枚の画像" : "地図の絵"}に未保存の変更があります。${action}と今の内容を失います。\n保存する場合はキャンセルで戻り、編集用JSONを保存してください。\n保存せず置き換える場合はOKを押してください。`);
+        }
+        function resetVisualSaveState(name = "", hasGameplay = false) {
+          visualHasGameplay = hasGameplay;
+          visualSaveRecord.reset(visualSaveSignature(), name);
+          refreshVisualSaveStatus();
+        }
+        function confirmVisualCellReplacement(index) {
+          const baseline = JSON.parse(visualSaveRecord.baseline);
+          const current = JSON.stringify(mapCells[index].layers.map(saveLayerContent));
+          if (baseline.n === n && JSON.stringify(baseline.cells[index]) === current) return true;
+          return confirm("選んだ1マスに未保存の変更があります。読み込むと、このマスの絵を置き換えます。ほかのマスは残ります。\n保存する場合はキャンセルで戻り、編集用JSONを保存してください。\n保存せず置き換える場合はOKを押してください。");
+        }
+        function recordEditorExport(kind, checkpoint, filename, partial = false) {
+          const record = kind === "image" ? imageSaveRecord : visualSaveRecord;
+          if (record.exported(checkpoint, filename, partial)) {
+            if (kind === "image") refreshImageSaveStatus(); else refreshVisualSaveStatus();
+          }
+        }
+        function editorDownloadFailed(kind) {
+          const status = $(kind === "image" ? "#imageSaveStatus" : "#visualSaveStatus");
+          status.dataset.state = "error";
+          status.textContent = "ダウンロードを開始できませんでした。編集内容は残しています。もう一度保存してください。";
+        }
         const view = $("#view");
         const vctx = view.getContext("2d");
         const posEl = $("#pos"),
@@ -1943,6 +2043,7 @@
         }
 
         function markLayerFilterDirty(L) {
+          if (L?.canvas) saveCanvasCache.delete(L.canvas);
           if (L && L.filterCache) {
             L.filterCache.dirty = true;
           }
@@ -2148,13 +2249,12 @@
 
         // ===== 入出力ユーティリティ =====
         function downloadDataURL(filename, dataURL) {
-          if (typeof dataURL !== "string" || !dataURL) return;
+          if (typeof dataURL !== "string" || !dataURL) throw new Error("書き出す画像がありません。");
           const a = document.createElement("a");
           a.href = dataURL;
           a.download = filename || "export.png";
           document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+          try { a.click(); } finally { a.remove(); }
         }
 
         function loadImageFromFile(file) {
@@ -2356,6 +2456,7 @@
         }
 
         function render() {
+          refreshVisualSaveStatus();
           composeBase();
           // 表示キャンバスへ拡大転送
           const viewWindow = getViewWindow();
@@ -3144,6 +3245,7 @@
         });
 
         $("#clearMap").addEventListener("click", () => {
+          if (!confirmEditorReplacement("map", "地図の絵をすべて消す")) return;
           mapCells.forEach((cell, index) => {
             const coords = coordsFromIndex(index) || { cx: 0, cy: 0 };
             initializeCellLayers(cell, coords, index);
@@ -3582,6 +3684,7 @@
         let visualDocumentBusy = false;
         async function importVisualDocument(source, kind, cellIndex = null) {
           if (visualDocumentBusy) return;
+          const documentToken = visualSaveRecord.token;
           const status = $(kind === "map" ? "#mapJsonStatus" : "#cellJsonStatus");
           const wasInert = document.body.inert;
           visualDocumentBusy = true; document.body.inert = true;
@@ -3590,6 +3693,10 @@
             const text = typeof source === "string" ? source : await source.text();
             const { decodeVisualDocument, remapVisualLayerIds } = await import("./src/visual-document.mjs");
             const { document: doc, legacy } = await decodeVisualDocument(text, kind, { decodePng: loadImageFromDataURL, targetResolution: n });
+            if (documentToken !== visualSaveRecord.token) { status.textContent = "地図が切り替わったため、前の読込を取り消しました。"; return; }
+            if (!(kind === "map" ? confirmEditorReplacement("map", "この地図JSONを開く", true) : confirmVisualCellReplacement(cellIndex))) {
+              status.textContent = "読込を取り消しました。地図と入力は残しています。"; return;
+            }
             if (kind === "map") {
               const cells = materializeVisualCells(doc.cells, doc.n, doc.cols);
               // A legacy blank cell had an editable base raster, even without an image.
@@ -3601,6 +3708,7 @@
               const { canvas, ctx } = newOffscreen(doc.cols * doc.n, doc.rows * doc.n);
               commitVisualDocument({ ...doc, mapCells: cells, baseCan: canvas, baseCtx: ctx });
               visualIO?.reset();
+              resetVisualSaveState(typeof source === "string" ? "貼り付けた地図JSON" : source.name);
             } else {
               const reserved = [...toolLayers, ...mapCells.filter((_, i) => legacy || i !== cellIndex).flatMap(c => c.layers)].map(l => l.id);
               const cells = remapVisualLayerIds([doc.cell], reserved);
@@ -3634,13 +3742,16 @@
             const { captureVisualMap, captureVisualCell } = await import("./src/visual-document.mjs");
             const options = { serializeCanvas: canvas => canvas.toDataURL("image/png") };
             const data = kind === "map" ? captureVisualMap(visualDocumentState(), options) : captureVisualCell(visualDocumentState(), index, options);
+            const checkpoint = visualSaveRecord.capture(visualSaveSignature());
+            const filename = kind === "map" ? `visual_map_${cols}x${rows}.json` : "visual_cell.json";
             $(kind === "map" ? "#mapJsonBox" : "#cellJsonBox").value = JSON.stringify(data, null, 2);
             const text = JSON.stringify(data, null, 2);
             const url = URL.createObjectURL(new Blob([text + "\n"], {type:"application/json"}));
-            downloadDataURL(kind === "map" ? `visual_map_${cols}x${rows}.json` : "visual_cell.json", url);
+            downloadDataURL(filename, url);
             setTimeout(() => URL.revokeObjectURL(url), 30000);
+            recordEditorExport("map", checkpoint, filename, kind !== "map" || visualHasGameplay);
             status.textContent = "書き出し完了";
-          } catch (error) { status.textContent = `書き出し失敗: ${error.message}`; }
+          } catch (error) { editorDownloadFailed("map"); status.textContent = `書き出し失敗: ${error.message}`; }
         }
 
         if (zoomSlider) {
@@ -3723,6 +3834,7 @@
 
         // 指定サイズで地図を作り直す
         $("#rebuild").addEventListener("click", () => {
+          if (!confirmEditorReplacement("map", "新しい地図を作る")) return;
           visualIO?.reset();
           n = clamp(parseInt($("#nPx").value || 16, 10), 4, 128);
           cols = clamp(parseInt($("#cols").value || 8, 10), 1, 64);
@@ -3741,6 +3853,7 @@
           setSelecting(null, null);
           resizeView();
           render();
+          resetVisualSaveState();
         });
 
         // 仮置きした絵を地図へ写す：レイヤー追加/操作
@@ -3862,8 +3975,11 @@
               composeBase();
               const dataURL = baseCan.toDataURL("image/png");
               const filename = `map_${cols}x${rows}.png`;
+              const checkpoint = visualSaveRecord.capture(visualSaveSignature());
               downloadDataURL(filename, dataURL);
+              recordEditorExport("map", checkpoint, filename, true);
             } catch (err) {
+              editorDownloadFailed("map");
               console.error(err);
               alert("マップ画像の書き出しに失敗しました。");
             }
@@ -3873,8 +3989,11 @@
           mapImageFileInput.addEventListener("change", async () => {
             const file = mapImageFileInput.files && mapImageFileInput.files[0];
             if (!file) return;
+            const documentToken = visualSaveRecord.token;
             try {
               const img = await loadImageFromFile(file);
+              if (documentToken !== visualSaveRecord.token) { $("#mapJsonStatus").textContent = "地図が切り替わったため、前の画像読込を取り消しました。"; return; }
+              if (!confirmEditorReplacement("map", "地図へ画像を読み込む")) return;
               drawImageOntoMap(img);
               render();
             } catch (err) {
@@ -3887,21 +4006,24 @@
         }
         if (mapJsonExportBtn) mapJsonExportBtn.addEventListener("click", () => exportVisualDocument("map"));
         if (mapJsonImportBtn) mapJsonImportBtn.addEventListener("click", () => importVisualDocument(mapJsonBox.value, "map"));
-        async function buildVisualUnifiedJson() {
-          for (let i = 0; i < mapCells.length; i++) ensureCellComposite(i);
+        async function prepareVisualUnifiedExport() {
           const [{ adaptVisualEditorState }, { serializeUnifiedMap }] = await Promise.all([
             import("./src/unified-map-adapters.mjs"),
             import("./src/unified-map.mjs"),
           ]);
-          const snapshot = { n, cols, rows, backgroundColor, mapCells };
           const io = await visualIOReady;
-          return serializeUnifiedMap(io.forExport(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") })));
+          for (let i = 0; i < mapCells.length; i++) ensureCellComposite(i);
+          const snapshot = { n, cols, rows, backgroundColor, mapCells };
+          return { text:serializeUnifiedMap(io.forExport(adaptVisualEditorState(snapshot, { serializeCanvas: canvas => canvas.toDataURL("image/png") }))),
+            checkpoint:visualSaveRecord.capture(visualSaveSignature()), filename:`visual_${cols}x${rows}_unified_v2.json` };
         }
+        async function buildVisualUnifiedJson() { return (await prepareVisualUnifiedExport()).text; }
         if (visualUnifiedJsonExportBtn) visualUnifiedJsonExportBtn.addEventListener("click", async () => {
           try {
-            const [text, { downloadUnifiedJson }] = await Promise.all([buildVisualUnifiedJson(), import("./src/unified-export-browser.mjs")]);
-            downloadUnifiedJson(text, `visual_${cols}x${rows}_unified_v2.json`);
-          } catch (error) { console.error(error); alert(error.message); }
+            const [result, { downloadUnifiedJson }] = await Promise.all([prepareVisualUnifiedExport(), import("./src/unified-export-browser.mjs")]);
+            downloadUnifiedJson(result.text, result.filename);
+            recordEditorExport("map", result.checkpoint, result.filename);
+          } catch (error) { editorDownloadFailed("map"); console.error(error); alert(error.message); }
         });
         if (visualUnifiedPreviewBtn) visualUnifiedPreviewBtn.addEventListener("click", async () => {
           try {
@@ -3918,6 +4040,7 @@
         );
 
         async function prepareVisualUnifiedApply(plan) {
+          const sourceName = visualUnifiedImportFile.files[0]?.name || "統合JSON";
           const [{ buildVisualImportCandidate }, { remapVisualLayerIds }] = await Promise.all([
             import("./src/unified-visual-import.mjs"), import("./src/visual-document.mjs"),
           ]);
@@ -3953,10 +4076,12 @@
             definitions[index] = { layers, cellCurrentId: active };
           }
           return () => {
+            if (!confirmEditorReplacement("map", "統合JSONを適用する")) return false;
             const cells = materializeVisualCells(remapVisualLayerIds(definitions, toolLayers.map(layer => layer.id)), resolution, width);
             const base = newOffscreen(width * resolution, height * resolution);
             commitVisualDocument({ n: resolution, cols: width, rows: height, backgroundColor: candidate.background,
               showGrid, showCellGrid, mapCells: cells, baseCan: base.canvas, baseCtx: base.ctx }, null, { keepToolsAndSelection: true });
+            resetVisualSaveState(sourceName, plan.sourceKind === "unified-v2");
           };
         }
         if (cellImageExportBtn) {
@@ -3975,7 +4100,9 @@
               ensureCellComposite(index);
               const dataURL = mapCells[index].canvas.toDataURL("image/png");
               const filename = `cell_${coords.cx}_${coords.cy}.png`;
+              const checkpoint = visualSaveRecord.capture(visualSaveSignature());
               downloadDataURL(filename, dataURL);
+              recordEditorExport("map", checkpoint, filename, true);
             } catch (err) {
               console.error(err);
               alert("セル画像の書き出しに失敗しました。");
@@ -4001,8 +4128,11 @@
               cellImageFileInput.value = "";
               return;
             }
+            const documentToken = visualSaveRecord.token;
             try {
               const img = await loadImageFromFile(file);
+              if (documentToken !== visualSaveRecord.token) { $("#cellJsonStatus").textContent = "地図が切り替わったため、前の画像読込を取り消しました。"; return; }
+              if (!confirmVisualCellReplacement(index)) return;
               drawImageOntoCell(index, img);
               render();
             } catch (err) {
@@ -4062,7 +4192,7 @@
         const IMAGE_CANVAS_MAX_SIDE = 2048;
         let imageAspectSync = false;
 
-        function imageStatus(message) { $("#imageStatus").textContent = message; }
+        function imageStatus(message) { $("#imageStatus").textContent = message; refreshImageSaveStatus(); }
         function updateMonsterEditTarget() {
           const target = $("#monsterEditTarget");
           const pngButton = $("#monsterApprovedPngExport");
@@ -4114,6 +4244,7 @@
           return imageState.zoom;
         }
         function renderImageEditor() {
+          refreshImageSaveStatus();
           if (!imageCanvas) return;
           const z = syncImageZoom();
           imageCanvas.width = Math.max(1, imageState.width * z);
@@ -4228,6 +4359,7 @@
         }
         function customPaletteRgb() { return imageState.customPalette.map(color=>hexRgba(color).slice(0,3)); }
         function renderCustomPalette() {
+          refreshImageSaveStatus();
           const box=$("#imageCustomPalette");box.textContent="";imageState.customPalette.forEach((color,index)=>{const button=document.createElement("button");button.type="button";button.style.background=color;button.title=color;button.classList.toggle("active",index===imageState.customPaletteIndex);button.addEventListener("click",()=>{imageState.customPaletteIndex=index;$("#imageCustomColor").value=color;$("#imageColor").value=color;renderCustomPalette();});box.appendChild(button);});
         }
         function addCustomPaletteColor() { const color=$("#imageCustomColor").value.toLowerCase();if(!imageState.customPalette.includes(color)&&imageState.customPalette.length<256)imageState.customPalette.push(color);imageState.customPaletteIndex=imageState.customPalette.indexOf(color);renderCustomPalette(); }
@@ -4237,6 +4369,7 @@
         function pixelateImage() {
           if(!imageState.source){imageStatus("先に画像を読み込んでください。");return;}
           const algorithm=$("#imageQuantization").value;if(algorithm==="custom"&&!imageState.customPalette.length){imageStatus("カスタムパレットへ色を追加してください。");return;}
+          if (!confirmEditorReplacement("image", "元画像からドット化し直す")) { imageStatus("ドット化を取り消しました。編集画像は残しています。"); return; }
           const w=clamp(parseInt($("#imageWidth").value,10)||16,1,512), h=clamp(parseInt($("#imageHeight").value,10)||16,1,512);
           imageState.width=w;imageState.height=h;imageWork.width=w;imageWork.height=h;
           imageWorkCtx.imageSmoothingEnabled=$("#imageSampling").value==="bilinear";
@@ -4389,9 +4522,8 @@
           a.href = url;
           a.download = filename;
           document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 0);
+          try { a.click(); }
+          finally { a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
         }
         function exportApprovedMonsterManifest() {
           try {
@@ -4431,9 +4563,17 @@
         imageCanvas.addEventListener("mousemove",e=>{const p=imagePoint(e);cellpxEl.textContent=`(${p.x},${p.y})`;if(!imageState.dragging)return;const tool=$("#imageTool").value;if(tool==="select"){if(!imageState.movingSelection)imageState.selection=selectionFromPoints(imageState.start,p);imageState.last=p;renderImageEditor();return;}if(tool!=="pen"&&tool!=="eraser"){imageState.last=p;return;}const rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value);drawImageLine(imageState.last,p,rgba);imageState.last=p;renderImageEditor();});
         window.addEventListener("mouseup",e=>{if(!imageState.dragging)return;const tool=$("#imageTool").value,rgba=tool==="eraser"?[0,0,0,0]:hexRgba($("#imageColor").value),end=imagePoint(e);if(tool==="select"){if(imageState.movingSelection)moveImageSelection(end);else imageState.selection=selectionFromPoints(imageState.start,end);imageState.movingSelection=false;}if(tool==="line")drawImageLine(imageState.start,end,rgba);if(tool==="rect"){const a=imageState.start,b=end;drawImageLine({x:a.x,y:a.y},{x:b.x,y:a.y},rgba);drawImageLine({x:b.x,y:a.y},{x:b.x,y:b.y},rgba);drawImageLine({x:b.x,y:b.y},{x:a.x,y:b.y},rgba);drawImageLine({x:a.x,y:b.y},{x:a.x,y:a.y},rgba);}imageState.dragging=false;imageState.last=end;renderImageEditor();updateImagePalette();});
         $("#imageUndo").addEventListener("click",()=>{const shot=imageState.history.pop();if(!shot)return;imageState.future.push(imageSnapshot());restoreImageSnapshot(shot);}); $("#imageRedo").addEventListener("click",()=>{const shot=imageState.future.pop();if(!shot)return;imageState.history.push(imageSnapshot());restoreImageSnapshot(shot);});
-        $("#imagePngExport").addEventListener("click",()=>{if(!imageWork.width)return;downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));});
+        $("#imagePngExport").addEventListener("click",()=>{
+          if(!imageWork.width)return;
+          try {
+            const checkpoint=imageSaveRecord.capture(imageSaveSignature());
+            downloadDataURL("pixel-art.png",imageWork.toDataURL("image/png"));
+            recordEditorExport("image",checkpoint,"pixel-art.png",true);
+          } catch { editorDownloadFailed("image"); }
+        });
         $("#imageJsonExport").addEventListener("click", () => {
           if (!imageWork.width) { imageStatus("先に画像を開いてください。"); return; }
+          try {
           const data = imageSnapshot().data;
           const palette = [...new Set(Array.from({ length: data.length / 4 },
             (_, i) => Array.from(data.slice(i * 4, i * 4 + 4)).join(",")))];
@@ -4450,8 +4590,11 @@
             metadata: { sourceName: imageState.sourceName, monsterAsset: monsterMetadataSnapshot(imageState.monsterAsset) },
           };
           $("#imageJsonBox").value = JSON.stringify(saved, null, 2);
+          const checkpoint=imageSaveRecord.capture(imageSaveSignature());
           downloadJsonObject("pixel-art.json", saved);
+          recordEditorExport("image",checkpoint,"pixel-art.json");
           imageStatus("画像の編集用JSONを保存しました。「保存した画像JSONを開く」で続きから編集できます。");
+          } catch { editorDownloadFailed("image"); }
         });
         async function importImageDocument(source) {
           if (visualDocumentBusy) return;
@@ -4464,6 +4607,7 @@
             if(j.version!==1||j.type!=="dq1editor-image"||!Number.isInteger(j.width)||!Number.isInteger(j.height)||j.width<1||j.height<1||j.width>512||j.height>512||typeof j.pixels!=="string")throw new Error();
             const bytes=base64ToBytes(j.pixels);
             if(bytes.length!==j.width*j.height*4)throw new Error();
+            if (!confirmEditorReplacement("image", "この画像JSONを開く")) { imageStatus("読込を取り消しました。編集画像と入力は残しています。"); return; }
             imageWork.width=j.width;imageWork.height=j.height;imageState.width=j.width;imageState.height=j.height;
             imageWorkCtx.putImageData(new ImageData(bytes,j.width,j.height),0,0);
             imageState.history=[];imageState.future=[];imageState.dragging=false;imageState.start=null;imageState.last=null;imageState.selection=null;imageState.movingSelection=false;imageState.clipboard=null;imageState.customPalette=[];imageState.customPaletteIndex=-1;
@@ -4482,6 +4626,8 @@
             if(typeof j.alpha==="boolean")$("#imageKeepAlpha").checked=j.alpha;
             const preview=$("#imageSourcePreview");preview.removeAttribute("src");preview.style.display="none";
             imageState.customPaletteIndex=imageState.customPalette.length?0:-1;renderCustomPalette();renderImageEditor();updateImagePalette();$("#imageJsonBox").value=text;imageStatus("画像JSONを読み込みました。元画像はJSONに含まれないため再ドット化には画像を再読込してください。");
+            imageSaveRecord.reset(imageSaveSignature(),typeof source === "string" ? "貼り付けた画像JSON" : source.name);
+            refreshImageSaveStatus();
           } catch(e) {
             console.error(e);
             imageStatus("読込失敗: 画像JSONを開けませんでした。「画像の編集用JSONを保存」で保存したファイルを選んでください。");
@@ -4533,6 +4679,16 @@
         readUIToParams();
         writeParamsToUI();
         updateZoomUI();
+        visualSaveRecord = new VisualSaveRecord(visualSaveSignature());
+        imageSaveRecord = new VisualSaveRecord(imageSaveSignature());
+        savedToolTemplates = new Map(toolLayers.map(layer => [layer.id, JSON.stringify(saveLayerContent(layer))]));
+        refreshVisualSaveStatus(); refreshImageSaveStatus();
+        document.body.addEventListener("change", () => { refreshVisualSaveStatus(); refreshImageSaveStatus(); });
+        window.addEventListener("beforeunload", event => {
+          if (visualSaveRecord.dirty(visualSaveSignature()) || hasUnsavedTools() || imageSaveRecord.dirty(imageSaveSignature())) {
+            event.preventDefault(); event.returnValue = "";
+          }
+        });
         updateEditModeUI();
         import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
           cellSelectionChannel = createCellSelectionChannel({
