@@ -295,7 +295,7 @@
         <p id="cellEventStatus" class="small muted" role="status" hidden></p>
         <details class="small"><summary>仕掛けの切り替え・反映・取消</summary>
           <p>1マスに置ける仕掛けは1種類です。同じマスの編集中は、別の種類へ切り替えても入力を一時的に残します。種類を戻すと、入力した続きから編集できます。</p>
-          <p>「このマスに設定を反映」は今選択中の1種類を地図へ反映し、他の種類の途中入力を終了します。「なし」を反映すると仕掛けを消します。種類を選ぶだけでは地図は変わりません。</p>
+          <p>「このマスに設定を反映」は今選択中の1種類を地図へ反映し、他の種類の途中入力は消えます。「なし」を反映すると仕掛けを消します。種類を選ぶだけでは地図は変わりません。</p>
           <p>「入力を元に戻す」は、このマスの途中入力をすべて取り消し、最後に反映した設定へ戻します。反映後は地図をファイル保存してください。他の種類の途中入力はファイルに入りません。</p>
         </details>
         <div id="eventFields" class="event-grid"></div>
@@ -1372,7 +1372,7 @@ function updateCellEventStatus(){
     : `地図の仕掛け：${cellEventName(applied)}。入力した変更は、反映するまで地図に入りません。`;
   const hidden=cell ? hiddenCellEventDrafts() : [], choices=D("cellEventDraftChoices");
   D("cellEventDraftNotice").hidden=!hidden.length;
-  D("cellEventDraftMessage").textContent=hidden.length ? `別の種類に途中入力が残っています：${hidden.map(cellEventName).join("、")}。反映するのは今選択中の${cellEventName(type)}だけで、他の途中入力は終了します。続ける場合は下のボタンで戻ってください。` : "";
+  D("cellEventDraftMessage").textContent=hidden.length ? `別の種類に途中入力が残っています：${hidden.map(cellEventName).join("、")}。反映するのは今選択中の${cellEventName(type)}だけで、他の途中入力は消えます。続ける場合は下のボタンで戻ってください。` : "";
   // Preserve buttons across a repeated input/change pair so a blur cannot eat a click.
   const key=JSON.stringify(hidden);
   if(choices.dataset.types!==key){
