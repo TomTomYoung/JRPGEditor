@@ -47,6 +47,7 @@
   #localTilesetFiles label[aria-disabled="true"] { opacity:.5; cursor:wait; }
   #legacyGridStatus { overflow-wrap:anywhere; }
   #legacyGridStatus[data-state="error"] { color:#ffb5a2; }
+  #mapViewStatus[data-state="error"], #mapViewStatus[data-state="blocked"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -190,8 +191,8 @@
       <p id="mapSizeStatus" class="gridNote small" role="status"></p>
       <div class="row">
         <div>
-          <label>ズーム</label>
-          <input type="number" id="zoom" min="1" value="2">
+          <label for="zoom">表示の倍率（ズーム）</label>
+          <input type="number" id="zoom" min="0" max="8" step="any" value="2" aria-describedby="mapViewHelp mapViewStatus">
         </div>
         <div class="flex">
           <span class="muted small">グリッド描画</span>
@@ -200,6 +201,9 @@
           <span class="gridNote">道具を選んでから地図を操作</span>
         </div>
       </div>
+      <details><summary>倍率の使い方・大きすぎるとき</summary><p id="mapViewHelp" class="gridNote">見た目だけを拡大・縮小します。1は元の大きさ、2は2倍、0.5は半分です。0より大きく8以下を入力し、入力欄から離れると反映します。Escキーで入力を元に戻せます。マス数・絵・仕掛けと保存内容は変わりません。表示が大きすぎるときは、案内の「表示できる倍率にする」で復帰できます。</p></details>
+      <div class="toolrow" id="mapViewRecovery" hidden><button class="btn" id="restoreMapZoom">現在の倍率に戻す</button><button class="btn" id="fitMapView">表示できる倍率にする</button></div>
+      <p id="mapViewStatus" class="dq-note" role="status" hidden></p>
       <canvas id="mapCanvas" width="512" height="384"></canvas>
       <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
     </div>
@@ -518,6 +522,8 @@ let referencedTilesetError = "";
 let localTilesetBinding = null;
 let localTilesetLoad = null;
 let legacyGridLoadError = "";
+let mapViewBlocked = false;
+let mapViewError = "";
 
 function localTilesetNotice(state, text) {
   const status = D("localTilesetStatus"); status.dataset.state = state; status.textContent = text;
@@ -666,7 +672,7 @@ function updateMapTilesetHelp() {
     : referencedTilesetError ? `${referencedTilesetError} 必要な参照先: ${shortTilesetReference(state.map.tileset)}` : `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
 }
 function hasPaintTile(id = state.ui.currentTileId){
-  if(defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
+  if(mapViewBlocked || defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
   if(state.tileset.mode === "manifest") return state.tileset.tilesById.has(id);
   return id < state.tileset.tilesPerRow * Math.floor(state.tileset.image.height / state.tileset.tileSize);
 }
@@ -677,7 +683,8 @@ function updatePaintControls(){
   D("localAtlasPicker").setAttribute("aria-disabled", String(D("tilesetAtlasInput").disabled));
   const ready = hasPaintTile();
   D("toolPaint").disabled = D("toolRect").disabled = !ready;
-  D("toolPicker").disabled = defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || legacyGridPending() || !mapTilesetMatches();
+  D("toolStartPos").disabled = mapViewBlocked;
+  D("toolPicker").disabled = mapViewBlocked || defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || legacyGridPending() || !mapTilesetMatches();
   const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
   D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
   D("autotileStatus").textContent = defaultAssetsLoading
@@ -697,7 +704,7 @@ function updatePaintControls(){
   }
   const status = D("paintReadyStatus");
   status.dataset.state = defaultAssetsLoading || localTilesetLoad ? "loading" : ready ? "ready" : "unavailable";
-  status.textContent = localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : legacyGridPending() ? "部品1枚の大きさが未反映です。「部品の大きさを確認する」から修正・反映するか、現在の大きさに戻してください。" : ready
+  status.textContent = mapViewBlocked ? "地図の表示を止めています。地図の倍率欄の「表示できる倍率にする」で復帰できます。地図のデータは残っています。" : localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : legacyGridPending() ? "部品1枚の大きさが未反映です。「部品の大きさを確認する」から修正・反映するか、現在の大きさに戻してください。" : ready
     ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
     : referencedTilesetLoading ? "この地図の絵を読み込んでいます…" : state.tileset.image && !mapTilesetMatches() ? "地図と一覧の絵が一致していません。下の「この地図の絵を読み込む」で合わせてください。" : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
   D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || !!state.tileset.image || referencedTilesetLoading || !!localTilesetLoad || waitingForLocalAtlas();
@@ -942,16 +949,71 @@ resetCells();
 /* =======================
    マップ描画
    ======================= */
+const MAP_VIEW_MAX_EDGE = 4096, MAP_VIEW_MAX_PIXELS = 4194304;
+function readMapZoom(value) {
+  const text = String(value).trim(), zoom = Number(text);
+  if (!text || !Number.isFinite(zoom) || zoom <= 0 || zoom > 8) {
+    throw new Error("倍率は0より大きく8以下にしてください。空欄・0・負数は使えません。例：0.5は半分、2は2倍です。");
+  }
+  return zoom;
+}
+function mapViewSize(width, height, tileWidth, tileHeight, zoom) {
+  if (![width,height,tileWidth,tileHeight].every(n=>Number.isSafeInteger(n) && n > 0)) throw new Error("地図または部品の大きさを確認してください。");
+  readMapZoom(zoom);
+  const pixelsWide = Math.ceil(width * tileWidth * zoom), pixelsHigh = Math.ceil(height * tileHeight * zoom);
+  if (pixelsWide > MAP_VIEW_MAX_EDGE || pixelsHigh > MAP_VIEW_MAX_EDGE || pixelsWide * pixelsHigh > MAP_VIEW_MAX_PIXELS) {
+    throw new Error("この倍率では地図の表示が大きすぎます。倍率を下げるか「表示できる倍率にする」を押してください。");
+  }
+  return {width:pixelsWide,height:pixelsHigh};
+}
+function fitMapZoom(width, height, tileWidth, tileHeight) {
+  try { mapViewSize(width,height,tileWidth,tileHeight,2); return 2; } catch {}
+  const w=width*tileWidth, h=height*tileHeight;
+  const zoom=Math.min(2,MAP_VIEW_MAX_EDGE/w,MAP_VIEW_MAX_EDGE/h,Math.sqrt(MAP_VIEW_MAX_PIXELS/(w*h))) * .99;
+  mapViewSize(width,height,tileWidth,tileHeight,zoom);
+  return zoom;
+}
+function currentMapViewSize(zoom=state.ui.zoom) {
+  return mapViewSize(state.map.width,state.map.height,state.tileset.tileSize,state.tileset.tileHeight,zoom);
+}
+function refreshMapViewStatus() {
+  let issue="";
+  try { currentMapViewSize(readMapZoom(D("zoom").value)); } catch(error) { issue=error.message; }
+  const pending=!!issue || Number(D("zoom").value)!==state.ui.zoom;
+  D("zoom").setAttribute("aria-invalid",String(!!issue));
+  D("restoreMapZoom").disabled=mapViewBlocked || !pending;
+  D("fitMapView").hidden=!mapViewBlocked && !issue;
+  const status=D("mapViewStatus"), current=Number(state.ui.zoom.toPrecision(6));
+  status.hidden=D("mapViewRecovery").hidden=!mapViewBlocked && !pending;
+  status.dataset.state=mapViewBlocked ? "blocked" : issue ? "error" : pending ? "pending" : "ready";
+  status.textContent=mapViewBlocked ? `${mapViewError} 表示だけを止めています。地図・絵・入力中の設定は残っています。保存前に未反映の設定があれば反映してください。`
+    : issue ? `${issue} 現在は${current}倍の表示を保っています。修正するか「現在の倍率に戻す」を押してください。`
+    : pending ? `入力中です。現在は${current}倍の表示です。入力欄から離れると反映します。`
+    : `現在は${current}倍の表示です。倍率とグリッドの表示は保存データを変更しません。`;
+}
 function drawMap(animationElapsed=0){
   if(animationElapsed === 0) refreshMapSaveStatus();
   const { width, height, cells, start_position } = state.map;
+  let size;
+  try { size=currentMapViewSize(); mapViewBlocked=false; mapViewError=""; }
+  catch(error) { mapViewBlocked=true; mapViewError=error.message; mouseDown=false; state.ui.rectStart=null; }
   updatePaintControls();
+  refreshMapViewStatus();
+  mapCanvas.hidden=mapViewBlocked;
+  if(mapViewBlocked){
+    // Release the old picture and never allocate the rejected dimensions.
+    if(mapCanvas.width!==1) mapCanvas.width=1;
+    if(mapCanvas.height!==1) mapCanvas.height=1;
+    return;
+  }
   const { tileSize, tileHeight, tilesPerRow } = state.tileset;
   const image = mapTilesetMatches() ? state.tileset.image : null;
   const { zoom, showGrid } = state.ui;
 
-  mapCanvas.width = width * tileSize * zoom;
-  mapCanvas.height = height * tileHeight * zoom;
+  // A wide new width with the old tall height can exceed the area limit too.
+  if(mapCanvas.width!==size.width || mapCanvas.height!==size.height) mapCanvas.height=1;
+  mapCanvas.width = size.width;
+  mapCanvas.height = size.height;
   mapCtx.imageSmoothingEnabled = false;
   mapCtx.clearRect(0,0,mapCanvas.width, mapCanvas.height);
 
@@ -1072,23 +1134,45 @@ D("resizeMapBtn").addEventListener("click", async () => {
     D("mapSizeStatus").textContent = `大きさを変更できません: ${error.message}`;
   } finally { document.body.inert = wasInert; }
 });
-["zoom","showGrid"].forEach(id=>{
-  D(id).addEventListener("change", ()=>{
-    state.ui.zoom = parseInt(D("zoom").value,10)||state.ui.zoom;
-    state.ui.showGrid = D("showGrid").checked;
+D("zoom").addEventListener("input",refreshMapViewStatus);
+D("zoom").addEventListener("change", ()=>{
+  try {
+    const zoom=readMapZoom(D("zoom").value);
+    currentMapViewSize(zoom);
+    mouseDown=false; state.ui.rectStart=null; state.ui.zoom=zoom;
     drawMap();
-  });
+  } catch { refreshMapViewStatus(); }
+});
+D("restoreMapZoom").addEventListener("click", ()=>{
+  D("zoom").value=state.ui.zoom; refreshMapViewStatus();
+});
+D("restoreMapZoom").addEventListener("mousedown",event=>event.preventDefault());
+D("zoom").addEventListener("keydown",event=>{
+  if(event.key==="Escape"){event.preventDefault();D("zoom").value=state.ui.zoom;refreshMapViewStatus();}
+});
+D("fitMapView").addEventListener("click", ()=>{
+  try {
+    state.ui.zoom=fitMapZoom(state.map.width,state.map.height,state.tileset.tileSize,state.tileset.tileHeight);
+    D("zoom").value=state.ui.zoom; mouseDown=false; state.ui.rectStart=null;
+    drawMap();
+  } catch(error) { mapViewError=error.message; refreshMapViewStatus(); }
+});
+D("showGrid").addEventListener("change", ()=>{
+  state.ui.showGrid=D("showGrid").checked; drawMap();
 });
 
 /* =======================
    マップ編集（塗り・選択）
    ======================= */
 function cellAtCanvasPoint(clientX, clientY){
+  if(mapViewBlocked || !mapCanvas.clientWidth || !mapCanvas.clientHeight) return null;
   const { tileSize, tileHeight } = state.tileset;
   const { zoom } = state.ui;
   const rect = mapCanvas.getBoundingClientRect();
-  const mx = Math.floor((clientX - rect.left) / (tileSize * zoom));
-  const my = Math.floor((clientY - rect.top)  / (tileHeight * zoom));
+  const px=(clientX-rect.left-mapCanvas.clientLeft)*mapCanvas.width/mapCanvas.clientWidth;
+  const py=(clientY-rect.top-mapCanvas.clientTop)*mapCanvas.height/mapCanvas.clientHeight;
+  const mx = Math.floor(px / (tileSize * zoom));
+  const my = Math.floor(py / (tileHeight * zoom));
   if(mx<0||my<0||mx>=state.map.width||my>=state.map.height) return null;
   return state.map.cells.find(c=>c.x===mx && c.y===my);
 }
@@ -1383,6 +1467,7 @@ function gatherEvent(type){
    ツール切替
    ======================= */
 function setTool(t){
+  if(mapViewBlocked && ["paint","rect","picker","autotile","start"].includes(t)) return;
   if(t === "picker" && (defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches())) return;
   if(["paint","rect","autotile"].includes(t) && !hasPaintTile()) return;
   if(t === "autotile"){
