@@ -41,6 +41,10 @@
   #mapSaveStatus[data-state="dirty"], #mapSaveStatus[data-state="pending"] { border-color:#f0b44c; background:#30271a; color:#ffe6ba; }
   #mapSaveStatus[data-state="exported"] { border-color:#40d28b; background:#142c23; color:#c6f6dc; }
   #mapSaveStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
+  #localTilesetStatus { padding:10px; border-left:3px solid #6aa9ff; background:#152535; overflow-wrap:anywhere; }
+  #localTilesetStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; }
+  #localTilesetStatus[data-state="ready"] { border-color:#40d28b; background:#142c23; }
+  #localTilesetFiles label[aria-disabled="true"] { opacity:.5; cursor:wait; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -81,6 +85,7 @@
     <div class="panel">
       <p id="paintReadyStatus" class="dq-note" role="status">標準の絵を読み込んでいます…</p>
       <button class="btn primary" id="loadDefaultTilesBtn" hidden>標準の絵を読み込む</button>
+      <p><a class="btn" href="#localTilesetWorkflow">保存した部品を地図に使う</a></p>
       <div id="mapTilesetHelp" hidden>
         <p id="mapTilesetStatus" class="dq-note" role="status"></p>
         <button class="btn primary" id="loadMapTilesetBtn">この地図の絵を読み込む</button>
@@ -96,15 +101,22 @@
       <div id="manifestTileList" class="small"></div></details>
 
 
-      <details class="dq-advanced" id="localTilesetFiles"><summary>自分の部品セットを読み込む</summary><p id="localTilesetHint" class="dq-note">部品定義JSONを先に、対応する部品画像PNGを次に選びます。等間隔に並んだ画像だけを使う場合は、画像のみ読み込んで1枚の大きさを指定します。通常は選んだファイル名を地図の参照先にします。「PCの部品ファイルを選ぶ」から開いた場合は、地図に記録された参照先を保持します。</p>    <label class="btn">
-      画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden>
-    </label>
+      <details class="dq-advanced" id="localTilesetFiles"><summary>自分の部品セットを読み込む</summary>
+    <div id="localTilesetWorkflow" tabindex="-1">
+      <p class="dq-note">部品セットのZIPをPCで展開してください。① manifest.json → 読込完了 → ② セット全体のPNGの順に選びます。chipsフォルダーの1枚ずつのPNGは、ここでは使いません。</p>
+      <p id="localTilesetHint" class="small">通常は選んだ定義JSONのファイル名を地図の参照先にします。「PCの部品ファイルを選ぶ」から開いた場合は、地図に記録された参照先を保持します。</p>
+      <p id="localTilesetStatus" role="status" data-state="idle">① 部品定義JSONを開いてください。次に必要なPNGの名前と大きさを表示します。</p>
     <label class="btn">
-      部品定義JSONを開く <input type="file" id="tilesetManifestInput" accept="application/json,.json" hidden>
+      ① 部品定義JSONを開く <input type="file" id="tilesetManifestInput" accept="application/json,.json" aria-describedby="localTilesetStatus" hidden>
     </label>
-    <label class="btn">
-      部品画像PNGを開く <input type="file" id="tilesetAtlasInput" accept="image/png" hidden>
+    <label class="btn" id="localAtlasPicker">
+      ② 部品画像PNGを開く <input type="file" id="tilesetAtlasInput" accept="image/png" aria-describedby="localTilesetStatus" hidden>
     </label>
+      <p class="small">③ 上の一覧から絵を選び、<a href="#toolPaint">絵を塗る</a>で地図をクリックします。地図も「地図JSONを保存」で残してください。部品セットのZIPには地図の配置や仕掛けは入りません。</p>
+      <p class="small">再開は「保存した地図を開く」→「PCの部品ファイルを選ぶ」→同じ定義JSON・PNGの順です。地図JSONと部品セットを一緒に保管してください。</p>
+    </div>
+    <p class="small">等間隔の画像だけを使う場合は、下で画像を選び、1枚の大きさを指定します。</p>
+    <label class="btn">画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden></label>
 </details>
       <div class="row">
         <div>
@@ -495,6 +507,28 @@ let paintLoadError = "";
 let referencedTilesetLoading = false;
 let referencedTilesetError = "";
 let localTilesetBinding = null;
+let localTilesetLoad = null;
+
+function localTilesetNotice(state, text) {
+  const status = D("localTilesetStatus"); status.dataset.state = state; status.textContent = text;
+}
+function resetLocalTilesetLoad() {
+  localTilesetLoad = null;
+  localTilesetNotice("idle", "① 部品定義JSONを開いてください。次に必要なPNGの名前と大きさを表示します。");
+}
+function beginLocalTilesetLoad(kind, file) {
+  cancelDefaultAssetLoad();
+  const load = { kind, request:defaultAssetRequest, map:state.map };
+  localTilesetLoad = load;
+  localTilesetNotice("loading", `${file.name} を読み込んでいます。完了までお待ちください。`);
+  updatePaintControls();
+  return load;
+}
+function isCurrentLocalLoad(load) { return load === localTilesetLoad && load.request === defaultAssetRequest && load.map === state.map; }
+function finishLocalTilesetLoad(load, status, text) {
+  if (!isCurrentLocalLoad(load)) return false;
+  localTilesetLoad = null; localTilesetNotice(status, text); updatePaintControls(); return true;
+}
 
 function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
 function startMapAnimation(){
@@ -571,10 +605,13 @@ function referenceForLocalFile(file) {
   if (localTilesetBinding?.map === state.map && localTilesetBinding.reference === state.map.tileset) return localTilesetBinding.reference;
   return file.name;
 }
+function waitingForLocalAtlas() {
+  return !state.tileset.image && D("localTilesetStatus").dataset.state === "waiting";
+}
 function updateMapTilesetHelp() {
   const mismatch = !!state.tileset.image && !mapTilesetMatches();
   const needed = !!state.map.tileset;
-  const visible = referencedTilesetLoading || !!referencedTilesetError || mismatch || (needed && !state.tileset.image && !defaultAssetsLoading);
+  const visible = !localTilesetLoad && !waitingForLocalAtlas() && (referencedTilesetLoading || !!referencedTilesetError || mismatch || (needed && !state.tileset.image && !defaultAssetsLoading));
   D("mapTilesetHelp").hidden = !visible;
   D("loadMapTilesetBtn").disabled = !needed || referencedTilesetLoading;
   D("openMapTilesetFilesBtn").disabled = !needed || referencedTilesetLoading;
@@ -583,15 +620,17 @@ function updateMapTilesetHelp() {
     : referencedTilesetError ? `${referencedTilesetError} 必要な参照先: ${shortTilesetReference(state.map.tileset)}` : `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
 }
 function hasPaintTile(id = state.ui.currentTileId){
-  if(defaultAssetsLoading || referencedTilesetLoading || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
+  if(defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
   if(state.tileset.mode === "manifest") return state.tileset.tilesById.has(id);
   return id < state.tileset.tilesPerRow * Math.floor(state.tileset.image.height / state.tileset.tileSize);
 }
 function updatePaintControls(){
   updateMapTilesetHelp();
+  D("tilesetAtlasInput").disabled = !!localTilesetLoad || state.tileset.mode !== "manifest" || !state.tileset.manifest;
+  D("localAtlasPicker").setAttribute("aria-disabled", String(D("tilesetAtlasInput").disabled));
   const ready = hasPaintTile();
   D("toolPaint").disabled = D("toolRect").disabled = !ready;
-  D("toolPicker").disabled = defaultAssetsLoading || referencedTilesetLoading || !mapTilesetMatches();
+  D("toolPicker").disabled = defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || !mapTilesetMatches();
   const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
   D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
   D("autotileStatus").textContent = defaultAssetsLoading
@@ -610,16 +649,17 @@ function updatePaintControls(){
     setTool("select");
   }
   const status = D("paintReadyStatus");
-  status.dataset.state = defaultAssetsLoading ? "loading" : ready ? "ready" : "unavailable";
-  status.textContent = defaultAssetsLoading ? "標準の絵を読み込んでいます…" : ready
+  status.dataset.state = defaultAssetsLoading || localTilesetLoad ? "loading" : ready ? "ready" : "unavailable";
+  status.textContent = localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : ready
     ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
     : referencedTilesetLoading ? "この地図の絵を読み込んでいます…" : state.tileset.image && !mapTilesetMatches() ? "地図と一覧の絵が一致していません。下の「この地図の絵を読み込む」で合わせてください。" : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
-  D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || !!state.tileset.image || referencedTilesetLoading;
+  D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || !!state.tileset.image || referencedTilesetLoading || !!localTilesetLoad || waitingForLocalAtlas();
   for(const id of ["toolPaint","toolRect"]) D(id).setAttribute("aria-describedby", "paintReadyStatus");
   D("toolAutotile").setAttribute("aria-describedby", "autotileStatus");
 }
 function cancelDefaultAssetLoad(){
   defaultAssetRequest++;
+  resetLocalTilesetLoad();
   referencedTilesetLoading = false;
   referencedTilesetError = "";
   defaultAssetsLoading = false;
@@ -632,12 +672,12 @@ function cancelDefaultAssetLoad(){
 
 D("tilesetInput").addEventListener("change", e=>{
   const file = e.target.files[0]; if(!file) return;
-  cancelDefaultAssetLoad();
-  const request = defaultAssetRequest, reference = referenceForLocalFile(file);
+  e.target.value = "";
+  const reference = referenceForLocalFile(file), load = beginLocalTilesetLoad("image", file);
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = ()=>{
-    if (request !== defaultAssetRequest) { URL.revokeObjectURL(url); return; }
+    if (!isCurrentLocalLoad(load)) { URL.revokeObjectURL(url); return; }
     if (state.tileset.url?.startsWith("blob:")) URL.revokeObjectURL(state.tileset.url);
     state.tileset.reference = reference;
     state.map.tileset = reference; D("tilesetPath").value = reference;
@@ -659,11 +699,12 @@ D("tilesetInput").addEventListener("change", e=>{
     state.tileset.tilesPerRow = Math.max(1, Math.floor(img.width / ts));
     D("tilesPerRow").value = state.tileset.tilesPerRow;
     D("tilesetModeStatus").textContent = "等間隔の画像を使用中";
+    finishLocalTilesetLoad(load, "ready", `${file.name} を読み込みました。1枚の大きさを指定し、一覧から絵を選んで「絵を塗る」を押してください。`);
     renderManifestTileList();
     drawTileset();
     drawMap();
   };
-  img.onerror = ()=>{URL.revokeObjectURL(url);if(request === defaultAssetRequest){referencedTilesetError="画像を開けませんでした。対応する画像ファイルを選び直してください。";updatePaintControls();}};
+  img.onerror = ()=>{URL.revokeObjectURL(url);if(isCurrentLocalLoad(load)){referencedTilesetError="画像を開けませんでした。対応する画像ファイルを選び直してください。";finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込前の地図と絵は残しています。同じファイルも選び直せます。");}};
   img.src = url;
 });
 
@@ -716,12 +757,12 @@ D("manifestTileSearch").addEventListener("input",renderManifestTileList);
 D("manifestTileGroup").addEventListener("change",renderManifestTileList);
 D("tilesetManifestInput").addEventListener("change",async event=>{
   const file=event.target.files[0]; if(!file)return;
-  cancelDefaultAssetLoad();
-  const request = defaultAssetRequest, reference = referenceForLocalFile(file);
+  event.target.value = "";
+  const reference = referenceForLocalFile(file), load = beginLocalTilesetLoad("definition", file);
   try{
     const [{ parseTileset }, { resolveAnimationFrame }, { applyAutotileBrush }] = await Promise.all([import("./src/tileset-validation.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")]);
     const manifest=parseTileset(await file.text());
-    if(request !== defaultAssetRequest) return;
+    if(!isCurrentLocalLoad(load)) return;
     if(state.tileset.url?.startsWith("blob:")) URL.revokeObjectURL(state.tileset.url);
     state.tileset.image=null; state.tileset.url="";
     state.ui.currentTileId=manifest.tiles[0]?.id??-1; D("currentTileId").textContent=state.ui.currentTileId;
@@ -734,24 +775,30 @@ D("tilesetManifestInput").addEventListener("change",async event=>{
     D("tileSize").value=manifest.tile_size.width; D("tileSize").disabled=true; D("tilesPerRow").value="-";
     state.map.tileset=reference; D("tilesetPath").value=reference;
     localTilesetBinding = null;
-    renderManifestTileList(); await refreshManifestReferenceStatus(); drawTileset(); drawMap(); startMapAnimation();
-  }catch(error){if(request===defaultAssetRequest){referencedTilesetError=error.message;updatePaintControls();}}
+    stopMapAnimation();
+    finishLocalTilesetLoad(load, "waiting", `① ${file.name} を読み込みました。② ${manifest.atlas.image.split("/").pop() || "atlas.png"}（${manifest.atlas.width}×${manifest.atlas.height}px）を「部品画像PNGを開く」で選んでください。PNGが揃うと塗れます。`);
+    renderManifestTileList(); refreshManifestReferenceStatus(); drawTileset(); drawMap();
+  }catch(error){if(isCurrentLocalLoad(load)){referencedTilesetError=`部品定義JSONを開けませんでした。${error.message}`;finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込前の地図と絵は残しています。修正後、同じファイルを選び直してください。");}}
 });
 D("tilesetAtlasInput").addEventListener("change",event=>{
   const file=event.target.files[0]; if(!file)return;
-  cancelDefaultAssetLoad();
-  const request=defaultAssetRequest, manifest=state.tileset.manifest;
-  if(!manifest){referencedTilesetError="部品定義JSONを先に選んでください。";updatePaintControls();return;}
+  event.target.value = "";
+  if(localTilesetLoad?.kind === "definition") return;
+  const manifest=state.tileset.manifest;
+  if(!manifest || state.tileset.mode !== "manifest"){localTilesetNotice("error","① 部品定義JSONを先に選び、読込完了後に② PNGを選んでください。");return;}
+  const load = beginLocalTilesetLoad("atlas", file);
   const url=URL.createObjectURL(file),image=new Image();
   image.onload=()=>{
-    if(request!==defaultAssetRequest || manifest!==state.tileset.manifest){URL.revokeObjectURL(url);return;}
+    if(!isCurrentLocalLoad(load) || manifest!==state.tileset.manifest){URL.revokeObjectURL(url);return;}
     if(image.width!==manifest.atlas.width||image.height!==manifest.atlas.height){
-      URL.revokeObjectURL(url);referencedTilesetError=`部品画像の大きさが違います。必要な大きさは${manifest.atlas.width}×${manifest.atlas.height}pxです。`;updatePaintControls();return;
+      URL.revokeObjectURL(url);referencedTilesetError=`部品画像の大きさが違います。必要な大きさは${manifest.atlas.width}×${manifest.atlas.height}pxです。`;finishLocalTilesetLoad(load,"error",referencedTilesetError+` ${manifest.atlas.image} を選び直してください。読込済みの定義と絵は残しています。`);return;
     }
     if(state.tileset.url?.startsWith("blob:"))URL.revokeObjectURL(state.tileset.url);
-    state.tileset.image=image;state.tileset.url=url;drawTileset();drawMap();refreshManifestReferenceStatus();startMapAnimation();
+    state.tileset.image=image;state.tileset.url=url;
+    finishLocalTilesetLoad(load,"ready",`② ${file.name} を読み込みました。③ 一覧から使う絵を選び、「絵を塗る」で地図をクリックしてください。地図JSONと部品セットの両方を保管すると再開できます。`);
+    drawTileset();drawMap();refreshManifestReferenceStatus();startMapAnimation();
   };
-  image.onerror=()=>{URL.revokeObjectURL(url);if(request===defaultAssetRequest){referencedTilesetError="部品画像を開けませんでした。PNGを選び直してください。";updatePaintControls();}};
+  image.onerror=()=>{URL.revokeObjectURL(url);if(isCurrentLocalLoad(load)){referencedTilesetError="部品画像を開けませんでした。PNGを選び直してください。";finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込済みの定義と絵は残しています。同じファイルも選び直せます。");}};
   image.src=url;
 });
 
@@ -1531,6 +1578,7 @@ async function loadBuiltinAssets(replaceMap = false){
   if(replaceMap && !confirmMapReplacement("見本の地図に置き換える")) return;
   const replacementCheckpoint=replaceMap ? mapReplacementCheckpoint() : null;
   referencedTilesetLoading=false; referencedTilesetError=""; localTilesetBinding=null;
+  resetLocalTilesetLoad();
   if (replaceMap) cancelMapFileRead();
   defaultMapLoadPending = replaceMap;
   const request = ++defaultAssetRequest;
