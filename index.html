@@ -35,6 +35,8 @@
   .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
   .dangerText { color:#ff6b6b; }
   [aria-invalid="true"] { outline:2px solid #ff9e80; outline-offset:2px; }
+  #cellInputErrors { list-style:none; padding:0; max-height:160px; overflow:auto; }
+  #cellInputErrors .btn { max-width:100%; text-align:left; overflow-wrap:anywhere; margin-bottom:5px; }
   #mapFormErrors { margin:8px 0; padding-left:20px; max-height:160px; overflow:auto; }
   #mapFormErrors .btn { text-align:left; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
   #mapSaveStatus { margin:8px 14px; padding:10px 12px; border-left:4px solid #6aa9ff; background:#152535; color:#dbeafe; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
@@ -74,6 +76,7 @@
 </div>
 <div id="cellDraftNotice" class="dq-note" hidden style="margin:10px 14px">
   <p id="cellDraftMessage" role="status"></p>
+  <ul id="cellInputErrors" aria-label="直す必要があるマス設定" hidden></ul>
   <div class="toolrow">
     <button class="btn primary" id="applyCellDraftBtn">入力した設定をこのマスに反映</button>
     <button class="btn" id="discardCellDraftBtn">入力を元に戻す</button>
@@ -237,7 +240,8 @@
         </div>
 
         <label>置く絵の番号</label>
-        <input type="number" id="cell_tile_id" min="0">
+        <input type="number" id="cell_tile_id" min="0" step="1" required aria-describedby="cellTileHelp">
+        <p id="cellTileHelp" class="small muted">入力必須：0以上の整数です。0も絵の番号で、絵を消す指定ではありません。通常は一覧から絵を選び、地図に塗って変更できます。</p>
         <p id="selectedTileProblem" class="dq-note" role="status" hidden></p>
 
         <label>地形の種類</label>
@@ -254,14 +258,17 @@
 
         <label>このマスで使う敵の表の名前</label>
         <input type="text" id="cell_encounter_zone" placeholder="plains / forest ...">
+        <p class="small muted">空欄で省略できます。指定する場合は、地図全体の「出現する敵の表」に用意した名前を入力します。</p>
         <div class="row">
           <div>
             <label>このマスの敵の出やすさ</label>
-            <input type="number" id="cell_encounter_rate" min="0" max="255" value="0">
+            <input type="number" id="cell_encounter_rate" min="0" max="255" step="1" value="0" required aria-describedby="cellRateHelp">
+            <p id="cellRateHelp" class="small muted">入力必須：0〜255の整数です。0を設定するときも、空欄にせず0と入力します。</p>
           </div>
           <div>
             <label>1歩ごとに受けるダメージ</label>
-            <input type="number" id="cell_damage_per_step" min="0" value="0">
+            <input type="number" id="cell_damage_per_step" min="0" step="1" value="0" required aria-describedby="cellDamageHelp">
+            <p id="cellDamageHelp" class="small muted">入力必須：0以上の整数です。ダメージなしは0と入力します。</p>
           </div>
         </div>
 
@@ -1327,6 +1334,61 @@ mapCanvas.addEventListener("mousemove", e=>{
    選択セル → プロパティパネル
    ======================= */
 let cellFormBaseline = "";
+let cellValidationAttempted = false;
+let cellInputIssues = [];
+function readCellInteger(value, label, required=true, max=Number.MAX_SAFE_INTEGER){
+  const text=String(value).trim();
+  if(!text){
+    if(!required) return undefined;
+    throw new Error(`${label}は入力必須です。0を設定する場合も0と入力してください。`);
+  }
+  const number=Number(text);
+  const [coefficient,exponent="0"]=text.replace(/^[+-]/,"").toLowerCase().split("e");
+  const fractionPlaces=(coefficient.split(".")[1] || "").length-Number(exponent);
+  const digits=coefficient.replace(".","");
+  // Number() can round a tiny fraction to an integer (or underflow to zero).
+  // Check the decimal digits as entered too, without constructing huge powers.
+  const hasFraction=fractionPlaces>0 && /[1-9]/.test(digits.slice(-Math.min(fractionPlaces,digits.length)));
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) || hasFraction || !Number.isSafeInteger(number) || number<0 || number>max){
+    const range=max===Number.MAX_SAFE_INTEGER ? "0以上" : `0〜${max}`;
+    throw new Error(number>max ? `${label}の数が大きすぎます。${max}以下の整数にしてください。` : `${label}は${range}の整数で入力してください。小数は使えません。`);
+  }
+  return number;
+}
+function readCellInputIssues(){
+  const issues=[];
+  for(const input of D("cellSettings").querySelectorAll("input:not(:disabled),select:not(:disabled)")){
+    const label=input.labels?.[0]?.textContent || "入力欄";
+    if(input.type==="number"){
+      try {
+        if(input.validity.badInput) throw new Error(`${label}は整数で入力してください。`);
+        readCellInteger(input.value,label,input.required,input.max ? Number(input.max) : Number.MAX_SAFE_INTEGER);
+      } catch(error) {issues.push({field:input.id,message:error.message});}
+    } else if(!input.checkValidity() || (input.required && !input.value.trim())){
+      issues.push({field:input.id,message:`${label}を入力してください。空白だけでは反映できません。`});
+    }
+  }
+  return issues;
+}
+function updateCellInputIssues(issues){
+  // Keep correction buttons alive when blur/change repeats the same issues.
+  if(JSON.stringify(issues)===JSON.stringify(cellInputIssues)) return;
+  cellInputIssues=issues;
+  const list=D("cellInputErrors");list.replaceChildren();list.hidden=!issues.length;
+  for(const input of D("cellSettings").querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
+  for(const issue of issues){
+    D(issue.field).setAttribute("aria-invalid","true");
+    const item=document.createElement("li"),button=document.createElement("button");
+    button.type="button";button.className="btn";button.dataset.field=issue.field;
+    button.textContent=`この欄を直す：${issue.message}`;
+    button.addEventListener("click",()=>focusMapFormField(issue.field));
+    item.append(button);list.append(item);
+  }
+}
+function resetCellInputValidation(){
+  cellValidationAttempted=false;
+  updateCellInputIssues([]);
+}
 function cellFormSnapshot(){
   return JSON.stringify(Array.from(D("cellSettings").querySelectorAll("input:not(:disabled),select,textarea"),
     input => [input.id, input.value]));
@@ -1335,10 +1397,14 @@ function hasCellDraft(){
   return !!state.ui.selectedCell && cellFormSnapshot() !== cellFormBaseline;
 }
 function updateCellDraftStatus(message = ""){
+  if(cellValidationAttempted) updateCellInputIssues(readCellInputIssues());
   const dirty = hasCellDraft(), cell = state.ui.selectedCell;
-  D("cellDraftNotice").hidden = !dirty;
+  D("cellDraftNotice").hidden = !dirty && !cellInputIssues.length;
   D("discardCellBtn").disabled = !dirty;
-  if(dirty){
+  if(cellInputIssues.length){
+    D("cellSelectionHint").textContent = "反映できません。入力と地図は保持しています。上の案内から直す欄へ移動できます。";
+    D("cellDraftMessage").textContent = message || "反映できません。下の項目を押して直してください。地図と入力は保持しています。";
+  } else if(dirty){
     const text = `未反映：左から ${cell.x}、上から ${cell.y} のマスの入力は、まだ地図に反映されていません。`;
     D("cellSelectionHint").textContent = text;
     D("cellDraftMessage").textContent = message || text + " 反映するか、入力を元に戻してください。";
@@ -1359,6 +1425,7 @@ window.addEventListener("beforeunload", event => {
   if(hasUnsavedMapWork()){ event.preventDefault(); event.returnValue = ""; }
 });
 function clearCellSelection(){
+  resetCellInputValidation();
   state.ui.selectedCell = null;
   refreshSelectedTileProblem();
   cellFormBaseline = "";
@@ -1368,6 +1435,7 @@ function clearCellSelection(){
 }
 function selectCell(cell, focus=true, broadcast=true){
   if(!requireAppliedCellDraft("マスの選択")) return;
+  resetCellInputValidation();
   D("cellSettings").disabled = false;
   D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）`;
   state.ui.selectedCell = cell;
@@ -1391,21 +1459,21 @@ function selectCell(cell, focus=true, broadcast=true){
 
 function applyCellSettings(){
   const original = state.ui.selectedCell; if(!original) return;
-  // Validate a separate candidate before changing the map or its selected cell.
-  const c = {...original};
-  const invalidInput = Array.from(D("cellSettings").querySelectorAll("input,select")).find(input => !input.checkValidity());
-  if(invalidInput){
-    const label = invalidInput.labels?.[0]?.textContent || "入力欄";
-    updateCellDraftStatus(`反映できません。${label}を確認してください。必須項目を入力し、数値は指定範囲の整数にしてください。地図と入力は保持しています。`);
-    invalidInput.reportValidity();
+  cellValidationAttempted=true;
+  updateCellInputIssues(readCellInputIssues());
+  if(cellInputIssues.length){
+    updateCellDraftStatus("反映できません。"+cellInputIssues[0].message+" 下の項目を押して直してください。地図と入力は保持しています。");
+    D("cellDraftNotice").scrollIntoView({block:"nearest"});
     return;
   }
-  c.tile_id = parseInt(D("cell_tile_id").value,10)||0;
+  // Validate a separate candidate before changing the map or its selected cell.
+  const c = {...original};
+  c.tile_id = readCellInteger(D("cell_tile_id").value,"置く絵の番号");
   c.terrain = D("cell_terrain").value;
   c.passable = (D("cell_passable").value === "true");
   c.encounter_zone = D("cell_encounter_zone").value || undefined;
-  c.encounter_rate = parseInt(D("cell_encounter_rate").value,10)||0;
-  c.damage_per_step = parseInt(D("cell_damage_per_step").value,10)||0;
+  c.encounter_rate = readCellInteger(D("cell_encounter_rate").value,"このマスの敵の出やすさ",true,255);
+  c.damage_per_step = readCellInteger(D("cell_damage_per_step").value,"1歩ごとに受けるダメージ");
 
   const et = D("cell_event_type").value;
   if(et){
@@ -1421,6 +1489,7 @@ function applyCellSettings(){
   }
   Object.assign(original,c);
   if(!c.event) delete original.event;
+  resetCellInputValidation();
   cellFormBaseline = cellFormSnapshot();
   updateCellDraftStatus();
   D("cellSelectionHint").textContent = `設定を反映しました：左から ${c.x}、上から ${c.y} のマス。ファイル保存で変更を残せます。`;
@@ -1502,6 +1571,15 @@ function renderEventFields(type, current){
     D(id).required = true;
     D(id).title = "この項目は入力が必要です。";
   }
+  for(const input of wrap.querySelectorAll('input[type="number"]')){
+    input.step="1";
+    const hint=document.createElement("p");hint.className="small muted";hint.style.gridColumn="1 / -1";
+    hint.id=input.id+"Help";input.setAttribute("aria-describedby",hint.id);
+    hint.textContent=input.id==="gold" ? "任意：空欄でお金の指定を省略できます。指定する場合は0以上の整数です。0はお金なしです。"
+      : input.id==="price" ? "入力必須：0以上の整数です。無料にする場合は0と入力してください。"
+      : "入力必須：0以上の整数です。移動先の地図の左上が横0・縦0です。移動先の地図に存在するマスを指定してください。";
+    input.after(hint);
+  }
 }
 
 function gatherEvent(type){
@@ -1513,7 +1591,7 @@ function gatherEvent(type){
       if(v==="false") return false;
       return v;
     }
-    if(el.type==="number") return parseInt(el.value,10)||0;
+    if(el.type==="number") return readCellInteger(el.value,el.labels?.[0]?.textContent || "数値",el.required);
     return el.value||undefined;
   };
   const base = { type };
