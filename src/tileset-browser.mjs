@@ -359,7 +359,7 @@ $("addBlankTile").onclick = () => {
   try {
     const base = manifest ?? newSliceTileset();
     const { width: w, height: h } = base.tile_size;
-    assertAtlasSize(w, h);
+    checkCanvasSize(w, h, manifest ? ["manifestFile"] : ["sliceW", "sliceH"]);
     addTilePixels(base, [{ name: "空白", tags: [], group: "", rect: { x: 0, y: 0, w, h } }],
       [new Uint8ClampedArray(w * h * 4)]);
     message(`空白の部品を追加しました：番号 ${selectedId}`);

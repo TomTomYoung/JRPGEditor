@@ -1393,5 +1393,25 @@ class AssetLibraryTests(unittest.TestCase):
         self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
         self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
 
+    def test_62_oversized_blank_tile_guides_to_dimensions_and_can_be_corrected(self):
+        page=self.page; page.goto(self.base+'tileset.html')
+        page.locator('#sliceW').fill('16384'); page.locator('#sliceH').fill('16384')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tilesetInputErrorText')).to_contain_text('16777216画素以内')
+        expect(page.locator('#sliceW')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#sliceH')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#tileLibrary button')).to_have_count(0)
+        page.locator('#tilesetInputErrorLinks button').first.click()
+        expect(page.locator('#sliceW')).to_be_focused()
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tilesetInputError')).to_be_hidden()
+        expect(page.locator('#tileLibrary button')).to_have_count(1)
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); tile=doc['tiles'][0]
+            self.assertEqual(tile['rect']['w'],8); self.assertEqual(tile['rect']['h'],8)
+            chip=Image.open(io.BytesIO(bundle.read(f"chips/{tile['id']}.png"))).convert('RGBA')
+            self.assertEqual(chip.tobytes(),Image.new('RGBA',(8,8),(0,0,0,0)).tobytes())
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
