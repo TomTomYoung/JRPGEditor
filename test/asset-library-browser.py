@@ -356,7 +356,17 @@ class AssetLibraryTests(unittest.TestCase):
         self.page.locator('#packColumns').fill('2')
 
     def upload_json(self, selector, name, value):
-        self.page.locator(selector).set_input_files({'name': name, 'mimeType':'application/json', 'buffer':json.dumps(value).encode()})
+        if selector != '#manifestFile':
+            self.page.locator(selector).set_input_files({'name': name, 'mimeType':'application/json', 'buffer':json.dumps(value).encode()})
+            return
+        # These existing roundtrips deliberately replace their document.
+        accept=lambda dialog:dialog.accept()
+        self.page.on('dialog',accept)
+        try:
+            self.page.locator('#message').evaluate("e=>e.textContent=''")
+            self.page.locator(selector).set_input_files({'name': name, 'mimeType':'application/json', 'buffer':json.dumps(value).encode()})
+            expect(self.page.locator('#message')).to_contain_text('部品定義を読み込みました')
+        finally: self.page.remove_listener('dialog',accept)
 
     def download_bytes(self, button):
         with self.page.expect_download() as event:
@@ -1058,6 +1068,179 @@ class AssetLibraryTests(unittest.TestCase):
         expect(page.locator('#moveSelectedTiles')).to_be_disabled()
         self.assertEqual(json.loads(self.download_bytes('#exportManifest')),changed)
         self.assertFalse(self.errors)
+
+    def tile_save_state(self):
+        return self.page.locator('#tilesetSaveStatus')
+
+    def paint_first_tile(self,color='#00ff00'):
+        self.page.locator('#chipTool').select_option('pen')
+        self.page.locator('#chipColor').fill(color)
+        self.page.locator('#chipCanvas').click(position={'x':6,'y':6})
+
+    def tile_leave_blocked(self):
+        return self.page.evaluate('() => {const e=new Event("beforeunload",{cancelable:true});dispatchEvent(e);return e.defaultPrevented;}')
+
+    def test_47_tileset_save_scope_tracks_pixels_definitions_and_undo(self):
+        self.load_tile_fixture(); page=self.page
+        self.assertFalse(self.tile_leave_blocked())
+        page.locator('#atlasZoom').fill('3'); page.locator('#chipZoom').fill('16')
+        page.locator('#tileLibrary button').nth(1).click(); page.locator('#tileLibrary button').first.click()
+        expect(self.tile_save_state()).to_have_attribute('data-state','opened')
+        self.paint_first_tile(); self.assertTrue(self.tile_leave_blocked())
+        page.locator('#chipUndo').click(); self.assertFalse(self.tile_leave_blocked())
+        page.locator('#chipRedo').click()
+        page.locator('#tileName').fill('草地の部品'); page.locator('#applyProperties').click()
+        self.download_bytes('#exportTile')
+        expect(self.tile_save_state()).to_have_attribute('data-state','dirty')
+        expect(self.tile_save_state()).to_contain_text('セット全体を再開できません')
+        doc=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(doc['tiles'][0]['name'],'草地の部品')
+        expect(self.tile_save_state()).to_have_attribute('data-state','dirty')
+        png=Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA')
+        self.assertEqual(png.getpixel((0,0)),(0,255,0,255))
+        expect(self.tile_save_state()).to_have_attribute('data-state','exported')
+        self.assertFalse(self.tile_leave_blocked())
+
+    def test_48_tileset_replacement_cancel_preserves_pixels_and_invalid_files_preserve_history(self):
+        self.load_tile_fixture(); page=self.page
+        original=json.loads(self.download_bytes('#exportManifest'))
+        self.paint_first_tile()
+        before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+        page.locator('#manifestFile').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{broken'})
+        expect(page.locator('#message')).to_have_class('message error')
+        self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+        page.once('dialog',lambda d:d.dismiss())
+        payload={'name':'same-name.json','mimeType':'application/json','buffer':json.dumps(original).encode()}
+        page.locator('#manifestFile').set_input_files(payload)
+        expect(page.locator('#message')).to_contain_text('読込を取り消しました')
+        self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+        expect(page.locator('#chipUndo')).to_be_enabled()
+        page.once('dialog',lambda d:d.accept()); page.locator('#manifestFile').set_input_files(payload)
+        expect(page.locator('#message')).to_contain_text('部品定義を読み込みました')
+        expect(self.tile_save_state()).to_contain_text('部品画像PNGが未読込')
+        expect(page.locator('#chipUndo')).to_be_disabled()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+
+    def test_49_atlas_replace_cancel_keeps_drawing_and_metadata_stays_unsaved(self):
+        self.load_tile_fixture(); page=self.page
+        self.paint_first_tile(); page.locator('#tileName').fill('新しい名前'); page.locator('#applyProperties').click()
+        before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+        stream=io.BytesIO(); Image.new('RGBA',(17,8),'cyan').save(stream,format='PNG')
+        payload={'name':'atlas.png','mimeType':'image/png','buffer':stream.getvalue()}
+        page.once('dialog',lambda d:d.dismiss()); page.locator('#atlasFile').set_input_files(payload)
+        expect(page.locator('#message')).to_contain_text('画像の読込を取り消しました')
+        self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+        page.once('dialog',lambda d:d.accept()); page.locator('#atlasFile').set_input_files(payload)
+        expect(page.locator('#message')).to_contain_text('部品画像を読み込みました')
+        expect(self.tile_save_state()).to_have_attribute('data-state','dirty')
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)),(0,255,255,255))
+        doc=json.loads(self.download_bytes('#exportManifest')); self.assertEqual(doc['tiles'][0]['name'],'新しい名前')
+        self.assertFalse(self.tile_leave_blocked())
+
+    def test_50_bundle_captures_one_version_and_does_not_clear_later_edits(self):
+        self.load_tile_fixture(); page=self.page
+        page.evaluate('''() => {
+          const original=HTMLCanvasElement.prototype.toBlob;
+          HTMLCanvasElement.prototype.toBlob=function(callback,...args){
+            HTMLCanvasElement.prototype.toBlob=original;
+            window.releaseTileBlob=()=>original.call(this,callback,...args);
+          };
+        }''')
+        page.locator('#exportBundle').click(); page.wait_for_function('typeof window.releaseTileBlob==="function"')
+        self.paint_first_tile(); page.locator('#tileName').fill('書出し中に変更'); page.locator('#applyProperties').click()
+        with page.expect_download() as event: page.evaluate('window.releaseTileBlob()')
+        with zipfile.ZipFile(event.value.path()) as bundle:
+            doc=json.loads(bundle.read('manifest.json'))
+            self.assertNotEqual(doc['tiles'][0].get('name'),'書出し中に変更')
+            atlas=Image.open(io.BytesIO(bundle.read('atlas.png'))).convert('RGBA')
+            chip=Image.open(io.BytesIO(bundle.read('chips/2.png'))).convert('RGBA')
+            self.assertEqual(chip.getpixel((0,0)),(255,0,0,255))
+            self.assertEqual(atlas.crop((0,0,8,8)).tobytes(),chip.tobytes())
+        expect(self.tile_save_state()).to_have_attribute('data-state','dirty')
+        latest=self.download_bytes('#exportBundle')
+        expect(self.tile_save_state()).to_have_attribute('data-state','exported')
+        self.assertFalse(self.tile_leave_blocked())
+        with zipfile.ZipFile(io.BytesIO(latest)) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); atlas=bundle.read('atlas.png')
+            self.upload_json('#manifestFile','manifest.json',doc)
+            page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas})
+            expect(page.locator('#message')).to_contain_text('部品画像を読み込みました')
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),doc)
+            self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)),(0,255,0,255))
+
+    def test_51_late_atlas_cannot_fill_a_different_opened_definition(self):
+        self.load_tile_fixture(); page=self.page
+        original=json.loads(self.download_bytes('#exportManifest'))
+        page.evaluate('''() => {
+          const original=FileReader.prototype.readAsDataURL;
+          FileReader.prototype.readAsDataURL=function(file){
+            FileReader.prototype.readAsDataURL=original;
+            window.releaseTileRead=()=>original.call(this,file);
+          };
+        }''')
+        stream=io.BytesIO(); Image.new('RGBA',(17,8),'cyan').save(stream,format='PNG')
+        page.locator('#atlasFile').set_input_files({'name':'old.png','mimeType':'image/png','buffer':stream.getvalue()})
+        page.wait_for_function('typeof window.releaseTileRead==="function"')
+        replacement=dict(original,tileset_id='replacement')
+        self.upload_json('#manifestFile','replacement.json',replacement)
+        page.evaluate('window.releaseTileRead()')
+        page.wait_for_function('document.querySelector("#atlasFile").value === ""')
+        expect(self.tile_save_state()).to_contain_text('部品画像PNGが未読込')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),replacement)
+        page.locator('#exportBundle').click()
+        expect(page.locator('#message')).to_have_class('message error')
+        self.assertFalse(self.tile_leave_blocked())
+
+    def test_52_pending_properties_and_rules_require_apply_or_explicit_revert(self):
+        self.load_tile_fixture(); page=self.page; downloads=[]; page.on('download',lambda d:downloads.append(d))
+        page.locator('#tileName').fill('未反映の名前')
+        page.locator('#exportBundle').click(); expect(self.tile_save_state()).to_have_attribute('data-state','draft')
+        page.locator('#tileLibrary button').nth(1).click(); expect(page.locator('#tileId')).to_have_value('2')
+        expect(page.locator('#tileName')).to_have_value('未反映の名前'); self.assertEqual(downloads,[])
+        self.assertTrue(self.tile_leave_blocked())
+        page.locator('#applyProperties').click(); self.download_bytes('#exportBundle')
+        self.assertFalse(self.tile_leave_blocked())
+        page.locator('#animationId').fill('walk'); page.locator('#animationFrames').fill('2,9')
+        page.locator('#animationDurations').fill('100,100'); page.locator('#saveAnimation').click()
+        page.locator('#autotileId').fill('edge'); page.locator('#autotileMembers').fill('{bad')
+        page.locator('#saveAutotile').click(); expect(self.tile_save_state()).to_have_attribute('data-state','draft')
+        count=len(downloads); page.locator('#exportManifest').click(); self.assertEqual(len(downloads),count)
+        page.locator('#discardTilesetDrafts').click()
+        expect(page.locator('#autotileMembers')).to_have_value('')
+        doc=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(doc['animations'][0]['id'],'walk'); self.assertEqual(doc['tiles'][0]['name'],'未反映の名前')
+        self.assertEqual(doc['autotiles'],[])
+
+    def test_53_failed_download_and_png_conversion_keep_edits_and_allow_retry(self):
+        self.load_tile_fixture(); page=self.page; self.paint_first_tile()
+        page.evaluate('''() => {
+          window.nativeTileDownload=HTMLAnchorElement.prototype.click;
+          HTMLAnchorElement.prototype.click=function(){if(this.download)throw new Error('download blocked');return window.nativeTileDownload.call(this);};
+        }''')
+        page.locator('#exportBundle').click(); expect(self.tile_save_state()).to_have_attribute('data-state','error')
+        self.assertTrue(self.tile_leave_blocked())
+        page.evaluate('() => { HTMLAnchorElement.prototype.click=window.nativeTileDownload; }')
+        page.evaluate('''() => {
+          const native=HTMLCanvasElement.prototype.toBlob;
+          HTMLCanvasElement.prototype.toBlob=function(callback){HTMLCanvasElement.prototype.toBlob=native;callback(null);};
+        }''')
+        page.locator('#exportAtlas').click(); expect(page.locator('#message')).to_contain_text('PNG画像への変換に失敗')
+        self.assertTrue(self.tile_leave_blocked())
+        self.download_bytes('#exportBundle'); self.assertFalse(self.tile_leave_blocked())
+        expect(self.tile_save_state()).to_have_attribute('data-state','exported')
+
+    def test_54_tileset_save_and_pending_guidance_fit_390_pixels(self):
+        self.load_tile_fixture(); page=self.page; page.set_viewport_size({'width':390,'height':844})
+        self.paint_first_tile(); self.download_bytes('#exportTile')
+        for selector in ('#tilesetSaveStatus','#exportBundle'):
+            element=page.locator(selector); element.scroll_into_view_if_needed(); box=element.bounding_box()
+            self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+            self.assertGreaterEqual(box['y'],0); self.assertLessEqual(box['y']+box['height'],844)
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'tileset-save-status-390.png'),full_page=True)
+        page.locator('#tileName').fill('狭い画面の未反映入力'); page.locator('#exportBundle').click()
+        page.locator('#revealTilesetDraft').click(); expect(page.locator('#tileName')).to_be_focused()
+        page.locator('#discardTilesetDrafts').click(); expect(page.locator('#tilesetDraftStatus')).to_be_hidden()
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

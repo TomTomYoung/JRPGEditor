@@ -9,6 +9,7 @@ import { removeAutotile, upsertAutotile } from "./tileset-autotile.mjs";
 import { buildSeamPreview } from "./tileset-seam-preview.mjs";
 import { indexAtlasSlots, emptyAtlasSlot, emptyAtlasSlotAtPoint, listEmptyAtlasSlots, moveTileToEmptySlot, appendTileAtEmptySlot } from "./tileset-atlas-slots.mjs";
 
+import { TilesetSaveState } from "./tileset-save-state.mjs";
 import { deleteUnusedTile, readUsageMaps } from "./tileset-map-refs.mjs";
 
 const $=id=>document.getElementById(id); let manifest=null,atlasImage=null,sliceImage=null,slices=[],selectedId=null,swapFrom=null,dirty=false; const pixelsById=new Map(), selectedIds=new Set();
@@ -67,11 +68,63 @@ function resetUsage() {
   updateUsage();
 }
 function message(text,error=false){$("message").textContent=text;$("message").classList.toggle("error",error)}
-function setDirty(value=true){dirty=value;$("dirtyState").textContent=value?"変更あり（保存は出力ボタンから）":"変更なし";$("dirtyState").classList.toggle("dirty",value)}
-window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=""}});
+const saveState = new TilesetSaveState();
+const savedPixelStrings = new WeakMap();
+function pixelString(pixels) {
+  if (!pixels) return null;
+  if (!savedPixelStrings.has(pixels)) {
+    let value = "";
+    for (let i = 0; i < pixels.length; i += 8192) value += String.fromCharCode(...pixels.subarray(i, i + 8192));
+    savedPixelStrings.set(pixels, btoa(value));
+  }
+  return savedPixelStrings.get(pixels);
+}
+function saveParts() {
+  if (!manifest) return { definition: null, pixels: null };
+  return { definition: JSON.stringify(manifest), pixels: pixelsById.size === manifest.tiles.length
+    ? JSON.stringify([manifest.atlas.width, manifest.atlas.height, manifest.tiles.map(tile => [tile.rect, pixelString(pixelsById.get(tile.id))])]) : null };
+}
+function setDirty() {
+  const parts = saveParts(), changes = saveState.changed(parts);
+  dirty = saveState.dirty(parts);
+  const pending = pendingDrafts();
+  $("dirtyState").textContent = pending.length ? "設定の入力をまだ反映していません" : dirty ? "未保存の変更あり" : "変更なし";
+  $("dirtyState").classList.toggle("dirty", dirty || pending.length > 0);
+  const status = $("tilesetSaveStatus");
+  status.dataset.state = pending.length ? "draft" : dirty ? "dirty" : saveState.last ? "exported" : "opened";
+  let text = !manifest ? "まず部品定義JSONと画像PNGを開くか、画像を切り分けて追加してください。"
+    : dirty ? `未保存：${[changes.definition && "部品の名前・番号・位置・接続などの定義", changes.pixels && "部品の絵"].filter(Boolean).join("、")}。`
+    : "開いた内容・書き出した内容から変更していません。";
+  if (manifest && parts.pixels === null) text += " 対応する部品画像PNGが未読込です。";
+  text += " 続きを編集するには、定義JSONと部品画像PNGの両方が必要です。「部品セットをZIP保存」でまとめて残せます。";
+  if (saveState.last) text += ` 最後にダウンロードを開始：${saveState.last.filename}。保存先でファイルを確認してください。`;
+  if (saveState.last?.scope === "chip") text += " この部品だけのPNGではセット全体を再開できません。";
+  status.textContent = pending.length ? "入力中の設定がまだ部品セットに反映されていません。設定の反映または取消をしてから保存してください。" : text;
+  $("tilesetDraftStatus").hidden = !pending.length;
+  $("tilesetDraftText").textContent = pending.length ? `未反映：${pending.map(key => draftGroups[key].label).join("、")}。入力先の反映ボタンを押すか、元に戻してから操作し直してください。` : "";
+}
+function confirmReplacement(scope) {
+  const changes = saveState.changed(saveParts());
+  if (!(scope === "pixels" ? changes.pixels : changes.definition || changes.pixels)) return true;
+  return confirm(`${scope === "pixels" ? "部品の絵" : "部品セット"}に未保存の変更があります。読み込むと今の内容を置き換えます。\n保存する場合はキャンセルし、「部品セットをZIP保存」を使ってください。\n保存せず置き換える場合はOKを押してください。`);
+}
+function recordExport(checkpoint, filename, scope) {
+  if (saveState.exported(checkpoint, filename, scope)) setDirty();
+}
+function exportFailed(error) {
+  $("tilesetSaveStatus").dataset.state = "error";
+  $("tilesetSaveStatus").textContent = `書き出せませんでした。編集内容は残っています。${error.message} 修正後にもう一度保存してください。`;
+  message(error.message, true);
+}
+window.addEventListener("beforeunload", event => { if (saveState.dirty(saveParts()) || pendingDrafts().length) { event.preventDefault(); event.returnValue = ""; } });
 function readFile(file,kind="text"){return new Promise((resolve,reject)=>{const r=new FileReader;r.onerror=()=>reject(r.error);r.onload=()=>resolve(r.result);kind==="url"?r.readAsDataURL(file):r.readAsText(file)})}
 function loadImage(url){return new Promise((resolve,reject)=>{const image=new Image;image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("画像を読み込めません"));image.src=url})}
-function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(blob, name) {
+  if (!blob) throw new Error("書き出すファイルを作れませんでした。");
+  const a = document.createElement("a"), url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; document.body.append(a);
+  try { a.click(); } finally { a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+}
 function extract(image,rect){const c=document.createElement("canvas");c.width=rect.w;c.height=rect.h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(image,rect.x,rect.y,rect.w,rect.h,0,0,rect.w,rect.h);return x.getImageData(0,0,rect.w,rect.h).data}
 function refreshPixels(){if(!manifest||!atlasImage)return;pixelsById.clear();for(const tile of manifest.tiles)pixelsById.set(tile.id,extract(atlasImage,tile.rect))}
 function atlasSource(){if(!manifest)return null;if(pixelsById.size===manifest.tiles.length){const built=buildAtlasPixels(manifest,pixelsById),c=document.createElement("canvas");c.width=built.width;c.height=built.height;c.getContext("2d").putImageData(new ImageData(built.pixels,built.width,built.height),0,0);return c}return atlasImage}
@@ -79,7 +132,7 @@ function drawAtlas(){const c=$("atlasCanvas"),ctx=c.getContext("2d"),z=Number($(
 function tileCanvas(tile){const c=document.createElement("canvas");c.width=tile.rect.w;c.height=tile.rect.h;const source=atlasSource();if(source)c.getContext("2d").drawImage(source,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,0,0,c.width,c.height);return c}
 function renderLibrary(){const root=$("tileLibrary");root.replaceChildren();if(!manifest)return root.innerHTML='<div class="empty">No tiles</div>';const q=$("tileSearch").value.trim().toLowerCase(),g=$("tileGroup").value;const groups=[...new Set(manifest.tiles.map(t=>t.group).filter(Boolean))].sort();const old=g;$("tileGroup").innerHTML='<option value="">All groups</option>'+groups.map(x=>`<option>${escapeHtml(x)}</option>`).join("");$("tileGroup").value=groups.includes(old)?old:"";for(const tile of manifest.tiles){const hay=[tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();if(q&&!hay.includes(q)||g&&tile.group!==g)continue;const b=document.createElement("button");b.className="tile"+(selectedIds.has(tile.id)?" selected":"");b.append(tileCanvas(tile));const s=document.createElement("small");s.textContent=`#${tile.id} ${tile.name||"(unnamed)"}`;b.append(s);b.onclick=event=>selectTile(tile.id,event.ctrlKey||event.metaKey);root.append(b)}if(!root.children.length)root.innerHTML='<div class="empty">No matches</div>'}
 function escapeHtml(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function selectTile(id,additive=false,preserveSelection=false){if(!additive&&!preserveSelection)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();refreshSeamChoices();renderChipEditor()}
+function selectTile(id,additive=false,preserveSelection=false){if(!additive&&!preserveSelection)selectedIds.clear();if(additive&&selectedIds.has(id))selectedIds.delete(id);else if(id!==null)selectedIds.add(id);selectedId=selectedIds.has(id)?id:(selectedIds.values().next().value??null);const t=manifest?.tiles.find(x=>x.id===selectedId);$("propertiesEmpty").hidden=!!t;$("propertiesForm").hidden=!t;if(t){$("tileId").value=t.id;$("tileName").value=t.name||"";$("tileTags").value=(t.tags||[]).join(", ");$("tileGroupEdit").value=t.group||"";$("rectX").value=t.rect.x;$("rectY").value=t.rect.y;$("rectDisplay").value=`${t.rect.x}, ${t.rect.y}, ${t.rect.w} × ${t.rect.h}`;$("swapBtn").disabled=manifest.tiles.length<2;}updateUsage();$("arrangeSelected").disabled=selectedIds.size<2;resetChipHistory();renderLibrary();drawAtlas();refreshSeamChoices();renderChipEditor();acceptDraft("properties");setDirty()}
 function render(preserveSelection=false){
   if (manifest) {
     $("atlasWidth").value = manifest.atlas.width;
@@ -87,18 +140,17 @@ function render(preserveSelection=false){
   }
   renderLibrary();drawAtlas();renderAnimationList();renderAutotileList();selectTile(selectedId,false,preserveSelection)}
 export async function loadManifestFile(file, repositoryPath) {
+  if (!file) return false;
   const request = ++manifestRequest;
-  resetUsage();
   const next = parseTileset(await readFile(file));
-  if (request !== manifestRequest) return;
-  // An atlas loaded before the first manifest can be paired with it. Pixels from a
-  // previous document must never be silently reused for another tileset.
+  if (request !== manifestRequest) return false;
   if (!manifest && atlasImage && (atlasImage.width !== next.atlas.width || atlasImage.height !== next.atlas.height)) {
     throw new Error("画像の大きさが定義JSONと違います。対応する部品画像PNGを選んでください。");
   }
-  const sameCleanAtlas = manifest && !dirty && manifest.tileset_id === next.tileset_id &&
-    atlasImage?.width === next.atlas.width && atlasImage.height === next.atlas.height;
-  if (manifest && !sameCleanAtlas) { atlasImage = null; pixelsById.clear(); }
+  if (!requireAppliedDrafts()) return false;
+  if (!confirmReplacement("definition")) { message("読込を取り消しました。部品セットは残しています。"); return false; }
+  // A new definition always needs its own PNG; the same ID and size do not prove a matching picture.
+  if (manifest) { atlasImage = null; pixelsById.clear(); }
   resetUsage();
   $("usageMapFile").value = "";
   manifestReferences = repositoryPath ? [repositoryPath, new URL(repositoryPath, document.baseURI).href] : [];
@@ -106,33 +158,34 @@ export async function loadManifestFile(file, repositoryPath) {
   manifest = next;
   selectedAtlasSlot = null;
   seamNeighbors = Object.fromEntries(Object.keys(seamPositions).map(position => [position, "center"]));
-  atlasDrag = null;
-  swapFrom = null;
+  atlasDrag = null; swapFrom = null;
   $("swapBtn").textContent = "別の部品と位置を交換…";
-  selectedIds.clear();
-  selectedId = manifest.tiles[0]?.id ?? null;
-  refreshPixels();
-  setDirty(false);
-  render();
-  message(`部品定義を読み込みました：${manifest.tiles.length}枚`);
+  selectedIds.clear(); selectedId = manifest.tiles[0]?.id ?? null;
+  refreshPixels(); saveState.reset(saveParts(), file.name); clearDraftForms(); render(); acceptAllDrafts(); setDirty();
+  message(`部品定義を読み込みました：${manifest.tiles.length}枚。次に対応する部品画像PNGを開いてください。`);
+  return true;
 }
 $("manifestFile").onchange = async event => {
   try { await loadManifestFile(event.target.files[0]); } catch (error) { message(error.message, true); }
+  finally { event.target.value = ""; }
 };
 let atlasRequest = 0;
 $("atlasFile").onchange = async event => {
-  const request = ++atlasRequest, owner = manifestRequest;
+  const file = event.target.files[0]; if (!file) return;
+  const request = ++atlasRequest, owner = saveState.token;
   try {
-    const image = await loadImage(await readFile(event.target.files[0], "url"));
-    if (request !== atlasRequest || owner !== manifestRequest) return;
+    const image = await loadImage(await readFile(file, "url"));
+    if (request !== atlasRequest || owner !== saveState.token) return;
     if (manifest && (image.width !== manifest.atlas.width || image.height !== manifest.atlas.height)) {
       throw new Error("画像の大きさが定義JSONと一致しません");
     }
-    atlasImage = image;
-    refreshPixels();
-    render();
+    if (!requireAppliedDrafts()) return;
+    if (!confirmReplacement("pixels")) { message("画像の読込を取り消しました。編集した絵は残しています。"); return; }
+    atlasImage = image; refreshPixels();
+    saveState.openedPixels(saveParts().pixels); render(); acceptDraft("properties"); setDirty();
     message(`部品画像を読み込みました： ${image.width}×${image.height}`);
-  } catch (error) { if (request === atlasRequest && owner === manifestRequest) message(error.message, true); }
+  } catch (error) { if (request === atlasRequest && owner === saveState.token) message(error.message, true); }
+  finally { event.target.value = ""; }
 };
 function sliceOptions(){const optional=id=>$(id).value?Number($(id).value):undefined;return{imageWidth:sliceImage.width,imageHeight:sliceImage.height,tileWidth:Number($("sliceW").value),tileHeight:Number($("sliceH").value),offsetX:Number($("sliceOffsetX").value),offsetY:Number($("sliceOffsetY").value),margin:Number($("sliceMargin").value),spacingX:Number($("sliceSpacingX").value),spacingY:Number($("sliceSpacingY").value),columns:optional("sliceColumns"),rows:optional("sliceRows")}}
 function sliceExcluded(slice) { return $("skipTransparentSlices").checked && slice.transparent; }
@@ -306,7 +359,7 @@ function atlasPoint(event) {
   return { x: Math.floor((event.clientX - bounds.left) / zoom), y: Math.floor((event.clientY - bounds.top) / zoom) };
 }
 atlasCanvas.onpointerdown = event => {
-  if (!manifest || event.button !== 0 || atlasDrag) return;
+  if (!manifest || event.button !== 0 || atlasDrag || !requireAppliedDrafts()) return;
   const start = atlasPoint(event);
   const tile = manifest.tiles.find(({ rect }) => start.x >= rect.x && start.x < rect.x + rect.w &&
     start.y >= rect.y && start.y < rect.y + rect.h);
@@ -414,10 +467,59 @@ $("appendColumn").onclick = () => changeAtlasSize("column");
 $("appendRow").onclick = () => changeAtlasSize("row");
 $("arrangeSelected").onclick=()=>{try{const ids=[...selectedIds].sort((a,b)=>a-b),rects=manifest.tiles.filter(tile=>selectedIds.has(tile.id)).map(tile=>tile.rect).sort((a,b)=>a.y-b.y||a.x-b.x),byId=new Map(ids.map((id,index)=>[id,rects[index]]));manifest=withTileRects(manifest,byId);setDirty();render();message(`選んだ${ids.length}枚を部品番号順に並べました`)}catch(error){message(error.message,true)}};
 $("atlasZoom").oninput=drawAtlas;$("tileSearch").oninput=renderLibrary;$("tileGroup").onchange=renderLibrary;
-$("exportManifest").onclick=()=>{try{const json=serializeTileset(manifest);download(new Blob([json],{type:"application/json"}),`${manifest.tileset_id}.manifest.json`);message("定義JSONをファイルに保存しました")}catch(error){message(error.message,true)}};
-$("exportAtlas").onclick=()=>{try{if(!manifest)throw new Error("先に部品セットを開くか作成してください");const errors=validateTileset(manifest);if(errors.length)throw new Error(errors.join("\n"));const source=atlasSource();if(!source)throw new Error("部品画像PNGを開くか、画像から部品を切り出してください");const c=document.createElement("canvas");c.width=manifest.atlas.width;c.height=manifest.atlas.height;c.getContext("2d").drawImage(source,0,0);c.toBlob(blob=>download(blob,manifest.atlas.image.split("/").pop()||"atlas.png"),"image/png")}catch(error){message(error.message,true)}};
-function canvasPngBytes(canvas){return new Promise((resolve,reject)=>canvas.toBlob(async blob=>blob?resolve(new Uint8Array(await blob.arrayBuffer())):reject(new Error("PNG画像への変換に失敗しました")),"image/png"))}
-$("exportBundle").onclick=async()=>{try{if(!manifest)throw new Error("先に部品セットを開くか作成してください");const source=atlasSource();if(!source)throw new Error("部品画像PNGを開くか、画像から部品を切り出してください");const atlas=document.createElement("canvas");atlas.width=manifest.atlas.width;atlas.height=manifest.atlas.height;atlas.getContext("2d").drawImage(source,0,0);const chips=[];for(const tile of manifest.tiles){const pixels=pixelsById.get(tile.id);if(!pixels)throw new Error(`部品番号 ${tile.id} の画像がありません`);const canvas=document.createElement("canvas");canvas.width=tile.rect.w;canvas.height=tile.rect.h;canvas.getContext("2d").putImageData(new ImageData(pixels,tile.rect.w,tile.rect.h),0,0);chips.push({id:tile.id,png:await canvasPngBytes(canvas)})}const {buildTilesetBundle}=await import("./tileset-io.mjs");const zip=buildTilesetBundle(manifest,await canvasPngBytes(atlas),chips);download(new Blob([zip],{type:"application/zip"}),`${manifest.tileset_id}.zip`);message("部品セットをZIPファイルに保存しました")}catch(error){message(error.message,true)}};
+$("exportManifest").onclick = () => {
+  try {
+    if (!requireAppliedDrafts()) return;
+    const json = serializeTileset(manifest), checkpoint = saveState.capture(saveParts());
+    const filename = `${manifest.tileset_id}.manifest.json`;
+    download(new Blob([json], { type: "application/json" }), filename);
+    recordExport(checkpoint, filename, "definition");
+    message("定義JSONのダウンロードを開始しました。絵は部品画像PNGにも保存してください。");
+  } catch (error) { exportFailed(error); }
+};
+function canvasPngBytes(canvas) {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (!blob) { reject(new Error("PNG画像への変換に失敗しました")); return; }
+    blob.arrayBuffer().then(buffer => resolve(new Uint8Array(buffer)), reject);
+  }, "image/png"));
+}
+function captureTilesetExport() {
+  if (!manifest) throw new Error("先に部品セットを開くか作成してください");
+  const errors = validateTileset(manifest); if (errors.length) throw new Error(errors.join("\n"));
+  requireTilePixels();
+  const source = atlasSource(); if (!source) throw new Error("部品画像PNGを開くか、画像から部品を切り出してください");
+  return { definition: structuredClone(manifest), atlas: source,
+    checkpoint: saveState.capture(saveParts()),
+    pixels: new Map([...pixelsById].map(([id, pixels]) => [id, new Uint8ClampedArray(pixels)])) };
+}
+$("exportAtlas").onclick = async () => {
+  try {
+    if (!requireAppliedDrafts()) return;
+    const shot = captureTilesetExport(), filename = shot.definition.atlas.image.split("/").pop() || "atlas.png";
+    const png = await canvasPngBytes(shot.atlas);
+    download(new Blob([png], { type: "image/png" }), filename);
+    recordExport(shot.checkpoint, filename, "pixels");
+    message("部品画像PNGのダウンロードを開始しました。番号や位置は定義JSONにも保存してください。");
+  } catch (error) { exportFailed(error); }
+};
+$("exportBundle").onclick = async () => {
+  try {
+    // Capture metadata and every pixel before the first asynchronous PNG conversion.
+    if (!requireAppliedDrafts()) return;
+    const shot = captureTilesetExport(), chips = [];
+    for (const tile of shot.definition.tiles) {
+      const canvas = document.createElement("canvas"); canvas.width = tile.rect.w; canvas.height = tile.rect.h;
+      canvas.getContext("2d").putImageData(new ImageData(shot.pixels.get(tile.id), tile.rect.w, tile.rect.h), 0, 0);
+      chips.push({ id: tile.id, png: await canvasPngBytes(canvas) });
+    }
+    const { buildTilesetBundle } = await import("./tileset-io.mjs");
+    const zip = buildTilesetBundle(shot.definition, await canvasPngBytes(shot.atlas), chips);
+    const filename = `${shot.definition.tileset_id}.zip`;
+    download(new Blob([zip], { type: "application/zip" }), filename);
+    recordExport(shot.checkpoint, filename, "bundle");
+    message("部品セットのダウンロードを開始しました。ZIPを展開し、manifest.json → 部品画像PNGの順に開くと再開できます。");
+  } catch (error) { exportFailed(error); }
+};
 
 let chipHistory = [], chipFuture = [], chipDragStart = null, chipLastPoint = null, chipDragging = false, chipSelection = null, chipClipboard = null;
 const chipCanvas = $("chipCanvas"), chipContext = chipCanvas.getContext("2d");
@@ -554,7 +656,19 @@ $("deleteTile").onclick = () => {
     message(`未使用の部品番号 ${id} を削除しました（確認対象 ${usage.mapCount}マップ）`);
   } catch (error) { message(error.message, true); }
 };
-$("exportTile").onclick=()=>{try{const tile=selectedTile(),pixels=selectedPixels();if(!tile||!pixels)throw new Error("画像のある部品を選んでください");const canvas=document.createElement("canvas");canvas.width=tile.rect.w;canvas.height=tile.rect.h;canvas.getContext("2d").putImageData(new ImageData(pixels,tile.rect.w,tile.rect.h),0,0);canvas.toBlob(blob=>download(blob,`${manifest.tileset_id}-${tile.id}.png`),"image/png")}catch(error){message(error.message,true)}};
+$("exportTile").onclick = async () => {
+  try {
+    if (!requireAppliedDrafts()) return;
+    const tile = selectedTile(), pixels = selectedPixels(); if (!tile || !pixels) throw new Error("画像のある部品を選んでください");
+    const canvas = document.createElement("canvas"); canvas.width = tile.rect.w; canvas.height = tile.rect.h;
+    canvas.getContext("2d").putImageData(new ImageData(pixels, tile.rect.w, tile.rect.h), 0, 0);
+    const checkpoint = saveState.capture(saveParts()), filename = `${manifest.tileset_id}-${tile.id}.png`;
+    download(new Blob([await canvasPngBytes(canvas)], { type: "image/png" }), filename);
+    recordExport(checkpoint, filename, "chip");
+    message("選んだ部品だけのPNGです。セット全体はZIPで保存してください。");
+  } catch (error) { exportFailed(error); }
+};
+
 
 let animationPlaying=false, animationStarted=0, animationRequest=0;
 function csvIntegers(value){if(!value.trim())return[];return value.split(",").map(part=>Number(part.trim()))}
@@ -572,3 +686,60 @@ function selectedAutotile(){return manifest?.autotiles.find(rule=>rule.id===$("a
 $("autotileList").onchange=()=>{const rule=selectedAutotile();if(!rule)return;$("autotileId").value=rule.id;$("autotileMembers").value=JSON.stringify(rule.members,null,2)};
 $("saveAutotile").onclick=()=>{try{if(!manifest)throw new Error("先に部品定義JSONを読み込んでください");const rule={id:$("autotileId").value.trim(),mode:"bitmask-4",members:JSON.parse($("autotileMembers").value)};manifest.autotiles=upsertAutotile(manifest.autotiles,rule,new Set(manifest.tiles.map(tile=>tile.id)));setDirty();renderAutotileList();$("autotileList").value=rule.id;message(`接続ルール ${rule.id} を編集中のセットに反映しました`)}catch(error){message(error.message,true)}};
 $("deleteAutotile").onclick=()=>{try{const rule=selectedAutotile();if(!rule)throw new Error("接続ルールを選んでください");manifest.autotiles=removeAutotile(manifest.autotiles,rule.id);setDirty();renderAutotileList();message(`接続ルール ${rule.id} を削除しました`)}catch(error){message(error.message,true)}};
+
+// Inputs awaiting their explicit Apply button are not part of a saved tileset.
+const draftGroups = {
+  properties: { label: "部品の名前・位置", ids: ["tileName", "tileTags", "tileGroupEdit", "rectX", "rectY"], apply: "applyProperties" },
+  animation: { label: "アニメーション", ids: ["animationId", "animationFrames", "animationDurations", "animationLoop"], apply: "saveAnimation", list: "animationList" },
+  autotile: { label: "接続ルール", ids: ["autotileId", "autotileMembers"], apply: "saveAutotile", list: "autotileList" },
+};
+const draftBaseline = new Map();
+function draftValues(key) { return draftGroups[key].ids.map(id => $(id).type === "checkbox" ? $(id).checked : $(id).value); }
+function pendingDrafts() { return Object.keys(draftGroups).filter(key => draftBaseline.has(key) && JSON.stringify(draftValues(key)) !== JSON.stringify(draftBaseline.get(key))); }
+function acceptDraft(key) { draftBaseline.set(key, draftValues(key)); }
+function acceptAllDrafts() { Object.keys(draftGroups).forEach(acceptDraft); }
+function clearDraftForms() {
+  for (const key of ["animation", "autotile"]) for (const id of draftGroups[key].ids) {
+    if ($(id).type === "checkbox") $(id).checked = true; else $(id).value = "";
+  }
+}
+function revealDraft() {
+  const key = pendingDrafts()[0]; if (!key) return;
+  const field = $(draftGroups[key].ids[0]), details = field.closest("details"); if (details) details.open = true;
+  field.scrollIntoView({ block: "center" }); field.focus();
+}
+function requireAppliedDrafts() {
+  if (!pendingDrafts().length) return true;
+  message("入力した設定を反映するか、未反映の入力を元に戻してから操作してください。", true);
+  setDirty(); $("tilesetDraftStatus").scrollIntoView({ block: "nearest" }); return false;
+}
+$("revealTilesetDraft").onclick = revealDraft;
+$("discardTilesetDrafts").onclick = () => {
+  for (const key of pendingDrafts()) draftGroups[key].ids.forEach((id, index) => {
+    if ($(id).type === "checkbox") $(id).checked = draftBaseline.get(key)[index]; else $(id).value = draftBaseline.get(key)[index];
+  });
+  setDirty(); message("未反映の入力を元に戻しました。部品セットの絵と反映済みの設定は残しています。");
+};
+const resetFormButtons = new Set(["addBlankTile", "importSlices", "moveTileToSlot", "duplicateTileToSlot", "addBlankAtSlot", "repackBtn", "compactBtn", "swapBtn", "resizeAtlas", "appendColumn", "appendRow", "arrangeSelected", "clearTileSelection", "moveSelectedTiles", "duplicateTile", "deleteTile", "deleteAnimation", "deleteAutotile"]);
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button && (resetFormButtons.has(button.id) || button.matches("#tileLibrary .tile")) && !requireAppliedDrafts()) {
+    event.preventDefault(); event.stopImmediatePropagation();
+  }
+}, true);
+for (const [key, group] of Object.entries(draftGroups)) {
+  for (const id of group.ids) { $(id).addEventListener("input", setDirty); $(id).addEventListener("change", setDirty); }
+  const apply = $(group.apply).onclick;
+  $(group.apply).onclick = event => { apply(event); if (!$("message").classList.contains("error")) acceptDraft(key); setDirty(); };
+  if (group.list) {
+    const choose = $(group.list).onchange;
+    let previous = $(group.list).value;
+    $(group.list).addEventListener("pointerdown", () => { previous = $(group.list).value; });
+    $(group.list).addEventListener("keydown", () => { previous = $(group.list).value; });
+    $(group.list).onchange = event => {
+      if (pendingDrafts().includes(key)) { $(group.list).value = previous; requireAppliedDrafts(); return; }
+      choose(event); acceptDraft(key); previous = $(group.list).value; setDirty();
+    };
+  }
+}
+acceptAllDrafts(); setDirty();
