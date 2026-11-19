@@ -77,6 +77,10 @@
 <div id="cellDraftNotice" class="dq-note" hidden style="margin:10px 14px">
   <p id="cellDraftMessage" role="status"></p>
   <ul id="cellInputErrors" aria-label="直す必要があるマス設定" hidden></ul>
+  <div id="cellEventDraftNotice" hidden>
+    <p id="cellEventDraftMessage" class="small"></p>
+    <div id="cellEventDraftChoices" class="toolrow"></div>
+  </div>
   <div class="toolrow">
     <button class="btn primary" id="applyCellDraftBtn">入力した設定をこのマスに反映</button>
     <button class="btn" id="discardCellDraftBtn">入力を元に戻す</button>
@@ -288,6 +292,12 @@
           <option value="quest_flag">進行状態を記録</option>
         </select>
 
+        <p id="cellEventStatus" class="small muted" role="status" hidden></p>
+        <details class="small"><summary>仕掛けの切り替え・反映・取消</summary>
+          <p>1マスに置ける仕掛けは1種類です。同じマスの編集中は、別の種類へ切り替えても入力を一時的に残します。種類を戻すと、入力した続きから編集できます。</p>
+          <p>「このマスに設定を反映」は今選択中の1種類を地図へ反映し、他の種類の途中入力は消えます。「なし」を反映すると仕掛けを消します。種類を選ぶだけでは地図は変わりません。</p>
+          <p>「入力を元に戻す」は、このマスの途中入力をすべて取り消し、最後に反映した設定へ戻します。反映後は地図をファイル保存してください。他の種類の途中入力はファイルに入りません。</p>
+        </details>
         <div id="eventFields" class="event-grid"></div>
 
         <div class="toolrow" style="margin-top:8px;">
@@ -1336,6 +1346,63 @@ mapCanvas.addEventListener("mousemove", e=>{
 let cellFormBaseline = "";
 let cellValidationAttempted = false;
 let cellInputIssues = [];
+const cellEventDrafts = new Map();
+let renderedCellEventType = "";
+function eventInputSnapshot(root){
+  return JSON.stringify(Array.from(root.querySelectorAll("input,select,textarea"),
+    input=>[input.id,input.value,!!input.validity?.badInput]));
+}
+function resetCellEventDrafts(){
+  cellEventDrafts.clear();
+  renderedCellEventType=D("cell_event_type").value;
+  cellEventDrafts.set(renderedCellEventType,{nodes:document.createDocumentFragment(),baseline:eventInputSnapshot(D("eventFields"))});
+}
+function hiddenCellEventDrafts(){
+  return [...cellEventDrafts].filter(([type,draft])=>type!==renderedCellEventType && eventInputSnapshot(draft.nodes)!==draft.baseline).map(([type])=>type);
+}
+function cellEventName(type){
+  return Array.from(D("cell_event_type").options).find(option=>option.value===type)?.textContent || "なし";
+}
+function updateCellEventStatus(){
+  const cell=state.ui.selectedCell, type=D("cell_event_type").value, status=D("cellEventStatus");
+  status.hidden=!cell;
+  const applied=cell?.event?.type || "";
+  status.textContent=!cell ? "" : applied!==type
+    ? `地図に反映済み：${cellEventName(applied)}。今の選択：${cellEventName(type)}。${type ? "反映すると今の選択に置き換わります。" : "反映すると、このマスの仕掛けを消します。"}`
+    : `地図の仕掛け：${cellEventName(applied)}。入力した変更は、反映するまで地図に入りません。`;
+  const hidden=cell ? hiddenCellEventDrafts() : [], choices=D("cellEventDraftChoices");
+  D("cellEventDraftNotice").hidden=!hidden.length;
+  D("cellEventDraftMessage").textContent=hidden.length ? `別の種類に途中入力が残っています：${hidden.map(cellEventName).join("、")}。反映するのは今選択中の${cellEventName(type)}だけで、他の途中入力は消えます。続ける場合は下のボタンで戻ってください。` : "";
+  // Preserve buttons across a repeated input/change pair so a blur cannot eat a click.
+  const key=JSON.stringify(hidden);
+  if(choices.dataset.types!==key){
+    choices.dataset.types=key;choices.replaceChildren();
+    for(const savedType of hidden){
+      const button=document.createElement("button");button.type="button";button.className="btn";button.dataset.eventType=savedType;
+      button.textContent=cellEventName(savedType)+"の入力に戻る";
+      button.addEventListener("click",()=>{switchCellEventType(savedType);focusMapFormField("cell_event_type");});
+      choices.append(button);
+    }
+  }
+}
+function switchCellEventType(type){
+  if(!state.ui.selectedCell || !Array.from(D("cell_event_type").options).some(option=>option.value===type)) return;
+  if(type!==renderedCellEventType){
+    updateCellInputIssues([]);
+    const wrap=D("eventFields"), previous=cellEventDrafts.get(renderedCellEventType);
+    // Move the real controls, preserving incomplete numeric input and false/zero.
+    while(wrap.firstChild) previous.nodes.append(wrap.firstChild);
+    const restored=cellEventDrafts.get(type);
+    if(restored) wrap.append(restored.nodes);
+    else {
+      renderEventFields(type,{});
+      cellEventDrafts.set(type,{nodes:document.createDocumentFragment(),baseline:eventInputSnapshot(wrap)});
+    }
+    renderedCellEventType=type;
+  }
+  D("cell_event_type").value=type;
+  updateCellDraftStatus();
+}
 function readCellInteger(value, label, required=true, max=Number.MAX_SAFE_INTEGER){
   const text=String(value).trim();
   if(!text){
@@ -1391,12 +1458,13 @@ function resetCellInputValidation(){
 }
 function cellFormSnapshot(){
   return JSON.stringify(Array.from(D("cellSettings").querySelectorAll("input:not(:disabled),select,textarea"),
-    input => [input.id, input.value]));
+    input => [input.id, input.value, !!input.validity?.badInput]));
 }
 function hasCellDraft(){
-  return !!state.ui.selectedCell && cellFormSnapshot() !== cellFormBaseline;
+  return !!state.ui.selectedCell && (cellFormSnapshot() !== cellFormBaseline || hiddenCellEventDrafts().length>0);
 }
 function updateCellDraftStatus(message = ""){
+  updateCellEventStatus();
   if(cellValidationAttempted) updateCellInputIssues(readCellInputIssues());
   const dirty = hasCellDraft(), cell = state.ui.selectedCell;
   D("cellDraftNotice").hidden = !dirty && !cellInputIssues.length;
@@ -1420,12 +1488,16 @@ function requireAppliedCellDraft(action){
   D("cellDraftNotice").scrollIntoView({block:"nearest"});
   return false;
 }
-["input","change"].forEach(event => D("cellSettings").addEventListener(event, () => updateCellDraftStatus()));
+["input","change"].forEach(event => D("cellSettings").addEventListener(event, e => {
+  if(e.type==="input" && e.target.id==="cell_event_type") return;
+  updateCellDraftStatus();
+}));
 window.addEventListener("beforeunload", event => {
   if(hasUnsavedMapWork()){ event.preventDefault(); event.returnValue = ""; }
 });
 function clearCellSelection(){
   resetCellInputValidation();
+  cellEventDrafts.clear();renderedCellEventType="";
   state.ui.selectedCell = null;
   refreshSelectedTileProblem();
   cellFormBaseline = "";
@@ -1452,6 +1524,7 @@ function selectCell(cell, focus=true, broadcast=true){
   // event
   D("cell_event_type").value = (cell.event && cell.event.type) ? cell.event.type : "";
   renderEventFields(D("cell_event_type").value, cell.event || {});
+  resetCellEventDrafts();
   cellFormBaseline = cellFormSnapshot();
   updateCellDraftStatus();
   if(focus) drawMap();
@@ -1490,6 +1563,7 @@ function applyCellSettings(){
   Object.assign(original,c);
   if(!c.event) delete original.event;
   resetCellInputValidation();
+  resetCellEventDrafts();
   cellFormBaseline = cellFormSnapshot();
   updateCellDraftStatus();
   D("cellSelectionHint").textContent = `設定を反映しました：左から ${c.x}、上から ${c.y} のマス。ファイル保存で変更を残せます。`;
@@ -1501,6 +1575,7 @@ function discardCellDraft(){
   const cell = state.ui.selectedCell;
   if(!cell) return;
   // Explicitly discard only the form. The map still holds the last applied settings.
+  cellEventDrafts.clear();
   cellFormBaseline = cellFormSnapshot();
   selectCell(cell, false, false);
   D("cellSelectionHint").textContent = "未反映の入力を元に戻しました。地図の設定は変更していません。";
@@ -1510,13 +1585,11 @@ D("discardCellDraftBtn").addEventListener("click", discardCellDraft);
 
 D("clearCellEventBtn").addEventListener("click", ()=>{
   if(!state.ui.selectedCell) return;
-  D("cell_event_type").value = "";
-  renderEventFields("",{});
-  updateCellDraftStatus();
+  switchCellEventType("");
 });
 
 D("cell_event_type").addEventListener("change", e=>{
-  renderEventFields(e.target.value, {});
+  switchCellEventType(e.target.value);
 });
 
 function renderEventFields(type, current){
