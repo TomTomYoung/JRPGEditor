@@ -81,11 +81,15 @@ class VisualDocumentTests(unittest.TestCase):
 
     def load(self, data, kind='map', success=True):
         self.page.locator(f'#{kind}JsonBox').fill(json.dumps(data, ensure_ascii=False))
-        self.page.locator(f'#{kind}JsonImport').click()
-        if success:
-            expect(self.page.locator(f'#{kind}JsonStatus')).to_have_text('読込完了')
-        else:
-            expect(self.page.locator(f'#{kind}JsonStatus')).to_contain_text('読込失敗:')
+        accept=lambda dialog:dialog.accept()
+        self.page.on('dialog',accept)
+        try:
+            self.page.locator(f'#{kind}JsonImport').click()
+            if success:
+                expect(self.page.locator(f'#{kind}JsonStatus')).to_have_text('読込完了')
+            else:
+                expect(self.page.locator(f'#{kind}JsonStatus')).to_contain_text('読込失敗:')
+        finally: self.page.remove_listener('dialog',accept)
         self.assertFalse(self.page.evaluate('document.body.inert'))
 
     def export(self, kind='map'):
@@ -297,8 +301,12 @@ class VisualDocumentTests(unittest.TestCase):
             '#visualUnifiedImportFile', '#visualUnifiedImportApply', '#visualUnifiedImportStatus')
         self.upload_unified(page, file, data, name)
         expect(page.locator(button)).to_be_enabled()
-        page.locator(button).click()
-        expect(page.locator(status)).to_have_text('適用完了: ' + name)
+        accept=lambda dialog:dialog.accept()
+        page.on('dialog',accept)
+        try:
+            page.locator(button).click()
+            expect(page.locator(status)).to_have_text('適用完了: ' + name)
+        finally: page.remove_listener('dialog',accept)
 
     def gate_file_read(self, page, control):
         # Retain the native File.text result; only its completion order is controlled.
@@ -888,6 +896,202 @@ class VisualDocumentTests(unittest.TestCase):
         expect(gp.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
         self.assertEqual(gp.evaluate('state.map.map_id'),'new_map')
         gp.evaluate('() => { prepareGameplayUnifiedExport=window.nativePrepareExport; }')
+
+    def set_background(self,color):
+        self.page.locator('#backgroundColor').evaluate('(e,c)=>{e.value=c;e.dispatchEvent(new Event("input",{bubbles:true}));}',color)
+
+    def image_fixture(self):
+        import base64
+        return {'version':1,'type':'dq1editor-image','width':8,'height':8,
+            'pixels':base64.b64encode(bytes([221,34,51,255])*64).decode(),
+            'alpha':True,'settings':{'sampling':'nearest','colors':16,'dithering':False,'quantization':'simple','customPalette':[]},
+            'metadata':{'sourceName':'source.png','monsterAsset':None}}
+
+    def open_image_fixture(self):
+        self.page.locator('#modeImageBtn').click()
+        self.upload_unified(self.page,'#imageJsonFile',self.image_fixture(),'editable-image.json')
+        expect(self.page.locator('#imageStatus')).to_contain_text('画像JSONを読み込みました')
+
+    def leave_is_blocked(self):
+        return self.page.evaluate('() => { const e=new Event("beforeunload",{cancelable:true});dispatchEvent(e);return e.defaultPrevented; }')
+
+    def test_27_visual_save_scope_and_new_map_cancel(self):
+        self.load(self.fixture()); page=self.page; status=page.locator('#visualSaveStatus')
+        expect(status).to_have_attribute('data-state','opened')
+        self.select(0); page.locator('#zoomIn').click()
+        expect(status).to_have_attribute('data-state','opened')
+        self.assertFalse(self.leave_is_blocked())
+        self.set_background('#345678')
+        expect(status).to_have_attribute('data-state','dirty')
+        with page.expect_download(): page.locator('#mapImageExport').click()
+        expect(status).to_have_attribute('data-state','dirty')
+        self.export('cell')
+        expect(status).to_have_attribute('data-state','dirty')
+        self.assertTrue(self.leave_is_blocked())
+        saved=self.export()
+        self.assertEqual(saved['backgroundColor'],'#345678')
+        expect(status).to_have_attribute('data-state','exported')
+        self.assertFalse(self.leave_is_blocked())
+        self.set_background('#123456')
+        before=page.locator('#view').evaluate('c=>c.toDataURL()')
+        page.once('dialog',lambda d:d.dismiss()); page.locator('#rebuild').click()
+        self.assertEqual(page.locator('#view').evaluate('c=>c.toDataURL()'),before)
+        expect(status).to_have_attribute('data-state','dirty')
+        page.once('dialog',lambda d:d.accept()); page.locator('#rebuild').click()
+        expect(status).to_have_attribute('data-state','new')
+
+    def test_28_visual_unified_cancel_keeps_gameplay_and_requires_combined_save(self):
+        self.load(self.fixture()); page=self.page
+        source=self.download_unified(page,'#visualUnifiedJsonExport')
+        source['metadata']['map_id']='retained-gameplay'
+        source['cells'][0]['passable']=False
+        self.apply_unified(page,source,'gameplay-to-keep.json')
+        self.set_background('#345678')
+        self.export()
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','dirty')
+        expect(page.locator('#visualSaveStatus')).to_contain_text('画像と設定をまとめて保存')
+        self.upload_unified(page,'#visualUnifiedImportFile',source,'replace-visual.json')
+        expect(page.locator('#visualUnifiedImportApply')).to_be_enabled()
+        page.once('dialog',lambda d:d.dismiss()); page.locator('#visualUnifiedImportApply').click()
+        expect(page.locator('#visualUnifiedImportStatus')).to_contain_text('取り消し')
+        expect(page.locator('#visualExportScope')).to_contain_text('gameplay-to-keep.json')
+        saved=self.download_unified(page,'#visualUnifiedJsonExport')
+        self.assertEqual(saved['visual']['background'],'#345678')
+        self.assertEqual(saved['cells'],source['cells'])
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','exported')
+        page.locator('#visualUnifiedImportApply').click()
+        expect(page.locator('#visualUnifiedImportStatus')).to_contain_text('適用完了')
+
+    def test_29_image_pixels_undo_save_and_cancel_import(self):
+        self.open_image_fixture(); page=self.page; status=page.locator('#imageSaveStatus')
+        expect(status).to_have_attribute('data-state','opened')
+        page.locator('#imageZoom').fill('10')
+        expect(status).to_have_attribute('data-state','opened')
+        page.locator('#imageColor').fill('#00cc44')
+        page.locator('#imageCanvas').click(position={'x':15,'y':15})
+        expect(status).to_have_attribute('data-state','dirty')
+        page.locator('#imageUndo').click()
+        expect(status).to_have_attribute('data-state','opened')
+        page.locator('#imageRedo').click()
+        with page.expect_download(): page.locator('#imagePngExport').click()
+        expect(status).to_have_attribute('data-state','dirty')
+        before=page.locator('#imageCanvas').evaluate('c=>c.toDataURL()')
+        page.once('dialog',lambda d:d.dismiss())
+        self.upload_unified(page,'#imageJsonFile',self.image_fixture(),'replacement.json')
+        expect(page.locator('#imageStatus')).to_contain_text('取り消し')
+        self.assertEqual(page.locator('#imageCanvas').evaluate('c=>c.toDataURL()'),before)
+        saved=self.download_unified(page,'#imageJsonExport')
+        expect(status).to_have_attribute('data-state','exported')
+        page.locator('#imageDither').check()
+        expect(status).to_have_attribute('data-state','dirty')
+        page.once('dialog',lambda d:d.accept())
+        self.upload_unified(page,'#imageJsonFile',saved,'replacement.json')
+        expect(page.locator('#imageStatus')).to_contain_text('画像JSONを読み込みました')
+        expect(status).to_have_attribute('data-state','opened')
+
+    def test_30_redot_cancel_preserves_edited_pixels(self):
+        import io
+        from PIL import Image
+        page=self.page; page.locator('#modeImageBtn').click()
+        png=io.BytesIO(); Image.new('RGBA',(8,8),(221,34,51,255)).save(png,format='PNG')
+        page.locator('#imageSourceFile').set_input_files({'name':'red.png','mimeType':'image/png','buffer':png.getvalue()})
+        expect(page.locator('#imageStatus')).to_contain_text('red.png')
+        page.locator('#imageWidth').fill('8'); page.locator('#imageWidth').press('Tab')
+        page.locator('#imagePixelate').click()
+        page.locator('#imageColor').fill('#00cc44'); page.locator('#imageCanvas').click(position={'x':30,'y':30})
+        before=page.locator('#imageCanvas').evaluate('c=>c.toDataURL()')
+        page.once('dialog',lambda d:d.dismiss()); page.locator('#imagePixelate').click()
+        expect(page.locator('#imageStatus')).to_contain_text('取り消し')
+        self.assertEqual(page.locator('#imageCanvas').evaluate('c=>c.toDataURL()'),before)
+        page.once('dialog',lambda d:d.accept()); page.locator('#imagePixelate').click()
+        self.assertNotEqual(page.locator('#imageCanvas').evaluate('c=>c.toDataURL()'),before)
+        expect(page.locator('#imageSaveStatus')).to_have_attribute('data-state','dirty')
+
+    def test_31_modes_have_independent_save_state_and_invalid_file_keeps_work(self):
+        self.load(self.fixture()); self.set_background('#345678')
+        self.open_image_fixture(); page=self.page
+        page.locator('#imageDither').check()
+        self.download_unified(page,'#imageJsonExport')
+        self.assertTrue(self.leave_is_blocked())
+        page.locator('#modeMapBtn').click()
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','dirty')
+        self.upload_unified(page,'#mapJsonFile',{},'wrong-map.json')
+        expect(page.locator('#mapJsonStatus')).to_contain_text('読込失敗')
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','dirty')
+        page.once('dialog',lambda d:d.dismiss())
+        self.upload_unified(page,'#mapJsonFile',self.fixture(),'replace-map.json')
+        expect(page.locator('#mapJsonStatus')).to_contain_text('取り消し')
+        self.select(0); page.locator('#cellAddRaster').click()
+        layer_count=page.locator('#cellLayerList input[type=radio]').count()
+        page.once('dialog',lambda d:d.dismiss())
+        cell={'format':'dq1editor-visual-cell','version':2,'n':8,'cx':0,'cy':0,'cell':self.fixture()['cells'][0]}
+        self.upload_unified(page,'#cellJsonFile',cell,'replace-cell.json')
+        expect(page.locator('#cellJsonStatus')).to_contain_text('取り消し')
+        self.assertEqual(page.locator('#cellLayerList input[type=radio]').count(),layer_count)
+        self.assertEqual(self.export()['backgroundColor'],'#345678')
+        self.assertFalse(self.leave_is_blocked())
+        page.locator('#modeImageBtn').click()
+        expect(page.locator('#imageDither')).to_be_checked()
+        expect(page.locator('#imageSaveStatus')).to_have_attribute('data-state','exported')
+
+    def test_32_export_snapshot_does_not_mark_later_edits_or_rebuilt_map_saved(self):
+        self.load(self.fixture()); page=self.page; self.set_background('#345678')
+        page.evaluate('''() => {
+          window.originalDownloadClick=HTMLAnchorElement.prototype.click;
+          HTMLAnchorElement.prototype.click=function(){
+            if(this.download.endsWith('.json')) {
+              const b=document.querySelector('#backgroundColor');b.value='#123456';b.dispatchEvent(new Event('input',{bubbles:true}));
+            }
+            return window.originalDownloadClick.call(this);
+          };
+        }''')
+        saved=self.export()
+        self.assertEqual(saved['backgroundColor'],'#345678')
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','dirty')
+        page.evaluate('''() => { HTMLAnchorElement.prototype.click=function(){
+          if(this.download.endsWith('.json')) document.querySelector('#rebuild').click();
+          return window.originalDownloadClick.call(this);
+        }; }''')
+        page.once('dialog',lambda d:d.accept())
+        self.export()
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','new')
+        page.evaluate('() => { HTMLAnchorElement.prototype.click=window.originalDownloadClick; }')
+
+    def test_33_failed_download_and_unbaked_tool_do_not_claim_complete_save(self):
+        self.open_image_fixture(); page=self.page
+        page.locator('#imageDither').check()
+        page.evaluate('''() => {
+          window.originalDownloadClick=HTMLAnchorElement.prototype.click;
+          HTMLAnchorElement.prototype.click=function(){if(this.download) throw new Error('download blocked');return window.originalDownloadClick.call(this);};
+        }''')
+        page.locator('#imageJsonExport').click()
+        expect(page.locator('#imageSaveStatus')).to_have_attribute('data-state','error')
+        self.assertTrue(self.leave_is_blocked())
+        page.evaluate('() => { HTMLAnchorElement.prototype.click=window.originalDownloadClick; }')
+        self.download_unified(page,'#imageJsonExport')
+        expect(page.locator('#imageSaveStatus')).to_have_attribute('data-state','exported')
+        page.locator('#modeMapBtn').click(); self.select(0)
+        page.locator('#tool').select_option('bakeLayer'); page.locator('#toolLayerEditButton').click()
+        page.locator('#bakeAddRaster').click()
+        self.export()
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','dirty')
+        expect(page.locator('#visualSaveStatus')).to_contain_text('仮置きした絵はJSONに入りません')
+        self.assertTrue(self.leave_is_blocked())
+        page.locator('#bakeRemoveLayer').click()
+        expect(page.locator('#visualSaveStatus')).to_have_attribute('data-state','exported')
+
+    def test_34_save_status_fits_narrow_screen_in_both_modes(self):
+        self.load(self.fixture()); self.set_background('#345678'); page=self.page
+        page.set_viewport_size({'width':390,'height':844})
+        for selector in ['#visualSaveStatus','#imageSaveStatus']:
+            if selector=='#imageSaveStatus':
+                self.open_image_fixture(); page.locator('#imageDither').check()
+            status=page.locator(selector); status.scroll_into_view_if_needed()
+            expect(status).to_have_attribute('data-state','dirty')
+            box=status.bounding_box()
+            self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+            self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+            page.screenshot(path=str(OUT/(selector[1:]+'-390.png')),full_page=True)
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
