@@ -45,6 +45,8 @@
   #localTilesetStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; }
   #localTilesetStatus[data-state="ready"] { border-color:#40d28b; background:#142c23; }
   #localTilesetFiles label[aria-disabled="true"] { opacity:.5; cursor:wait; }
+  #legacyGridStatus { overflow-wrap:anywhere; }
+  #legacyGridStatus[data-state="error"] { color:#ffb5a2; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -85,6 +87,7 @@
     <div class="panel">
       <p id="paintReadyStatus" class="dq-note" role="status">標準の絵を読み込んでいます…</p>
       <button class="btn primary" id="loadDefaultTilesBtn" hidden>標準の絵を読み込む</button>
+      <a class="btn" id="reviewLegacyGrid" href="#tileSize" hidden>部品の大きさを確認する</a>
       <p><a class="btn" href="#localTilesetWorkflow">保存した部品を地図に使う</a></p>
       <div id="mapTilesetHelp" hidden>
         <p id="mapTilesetStatus" class="dq-note" role="status"></p>
@@ -115,18 +118,24 @@
       <p class="small">③ 上の一覧から絵を選び、<a href="#toolPaint">絵を塗る</a>で地図をクリックします。地図も「地図JSONを保存」で残してください。部品セットのZIPには地図の配置や仕掛けは入りません。</p>
       <p class="small">再開は「保存した地図を開く」→「PCの部品ファイルを選ぶ」→同じ定義JSON・PNGの順です。地図JSONと部品セットを一緒に保管してください。</p>
     </div>
-    <p class="small">等間隔の画像だけを使う場合は、下で画像を選び、1枚の大きさを指定します。</p>
+    <p class="small">正方形の絵が等間隔に並ぶ画像は、先に<a href="#tileSize">部品1枚の大きさ</a>を入力してから「画像だけを読み込む」を押します。例：16×16pxの絵なら16です。</p>
     <label class="btn">画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden></label>
 </details>
+      <div id="legacyGridSettings">
       <div class="row">
         <div>
-          <label>部品1枚の大きさ（px）</label>
-          <input type="number" id="tileSize" min="8" step="1" value="16">
+          <label for="tileSize">部品1枚の大きさ（px）</label>
+          <input type="number" id="tileSize" min="1" max="256" step="1" value="16" aria-describedby="legacyGridHelp legacyGridStatus">
         </div>
         <div>
           <label>画像の横の部品数（自動）</label>
           <input type="number" id="tilesPerRow" min="1" step="1" value="1" disabled>
         </div>
+      </div>
+      <p id="legacyGridHelp" class="gridNote">画像だけを使う場合の設定です。1〜256の整数で、画像内に1枚以上入る大きさにします。読込後に変更する場合は「この大きさで区切る」を押します。マスの絵番号と仕掛けは残り、番号に対応する絵が変わります。</p>
+      <div class="toolrow"><button class="btn" id="applyLegacyGrid">この大きさで区切る</button><button class="btn" id="resetLegacyGrid">現在の大きさに戻す</button></div>
+      <p id="legacyGridStatus" class="small" role="status"></p>
+      <p class="gridNote">画像と区切る大きさは地図JSONに含まれません。再開時は地図JSONを開き、同じ大きさを入力して同じ画像を読み込んでください。部品定義JSONを使う場合は、定義に記録された大きさを自動で使います。</p>
       </div>
 
       <hr />
@@ -508,6 +517,7 @@ let referencedTilesetLoading = false;
 let referencedTilesetError = "";
 let localTilesetBinding = null;
 let localTilesetLoad = null;
+let legacyGridLoadError = "";
 
 function localTilesetNotice(state, text) {
   const status = D("localTilesetStatus"); status.dataset.state = state; status.textContent = text;
@@ -605,6 +615,42 @@ function referenceForLocalFile(file) {
   if (localTilesetBinding?.map === state.map && localTilesetBinding.reference === state.map.tileset) return localTilesetBinding.reference;
   return file.name;
 }
+function readLegacyGrid(value, image = null) {
+  const text = String(value).trim(), size = Number(text);
+  if (!text || !Number.isSafeInteger(size) || size < 1 || size > 256) {
+    throw new Error("部品1枚の大きさは1〜256の整数にしてください。空欄・小数・負数は使えません。");
+  }
+  if (!image) return {size};
+  const columns = Math.floor(image.width / size), rows = Math.floor(image.height / size);
+  if (columns < 1 || rows < 1) throw new Error(`画像は${image.width}×${image.height}pxです。部品が1枚以上入るよう、${Math.min(256,image.width,image.height)}px以下にしてください。`);
+  return {size, columns, rows, count:columns * rows};
+}
+function legacyGridPending() {
+  return state.tileset.mode === "legacy" && !!state.tileset.image &&
+    (!D("tileSize").value.trim() || Number(D("tileSize").value) !== state.tileset.tileSize);
+}
+function updateLegacyGridControls(error = legacyGridLoadError) {
+  const active = state.tileset.mode === "legacy" && !!state.tileset.image;
+  const busy = !!localTilesetLoad || defaultAssetsLoading || referencedTilesetLoading;
+  const pending = legacyGridPending(), status = D("legacyGridStatus");
+  let grid;
+  try { grid = readLegacyGrid(D("tileSize").value, active ? state.tileset.image : null); }
+  catch (issue) { error ||= issue.message; }
+  D("tileSize").setAttribute("aria-invalid", String(!!error));
+  D("applyLegacyGrid").disabled = !active || busy;
+  D("resetLegacyGrid").disabled = !active || busy || !pending;
+  D("reviewLegacyGrid").hidden = !error && !pending;
+  status.dataset.state = error ? "error" : pending ? "pending" : "ready";
+  status.textContent = error ? `${error} 地図と読み込んだ絵は変更していません。大きさを直してから再試行してください。`
+    : pending ? `入力はまだ反映していません。現在は${state.tileset.tileSize}pxです。「この大きさで区切る」で反映するか、現在の大きさに戻してください。`
+    : active ? `${state.tileset.tileSize}×${state.tileset.tileSize}pxで、横${grid.columns}枚・縦${grid.rows}枚を使えます。右端・下端に1枚に満たない余りがある場合、その部分は使いません。`
+    : "現在の部品定義JSONの絵には、この入力は使いません。画像だけを使う場合は、大きさを入力してから画像を選んでください。";
+}
+function syncLegacyGridInput() {
+  legacyGridLoadError = "";
+  D("tileSize").value = state.tileset.tileSize;
+  updateLegacyGridControls();
+}
 function waitingForLocalAtlas() {
   return !state.tileset.image && D("localTilesetStatus").dataset.state === "waiting";
 }
@@ -620,17 +666,18 @@ function updateMapTilesetHelp() {
     : referencedTilesetError ? `${referencedTilesetError} 必要な参照先: ${shortTilesetReference(state.map.tileset)}` : `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
 }
 function hasPaintTile(id = state.ui.currentTileId){
-  if(defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
+  if(defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches() || !Number.isInteger(id) || id < 0) return false;
   if(state.tileset.mode === "manifest") return state.tileset.tilesById.has(id);
   return id < state.tileset.tilesPerRow * Math.floor(state.tileset.image.height / state.tileset.tileSize);
 }
 function updatePaintControls(){
   updateMapTilesetHelp();
+  updateLegacyGridControls();
   D("tilesetAtlasInput").disabled = !!localTilesetLoad || state.tileset.mode !== "manifest" || !state.tileset.manifest;
   D("localAtlasPicker").setAttribute("aria-disabled", String(D("tilesetAtlasInput").disabled));
   const ready = hasPaintTile();
   D("toolPaint").disabled = D("toolRect").disabled = !ready;
-  D("toolPicker").disabled = defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || !mapTilesetMatches();
+  D("toolPicker").disabled = defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || legacyGridPending() || !mapTilesetMatches();
   const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
   D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
   D("autotileStatus").textContent = defaultAssetsLoading
@@ -650,7 +697,7 @@ function updatePaintControls(){
   }
   const status = D("paintReadyStatus");
   status.dataset.state = defaultAssetsLoading || localTilesetLoad ? "loading" : ready ? "ready" : "unavailable";
-  status.textContent = localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : ready
+  status.textContent = localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : legacyGridPending() ? "部品1枚の大きさが未反映です。「部品の大きさを確認する」から修正・反映するか、現在の大きさに戻してください。" : ready
     ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
     : referencedTilesetLoading ? "この地図の絵を読み込んでいます…" : state.tileset.image && !mapTilesetMatches() ? "地図と一覧の絵が一致していません。下の「この地図の絵を読み込む」で合わせてください。" : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
   D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || !!state.tileset.image || referencedTilesetLoading || !!localTilesetLoad || waitingForLocalAtlas();
@@ -674,10 +721,24 @@ D("tilesetInput").addEventListener("change", e=>{
   const file = e.target.files[0]; if(!file) return;
   e.target.value = "";
   const reference = referenceForLocalFile(file), load = beginLocalTilesetLoad("image", file);
+  legacyGridLoadError = "";
+  try { readLegacyGrid(D("tileSize").value); }
+  catch(error) {
+    legacyGridLoadError = error.message;
+    finishLocalTilesetLoad(load,"error",`${error.message} 修正後、同じ画像を選び直してください。地図と絵は保持しています。`);
+    return;
+  }
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = ()=>{
     if (!isCurrentLocalLoad(load)) { URL.revokeObjectURL(url); return; }
+    let grid;
+    try { grid = readLegacyGrid(D("tileSize").value, img); }
+    catch(error) {
+      URL.revokeObjectURL(url); legacyGridLoadError = error.message;
+      finishLocalTilesetLoad(load,"error",`${error.message} 大きさを直して同じ画像を選び直してください。地図と絵は保持しています。`);
+      return;
+    }
     if (state.tileset.url?.startsWith("blob:")) URL.revokeObjectURL(state.tileset.url);
     state.tileset.reference = reference;
     state.map.tileset = reference; D("tilesetPath").value = reference;
@@ -692,14 +753,13 @@ D("tilesetInput").addEventListener("change", e=>{
     state.tileset.applyAutotile = null;
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", "")); D("autotileBrush").disabled=true;
     stopMapAnimation();
-    const ts = parseInt(D("tileSize").value,10) || 16;
-    state.tileset.tileSize = ts;
-    state.tileset.tileHeight = ts;
-    D("tileSize").disabled = false;
-    state.tileset.tilesPerRow = Math.max(1, Math.floor(img.width / ts));
+    state.tileset.tileSize = grid.size;
+    state.tileset.tileHeight = grid.size;
+    state.tileset.tilesPerRow = grid.columns;
+    syncLegacyGridInput();
     D("tilesPerRow").value = state.tileset.tilesPerRow;
     D("tilesetModeStatus").textContent = "等間隔の画像を使用中";
-    finishLocalTilesetLoad(load, "ready", `${file.name} を読み込みました。1枚の大きさを指定し、一覧から絵を選んで「絵を塗る」を押してください。`);
+    finishLocalTilesetLoad(load, "ready", `${file.name} を${grid.size}pxで区切って読み込みました。一覧から絵を選び「絵を塗る」を押してください。再開時も同じ画像と大きさを使います。`);
     renderManifestTileList();
     drawTileset();
     drawMap();
@@ -708,16 +768,30 @@ D("tilesetInput").addEventListener("change", e=>{
   img.src = url;
 });
 
-D("tileSize").addEventListener("change", ()=>{
-  if(state.tileset.image){
-    const ts = parseInt(D("tileSize").value,10) || 16;
-    state.tileset.tileSize = ts;
-    state.tileset.tileHeight = ts;
-    state.tileset.tilesPerRow = Math.max(1, Math.floor(state.tileset.image.width / ts));
-    D("tilesPerRow").value = state.tileset.tilesPerRow;
-    drawTileset();
-    drawMap();
+D("tileSize").addEventListener("input", ()=>{
+  legacyGridLoadError = "";
+  updatePaintControls();
+});
+D("applyLegacyGrid").addEventListener("click", ()=>{
+  if (state.tileset.mode !== "legacy" || !state.tileset.image || localTilesetLoad || referencedTilesetLoading || defaultAssetsLoading) return;
+  try {
+    const grid = readLegacyGrid(D("tileSize").value, state.tileset.image);
+    state.tileset.tileSize = state.tileset.tileHeight = grid.size;
+    state.tileset.tilesPerRow = grid.columns;
+    D("tilesPerRow").value = grid.columns;
+    if (state.ui.currentTileId < 0 || state.ui.currentTileId >= grid.count) state.ui.currentTileId = 0;
+    D("currentTileId").textContent = state.ui.currentTileId;
+    syncLegacyGridInput();
+    drawTileset(); drawMap();
+  } catch(error) {
+    legacyGridLoadError = error.message;
+    updatePaintControls();
+    D("tileSize").focus();
   }
+});
+D("resetLegacyGrid").addEventListener("click", ()=>{
+  if (state.tileset.mode !== "legacy" || !state.tileset.image || localTilesetLoad || referencedTilesetLoading || defaultAssetsLoading) return;
+  syncLegacyGridInput(); updatePaintControls();
 });
 
 async function refreshManifestReferenceStatus(){
@@ -772,7 +846,7 @@ D("tilesetManifestInput").addEventListener("change",async event=>{
     state.tileset.applyAutotile=(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y);
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
     state.tileset.tileSize=manifest.tile_size.width; state.tileset.tileHeight=manifest.tile_size.height;
-    D("tileSize").value=manifest.tile_size.width; D("tileSize").disabled=true; D("tilesPerRow").value="-";
+    syncLegacyGridInput(); D("tilesPerRow").value="-";
     state.map.tileset=reference; D("tilesetPath").value=reference;
     localTilesetBinding = null;
     stopMapAnimation();
@@ -806,7 +880,7 @@ function drawTileset(){
   updatePaintControls();
   tilesetCtx.clearRect(0,0,tilesetCanvas.width, tilesetCanvas.height);
   const { image, tileSize } = state.tileset;
-  if(!image) return;
+  if(!image || !Number.isSafeInteger(tileSize) || tileSize <= 0) return;
   // scale-to-fit vertically
   const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
   const w = image.width * scale, h = image.height * scale;
@@ -840,6 +914,7 @@ tilesetCanvas.addEventListener("click", e=>{
   if(px<0 || py<0 || px>=image.width || py>=image.height)return;
   const manifestTile=state.tileset.mode==="manifest"?[...state.tileset.manifest.tiles].reverse().find(tile=>px>=tile.rect.x&&px<tile.rect.x+tile.rect.w&&py>=tile.rect.y&&py<tile.rect.y+tile.rect.h):null;
   const x = Math.floor(px / tileSize), y = Math.floor(py / tileSize);
+  if (state.tileset.mode === "legacy" && (legacyGridPending() || x >= tilesPerRow || y >= Math.floor(image.height / tileSize))) return;
   const id = manifestTile?.id ?? (state.tileset.mode==="legacy" ? y * tilesPerRow + x : -1);
   if(id<0)return;
   state.ui.currentTileId = id;
@@ -1308,7 +1383,7 @@ function gatherEvent(type){
    ツール切替
    ======================= */
 function setTool(t){
-  if(t === "picker" && (defaultAssetsLoading || referencedTilesetLoading || !mapTilesetMatches())) return;
+  if(t === "picker" && (defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches())) return;
   if(["paint","rect","autotile"].includes(t) && !hasPaintTile()) return;
   if(t === "autotile"){
     if(!state.tileset.manifest?.autotiles.length) return;
@@ -1550,16 +1625,21 @@ D("loadMapTilesetBtn").addEventListener("click", async () => {
     bundle=await loadReferencedGameplayTileset({reference,baseUrl:document.baseURI,decodeAtlas:decodeAtlasBlob});
     if(request!==defaultAssetRequest || reference!==state.map.tileset){bundle.atlas.dispose();return;}
     const {manifest,atlas}=bundle,oldUrl=state.tileset.url;
-    const size=manifest?.tile_size.width || parseInt(D("tileSize").value,10) || 16;
+    let grid;
+    if (!manifest) {
+      try { grid = readLegacyGrid(D("tileSize").value, atlas); }
+      catch(error) { legacyGridLoadError = error.message; throw error; }
+    }
+    const size=manifest ? manifest.tile_size.width : grid.size;
     state.tileset={image:atlas.image,url:atlas.url,reference,mode:manifest?"manifest":"legacy",
       manifest,manifestUrl:manifest?reference:"",tileSize:size,tileHeight:manifest?.tile_size.height||size,
-      tilesPerRow:manifest?1:Math.max(1,Math.floor(atlas.width/size)),tilesById:new Map((manifest?.tiles||[]).map(tile=>[tile.id,tile])),
+      tilesPerRow:manifest?1:grid.columns,tilesById:new Map((manifest?.tiles||[]).map(tile=>[tile.id,tile])),
       resolveAnimatedId:manifest?(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id}:null,
       applyAutotile:manifest?(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y):null};
     if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
     state.ui.currentTileId=manifest?manifest.tiles[0]?.id??-1:0;
     D("currentTileId").textContent=state.ui.currentTileId;
-    D("tileSize").value=size;D("tileSize").disabled=!!manifest;
+    syncLegacyGridInput();
     D("tilesPerRow").value=manifest?"-":state.tileset.tilesPerRow;
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ",""),...(manifest?.autotiles||[]).map(rule=>new Option(rule.id,rule.id)));
     D("tilesetModeStatus").textContent=manifest?"部品定義と画像を読み込みました。":"等間隔の画像を使用中";
@@ -1609,7 +1689,7 @@ async function loadBuiltinAssets(replaceMap = false){
     if(!state.map.tileset) state.map.tileset=map.tileset;
     D("tilesetPath").value=state.map.tileset;
     state.ui.currentTileId=manifest.tiles[0]?.id??-1;
-    D("currentTileId").textContent=state.ui.currentTileId;D("tileSize").value=manifest.tile_size.width;D("tileSize").disabled=true;D("tilesPerRow").value="-";
+    D("currentTileId").textContent=state.ui.currentTileId;syncLegacyGridInput();D("tilesPerRow").value="-";
     D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));
     if(replaceMap){syncStateToForm();resetMapSaveState("sample");}
     else if(pristineNewMap){mapSaveRecord.baseline=gameplaySaveSignature(state.map);}
