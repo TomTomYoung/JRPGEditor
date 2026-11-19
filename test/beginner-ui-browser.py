@@ -1,5 +1,8 @@
 """Beginner tasks against the real pages, files, canvases and downloads."""
 import json
+import io
+import zipfile
+from PIL import Image
 import os
 import threading
 import unittest
@@ -1157,5 +1160,153 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('[state.map.width,state.map.height]'),[2,1])
         expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','new')
         self.assertEqual(messages,[])
+
+    def local_material_fixture(self):
+        folder=ROOT/'assets/tilesets/overworld/'; doc=json.loads((folder/'manifest.json').read_text())
+        return doc,(folder/'atlas.png').read_bytes()
+
+    def upload_local_definition(self, doc, name='manifest.json'):
+        self.page.locator('#tilesetManifestInput').set_input_files({'name':name,'mimeType':'application/json','buffer':json.dumps(doc).encode()})
+
+    def upload_local_png(self, data, name='atlas.png'):
+        self.page.locator('#tilesetAtlasInput').set_input_files({'name':name,'mimeType':'image/png','buffer':data})
+
+    def test_41_edited_bundle_paints_and_reopens_with_the_saved_map(self):
+        self.open('tileset.html?asset=overworld&tile=1'); page=self.page
+        expect(page.locator('body')).to_have_attribute('data-library-loaded','overworld')
+        page.locator('#chipColor').fill('#ff00ff')
+        chip=page.locator('#chipCanvas'); chip.scroll_into_view_if_needed(); box=chip.bounding_box()
+        page.mouse.click(box['x']+box['width']*.53,box['y']+box['height']*.53)
+        with page.expect_download() as downloaded: page.locator('#exportBundle').click()
+        with zipfile.ZipFile(Path(downloaded.value.path())) as bundle:
+            definition=json.loads(bundle.read('manifest.json'))
+            atlas=bundle.read(Path(definition['atlas']['image']).name)
+            pixels=Image.open(io.BytesIO(bundle.read('chips/1.png'))).convert('RGBA')
+            self.assertEqual(pixels.getpixel((8,8)),(255,0,255,255))
+        with page.expect_popup() as opened: page.locator('#useTilesetInMap').click()
+        page=opened.value; self.page=page; page.on('pageerror',lambda e:self.errors.append(str(e)))
+        page.wait_for_load_state('networkidle')
+        expect(page.locator('#localTilesetFiles')).to_have_attribute('open','')
+        self.upload_local_definition(definition)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        expect(page.locator('#localTilesetStatus')).to_contain_text(Path(definition['atlas']['image']).name)
+        self.upload_local_png(atlas)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        tile=next(t for t in definition['tiles'] if t['id']==1)
+        palette=page.locator('#tilesetCanvas'); palette.scroll_into_view_if_needed()
+        point=palette.evaluate('''(c,tile)=>{const b=c.getBoundingClientRect(),i=state.tileset.image,s=Math.min(c.width/i.width,c.height/i.height);
+            return {x:b.x+c.clientLeft+(tile.rect.x+tile.rect.w/2)*s*c.clientWidth/c.width,
+                    y:b.y+c.clientTop+(tile.rect.y+tile.rect.h/2)*s*c.clientHeight/c.height};}''',tile)
+        page.mouse.click(point['x'],point['y']); expect(page.locator('#currentTileId')).to_have_text('1')
+        page.locator('#toolPaint').click(); page.locator('#mapCanvas').click(position={'x':48,'y':48})
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).tile_id'),1)
+        self.assertEqual(page.locator('#mapCanvas').evaluate('c=>Array.from(c.getContext("2d").getImageData(48,48,1,1).data)'),[255,0,255,255])
+        page.locator('#cell_passable').select_option('false'); page.locator('#cell_event_type').select_option('quest_flag')
+        page.locator('#flag_id').fill('edited_parts'); page.locator('#value').select_option('false'); page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json(); self.assertEqual(saved['tileset'],'manifest.json')
+        page.reload(wait_until='networkidle'); self.upload_map(saved,'edited-map.json')
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        page.locator('#openMapTilesetFilesBtn').click(); self.upload_local_definition(definition)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        self.upload_local_png(atlas); expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertEqual(self.download_gameplay_json(),saved)
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),saved)
+        restored=page.evaluate('''tile=>{const c=document.createElement('canvas');c.width=state.tileset.image.width;c.height=state.tileset.image.height;
+            const x=c.getContext('2d');x.drawImage(state.tileset.image,0,0);return Array.from(x.getImageData(tile.rect.x+8,tile.rect.y+8,1,1).data);}''',tile)
+        self.assertEqual(restored,[255,0,255,255])
+        page.screenshot(path=str(OUT/'edited-parts-map-reopened.png'),full_page=True)
+
+    def test_42_png_cannot_cancel_a_definition_still_being_read(self):
+        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        original=page.evaluate('structuredClone(state.map)')
+        page.evaluate('''()=>{const native=File.prototype.text;File.prototype.text=function(){
+            return this.name==='slow-parts.json'?new Promise(resolve=>window.releaseParts=()=>native.call(this).then(resolve)):native.call(this);};}''')
+        self.upload_local_definition(doc,'slow-parts.json')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','loading')
+        page.wait_for_function('typeof window.releaseParts === "function"')
+        expect(page.locator('#tilesetAtlasInput')).to_be_disabled(); expect(page.locator('#toolPaint')).to_be_disabled()
+        # A queued change event must not invalidate the definition request either.
+        page.locator('#tilesetAtlasInput').evaluate('''e=>{const dt=new DataTransfer();dt.items.add(new File(['early'],'early.png',{type:'image/png'}));e.files=dt.files;e.dispatchEvent(new Event('change',{bubbles:true}));}''')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),original)
+        page.evaluate('async()=>await window.releaseParts()')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        expect(page.locator('#tilesetAtlasInput')).to_be_enabled()
+        self.assertEqual(page.evaluate('state.map.tileset'),'slow-parts.json')
+        expect(page.locator('#paintReadyStatus')).to_contain_text('対応するPNGを選んで')
+        expect(page.locator('#mapTilesetHelp')).to_be_hidden(); expect(page.locator('#loadDefaultTilesBtn')).to_be_hidden()
+        self.upload_local_png(atlas); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#tilesetManifestInput')).to_have_value(''); expect(page.locator('#tilesetAtlasInput')).to_have_value('')
+        self.assertEqual(page.evaluate('state.map.cells'),original['cells'])
+
+    def test_43_bad_local_files_keep_existing_data_and_same_names_can_be_retried(self):
+        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        before=page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'); original=page.evaluate('structuredClone(state.map)')
+        page.locator('#tilesetManifestInput').set_input_files({'name':'retry.json','mimeType':'application/json','buffer':b'{broken'})
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','error')
+        expect(page.locator('#tilesetManifestInput')).to_have_value('')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),original)
+        self.assertEqual(page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'),before)
+        self.upload_local_definition(doc,'retry.json'); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        self.upload_local_png(atlas,'retry.png'); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        loaded=page.evaluate('structuredClone(state.map)'); before=page.locator('#mapCanvas').evaluate('c=>c.toDataURL()')
+        wrong=io.BytesIO(); Image.new('RGBA',(1,1),'red').save(wrong,format='PNG')
+        for bad in (wrong.getvalue(),b'broken PNG'):
+            self.upload_local_png(bad,'retry.png'); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','error')
+            expect(page.locator('#tilesetAtlasInput')).to_have_value('')
+            self.assertEqual(page.evaluate('structuredClone(state.map)'),loaded)
+            self.assertEqual(page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'),before)
+            self.upload_local_png(atlas,'retry.png'); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(self.download_gameplay_json(),loaded)
+
+    def test_44_old_local_reads_do_not_replace_a_new_map_or_a_newer_set(self):
+        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        page.evaluate('''()=>{const native=File.prototype.text;File.prototype.text=function(){
+            return this.name==='slow-parts.json'?new Promise(resolve=>window.releaseParts=()=>native.call(this).then(resolve)):native.call(this);};}''')
+        self.upload_local_definition(doc,'slow-parts.json')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','loading')
+        page.wait_for_function('typeof window.releaseParts === "function"')
+        page.locator('#newMapBtn').click(); latest=page.evaluate('structuredClone(state.map)')
+        page.evaluate('async()=>await window.releaseParts()')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),latest)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','idle')
+        page.evaluate('delete window.releaseParts')
+        self.upload_local_definition(doc,'slow-parts.json')
+        page.wait_for_function('typeof window.releaseParts === "function"')
+        self.upload_local_definition(doc,'new-parts.json')
+        expect(page.locator('#localTilesetStatus')).to_contain_text('new-parts.json')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        page.evaluate('async()=>await window.releaseParts()')
+        self.assertEqual(page.evaluate('state.map.tileset'),'new-parts.json')
+        page.evaluate('''()=>{const src=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');let once=true;
+            Object.defineProperty(HTMLImageElement.prototype,'src',{...src,set(value){
+                if(once&&value.startsWith('blob:')){once=false;window.releaseAtlas=()=>new Promise(resolve=>{this.addEventListener('load',resolve,{once:true});src.set.call(this,value);});}
+                else src.set.call(this,value);}});}''')
+        self.upload_local_png(atlas); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','loading')
+        self.upload_local_definition(doc,'last-parts.json'); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        self.upload_local_png(atlas); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        current=page.evaluate('state.tileset.url'); page.evaluate('async()=>await window.releaseAtlas()')
+        self.assertEqual(page.evaluate('state.tileset.url'),current)
+        self.assertEqual(page.evaluate('state.map.tileset'),'last-parts.json')
+        expect(page.locator('#localTilesetStatus')).to_contain_text('一覧から使う絵を選び')
+
+    def test_45_local_material_guide_and_paint_link_are_reachable_at_390_pixels(self):
+        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('a[href="#localTilesetWorkflow"]').click()
+        expect(page.locator('#localTilesetFiles')).to_have_attribute('open','')
+        expect(page.locator('#localTilesetWorkflow')).to_be_focused()
+        self.upload_local_definition(doc); expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        status=page.locator('#localTilesetStatus'); status.scroll_into_view_if_needed()
+        for item in (status,page.locator('#localAtlasPicker')):
+            box=item.bounding_box(); self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'local-parts-waiting-390.png'))
+        self.upload_local_png(atlas); expect(status).to_have_attribute('data-state','ready')
+        page.locator('#localTilesetWorkflow a[href="#toolPaint"]').click()
+        button=page.locator('#toolPaint'); expect(button).to_be_focused(); box=button.bounding_box()
+        self.assertGreaterEqual(box['y'],0); self.assertLessEqual(box['y']+box['height'],844)
+        self.assertTrue(button.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'))
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        expect(button).to_have_attribute('aria-pressed','true')
 
 if __name__ == '__main__':unittest.main(verbosity=2)

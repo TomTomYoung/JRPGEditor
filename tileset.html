@@ -29,6 +29,8 @@
     <p id="tilesetSaveStatus" role="status">部品セットは定義JSONと画像PNGを一緒に保存します。</p>
     <div id="tilesetDraftStatus" hidden><p id="tilesetDraftText" role="status"></p><button id="revealTilesetDraft">入力した設定へ移動</button><button id="discardTilesetDrafts">未反映の入力をすべて元に戻す</button></div>
     <div class="row"><button id="exportManifest">定義JSONを保存</button><button id="exportAtlas">部品画像PNGを保存</button><button id="exportBundle" class="primary">部品セットをZIP保存</button></div>
+    <p><a id="useTilesetInMap" href="./index.html#localTilesetWorkflow" target="_blank" rel="noopener">保存した部品を地図に使う ↗</a></p>
+    <p class="hint">先にZIPを保存してPCで展開してください。リンク先で① manifest.json → 読込完了 → ② 部品画像PNGを選び、③ 絵を選んで「絵を塗る」を押します。作った地図は地図JSONでも保存します。</p>
     <p class="hint">定義JSON＝部品番号・名前・配置・動きの設定。部品画像PNG＝セット全体の絵。片方だけでは再開できません。1枚だけのPNGは選んだ部品の絵だけです。</p>
     <p class="hint">再開：保存したZIPをPCで展開 → ① manifest.json → ② 一緒に入っている部品画像PNGを開きます。操作履歴・選択範囲・切り分ける前の画像は含まれません。</p>
 <hr>
