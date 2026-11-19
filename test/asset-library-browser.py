@@ -394,7 +394,7 @@ class AssetLibraryTests(unittest.TestCase):
         expect(delete).to_be_enabled()
         page.locator('#packColumns').fill('0')
         delete.click()
-        expect(page.locator('#message')).to_contain_text('positive integer')
+        expect(page.locator('#message')).to_contain_text('整数')
         self.assertEqual([t['id'] for t in json.loads(self.download_bytes('#exportManifest'))['tiles']], [2,9])
         self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').getpixel((0,0)), (0,0,255,255))
         page.locator('#packColumns').fill('2')
@@ -452,7 +452,7 @@ class AssetLibraryTests(unittest.TestCase):
         drag((19,10), (24,16))
         expect(page.locator('#message')).to_contain_text('outside atlas bounds')
         page.locator('#atlasWidth').fill('24'); page.locator('#resizeAtlas').click()
-        expect(page.locator('#message')).to_contain_text('outside atlas bounds')
+        expect(page.locator('#message')).to_contain_text('画像の外')
         with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
             doc = json.loads(bundle.read('manifest.json'))
             pixels = Image.open(io.BytesIO(bundle.read('atlas.png'))).convert('RGBA')
@@ -568,7 +568,7 @@ class AssetLibraryTests(unittest.TestCase):
         page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
         page.locator('#packColumns').fill('0')
         page.locator('#importSlices').click()
-        expect(page.locator('#message')).to_contain_text('positive integer')
+        expect(page.locator('#message')).to_contain_text('整数')
         self.assertEqual(json.loads(self.download_bytes('#exportManifest')),before)
         self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),atlas_before)
         expect(page.locator('#dirtyState')).to_have_text('変更なし')
@@ -1241,6 +1241,182 @@ class AssetLibraryTests(unittest.TestCase):
         page.locator('#tileName').fill('狭い画面の未反映入力'); page.locator('#exportBundle').click()
         page.locator('#revealTilesetDraft').click(); expect(page.locator('#tileName')).to_be_focused()
         page.locator('#discardTilesetDrafts').click(); expect(page.locator('#tilesetDraftStatus')).to_be_hidden()
+
+    def test_55_position_inputs_reject_blank_and_fraction_without_moving_pixels(self):
+        original,atlas_bytes=self.load_group_fixture(); page=self.page
+        before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+        for value in ('','-1','1.5','9007199254740992'):
+            page.locator('#rectX').fill(value); page.locator('#applyProperties').click()
+            expect(page.locator('#message')).to_have_class('message error')
+            expect(page.locator('#rectX')).to_have_attribute('aria-invalid','true')
+            self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+            page.locator('#tilesetInputErrorLinks button').first.click()
+            expect(page.locator('#rectX')).to_be_focused()
+            page.locator('#discardTilesetDrafts').click()
+            expect(page.locator('#tilesetInputError')).to_be_hidden()
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),
+                         Image.open(io.BytesIO(atlas_bytes)).convert('RGBA').tobytes())
+        page.locator('#rectX').fill('2'); page.locator('#applyProperties').click()
+        moved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(moved['tiles'][0]['rect']['x'],2)
+        self.assertEqual(moved['animations'],original['animations'])
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportTile'))).convert('RGBA').tobytes(),Image.new('RGBA',(4,3),'red').tobytes())
+
+    def test_56_layout_changes_require_matching_png_but_name_only_edit_is_allowed(self):
+        original,atlas_bytes=self.load_group_fixture(with_pixels=False); page=self.page
+        page.locator('#tileLibrary button').nth(1).click(modifiers=['Control'])
+        for button in ('repackBtn','compactBtn','swapBtn','arrangeSelected'):
+            page.locator('#'+button).click()
+            expect(page.locator('#message')).to_contain_text('部品画像PNGを読み込んで')
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+            expect(page.locator('#tileLibrary button.selected')).to_have_count(2)
+        page.locator('#tileLibrary button').first.click()
+        page.locator('#tileName').fill('画像待ちの名前'); page.locator('#applyProperties').click()
+        renamed=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(renamed['tiles'][0]['name'],'画像待ちの名前')
+        page.locator('#rectX').fill('2'); page.locator('#applyProperties').click()
+        expect(page.locator('#message')).to_contain_text('部品画像PNGを読み込んで')
+        page.locator('#discardTilesetDrafts').click()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),renamed)
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas_bytes})
+        expect(page.locator('#message')).to_contain_text('部品画像を読み込みました')
+        page.locator('#packColumns').fill('2'); page.locator('#repackBtn').click()
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); self.assertEqual([t['id'] for t in doc['tiles']],[2,9,15])
+            self.assertEqual(doc['animations'],original['animations'])
+            for id_,color in [(2,'red'),(9,(0,0,255,128)),(15,(0,0,0,0))]:
+                chip=Image.open(io.BytesIO(bundle.read(f'chips/{id_}.png'))).convert('RGBA')
+                self.assertEqual(chip.tobytes(),Image.new('RGBA',(4,3),color).tobytes())
+
+    def test_57_invalid_layout_numbers_leave_definition_and_pixels_unchanged(self):
+        original,atlas_bytes=self.load_group_fixture(); page=self.page
+        cases=[('packColumns','repackBtn'),('compactMaxWidth','compactBtn'),('atlasWidth','resizeAtlas'),
+               ('atlasHeight','resizeAtlas'),('selectionMoveX','moveSelectedTiles'),('selectionMoveY','moveSelectedTiles')]
+        for field,button in cases:
+            valid=page.locator('#'+field).input_value()
+            before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+            rect=page.locator('#rectDisplay').input_value()
+            for value in ('','1.5','9007199254740992'):
+                page.locator('#'+field).fill(value); page.locator('#'+button).click()
+                expect(page.locator('#message')).to_have_class('message error')
+                expect(page.locator('#'+field)).to_have_attribute('aria-invalid','true')
+                self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+                expect(page.locator('#rectDisplay')).to_have_value(rect)
+            # Check each field's saved result without a burst of 18 browser downloads.
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+            page.locator('#'+field).fill(valid)
+        page.locator('#atlasWidth').fill('16384'); page.locator('#atlasHeight').fill('16384')
+        page.locator('#resizeAtlas').click(); expect(page.locator('#message')).to_contain_text('16777216')
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+        self.assertEqual(Image.open(io.BytesIO(self.download_bytes('#exportAtlas'))).convert('RGBA').tobytes(),
+                         Image.open(io.BytesIO(atlas_bytes)).convert('RGBA').tobytes())
+        page.locator('#atlasWidth').fill(str(original['atlas']['width'])); page.locator('#atlasHeight').fill(str(original['atlas']['height']))
+        page.locator('#selectionMoveX').fill('-1'); page.locator('#selectionMoveY').fill('0')
+        page.locator('#moveSelectedTiles').click()
+        moved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(moved['tiles'][0]['rect']['x'],0)
+        self.assertEqual(moved['tiles'][1:],original['tiles'][1:])
+
+    def test_58_slice_fields_require_explicit_zero_and_optional_counts_recover(self):
+        self.load_tile_fixture(); page=self.page; original=json.loads(self.download_bytes('#exportManifest'))
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        self.upload_slice_image(Image.new('RGBA',(16,8),'cyan'))
+        expect(page.locator('#sliceChecks input')).to_have_count(2)
+        for field in ('sliceW','sliceH','sliceOffsetX','sliceOffsetY','sliceMargin','sliceSpacingX','sliceSpacingY'):
+            valid=page.locator('#'+field).input_value()
+            page.locator('#'+field).fill('')
+            expect(page.locator('#importSlices')).to_be_disabled()
+            expect(page.locator('#sliceChecks input')).to_have_count(0)
+            expect(page.locator('#'+field)).to_have_attribute('aria-invalid','true')
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+            page.locator('#'+field).fill(valid)
+            expect(page.locator('#sliceChecks input')).to_have_count(2)
+        for value in ('0','-1','2.5','3'):
+            page.locator('#sliceColumns').fill(value); expect(page.locator('#importSlices')).to_be_disabled()
+        page.locator('#sliceColumns').fill(''); page.locator('#sliceRows').fill('')
+        expect(page.locator('#sliceChecks input')).to_have_count(2)
+        page.locator('#sliceOffsetX').fill('16')
+        expect(page.locator('#message')).to_contain_text('1枚も切り出せません')
+        expect(page.locator('#importSlices')).to_be_disabled()
+        page.locator('#sliceOffsetX').fill('0'); page.locator('#importSlices').click()
+        expect(page.locator('#tilesetInputError')).to_be_hidden()
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); self.assertEqual([t['id'] for t in doc['tiles']],[2,9,10,11])
+            for id_ in (10,11):
+                self.assertEqual(Image.open(io.BytesIO(bundle.read(f'chips/{id_}.png'))).convert('RGBA').tobytes(),Image.new('RGBA',(8,8),'cyan').tobytes())
+
+    def test_59_animation_empty_entries_never_become_tile_zero(self):
+        self.load_tile_fixture(); page=self.page
+        doc=json.loads(self.download_bytes('#exportManifest')); atlas=self.download_bytes('#exportAtlas')
+        doc['tiles'][0]['id']=0; self.upload_json('#manifestFile','zero.json',doc)
+        page.locator('#atlasFile').set_input_files({'name':'atlas.png','mimeType':'image/png','buffer':atlas})
+        expect(page.locator('#message')).to_contain_text('部品画像を読み込みました')
+        page.locator('#animationId').fill('water'); page.locator('#animationDurations').fill('100,100,100')
+        page.locator('#animationFrames').fill('0,,9'); page.locator('#saveAnimation').click()
+        expect(page.locator('#animationFrames')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#animationFrames')).to_have_value('0,,9')
+        page.locator('#discardTilesetDrafts').click()
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),doc)
+        page.locator('#animationId').fill('water'); page.locator('#animationFrames').fill('0,9')
+        page.locator('#animationDurations').fill('100,100'); page.locator('#saveAnimation').click()
+        saved=json.loads(self.download_bytes('#exportManifest'))
+        self.assertEqual(saved['animations'][0]['frames'],[0,9])
+        self.assertEqual(saved['animations'][0]['durations_ms'],[100,100])
+
+    def test_60_input_error_links_reveal_real_controls_at_390_pixels(self):
+        self.load_tile_fixture(); page=self.page; page.set_viewport_size({'width':390,'height':844})
+        page.locator('#compactMaxWidth').fill(''); page.locator('#compactBtn').click()
+        error=page.locator('#tilesetInputError'); expect(error).to_be_visible()
+        page.locator('#compactMaxWidth').evaluate('e=>e.closest("details").open=false')
+        page.locator('#tilesetInputErrorLinks button').click()
+        field=page.locator('#compactMaxWidth'); expect(field).to_be_focused()
+        for element in (error,field):
+            box=element.bounding_box()
+            self.assertGreaterEqual(box['x'],0); self.assertLessEqual(box['x']+box['width'],390)
+            self.assertGreaterEqual(box['y'],0); self.assertLessEqual(box['y']+box['height'],844)
+        self.assertTrue(field.evaluate('e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e;}'))
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'tileset-input-error-390.png'))
+        field.fill('4096'); page.locator('#compactBtn').click()
+        expect(error).to_be_hidden()
+        self.assertEqual([t['id'] for t in json.loads(self.download_bytes('#exportManifest'))['tiles']],[2,9])
+
+    def test_61_oversized_files_keep_current_document_and_show_the_failed_input(self):
+        self.load_tile_fixture(); page=self.page
+        original=json.loads(self.download_bytes('#exportManifest')); self.paint_first_tile()
+        before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+        oversized=json.loads(json.dumps(original)); oversized['atlas']['width']=16384; oversized['atlas']['height']=16384
+        page.locator('#manifestFile').set_input_files({'name':'huge.json','mimeType':'application/json','buffer':json.dumps(oversized).encode()})
+        expect(page.locator('#message')).to_contain_text('16777216')
+        expect(page.locator('#manifestFile')).to_have_attribute('aria-invalid','true')
+        self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+        expect(page.locator('#chipUndo')).to_be_enabled()
+        self.upload_slice_image(Image.new('RGBA',(16385,1),'red'))
+        expect(page.locator('#sliceFile')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#importSlices')).to_be_disabled()
+        self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+        self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+
+    def test_62_oversized_blank_tile_guides_to_dimensions_and_can_be_corrected(self):
+        page=self.page; page.goto(self.base+'tileset.html')
+        page.locator('#sliceW').fill('16384'); page.locator('#sliceH').fill('16384')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tilesetInputErrorText')).to_contain_text('16777216画素以内')
+        expect(page.locator('#sliceW')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#sliceH')).to_have_attribute('aria-invalid','true')
+        expect(page.locator('#tileLibrary button')).to_have_count(0)
+        page.locator('#tilesetInputErrorLinks button').first.click()
+        expect(page.locator('#sliceW')).to_be_focused()
+        page.locator('#sliceW').fill('8'); page.locator('#sliceH').fill('8')
+        page.locator('#addBlankTile').click()
+        expect(page.locator('#tilesetInputError')).to_be_hidden()
+        expect(page.locator('#tileLibrary button')).to_have_count(1)
+        with zipfile.ZipFile(io.BytesIO(self.download_bytes('#exportBundle'))) as bundle:
+            doc=json.loads(bundle.read('manifest.json')); tile=doc['tiles'][0]
+            self.assertEqual(tile['rect']['w'],8); self.assertEqual(tile['rect']['h'],8)
+            chip=Image.open(io.BytesIO(bundle.read(f"chips/{tile['id']}.png"))).convert('RGBA')
+            self.assertEqual(chip.tobytes(),Image.new('RGBA',(8,8),(0,0,0,0)).tobytes())
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

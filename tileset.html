@@ -13,12 +13,14 @@
     #tilesetSaveStatus[data-state="exported"]{border-color:#4ade80;background:#16342a}
     #tilesetSaveStatus[data-state="error"]{border-color:#f87171;background:#391f26}
     #tilesetDraftStatus{border:1px solid #fbbf24;padding:10px;line-height:1.6;overflow-wrap:anywhere}#tilesetDraftStatus button{margin-top:6px;white-space:normal}
+    #tilesetInputError{position:sticky;top:0;z-index:5;margin:8px 10px;padding:10px 12px;background:#391f26;border:1px solid #f87171;line-height:1.6;overflow-wrap:anywhere}#tilesetInputError p{margin:0 0 6px}#tilesetInputErrorLinks{display:flex;flex-wrap:wrap;gap:6px}#tilesetInputError button{white-space:normal}input[aria-invalid="true"]{border-color:#f87171;outline:2px solid #f87171}
   </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
 <body class="dq-page dq-tileset">
 <div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" aria-current="page">地図の部品を作る</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a></nav><div class="dq-intro"><strong>地図に並べる部品を作る</strong><p>草地や壁などの小さな絵を編集し、地図で使う部品セットを作ります。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#manifestFile">部品を用意する</a><p>「素材を探す」の「このチップを編集」から来るか、部品定義JSONと部品画像PNGを読み込みます。新しい画像は「画像を切り分ける」で追加できます。</p></li><li><a href="#chipCanvas">1枚を選んで描く</a><p>左の一覧で部品を選び、中央の「選んだ部品にドットを描く」で修正します。</p></li><li><a href="#exportBundle">セットを保存する</a><p>「部品セットをZIP保存」で定義JSONと画像PNGを一緒に保存します。地図へ使うにはZIPを展開して2ファイルを読み込みます。</p></li></ol><p class="dq-note">大きな一覧画像をアトラス、部品の番号と位置を書いたJSONをManifestと呼びます。画像だけでは部品番号を引き継げません。編集しても既存の地図やGitHubは自動更新されません。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
 <header><h1>地図の部品を作る</h1><span>絵を直す → セットで保存 → 地図で使う</span><span id="dirtyState" class="status">変更なし</span></header>
+<div id="tilesetInputError" hidden><p id="tilesetInputErrorText" role="alert"></p><div id="tilesetInputErrorLinks"></div></div>
 <main class="layout">
   <section>
     <h2>部品セットを開く・保存する</h2><p class="dq-note">読み込みは①定義JSON → ②対応する画像PNGの順です。保存にはZIPが便利です。</p>
@@ -39,12 +41,13 @@
     <h2>部品をまとめた画像（アトラス）</h2><p class="dq-note">地図ではなく、部品の保管場所です。部品をクリックして選ぶと、下の拡大画面で描き直せます。ここで並べ替えても部品番号は変わりません。</p>
 <details class="dq-advanced"><summary>部品の並べ替え・画像の大きさを変更する</summary>    <div class="toolbar">
       <label>表示倍率 <input id="atlasZoom" type="range" min="1" max="8" value="2"></label>
-      <label>横に並べる数 <input id="packColumns" type="number" min="1" value="8" style="width:70px"></label>
+      <label>横に並べる数 <input id="packColumns" type="number" min="1" max="16384" step="1" value="8" style="width:70px"></label>
       <button id="repackBtn">左上から並べ直す</button><button id="swapBtn" disabled>別の部品と位置を交換…</button>
       <label>まとめる幅の上限 <input id="compactMaxWidth" type="number" min="1" value="4096" style="width:90px"></label>
       <label><input id="compactPowerOfTwo" type="checkbox"> 幅と高さを2の累乗にそろえる</label><button id="compactBtn">隙間を詰めてまとめる</button>
       <button id="arrangeSelected" disabled>選択した部品を並べ直す</button>
     </div>
+    <p class="hint">並べ替え・移動・画像の寸法変更には対応する部品画像PNGが必要です。数値を入力しただけでは変わりません。各ボタンで反映し、部品番号と絵を一緒に保ちます。移動X/Yは右・下が正、左・上が負、移動しない方向は0です。</p>
     <div class="toolbar">
       <label>幅 (px)<input id="atlasWidth" type="number" min="1" style="width:80px"></label>
       <label>高さ (px)<input id="atlasHeight" type="number" min="1" style="width:80px"></label>
@@ -93,10 +96,10 @@
       <p id="seamStatus" class="hint" role="status">タイルと画像を読み込んでください。</p>
     </details>
     <div id="chipPalette" class="toolbar" aria-label="Current tile palette"></div>
-<details class="dq-advanced" id="slicePanel"><summary>画像を切り分けて部品にする</summary><p class="dq-note">画像を選ぶ → 1枚の幅と高さを指定 → 欲しい部分を選ぶ → 「選んだ部分を部品に追加」。部品番号は自動で付きます。</p>    <h3>画像を切り分けて部品にする</h3>
+<details class="dq-advanced" id="slicePanel"><summary>画像を切り分けて部品にする</summary><p class="dq-note">幅・高さ・位置・余白・隙間は整数で指定します。余白や隙間がなければ0です。横・縦の枚数だけは空欄で自動計算します。</p><p class="dq-note">画像を選ぶ → 1枚の幅と高さを指定 → 欲しい部分を選ぶ → 「選んだ部分を部品に追加」。部品番号は自動で付きます。</p>    <h3>画像を切り分けて部品にする</h3>
     <div class="row"><label>切り分ける画像（PNG / JPEG / WebP）<input id="sliceFile" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
     <div class="row"><label>1枚の幅（px）<input id="sliceW" type="number" min="1" value="16"></label><label>1枚の高さ（px）<input id="sliceH" type="number" min="1" value="16"></label><label>開始位置・横<input id="sliceOffsetX" type="number" min="0" value="0"></label><label>開始位置・縦<input id="sliceOffsetY" type="number" min="0" value="0"></label></div>
-    <div class="row"><label>外側の余白<input id="sliceMargin" type="number" min="0" value="0"></label><label>横の隙間<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>縦の隙間<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>横に並べる数 (auto)<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>縦の枚数（空欄で自動）<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
+    <div class="row"><label>外側の余白<input id="sliceMargin" type="number" min="0" value="0"></label><label>横の隙間<input id="sliceSpacingX" type="number" min="0" value="0"></label><label>縦の隙間<input id="sliceSpacingY" type="number" min="0" value="0"></label><label>横の枚数（空欄で自動）<input id="sliceColumns" type="number" min="1" placeholder="auto"></label><label>縦の枚数（空欄で自動）<input id="sliceRows" type="number" min="1" placeholder="auto"></label></div>
     <div class="row"><label style="display:flex;align-items:center;flex-direction:row"><input id="skipTransparentSlices" type="checkbox" aria-describedby="sliceSkipHint">完全に透明なセルを除外</label></div>
     <p id="sliceSkipHint" class="hint">全画素が透明なセルだけを除外します。薄い画素も残します。番号は元画像のセル番号です。</p>
     <div class="canvas-wrap"><canvas id="sliceCanvas" width="512" height="180"></canvas></div>
@@ -116,7 +119,7 @@
       <label>部品の名前<input id="tileName"></label>
       <label>検索用タグ（カンマ区切り）<input id="tileTags"></label>
       <label>グループ名<input id="tileGroupEdit"></label>
-      <div class="row"><label>画像内の横位置（px）<input id="rectX" type="number" min="0"></label><label>画像内の縦位置（px）<input id="rectY" type="number" min="0"></label></div>
+      <div class="row"><p class="hint">位置を変えると部品の絵も移動します。空欄は使えません。左端・上端は0です。別の部品と重なる位置や画像の外へは移せません。</p><label>画像内の横位置（px）<input id="rectX" type="number" min="0"></label><label>画像内の縦位置（px）<input id="rectY" type="number" min="0"></label></div>
       <label>切り出し位置と大きさ（確認用）<input id="rectDisplay" readonly></label>
       <button id="applyProperties" class="primary">名前・位置の変更を反映</button>
       <div class="row"><button id="duplicateTile">この部品を複製</button><button id="exportTile">この部品だけPNG保存</button><button id="deleteTile" class="danger" disabled>この部品を削除</button></div>

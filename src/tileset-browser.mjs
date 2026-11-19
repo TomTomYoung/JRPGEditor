@@ -9,6 +9,7 @@ import { removeAutotile, upsertAutotile } from "./tileset-autotile.mjs";
 import { buildSeamPreview } from "./tileset-seam-preview.mjs";
 import { indexAtlasSlots, emptyAtlasSlot, emptyAtlasSlotAtPoint, listEmptyAtlasSlots, moveTileToEmptySlot, appendTileAtEmptySlot } from "./tileset-atlas-slots.mjs";
 
+import { TilesetInputError, tilesetInteger, tilesetIntegerList } from "./tileset-input.mjs";
 import { TilesetSaveState } from "./tileset-save-state.mjs";
 import { deleteUnusedTile, readUsageMaps } from "./tileset-map-refs.mjs";
 
@@ -84,6 +85,48 @@ function saveParts() {
   return { definition: JSON.stringify(manifest), pixels: pixelsById.size === manifest.tiles.length
     ? JSON.stringify([manifest.atlas.width, manifest.atlas.height, manifest.tiles.map(tile => [tile.rect, pixelString(pixelsById.get(tile.id))])]) : null };
 }
+const numericFields = {
+  sliceW: ["1枚の幅", 1, 16384], sliceH: ["1枚の高さ", 1, 16384],
+  sliceOffsetX: ["開始位置・横", 0, 16384], sliceOffsetY: ["開始位置・縦", 0, 16384],
+  sliceMargin: ["外側の余白", 0, 16384], sliceSpacingX: ["横の隙間", 0, 16384], sliceSpacingY: ["縦の隙間", 0, 16384],
+  sliceColumns: ["切り出す横の枚数", 1, 16384, true], sliceRows: ["切り出す縦の枚数", 1, 16384, true],
+  packColumns: ["横に並べる数", 1, 16384], compactMaxWidth: ["まとめる幅の上限", 1, 16384],
+  atlasWidth: ["部品画像の幅", 1, 16384], atlasHeight: ["部品画像の高さ", 1, 16384],
+  rectX: ["画像内の横位置", 0, 16384], rectY: ["画像内の縦位置", 0, 16384],
+  selectionMoveX: ["移動X", -16384, 16384], selectionMoveY: ["移動Y", -16384, 16384],
+};
+const sliceFields = ["sliceW", "sliceH", "sliceOffsetX", "sliceOffsetY", "sliceMargin", "sliceSpacingX", "sliceSpacingY", "sliceColumns", "sliceRows"];
+let operationErrorFields = [];
+function readInteger(field) {
+  const [label, min, max, optional] = numericFields[field];
+  return tilesetInteger($(field).value, { field, label, min, max, optional });
+}
+function checkCanvasSize(width, height, fields) {
+  try { assertAtlasSize(width, height); }
+  catch { throw new TilesetInputError("画像の幅・高さは1〜16384px、面積は16777216画素以内にしてください。", fields); }
+}
+function clearOperationError() {
+  for (const field of operationErrorFields) $(field)?.removeAttribute("aria-invalid");
+  operationErrorFields = []; $("tilesetInputError").hidden = true;
+}
+function showInputError(error, fields = []) {
+  clearOperationError();
+  operationErrorFields = error.fields?.length ? error.fields : fields;
+  let text = error.message;
+  if (text.includes("overlaps")) text = "別の部品と重なる位置です。位置や移動量を変えてください。";
+  else if (text.includes("outside atlas bounds")) text = "部品が画像の外へ出ます。位置や移動量を直すか、画像の寸法を広げてください。";
+  else if (/maxWidth|compact layout/.test(text)) text = "この幅には部品が入りません。まとめる幅の上限を広げてください。";
+  else if (text.includes("exceeds image bounds")) text = "指定した枚数が元画像に収まりません。横・縦の枚数を減らすか、空欄にして自動にしてください。";
+  for (const field of operationErrorFields) $(field)?.setAttribute("aria-invalid", "true");
+  $("tilesetInputErrorText").textContent = text + " この操作は反映していません。編集中の部品は残しています。";
+  $("tilesetInputErrorLinks").replaceChildren(...operationErrorFields.filter(id => $(id)).map(id => {
+    const button = document.createElement("button"); button.type = "button";
+    button.textContent = (numericFields[id]?.[0] || ({manifestFile:"部品定義JSON",atlasFile:"対応する部品画像PNG",sliceFile:"切り分ける画像",animationFrames:"表示する部品番号",animationDurations:"各絵の表示時間"})[id] || "入力") + "へ移動";
+    button.onclick = () => { const field = $(id); for (let node = field.parentElement; node; node = node.parentElement) if (node.tagName === "DETAILS") node.open = true; field.scrollIntoView({block:"center"}); field.focus(); };
+    return button;
+  }));
+  $("tilesetInputError").hidden = false; message(text, true);
+}
 function setDirty() {
   const parts = saveParts(), changes = saveState.changed(parts);
   dirty = saveState.dirty(parts);
@@ -144,6 +187,7 @@ export async function loadManifestFile(file, repositoryPath) {
   const request = ++manifestRequest;
   const next = parseTileset(await readFile(file));
   if (request !== manifestRequest) return false;
+  checkCanvasSize(next.atlas.width, next.atlas.height, ["manifestFile"]);
   if (!manifest && atlasImage && (atlasImage.width !== next.atlas.width || atlasImage.height !== next.atlas.height)) {
     throw new Error("画像の大きさが定義JSONと違います。対応する部品画像PNGを選んでください。");
   }
@@ -161,12 +205,12 @@ export async function loadManifestFile(file, repositoryPath) {
   atlasDrag = null; swapFrom = null;
   $("swapBtn").textContent = "別の部品と位置を交換…";
   selectedIds.clear(); selectedId = manifest.tiles[0]?.id ?? null;
-  refreshPixels(); saveState.reset(saveParts(), file.name); clearDraftForms(); render(); acceptAllDrafts(); setDirty();
+  clearOperationError(); refreshPixels(); saveState.reset(saveParts(), file.name); clearDraftForms(); render(); acceptAllDrafts(); setDirty();
   message(`部品定義を読み込みました：${manifest.tiles.length}枚。次に対応する部品画像PNGを開いてください。`);
   return true;
 }
 $("manifestFile").onchange = async event => {
-  try { await loadManifestFile(event.target.files[0]); } catch (error) { message(error.message, true); }
+  try { await loadManifestFile(event.target.files[0]); } catch (error) { showInputError(error, ["manifestFile"]); }
   finally { event.target.value = ""; }
 };
 let atlasRequest = 0;
@@ -181,13 +225,19 @@ $("atlasFile").onchange = async event => {
     }
     if (!requireAppliedDrafts()) return;
     if (!confirmReplacement("pixels")) { message("画像の読込を取り消しました。編集した絵は残しています。"); return; }
-    atlasImage = image; refreshPixels();
+    clearOperationError(); atlasImage = image; refreshPixels();
     saveState.openedPixels(saveParts().pixels); render(); acceptDraft("properties"); setDirty();
     message(`部品画像を読み込みました： ${image.width}×${image.height}`);
   } catch (error) { if (request === atlasRequest && owner === saveState.token) message(error.message, true); }
   finally { event.target.value = ""; }
 };
-function sliceOptions(){const optional=id=>$(id).value?Number($(id).value):undefined;return{imageWidth:sliceImage.width,imageHeight:sliceImage.height,tileWidth:Number($("sliceW").value),tileHeight:Number($("sliceH").value),offsetX:Number($("sliceOffsetX").value),offsetY:Number($("sliceOffsetY").value),margin:Number($("sliceMargin").value),spacingX:Number($("sliceSpacingX").value),spacingY:Number($("sliceSpacingY").value),columns:optional("sliceColumns"),rows:optional("sliceRows")}}
+function sliceOptions() {
+  return { imageWidth:sliceImage.width, imageHeight:sliceImage.height,
+    tileWidth:readInteger("sliceW"), tileHeight:readInteger("sliceH"),
+    offsetX:readInteger("sliceOffsetX"), offsetY:readInteger("sliceOffsetY"), margin:readInteger("sliceMargin"),
+    spacingX:readInteger("sliceSpacingX"), spacingY:readInteger("sliceSpacingY"),
+    columns:readInteger("sliceColumns"), rows:readInteger("sliceRows") };
+}
 function sliceExcluded(slice) { return $("skipTransparentSlices").checked && slice.transparent; }
 function chosenSlices() { return slices.filter(slice => !sliceExcluded(slice) && selectedSliceIndices.has(slice.index)); }
 function updateSliceSummary() {
@@ -236,11 +286,12 @@ function previewSlices() {
   if (!sliceImage) return;
   try {
     const options = sliceOptions(), result = sliceImageGrid(options);
+    if (!result.slices.length) throw new TilesetInputError("この幅・高さ・開始位置では部品を1枚も切り出せません。元画像に収まる値へ直してください。", ["sliceW", "sliceH", "sliceOffsetX", "sliceOffsetY", "sliceMargin"]);
     slices = classifySliceTransparency(result.slices, { ...options, pixels: slicePixels });
     selectedSliceIndices.clear(); slices.forEach(slice => selectedSliceIndices.add(slice.index));
     renderSliceChoices();
-    message(`${result.columns} × ${result.rows} slices`);
-  } catch (error) { clearSlicePreview(error.message); message(error.message, true); }
+    clearOperationError(); message(`横${result.columns}枚 × 縦${result.rows}枚を切り出せます。欲しい部分を選んで追加してください。`);
+  } catch (error) { clearSlicePreview(error.message); showInputError(error, sliceFields); }
 }
 $("sliceFile").onchange = async event => {
   const request = ++sliceRequest, file = event.target.files[0];
@@ -250,14 +301,15 @@ $("sliceFile").onchange = async event => {
   try {
     const image = await loadImage(await readFile(file, "url"));
     if (request !== sliceRequest) return;
+    checkCanvasSize(image.width, image.height, ["sliceFile"]);
     const pixels = extract(image, { x: 0, y: 0, w: image.width, h: image.height });
     sliceImage = image; slicePixels = pixels;
     previewSlices();
   } catch (error) {
-    if (request === sliceRequest) { clearSlicePreview(error.message); message(error.message, true); }
+    if (request === sliceRequest) { clearSlicePreview(error.message); showInputError(error, ["sliceFile"]); }
   }
 };
-for (const id of ["sliceW","sliceH","sliceOffsetX","sliceOffsetY","sliceMargin","sliceSpacingX","sliceSpacingY","sliceColumns","sliceRows"]) $(id).oninput = previewSlices;
+for (const id of sliceFields) $(id).oninput = previewSlices;
 $("skipTransparentSlices").onchange = () => { if (sliceImage && slices.length) renderSliceChoices(); };
 $("selectAllSlices").onclick = () => {
   slices.filter(slice => !sliceExcluded(slice)).forEach(slice => selectedSliceIndices.add(slice.index));
@@ -266,19 +318,19 @@ $("selectAllSlices").onclick = () => {
 function packEditedTiles(candidate) {
   const layout = packRowMajor(candidate.tiles, {
     tileWidth: candidate.tile_size.width, tileHeight: candidate.tile_size.height,
-    columns: Number($("packColumns").value), margin: candidate.atlas.margin, spacing: candidate.atlas.spacing,
+    columns: readInteger("packColumns"), margin: candidate.atlas.margin, spacing: candidate.atlas.spacing,
   });
-  assertAtlasSize(layout.width, layout.height);
+  checkCanvasSize(layout.width, layout.height, ["packColumns"]);
   return applyAtlasLayout(candidate, layout);
 }
 function requireTilePixels() {
   if (manifest && manifest.tiles.some(tile => !pixelsById.has(tile.id))) {
-    throw new Error("並べ替える前に部品画像PNGを読み込んでください");
+    throw new TilesetInputError("並べ替える前に部品画像PNGを読み込んでください。部品の番号と絵の対応を保つために必要です。", ["atlasFile"]);
   }
 }
 function newSliceTileset() {
   return createTileset({ tilesetId: "new_tileset", name: "新しい部品セット",
-    tileWidth: Number($("sliceW").value), tileHeight: Number($("sliceH").value), atlasWidth: 1, atlasHeight: 1 });
+    tileWidth: readInteger("sliceW"), tileHeight: readInteger("sliceH"), atlasWidth: 1, atlasHeight: 1 });
 }
 function addTilePixels(base, entries, buffers) {
   requireTilePixels();
@@ -288,7 +340,7 @@ function addTilePixels(base, entries, buffers) {
   manifest = packed;
   added.forEach((tile, i) => pixelsById.set(tile.id, buffers[i]));
   selectedId = added[0].id;
-  setDirty();
+  clearOperationError(); setDirty();
   render();
 }
 $("importSlices").onclick = () => {
@@ -301,17 +353,17 @@ $("importSlices").onclick = () => {
     const entries = chosen.map(() => ({ tags: [], group: "", rect: { x: 0, y: 0, w, h } }));
     addTilePixels(base, entries, chosen.map(slice => extract(sliceImage, slice.rect)));
     message(`${chosen.length}枚の部品を追加しました`);
-  } catch (error) { message(error.message, true); }
+  } catch (error) { showInputError(error, ["packColumns", "sliceW", "sliceH"]); }
 };
 $("addBlankTile").onclick = () => {
   try {
     const base = manifest ?? newSliceTileset();
     const { width: w, height: h } = base.tile_size;
-    assertAtlasSize(w, h);
+    checkCanvasSize(w, h, manifest ? ["manifestFile"] : ["sliceW", "sliceH"]);
     addTilePixels(base, [{ name: "空白", tags: [], group: "", rect: { x: 0, y: 0, w, h } }],
       [new Uint8ClampedArray(w * h * 4)]);
     message(`空白の部品を追加しました：番号 ${selectedId}`);
-  } catch (error) { message(error.message, true); }
+  } catch (error) { showInputError(error, ["packColumns", "sliceW", "sliceH"]); }
 };
 $("showEmptySlots").onchange = () => { if (!$("showEmptySlots").checked) selectedAtlasSlot = null; drawAtlas(); };
 $("clearAtlasSlot").onclick = () => { selectedAtlasSlot = null; drawAtlas(); };
@@ -348,10 +400,45 @@ function placeInAtlasSlot(operation) {
 $("moveTileToSlot").onclick = () => placeInAtlasSlot("move");
 $("duplicateTileToSlot").onclick = () => placeInAtlasSlot("copy");
 $("addBlankAtSlot").onclick = () => placeInAtlasSlot("blank");
-$("repackBtn").onclick=()=>{try{if(!manifest)throw new Error("先に部品定義JSONを読み込んでください");const layout=packRowMajor(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,columns:Number($("packColumns").value),margin:manifest.atlas.margin,spacing:manifest.atlas.spacing});manifest=applyAtlasLayout(manifest,layout);setDirty();render();message("左上から並べ直しました。部品番号は変わりません") }catch(error){message(error.message,true)}};
-$("compactBtn").onclick=()=>{try{if(!manifest)throw new Error("先に部品定義JSONを読み込んでください");const layout=packCompact(manifest.tiles,{tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,margin:manifest.atlas.margin,spacing:manifest.atlas.spacing,maxWidth:Number($("compactMaxWidth").value),powerOfTwo:$("compactPowerOfTwo").checked});manifest=applyAtlasLayout(manifest,layout,{packing:"compact"});setDirty();render();message("隙間を詰めて並べました。部品番号は変わりません")}catch(error){message(error.message,true)}};
-$("swapBtn").onclick=()=>{if(swapFrom===null){swapFrom=selectedId;$("swapBtn").textContent=`部品 #${swapFrom} の交換先を選んでください`;message("交換する相手の部品を選び、もう一度「位置を交換」を押してください");return}try{if(selectedId===swapFrom)throw new Error("交換する相手の部品を選んでください");manifest=swapTileRects(manifest,swapFrom,selectedId);swapFrom=null;$("swapBtn").textContent="別の部品と位置を交換…";setDirty();render()}catch(error){message(error.message,true)}};
-$("applyProperties").onclick=()=>{try{const i=manifest.tiles.findIndex(t=>t.id===selectedId),old=manifest.tiles[i],updated=structuredClone(manifest);updated.tiles[i]={...updated.tiles[i],name:$("tileName").value,tags:$("tileTags").value.split(",").map(x=>x.trim()).filter(Boolean),group:$("tileGroupEdit").value};manifest=moveTileRect(updated,selectedId,{x:Number($("rectX").value),y:Number($("rectY").value)});setDirty();render();message(`部品 #${old.id} の設定を変更しました。番号は変わりません`)}catch(error){message(error.message,true)}};
+$("repackBtn").onclick = () => {
+  try {
+    if (!manifest) throw new Error("先に部品定義JSONを読み込んでください");
+    requireTilePixels();
+    manifest = packEditedTiles(manifest); setDirty(); render(); clearOperationError();
+    message("左上から並べ直しました。部品番号と絵は変わりません。");
+  } catch (error) { showInputError(error, ["packColumns"]); }
+};
+$("compactBtn").onclick = () => {
+  try {
+    if (!manifest) throw new Error("先に部品定義JSONを読み込んでください");
+    requireTilePixels();
+    const layout = packCompact(manifest.tiles, {tileWidth:manifest.tile_size.width,tileHeight:manifest.tile_size.height,margin:manifest.atlas.margin,spacing:manifest.atlas.spacing,maxWidth:readInteger("compactMaxWidth"),powerOfTwo:$("compactPowerOfTwo").checked});
+    checkCanvasSize(layout.width, layout.height, ["compactMaxWidth"]);
+    manifest = applyAtlasLayout(manifest, layout, {packing:"compact"}); setDirty(); render(); clearOperationError();
+    message("隙間を詰めて並べました。部品番号と絵は変わりません。");
+  } catch (error) { showInputError(error, ["compactMaxWidth"]); }
+};
+$("swapBtn").onclick = () => {
+  try {
+    requireTilePixels();
+    if (swapFrom === null) { swapFrom = selectedId; $("swapBtn").textContent = `部品 #${swapFrom} の交換先を選んでください`; message("交換する相手の部品を選び、もう一度「位置を交換」を押してください"); return; }
+    if (selectedId === swapFrom) throw new Error("交換する相手の部品を選んでください");
+    manifest = swapTileRects(manifest, swapFrom, selectedId); swapFrom = null;
+    $("swapBtn").textContent = "別の部品と位置を交換…"; setDirty(); render(); clearOperationError(); message("2枚の部品の位置を交換しました。部品番号と絵は変わりません。");
+  } catch (error) { showInputError(error); }
+};
+$("applyProperties").onclick = () => {
+  try {
+    const i = manifest.tiles.findIndex(tile => tile.id === selectedId), old = manifest.tiles[i];
+    const x = readInteger("rectX"), y = readInteger("rectY");
+    if (x !== old.rect.x || y !== old.rect.y) requireTilePixels();
+    const updated = structuredClone(manifest);
+    updated.tiles[i] = {...updated.tiles[i], name:$("tileName").value, tags:$("tileTags").value.split(",").map(x=>x.trim()).filter(Boolean), group:$("tileGroupEdit").value};
+    manifest = moveTileRect(updated, selectedId, {x,y}); setDirty(); render(); clearOperationError();
+    message(`部品 #${old.id} の設定を変更しました。番号と絵は変わりません。`);
+  } catch (error) { showInputError(error, ["rectX", "rectY"]); }
+};
+
 const atlasCanvas = $("atlasCanvas");
 function atlasPoint(event) {
   const bounds = atlasCanvas.getBoundingClientRect();
@@ -438,15 +525,13 @@ $("moveSelectedTiles").onclick = () => {
   try {
     if (!manifest) throw new Error("先に部品定義JSONを読み込んでください");
     requireTilePixels();
-    const x = $("selectionMoveX").value, y = $("selectionMoveY").value;
-    if (!x.trim() || !y.trim()) throw new Error("移動量を整数で入力してください。");
-    const dx = Number(x), dy = Number(y);
+    const dx = readInteger("selectionMoveX"), dy = readInteger("selectionMoveY");
     const next = translateTileRects(manifest, [...selectedIds], { dx, dy });
-    if (!dx && !dy) { message("移動量は0です。"); return; }
+    if (!dx && !dy) { clearOperationError(); message("移動量は0です。"); return; }
     manifest = next;
-    setDirty(); render(true);
+    clearOperationError(); setDirty(); render(true);
     message(`選択${selectedIds.size}枚を移動しました (${dx}, ${dy}) px`);
-  } catch (error) { message(error.message, true); }
+  } catch (error) { showInputError(error, ["selectionMoveX", "selectionMoveY"]); }
 };
 function changeAtlasSize(operation) {
   try {
@@ -455,17 +540,25 @@ function changeAtlasSize(operation) {
     let { width, height, spacing } = manifest.atlas;
     if (operation === "column") width += manifest.tile_size.width + spacing;
     else if (operation === "row") height += manifest.tile_size.height + spacing;
-    else { width = Number($("atlasWidth").value); height = Number($("atlasHeight").value); }
+    else { width = readInteger("atlasWidth"); height = readInteger("atlasHeight"); }
+    checkCanvasSize(width, height, ["atlasWidth", "atlasHeight"]);
     manifest = resizeAtlas(manifest, width, height);
-    setDirty();
+    clearOperationError(); setDirty();
     render();
     message(`Atlas: ${width} × ${height} px`);
-  } catch (error) { message(error.message, true); }
+  } catch (error) { showInputError(error, ["atlasWidth", "atlasHeight"]); }
 }
 $("resizeAtlas").onclick = () => changeAtlasSize("resize");
 $("appendColumn").onclick = () => changeAtlasSize("column");
 $("appendRow").onclick = () => changeAtlasSize("row");
-$("arrangeSelected").onclick=()=>{try{const ids=[...selectedIds].sort((a,b)=>a-b),rects=manifest.tiles.filter(tile=>selectedIds.has(tile.id)).map(tile=>tile.rect).sort((a,b)=>a.y-b.y||a.x-b.x),byId=new Map(ids.map((id,index)=>[id,rects[index]]));manifest=withTileRects(manifest,byId);setDirty();render();message(`選んだ${ids.length}枚を部品番号順に並べました`)}catch(error){message(error.message,true)}};
+$("arrangeSelected").onclick = () => {
+  try {
+    requireTilePixels();
+    const ids = [...selectedIds].sort((a,b)=>a-b), rects = manifest.tiles.filter(tile=>selectedIds.has(tile.id)).map(tile=>tile.rect).sort((a,b)=>a.y-b.y||a.x-b.x), byId = new Map(ids.map((id,index)=>[id,rects[index]]));
+    manifest = withTileRects(manifest, byId); setDirty(); render(); clearOperationError(); message(`選んだ${ids.length}枚を部品番号順に並べました。絵は部品番号について移動します。`);
+  } catch (error) { showInputError(error); }
+};
+
 $("atlasZoom").oninput=drawAtlas;$("tileSearch").oninput=renderLibrary;$("tileGroup").onchange=renderLibrary;
 $("exportManifest").onclick = () => {
   try {
@@ -651,10 +744,10 @@ $("deleteTile").onclick = () => {
     manifest = packed;
     pixelsById.delete(id);
     selectedId = packed.tiles[0].id;
-    setDirty();
+    clearOperationError(); setDirty();
     render();
     message(`未使用の部品番号 ${id} を削除しました（確認対象 ${usage.mapCount}マップ）`);
-  } catch (error) { message(error.message, true); }
+  } catch (error) { showInputError(error, ["packColumns"]); }
 };
 $("exportTile").onclick = async () => {
   try {
@@ -671,11 +764,11 @@ $("exportTile").onclick = async () => {
 
 
 let animationPlaying=false, animationStarted=0, animationRequest=0;
-function csvIntegers(value){if(!value.trim())return[];return value.split(",").map(part=>Number(part.trim()))}
+function csvIntegers(field, label, min) { return tilesetIntegerList($(field).value, {field, label, min}); }
 function renderAnimationList(){const list=$("animationList");list.replaceChildren(...(manifest?.animations||[]).map(animation=>new Option(`${animation.id} · ${animation.frames.length} frames`,animation.id)))}
 function selectedAnimation(){return manifest?.animations.find(animation=>animation.id===$("animationList").value)??null}
 $("animationList").onchange=()=>{const animation=selectedAnimation();if(!animation)return;$("animationId").value=animation.id;$("animationFrames").value=animation.frames.join(", ");$("animationDurations").value=animation.durations_ms.join(", ");$("animationLoop").checked=animation.loop;drawAnimationPreview(animation.frames[0])};
-$("saveAnimation").onclick=()=>{try{if(!manifest)throw new Error("先に部品定義JSONを読み込んでください");const animation={id:$("animationId").value.trim(),frames:csvIntegers($("animationFrames").value),durations_ms:csvIntegers($("animationDurations").value),loop:$("animationLoop").checked};manifest.animations=upsertAnimation(manifest.animations,animation,new Set(manifest.tiles.map(tile=>tile.id)));setDirty();renderAnimationList();$("animationList").value=animation.id;message(`アニメーション ${animation.id} を編集中のセットに反映しました`)}catch(error){message(error.message,true)}};
+$("saveAnimation").onclick=()=>{try{if(!manifest)throw new Error("先に部品定義JSONを読み込んでください");const animation={id:$("animationId").value.trim(),frames:csvIntegers("animationFrames","表示する部品番号",0),durations_ms:csvIntegers("animationDurations","各絵の表示時間",1),loop:$("animationLoop").checked};manifest.animations=upsertAnimation(manifest.animations,animation,new Set(manifest.tiles.map(tile=>tile.id)));clearOperationError();setDirty();renderAnimationList();$("animationList").value=animation.id;message(`アニメーション ${animation.id} を編集中のセットに反映しました`)}catch(error){showInputError(error,["animationFrames","animationDurations"])}};
 $("deleteAnimation").onclick=()=>{try{const animation=selectedAnimation();if(!animation)throw new Error("アニメーションを選んでください");manifest.animations=removeAnimation(manifest.animations,animation.id);animationPlaying=false;cancelAnimationFrame(animationRequest);setDirty();renderAnimationList();drawAnimationPreview(null);message(`アニメーション ${animation.id} を削除しました`)}catch(error){message(error.message,true)}};
 function drawAnimationPreview(tileId){const canvas=$("animationPreview"),context=canvas.getContext("2d");context.clearRect(0,0,canvas.width,canvas.height);if(tileId===null)return;const tile=manifest?.tiles.find(item=>item.id===tileId),source=atlasSource();if(!tile||!source)return;context.imageSmoothingEnabled=false;context.drawImage(source,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,0,0,canvas.width,canvas.height)}
 function animationTick(now){if(!animationPlaying)return;const animation=selectedAnimation();if(!animation){animationPlaying=false;return}drawAnimationPreview(resolveAnimationFrame(animation,now-animationStarted));animationRequest=requestAnimationFrame(animationTick)}
@@ -718,7 +811,7 @@ $("discardTilesetDrafts").onclick = () => {
   for (const key of pendingDrafts()) draftGroups[key].ids.forEach((id, index) => {
     if ($(id).type === "checkbox") $(id).checked = draftBaseline.get(key)[index]; else $(id).value = draftBaseline.get(key)[index];
   });
-  setDirty(); message("未反映の入力を元に戻しました。部品セットの絵と反映済みの設定は残しています。");
+  clearOperationError(); setDirty(); message("未反映の入力を元に戻しました。部品セットの絵と反映済みの設定は残しています。");
 };
 const resetFormButtons = new Set(["addBlankTile", "importSlices", "moveTileToSlot", "duplicateTileToSlot", "addBlankAtSlot", "repackBtn", "compactBtn", "swapBtn", "resizeAtlas", "appendColumn", "appendRow", "arrangeSelected", "clearTileSelection", "moveSelectedTiles", "duplicateTile", "deleteTile", "deleteAnimation", "deleteAutotile"]);
 document.addEventListener("click", event => {
