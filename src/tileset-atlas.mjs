@@ -54,6 +54,7 @@ export function resizeAtlas(tileset, width, height) {
 /** Apply packed geometry to a detached manifest; IDs and library order remain unchanged. */
 export function applyAtlasLayout(tileset, layout, { packing = "row-major", image = tileset?.atlas?.image } = {}) {
   if (!layout || !Array.isArray(layout.tiles)) throw new TypeError("layout.tiles must be an array");
+  assertAtlasSize(layout.width, layout.height);
   const rects = new Map(layout.tiles.map(tile => [tile.id, tile.rect]));
   if (rects.size !== tileset.tiles.length || tileset.tiles.some(tile => !rects.has(tile.id))) {
     throw new Error("Atlas layout must contain every tile ID exactly once");
@@ -68,6 +69,7 @@ export function buildAtlasPixels(tileset, pixelsById) {
   assertTileset(tileset);
   const width = tileset.atlas.width;
   const height = tileset.atlas.height;
+  assertAtlasSize(width, height);
   const output = new Uint8ClampedArray(width * height * 4);
   const lookup = pixelsById instanceof Map ? pixelsById : new Map(Object.entries(pixelsById || {}).map(([id, pixels]) => [Number(id), pixels]));
   for (const tile of tileset.tiles) {

@@ -47,3 +47,13 @@ test("atlas resizing preserves tile rects and rejects clipping without changing 
   assert.throws(() => resizeAtlas(moved, 1e9, 4), /pixel limit/);
   assert.deepEqual(original.tiles[1].rect, { x: 2, y: 0, w: 2, h: 2 });
 });
+
+test("packing and RGBA construction reject oversized canvas extents before allocation", () => {
+  const original = manifest(), before = structuredClone(original);
+  for (const [width,height] of [[16385,1],[16384,16384],[0,1],[1.5,2]]) {
+    assert.throws(() => applyAtlasLayout(original,{tiles:original.tiles,width,height}),/pixel limit/);
+  }
+  const oversized = {...original,atlas:{...original.atlas,width:16384,height:16384}};
+  assert.throws(() => buildAtlasPixels(oversized,new Map()),/pixel limit/);
+  assert.deepEqual(original,before);
+});
