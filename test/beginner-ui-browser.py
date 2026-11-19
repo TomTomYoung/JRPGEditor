@@ -1430,4 +1430,112 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))['encounter_rate'],37)
         self.assertEqual(saved['tileset'],'grid.png')
 
+    def zoom_to(self, value):
+        self.page.locator('#zoom').fill(str(value));self.page.locator('#zoom').press('Tab')
+
+    def map_point(self, x, y):
+        canvas=self.page.locator('#mapCanvas');canvas.scroll_into_view_if_needed()
+        return canvas.evaluate('''(e,p)=>{const r=e.getBoundingClientRect();return {x:r.x+e.clientLeft+(p[0]+.5)*state.tileset.tileSize*state.ui.zoom*e.clientWidth/e.width,y:r.y+e.clientTop+(p[1]+.5)*state.tileset.tileHeight*state.ui.zoom*e.clientHeight/e.height};}''',[x,y])
+
+    def test_51_invalid_zoom_keeps_last_picture_and_is_not_a_saved_map_edit(self):
+        self.open('index.html');page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        saved=self.download_gameplay_json();picture=page.locator('#mapCanvas').evaluate('e=>e.toDataURL()')
+        for value in ['', '0', '-1', '8.1', '999999999999999999999']:
+            with self.subTest(value=value):
+                self.zoom_to(value)
+                expect(page.locator('#zoom')).to_have_attribute('aria-invalid','true')
+                expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','error')
+                self.assertEqual(page.evaluate('state.ui.zoom'),2)
+                self.assertEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),picture)
+                self.assertEqual(page.evaluate('structuredClone(state.map)'),saved)
+                self.assertFalse(page.evaluate('hasUnsavedMapWork()'))
+        page.locator('#restoreMapZoom').click();expect(page.locator('#zoom')).to_have_value('2')
+        page.locator('#zoom').fill('3.5')
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','pending')
+        self.assertEqual(page.evaluate('state.ui.zoom'),2)
+        page.locator('#zoom').press('Escape');expect(page.locator('#zoom')).to_have_value('2')
+        self.zoom_to('1.5')
+        self.assertEqual(page.evaluate('[state.ui.zoom,mapCanvas.width,mapCanvas.height]'),[1.5,384,288])
+        self.assertEqual(self.download_gameplay_json(),saved)
+
+    def test_52_oversized_zoom_does_not_allocate_or_replace_a_valid_view(self):
+        self.open('index.html');page=self.page
+        page.locator('#mapWidth').fill('64');page.locator('#mapHeight').fill('64');page.locator('#resizeMapBtn').click()
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
+        before=self.download_gameplay_json()
+        self.zoom_to('3')
+        expect(page.locator('#mapViewStatus')).to_contain_text('表示が大きすぎます')
+        self.assertEqual(page.evaluate('[state.ui.zoom,mapCanvas.width,mapCanvas.height]'),[2,2048,2048])
+        expect(page.locator('#mapCanvas')).to_be_visible()
+        page.locator('#fitMapView').click()
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(self.download_gameplay_json(),before)
+
+    def test_53_large_material_blocks_only_the_picture_and_recovers_at_390(self):
+        self.open('index.html');page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        cells=page.evaluate('structuredClone(state.map.cells)')
+        # Observe actual assignments: a rejected Canvas allocation must never occur.
+        page.evaluate('''() => {window.mapAllocations=[];for(const key of ['width','height']) {const descriptor=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,key);Object.defineProperty(mapCanvas,key,{get(){return descriptor.get.call(this);},set(value){window.mapAllocations.push([key,value]);if(value>4096)throw new Error('unsafe map allocation');descriptor.set.call(this,value);},configurable:true});}}''')
+        page.locator('#tileSize').fill('256');self.upload_grid_image(self.grid_image(256,256),'large-tile.png')
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','blocked')
+        expect(page.locator('#mapCanvas')).to_be_hidden();expect(page.locator('#toolPaint')).to_be_disabled()
+        self.assertEqual(page.evaluate('[mapCanvas.width,mapCanvas.height]'),[1,1])
+        self.assertEqual(page.evaluate('structuredClone(state.map.cells)'),cells)
+        before=self.download_gameplay_json()
+        self.assertEqual(before['tileset'],'large-tile.png')
+        page.set_viewport_size({'width':390,'height':844})
+        button=page.locator('#fitMapView');button.scroll_into_view_if_needed();box=button.bounding_box()
+        self.assertGreaterEqual(box['x'],0);self.assertLessEqual(box['x']+box['width'],390)
+        self.assertGreaterEqual(box['y'],0);self.assertLessEqual(box['y']+box['height'],844)
+        self.assertTrue(button.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'))
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'map-view-recovery-390.png'))
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#mapCanvas')).to_be_visible();expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertTrue(page.evaluate('mapCanvas.width<=4096&&mapCanvas.height<=4096&&mapCanvas.width*mapCanvas.height<=4194304'))
+        self.assertEqual(self.download_gameplay_json(),before)
+
+    def test_54_fractional_zoom_and_css_scaling_paint_and_rectangle_hit_visible_cells(self):
+        self.open('index.html');page=self.page
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        self.zoom_to('.5')
+        page.locator('#tilesetCanvas').click(position={'x':220,'y':60})
+        self.assertEqual(page.evaluate('state.ui.currentTileId'),1)
+        page.locator('#mapCanvas').evaluate('e=>{e.style.width=(e.width*.75)+"px";e.style.height=(e.height*.75)+"px";}')
+        page.locator('#toolPaint').click();point=self.map_point(1,1);page.mouse.click(point['x'],point['y'])
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===1&&c.y===1).tile_id'),1)
+        self.assertEqual(page.locator('#cell_x').input_value(),'1');self.assertEqual(page.locator('#cell_y').input_value(),'1')
+        page.locator('#toolRect').click();start=self.map_point(3,2);end=self.map_point(5,4)
+        page.mouse.move(start['x'],start['y']);page.mouse.down();page.mouse.move(end['x'],end['y'],steps=3);page.mouse.up()
+        saved=self.download_gameplay_json()
+        painted={(c['x'],c['y']) for c in saved['cells'] if c['tile_id']==1}
+        self.assertEqual(painted,{(1,1)}|{(x,y) for x in range(3,6) for y in range(2,5)})
+        self.upload_map(saved,'fractional-map.json');self.assertEqual(self.download_gameplay_json(),saved)
+
+    def test_55_zoom_and_grid_keep_pending_settings_and_large_map_reload_keeps_data(self):
+        self.draft_cell();page=self.page
+        before=page.evaluate('structuredClone(state.map)')
+        page.locator('#zoom').fill('');page.locator('#showGrid').uncheck()
+        expect(page.locator('#zoom')).to_have_value('');expect(page.locator('#zoom')).to_have_attribute('aria-invalid','true')
+        self.assertEqual(page.evaluate('state.ui.zoom'),2)
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),before)
+        page.locator('#restoreMapZoom').click();self.zoom_to('.5')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        page.locator('#applyCellBtn').click();saved=self.download_gameplay_json()
+        self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))['encounter_rate'],37)
+        # A file can change map dimensions without using the resize controls.
+        large=dict(saved,width=128,height=128)
+        large['cells']=[dict(saved['cells'][0],x=x,y=y) for y in range(128) for x in range(128)]
+        self.zoom_to('2');self.upload_map(large,'large-map.json')
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','blocked')
+        self.assertEqual(self.download_gameplay_json(),large)
+        page.locator('#fitMapView').click()
+        expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(self.download_gameplay_json(),large)
+
 if __name__ == '__main__':unittest.main(verbosity=2)
