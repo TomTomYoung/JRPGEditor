@@ -1295,11 +1295,16 @@ class AssetLibraryTests(unittest.TestCase):
                ('atlasHeight','resizeAtlas'),('selectionMoveX','moveSelectedTiles'),('selectionMoveY','moveSelectedTiles')]
         for field,button in cases:
             valid=page.locator('#'+field).input_value()
+            before=page.locator('#chipCanvas').evaluate('c=>c.toDataURL()')
+            rect=page.locator('#rectDisplay').input_value()
             for value in ('','1.5','9007199254740992'):
                 page.locator('#'+field).fill(value); page.locator('#'+button).click()
                 expect(page.locator('#message')).to_have_class('message error')
                 expect(page.locator('#'+field)).to_have_attribute('aria-invalid','true')
-                self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
+                self.assertEqual(page.locator('#chipCanvas').evaluate('c=>c.toDataURL()'),before)
+                expect(page.locator('#rectDisplay')).to_have_value(rect)
+            # Check each field's saved result without a burst of 18 browser downloads.
+            self.assertEqual(json.loads(self.download_bytes('#exportManifest')),original)
             page.locator('#'+field).fill(valid)
         page.locator('#atlasWidth').fill('16384'); page.locator('#atlasHeight').fill('16384')
         page.locator('#resizeAtlas').click(); expect(page.locator('#message')).to_contain_text('16777216')
