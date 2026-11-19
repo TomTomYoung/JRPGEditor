@@ -16,7 +16,7 @@ test("manifest rendering resolves stable IDs to explicit rects", () => {
   assert.match(html, /tilesById\.get\(id\)/);
   assert.match(html, /tile\.rect\.x,tile\.rect\.y,tile\.rect\.w,tile\.rect\.h/);
   assert.match(html, /import\("\.\/src\/tileset-validation\.mjs"\)/);
-  assert.match(html, /import\("\.\/src\/tileset-map-refs\.mjs"\)/);
+  assert.match(html, /missingTileCells\(state\.map\.cells, state\.tileset\)/);
 });
 
 test("manifest mode saves the manifest reference rather than the atlas object URL", () => {

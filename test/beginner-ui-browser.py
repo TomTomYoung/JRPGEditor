@@ -1538,4 +1538,116 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
         self.assertEqual(self.download_gameplay_json(),large)
 
+    def missing_picture_map(self, width=4, height=3):
+        data=self.download_gameplay_json()
+        data.update(width=width,height=height,start_position={'x':0,'y':0,'facing':'S'})
+        data['cells']=[{'x':x,'y':y,'tile_id':0,'terrain':'grass','passable':True} for y in range(height) for x in range(width)]
+        return data
+
+    def test_56_missing_image_tiles_explain_preserve_paint_save_and_reopen(self):
+        self.open('index.html');page=self.page;image=self.grid_image()
+        self.upload_grid_image(image)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        data=self.missing_picture_map();cell=data['cells'][6]
+        cell.update(tile_id=2,passable=False,event={'type':'quest_flag','flag_id':'missing_picture','value':False})
+        self.upload_map(data,'missing-image.json')
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('1マス')
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('絵番号：2')
+        self.assertEqual(self.download_gameplay_json(),data)
+        self.assertEqual(page.locator('#mapCanvas').evaluate('e=>Array.from(e.getContext("2d").getImageData(69,42,1,1).data)'),[97,59,128,255])
+        page.locator('#nextMissingTile').click()
+        expect(page.locator('#cell_x')).to_have_value('2');expect(page.locator('#cell_y')).to_have_value('1')
+        expect(page.locator('#selectedTileProblem')).to_contain_text('反映済みの絵番号 2')
+        page.screenshot(path=str(OUT/'missing-image-tile-guidance.png'),full_page=True)
+        page.locator('#toolPaint').click();point=self.map_point(2,1);page.mouse.click(point['x'],point['y'])
+        expect(page.locator('#mapTileProblems')).to_be_hidden();expect(page.locator('#selectedTileProblem')).to_be_hidden()
+        fixed=self.download_gameplay_json();cell['tile_id']=0
+        self.assertEqual(fixed,data)
+        page.reload(wait_until='networkidle');self.upload_map(fixed,'fixed-picture.json')
+        expect(page.locator('#mapTileProblems')).to_be_hidden()  # material is not loaded yet
+        self.upload_grid_image(image);expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#mapTileProblems')).to_be_hidden();self.assertEqual(self.download_gameplay_json(),fixed)
+
+    def test_57_sparse_manifest_waits_for_png_and_explains_only_missing_ids(self):
+        self.open('index.html');page=self.page;doc,atlas=self.local_material_fixture()
+        doc['tiles']=[t for t in doc['tiles'] if t['id'] in [0,2]];doc['animations']=[];doc['autotiles']=[]
+        self.upload_local_definition(doc)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
+        data=self.missing_picture_map();data['cells'][5]['tile_id']=1;data['cells'][6]['tile_id']=2
+        self.upload_map(data,'sparse-pictures.json')
+        expect(page.locator('#mapTileProblems')).to_be_hidden()
+        self.upload_local_png(atlas)
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('1マス')
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('絵番号：1。')
+        expect(page.locator('#tilesetModeStatus')).to_contain_text('見つからない絵があります')
+        self.assertEqual(self.download_gameplay_json(),data)
+        page.locator('#nextMissingTile').click()
+        expect(page.locator('#selectedTileProblem')).to_contain_text('反映済みの絵番号 1')
+        page.locator('#cell_tile_id').fill('2')
+        expect(page.locator('#selectedTileProblem')).to_contain_text('反映済みの絵番号 1')
+        page.locator('#applyCellBtn').click()
+        expect(page.locator('#mapTileProblems')).to_be_hidden()
+        expect(page.locator('#tilesetModeStatus')).to_contain_text('すべて揃っています')
+        data['cells'][5].update(tile_id=2,encounter_rate=0,damage_per_step=0)
+        fixed=self.download_gameplay_json();self.assertEqual(fixed,data)
+        self.upload_map(fixed,'fixed-sparse.json');expect(page.locator('#mapTileProblems')).to_be_hidden()
+
+    def test_58_missing_tile_navigation_cycles_and_preserves_unapplied_settings(self):
+        self.open('index.html');page=self.page;self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        data=self.missing_picture_map()
+        for i in [1,6,10]:data['cells'][i]['tile_id']=3
+        data['cells'].reverse();self.upload_map(data,'unordered-pictures.json')
+        page.locator('#nextMissingTile').click()
+        self.assertEqual(page.evaluate('[state.ui.selectedCell.x,state.ui.selectedCell.y]'),[1,0])
+        page.locator('#cell_encounter_rate').fill('37')
+        page.locator('#nextMissingTile').click()
+        expect(page.locator('#cellDraftMessage')).to_contain_text('移動を止めました')
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),data)
+        page.locator('#applyCellBtn').click()
+        for point in [[2,1],[2,2],[1,0]]:
+            page.locator('#nextMissingTile').click()
+            self.assertEqual(page.evaluate('[state.ui.selectedCell.x,state.ui.selectedCell.y]'),point)
+        saved=self.download_gameplay_json()
+        self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,0))['encounter_rate'],37)
+        self.assertEqual([c['tile_id'] for c in saved['cells']],[c['tile_id'] for c in data['cells']])
+
+    def test_59_restoring_grid_or_image_clears_missing_warning_without_changing_map(self):
+        self.open('index.html');page=self.page;self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        data=self.missing_picture_map();data['cells'][5]['tile_id']=3
+        self.upload_map(data,'restore-pictures.json')
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('1マス')
+        page.locator('#tileSize').fill('8');page.locator('#applyLegacyGrid').click()
+        expect(page.locator('#mapTileProblems')).to_be_hidden();self.assertEqual(self.download_gameplay_json(),data)
+        page.locator('#tileSize').fill('16');page.locator('#applyLegacyGrid').click()
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('1マス')
+        self.upload_grid_image(self.grid_image(64,16))
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        expect(page.locator('#mapTileProblems')).to_be_hidden();self.assertEqual(self.download_gameplay_json(),data)
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('1マス')
+        page.locator('#tilesetPath').fill('other-picture.png');page.locator('#tilesetPath').press('Tab')
+        expect(page.locator('#mapTileProblems')).to_be_hidden();expect(page.locator('#mapTilesetHelp')).to_be_visible()
+        self.assertEqual(page.evaluate('structuredClone(state.map.cells)'),data['cells'])
+
+    def test_60_missing_tile_jump_reveals_actual_target_at_390px(self):
+        self.open('index.html');page=self.page;page.set_viewport_size({'width':390,'height':844})
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        data=self.missing_picture_map(64,64);data['cells'][55*64+60]['tile_id']=99
+        self.upload_map(data,'far-missing-picture.json')
+        button=page.locator('#nextMissingTile');button.scroll_into_view_if_needed()
+        box=button.bounding_box();self.assertGreaterEqual(box['x'],0);self.assertLessEqual(box['x']+box['width'],390)
+        self.assertTrue(button.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'))
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        self.assertEqual(page.evaluate('[state.ui.selectedCell.x,state.ui.selectedCell.y]'),[60,55])
+        target=page.locator('#mapCanvas').evaluate('''e=>{const r=e.getBoundingClientRect(),x=r.x+e.clientLeft+60.5*32*e.clientWidth/e.width,y=r.y+e.clientTop+55.5*32*e.clientHeight/e.height;
+            return {x,y,visible:document.elementFromPoint(x,y)===e,toolsBottom:document.getElementById('mapTools').getBoundingClientRect().bottom};}''')
+        self.assertTrue(target['visible'],target);self.assertGreater(target['y'],target['toolsBottom'])
+        self.assertLess(target['y'],844);self.assertLess(target['x'],390)
+        page.screenshot(path=str(OUT/'missing-tile-target-390.png'),full_page=False)
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),data)
+
 if __name__ == '__main__':unittest.main(verbosity=2)
