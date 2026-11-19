@@ -3682,6 +3682,7 @@
         let visualDocumentBusy = false;
         async function importVisualDocument(source, kind, cellIndex = null) {
           if (visualDocumentBusy) return;
+          const documentToken = visualSaveRecord.token;
           const status = $(kind === "map" ? "#mapJsonStatus" : "#cellJsonStatus");
           const wasInert = document.body.inert;
           visualDocumentBusy = true; document.body.inert = true;
@@ -3690,6 +3691,7 @@
             const text = typeof source === "string" ? source : await source.text();
             const { decodeVisualDocument, remapVisualLayerIds } = await import("./src/visual-document.mjs");
             const { document: doc, legacy } = await decodeVisualDocument(text, kind, { decodePng: loadImageFromDataURL, targetResolution: n });
+            if (documentToken !== visualSaveRecord.token) { status.textContent = "地図が切り替わったため、前の読込を取り消しました。"; return; }
             if (!(kind === "map" ? confirmEditorReplacement("map", "この地図JSONを開く", true) : confirmVisualCellReplacement(cellIndex))) {
               status.textContent = "読込を取り消しました。地図と入力は残しています。"; return;
             }
@@ -3985,8 +3987,10 @@
           mapImageFileInput.addEventListener("change", async () => {
             const file = mapImageFileInput.files && mapImageFileInput.files[0];
             if (!file) return;
+            const documentToken = visualSaveRecord.token;
             try {
               const img = await loadImageFromFile(file);
+              if (documentToken !== visualSaveRecord.token) { $("#mapJsonStatus").textContent = "地図が切り替わったため、前の画像読込を取り消しました。"; return; }
               if (!confirmEditorReplacement("map", "地図へ画像を読み込む")) return;
               drawImageOntoMap(img);
               render();
@@ -4122,8 +4126,10 @@
               cellImageFileInput.value = "";
               return;
             }
+            const documentToken = visualSaveRecord.token;
             try {
               const img = await loadImageFromFile(file);
+              if (documentToken !== visualSaveRecord.token) { $("#cellJsonStatus").textContent = "地図が切り替わったため、前の画像読込を取り消しました。"; return; }
               if (!confirmVisualCellReplacement(index)) return;
               drawImageOntoCell(index, img);
               render();
@@ -5214,4 +5220,3 @@
   <script type="module" src="./src/editor-guide.mjs"></script>
 </body>
 </html>
-

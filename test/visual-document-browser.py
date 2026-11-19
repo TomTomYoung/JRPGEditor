@@ -1093,5 +1093,28 @@ class VisualDocumentTests(unittest.TestCase):
             self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
             page.screenshot(path=str(OUT/(selector[1:]+'-390.png')),full_page=True)
 
+    def test_35_late_map_png_cannot_change_a_rebuilt_map(self):
+        import io
+        from PIL import Image
+        self.load(self.fixture()); page=self.page
+        page.evaluate('''() => {
+          const proto=HTMLImageElement.prototype, descriptor=Object.getOwnPropertyDescriptor(proto,'src');
+          window.pendingMapImage=false;
+          Object.defineProperty(proto,'src',{...descriptor,set(value){
+            if(!value.startsWith('blob:')) return descriptor.set.call(this,value);
+            Object.defineProperty(proto,'src',descriptor);
+            window.pendingMapImage=true;
+            window.releaseMapImage=()=>descriptor.set.call(this,value);
+          }});
+        }''')
+        png=io.BytesIO(); Image.new('RGBA',(16,8),(255,0,0,255)).save(png,format='PNG')
+        page.locator('#mapImageFile').set_input_files({'name':'slow-map.png','mimeType':'image/png','buffer':png.getvalue()})
+        page.wait_for_function('window.pendingMapImage')
+        page.locator('#rebuild').click()
+        before=self.export()
+        page.evaluate('window.releaseMapImage()')
+        expect(page.locator('#mapJsonStatus')).to_contain_text('前の画像読込を取り消し')
+        self.assertEqual(self.export(),before)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
