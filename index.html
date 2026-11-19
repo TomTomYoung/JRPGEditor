@@ -87,6 +87,16 @@
     <h2>1. 使う絵を選ぶ</h2>
     <div class="panel">
       <p id="paintReadyStatus" class="dq-note" role="status">標準の絵を読み込んでいます…</p>
+      <div id="mapTileProblems" class="dq-note" hidden>
+        <p id="mapTileProblemSummary" role="status"></p>
+        <p>紫色の ? は、そのマスの絵が今の素材にない印です。</p>
+        <button class="btn" id="nextMissingTile">絵が見つからないマスへ移動</button>
+        <details><summary>絵を表示するには</summary>
+          <p>素材や部品の大きさを変えると、使える絵番号も変わります。<a href="#localTilesetFiles">元の素材を読み込む</a>か、画像だけを使う場合は<a href="#tileSize">部品の大きさを確認</a>してください。</p>
+          <p>別の絵に直す場合は、一覧から使う絵を選び、<a href="#toolPaint">絵を塗る</a>で該当マスをクリックします。</p>
+          <p>絵番号・通行・仕掛けは自動では変更しません。今のまま地図を保存することもできます。</p>
+        </details>
+      </div>
       <button class="btn primary" id="loadDefaultTilesBtn" hidden>標準の絵を読み込む</button>
       <a class="btn" id="reviewLegacyGrid" href="#tileSize" hidden>部品の大きさを確認する</a>
       <p><a class="btn" href="#localTilesetWorkflow">保存した部品を地図に使う</a></p>
@@ -101,13 +111,6 @@
       <canvas id="tilesetCanvas" width="288" height="288"></canvas>
       <div class="gridNote small">選んだ絵の番号: <span id="currentTileId">-</span></div>
       <div id="tilesetModeStatus" class="gridNote small">等間隔の画像を使用中</div>
-      <div id="mapTileProblems" class="dq-note" hidden>
-        <p id="mapTileProblemSummary" role="status"></p>
-        <p>紫色の ? は、そのマスの絵が今の素材にない印です。素材や部品の大きさを変えると、使える絵番号も変わります。</p>
-        <button class="btn" id="nextMissingTile">絵が見つからないマスへ移動</button>
-        <p><a href="#localTilesetFiles">元の素材を読み込む</a>か、画像だけを使う場合は<a href="#tileSize">部品の大きさを確認</a>してください。別の絵に直す場合は、一覧から使う絵を選び、<a href="#toolPaint">絵を塗る</a>で該当マスをクリックします。</p>
-        <p>絵番号・通行・仕掛けは自動では変更しません。今のまま地図を保存することもできます。</p>
-      </div>
       <details><summary>絵を名前や番号から探す</summary><div class="row"><input id="manifestTileSearch" placeholder="部品の番号・名前・タグで検索" disabled><select id="manifestTileGroup" disabled><option value="">すべてのグループ</option></select></div>
       <div id="manifestTileList" class="small"></div></details>
 
