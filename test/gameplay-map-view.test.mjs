@@ -47,3 +47,12 @@ test("cell picking accounts for canvas borders, CSS scaling and fractional zoom"
   assert.equal(vm.runInContext("cellAtCanvasPoint(100.5,208)",ctx),null);
   ctx.mapViewBlocked=true;assert.equal(vm.runInContext("cellAtCanvasPoint(111,208)",ctx),null);
 });
+test("tall-to-wide resizing also bounds every intermediate Canvas allocation",()=>{
+  const render=html.slice(html.indexOf("function drawMap("),html.indexOf("function requestedMapSize("));
+  const state={map:{width:256,height:64,cells:[]},tileset:{tileSize:16,tileHeight:16,tilesPerRow:1},ui:{zoom:1,showGrid:false}};
+  const allocations=[];
+  const canvas=new Proxy({width:1024,height:4096},{set(target,key,value){target[key]=value;if(key==="width"||key==="height"){allocations.push([target.width,target.height]);assert.ok(target.width*target.height<=4194304);}return true;}});
+  const noop=()=>{},ctx=vm.createContext({state,mapCanvas:canvas,mapCtx:new Proxy({}, {get:()=>noop}),mapViewBlocked:false,mapViewError:"",mouseDown:false,refreshMapSaveStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop,mapTilesetMatches:()=>false});
+  vm.runInContext(helpers+render,ctx);vm.runInContext("drawMap()",ctx,{timeout:100});
+  assert.deepEqual(allocations,[[1024,1],[4096,1],[4096,1024]]);
+});

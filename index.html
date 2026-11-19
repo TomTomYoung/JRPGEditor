@@ -1010,6 +1010,8 @@ function drawMap(animationElapsed=0){
   const image = mapTilesetMatches() ? state.tileset.image : null;
   const { zoom, showGrid } = state.ui;
 
+  // A wide new width with the old tall height can exceed the area limit too.
+  if(mapCanvas.width!==size.width || mapCanvas.height!==size.height) mapCanvas.height=1;
   mapCanvas.width = size.width;
   mapCanvas.height = size.height;
   mapCtx.imageSmoothingEnabled = false;
