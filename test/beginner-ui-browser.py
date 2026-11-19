@@ -1309,4 +1309,125 @@ class BeginnerUITests(unittest.TestCase):
         page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
         expect(button).to_have_attribute('aria-pressed','true')
 
+    def grid_image(self, width=32, height=16):
+        image=Image.new('RGBA',(width,height),'red')
+        for x in range(8,min(16,width)):
+            for y in range(height): image.putpixel((x,y),(0,0,255,255))
+        buffer=io.BytesIO();image.save(buffer,format='PNG');return buffer.getvalue()
+
+    def upload_grid_image(self, data, name='grid.png'):
+        self.page.locator('#tilesetInput').set_input_files({'name':name,'mimeType':'image/png','buffer':data})
+
+    def test_46_invalid_grid_sizes_preserve_the_current_picture_and_map(self):
+        self.open('index.html');page=self.page
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        before=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,size:state.tileset.tileSize,pixels:mapCanvas.toDataURL()})')
+        size=page.locator('#tileSize')
+        for value in ['', '1.5', '-1', '0', '257', '17']:
+            with self.subTest(value=value):
+                size.fill(value);page.locator('#applyLegacyGrid').click()
+                expect(size).to_have_attribute('aria-invalid','true')
+                expect(page.locator('#legacyGridStatus')).to_have_attribute('data-state','error')
+                expect(page.locator('#toolPaint')).to_be_disabled()
+                self.assertEqual(page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,size:state.tileset.tileSize,pixels:mapCanvas.toDataURL()})'),before)
+        page.locator('#resetLegacyGrid').click()
+        expect(size).to_have_value('16');expect(page.locator('#toolPaint')).to_be_enabled()
+        size.fill('8')
+        self.assertEqual(page.evaluate('state.tileset.tileSize'),16)
+        expect(page.locator('#legacyGridStatus')).to_have_attribute('data-state','pending')
+        page.locator('#applyLegacyGrid').click()
+        self.assertEqual(page.evaluate('[state.tileset.tileSize,state.tileset.tilesPerRow]'),[8,4])
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),before['map'])
+
+    def test_47_small_image_rejection_keeps_manifest_then_same_file_retries(self):
+        self.open('index.html');page=self.page
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        before=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,pixels:mapCanvas.toDataURL()})')
+        data=self.grid_image(8,8)
+        self.upload_grid_image(data,'small.png')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','error')
+        expect(page.locator('#legacyGridStatus')).to_contain_text('8×8px')
+        expect(page.locator('#tilesetInput')).to_have_value('')
+        self.assertEqual(page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,pixels:mapCanvas.toDataURL()})'),before)
+        expect(page.locator('#tileSize')).to_be_enabled()
+        page.locator('#tileSize').fill('8');self.upload_grid_image(data,'small.png')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        self.assertEqual(page.evaluate('[state.tileset.mode,state.tileset.tileSize,state.tileset.tilesPerRow,state.map.tileset]'),['legacy',8,1,'small.png'])
+        ready=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,pixels:mapCanvas.toDataURL()})')
+        page.locator('#tileSize').fill('-1');self.upload_grid_image(data,'small.png')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','error')
+        self.assertEqual(page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,pixels:mapCanvas.toDataURL()})'),ready)
+        page.locator('#tileSize').fill('8');self.upload_grid_image(data,'small.png')
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+
+    def test_48_partial_edges_cannot_alias_a_tile_and_saved_map_reopens(self):
+        self.open('index.html');page=self.page;data=self.grid_image(18,10)
+        page.locator('#tileSize').fill('8');self.upload_grid_image(data)
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        def pick(x,y):
+            canvas=page.locator('#tilesetCanvas');canvas.scroll_into_view_if_needed()
+            point=canvas.evaluate('''(e,p)=>{const r=e.getBoundingClientRect(),s=Math.min(e.width/18,e.height/10);return {x:r.x+e.clientLeft+p[0]*s*e.clientWidth/e.width,y:r.y+e.clientTop+p[1]*s*e.clientHeight/e.height};}''',[x,y])
+            page.mouse.click(point['x'],point['y'])
+        pick(12,4);self.assertEqual(page.evaluate('state.ui.currentTileId'),1)
+        pick(17,4);self.assertEqual(page.evaluate('state.ui.currentTileId'),1)
+        pick(4,9);self.assertEqual(page.evaluate('state.ui.currentTileId'),1)
+        page.locator('#toolPaint').click();page.locator('#mapCanvas').click(position={'x':40,'y':24})
+        self.assertEqual(page.evaluate('state.map.cells.find(c=>c.x===2&&c.y===1).tile_id'),1)
+        self.assertEqual(page.evaluate('Array.from(mapCtx.getImageData(40,24,1,1).data)'),[0,0,255,255])
+        page.locator('#toolSelect').click();page.locator('#mapCanvas').click(position={'x':40,'y':24})
+        page.locator('#cell_passable').select_option('false');page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json()
+        page.reload(wait_until='networkidle');self.upload_map(saved,'grid-map.json')
+        expect(page.locator('#toolPaint')).to_be_disabled()
+        page.locator('#openMapTilesetFilesBtn').click()
+        page.locator('#tileSize').fill('8');self.upload_grid_image(data,'same-image.png')
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertEqual(self.download_gameplay_json(),saved)
+        self.assertEqual(page.evaluate('Array.from(mapCtx.getImageData(34,24,1,1).data)'),[0,0,255,255])
+        expect(page.locator('#tilesetPath')).to_have_value('grid.png')
+
+    def test_49_referenced_image_sizes_validate_before_replacing_materials(self):
+        self.open('index.html');page=self.page;data=self.grid_image(8,8)
+        expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
+        incoming=page.evaluate('structuredClone(state.map)');incoming['tileset']='pictures/small-grid.png'
+        self.upload_map(incoming)
+        page.route('**/pictures/small-grid.png',lambda route:route.fulfill(body=data,content_type='image/png'))
+        before=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,size:state.tileset.tileSize})')
+        for value in ['-1','16']:
+            page.locator('#tileSize').fill(value);page.locator('#loadMapTilesetBtn').click()
+            expect(page.locator('#mapTilesetStatus')).to_contain_text('読み込めませんでした')
+            self.assertEqual(page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,size:state.tileset.tileSize})'),before)
+        page.locator('#tileSize').fill('8');page.locator('#loadMapTilesetBtn').click()
+        expect(page.locator('#toolPaint')).to_be_enabled()
+        self.assertEqual(page.evaluate('[state.tileset.mode,state.tileset.tileSize]'),['legacy',8])
+        self.assertEqual(self.download_gameplay_json(),incoming)
+
+    def test_50_grid_error_and_recovery_at_390_keep_pending_cell_settings(self):
+        self.draft_cell();page=self.page
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        before=page.evaluate('structuredClone(state.map)')
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('#tileSize').fill('-1');page.locator('#applyLegacyGrid').click()
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),before)
+        link=page.locator('#reviewLegacyGrid');link.scroll_into_view_if_needed();box=link.bounding_box()
+        self.assertGreaterEqual(box['x'],0);self.assertLessEqual(box['x']+box['width'],390)
+        self.assertGreaterEqual(box['y'],0);self.assertLessEqual(box['y']+box['height'],844)
+        self.assertTrue(link.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'))
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+        expect(page.locator('#tileSize')).to_be_focused()
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'image-only-grid-error-390.png'))
+        page.locator('#tileSize').fill('8');page.locator('#applyLegacyGrid').click()
+        expect(page.locator('#cell_encounter_rate')).to_have_value('37')
+        expect(page.locator('#cellDraftNotice')).to_be_visible()
+        self.assertEqual(page.evaluate('structuredClone(state.map)'),before)
+        page.locator('#applyCellBtn').click()
+        saved=self.download_gameplay_json()
+        self.assertEqual(next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1))['encounter_rate'],37)
+        self.assertEqual(saved['tileset'],'grid.png')
+
 if __name__ == '__main__':unittest.main(verbosity=2)
