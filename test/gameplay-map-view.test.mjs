@@ -29,11 +29,11 @@ test("recovery fits square and narrow maps, including large manifest tiles",()=>
   assert.equal(fit(16,12,16,16),2);
 });
 test("blocked rendering never assigns oversized canvas dimensions or mutates map data",()=>{
-  const render=html.slice(html.indexOf("function drawMap("),html.indexOf("function requestedMapSize("));
+  const render=html.slice(html.indexOf("const eventMarkerLetters"),html.indexOf("function requestedMapSize("));
   const state={map:{width:256,height:256,cells:[],start_position:{x:0,y:0}},tileset:{tileSize:256,tileHeight:256},ui:{zoom:2,rectStart:{x:1,y:1}}};
   const before=structuredClone(state.map),assigned=[];
   const canvas=new Proxy({width:512,height:384},{set(target,key,value){if(key==="width"||key==="height"){assert.ok(value<=4096);assigned.push(value);}target[key]=value;return true;}});
-  const noop=()=>{},ctx=vm.createContext({state,mapCanvas:canvas,mapViewBlocked:false,mapViewError:"",mouseDown:true,refreshMapSaveStatus:noop,refreshManifestReferenceStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop});
+  const noop=()=>{},ctx=vm.createContext({D:()=>({}),state,mapCanvas:canvas,mapViewBlocked:false,mapViewError:"",mouseDown:true,refreshMapSaveStatus:noop,refreshManifestReferenceStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop});
   vm.runInContext(helpers+render,ctx);vm.runInContext("drawMap()",ctx,{timeout:100});
   assert.deepEqual(assigned,[1,1]);assert.equal(canvas.hidden,true);assert.equal(ctx.mapViewBlocked,true);
   assert.equal(ctx.mouseDown,false);assert.equal(state.ui.rectStart,null);assert.deepEqual(state.map,before);
@@ -48,11 +48,11 @@ test("cell picking accounts for canvas borders, CSS scaling and fractional zoom"
   ctx.mapViewBlocked=true;assert.equal(vm.runInContext("cellAtCanvasPoint(111,208)",ctx),null);
 });
 test("tall-to-wide resizing also bounds every intermediate Canvas allocation",()=>{
-  const render=html.slice(html.indexOf("function drawMap("),html.indexOf("function requestedMapSize("));
+  const render=html.slice(html.indexOf("const eventMarkerLetters"),html.indexOf("function requestedMapSize("));
   const state={map:{width:256,height:64,cells:[]},tileset:{tileSize:16,tileHeight:16,tilesPerRow:1},ui:{zoom:1,showGrid:false}};
   const allocations=[];
   const canvas=new Proxy({width:1024,height:4096},{set(target,key,value){target[key]=value;if(key==="width"||key==="height"){allocations.push([target.width,target.height]);assert.ok(target.width*target.height<=4194304);}return true;}});
-  const noop=()=>{},ctx=vm.createContext({state,mapCanvas:canvas,mapCtx:new Proxy({}, {get:()=>noop}),mapViewBlocked:false,mapViewError:"",mouseDown:false,refreshMapSaveStatus:noop,refreshManifestReferenceStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop,mapTilesetMatches:()=>false});
+  const noop=()=>{},ctx=vm.createContext({D:()=>({}),state,mapCanvas:canvas,mapCtx:new Proxy({}, {get:()=>noop}),mapViewBlocked:false,mapViewError:"",mouseDown:false,refreshMapSaveStatus:noop,refreshManifestReferenceStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop,mapTilesetMatches:()=>false});
   vm.runInContext(helpers+render,ctx);vm.runInContext("drawMap()",ctx,{timeout:100});
   assert.deepEqual(allocations,[[1024,1],[4096,1],[4096,1024]]);
 });

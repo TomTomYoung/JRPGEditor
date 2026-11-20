@@ -29,11 +29,11 @@ test("diagnostics sort affected cells without changing IDs, events or input orde
 });
 
 function render(tileset,ids){
-  const draw=html.slice(html.indexOf("function drawMap("),html.indexOf("function requestedMapSize("));
+  const draw=html.slice(html.indexOf("const eventMarkerLetters"),html.indexOf("function requestedMapSize("));
   const cells=ids.map((tile_id,x)=>({x,y:0,tile_id,passable:true}));
   const state={map:{width:ids.length,height:1,cells},tileset:{tileHeight:8,...tileset},ui:{zoom:2,showGrid:false}};
   const before=structuredClone(cells),images=[],marks=[],noop=()=>{};
-  const ctx=vm.createContext({state,mapCanvas:{width:1,height:1},mapCtx:new Proxy({drawImage:(...args)=>images.push(args),fillText:(...args)=>marks.push(args)},{get:(o,k)=>o[k]||noop}),
+  const ctx=vm.createContext({D:()=>({}),state,mapCanvas:{width:1,height:1},mapCtx:new Proxy({drawImage:(...args)=>images.push(args),fillText:(...args)=>marks.push(args)},{get:(o,k)=>o[k]||noop}),
     refreshMapSaveStatus:noop,refreshManifestReferenceStatus:noop,updatePaintControls:noop,refreshMapViewStatus:noop,mapTilesetMatches:()=>true,currentMapViewSize:()=>({width:ids.length*16,height:16}),mapViewBlocked:false,mapViewError:""});
   vm.runInContext(helpers+draw,ctx);vm.runInContext("drawMap()",ctx);
   assert.deepEqual(cells,before);return {images,marks};

@@ -1882,4 +1882,132 @@ class BeginnerUITests(unittest.TestCase):
         cell=next(c for c in saved['cells'] if (c['x'],c['y'])==(1,1));self.assertNotIn('event',cell);self.assertEqual(cell['encounter_rate'],37)
         self.upload_map(saved,'cleared-event.json');self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),saved)
 
+    def event_marker_map(self):
+        self.open('index.html');page=self.page
+        self.upload_grid_image(self.grid_image())
+        expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
+        data=self.missing_picture_map()
+        events=[{'type':'npc','npc_id':'guard','dialog_id':'hello'},
+                {'type':'chest','gold':0}, {'type':'sign','text_id':'notice'},
+                {'type':'door','requires_item':'magic_key'},
+                {'type':'stairs','to_map':'town','to_x':0,'to_y':0},
+                {'type':'warp','to_map':'town','to_x':1,'to_y':1},
+                {'type':'boss','battle_id':'dragon'}, {'type':'inn','price':0},
+                {'type':'shop','shop_id':'tools'}, {'type':'healer','price':25},
+                {'type':'quest_flag','flag_id':'gate','value':False}]
+        for cell,event in zip(data['cells'],events):cell['event']=event
+        self.upload_map(data,'event-markers.json')
+        expect(page.locator('#mapEventStatus')).to_contain_text('11か所')
+        return self.download_gameplay_json()
+
+    def test_73_all_event_types_draw_only_corner_marks_and_toggle_keeps_saved_data(self):
+        saved=self.event_marker_map();page=self.page
+        expect(page.locator('#showEvents')).to_be_checked()
+        page.locator('#mapEventLegendDetails summary').click()
+        expect(page.locator('#mapEventLegend > span')).to_have_count(11)
+        self.assertEqual(page.locator('#mapEventLegend b').all_text_contents(),list('人宝看扉階移敵宿店回旗'))
+        page.evaluate('window.markedPixels=mapCtx.getImageData(0,0,mapCanvas.width,mapCanvas.height).data')
+        page.locator('#showEvents').uncheck()
+        report=page.evaluate('''() => {
+            const plain=mapCtx.getImageData(0,0,mapCanvas.width,mapCanvas.height).data,counts=Array(12).fill(0);let outside=0;
+            for(let y=0;y<mapCanvas.height;y++)for(let x=0;x<mapCanvas.width;x++){
+                const i=(y*mapCanvas.width+x)*4;
+                if(plain.slice(i,i+4).some((v,k)=>v!==window.markedPixels[i+k])){
+                    counts[Math.floor(y/32)*4+Math.floor(x/32)]++;
+                    if(x%32<16||x%32>29||y%32<2||y%32>15)outside++;
+                }
+            }return {counts,outside};}''')
+        self.assertTrue(all(n>0 for n in report['counts'][:11]));self.assertEqual(report['counts'][11],0);self.assertEqual(report['outside'],0)
+        expect(page.locator('#mapEventStatus')).to_contain_text('仕掛けの設定は残っています')
+        expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','exported')
+        self.assertEqual(self.download_gameplay_json(),saved)
+        page.locator('#showEvents').check()
+        self.assertTrue(page.evaluate('mapCtx.getImageData(0,0,mapCanvas.width,mapCanvas.height).data.every((v,i)=>v===window.markedPixels[i])'))
+        page.locator('#mapEventGuide').scroll_into_view_if_needed()
+        page.screenshot(path=str(OUT/'event-markers-desktop.png'),full_page=False)
+        self.upload_map(saved,'event-markers-reopened.json')
+        expect(page.locator('#mapEventStatus')).to_contain_text('11か所');self.assertEqual(self.download_gameplay_json(),saved)
+
+    def test_74_event_marks_change_only_after_apply_and_clear_and_discard_are_distinct(self):
+        saved=self.event_marker_map();page=self.page;point=self.map_point(1,0);page.mouse.click(point['x'],point['y'])
+        picture=page.locator('#mapCanvas').evaluate('e=>e.toDataURL()')
+        page.locator('#cell_event_type').select_option('inn');page.locator('#price').fill('44')
+        self.assertEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),picture)
+        page.locator('#applyCellBtn').click()
+        self.assertNotEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),picture)
+        applied=page.locator('#mapCanvas').evaluate('e=>e.toDataURL()')
+        self.assertEqual(page.evaluate('state.map.cells[1].event'),{'type':'inn','price':44})
+        page.locator('#clearCellEventBtn').click()
+        self.assertEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),applied)
+        page.locator('#discardCellDraftBtn').click()
+        expect(page.locator('#cell_event_type')).to_have_value('inn');self.assertEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),applied)
+        page.locator('#clearCellEventBtn').click();page.locator('#applyCellBtn').click()
+        expect(page.locator('#mapEventStatus')).to_contain_text('10か所')
+        self.assertNotEqual(page.locator('#mapCanvas').evaluate('e=>e.toDataURL()'),applied)
+        result=self.download_gameplay_json();self.assertNotIn('event',result['cells'][1]);self.assertEqual(result['cells'][1]['tile_id'],saved['cells'][1]['tile_id'])
+        self.upload_map(result,'event-removed.json');expect(page.locator('#mapEventStatus')).to_contain_text('10か所')
+
+    def test_75_event_visibility_keeps_hidden_drafts_and_pending_save_guard(self):
+        saved=self.event_marker_map();page=self.page;point=self.map_point(2,2);page.mouse.click(point['x'],point['y'])
+        page.locator('#cell_event_type').select_option('inn');page.locator('#price').fill('77')
+        page.locator('#cell_event_type').select_option('quest_flag')
+        before=page.evaluate('structuredClone(state.map)')
+        page.locator('#showEvents').uncheck();page.locator('#showEvents').check()
+        expect(page.locator('#value')).to_have_value('false');expect(page.locator('#cellEventDraftMessage')).to_contain_text('宿屋')
+        self.assertTrue(page.evaluate('hasCellDraft()'));self.assertEqual(page.evaluate('structuredClone(state.map)'),before)
+        downloads=[];page.on('download',lambda d:downloads.append(d));page.locator('#exportJsonBtn').click();self.assertEqual(downloads,[])
+        expect(page.locator('#cellDraftMessage')).to_contain_text('止めました')
+        page.locator('#cellEventDraftChoices button[data-event-type="inn"]').click();expect(page.locator('#price')).to_have_value('77')
+        page.locator('#discardCellDraftBtn').click();self.assertEqual(self.download_gameplay_json(),saved)
+
+    def test_76_marked_cells_keep_correct_selection_and_paint_targets_when_scaled(self):
+        saved=self.event_marker_map();page=self.page
+        for zoom in [.125,.5,1,2,3.5,8]:
+            with self.subTest(zoom=zoom):
+                self.zoom_to(zoom)
+                point=self.map_point(1,0);page.mouse.click(point['x'],point['y'])
+                expect(page.locator('#cell_x')).to_have_value('1');expect(page.locator('#cell_y')).to_have_value('0')
+                expect(page.locator('#cell_event_type')).to_have_value('chest')
+                self.assertEqual(page.evaluate('structuredClone(state.map)'),saved)
+        self.zoom_to(.5)
+        page.locator('#mapCanvas').evaluate('e=>{e.style.width=(e.width*.75)+"px";e.style.height=(e.height*.75)+"px";}')
+        page.locator('#tilesetCanvas').click(position={'x':220,'y':60})
+        self.assertEqual(page.evaluate('state.ui.currentTileId'),1)
+        page.locator('#toolPaint').click();point=self.map_point(1,0);page.mouse.click(point['x'],point['y'])
+        page.locator('#toolRect').click();start=self.map_point(0,1);end=self.map_point(1,2)
+        page.mouse.move(start['x'],start['y']);page.mouse.down();page.mouse.move(end['x'],end['y'],steps=3);page.mouse.up()
+        result=self.download_gameplay_json()
+        self.assertEqual({(c['x'],c['y']) for c in result['cells'] if c['tile_id']==1},{(1,0),(0,1),(1,1),(0,2),(1,2)})
+        self.assertEqual([c.get('event') for c in result['cells']],[c.get('event') for c in saved['cells']])
+        expect(page.locator('#mapEventStatus')).to_contain_text('11か所')
+
+    def test_77_marks_coexist_with_missing_pictures_collision_damage_start_and_selection(self):
+        saved=self.event_marker_map();page=self.page
+        saved['cells'][0].update(tile_id=999,passable=False,damage_per_step=3)
+        self.upload_map(saved,'overlapping-hints.json');point=self.map_point(0,0);page.mouse.click(point['x'],point['y'])
+        # A mark must leave the center warning, blocked-path cross and outer selection/start frames intact.
+        def samples():return page.evaluate('''() => [[16,16],[5,25],[1,15],[2,16],[31,31]].map(([x,y])=>Array.from(mapCtx.getImageData(x,y,1,1).data))''')
+        marked=samples();page.locator('#showEvents').uncheck();self.assertEqual(samples(),marked)
+        expect(page.locator('#mapTileProblemSummary')).to_contain_text('999')
+        expect(page.locator('#cell_passable')).to_have_value('false');expect(page.locator('#cell_damage_per_step')).to_have_value('3')
+        page.locator('#showEvents').check();self.assertEqual(samples(),marked)
+        result=self.download_gameplay_json();self.assertEqual(result['cells'][0]['event'],saved['cells'][0]['event'])
+        self.assertEqual(result['start_position'],saved['start_position'])
+
+    def test_78_event_guide_toggle_and_marked_cell_are_reachable_at_390px(self):
+        saved=self.event_marker_map();page=self.page;page.set_viewport_size({'width':390,'height':844})
+        label=page.locator('label[for="showEvents"]');label.scroll_into_view_if_needed();box=label.bounding_box()
+        self.assertGreaterEqual(box['x'],0);self.assertLessEqual(box['x']+box['width'],390)
+        self.assertTrue(label.evaluate('e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}'))
+        page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2);expect(page.locator('#showEvents')).not_to_be_checked()
+        page.locator('#showEvents').check();page.locator('#mapEventLegendDetails summary').click()
+        page.locator('#mapEventGuide').scroll_into_view_if_needed()
+        self.assertFalse(page.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+        page.screenshot(path=str(OUT/'event-markers-390.png'),full_page=False)
+        page.locator('#mapCanvas').scroll_into_view_if_needed()
+        point=page.locator('#mapCanvas').evaluate('''e=>{const r=e.getBoundingClientRect();return {x:r.x+e.clientLeft+58*e.clientWidth/e.width,y:r.y+e.clientTop+10*e.clientHeight/e.height};}''')
+        self.assertTrue(page.evaluate('p=>document.elementFromPoint(p.x,p.y)===mapCanvas',point))
+        page.mouse.click(point['x'],point['y']);expect(page.locator('#cell_x')).to_have_value('1');expect(page.locator('#cell_y')).to_have_value('0')
+        expect(page.locator('#cell_event_type')).to_have_value('chest');self.assertEqual(self.download_gameplay_json(),saved)
+
 if __name__ == '__main__':unittest.main(verbosity=2)
