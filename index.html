@@ -56,6 +56,13 @@
   #mapEventLegend { display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0; }
   #mapEventLegend span { display:inline-flex; align-items:center; gap:4px; }
   #mapEventLegend b { background:#143c45; border:1px solid #70e3ed; color:#fff; text-align:center; min-width:20px; line-height:20px; }
+  #mapEventBrowser { margin-top:8px; }
+  #mapEventBrowser label { display:block; font-size:12px; }
+  #mapEventList { list-style:none; margin:8px 0; padding:0; max-height:280px; overflow:auto; }
+  #mapEventList li { padding:8px; margin:4px 0; border:1px solid #345863; border-radius:6px; }
+  #mapEventList li[aria-current="true"] { border-color:#ffe081; }
+  #mapEventList .toolrow { margin:6px 0 0; }
+  #mapEventListStatus[data-state="error"] { color:#ffb5a2; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -191,6 +198,7 @@
         <button class="btn" id="toolStartPos">開始位置を置く</button>
         <button class="btn" id="toolPicker">地図から絵を拾う</button>
         <button class="btn" id="toolAutotile">つながる形で塗る</button>
+        <button class="btn" id="openSelectedCellSettings" type="button" disabled>選んだマスの設定を開く</button>
         <select id="autotileBrush" aria-label="つながる形で塗る接続ルール" aria-describedby="autotileStatus" disabled><option value="">接続ルールを選ぶ</option></select>
         <p id="autotileStatus" class="gridNote small" role="status" style="margin:0"></p>
       </div>
@@ -235,6 +243,21 @@
           <p class="small">「マスを選ぶ」で地図をクリックし、「このマスの仕掛け」で種類と内容を入力して「このマスに設定を反映」を押すと印が付きます。入力途中の変更は印に反映されません。</p>
           <p class="small">印は編集用の目印です。宝箱や階段の絵は「絵を塗る」で別に置きます。チェックを外すと印だけを隠せます。仕掛けの設定と保存内容は変わりません。</p>
           <p class="small">小さく表示したマスには水色の点が付きます。文字が読めないときは倍率を上げるか、マスを選んで設定を確認してください。</p>
+        </details>
+        <details id="mapEventBrowser"><summary>仕掛けを一覧から探す</summary>
+          <p class="small">反映済みの仕掛けを上から・左から順に並べます。「地図で見る」で場所を確認し、「設定を開く」で内容を編集できます。地図を見た後は、道具欄の「選んだマスの設定を開く」でも設定へ進めます。絵は変わりません。入力中の設定は反映・取消を済ませてから移動してください。</p>
+          <label for="mapEventTypeFilter">仕掛けの種類</label>
+          <select id="mapEventTypeFilter"><option value="">すべての種類</option></select>
+          <p class="small muted">座標は左上が0です。空欄にすると、その方向の位置を絞り込みません。</p>
+          <div class="row">
+            <div><label for="mapEventXFilter">左から何マス目</label><input id="mapEventXFilter" type="text" inputmode="numeric" placeholder="すべて" aria-describedby="mapEventListStatus"></div>
+            <div><label for="mapEventYFilter">上から何マス目</label><input id="mapEventYFilter" type="text" inputmode="numeric" placeholder="すべて" aria-describedby="mapEventListStatus"></div>
+          </div>
+          <button id="clearMapEventSearch" class="btn" type="button">絞り込みを解除</button>
+          <p id="mapEventListStatus" class="small" role="status"></p>
+          <ul id="mapEventList" aria-label="反映済みの仕掛け一覧"></ul>
+          <div class="toolrow"><button id="mapEventPrevious" class="btn" type="button">前の25件</button><button id="mapEventNext" class="btn" type="button">次の25件</button></div>
+          <p id="mapEventJumpStatus" class="small" role="status"></p>
         </details>
       </div>
       <canvas id="mapCanvas" width="512" height="384" tabindex="-1" aria-label="編集中の地図"></canvas>
@@ -893,6 +916,9 @@ D("nextMissingTile").addEventListener("click", ()=>{
     D("cell_tile_id").closest("details").open=true;
     D("cell_tile_id").focus(); return;
   }
+  revealMapCell(cell);
+});
+function revealMapCell(cell){
   // Center the affected cell, including maps scrolled inside the viewport and
   // narrow layouts whose vertical scrolling belongs to the whole document.
   const point=()=>{const r=mapCanvas.getBoundingClientRect();return {
@@ -905,7 +931,7 @@ D("nextMissingTile").addEventListener("click", ()=>{
   const top=Math.min(D("mapTools").offsetHeight,innerHeight/2);
   window.scrollBy({top:point().y-(innerHeight+top)/2,behavior:"instant"});
   mapCanvas.focus({preventScroll:true});
-});
+}
 
 function renderManifestTileList(){
   const enabled = state.tileset.mode === "manifest" && !!state.tileset.manifest;
@@ -1086,12 +1112,68 @@ function refreshMapViewStatus() {
     : `現在は${current}倍の表示です。倍率とグリッドの表示は保存データを変更しません。`;
 }
 const eventMarkerLetters = {npc:"人",chest:"宝",sign:"看",door:"扉",stairs:"階",warp:"移",boss:"敵",inn:"宿",shop:"店",healer:"回",quest_flag:"旗"};
+let mapEventPage=0, mapEventListKey="";
+function searchMapEvents(cells,type,xText="",yText=""){
+  const coordinates=[xText,yText].map(value=>String(value).trim().normalize("NFKC"));
+  if(coordinates.some(value=>value!=="" && (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))))){
+    return {cells:[],error:"座標は0以上の整数で入力してください。空欄なら位置を絞り込みません。"};
+  }
+  const [x,y]=coordinates.map(value=>value===""?null:Number(value));
+  return {cells:cells.filter(cell=>cell.event?.type && (!type || cell.event.type===type) && (x===null || cell.x===x) && (y===null || cell.y===y)).sort((a,b)=>a.y-b.y || a.x-b.x),error:""};
+}
+function resetMapEventSearch(){
+  mapEventPage=0;mapEventListKey="";
+  for(const id of ["mapEventTypeFilter","mapEventXFilter","mapEventYFilter"]) D(id).value="";
+  D("mapEventJumpStatus").textContent="";
+}
+function refreshMapEventList(){
+  if(!D("mapEventBrowser").open) return;
+  const result=searchMapEvents(state.map.cells,D("mapEventTypeFilter").value,D("mapEventXFilter").value,D("mapEventYFilter").value);
+  const total=state.map.cells.filter(cell=>cell.event?.type).length, count=result.cells.length;
+  mapEventPage=Math.max(0,Math.min(mapEventPage,Math.ceil(count/25)-1));
+  const first=mapEventPage*25,rows=result.cells.slice(first,first+25),status=D("mapEventListStatus");
+  status.dataset.state=result.error?"error":"ready";
+  status.textContent=result.error || (!total ? "まだ仕掛けがありません。マスを選び、種類と内容を入力して設定を反映すると一覧に出ます。"
+    : !count ? "条件に合う仕掛けがありません。種類や座標を変えるか、絞り込みを解除してください。"
+    : `全${total}件のうち${count}件が該当。${first+1}〜${first+rows.length}件を表示しています。`)+(mapViewBlocked?" 地図を表示できないため「設定を開く」を使ってください。倍率を下げると地図も表示できます。":"");
+  D("mapEventPrevious").disabled=mapEventPage===0;
+  D("mapEventNext").disabled=first+25>=count;
+  const root=D("mapEventList"), key=JSON.stringify([mapEventPage,mapViewBlocked,rows.map(cell=>[cell.x,cell.y,cell.event.type])]);
+  // Keep live buttons when a blur or unrelated redraw occurs before their click.
+  if(key!==mapEventListKey){
+    mapEventListKey=key;root.replaceChildren();root.scrollTop=0;
+    for(const cell of rows){
+      const item=document.createElement("li"),title=document.createElement("strong"),actions=document.createElement("div");
+      item.dataset.x=cell.x;item.dataset.y=cell.y;
+      const name=`${cellEventName(cell.event.type)}：左から ${cell.x}、上から ${cell.y}`;
+      title.textContent=name;actions.className="toolrow";
+      for(const [action,label] of [["map","地図で見る"],["settings","設定を開く"]]){
+        const button=document.createElement("button");button.type="button";button.className="btn";
+        button.textContent=label;button.setAttribute("aria-label",name+"の"+label);
+        button.dataset.eventAction=action;button.dataset.x=cell.x;button.dataset.y=cell.y;
+        button.disabled=action==="map" && mapViewBlocked;actions.append(button);
+      }
+      item.append(title,actions);root.append(item);
+    }
+  }
+  for(const item of root.children) item.setAttribute("aria-current",String(Number(item.dataset.x)===state.ui.selectedCell?.x && Number(item.dataset.y)===state.ui.selectedCell?.y));
+}
+function jumpToMapEvent(x,y,action){
+  if(!requireAppliedCellDraft("仕掛けの一覧からの移動")) return;
+  const cell=state.map.cells.find(cell=>cell.x===x && cell.y===y && cell.event?.type);
+  if(!cell){refreshMapEventList();D("mapEventJumpStatus").textContent="この場所の仕掛けは変更されています。一覧から選び直してください。";return;}
+  mouseDown=false;state.ui.rectStart=null;setTool("select");selectCell(cell);
+  D("mapEventJumpStatus").textContent=`${cellEventName(cell.event.type)}：左から ${x}、上から ${y} を選びました。設定の変更後は反映し、ファイルに保存してください。`;
+  if(action==="settings" || mapViewBlocked) focusMapFormField("cell_event_type");
+  else revealMapCell(cell);
+}
 function initMapEventLegend(){
   for(const option of D("cell_event_type").options){
     if(!option.value) continue;
     const item=document.createElement("span"), badge=document.createElement("b");
     badge.textContent=eventMarkerLetters[option.value];badge.setAttribute("aria-hidden","true");
     item.append(badge,document.createTextNode(option.textContent));D("mapEventLegend").append(item);
+    D("mapEventTypeFilter").append(new Option(option.textContent,option.value));
   }
 }
 function refreshMapEventGuide(){
@@ -1099,6 +1181,7 @@ function refreshMapEventGuide(){
   D("mapEventStatus").textContent=`仕掛けを反映済みのマス：${count}か所。`+(state.ui.showEvents
     ? "水色の印があるマスを「マスを選ぶ」でクリックすると設定を確認できます。"
     : "印を隠しています。仕掛けの設定は残っています。");
+  refreshMapEventList();
 }
 function drawMapEventMarker(cell,dx,dy,width,height){
   if(!state.ui.showEvents || !cell.event?.type) return;
@@ -1116,7 +1199,7 @@ function drawMapEventMarker(cell,dx,dy,width,height){
   mapCtx.restore();
 }
 function drawMap(animationElapsed=0){
-  if(animationElapsed === 0){refreshMapSaveStatus();refreshManifestReferenceStatus();refreshMapEventGuide();}
+  if(animationElapsed === 0){refreshMapSaveStatus();refreshManifestReferenceStatus();}
   const { width, height, cells, start_position } = state.map;
   let size;
   try { size=currentMapViewSize(); mapViewBlocked=false; mapViewError=""; }
@@ -1124,6 +1207,7 @@ function drawMap(animationElapsed=0){
   updatePaintControls();
   refreshMapViewStatus();
   mapCanvas.hidden=mapViewBlocked;
+  if(animationElapsed === 0) refreshMapEventGuide();
   if(mapViewBlocked){
     // Release the old picture and never allocate the rejected dimensions.
     if(mapCanvas.width!==1) mapCanvas.width=1;
@@ -1296,6 +1380,20 @@ D("showGrid").addEventListener("change", ()=>{
 });
 D("showEvents").addEventListener("change", ()=>{
   state.ui.showEvents=D("showEvents").checked; drawMap();
+});
+D("mapEventBrowser").addEventListener("toggle",refreshMapEventList);
+for(const id of ["mapEventTypeFilter","mapEventXFilter","mapEventYFilter"]){
+  D(id).addEventListener(id==="mapEventTypeFilter"?"change":"input",()=>{mapEventPage=0;refreshMapEventList();});
+}
+D("clearMapEventSearch").addEventListener("click",()=>{resetMapEventSearch();refreshMapEventList();});
+D("mapEventPrevious").addEventListener("click",()=>{mapEventPage--;refreshMapEventList();});
+D("mapEventNext").addEventListener("click",()=>{mapEventPage++;refreshMapEventList();});
+D("mapEventList").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-event-action]");
+  if(button && !button.disabled) jumpToMapEvent(Number(button.dataset.x),Number(button.dataset.y),button.dataset.eventAction);
+});
+D("openSelectedCellSettings").addEventListener("click",()=>{
+  if(state.ui.selectedCell) focusMapFormField("cell_event_type");
 });
 
 /* =======================
@@ -1550,6 +1648,7 @@ function clearCellSelection(){
   resetCellInputValidation();
   cellEventDrafts.clear();renderedCellEventType="";
   state.ui.selectedCell = null;
+  D("openSelectedCellSettings").disabled=true;
   refreshSelectedTileProblem();
   cellFormBaseline = "";
   updateCellDraftStatus();
@@ -1562,6 +1661,7 @@ function selectCell(cell, focus=true, broadcast=true){
   D("cellSettings").disabled = false;
   D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）`;
   state.ui.selectedCell = cell;
+  D("openSelectedCellSettings").disabled=false;
   refreshSelectedTileProblem();
   if(focus && broadcast) cellSelectionChannel?.publish(cell.x, cell.y);
   D("cell_x").value = cell.x;
@@ -1927,6 +2027,7 @@ D("newMapBtn").addEventListener("click", ()=>{
 });
 
 function syncStateToForm(){
+  resetMapEventSearch();
   D("map_id").value = state.map.map_id;
   D("map_name").value = state.map.name;
   D("map_type").value = state.map.type;
