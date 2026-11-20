@@ -50,6 +50,12 @@
   #legacyGridStatus { overflow-wrap:anywhere; }
   #legacyGridStatus[data-state="error"] { color:#ffb5a2; }
   #mapViewStatus[data-state="error"], #mapViewStatus[data-state="blocked"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
+  #mapEventGuide { margin:10px 0; padding:8px 10px; border:1px solid #345863; border-radius:8px; }
+  #mapEventGuide label { display:flex; gap:8px; align-items:center; color:var(--ink); font-size:14px; }
+  #mapEventGuide p { margin:6px 0; }
+  #mapEventLegend { display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0; }
+  #mapEventLegend span { display:inline-flex; align-items:center; gap:4px; }
+  #mapEventLegend b { background:#143c45; border:1px solid #70e3ed; color:#fff; text-align:center; min-width:20px; line-height:20px; }
 </style>
 <link rel="stylesheet" href="./src/editor-guide.css">
 </head>
@@ -221,6 +227,16 @@
       <details><summary>倍率の使い方・大きすぎるとき</summary><p id="mapViewHelp" class="gridNote">見た目だけを拡大・縮小します。1は元の大きさ、2は2倍、0.5は半分です。0より大きく8以下を入力し、入力欄から離れると反映します。Escキーで入力を元に戻せます。マス数・絵・仕掛けと保存内容は変わりません。表示が大きすぎるときは、案内の「表示できる倍率にする」で復帰できます。</p></details>
       <div class="toolrow" id="mapViewRecovery" hidden><button class="btn" id="restoreMapZoom">現在の倍率に戻す</button><button class="btn" id="fitMapView">表示できる倍率にする</button></div>
       <p id="mapViewStatus" class="dq-note" role="status" hidden></p>
+      <div id="mapEventGuide">
+        <label for="showEvents"><input type="checkbox" id="showEvents" checked aria-describedby="mapEventStatus">仕掛けの印を地図に表示</label>
+        <p id="mapEventStatus" class="small" role="status"></p>
+        <details id="mapEventLegendDetails"><summary>印の意味・仕掛けの置き方</summary>
+          <div id="mapEventLegend" class="small" aria-label="仕掛けの印の意味"></div>
+          <p class="small">「マスを選ぶ」で地図をクリックし、「このマスの仕掛け」で種類と内容を入力して「このマスに設定を反映」を押すと印が付きます。入力途中の変更は印に反映されません。</p>
+          <p class="small">印は編集用の目印です。宝箱や階段の絵は「絵を塗る」で別に置きます。チェックを外すと印だけを隠せます。仕掛けの設定と保存内容は変わりません。</p>
+          <p class="small">小さく表示したマスには水色の点が付きます。文字が読めないときは倍率を上げるか、マスを選んで設定を確認してください。</p>
+        </details>
+      </div>
       <canvas id="mapCanvas" width="512" height="384" tabindex="-1" aria-label="編集中の地図"></canvas>
       <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
     </div>
@@ -516,6 +532,7 @@ const state = {
     tool:"paint",
     zoom:2,
     showGrid:true,
+    showEvents:true,
     currentTileId:-1,
     rectStart:null,
     selectedCell:null
@@ -1068,8 +1085,38 @@ function refreshMapViewStatus() {
     : pending ? `入力中です。現在は${current}倍の表示です。入力欄から離れると反映します。`
     : `現在は${current}倍の表示です。倍率とグリッドの表示は保存データを変更しません。`;
 }
+const eventMarkerLetters = {npc:"人",chest:"宝",sign:"看",door:"扉",stairs:"階",warp:"移",boss:"敵",inn:"宿",shop:"店",healer:"回",quest_flag:"旗"};
+function initMapEventLegend(){
+  for(const option of D("cell_event_type").options){
+    if(!option.value) continue;
+    const item=document.createElement("span"), badge=document.createElement("b");
+    badge.textContent=eventMarkerLetters[option.value];badge.setAttribute("aria-hidden","true");
+    item.append(badge,document.createTextNode(option.textContent));D("mapEventLegend").append(item);
+  }
+}
+function refreshMapEventGuide(){
+  const count=state.map.cells.filter(cell=>cell.event?.type).length;
+  D("mapEventStatus").textContent=`仕掛けを反映済みのマス：${count}か所。`+(state.ui.showEvents
+    ? "水色の印があるマスを「マスを選ぶ」でクリックすると設定を確認できます。"
+    : "印を隠しています。仕掛けの設定は残っています。");
+}
+function drawMapEventMarker(cell,dx,dy,width,height){
+  if(!state.ui.showEvents || !cell.event?.type) return;
+  // Keep the entire badge inside this cell, including fractional/small zooms.
+  const side=Math.min(width,height), inset=Math.min(4,side/16), edge=Math.min(20,side*7/16);
+  const x=dx+width-inset-edge,y=dy+inset;
+  mapCtx.save();
+  mapCtx.fillStyle="#70e3ed";mapCtx.fillRect(x,y,edge,edge);
+  if(edge>=14){
+    mapCtx.fillStyle="#143c45";mapCtx.fillRect(x+1,y+1,edge-2,edge-2);
+    mapCtx.fillStyle="#ffffff";mapCtx.font=`bold ${Math.floor(edge*.75)}px sans-serif`;
+    mapCtx.textAlign="center";mapCtx.textBaseline="middle";
+    mapCtx.fillText(eventMarkerLetters[cell.event.type] || "印",x+edge/2,y+edge/2,edge-2);
+  }
+  mapCtx.restore();
+}
 function drawMap(animationElapsed=0){
-  if(animationElapsed === 0){refreshMapSaveStatus();refreshManifestReferenceStatus();}
+  if(animationElapsed === 0){refreshMapSaveStatus();refreshManifestReferenceStatus();refreshMapEventGuide();}
   const { width, height, cells, start_position } = state.map;
   let size;
   try { size=currentMapViewSize(); mapViewBlocked=false; mapViewError=""; }
@@ -1133,6 +1180,7 @@ function drawMap(animationElapsed=0){
       mapCtx.moveTo(dx+tileSize*zoom,dy); mapCtx.lineTo(dx,dy+tileHeight*zoom);
       mapCtx.stroke();
     }
+    drawMapEventMarker(cell,dx,dy,tileSize*zoom,tileHeight*zoom);
   }
 
   const selected = state.ui.selectedCell;
@@ -1245,6 +1293,9 @@ D("fitMapView").addEventListener("click", ()=>{
 });
 D("showGrid").addEventListener("change", ()=>{
   state.ui.showGrid=D("showGrid").checked; drawMap();
+});
+D("showEvents").addEventListener("change", ()=>{
+  state.ui.showEvents=D("showEvents").checked; drawMap();
 });
 
 /* =======================
@@ -2302,6 +2353,7 @@ D("previewUnifiedBtn").addEventListener("click", async ()=>{
    ======================= */
 syncStateToForm();
 resetMapSaveState("new");
+initMapEventLegend();
 drawTileset();
 drawMap();
 loadBuiltinAssets();
