@@ -6,7 +6,6 @@ export function pack(files){
   const script=sources.map(source=>source.replace(/^import .*;$/gm,'').replace(/^export /gm,'')).join('\n');
   return page.replace('<link rel="stylesheet" href="./src/studio.css">',()=>'<style>'+style+'</style>')
     .replace(/src="\.\/assets\/characters\/[^"]+atlas.png"/g,()=> 'src="data:image/png;base64,'+sprites.shift()+'"')
-    .replace(/<div id="legacy">[\s\S]*?<\/section>/,'')
     .replace(/<section id="legacy">[\s\S]*?<\/section>/,'')
     .replace('<script type="module" src="./src/studio.mjs"></script>',()=>'<script type="module">'+script.replace(/<\/script/gi,'<\\/script')+'<\/script>');
 }

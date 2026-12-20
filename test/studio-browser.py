@@ -66,6 +66,33 @@ class Studio(unittest.TestCase):
         p.locator('#play').click()
         self.quest()
 
+    def test_build_and_resume(self):
+        self.open('studio.html')
+        p = self.page
+        p.set_default_timeout(5000)
+        p.locator('#play').click()
+        p.locator('#go170').click()
+        expect(p.locator('#game')).to_contain_text('通行証')
+        p.locator('#play').click()
+        p.locator('[data-tool="build"]').click()
+        b = p.locator('#map').bounding_box()
+        dx, dy = b['width']/23, b['height']/15
+        p.mouse.move(b['x']+dx*0.5, b['y']+dy*0.5)
+        p.mouse.down()
+        p.mouse.move(b['x']+dx*3.5, b['y']+dy*3.5, steps=4)
+        p.mouse.up()
+        p.locator('#house').click()
+        expect(p.locator('#maps button')).to_have_count(4)
+        p.locator('#follow').click()
+        expect(p.locator('#mapTitle')).to_have_text('家 1')
+        p.locator('#play').click()
+        p.locator('#resume').click()
+        expect(p.locator('#mapTitle')).to_have_text('風見の町')
+        expect(p.locator('#game')).to_contain_text('通行証')
+        p.locator('#play').click()
+        p.locator('#undo').click()
+        expect(p.locator('#maps button')).to_have_count(3)
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as folder:
             offline = Path(folder) / 'editor.html'

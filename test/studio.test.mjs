@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {valley} from '../src/studio-demo.mjs';
-import {readProject,writeProject,checkMap,spawn,route,audit,pair,newMap,project,setGround,putEvent,indexAt} from '../src/studio-world.mjs';
+import {readProject,writeProject,checkMap,spawn,route,audit,pair,newMap,project,setGround,putEvent,indexAt,building} from '../src/studio-world.mjs';
 import {begin,travel,step,act,forecast} from '../src/studio-play.mjs';
 import {pack,bundleParts,seedGame} from '../src/studio-pack.mjs';
 
@@ -76,4 +76,25 @@ test('Packaged editor and game are self-contained. Script-like dialogue remains 
     assert.equal(parts.length,2);new vm.Script(parts[1][1]);
     if(page===game)assert.deepEqual(JSON.parse(parts[0][1]),p);
   }
+});
+
+test('A built house links back to its own doorway, and protected footprints leave no edit',()=>{
+  const m=newMap('start','Start','town',16,12),p=project(m);
+  const original=writeProject(p);
+  assert.throws(()=>building(p,m,0,spawn(m),true));
+  assert.equal(writeProject(p),original);
+  const i=building(p,m,0,3*16+4,true);
+  assert.equal(p.maps.length,2);assert.equal(i,50);
+  assert.deepEqual(audit(p),[]);const s=begin(p);
+  travel(p,s,i);assert.equal(s.map,'room1');act(p,s);
+  assert.equal(s.map,'start');assert.equal(s.i,i);
+  putEvent(p,p.maps[1],spawn(p.maps[1]),null);
+  assert.ok(audit(p).some(x=>x.text.includes('戻れません')));
+});
+test('A room has walls and a floor, including a walkable threshold',()=>{
+  const m=newMap('start','Start','town',16,12),p=project(m);
+  const i=building(p,m,3*16+4,0,false);
+  assert.equal(p.maps.length,1);assert.equal(m.cells[0].passable,false);
+  assert.equal(m.cells[i].terrain,'floor');assert.equal(m.cells[17].terrain,'floor');
+  assert.ok(route(m,spawn(m),17,false).includes(i));
 });

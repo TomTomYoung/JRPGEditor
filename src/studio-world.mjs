@@ -152,7 +152,26 @@ export function audit(p){
     if(portal(e)){const t=target(p,e);if(t)add(t.m,t.i)}
     for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])add(m,indexAt(m,c.x+x,c.y+y));
   }
-  const items=new Set();
+  // Reverse only the reachable graph. A one-way warp may have another exit.
+  const inbound=new Map(),canReturn=new Set([entry.cells[spawn(entry)]]),back=[[entry,spawn(entry)]];
+  for(const [m,i] of q){
+    const e=m.cells[i].event;
+    if(!portal(e))continue;
+    const t=target(p,e);if(!t)continue;
+    const cell=t.m.cells[t.i];if(!inbound.has(cell))inbound.set(cell,[]);
+    inbound.get(cell).push([m,i]);
+  }
+  function reverse(m,i){
+    const c=m.cells[i];
+    if(!seen.get(m).has(i)||canReturn.has(c))return;
+    canReturn.add(c);back.push([m,i]);
+  }
+  for(let j=0;j<back.length;j++){
+    const [m,i]=back[j],c=m.cells[i];
+    for(const [a,k] of inbound.get(c)||[])reverse(a,k);
+    for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])reverse(m,indexAt(m,c.x+x,c.y+y));
+  }
+  const items=new Set(['薬草']);
   for(const [m,i] of q){
     const e=m.cells[i].event;
     if(e?.type==='chest')items.add(e.item_id);
@@ -162,7 +181,11 @@ export function audit(p){
     if(!openCell(m.cells[spawn(m)],false))report(m,spawn(m),'開始マスが通行不可');
     m.cells.forEach((c,i)=>{
       const e=c.event;if(!e)return;
-      if(portal(e)&&!target(p,e))report(m,i,'移動先がないか通行不可');
+      if(portal(e)){
+        const t=target(p,e);
+        if(!t)report(m,i,'移動先がないか通行不可');
+        else if(seen.get(m).has(i)&&!canReturn.has(t.m.cells[t.i]))report(m,i,'移動先から開始地点に戻れません');
+      }
       if(!seen.get(m).has(i))report(m,i,eventNames[e.type]+'に到達できません');
       const need=note(p,m,i)?.need;
       if(need&&!items.has(need))report(m,i,'入手先がありません・'+need);
@@ -174,4 +197,37 @@ export function audit(p){
     else if(r.gate&&route(m,r.i,r.goal,false).length)report(m,r.goal,'通行証なしで到達可能');
   }
   return issues;
+}
+
+// Authoring operations validate the whole footprint before touching either map.
+export function building(p,m,first,last,interior=false){
+  const a=m.cells[first],b=m.cells[last],left=Math.min(a.x,b.x),top=Math.min(a.y,b.y);
+  const w=Math.abs(a.x-b.x)+1,h=Math.abs(a.y-b.y)+1;
+  must(w>=3&&h>=3,'建物は縦横３マス以上で囲んでください。');
+  const door=indexAt(m,left+Math.floor(w/2),top+h-1),footprint=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=indexAt(m,left+x,top+y);
+    must(!m.cells[i].event&&i!==spawn(m),'開始位置か仕掛けが重なるため、建物を置けません。');
+    footprint.push({i,x,y});
+  }
+  let room;
+  if(interior){
+    const width=Math.max(9,w+2),height=Math.max(7,h+2);
+    sizeCheck(width,height);
+    must(p.maps.length<64&&p.maps.reduce((sum,n)=>sum+n.cells.length,width*height)<=maxCells,'追加できる地図の上限を超えます。');
+    let number=1;
+    while(byId(p,'room'+number))number++;
+    room=newMap('room'+number,'家 '+number,'interior',width,height);
+    for(const c of room.cells){
+      if(c.x===0||c.y===0||c.x===width-1||c.y===height-1)setGround(c,'wall');
+    }
+    room.gameplay.start_position={x:Math.floor(width/2),y:height-2,facing:'N'};
+    setGround(room.cells[spawn(room)],'stairs');
+  }
+  for(const {i,x,y} of footprint){
+    const edge=x===0||x===w-1||y===0||y===h-1;
+    setGround(m.cells[i],i===door&&room?'town':i===door?'floor':room||edge?'wall':'floor');
+  }
+  if(room){p.maps.push(room);pair(p,m,door,room,spawn(room))}
+  return door;
 }

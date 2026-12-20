@@ -3,7 +3,7 @@ const grass='#9ec965',grass2='#93c05b',water='#308ebe',shallow='#51c0c6';
 export const tileSize=24;
 export function painter(c,m){
  const {width:W,height:H}=m.size,d=[-W,1,W,-1];
- const tiles=m.cells.map(cell=>materials[cell.terrain][3]);
+ const tileAt=i=>m.cells[i]?materials[m.cells[i].terrain][3]:null;
  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
  const rand=(seed)=>{let a=Math.sin(seed*71.473+3.23)*7241.134;return a-Math.floor(a)};
  function pine(x,y,z){
@@ -33,7 +33,7 @@ export function painter(c,m){
   rect(1,3,22,5,'#6e3027');rect(2,3,20,2,'#e26238');rect(4,1,16,2,'#f1a451');rect(10,6,5,5,'#633f25');rect(11,7,3,3,'#ffe275')
  }
  function base(t,i,solo=false){
-  let x=i%W,y=i/W|0,near=(k)=>solo?t:((k===1&&x===W-1)||(k===3&&x===0))?t:tiles[i+d[k]]||t;
+  let x=i%W,y=i/W|0,near=(k)=>solo?t:((k===1&&x===W-1)||(k===3&&x===0))?t:tileAt(i+d[k])||t;
   const wet=u=>u==='w'||u==='b'||u==='k'||u==='s';
   const isWet=wet(t),marsh=t==='s',green=rand(i)<.28?grass2:grass;
   rect(0,0,24,24,isWet?(marsh?'#6f608c':water):green);
@@ -49,7 +49,10 @@ export function painter(c,m){
   }else{
    for(let a=0;a<12;a++){let u=1+Math.floor(rand(i*127+a)*20),v=2+Math.floor(rand(i*371+a)*20);rect(u,v,2,1,a%2?'#5b9c4b':'#bbdb68');if(a%3===0)rect(u+2,v-1,1,1,'#63a34e');if(a===2&&i%4===3)rect(u,v-1,2,2,'#fff0a0')}
    if(t==='m'){peak(8,1+i%3,8);peak(14+i%2,7,9);rect(3,18,5,2,'#85a54d')}
-   if(t==='f'){pine(7,15,i%2);pine(17,17,(i+1)%2);pine(11,23,i%3)}
+   if(t==='f'){pine(6+i%3,15,i%2);pine(17,16+i%3,(i+1)%2);pine(9+i%4,23,i%3)}
+   if(t==='g'&&rand(i)>.83){
+     for(let j=0;j<3;j++){let u=3+Math.floor(rand(i+80*j)*16),v=4+Math.floor(rand(i+70*j)*14);rect(u,v,1,4,'#5d9545');rect(u-1,v,3,2,j===1?'#fdf0bc':'#f7ad53')}
+   }
    if(t==='g'&&!solo&&idOf(m)==='town'&&W===23&&H===15&&((x>=2&&x<=4&&y===10)||(x>=3&&x<=4&&y===11))){
     rect(1,1,22,22,'#99603b');for(let j=2;j<22;j+=4){rect(2,j,20,3,'#d4933d');rect(2,j,19,1,'#fadb71');for(let t=3;t<21;t+=4)rect(t,j-1,1,2,'#ffe688')}
     if(y===10){rect(0,0,24,2,'#8c5836');rect(0,0,24,1,'#ffdb92');for(let j=1;j<24;j+=8)rect(j,-1,2,4,'#935832')}
@@ -91,17 +94,34 @@ export function painter(c,m){
        rect(x,y,11,bh-1,color);rect(x,y,11,1,'#f8e9b72e');rect(x+1,y+bh-3,9,2,'#1514222e');
      }
    }
-   if(wall&&tiles[i+W]!=='z')rect(0,19,24,5,'#161b306e');
+   if(wall&&tileAt(i+W)!=='z')rect(0,19,24,5,'#161b306e');
  }
- function ground(i,t=tiles[i],solo=false){
+ function ground(i,t=tileAt(i),solo=false){
    c.save();c.beginPath();c.rect(0,0,24,24);c.clip();
-   if(t==='z'||(t==='p'&&m.metadata.type==='dungeon'))stone(i,t==='z');
+   if(t==='z'||(t==='p'&&m.metadata.type==='dungeon')){
+     stone(i,t==='z');
+     if(t==='p'){
+       if(tileAt(i-W)==='z'){rect(0,0,24,5,'#1d223755');rect(0,0,24,2,'#17192866')}
+       if(tileAt(i-1)==='z')rect(0,0,3,24,'#16192d44');
+       for(let j=0;j<5;j++)rect(Math.floor(rand(i+j)*22),Math.floor(rand(i+j+11)*22),2,1,'#47485b90');
+     }else if(m.metadata.type==='dungeon'&&tileAt(i+W)==='p'&&i%3===1){
+       rect(11,13,3,10,'#201b30');rect(10,9,5,8,'#f16126');rect(12,6,2,9,'#ff973a');rect(11,12,3,4,'#ffe58b');
+     }
+   }
+   else if(t==='p'&&m.metadata.type==='interior'){
+     rect(0,0,24,24,'#643e32');for(let j=0;j<4;j++){rect(0,j*6,23,5,j%2?'#aa7046':'#b37e50');rect(1,j*6+1,21,1,'#d4975a');rect(1,j*6+3,1,1,'#734431')}
+   }
    else if(t==='d'){
      rect(0,0,24,24,'#ecc07d');
      for(let j=0;j<4;j++){const x=Math.floor(rand(i+j)*17);rect(x,j*6+2,5,1,'#cd905c');rect(x+3,j*6+1,5,1,'#ffe09d')}
    }else {
      base(t,i,solo);
-     if(t==='t'||t==='c'){c.save();c.translate(4,7);c.scale(.65,.65);t==='t'?town():fort();c.restore()}
+     if(t==='t'&&m.metadata.type==='town'){
+       rect(0,17,24,6,'#4262387d');
+       rect(16,1,4,6,'#68463b');rect(16,1,3,2,'#d4b993');
+       c.save();c.translate(4,7);c.scale(1.15,1.1);cottage(0,0);c.restore();
+     }
+     else if(t==='t'||t==='c'){c.save();c.translate(4,7);c.scale(.65,.65);t==='t'?town():fort();c.restore()}
      if(t==='v'){peak(12,0,11);rect(7,11,11,10,'#352e35');rect(9,9,7,11,'#191d2e');rect(8,13,9,8,'#191d2e');rect(6,20,14,2,'#946944')}
      if(t==='a'){rect(1,1,22,22,'#303449');for(let j=0;j<5;j++){rect(3+j,3+j*4,17-j*2,3,'#d8c2a2');rect(3+j,5+j*4,17-j*2,1,'#8f7b72')}}
      if(t==='r'){rect(0,0,24,24,'#884f86');for(let j=0;j<24;j+=4)rect(j,0,2,24,'#edaadb')}
@@ -122,7 +142,21 @@ export function painter(c,m){
    if(e.type==='npc'&&sprite?.naturalWidth){c.drawImage(sprite,0,0,32,32,-2,-6,28,28);return}
    if(e.type==='boss'&&s?.won.includes(k))return;
    if(portal(e)&&['town','stairs','cave','castle'].includes(cell.terrain))return;
-   const color=e.type==='boss'?'#ab372a':portal(e)?'#2c4881':'#744225';
+   if(e.type==='sign'){
+     rect(10,11,4,12,'#583829');rect(2,3,20,13,'#503428');rect(3,4,18,10,'#d89a52');
+     rect(4,5,16,2,'#ffc886');rect(6,8,12,1,'#704633');rect(6,11,8,1,'#704633');return;
+   }
+   if(e.type==='shop'||e.type==='inn'){
+     rect(2,6,20,15,'#70422a');rect(4,7,16,10,'#342f39');rect(1,17,22,4,'#f1b660');
+     for(let j=0;j<6;j++){rect(j*4,4,4,6,j%2?'#fff2c6':e.type==='shop'?'#cf492f':'#428baa');rect(j*4,9,4,2,'#55332566')}
+     rect(8,13,6,4,e.type==='shop'?'#87cb5e':'#ece6c0');rect(15,12,3,5,'#dd934a');return;
+   }
+   if(e.type==='boss'){
+     const rows=['..x...........x..','..ox.........xo..','..obxx.....xxbo..','...obxxxxxxxbo...','.xxxbbboooobbbxx.','xboooobbbbbbooobx','xbbbrrobbborrbbbx','.xxbrrobbborrbxx.','..xbbbbbbbbbbbx..','...xbbooooobbx...','..xxowxxxxxwoxx..','.xobowxrrrxwobox.','.xbbbbxxxxxbbbbx.','xobbbbboobbbbbbox','xbbbxxxbbxxxbbbbx','xwwx..xxxx...xwwx'];
+     const cols={x:'#211d30',b:'#644156',o:'#bc724e',r:'#ff4f29',w:'#f6dea2'};
+     c.save();c.translate(0,1);c.scale(1.4,1.4);rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(cols[ch])rect(x,y,1,1,cols[ch])}));c.restore();return;
+   }
+   const color=portal(e)?'#2c4881':'#744225';
    rect(2,4,20,17,'#23253b');rect(3,5,18,15,color);
    c.fillStyle='#fff1b9';c.font='bold 13px sans-serif';c.textAlign='center';
    c.fillText(({sign:'札',inn:'宿',shop:'店',healer:'癒',boss:'敵',quest_flag:'旗',npc:'人'})[e.type]||'↗',12,17);

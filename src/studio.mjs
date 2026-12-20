@@ -1,4 +1,4 @@
-import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit } from './studio-world.mjs';
+import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
 import { valley } from './studio-demo.mjs';
 import { hasPass,maxHP,rate,blows,forecast,begin,act,step,travel } from './studio-play.mjs';
 import { painter,hero } from './studio-art.mjs';
@@ -59,7 +59,13 @@ function commit(old,feedback){
   try{
     const next=writeProject(world);
     if(old.serial!==next){
-      keep(undo,old);redo.length=0;serial=next;persist();resumable=null;
+      keep(undo,old);redo.length=0;serial=next;persist();
+      // A paused player can survive edits to the world, but never a blocked location.
+      if(resumable){
+        rewind.length=0;
+        const place=byId(world,resumable.map);
+        if(!place||!openCell(place.cells[resumable.i],hasPass(resumable)))resumable=null;
+      }
     }
     formChanged=false;refresh();if(feedback)message(feedback);
   }catch(e){restore(old);refresh();warn(e)}
@@ -75,13 +81,13 @@ function historyMove(src,dest){
 on('undo',()=>historyMove(undo,redo));on('redo',()=>historyMove(redo,undo));
 function switchMap(m,i=spawn(m),nextTab=tab){
   if(!noDraft()||playing)return;
-  if(m!==map)zoom=0;
+  if(m!==map){zoom=0;pickRoute=null;if(tool==='route')tool='select'}
   map=m;selected=i;tab=nextTab;refresh();centerOn(i);
 }
 function setTool(t){
   if(!noDraft()||playing)return;
   tool=t;if(t!=='link')linkFrom=null;if(t!=='route')pickRoute=null;
-  const tips={select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
+  const tips={build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
   message(tips[t]);toolbar();draw();
 }
 function toolbar(){
@@ -249,6 +255,7 @@ function activate(i){
     const from=pickRoute;pickRoute=null;tool='select';
     change(()=>{world.routes=world.routes.filter(r=>r.map!==idOf(map));world.routes.push({map:idOf(map),i:from,goal:i,gate:false})},'検査区間を設定しました。');return;
   }
+  if(tool==='build'){message('ドラッグで縦横３マス以上を囲んでください。');return}
   if(tool==='pick'){brush=c.terrain;setTool('paint');return}
   if(tool==='start'){
     if(!openCell(c,false)){message('通行可能なマスを選んでください。',true);return}
@@ -262,7 +269,7 @@ field.oncontextmenu=e=>{e.preventDefault();if(!playing&&!stroke){setTool('select
 field.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary||stroke||!noDraft())return;
   const i=point(e);if(i<0)return;
-  if(playing||!['paint','rect'].includes(tool)){activate(i);return}
+  if(playing||!['paint','rect','build'].includes(tool)){activate(i);return}
   field.setPointerCapture(e.pointerId);stroke={old:checkpoint(),from:i,last:i,mode:tool};
   if(tool==='paint')paint(i);else preview=[i];schedule();
 };
@@ -279,6 +286,21 @@ field.onpointermove=e=>{
 function finish(cancel=false){
   if(!stroke)return;
   const current=stroke;stroke=null;
+  if(!cancel&&current.mode==='build'){
+    preview=null;draw();
+    const a=map.cells[current.from],b=map.cells[current.last];
+    if(Math.abs(a.x-b.x)<2||Math.abs(a.y-b.y)<2){message('建築は縦横３マス以上で囲んでください。',true);return}
+    modal('建物を配置 ・ '+(Math.abs(a.x-b.x)+1)+' × '+(Math.abs(a.y-b.y)+1),
+      '<p>下辺中央が入口です。範囲内の地形を書き換えます。開始地点や仕掛けがある場所は保護します。</p>'+
+      btn('openRoom','壁と床を作る')+btn('house','室内地図つきの家を作る','main'));
+    for(const id of ['openRoom','house'])on(id,()=>{
+      closeModal();change(()=>{
+        selected=building(world,map,current.from,current.last,id==='house');
+        tool='select';tab='cell';
+      },id==='house'?'家と室内を接続しました。「移動先を見る」で室内を編集できます。':'壁と床を配置しました。');
+    });
+    return;
+  }
   if(!cancel&&preview)preview.forEach(paint);
   preview=null;
   if(cancel){restore(current.old);refresh()}else{selected=current.last;commit(current.old,'地形を変更しました。ドラッグ１回をまとめて元に戻せます。')}
@@ -289,6 +311,9 @@ for(const b of all('[data-tab]'))b.onclick=()=>{if(noDraft()){tab=b.dataset.tab;
 on('link',()=>setTool(tool==='link'?'select':'link'));
 for(const k of ['grid','risk','wall','labels','path'])$(k).onchange=draw;
 vp.onscroll=schedule;
+field.ondblclick=e=>{
+  if(!playing&&tool==='select'&&point(e)===selected&&noDraft())$('pixels').click();
+};
 new ResizeObserver(layout).observe(vp);
 $('actor').onload=$('citizen').onload=schedule;
 function magnify(n){zoom=n?Math.min(112,Math.max(3,Math.round(scale*n))):0;layout();centerOn(playing?.i??selected)}
@@ -333,7 +358,7 @@ function routePanel(){
   if(quick)html+=btn('south',south.event?'南の関所と橋を撤去':south.terrain==='bridge'?'南の橋にも関所を置く':'南に橋を架ける','main');
   html+=btn('trace','検査区間を地図で指定')+btn('localPlay','この地図の開始位置から試す');
   if(paths)html+=btn('clearRoute','検査区間を解除');
-  html+='<hr><h3>全地図の点検 ・ '+issues.length+'件</h3><small>開始地点・接続先・仕掛けの到達性・依頼品を点検。HPと戦闘は考慮しません。</small>';
+  html+='<hr><h3>全地図の点検 ・ '+issues.length+'件</h3><small>開始地点・接続先・帰り道・仕掛けの到達性・依頼品を点検。HPと戦闘は考慮しません。</small>';
   if(!issues.length)html+='<p class="good">✓ 問題は見つかりません</p>';
   html+=issues.slice(0,40).map(({m,i,text},j)=>btn('issue'+j,m.metadata.name+' '+coord(m.cells[i])+' '+text)).join('');
   if(issues.length>40)html+='<small>先頭40件を表示中</small>';
@@ -509,7 +534,7 @@ function leavePlay(){
   resumable=playing;playing=null;
   ({map,selected,tab,zoom}=editView);
   document.body.classList.remove('playing');refresh();vp.scrollLeft=editView.left;vp.scrollTop=editView.top;
-  message('編集に戻りました。変更するまでは試し歩きを再開できます。');
+  message('編集に戻りました。現在位置が通れる限り、変更後も続きから再開できます。');
 }
 on('play',()=>{
   if(playing)return leavePlay();
@@ -568,7 +593,7 @@ on('createMap',()=>blankDialog(false));
 function replaceProject(p,fromFile=false){
   const next=writeProject(p);
   if(!confirm('現在の作品を置き換えます。端末の自動保存も更新します。よろしいですか？'))return;
-  closeModal();const old=checkpoint();world=p;map=world.maps[0];selected=spawn(map);zoom=0;tab='route';tool='select';linkFrom=pickRoute=null;
+  closeModal();const old=checkpoint();world=p;resumable=null;map=world.maps[0];selected=spawn(map);zoom=0;tab='route';tool='select';linkFrom=pickRoute=null;
   saved=fromFile?next:'';commit(old,'作品を開きました。元に戻す操作で前の作品に戻れます。');
 }
 function download(name,content,mime='application/json'){
