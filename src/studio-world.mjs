@@ -1,3 +1,4 @@
+import { checkTree, unseenNodes } from './studio-logic.mjs';
 import { assertUnifiedMap, migrateGameplayMap } from './unified-map.mjs';
 
 export const materials = {
@@ -100,6 +101,7 @@ export function readProject(input){
   const validPoint=n=>integer(n.i,0,(byId(p,n.map)?.cells.length??0)-1);
   for(const key of ['notes','images','routes'])must(Array.isArray(p[key]),'設定一覧が不正です。');
   for(const n of p.notes)must(validPoint(n)&&integer(n.reward??0,0,999999999)&&['text','need','give','after'].every(k=>typeof (n[k]??'')==='string'),'仕掛けの補足設定を確認してください。');
+  for(const n of p.notes)if(n.tree!=null)checkTree(n.tree);
   for(const a of p.images)must((a.all?Object.hasOwn(materials,a.terrain):validPoint(a))&&typeof a.png==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(a.png)&&a.png.length<65536,'画像設定が不正です。');
   for(const r of p.routes)must(validPoint(r)&&validPoint({map:r.map,i:r.goal})&&typeof r.gate==='boolean','検査区間が不正です。');
   must(integer(p.level,1,30)&&typeof p.enemy?.name==='string'&&['attack','defense','hp','gold','exp'].every(k=>integer(p.enemy[k],k==='hp'?1:0,99999)),'戦闘設定が不正です。');
@@ -187,7 +189,11 @@ export function audit(p){
         else if(seen.get(m).has(i)&&!canReturn.has(t.m.cells[t.i]))report(m,i,'移動先から開始地点に戻れません');
       }
       if(!seen.get(m).has(i))report(m,i,eventNames[e.type]+'に到達できません');
-      const need=note(p,m,i)?.need;
+      const details=note(p,m,i),need=details?.need;
+      if(details?.tree){
+        const orphan=unseenNodes(details.tree);
+        if(orphan.length)report(m,i,'つながっていない会話 ・ 場面 '+orphan.map(v=>v+1).join('、'));
+      }
       if(need&&!items.has(need))report(m,i,'入手先がありません・'+need);
     });
   }

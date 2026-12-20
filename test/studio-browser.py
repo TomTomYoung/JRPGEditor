@@ -93,6 +93,30 @@ class Studio(unittest.TestCase):
         p.locator('#undo').click()
         expect(p.locator('#maps button')).to_have_count(3)
 
+    def test_dialogue_and_map_overview(self):
+        self.open('studio.html')
+        p = self.page
+        p.set_default_timeout(5000)
+        p.locator('#overview').click()
+        expect(p.locator('.mini')).to_have_count(3)
+        p.locator('.mini').nth(1).click()
+        expect(p.locator('#mapTitle')).to_have_text('風見の町')
+        p.locator('[data-tab="list"]').click()
+        p.get_by_role('button', name='渡し守のトワ (14, 5)').click()
+        p.locator('#treeEdit').click()
+        p.locator('#say').fill('どれを聞く？')
+        p.locator('#saveTree').click()
+        p.locator('#play').click()
+        p.locator('#go129').click()
+        expect(p.locator('#notice')).to_contain_text('どれを聞く？')
+        expect(p.locator('#answer2')).to_have_count(0)
+        p.locator('#answer0').click()
+        p.locator('#answer0').click()
+        p.locator('#answer2').click()
+        expect(p.locator('#notice')).to_contain_text('両岸')
+        p.locator('#stopTalk').click()
+        expect(p.locator('#go310')).to_be_visible()
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as folder:
             offline = Path(folder) / 'editor.html'

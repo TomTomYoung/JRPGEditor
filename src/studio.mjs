@@ -1,3 +1,4 @@
+import { checkTree,answers,choose } from './studio-logic.mjs';
 import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
 import { valley } from './studio-demo.mjs';
 import { hasPass,maxHP,rate,blows,forecast,begin,act,step,travel } from './studio-play.mjs';
@@ -200,7 +201,7 @@ function draw(){
     if(linkFrom?.m===map)frame(linkFrom.i,'#98ffdc',true);
     if(pickRoute!=null)frame(pickRoute,'#98ffdc',true);
   }else frame(playing.i,'#fff1a3');
-  if(scale>=17&&($('labels').checked||playing)){
+  if(scale>=13&&($('labels').checked||playing)){
     const used=[];ctx.font='600 12px system-ui,sans-serif';ctx.textBaseline='middle';
     const labels=visible.filter(i=>map.cells[i].event).slice(0,100);
     for(const i of labels){
@@ -243,6 +244,7 @@ function flood(i){
 function activate(i){
   if(i<0||!noDraft())return;
   const c=map.cells[i];
+  if(playing?.dialog)return;
   if(playing){playAction(()=>travel(world,playing,i));return}
   if(tool==='link'){
     if(!c.passable||c.event){message('歩行可能で、仕掛けのないマスを選んでください。',true);return}
@@ -416,6 +418,10 @@ function cellPanel(){
     if($('follow'))on('follow',()=>{const dest=target(world,old);switchMap(dest.m,dest.i,'cell')});
   }
   fields(lastKind);
+  if(e.type==='npc'){
+    $('fields').insertAdjacentHTML('afterend',btn('treeEdit','会話の分岐を編集 ・ '+(n.tree?.length||0)+' 場面'));
+    on('treeEdit',conversation);
+  }
   $('event').onchange=()=>{
     drafts[lastKind]=Object.fromEntries(all('#fields input,#fields textarea,#fields select').map(el=>[el.id,el.type==='checkbox'?el.checked:el.value]));
     lastKind=value('event');fields(lastKind);formChanged=true;
@@ -492,6 +498,9 @@ function showGame(){
     '<progress value="'+s.hp+'" max="'+maxHP(s.level)+'"></progress>'+stat('経験値',s.xp+' / '+s.level*12)+
     stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(s.items.join(' ・ ')||'持ち物なし')+'</p><hr>';
   if(!s.hp)h+='<h3 class="warn">力尽きました</h3>'+btn('again','最初からやり直す');
+  else if(s.dialog){
+    h+='<h3>会話</h3>'+answers(s).map((a,i)=>btn('answer'+i,a.label,'main')).join('')+btn('stopTalk','話を終える');
+  }
   else if(s.battle)h+='<h3>'+escapeHtml(s.battle.name)+'　HP '+s.battle.hp+'</h3>'+btn('fight','攻撃','main')+(s.battle.boss?'':btn('escape','逃げる'));
   else{
     h+='<small>地図で行き先を選ぶか、矢印キーで１歩移動。Enterで足元を調べます。</small>';
@@ -502,9 +511,13 @@ function showGame(){
   h+=btn('heal','薬草を使う')+btn('backStep','ひとつ前の操作に戻る');
   if(s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
   $('game').innerHTML=h;
-  $('heal').disabled=!s.hp||!s.items.includes('薬草');$('backStep').disabled=!rewind.length;
-  $('inspect').disabled=!!s.battle||!s.hp;
-  for(const b of all('[data-dir]'))b.disabled=!!s.battle||!s.hp;
+  if(s.dialog){
+    answers(s).forEach((a,i)=>on('answer'+i,()=>playAction(()=>choose(playing,i))));
+    on('stopTalk',()=>playAction(()=>choose(playing,-1)));
+  }
+  $('heal').disabled=!!s.dialog||!s.hp||!s.items.includes('薬草');$('backStep').disabled=!rewind.length;
+  $('inspect').disabled=!!s.dialog||!!s.battle||!s.hp;
+  for(const b of all('[data-dir]'))b.disabled=!!s.dialog||!!s.battle||!s.hp;
   for(const [id,action] of [['fight','attack'],['escape','escape'],['heal','heal'],['useHere','inspect']])if($(id))on(id,()=>playAction(()=>act(world,playing,action)));
   for(const b of all('#game [id^="go"]'))b.onclick=()=>playAction(()=>travel(world,playing,Number(b.id.slice(2))));
   if($('again'))on('again',()=>startPlay());
@@ -548,6 +561,7 @@ on('inspect',()=>playAction(()=>act(world,playing)));
 function direction(dir){
   const c=map.cells[playing?.i??selected],offset={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[dir];
   const i=indexAt(map,c.x+offset[0],c.y+offset[1]);
+  if(playing?.dialog)return;
   if(playing)playAction(()=>step(world,playing,i));
   else if(i!==-1&&noDraft()){selected=i;refresh();centerOn(i)}
 }
@@ -558,7 +572,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(stroke)finish(true);else if(playing){if(!embedded)leavePlay()}else setTool('select');return;
   }
-  if(stroke)return;
+  if(stroke||playing?.dialog)return;
   if(dir&&(playing||e.target===field)){e.preventDefault();direction(dir);return}
   if(e.key==='Enter'&&(!e.target.matches('button,a')||e.target===field)){
     e.preventDefault();if(playing)playAction(()=>act(world,playing,playing.battle?'attack':'inspect'));else activate(selected);return;
@@ -569,6 +583,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 function modal(title,body){
+  $('dialog').classList.remove('wide');
   $('dialogBody').innerHTML='<h2>'+escapeHtml(title)+'</h2>'+body+'<p id="dialogError" role="alert" class="warn"></p>'+btn('close','閉じる');
   if(!$('dialog').open)$('dialog').showModal();on('close',closeModal);
 }
@@ -698,4 +713,93 @@ function boot(){
   if(embedded){document.title=world.title;startPlay();return}
   $('saved').textContent='編集時に自動保存';refresh();message(feedback);
 }
+
+// The overview uses the same ground renderer as the editor. Long maps are sampled.
+function overview(){
+  if(!noDraft())return;
+  modal('全地図の接続図','<p class="muted">地図を選ぶと編集に移ります。矢印の先を選ぶと移動先のマスが開きます。</p><div id="atlas"></div>');
+  $('dialog').classList.add('wide');
+  const atlas=$('atlas');
+  for(const m of world.maps){
+    const box=document.createElement('section'),open=document.createElement('button'),a=document.createElement('canvas');
+    const {width:w,height:h}=m.size,stride=Math.max(1,Math.ceil(Math.max(w,h)/48));
+    const z=Math.min(12,Math.max(3,Math.floor(300/Math.ceil(Math.max(w,h)/stride))));
+    a.width=Math.ceil(w/stride)*z;a.height=Math.ceil(h/stride)*z;
+    const g=a.getContext('2d'),pen=painter(g,m);
+    for(let j=0;j<h;j+=stride)for(let i=0;i<w;i+=stride){
+      g.save();g.translate(i/stride*z,j/stride*z);g.scale(z/24,z/24);
+      pen.ground(j*w+i);pen.event(j*w+i,null,$('citizen'));g.restore();
+    }
+    open.className='mini';open.setAttribute('aria-pressed',m===map);
+    open.append(a,(world.entry===idOf(m)?'⚑ ':'')+m.metadata.name);
+    open.onclick=()=>{closeModal();setTool('select');switchMap(m,spawn(m),'route')};
+    box.append(open);
+    let count=0;
+    for(const c of m.cells){
+      if(!portal(c.event))continue;
+      if(++count>30){box.append('ほかの接続は仕掛け一覧で確認');break}
+      const t=target(world,c.event),b=document.createElement('button');
+      b.className='full small';b.textContent=coord(c)+' → '+(t?t.m.metadata.name+' '+coord(t.m.cells[t.i]):'接続先を確認');
+      b.onclick=()=>{
+        closeModal();setTool('select');
+        if(t)switchMap(t.m,t.i,'cell');else switchMap(m,indexAt(m,c.x,c.y),'cell');
+      };
+      box.append(b);
+    }
+    if(!count)box.append('接続なし');
+    atlas.append(box);
+  }
+}
+on('overview',overview);
+function conversation(){
+  if(!noDraft())return;
+  const n=note(world,map,selected),nodes=structuredClone(n?.tree||[]);
+  let active=0;
+  modal('会話の分岐','<p class="muted">通常の台詞の後に場面１から始まります。選択肢の行き先は場面番号で指定し、条件と記録はフラグ名でつなぎます。</p><div id="tree"></div>'+btn('newNode','＋ 場面')+btn('saveTree','会話を反映','main'));
+  $('dialog').classList.add('wide');
+  function render(){
+    const root=$('tree');root.replaceChildren();
+    const destinations=Object.fromEntries(nodes.map((n,i)=>[i,'場面 '+(i+1)]));destinations[-1]='会話終了';
+    const menu=document.createElement('div');menu.className='nodeList';
+    nodes.forEach((n,i)=>{
+      const b=document.createElement('button');b.textContent='場面 '+(i+1)+'　'+(n.say.slice(0,22)||'未入力');
+      b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;render()};
+      const links=document.createElement('small');
+      links.textContent=n.answers.map(a=>(a.label||'選択肢')+' → '+destinations[a.to]).join(' ／ ')||'→ 会話終了';
+      b.append(links);menu.append(b);
+    });
+    root.append(menu);
+    if(!nodes.length){root.append('分岐なし。場面を追加すると選択肢を作れます。');return}
+    const editor=document.createElement('div'),node=nodes[active];
+    editor.innerHTML='<label>場面 '+(active+1)+' の台詞<textarea id="say">'+escapeHtml(node.say)+'</textarea></label>';
+    root.append(editor);
+    $('say').oninput=e=>node.say=e.target.value;
+    for(const [j,a] of node.answers.entries()){
+      const part=document.createElement('div');part.className='answer';
+      part.innerHTML=row(input('word'+j,'選択肢 '+(j+1),a.label),select('dest'+j,'→ 行き先',destinations,String(a.to)))+
+        row(input('need'+j,'表示に必要なフラグ',a.need),input('flag'+j,'選択後に立つフラグ',a.flag))+btn('remove'+j,'選択肢を削除','small');
+      editor.append(part);
+      for(const [key,prop] of [['word','label'],['need','need'],['flag','flag']])$(key+j).oninput=e=>a[prop]=e.target.value;
+      $('dest'+j).onchange=e=>{a.to=Number(e.target.value);render()};
+      on('remove'+j,()=>{node.answers.splice(j,1);render()});
+    }
+    editor.insertAdjacentHTML('beforeend',btn('addAnswer','＋ 選択肢')+btn('removeNode','この場面を削除'));
+    $('addAnswer').disabled=node.answers.length>=6;
+    on('addAnswer',()=>{node.answers.push({label:'',to:-1,need:'',flag:''});render()});
+    on('removeNode',()=>{
+      if(!confirm('この場面を削除します。ここへの接続は「会話終了」に変わります。'))return;
+      nodes.splice(active,1);
+      for(const n of nodes)for(const a of n.answers){if(a.to===active)a.to=-1;else if(a.to>active)a.to--}
+      active=Math.max(0,active-1);render();
+    });
+  }
+  on('newNode',()=>{if(nodes.length>=64)return;active=nodes.length;nodes.push({say:'',answers:[]});render()});
+  dialogAction('saveTree',()=>{
+    for(const n of nodes)for(const a of n.answers){a.need=a.need.trim();a.flag=a.flag.trim()}
+    checkTree(nodes);closeModal();
+    change(()=>putEvent(world,map,selected,map.cells[selected].event,{...n,tree:nodes}),'会話の分岐を反映しました。');
+  });
+  render();
+}
+
 boot();

@@ -37,6 +37,16 @@ export function valley(){
  putEvent(p,town,person,{type:'npc',npc_id:'鐘守のミナ',facing:'S'},{
    text:'霧で船が帰れないの。東の洞窟にある潮の鐘を持ってきて。北の関所でこの通行証を見せてね。',give:passItem,need:'潮の鐘',reward:80,
    after:'聞こえる？　沖から船の鐘が返ってきたよ。おかえりなさい！'});
+ putEvent(p,town,indexAt(town,14,5),{type:'npc',npc_id:'渡し守のトワ'},{
+   text:'潮が引くと、川底の杭が頭を出すんだ。',tree:[
+     {say:'どの話がいい？',answers:[
+       {label:'橋の話',to:1,need:'',flag:'古い橋の噂'},
+       {label:'鐘の話',to:2,need:'',flag:''},
+       {label:'杭が残っている場所は？',to:3,need:'古い橋の噂',flag:''}]},
+     {say:'町から東へ続く道が、川の手前で途切れているだろう。昔はそこにも橋があった。',answers:[{label:'ほかの話も聞く',to:0,need:'',flag:''}]},
+     {say:'洞窟には宝箱が二つ。潮の鐘なら東の箱だよ。',answers:[]},
+     {say:'川の両岸を見てごらん。道と道が向かい合っている、あそこだ。',answers:[]}
+   ]});
  putEvent(p,town,indexAt(town,15,7),{type:'inn',price:4});
  putEvent(p,town,indexAt(town,4,7),{type:'shop',shop_id:'薬草屋'});
  putEvent(p,town,indexAt(town,11,12),{type:'sign',text_id:'道案内'},{text:'南へ出ると風待ちの谷。東の洞窟へは北の関所を通れ。'});

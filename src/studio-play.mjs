@@ -1,3 +1,4 @@
+import { speak } from './studio-logic.mjs';
 import { byId,idOf,spawn,openCell,portal,target,note,passItem,cost,route } from './studio-world.mjs';
 
 export const hasPass=s=>s.items.includes(passItem)||s.items.includes('magic_key');
@@ -36,7 +37,7 @@ function levelUp(s){
 }
 export function act(p,s,action='inspect'){
   const m=byId(p,s.map),e=m.cells[s.i].event,n=note(p,m,s.i)||{},k=key(s);
-  if(s.hp<=0)return;
+  if(s.hp<=0||s.dialog)return;
   if(action==='heal'){
     const i=s.items.indexOf('薬草');
     if(i<0||s.hp===maxHP(s.level)){s.message=i<0?'薬草がありません。':'HPは満タンです。';return}
@@ -72,7 +73,7 @@ export function act(p,s,action='inspect'){
         s.items.splice(s.items.indexOf(n.need),1);s.paid.push(k);s.gold+=n.reward||0;
         text=(n.after||'ありがとう。')+'　依頼達成！ 報酬 '+(n.reward||0)+' G';
       }
-      s.message=e.npc_id+'「'+text+'」';break;
+      s.message=e.npc_id+'「'+text+'」';speak(s,n.tree);break;
     }
     case 'chest':
       if(s.opened.includes(k)){s.message='宝箱は空です。';break}
@@ -96,7 +97,7 @@ export function act(p,s,action='inspect'){
 }
 export function step(p,s,j){
   const m=byId(p,s.map),c=m.cells[j],a=m.cells[s.i];
-  if(s.battle||s.hp<=0)return false;
+  if(s.dialog||s.battle||s.hp<=0)return false;
   if(!c||Math.abs(c.x-a.x)+Math.abs(c.y-a.y)!==1||!openCell(c,hasPass(s))){
     s.message=c?.event?.type==='door'?'通行証が必要です。':'ここは歩けません。';return false;
   }
@@ -112,7 +113,7 @@ export function step(p,s,j){
   return true;
 }
 export function travel(p,s,j){
-  if(s.battle||s.hp<=0)return;
+  if(s.dialog||s.battle||s.hp<=0)return;
   const m=byId(p,s.map),path=route(m,s.i,j,hasPass(s));
   if(!path.length){s.message=!hasPass(s)&&route(m,s.i,j,true).length?'関所を通るには通行証が必要です。':'そこへは行けません。';return}
   for(const i of path.slice(1))if(!step(p,s,i))return;

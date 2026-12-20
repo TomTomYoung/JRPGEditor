@@ -1,5 +1,5 @@
 // Pack only the shipped, local modules. Imported project data always stays JSON.
-export const bundleParts=['studio.html','src/studio.css','src/unified-map.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-art.mjs','src/studio-pack.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
+export const bundleParts=['studio.html','src/studio.css','src/unified-map.mjs','src/studio-logic.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-art.mjs','src/studio-pack.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
 export function pack(files){
   const [page,style,...sources]=files;
   const sprites=sources.splice(-2);

@@ -98,3 +98,20 @@ test('A room has walls and a floor, including a walkable threshold',()=>{
   assert.equal(m.cells[i].terrain,'floor');assert.equal(m.cells[17].terrain,'floor');
   assert.ok(route(m,spawn(m),17,false).includes(i));
 });
+
+import {checkTree,answers,choose,unseenNodes} from '../src/studio-logic.mjs';
+test('A choice unlocks a later branch, reaching a terminal scene without automatic loops',()=>{
+  const p=valley(),s=begin(p),i=5*23+14;
+  travel(p,s,i);assert.equal(answers(s).length,2);
+  travel(p,s,310);assert.equal(s.i,i);
+  choose(s,0);assert.deepEqual(s.flags,['古い橋の噂']);
+  choose(s,0);assert.equal(answers(s).length,3);
+  choose(s,2);assert.match(s.message,/両岸/);assert.equal(answers(s).length,0);
+  choose(s,-1);assert.equal(s.dialog,null);
+  travel(p,s,310);assert.equal(s.map,'valley');
+});
+test('Detect orphaned conversation nodes and reject invalid destinations',()=>{
+  const a=[{say:'A',answers:[]},{say:'B',answers:[]}];
+  assert.deepEqual(unseenNodes(checkTree(a)),[1]);
+  a[0].answers=[{label:'bad',to:2,need:'',flag:''}];assert.throws(()=>checkTree(a));
+});
