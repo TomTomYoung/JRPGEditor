@@ -1,13 +1,46 @@
 # DQ1Editor 現状仕様
 
-最終更新: 2026-11-05 (JST)
+2026年12月20日更新（JST）
 対象: `master`
 
-作業引継ぎは `doc/HANDOFF.md` を先に読む。
+[操作ガイド](./studio.md) ・ [現在の進捗と検証結果](./project-status.md) ・ [作業引き継ぎ](./HANDOFF.md)
 
-[全体進捗](./project-status.md)に、素材の到達点・エディターの残作業・次工程・最新CIをまとめました。素材の棚卸し対象はPR #106反映後のmaster `5f7302012699e4f51f505520f52aa70ccc774173` です。
+## Studio の作品と試し歩き
 
-[PR #106](https://github.com/TomTomYoung/DQ1Editor/pull/106) の最終head `49e10138a2f059e1decfb9359258e3d7ab9642a6` で全体Node153件・素材管理ブラウザ23件・子供/魔術師専用検証が成功しました。反映後masterのNode workflowも成功しています。対象headと実行リンクは[全体進捗の検証欄](./project-status.md#最新の検証)へ記録しました。
+`studio.html` は複数の地図を１作品として扱う。作品の開始地図は `entry`、各地図の開始位置と向きは `gameplay.start_position` に保持する。座標の原点は左上 (0, 0) で、セル番号は `y × 幅 + x`。範囲は１辺1〜256、最大64地図、合計131,072マス、作品JSONは24 MiBまで。
+
+### データの保存先
+
+| 項目 | 保存する内容 |
+|---|---|
+| `format`・`version` | `dq1editor-studio`・`1`。第2版はアプリの名称で、作品の形式番号は初版と同じ。 |
+| `maps` | 統合地図v2の配列。地形、通行、仕掛け、画像レイヤー、出現表を含む。 |
+| `notes` | 地図IDとセル番号に対応する会話、選択肢、依頼、強敵の参照、宝箱の装備。 |
+| `images`・`routes` | 24×24ドットで編集した絵と地図ごとの検査区間。個別の絵が地形共通の絵より優先される。 |
+| `level`・`enemy`・`combat` | 初期レベル、基本の敵、追加の敵・装備・魔法・初期装備。初版で `combat` がない場合は読込時に補う。 |
+
+会話は人物ごとに64場面、１場面６択まで。画面の場面１はデータ上の添字0、終了は `to = -1`。条件のフラグがない選択肢は常に表示され、条件付きの選択肢は該当フラグの取得後に表示される。孤立した場面の点検は選択肢の接続だけを調べ、フラグを取得できる順序までは判定しない。
+
+### 戦闘と検証の計算
+
+主人公は初期所持金10 Gと薬草１個で始まる。最大HPは24＋6×レベル、最大MPは6＋2×レベル。攻撃力は7＋2×レベル＋武器の上昇値、守備力はレベル＋防具の上昇値。次のレベルに必要な経験値は現在のレベル×12で、上限はレベル30。
+
+通常攻撃は攻撃側の攻撃力から相手の守備力を引き、最低１ダメージ。攻撃魔法は威力に (100−魔法耐性)÷100 を掛け、小数点以下を切り捨てる。主人公が先攻し、敵が生き残ると反撃する。薬草と回復魔法には反撃がない。
+
+地域別の候補は `gameplay.encounter_tables[地域名].entries` に持ち、各候補の `monster_id` と `weight` で敵を選ぶ。遭遇率はマス指定が地図の既定値より優先される。通常戦が有効で仕掛けのないマスに入ると、設定値÷255の確率で戦闘になる。強敵は未撃破の場合に戦闘となる。
+
+| 機能 | 計算範囲 |
+|---|---|
+| 全地図の点検 | 開始地点から通行証の入手元や地図間の接続をたどり、戻り道、依頼品、参照切れを調べる。戦闘と所持金は考慮しない。 |
+| 最短の道 | 同じ地図で上下左右の移動を１歩とする幅優先探索。最短候補が複数あるときは道・床や橋を優先する。 |
+| 低消耗の道 | 地形ダメージと通常攻撃による戦闘の予想HP消費を加算し、ダイクストラ法で合計を最小化する。同値なら歩数を優先する。 |
+| 戦闘込みで経路比較 | 求めた２経路を実際の移動・戦闘処理で試す。各試行番号の乱数の初期値をそろえ、成長や選択した戦術を反映する。地図移動や買い物は行わない。 |
+
+### 実装の所在
+
+`src/studio.mjs` が画面と履歴、`studio-world.mjs` が作品の検査・接続・地図操作、`studio-logic.mjs` が分岐会話を扱う。`studio-play.mjs` と `studio-combat.mjs` の処理を `studio-analysis.mjs` の区間比較でも使う。地図と戦闘の描画は `studio-art.mjs` と `studio-battle-view.mjs`、見本は `studio-demo.mjs`、単体HTMLの組み立ては `studio-pack.mjs` が担当する。
+
+## 従来画面の基準と履歴
 
 以下は2026-09-05時点の主要実装・テスト基準の履歴です。当時のvisual専用map/cell出力はversion 1でした。現在は[編集用v2](./visual-document-v2.md)で保存し、v1も読み込めます。Track Cの現行仕様は[タイルID・削除・アトラスの仕様](./tileset-atlas-editor-spec.md#タイルidと参照確認)を参照してください。
 
@@ -39,6 +72,8 @@ PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 
 | ファイル | 主目的 |
 |---|---|
+| `start.html` | 目的別の画面案内 |
+| `studio.html` | 作品編集、試し歩き、戦闘と経路検証、単体HTMLの書き出し |
 | `index.html` | gameplay / logical map編集 |
 | `editor.html` | visual layer / pixel asset / monster asset編集 |
 | `tileset.html` | tileset / map chip / atlas専用編集 |
@@ -613,11 +648,13 @@ PR #38 merge後 Node tests workflow run #111 (`33963398550`) success。**116/116
 - pixel-editor-core / browser static / manifest consumer / map refs
 - io / animation / autotile
 
-browser実E2Eは限定的。pure Node tests + static assertionsが中心。
+ChromiumでStudio、従来の編集操作、素材管理、画像データの保存と復元を検証する。[直近の検証結果](./project-status.md#最新の検証)を参照。
 
 ---
 
 ## 15. 未実装 / 次段階
+
+Studioと従来画面の未対応範囲は[TODO](./TODO.md)に記載する。
 
 ### Track A直近
 

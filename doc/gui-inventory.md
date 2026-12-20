@@ -1,7 +1,8 @@
 # 現行GUI分類・操作対象インベントリ
 
-最終更新: 2026-09-13 (JST)
-照合対象: 現行ブランチの `index.html` / `editor.html` / `tileset.html` / `assets.html` / `unified-preview.html`
+2026年12月20日更新（JST）
+
+[Studioの操作対象](#studio-の操作対象)を追加した。2026年9月13日に調査した従来５画面は `index.html` / `editor.html` / `tileset.html` / `assets.html` / `unified-preview.html`。
 
 ## 1. 目的と読み方
 
@@ -33,9 +34,25 @@ GUI改善前の基準資料として、画面のコンテナ階層、主要部�
 | ASSET | repository catalogue内のmonster / tile等と個人review | editor state、正式approval |
 | UNIFIED DATA | gameplayとvisualを明示的に分離したversion 2 document | import先editorのruntime state |
 
-`tile_id = logical reference`、`atlas rect = physical location`、`terrain/passable/event = gameplay semantics`であり、どの画面でも相互推測しない。
+`tile_id = logical reference`、`atlas rect = physical location`、`terrain/passable/event = gameplay semantics`として扱う。Studioで地形ブラシを使う場合は「通行・ダメージも設定」の選択により、通行可否とダメージも同時に設定できる。
 
 ---
+
+## Studio の操作対象
+
+[Studio](../studio.html)の編集モードと試し歩きは同じ画面を使う。見本を使った操作例は[Studioの使い方](./studio.md)にある。従来画面の操作は第3節以降を参照。
+
+| 領域・主な要素 | 操作対象 | 反映・取り消しの範囲 |
+|---|---|---|
+| 上部 `#files` の「作品・入出力」「保存」「ゲーム出力」 | 作品全体または現在の地図 | 「保存」は作品JSON、「ゲーム出力」は遊ぶためのHTML。地図１枚は「作品・入出力」から書き出す。 |
+| 「戦闘データ」`#combatBook` | 作品共通の敵・装備・魔法と、表示中の地図の出現表 | 「戦闘データを反映」でまとめて確定し、中断中の試し歩きを終了する。閉じるだけなら下書きを破棄する。 |
+| 左側 `#maps`・`#overview`・`#link` | 表示地図、接続先、出入口 | 地図の切替で作品の開始地図は変わらない。「２地点をつなぐ」は両端に出入口を設置する。 |
+| 中央 `#tools`・`#map` | 選択したマスまたは囲んだ範囲 | 地形、建築、出現地域、開始位置を道具ごとに変更。ドラッグ１回分をまとめて取り消せる。 |
+| 下部 `#layers`・`#notice` | 表示と結果の案内 | 危険度や経路の表示切替は地図の数値を変えない。 |
+| 右側 `#tabs`・`#panel` | 検証、選択マス、仕掛け一覧、地図と作品の設定 | 「マス」「設定」は反映または取消。経路比較での装備変更は試行条件に限られる。 |
+| 「試し歩き」`#play`・`#game`・`#battleStage` | プレイヤー、戦闘、会話、所持品 | 「ひとつ前の操作に戻る」はプレイ中の状態を戻す。作品編集の取り消しとは履歴が独立している。 |
+
+編集の自動保存はブラウザーとパスに依存する。別の端末や場所での再開には作品JSONを渡す。試し歩きの中断状態は再読込で消える。
 
 ## 3. `index.html` — gameplayマップ編集
 
