@@ -51,6 +51,8 @@ jobs:
           Acquire::Retries "2";
           EOF
       - run: python -m playwright install --with-deps chromium
+      - name: Studio editor and exported offline game
+        run: python test/studio-browser.py
       - name: Beginner tasks and responsive UI in Chromium
         run: python test/beginner-ui-browser.py
       - name: HTTP Chromium integration tests at project subpath
