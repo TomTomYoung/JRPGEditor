@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DQ1Editor Studio</title>
+<link rel="stylesheet" href="./src/studio.css">
+</head>
+<body>
+<header>
+ <div class="brand"><span class="brandIcon" aria-hidden="true">◆</span> DQ1Editor <em>Studio</em></div>
+ <span id="title"></span><span id="saved" class="muted edit"></span>
+ <div class="row edit" id="files">
+  <button id="combatBook">戦闘データ</button>
+  <button id="project">作品・入出力</button>
+  <button id="save">保存</button>
+  <button id="gameExport">ゲーム出力</button>
+ </div>
+ <button id="play" class="main">▶ 試し歩き</button>
+</header>
+<main>
+ <aside id="left" class="edit">
+  <section>
+   <div class="row"><h2>世界の地図</h2><button class="small" id="createMap">＋ 地図</button></div>
+   <div id="maps"></div>
+   <button id="overview" class="full">全地図の接続図</button>
+   <button id="link" class="full">⇄ ２地点をつなぐ</button>
+  </section>
+  <section>
+   <h2>地形ブラシ</h2>
+   <div id="palette"></div>
+   <label class="check"><input type="checkbox" id="sync" checked>通行・ダメージも設定</label>
+   <button id="pixels" class="full">選択マスの絵を描く</button>
+  </section>
+  <section id="legacy"><h2>従来の編集画面</h2><div class="row">
+   <a href="./index.html" target="_blank" rel="noopener">地図</a><a href="./editor.html" target="_blank" rel="noopener">画像</a>
+   <a href="./tileset.html" target="_blank" rel="noopener">部品</a><a href="./assets.html" target="_blank" rel="noopener">素材</a>
+  </div></section>
+ </aside>
+ <div id="center">
+  <div id="tools" class="row edit">
+   <button data-tool="select">選択</button><button data-tool="paint">塗る</button><button data-tool="rect">矩形</button><button data-tool="fill">塗りつぶし</button>
+   <button data-tool="zone">出現地域</button><button data-tool="build">建築</button><button data-tool="start">開始位置</button><button data-tool="pick">スポイト</button>
+   <div class="row history"><button id="undo" aria-label="元に戻す" title="元に戻す Ctrl+Z">↶</button><button id="redo" aria-label="やり直す" title="やり直す Ctrl+Y">↷</button></div>
+  </div>
+  <div id="bar" class="row">
+   <strong id="mapTitle"></strong><span id="size" class="muted"></span>
+   <div class="row zoom"><button id="minus" aria-label="縮小">−</button><button id="fit">全体</button><button id="plus" aria-label="拡大">＋</button></div>
+  </div>
+  <div id="viewport"><div id="space"><canvas id="map" tabindex="0" aria-label="編集地図。矢印で移動、Enterで選択または操作"></canvas></div></div>
+  <div id="battleStage" hidden>
+   <div id="foeTitle"></div>
+   <canvas id="battleScene" aria-label="戦闘中の敵と風景"></canvas>
+   <div id="foeInfo"></div>
+  </div>
+  <div class="row edit" id="layers">
+    <label class="check"><input type="checkbox" id="grid">マス目</label>
+    <label class="check"><input type="checkbox" id="wall">通行不可</label>
+    <label class="check"><input type="checkbox" id="path" checked>経路</label>
+    <label class="check"><input type="checkbox" id="risk">危険度</label>
+    <label class="check"><input type="checkbox" id="labels" checked>仕掛け名</label>
+    <span id="xy"></span>
+  </div>
+  <div id="notice" role="status"></div>
+  <div class="playOnly" id="pad">
+   <div class="row"><button data-dir="W">←</button><button data-dir="N">↑</button><button data-dir="S">↓</button><button data-dir="E">→</button><button id="inspect" class="main">調べる</button></div>
+  </div>
+ </div>
+ <aside id="right">
+  <div class="edit">
+   <nav class="row" id="tabs"><button data-tab="route">検証</button><button data-tab="cell">マス</button><button data-tab="list">仕掛け</button><button data-tab="settings">設定</button></nav>
+   <div id="panel"></div>
+  </div>
+  <div id="game" class="playOnly"></div>
+ </aside>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<input type="file" accept=".json,application/json" id="load" hidden>
+<img id="actor" src="./assets/characters/hero-generated-r001/generated-32/atlas.png" hidden alt="">
+<img id="citizen" src="./assets/characters/villager-generated-r001/generated-32/atlas.png" hidden alt="">
+<script type="application/json" id="seed">null</script>
+<script type="module" src="./src/studio.mjs"></script>
+</body>
+</html>
