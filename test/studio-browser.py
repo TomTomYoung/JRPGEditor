@@ -180,6 +180,93 @@ class Studio(unittest.TestCase):
         expect(p.locator('#battleScene')).not_to_be_visible()
         expect(p.locator('#map')).to_be_visible()
 
+    def test_adventure_verification(self):
+        self.open('studio.html')
+        p = self.page
+        p.set_default_timeout(6000)
+        p.locator('#adventure').click()
+        expect(p.locator('#journeyRate')).to_contain_text('100 / 100')
+        expect(p.locator('#itinerary')).to_contain_text('148 歩')
+        expect(p.locator('#journeyPoint')).to_contain_text('岩の番獣')
+        p.screenshot(path=str(base.OUT / 'studio-journey.png'))
+        p.locator('#journeyList [data-kind="end"]').click()
+        expect(p.locator('#journeyPoint')).to_contain_text('108 G')
+        with p.expect_download() as result:
+            p.locator('#journeyDownload').click()
+        report = json.loads(Path(result.value.path()).read_bytes())
+        self.assertEqual(report['summary']['arrived'], 100)
+        self.assertEqual(report['timeline'][-1]['paid'], 1)
+        p.locator('#allGoals').click()
+        p.locator('#journeyRuns').select_option('10')
+        p.locator('#journeyRun').click()
+        expect(p.locator('#journeyRate')).to_contain_text('10 / 10')
+        expect(p.locator('#journeyList')).to_contain_text('古い橋の噂')
+        p.locator('#journeySave').click()
+        p.reload()
+        p.locator('#adventure').click()
+        expect(p.locator('#journeyRate')).to_contain_text('10 / 10')
+        expect(p.locator('#goalCount')).to_contain_text('5 件')
+        p.locator('#journeyList [data-kind="fight"]').first.click()
+        p.locator('#journeyPlay').click()
+        expect(p.locator('#battleScene')).to_be_visible()
+        expect(p.locator('#game')).to_contain_text('通行証')
+        p.locator('#cast_spark').click()
+        expect(p.locator('#foeTitle')).to_contain_text('8 / 18')
+        p.locator('#play').click()
+        expect(p.locator('#mapTitle')).to_have_text('風待ちの谷')
+
+    def test_adventure_offline_and_blocker(self):
+        with tempfile.TemporaryDirectory() as folder:
+            editor = Path(folder) / 'studio.html'
+            subprocess.run(['node','tools/build-studio.mjs',str(editor)], cwd=base.ROOT, check=True)
+            p = self.page
+            p.set_default_timeout(6000)
+            p.goto(editor.as_uri())
+            p.set_viewport_size({'width': 390, 'height': 844})
+            p.locator('#adventure').click()
+            expect(p.locator('#journeyRate')).to_contain_text('100 / 100')
+            self.assertTrue(p.locator('#dialog').evaluate('el => el.scrollWidth <= el.clientWidth+1'))
+            p.screenshot(path=str(base.OUT / 'studio-journey-phone.png'))
+            p.locator('#close').click()
+            with p.expect_download() as saved:
+                p.locator('#save').click()
+            raw = json.loads(Path(saved.value.path()).read_bytes())
+            next(n for n in raw['notes'] if n.get('need'))['give'] = ''
+            p.locator('#project').click()
+            with p.expect_file_chooser():
+                p.locator('#openProject').click()
+            p.once('dialog', lambda d: d.accept())
+            p.locator('#load').set_input_files({'name':'blocked.json','mimeType':'application/json',
+                                                 'buffer':json.dumps(raw).encode()})
+            expect(p.locator('#dialog')).not_to_be_visible()
+            p.locator('#adventure').click()
+            expect(p.locator('.journeyIssues')).to_contain_text('通行証')
+            p.locator('.journeyIssues button').first.click()
+            expect(p.locator('#event')).to_have_value('door')
+            expect(p.locator('#dialog')).not_to_be_visible()
+
+    def test_adventure_failure_replay(self):
+        self.open('studio.html')
+        p = self.page
+        p.set_default_timeout(6000)
+        p.locator('#project').click()
+        p.once('dialog', lambda d: d.accept())
+        p.locator('#challenge').click()
+        p.locator('#adventure').click()
+        expect(p.locator('#journeyRate')).to_have_text('38 / 100 回達成')
+        expect(p.locator('#journeyCase option')).to_have_count(3)
+        p.locator('#journeyCase').select_option(index=1)
+        expect(p.locator('#journeyPoint')).to_contain_text('敗北')
+        p.screenshot(path=str(base.OUT / 'studio-journey-failure.png'))
+        p.locator('#journeyStyle').select_option('survive')
+        p.locator('#journeyRun').click()
+        expect(p.locator('#journeyRate')).to_have_text('86 / 100 回達成')
+        p.locator('#journeyCase').select_option(index=1)
+        p.locator('#journeyPlay').click()
+        expect(p.locator('#battleScene')).to_be_visible()
+        expect(p.locator('#foeTitle')).to_contain_text('潮騒の飛獣')
+        expect(p.locator('#game')).to_contain_text('潮の鐘')
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as folder:
             offline = Path(folder) / 'editor.html'

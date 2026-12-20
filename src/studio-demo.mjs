@@ -1,4 +1,6 @@
-import {newMap,project,materials,setGround,putEvent,passItem,pair,indexAt} from './studio-world.mjs';
+import {newMap,project,materials,setGround,putEvent,passItem,pair,indexAt,note} from './studio-world.mjs';
+
+import {adventureCatalog} from './studio-adventure.mjs';
 
 export function valley(){
  const W=23,H=15,A=9*W+3,B=9*W+19,G=4*W+11;
@@ -71,4 +73,23 @@ export function valley(){
  putEvent(p,cave,5*W+16,{type:'boss',battle_id:'岩の番獣'},{foe:'warden'});
  p.routes.push({map:'cave',i:W*11+3,goal:W*3+19,gate:false});
  return p;
+}
+
+// A separate, editable project. The standard story and its balancing stay intact.
+export function journeyChallenge(){
+  const p=valley(),[,town,cave]=p.maps;
+  p.title='潮の鐘と帰り道';
+  Object.assign(p.combat.foes.find(e=>e.id==='warden'),{attack:11,hp:24});
+  delete note(p,cave,indexAt(cave,3,3)).gear;
+  p.combat.foes.push({id:'bat',name:'潮騒の飛獣',shape:'wing',attack:8,hp:24,defense:1,exp:3,gold:2,resist:0});
+  cave.gameplay.encounter_enabled=true;
+  cave.gameplay.default_encounter_rate=0;
+  cave.gameplay.encounter_tables={'岩門':{entries:[{monster_id:'bat',weight:1}]}};
+  Object.assign(cave.cells[indexAt(cave,15,5)],{encounter_zone:'岩門',encounter_rate:102});
+  note(p,town,indexAt(town,9,7)).text='東の洞窟から潮の鐘を持ち帰ってほしいの。これが北の関所の通行証よ。町の西にある薬草屋で、旅の支度をしていってね。';
+  note(p,town,indexAt(town,11,12)).text='岩門の手前には飛獣が棲む。行きも帰りも傷には気をつけろ。';
+  const cat=adventureCatalog(p);
+  p.adventure={goals:cat.goals.filter(g=>['paid','flags','won'].includes(g.kind)).map(g=>g.id),
+    finish:cat.start,home:true,style:'blade',runs:100,services:true};
+  return p;
 }
