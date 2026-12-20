@@ -1,7 +1,10 @@
 import { checkTree,answers,choose } from './studio-logic.mjs';
 import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
 import { valley } from './studio-demo.mjs';
-import { hasPass,maxHP,rate,blows,forecast,begin,act,step,travel } from './studio-play.mjs';
+import { hasPass,maxHP,tileLoss,forecast,begin,act,step,travel } from './studio-play.mjs';
+import { species,slots,arts,maxMP,basicId,bestiary,monster,power,blows,spellHit,learn,equip,buy,validateBattle } from './studio-combat.mjs';
+import { compareRoutes } from './studio-analysis.mjs';
+import { paintEncounter } from './studio-battle-view.mjs';
 import { painter,hero } from './studio-art.mjs';
 import { bundleParts,pack,seedGame } from './studio-pack.mjs';
 
@@ -88,7 +91,7 @@ function switchMap(m,i=spawn(m),nextTab=tab){
 function setTool(t){
   if(!noDraft()||playing)return;
   tool=t;if(t!=='link')linkFrom=null;if(t!=='route')pickRoute=null;
-  const tips={build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
+  const tips={zone:'囲んだ範囲に出現表と遭遇率を設定します。地形や仕掛けは変わりません。',build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
   message(tips[t]);toolbar();draw();
 }
 function toolbar(){
@@ -128,6 +131,7 @@ function centerOn(i){
 }
 let scale=24,baseX=0,baseY=0,renderId=0;
 function layout(){
+  if(vp.hidden)return;
   const {width:w,height:h}=map.size;
   scale=zoom||Math.max(3,Math.min(88,Math.floor(Math.min((vp.clientWidth-30)/w,(vp.clientHeight-30)/h))));
   $('fit').textContent=zoom?Math.round(100*scale/24)+'%':'全体';
@@ -151,6 +155,7 @@ function schedule(){
   if(!renderId)renderId=requestAnimationFrame(()=>{renderId=0;draw()});
 }
 function draw(){
+  if(vp.hidden)return;
   const w=map.size.width,h=map.size.height;
   // The canvas covers only the viewport. A large, empty spacer owns the scroll range.
   const fullW=w*scale,fullH=h*scale;
@@ -175,7 +180,7 @@ function draw(){
       if(img?.naturalWidth)ctx.drawImage(img,0,0,24,24);
       if(!playing&&$('wall').checked&&!c.passable){ctx.fillStyle='#a72c4c99';ctx.fillRect(0,0,24,24)}
       if(!playing&&$('risk').checked){
-        const loss=cost(c)+rate(map,c)*blows(world,world.level).loss;
+        const loss=tileLoss(world,map,i);
         ctx.fillStyle='rgba(180,16,49,'+Math.min(.82,loss/4)+')';ctx.fillRect(0,0,24,24);
       }
     });
@@ -257,6 +262,7 @@ function activate(i){
     const from=pickRoute;pickRoute=null;tool='select';
     change(()=>{world.routes=world.routes.filter(r=>r.map!==idOf(map));world.routes.push({map:idOf(map),i:from,goal:i,gate:false})},'検査区間を設定しました。');return;
   }
+  if(tool==='zone'){paintZone([i]);return}
   if(tool==='build'){message('ドラッグで縦横３マス以上を囲んでください。');return}
   if(tool==='pick'){brush=c.terrain;setTool('paint');return}
   if(tool==='start'){
@@ -271,7 +277,7 @@ field.oncontextmenu=e=>{e.preventDefault();if(!playing&&!stroke){setTool('select
 field.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary||stroke||!noDraft())return;
   const i=point(e);if(i<0)return;
-  if(playing||!['paint','rect','build'].includes(tool)){activate(i);return}
+  if(playing||!['paint','rect','build','zone'].includes(tool)){activate(i);return}
   field.setPointerCapture(e.pointerId);stroke={old:checkpoint(),from:i,last:i,mode:tool};
   if(tool==='paint')paint(i);else preview=[i];schedule();
 };
@@ -288,6 +294,7 @@ field.onpointermove=e=>{
 function finish(cancel=false){
   if(!stroke)return;
   const current=stroke;stroke=null;
+  if(!cancel&&current.mode==='zone'){const area=preview;preview=null;draw();paintZone(area);return}
   if(!cancel&&current.mode==='build'){
     preview=null;draw();
     const a=map.cells[current.from],b=map.cells[current.last];
@@ -330,6 +337,8 @@ function updatePaths(){
 }
 function refresh(){
   toolbar();
+  const battle=!!playing?.battle&&!!playing.hp;
+  vp.hidden=$('bar').hidden=$('pad').hidden=battle;$('battleStage').hidden=!battle;
   if(playing){showGame();layout();return}
   updatePaths();mapsList();palette();toolbar();layout();
   const panel=$('panel');panel.replaceChildren();panel.oninput=()=>{formChanged=true};
@@ -352,12 +361,14 @@ function routePanel(){
       stat('通行証なし',count(free))+stat('通行証あり',count(paid));
     if(cachedRoute.length){
       const f=forecast(world,map,cachedRoute);
-      html+='<small>表示経路 ／ '+(free.length?'通行証なし':'通行証あり')+'</small>'+stat('地形ダメージ',f.damage+' HP')+stat('予想遭遇数',f.battles.toFixed(1)+' 回')+stat('予想HP消費',f.expected.toFixed(1))+'<small>最短経路上の通常戦を先攻で戦う目安。強敵・回復・成長は含みません。</small>';
+      html+='<small>表示経路 ／ '+(free.length?'通行証なし':'通行証あり')+'</small>'+stat('地形ダメージ',f.damage+' HP')+stat('予想遭遇数',f.battles.toFixed(1)+' 回')+stat('予想HP消費',f.expected.toFixed(1))+'<small>初期装備・通常攻撃での目安です。強敵を含み、回復と成長は計算から除きます。</small>';
     }
   }else html+='<p class="muted">地図上で２地点を選ぶと、通行証の有無で最短経路を比較できます。</p>';
   const slot=indexAt(map,11,9),south=map.cells[slot];
   const quick=idOf(map)==='valley'&&map.size.width===23&&map.size.height===15&&['water','bridge'].includes(south?.terrain)&&(!south.event||south.event.type==='door');
   if(quick)html+=btn('south',south.event?'南の関所と橋を撤去':south.terrain==='bridge'?'南の橋にも関所を置く':'南に橋を架ける','main');
+  if(paths)html+=btn('compare','戦闘込みで経路比較');
+  if(idOf(map)==='valley'&&map.size.width===23&&map.size.height===15)html+=btn('swamp','毒沼で比較 ・ 100回');
   html+=btn('trace','検査区間を地図で指定')+btn('localPlay','この地図の開始位置から試す');
   if(paths)html+=btn('clearRoute','検査区間を解除');
   html+='<hr><h3>全地図の点検 ・ '+issues.length+'件</h3><small>開始地点・接続先・帰り道・仕掛けの到達性・依頼品を点検。HPと戦闘は考慮しません。</small>';
@@ -369,6 +380,8 @@ function routePanel(){
     $('gateCheck').oninput=e=>{e.stopPropagation();change(()=>paths.r.gate=e.target.checked,'通行条件を再検査しました。')};
     on('clearRoute',()=>change(()=>world.routes=world.routes.filter(r=>r.map!==idOf(map)),'区間を解除しました。'));
   }
+  if(paths)on('compare',()=>compareDialog(paths.r,!paths.free.length));
+  if($('swamp'))on('swamp',()=>compareDialog({i:174,goal:178},false));
   if(quick)on('south',()=>change(()=>{
     if(south.event){putEvent(world,map,slot,null);setGround(south,'water')}
     else if(south.terrain==='bridge')putEvent(world,map,slot,{type:'door',requires_item:'magic_key'});
@@ -388,7 +401,8 @@ function cellPanel(){
   const c=map.cells[selected],e=c.event||{},n=note(world,map,selected)||{},panel=$('panel');
   panel.innerHTML='<h3>'+materials[c.terrain][0]+' '+coord(c)+'</h3>'+btn('atPlay','ここから試し歩き')+
     check('passable','このマスを歩ける',c.passable)+row(num('damage','１歩のダメージ',cost(c)),input('encounter','遭遇率 0〜255',c.encounter_rate??'','number','min="0" max="255" step="1"'))+
-    '<small>空欄は地図の遭遇率を使います。</small><hr>'+select('event','仕掛け',{'':'なし',...eventNames},e.type||'')+
+    '<small>空欄は地図の遭遇率を使います。</small>'+select('cellZone','出現地域',zoneChoices(c),c.encounter_zone||'')+
+    (map.gameplay.encounter_enabled?'':'<small>この地図の通常戦は設定でオフになっています。</small>')+'<hr>'+select('event','仕掛け',{'':'なし',...eventNames},e.type||'')+
     '<div id="fields"></div><hr>';
   on('atPlay',()=>startPlay(map,selected));
   const drafts={};
@@ -399,11 +413,11 @@ function cellPanel(){
     let h='';
     if(t==='npc')h=input('who','名前',old.npc_id||'村人')+text('speech','会話',a.text||old.dialog_id)+
       input('give','初回に渡す品',a.give)+input('need','依頼品（受け取る品）',a.need)+num('reward','達成時の報酬 G',a.reward||0)+text('after','達成後の会話',a.after);
-    if(t==='chest')h=input('item','中身',old.item_id)+num('gold','お金 G',old.gold||0);
+    if(t==='chest')h=input('item','中身',old.item_id)+num('gold','お金 G',old.gold||0)+select('chestGear','装備品',{'':'なし',...names(world.combat.gear)},a.gear||'');
     if(t==='door')h='<p>「通行証」または magic_key を持つ人だけが通れます。</p>';
     if(t==='sign')h=text('speech','看板の文章',a.text||old.text_id);
     if(['inn','healer'].includes(t))h=num('price','回復料金 G',old.price??5);
-    if(['boss','shop'].includes(t))h=input('name','名前',old.battle_id||old.shop_id||(t==='boss'?'番獣':'薬草屋'))+'<small>'+(t==='boss'?'設定画面の強さで戦います。':'薬草１個 5 G')+'</small>';
+    if(['boss','shop'].includes(t))h=input('name','名前',old.battle_id||old.shop_id||(t==='boss'?'番獣':'薬草屋'))+(t==='boss'?select('bossFoe','強さ・姿',names(bestiary(world)),a.foe||basicId):'<small>薬草１個 5 G と登録装備を販売します。</small>');
     if(t==='quest_flag')h=input('flag','フラグ名',old.flag_id||'flag')+check('flagValue','有効にする',old.value!==false);
     if(['warp','stairs'].includes(t)){
       const list=Object.fromEntries(world.maps.map(m=>[idOf(m),m.metadata.name]));
@@ -431,11 +445,11 @@ function cellPanel(){
     if(t==='npc'){
       ev.npc_id=value('who')||'村人';Object.assign(data,{text:value('speech'),after:value('after'),give:value('give'),need:value('need'),reward:number('reward')});
     }
-    if(t==='chest'){ev.item_id=value('item');ev.gold=number('gold')}
+    if(t==='chest'){ev.item_id=value('item');ev.gold=number('gold');data.gear=value('chestGear')}
     if(t==='sign'){ev.text_id=ev.text_id||'sign_'+selected;data.text=value('speech')}
     if(t==='door')ev.requires_item='magic_key';
     if(t==='shop')ev.shop_id=value('name')||'薬草屋';
-    if(t==='boss')ev.battle_id=value('name')||'番獣';
+    if(t==='boss'){data.foe=value('bossFoe');ev.battle_id=value('name')||monster(world,data.foe).name}
     if(['inn','healer'].includes(t))ev.price=number('price');
     if(t==='quest_flag'){ev.flag_id=value('flag');ev.value=$('flagValue').checked}
     if(portal(ev)){
@@ -445,6 +459,7 @@ function cellPanel(){
     const damage=number('damage'),enc=value('encounter')?number('encounter'):null;
     change(()=>{
       c.passable=$('passable').checked;c.damage_per_step=damage;
+      if(value('cellZone'))c.encounter_zone=value('cellZone');else delete c.encounter_zone;
       if(enc===null)delete c.encounter_rate;else c.encounter_rate=enc;
       putEvent(world,map,selected,t?ev:null,data);
     },'マスを反映しました。ほかの種類の途中入力は終了しました。');
@@ -474,9 +489,9 @@ function settingsPanel(){
     row(num('sx','開始 X',a.x,map.size.width-1),num('sy','開始 Y',a.y,map.size.height-1))+
     select('direction','主人公の向き',facingNames,a.facing)+btn('seeStart','開始マスを表示')+
     '<hr><h3>戦闘の調整</h3>'+check('enc','この地図で通常戦を有効にする',g.encounter_enabled)+num('baseRate','１歩の遭遇率（255で必ず）',g.default_encounter_rate??0,255)+
-    input('enemyName','全地図共通の敵',e.name)+row(num('enemyHp','HP',e.hp,99999,1),num('level','初期レベル',world.level,30,1))+
+    input('enemyName','基本の敵',e.name)+row(num('enemyHp','HP',e.hp,99999,1),num('level','初期レベル',world.level,30,1))+
     row(num('attack','攻撃力',e.attack,99999),num('defense','守備力',e.defense,99999))+row(num('exp','経験値',e.exp,99999),num('gold','獲得 G',e.gold,99999))+
-    '<small>通常戦・強敵に共通の能力です。薬草でHPを20回復できます。</small><hr>';
+    '<small>出現表の指定がない場合は基本の敵が出ます。敵の追加と初期装備は「戦闘データ」で設定します。</small><hr>';
   if(world.entry===idOf(map))$('entry').disabled=true;
   on('seeStart',()=>{if(noDraft()){selected=spawn(map);centerOn(selected);draw();message('開始位置 '+coord(map.cells[selected])+' ・ '+facingNames[a.facing]+'向き')}});
   actions(()=>{
@@ -494,23 +509,47 @@ function settingsPanel(){
 let editView=null;
 function showGame(){
   const s=playing,e=map.cells[s.i].event;
+  const stats=power(world,s.level,s);
   let h='<h3>旅の記録</h3>'+stat('Lv. '+s.level,s.gold+' G')+stat('HP',s.hp+' / '+maxHP(s.level))+
-    '<progress value="'+s.hp+'" max="'+maxHP(s.level)+'"></progress>'+stat('経験値',s.xp+' / '+s.level*12)+
+    '<progress value="'+s.hp+'" max="'+maxHP(s.level)+'"></progress>'+stat('MP',s.mp+' / '+maxMP(s.level))+
+    '<progress class="mana" value="'+s.mp+'" max="'+maxMP(s.level)+'"></progress>'+stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12)+
     stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(s.items.join(' ・ ')||'持ち物なし')+'</p><hr>';
   if(!s.hp)h+='<h3 class="warn">力尽きました</h3>'+btn('again','最初からやり直す');
   else if(s.dialog){
     h+='<h3>会話</h3>'+answers(s).map((a,i)=>btn('answer'+i,a.label,'main')).join('')+btn('stopTalk','話を終える');
   }
-  else if(s.battle)h+='<h3>'+escapeHtml(s.battle.name)+'　HP '+s.battle.hp+'</h3>'+btn('fight','攻撃','main')+(s.battle.boss?'':btn('escape','逃げる'));
-  else{
+  else if(s.battle){
+    const f=s.battle,{hit,hurt}=blows(world,s.level,f,s);
+    $('foeTitle').innerHTML=stat('第 '+f.turn+' 手　'+f.name,'HP '+f.hp+' / '+f.max)+'<progress max="'+f.max+'" value="'+f.hp+'"></progress>';
+    $('foeInfo').textContent='攻撃 '+f.attack+'　守備 '+f.defense+'　魔法耐性 '+f.resist+'%　反撃 '+hurt;
+    paintEncounter($('battleScene'),f.shape,map.cells[s.i].terrain,map.metadata.type==='dungeon');
+    h+='<h3>どう戦う？</h3>'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s)+(f.boss?'':btn('escape','逃げる'));
+  }else{
     h+='<small>地図で行き先を選ぶか、矢印キーで１歩移動。Enterで足元を調べます。</small>';
     if(e)h+=btn('useHere',portal(e)?eventTitle(e)+' に移動':e.type==='shop'?'薬草を買う ・ 5 G':['inn','healer'].includes(e.type)?'回復 ・ '+e.price+' G':eventTitle(e)+'を調べる');
+    if(e?.type==='shop')h+='<h4>買って装備</h4>'+world.combat.gear.map(g=>btn('buy_'+g.id,g.name+'　'+slots[g.slot]+' +'+g.power+'　'+(s.owned.includes(g.id)?'購入済み':g.price+' G'))).join('');
+    h+=gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
     const list=map.cells.map((c,i)=>[c.event,i]).filter(([event,i])=>event&&i!==s.i);
     h+='<h4>行き先</h4>'+list.slice(0,36).map(([event,i])=>btn('go'+i,eventTitle(event)+' '+coord(map.cells[i]))).join('');
   }
   h+=btn('heal','薬草を使う')+btn('backStep','ひとつ前の操作に戻る');
   if(s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
   $('game').innerHTML=h;
+  if(s.battle||s.dialog||!s.hp)$('right').scrollTop=0;
+  for(const a of learn(world,s)){
+    const b=$('cast_'+a.id);if(!b)continue;
+    b.disabled=s.mp<a.mp||(a.kind==='mend'&&s.hp===maxHP(s.level));
+    b.onclick=()=>playAction(()=>act(world,s,'spell:'+a.id));
+  }
+  for(const slot of Object.keys(slots)){
+    const el=$('wear'+slot);
+    if(el)el.onchange=()=>playAction(()=>equip(world,s,el.value,slot));
+  }
+  for(const g of world.combat.gear){
+    const b=$('buy_'+g.id);if(!b)continue;
+    b.disabled=s.owned.includes(g.id)||s.gold<g.price;
+    b.onclick=()=>playAction(()=>buy(world,s,g.id));
+  }
   if(s.dialog){
     answers(s).forEach((a,i)=>on('answer'+i,()=>playAction(()=>choose(playing,i))));
     on('stopTalk',()=>playAction(()=>choose(playing,-1)));
@@ -561,7 +600,7 @@ on('inspect',()=>playAction(()=>act(world,playing)));
 function direction(dir){
   const c=map.cells[playing?.i??selected],offset={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[dir];
   const i=indexAt(map,c.x+offset[0],c.y+offset[1]);
-  if(playing?.dialog)return;
+  if(playing?.dialog||playing?.battle)return;
   if(playing)playAction(()=>step(world,playing,i));
   else if(i!==-1&&noDraft()){selected=i;refresh();centerOn(i)}
 }
@@ -802,4 +841,226 @@ function conversation(){
   render();
 }
 
+function names(list){return Object.fromEntries(list.map(x=>[x.id,x.name]))}
+function gearFields(book,state,prefix,owned){
+  return row(...Object.keys(slots).map(slot=>{
+    const list=book.gear.filter(g=>g.slot===slot&&(!owned||owned.includes(g.id)));
+    const options=Object.fromEntries(list.map(g=>[g.id,g.name+' +'+g.power]));
+    return select(prefix+slot,(owned?'':'初期')+slots[slot],{'':'なし',...options},state[slot]);
+  }));
+}
+function spellButtons(s){
+  return learn(world,s).filter(a=>s.battle||a.kind==='mend').map(a=>{
+    const effect=a.kind==='mend'?'回復 '+a.power:spellHit(a,s.battle)+' ダメージ';
+    return btn('cast_'+a.id,a.name+'　'+effect+' ／ MP '+a.mp);
+  }).join('');
+}
+function zoneChoices(c){
+  const zones=Object.keys(map.gameplay.encounter_tables||{});
+  if(c.encounter_zone&&!zones.includes(c.encounter_zone))zones.push(c.encounter_zone);
+  return {'':'指定なし（標準）',...Object.fromEntries(zones.map(k=>[k,k]))};
+}
+function paintZone(area){
+  const c=map.cells[area[0]];
+  modal('出現地域を塗る ・ '+area.length+'マス',select('region','出現表',zoneChoices(c),c.encounter_zone||'')+
+    input('regionRate','遭遇率（空欄は地図の設定を使用）',c.encounter_rate??'','number','min="0" max="255" step="1"')+
+    '<p class="muted">255 で毎歩遭遇。仕掛けのあるマスでは通常戦は発生しません。出現表は「戦闘データ」で作れます。</p>'+
+    check('enableRegion','この地図の通常戦を有効にする',true)+btn('applyRegion','範囲に反映','main'));
+  dialogAction('applyRegion',()=>{
+    const zone=value('region'),chance=value('regionRate')?number('regionRate'):null,enabled=$('enableRegion').checked;
+    closeModal();change(()=>{
+      map.gameplay.encounter_enabled=enabled;
+      for(const i of area){
+        const tile=map.cells[i];
+        if(zone)tile.encounter_zone=zone;else delete tile.encounter_zone;
+        if(chance===null)delete tile.encounter_rate;else tile.encounter_rate=chance;
+      }
+      selected=area.at(-1);$('risk').checked=true;
+    },area.length+' マスの出現地域を更新しました。赤いほど予想HP消費が大きくなります。');
+  });
+}
+
+function openBook(){
+  if(!noDraft())return;
+  const book=structuredClone(world.combat),enemy={shape:'beast',resist:0,...world.enemy};
+  const tables=structuredClone(map.gameplay.encounter_tables||{});
+  const draft={...world,combat:book,enemy,maps:world.maps.map(m=>m!==map?m:{...m,gameplay:{...m.gameplay,encounter_tables:tables}})};
+  const sections={foes:'敵',gear:'装備',spells:'魔法',zones:'出現表'};
+  const index={foes:0,gear:0,spells:0,zones:0};
+  let key='foes';
+  modal('戦闘データ','<div id="bookTabs" class="row"></div><div id="book"></div>'+
+    '<div id="initialGear"></div>'+btn('saveBook','戦闘データを反映','main'));
+  $('dialog').classList.add('wide');
+  function render(){
+    $('dialogError').textContent='';
+    const zone=key==='zones',foe=key==='foes';
+    const list=zone?Object.keys(tables):foe?[enemy,...book.foes]:book[key];
+    const active=index[key],record=list[active];
+    $('bookTabs').innerHTML=Object.entries(sections).map(([k,label])=>'<button id="tab_'+k+'" aria-pressed="'+(key===k)+'">'+label+'</button>').join('');
+    for(const name of Object.keys(sections))on('tab_'+name,()=>{key=name;render()});
+    $('book').innerHTML='<div><div class="nodeList" id="records"></div>'+
+      (zone?input('zoneName','新しい地域名',list.length?'':'default'):'')+
+      btn('newRecord','＋ '+sections[key]+'を追加')+'</div><div id="record"></div>';
+    for(const [i,a] of list.entries()){
+      const b=document.createElement('button');
+      b.id='rec_'+i;b.textContent=zone?a:(foe&&i===0?'基本 ・ ':'')+(a.name||'未入力');
+      b.setAttribute('aria-pressed',i===active);b.onclick=()=>{index[key]=i;render()};$('records').append(b);
+    }
+    function initial(){
+      $('initialGear').innerHTML=gearFields(book,book,'initial');
+      for(const slot of Object.keys(slots))$('initial'+slot).onchange=e=>{book[slot]=e.target.value;previewStats()};
+    }
+    function previewStats(){
+      if(!$('previewStats'))return;
+      const {hit,hurt,loss}=blows(draft,draft.level,record);
+      $('previewStats').textContent='初期装備の Lv.'+draft.level+' で攻撃 '+hit+' ／ 反撃 '+hurt+' ／ 勝つまでの被害 '+loss+' HP';
+    }
+    initial();
+    dialogAction('newRecord',()=>{
+      if(zone){
+        const name=value('zoneName');
+        if(!name||Object.hasOwn(tables,name))throw Error('重複しない地域名を入力してください。');
+        Object.defineProperty(tables,name,{value:{entries:[{monster_id:basicId,weight:1}]},enumerable:true,configurable:true});
+        index[key]=Object.keys(tables).indexOf(name);
+      }else{
+        if(book[key].length>=128)throw Error('登録は各種類128件までです。');
+        let j=1;while(book[key].some(a=>a.id===key+j))j++;
+        const model=foe?enemy:key==='gear'?{slot:'weapon',power:1,price:10}:{kind:'strike',level:1,mp:2,power:10};
+        book[key].push({...model,id:key+j,name:'新しい'+sections[key]+j});index[key]=list.length-(foe?0:1);
+      }
+      render();
+    });
+    const root=$('record');
+    if(zone){
+      root.innerHTML='<h4>'+escapeHtml(map.metadata.name)+' の出現表</h4><p class="muted">「出現地域」で地図を囲んで割り当てます。地域指定のないマスでは default が標準になります。表がなければ基本の敵が出ます。</p>';
+      if(!record)return;
+      const entries=tables[record].entries;
+      const foes=names(bestiary(draft));
+      for(const [i,a] of entries.entries()){
+        const choices=Object.hasOwn(foes,a.monster_id)?foes:{...foes,[a.monster_id]:'未登録 ・ '+a.monster_id};
+        const r=document.createElement('div');r.className='weights';
+        r.innerHTML=select('who_'+i,'敵',choices,a.monster_id)+num('weight_'+i,'重み',a.weight,Number.MAX_SAFE_INTEGER,1)+
+          '<span class="good" id="chance_'+i+'"></span>'+btn('omit_'+i,'削除','small');root.append(r);
+        $('who_'+i).onchange=e=>a.monster_id=e.target.value;
+        $('weight_'+i).oninput=e=>{a.weight=e.target.valueAsNumber;probability()};
+        $('omit_'+i).disabled=entries.length===1;
+        on('omit_'+i,()=>{entries.splice(i,1);render()});
+      }
+      function probability(){
+        const sum=entries.reduce((sum,a)=>sum+a.weight,0);
+        entries.forEach((a,i)=>$('chance_'+i).textContent=(sum>0?(100*a.weight/sum).toFixed(1)+'%':'—'));
+      }
+      probability();root.insertAdjacentHTML('beforeend',btn('addRow','＋ 候補を増やす'));
+      on('addRow',()=>{entries.push({monster_id:basicId,weight:1});render()});
+    }else if(record){
+      root.innerHTML=input('recName','名前',record.name);
+      const fields=foe?[
+        ['shape','姿',species],['hp','HP',99999,1],['attack','攻撃力'],['defense','守備力'],['exp','経験値'],['gold','獲得 G'],['resist','魔法耐性 %',100]
+      ]:key==='gear'?[
+        ['slot','種類',slots],['power','上昇値'],['price','販売価格 G']
+      ]:[['kind','効果',arts],['power','威力',99999,1],['mp','消費 MP',66,1],['level','習得レベル',30,1]];
+      const area=document.createElement('div');area.className='pair';root.append(area);
+      for(const [k,label,limit=99999,min=0] of fields){
+        const id='rec_'+k;
+        area.insertAdjacentHTML('beforeend',typeof limit==='object'?select(id,label,limit,record[k]):num(id,label,record[k],limit,min));
+        $(id).oninput=e=>{
+          record[k]=typeof limit==='object'?e.target.value:e.target.valueAsNumber;
+          if(k==='shape')paintEncounter($('foePreview'),record.shape);
+          if(k==='slot')for(const s of Object.keys(slots))if(book[s]===record.id&&record.slot!==s)book[s]='';
+          if(key==='gear')initial();
+          previewStats();
+        };
+      }
+      $('recName').oninput=e=>{
+        record.name=e.target.value;
+        $('rec_'+active).textContent=(foe&&!active?'基本 ・ ':'')+(record.name||'未入力');
+        if(key==='gear')initial();
+      };
+      if(foe){
+        root.insertAdjacentHTML('beforeend','<div class="foePreview"><canvas id="foePreview"></canvas><small id="previewStats"></small></div>');
+        paintEncounter($('foePreview'),record.shape);previewStats();
+      }else root.insertAdjacentHTML('beforeend','<p class="muted">'+(key==='gear'?'全店舗で販売します。宝箱にも入れられます。':'攻撃魔法は魔法耐性に応じて威力が下がります。回復魔法は移動中にも使えます。')+'</p>');
+    }
+    if(record&&(!foe||active)){
+      root.insertAdjacentHTML('beforeend',btn('dropRecord','この'+sections[key]+'を削除','small'));
+      dialogAction('dropRecord',()=>{
+        const used=zone?map.cells.some(c=>c.encounter_zone===record):
+          foe?world.notes.some(n=>n.foe===record.id)||draft.maps.some(m=>Object.values(m.gameplay.encounter_tables||{}).some(t=>t.entries.some(a=>a.monster_id===record.id))):
+          key==='gear'&&(world.notes.some(n=>n.gear===record.id)||[book.weapon,book.armor].includes(record.id));
+        if(used)throw Error('使用中です。先に割り当てを変更してください。');
+        if(zone)delete tables[record];else book[key].splice(active-Number(foe),1);
+        index[key]=Math.max(0,active-1);render();
+      });
+    }
+  }
+  dialogAction('saveBook',()=>{
+    validateBattle(draft);closeModal();
+    change(()=>{
+      world.enemy=enemy;world.combat=book;map.gameplay.encounter_tables=tables;
+      // A suspended battle and inventory refer to the previous rules.
+      resumable=null;
+    },'戦闘データを反映しました。新しい条件で試し歩きできます。');
+  });
+  render();
+}
+on('combatBook',openBook);
+
+function compareDialog(r,pass){
+  const {i,goal}=r;
+  modal('戦闘込みで経路比較 ・ '+coord(map.cells[i])+' → '+coord(map.cells[goal]),
+    '<div id="trialOptions">'+row(num('tryLevel','レベル',world.level,30,1),
+    select('tryStyle','戦い方',{blade:'通常攻撃のみ',magic:'攻撃魔法も使用',survive:'魔法と薬草で回復も行う'},'blade'))+
+    gearFields(world.combat,world.combat,'try')+row(select('tryRuns','試行回数',{10:'10回',100:'100回',300:'300回'},'100'),
+    check('tryPass','通行証あり',pass))+'</div><div id="trials"></div>'+
+    '<small>どちらもHP・MP満タン、薬草１個から出発。赤い点は力尽きたマス。低消耗の道は通常攻撃での予想HP消費を基準に選び、両方の道を指定の戦い方で試します。到着時のHP・MPは生存者平均、戦闘数・報酬は全試行平均です。道中の買い物・宿・宝箱・地図移動は行いません。</small>');
+  $('dialog').classList.add('wide');
+  const root=$('trials');
+  function run(){
+    root.replaceChildren();$('dialogError').textContent='';
+    try{
+      const o={level:number('tryLevel'),weapon:value('tryweapon'),armor:value('tryarmor'),pass:$('tryPass').checked,style:value('tryStyle'),runs:Number(value('tryRuns'))};
+      const comparisons=compareRoutes(world,map,r,o);
+      if(!comparisons.length){root.textContent='この条件では道がつながっていません。';return}
+      for(const [n,{path,result:t}] of comparisons.entries()){
+        const card=document.createElement('section'),fail=t.danger[0];
+        const name=n?'低消耗の道':'最短の道',pct=100*t.arrived/t.runs;
+        card.innerHTML=stat(name,path.length-1+' 歩')+'<canvas aria-label="'+name+'"></canvas>'+
+          '<div class="arrival">'+t.arrived+' / '+t.runs+' 到着　'+Number(pct.toFixed(1))+'%</div>'+
+          '<progress value="'+t.arrived+'" max="'+t.runs+'"></progress>'+
+          stat('到着時 HP ／ MP',t.arrived?t.hp.toFixed(1)+' ／ '+t.mp.toFixed(1):'—')+
+          stat('戦闘回数',t.battles.toFixed(2)+' 回')+stat('経験値 ／ 獲得 G',t.exp.toFixed(1)+' ／ '+t.gold.toFixed(1))+
+          (fail?btn('danger'+n,'最多失敗地点 '+coord(map.cells[fail.i])+' を編集 ・ '+fail.count+'回'):'<small>今回の試行では全員到着</small>');
+        root.append(card);drawTrial(card.querySelector('canvas'),path,t.danger,n);
+        if(fail)on('danger'+n,()=>{closeModal();setTool('select');switchMap(map,fail.i,'cell')});
+      }
+    }catch(e){$('dialogError').textContent=e.message}
+  }
+  $('trialOptions').onchange=run;run();
+}
+function drawTrial(canvas,path,danger,mode){
+  const {width:w,height:h}=map.size;
+  let x=w,y=h,endX=0,endY=0;
+  for(const i of path){
+    const c=map.cells[i];x=Math.min(x,c.x);y=Math.min(y,c.y);endX=Math.max(endX,c.x);endY=Math.max(endY,c.y);
+  }
+  x=Math.max(0,x-2);y=Math.max(0,y-2);
+  const cols=Math.min(w,endX+3)-x,rows=Math.min(h,endY+3)-y;
+  const stride=Math.max(1,Math.ceil(Math.max(cols,rows)/60));
+  const z=Math.min(52,Math.min(660/cols,360/rows));
+  canvas.width=Math.ceil(cols*z);canvas.height=Math.ceil(rows*z);
+  const g=canvas.getContext('2d'),pen=painter(g,map);
+  for(let j=0;j<rows;j+=stride)for(let i=0;i<cols;i+=stride){
+    g.save();g.translate(i*z,j*z);g.scale(z*stride/24,z*stride/24);pen.ground((y+j)*w+x+i);g.restore();
+  }
+  const point=i=>[(map.cells[i].x-x+.5)*z,(map.cells[i].y-y+.5)*z];
+  g.lineJoin=g.lineCap='round';g.beginPath();
+  path.forEach((i,j)=>g[j?'lineTo':'moveTo'](...point(i)));
+  g.strokeStyle='#10192b';g.lineWidth=Math.max(6,z*.36);g.stroke();
+  g.strokeStyle=mode?'#73f4ce':'#ffdf72';g.lineWidth=Math.max(3,z*.20);g.stroke();
+  const failed=new Set(danger.map(a=>a.i));
+  for(const i of [path[0],path.at(-1),...failed]){
+    g.beginPath();g.arc(...point(i),Math.max(4,z*.22),0,Math.PI*2);
+    g.fillStyle=failed.has(i)?'#ff4a60':'white';g.fill();g.lineWidth=2;g.strokeStyle='#19222e';g.stroke();
+  }
+}
 boot();

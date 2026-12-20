@@ -11,6 +11,7 @@
  <div class="brand"><span class="brandIcon" aria-hidden="true">◆</span> DQ1Editor <em>Studio</em></div>
  <span id="title"></span><span id="saved" class="muted edit"></span>
  <div class="row edit" id="files">
+  <button id="combatBook">戦闘データ</button>
   <button id="project">作品・入出力</button>
   <button id="save">保存</button>
   <button id="gameExport">ゲーム出力</button>
@@ -39,7 +40,7 @@
  <div id="center">
   <div id="tools" class="row edit">
    <button data-tool="select">選択</button><button data-tool="paint">塗る</button><button data-tool="rect">矩形</button><button data-tool="fill">塗りつぶし</button>
-   <button data-tool="build">建築</button><button data-tool="start">開始位置</button><button data-tool="pick">スポイト</button>
+   <button data-tool="zone">出現地域</button><button data-tool="build">建築</button><button data-tool="start">開始位置</button><button data-tool="pick">スポイト</button>
    <div class="row history"><button id="undo" aria-label="元に戻す" title="元に戻す Ctrl+Z">↶</button><button id="redo" aria-label="やり直す" title="やり直す Ctrl+Y">↷</button></div>
   </div>
   <div id="bar" class="row">
@@ -47,6 +48,11 @@
    <div class="row zoom"><button id="minus" aria-label="縮小">−</button><button id="fit">全体</button><button id="plus" aria-label="拡大">＋</button></div>
   </div>
   <div id="viewport"><div id="space"><canvas id="map" tabindex="0" aria-label="編集地図。矢印で移動、Enterで選択または操作"></canvas></div></div>
+  <div id="battleStage" hidden>
+   <div id="foeTitle"></div>
+   <canvas id="battleScene" aria-label="戦闘中の敵と風景"></canvas>
+   <div id="foeInfo"></div>
+  </div>
   <div class="row edit" id="layers">
     <label class="check"><input type="checkbox" id="grid">マス目</label>
     <label class="check"><input type="checkbox" id="wall">通行不可</label>

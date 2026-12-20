@@ -24,6 +24,15 @@ export function valley(){
  for(const [i,c] of field.cells.entries())setGround(c,Object.keys(materials).find(k=>materials[k][3]===tiles[i])||'bridge');
  setGround(field.cells[A],'town');setGround(field.cells[B],'cave');
  putEvent(p,field,G,{type:'door',requires_item:'magic_key'});
+ field.gameplay.encounter_enabled=true;field.gameplay.default_encounter_rate=0;
+ field.gameplay.encounter_tables={
+   '森':{entries:[{monster_id:'wing',weight:3},{monster_id:'moss',weight:1}]},
+   '沼':{entries:[{monster_id:'light',weight:1}]}
+ };
+ for(const c of field.cells){
+   if(c.terrain==='forest'){c.encounter_zone='森';c.encounter_rate=64}
+   if(c.terrain==='swamp'){c.encounter_zone='沼';c.encounter_rate=96}
+ }
  for(const c of town.cells){
    const {x,y}=c;
    if([0,1,21,22].includes(x)||[0,1,14].includes(y))setGround(c,'forest');
@@ -58,8 +67,8 @@ export function valley(){
  setGround(cave.cells[W*11+3],'stairs');setGround(town.cells[13*W+11],'stairs');
  pair(p,field,A,town,13*W+11);pair(p,field,B,cave,11*W+3);
  putEvent(p,cave,3*W+19,{type:'chest',item_id:'潮の鐘',gold:12});
- putEvent(p,cave,3*W+3,{type:'chest',item_id:'薬草',gold:6});
- putEvent(p,cave,5*W+16,{type:'boss',battle_id:'岩の番獣'});
+ putEvent(p,cave,3*W+3,{type:'chest',item_id:'薬草',gold:6},{gear:'jacket'});
+ putEvent(p,cave,5*W+16,{type:'boss',battle_id:'岩の番獣'},{foe:'warden'});
  p.routes.push({map:'cave',i:W*11+3,goal:W*3+19,gate:false});
  return p;
 }

@@ -1,3 +1,4 @@
+import { battleBook, validateBattle, validateTables, bestiary } from './studio-combat.mjs';
 import { checkTree, unseenNodes } from './studio-logic.mjs';
 import { assertUnifiedMap, migrateGameplayMap } from './unified-map.mjs';
 
@@ -36,7 +37,7 @@ export function newMap(id,name,type,width=23,height=15) {
 }
 export function project(m){
   return {format:'dq1editor-studio',version:1,title:m.metadata.name,entry:idOf(m),maps:[m],notes:[],images:[],routes:[],
-    enemy:{name:'霧の獣',hp:18,attack:6,defense:2,exp:8,gold:6},level:1};
+    combat:battleBook(),enemy:{name:'霧の獣',hp:18,attack:6,defense:2,exp:8,gold:6},level:1};
 }
 export function note(p,m,i){
   return p.notes.find(n=>n.map===idOf(m)&&n.i===i);
@@ -83,9 +84,11 @@ export function checkMap(input){
   for(const a of [m.cells,m.visual.cells]) a.sort((a,b)=>a.y-b.y||a.x-b.x);
   for(const c of m.cells){
     must(Object.hasOwn(materials,c.terrain)&&c.tile_id>=0&&integer(cost(c),0,999999999)&&integer(c.encounter_rate??0,0,255),'地形、ダメージ、遭遇率を確認してください。');
+    must(c.encounter_zone==null||typeof c.encounter_zone==='string','出現地域名が不正です。');
     verifyEvent(c.event);
   }
   must(integer(m.gameplay.default_encounter_rate??0,0,255),'敵の出やすさが範囲外です。');
+  validateTables(m);
   return m;
 }
 export function readProject(input){
@@ -105,6 +108,8 @@ export function readProject(input){
   for(const a of p.images)must((a.all?Object.hasOwn(materials,a.terrain):validPoint(a))&&typeof a.png==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(a.png)&&a.png.length<65536,'画像設定が不正です。');
   for(const r of p.routes)must(validPoint(r)&&validPoint({map:r.map,i:r.goal})&&typeof r.gate==='boolean','検査区間が不正です。');
   must(integer(p.level,1,30)&&typeof p.enemy?.name==='string'&&['attack','defense','hp','gold','exp'].every(k=>integer(p.enemy[k],k==='hp'?1:0,99999)),'戦闘設定が不正です。');
+  if(p.combat===undefined)p.combat=battleBook();
+  validateBattle(p);
   return p;
 }
 export function writeProject(p){
@@ -179,7 +184,18 @@ export function audit(p){
     if(e?.type==='chest')items.add(e.item_id);
     if(e?.type==='npc')items.add(note(p,m,i)?.give);
   }
+  const known=new Set(bestiary(p).map(e=>e.id));
   for(const m of p.maps){
+    const tables=m.gameplay.encounter_tables??{};
+    for(const [zone,t] of Object.entries(tables)){
+      if(t.entries.some(a=>!known.has(a.monster_id)))report(m,spawn(m),'出現表「'+zone+'」に未登録の敵。基本の敵で代用します');
+    }
+    const missing=new Set();
+    m.cells.forEach((c,i)=>{
+      if(c.encounter_zone&&!Object.hasOwn(tables,c.encounter_zone)&&!missing.has(c.encounter_zone)){
+        missing.add(c.encounter_zone);report(m,i,'出現表がありません・'+c.encounter_zone);
+      }
+    });
     if(!openCell(m.cells[spawn(m)],false))report(m,spawn(m),'開始マスが通行不可');
     m.cells.forEach((c,i)=>{
       const e=c.event;if(!e)return;
