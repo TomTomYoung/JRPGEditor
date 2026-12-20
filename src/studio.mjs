@@ -3,6 +3,7 @@ import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,c
 import { valley } from './studio-demo.mjs';
 import { hasPass,maxHP,tileLoss,forecast,begin,act,step,travel } from './studio-play.mjs';
 import { species,slots,arts,maxMP,basicId,bestiary,monster,power,blows,spellHit,learn,equip,buy,validateBattle } from './studio-combat.mjs';
+import { adventureCatalog, adventureWork, replayAdventure, goalKinds, adventureConfig } from './studio-adventure.mjs';
 import { compareRoutes } from './studio-analysis.mjs';
 import { paintEncounter } from './studio-battle-view.mjs';
 import { painter,hero } from './studio-art.mjs';
@@ -351,7 +352,8 @@ function stat(a,b){return '<div class="stat"><span>'+escapeHtml(a)+'</span><stro
 function routePanel(){
   const panel=$('panel'),issues=audit(world);
   const count=p=>p.length?p.length-1+' 歩':'到達不可';
-  let html='<h3>攻略条件の検証</h3>';
+  let html='<div class="journeyStart"><h3>冒険全体の攻略検証</h3><small>開始地点から地図をまたいで、依頼の達成や帰還までを試します。</small>'+
+    btn('adventure','攻略手順を探す','main')+'</div><h3>この地図の経路</h3>';
   if(paths){
     const {r,free,paid}=paths,from=map.cells[r.i],to=map.cells[r.goal];
     const loc=c=>portal(c.event)?eventTitle(c.event).slice(2):coord(c);
@@ -376,6 +378,7 @@ function routePanel(){
   html+=issues.slice(0,40).map(({m,i,text},j)=>btn('issue'+j,m.metadata.name+' '+coord(m.cells[i])+' '+text)).join('');
   if(issues.length>40)html+='<small>先頭40件を表示中</small>';
   panel.innerHTML=html;
+  on('adventure',adventureDialog);
   if(paths){
     $('gateCheck').oninput=e=>{e.stopPropagation();change(()=>paths.r.gate=e.target.checked,'通行条件を再検査しました。')};
     on('clearRoute',()=>change(()=>world.routes=world.routes.filter(r=>r.map!==idOf(map)),'区間を解除しました。'));
@@ -573,9 +576,9 @@ function playAction(fn){
   rewind.push(structuredClone(playing));if(rewind.length>80)rewind.shift();
   fn();renderPlay();
 }
-function startPlay(m=byId(world,world.entry),i=spawn(m),resume=false){
+function startPlay(m=byId(world,world.entry),i=spawn(m),resume=false,snapshot=null){
   if(!noDraft())return;
-  const state=resume?resumable:begin(world,m,i);
+  const state=snapshot?structuredClone(snapshot):resume?resumable:begin(world,m,i);
   if(!playing)editView={map,selected,tab,zoom,left:vp.scrollLeft,top:vp.scrollTop};
   playing=state;resumable=null;if(!resume)rewind.length=0;
   document.body.classList.add('playing');linkFrom=pickRoute=null;tool='select';
@@ -622,7 +625,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 function modal(title,body){
-  $('dialog').classList.remove('wide');
+  $('dialog').classList.remove('wide','journey');
   $('dialogBody').innerHTML='<h2>'+escapeHtml(title)+'</h2>'+body+'<p id="dialogError" role="alert" class="warn"></p>'+btn('close','閉じる');
   if(!$('dialog').open)$('dialog').showModal();on('close',closeModal);
 }
@@ -1037,7 +1040,8 @@ function compareDialog(r,pass){
   }
   $('trialOptions').onchange=run;run();
 }
-function drawTrial(canvas,path,danger,mode){
+function drawTrial(canvas,path,danger,mode,region=map,marker=null){
+  const map=region;
   const {width:w,height:h}=map.size;
   let x=w,y=h,endX=0,endY=0;
   for(const i of path){
@@ -1062,5 +1066,189 @@ function drawTrial(canvas,path,danger,mode){
     g.beginPath();g.arc(...point(i),Math.max(4,z*.22),0,Math.PI*2);
     g.fillStyle=failed.has(i)?'#ff4a60':'white';g.fill();g.lineWidth=2;g.strokeStyle='#19222e';g.stroke();
   }
+  if(marker!==null){
+    g.beginPath();g.arc(...point(marker),Math.max(4,z*.24),0,Math.PI*2);
+    g.fillStyle=failed.has(marker)?'#ff4a60':'#ffe376';g.fill();g.lineWidth=2;g.strokeStyle='#10222e';g.stroke();
+  }
+}
+
+
+function journeyPlace(loc){
+  const m=byId(world,loc.map);
+  return m.metadata.name+' '+coord(m.cells[loc.i]);
+}
+function journeyEdit(loc){
+  closeModal();setTool('select');switchMap(byId(world,loc.map),loc.i,'cell');
+  if(innerWidth<861)$('center').scrollIntoView({block:'start'});
+}
+function adventureDialog(){
+  if(!noDraft())return;
+  const cat=adventureCatalog(world),saved=world.adventure;
+  const chosen={map:idOf(map),i:selected};
+  let pref={goals:cat.defaults,style:'survive',runs:100,services:true,finish:cat.defaults.length?cat.start:chosen},warning='';
+  if(saved){
+    try{
+      if(!Array.isArray(saved.goals)||![1,10,100,300].includes(saved.runs)||typeof saved.services!=='boolean')throw Error();
+      const o=adventureConfig(world,cat,saved);
+      pref={goals:saved.goals,style:o.style,runs:o.runs,services:o.services,finish:saved.home?cat.start:o.finish};
+    }catch{warning='保存した目標か到着地点が見つかりません。現在の条件を選び直してください。'}
+  }
+  const finishList={home:'開始マスに帰還',any:'達成した場所で終了',picked:'選択マス ・ '+journeyPlace(chosen)};
+  if(pref.finish)finishList.saved='指定地点 ・ '+journeyPlace(pref.finish);
+  const end=!pref.finish?'any':saved?.home||(!saved&&cat.defaults.length)?'home':'picked';
+  const selectedEnd=end==='picked'&&pref.finish&&(chosen.map!==pref.finish.map||chosen.i!==pref.finish.i)?'saved':end;
+  if(selectedEnd!=='saved')delete finishList.saved;
+  const picked=new Set(pref.goals);
+  const goals=cat.goals.map((g,i)=>'<label class="goalRow"><input type="checkbox" data-mission="'+i+'" '+(picked.has(g.id)?'checked':'')+'><span>'+
+    escapeHtml(g.label)+'<small>'+goalKinds[g.kind]+' ・ '+escapeHtml(journeyPlace(g))+'</small></span></label>').join('');
+  modal('冒険全体の攻略検証','<div class="journeyGrid"><div id="journeyControls">'+
+    '<small>出発　'+escapeHtml(journeyPlace(cat.start))+'</small><h4>達成条件 <span id="goalCount"></span></h4>'+
+    '<div class="row"><button class="small" id="requiredOnly">依頼のみ</button><button class="small" id="allGoals">全部</button><button class="small" id="clearGoals">解除</button></div>'+
+    '<div class="journeyGoals">'+(goals||'<small>仕掛けがない場合は、編集画面で選んだマスを到着地点にできます。</small>')+'</div>'+
+    select('journeyEnd','到着地点',finishList,selectedEnd)+
+    select('journeyStyle','戦い方',{survive:'攻撃・魔法・回復',magic:'攻撃・攻撃魔法',blade:'通常攻撃のみ'},pref.style)+
+    select('journeyRuns','同じ手順の試行回数',{1:'1回（実際の初期値）',10:'10回',100:'100回',300:'300回'},String(pref.runs))+
+    check('journeyServices','店・宿・治療を使ってよい',pref.services)+
+    btn('journeyRun','検証を開始','main')+btn('journeySave','条件を作品に記録')+'<small id="savedGoals"></small></div>'+
+    '<div id="journeyResult" aria-live="polite"></div></div>');
+  $('dialog').classList.add('wide','journey');
+  const root=$('journeyResult'),boxes=all('[data-mission]');
+  let request=0,running=false;
+  function settings(){
+    const end=value('journeyEnd');
+    return {goals:boxes.filter(b=>b.checked).map(b=>cat.goals[Number(b.dataset.mission)].id),
+      finish:end==='home'?cat.start:end==='any'?null:end==='picked'?chosen:pref.finish,
+      home:end==='home',style:value('journeyStyle'),runs:Number(value('journeyRuns')),services:$('journeyServices').checked};
+  }
+  function changed(){
+    request++;running=false;$('journeyRun').textContent='検証を開始';
+    $('savedGoals').textContent='';$('dialogError').textContent='';
+    $('goalCount').textContent=boxes.filter(b=>b.checked).length+' 件';
+    root.innerHTML='<p class="muted">選んだ目標をすべて達成して、指定地点まで生きて進める手順を探します。設定を確認して「検証を開始」を押してください。</p>';
+  }
+  $('journeyControls').onchange=changed;
+  for(const id of ['requiredOnly','allGoals','clearGoals'])on(id,()=>{
+    boxes.forEach((b,i)=>b.checked=id==='allGoals'||(id==='requiredOnly'&&cat.goals[i].kind==='paid'));changed();
+  });
+  dialogAction('journeySave',()=>{
+    const options=settings();adventureConfig(world,cat,options);
+    change(()=>world.adventure=options,'攻略検証の条件を作品に記録しました。');
+    $('savedGoals').textContent='作品に記録しました。「保存」で作品JSONに書き出せます。';
+  });
+  function run(){
+    if(running){changed();root.textContent='検証を中止しました。';return}
+    const token=++request,options=settings(),job=adventureWork(world,options);
+    $('dialogError').textContent='';running=true;$('journeyRun').textContent='中止';
+    root.textContent='攻略手順を探索中…';
+    function pump(){
+      if(token!==request||!$('dialog').open||!root.isConnected){job.return();return}
+      try{
+        const end=performance.now()+14;
+        let progress;
+        do{
+          const r=job.next();
+          if(r.done){
+            running=false;$('journeyRun').textContent='もう一度検証';
+            journeyResult(root,r.value,options);return;
+          }
+          progress=r.value;
+        }while(performance.now()<end);
+        root.textContent=progress.phase==='search'?'攻略手順を探索中　'+progress.count+' 状態':'行程を再試行中　'+progress.count+' / '+progress.total;
+        setTimeout(pump,0);
+      }catch(e){
+        running=false;$('journeyRun').textContent='検証を開始';root.replaceChildren();
+        const error=document.createElement('p');error.className='warn';error.textContent=e.message;root.append(error);
+      }
+    }
+    setTimeout(pump,0);
+  }
+  on('journeyRun',run);
+  changed();
+  if(warning)root.textContent=warning;
+  else if(cat.goals.length||chosen.map!==cat.start.map||chosen.i!==cat.start.i)run();
+}
+function journeyResult(root,r,settings){
+  const ok=r.status==='success',a=r.summary;
+  const title=ok?'攻略手順を確認':r.status==='limit'?'探索上限に到達 ・ 判定保留':'手順が見つかりません';
+  root.innerHTML='<div class="journeyHeading"><strong class="'+(ok?'good':'warn')+'">'+title+'</strong><small>'+r.expanded+' 状態を探索</small></div>';
+  if(a){
+    const pct=Math.round(1000*a.arrived/a.attempted)/10;
+    root.insertAdjacentHTML('beforeend','<div class="journeyHeading"><b id="journeyRate">'+a.arrived+' / '+a.attempted+' 回達成</b><strong>'+pct+'%</strong></div>'+
+      '<progress value="'+a.arrived+'" max="'+a.attempted+'"></progress>'+
+      '<small>達成時の平均　HP '+a.hp.toFixed(1)+'　MP '+a.mp.toFixed(1)+'　'+a.gold.toFixed(1)+' G　戦闘 '+a.battles.toFixed(1)+' 回</small>'+
+      (r.truncated?'<p class="warn">処理上限に達したため、完了した試行のみ集計しました。</p>':''));
+  }
+  if(!ok)root.insertAdjacentHTML('beforeend','<p>今回の探索条件で確認できた範囲です。別の経路や戦術で達成できる可能性があります。</p>');
+  if(r.issues.length){
+    const box=document.createElement('div');box.className='journeyIssues';root.append(box);
+    for(const q of r.issues){
+      const b=document.createElement('button');b.className='full';
+      b.textContent=q.reason+'　→ '+journeyPlace(q)+' を編集';b.onclick=()=>journeyEdit(q);box.append(b);
+    }
+  }
+  if(r.first){
+    const cases={'0':ok?'攻略手順 ・ 1回目':'探索した手順の一例'};
+    for(const f of a?.failures||[])cases[f.trial]=f.reason+' ・ '+journeyPlace(f)+'　'+f.count+'件の例';
+    root.insertAdjacentHTML('beforeend','<div class="journeyHeading"><h4 id="itinerary"></h4>'+
+      '<button id="journeyDownload" class="small">検証結果を保存</button></div>'+
+      (a?.failures.length?select('journeyCase','失敗した試行を調べる',cases,'0'):'')+
+      '<div class="travelLog"><div id="journeyList"></div><div id="journeyPoint"></div></div>');
+    let trial;
+    function show(t){
+      trial=t;$('itinerary').textContent=(t.problem?'途中経過':'達成した行程')+'　'+t.state.steps+' 歩 ・ 戦闘 '+t.battles+' 回';
+      journeyTimeline(t,r);
+    }
+    show(r.first);
+    if($('journeyCase'))$('journeyCase').onchange=()=>{
+      try{show(replayAdventure(world,r,Number(value('journeyCase'))))}catch(e){$('dialogError').textContent=e.message}
+    };
+    on('journeyDownload',()=>{
+      const log={format:'dq1editor-journey-report',version:1,title:world.title,settings,goals:r.options.goals,
+        status:r.status,expanded:r.expanded,issues:r.issues,summary:r.summary,legs:r.legs,
+        maps:world.maps.map(m=>({map:idOf(m),name:m.metadata.name,width:m.size.width})),
+        trial:trial.trial+1,seed:trial.timeline[0].state.seed,timeline:trial.timeline.map(({state,...row})=>row)};
+      download(world.title+'.journey.json',JSON.stringify(log,null,2));
+    });
+  }
+  root.insertAdjacentHTML('beforeend','<small class="journeyNote">最短の道と消耗を抑えた道を候補に、実際の開始条件で手順を探索します。２回目以降は同じ行程で乱数の初期値を変えます。達成率はこの手順の結果です。</small>');
+}
+function journeyTimeline(trial,r){
+  const rows=trial.timeline,list=$('journeyList'),view=$('journeyPoint');
+  list.replaceChildren();
+  const buttons=rows.map((entry,index)=>{
+    const b=document.createElement('button');
+    b.dataset.kind=entry.type;
+    b.innerHTML='<small>'+String(index+1).padStart(2,'0')+'　'+escapeHtml(byId(world,entry.map).metadata.name)+' ・ '+entry.steps+' 歩</small>'+escapeHtml(entry.label);
+    b.onclick=()=>pick(index);list.append(b);return b;
+  });
+  function pick(i){
+    const e=rows[i],s=e.state,leg=r.legs[e.leg];
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    const b=buttons[i];
+    if(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=b.offsetTop-list.clientHeight/3;
+    const currentMap=byId(world,e.map);
+    const here=leg?.map===e.map&&leg.path.includes(e.i)&&e.type!=='warp';
+    const path=here?leg.path.slice(0,leg.path.indexOf(e.i)+1):[e.i];
+    const stateText='Lv.'+s.level+'　HP '+s.hp+' / '+maxHP(s.level)+'　MP '+s.mp+' / '+maxMP(s.level)+'　'+s.gold+' G';
+    view.innerHTML='<div class="journeyHeading"><button class="small" id="prevStop" aria-label="前の場面">←</button><b>'+escapeHtml(journeyPlace(e))+'</b><button class="small" id="nextStop" aria-label="次の場面">→</button></div>'+
+      '<canvas id="journeyMap" aria-label="この場面までの移動"></canvas><strong>'+escapeHtml(e.label)+'</strong>'+
+      (e.detail?'<small>'+escapeHtml(e.detail)+'</small>':'')+'<p>'+escapeHtml(stateText)+'</p>'+
+      '<small>装備　'+escapeHtml([e.weapon,e.armor].filter(Boolean).join(' ・ ')||'なし')+'</small>'+
+      '<small>所持　'+escapeHtml(s.items.join(' ・ ')||'なし')+'</small>'+
+      '<small>記録　依頼 '+s.paid.length+'　強敵 '+s.won.length+'　宝箱 '+s.opened.length+'</small>'+
+      (s.flags.length?'<small>フラグ　'+escapeHtml(s.flags.join(' ・ '))+'</small>':'')+
+      btn('journeyPlay',s.hp?'この場面から試し歩き':'直前の場面から試し歩き','main')+btn('journeyEdit','このマスを編集');
+    drawTrial($('journeyMap'),path,e.type==='failed'?[{i:e.i}]:[],1,currentMap,e.i);
+    $('prevStop').disabled=i===0;$('nextStop').disabled=i===rows.length-1;
+    on('prevStop',()=>pick(i-1));on('nextStop',()=>pick(i+1));
+    on('journeyEdit',()=>journeyEdit(e));
+    on('journeyPlay',()=>{
+      if(resumable&&!confirm('中断中の試し歩きを終了し、検証した場面から始めますか？'))return;
+      const snap=s.hp?s:rows[i-1].state;
+      closeModal();startPlay(undefined,undefined,false,snap);
+      if(innerWidth<861)$('center').scrollIntoView({block:'start'});
+    });
+  }
+  pick(trial.problem?rows.length-1:Math.max(0,rows.findIndex(x=>x.type==='fight')));
 }
 boot();

@@ -4,7 +4,7 @@ import {maxMP, learn, blows, spellHit} from './studio-combat.mjs';
 
 // Minimize expected physical HP loss, then steps. Static cost does not assume
 // that a proposed route will actually survive a fight or gain a level.
-export function economical(p,m,from,to,pass,level,gear){
+export function economical(p,m,from,to,pass,level,gear,lossAt=null){
   if(!openCell(m.cells[from],pass)||!openCell(m.cells[to],pass))return [];
   const queue=[],count=m.cells.length;
   const loss=new Float64Array(count).fill(Infinity),length=new Uint32Array(count);
@@ -45,24 +45,24 @@ export function economical(p,m,from,to,pass,level,gear){
     for(const [x,y] of [[0,-1],[1,0],[0,1],[-1,0]]){
       const j=indexAt(m,c.x+x,c.y+y);
       if(j===-1||visited[j]||!openCell(m.cells[j],pass))continue;
-      const next=cost+tileLoss(p,m,j,level,gear);
+      const next=cost+(lossAt?lossAt(j):tileLoss(p,m,j,level,gear));
       if(next>loss[j]||(next===loss[j]&&steps+1>=length[j]))continue;
       prev[j]=i;loss[j]=next;length[j]=steps+1;push({i:j,cost:next,steps:steps+1});
     }
   }
   return [];
 }
-function tactic(p,s,style){
+export function tactic(p,s,style){
   const {hit,hurt}=blows(p,s.level,s.battle,s);
   if(style==='blade'||s.battle.hp<=hit)return 'attack';
   const spells=learn(p,s).filter(a=>s.mp>=a.mp);
   const best=spells.filter(a=>a.kind==='strike'&&spellHit(a,s.battle)>hit)
     .sort((a,b)=>Math.min(s.battle.hp,spellHit(b,s.battle))-Math.min(s.battle.hp,spellHit(a,s.battle))||a.mp-b.mp)[0];
   if(best&&spellHit(best,s.battle)>=s.battle.hp)return 'spell:'+best.id;
-  if(style==='survive'&&s.hp<=hurt){
+  if(style==='survive'&&s.hp<=hurt&&s.hp<maxHP(s.level)){
     if(s.items.includes('薬草'))return 'heal';
     const heal=spells.filter(a=>a.kind==='mend').sort((a,b)=>b.power-a.power)[0];
-    if(heal&&s.hp<maxHP(s.level))return 'spell:'+heal.id;
+    if(heal)return 'spell:'+heal.id;
   }
   return best?'spell:'+best.id:'attack';
 }
