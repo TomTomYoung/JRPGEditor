@@ -245,6 +245,28 @@ class Studio(unittest.TestCase):
             expect(p.locator('#event')).to_have_value('door')
             expect(p.locator('#dialog')).not_to_be_visible()
 
+    def test_adventure_failure_replay(self):
+        self.open('studio.html')
+        p = self.page
+        p.set_default_timeout(6000)
+        p.locator('#project').click()
+        p.once('dialog', lambda d: d.accept())
+        p.locator('#challenge').click()
+        p.locator('#adventure').click()
+        expect(p.locator('#journeyRate')).to_have_text('38 / 100 回達成')
+        expect(p.locator('#journeyCase option')).to_have_count(3)
+        p.locator('#journeyCase').select_option(index=1)
+        expect(p.locator('#journeyPoint')).to_contain_text('敗北')
+        p.screenshot(path=str(base.OUT / 'studio-journey-failure.png'))
+        p.locator('#journeyStyle').select_option('survive')
+        p.locator('#journeyRun').click()
+        expect(p.locator('#journeyRate')).to_have_text('86 / 100 回達成')
+        p.locator('#journeyCase').select_option(index=1)
+        p.locator('#journeyPlay').click()
+        expect(p.locator('#battleScene')).to_be_visible()
+        expect(p.locator('#foeTitle')).to_contain_text('潮騒の飛獣')
+        expect(p.locator('#game')).to_contain_text('潮の鐘')
+
     def test_export(self):
         with tempfile.TemporaryDirectory() as folder:
             offline = Path(folder) / 'editor.html'

@@ -1,6 +1,6 @@
 import { checkTree,answers,choose } from './studio-logic.mjs';
 import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
-import { valley } from './studio-demo.mjs';
+import { valley, journeyChallenge } from './studio-demo.mjs';
 import { hasPass,maxHP,tileLoss,forecast,begin,act,step,travel } from './studio-play.mjs';
 import { species,slots,arts,maxMP,basicId,bestiary,monster,power,blows,spellHit,learn,equip,buy,validateBattle } from './studio-combat.mjs';
 import { adventureCatalog, adventureWork, replayAdventure, goalKinds, adventureConfig } from './studio-adventure.mjs';
@@ -669,9 +669,12 @@ on('project',()=>{
     btn('exportMap','現在の地図だけを統合v2で保存')+
     '<p class="muted">地図単体では会話本文・報酬・検査区間・独自の絵を引き継げません。旧版の画像レイヤーは保持し、合成済み画像があれば表示します。旧版の絵番号は残し、背景は地形から描画します。</p><hr>'+
     row(btn('blank','新しい作品'),btn('example','見本を開く'))+
+    btn('challenge','攻略検証の見本「潮の鐘と帰り道」')+
+    '<small>「攻略手順を探す」で戦い方を変え、帰還率と失敗地点を比べられます。</small>'+
     '<p class="muted">作品は編集ごとにこの端末へ自動保存します。別の場所で続ける場合は「保存」で作品全体を書き出してください。「ゲーム出力」はオフラインで遊べるHTMLを作ります。</p>');
   on('rename',()=>{const t=value('projectTitle');if(t){closeModal();change(()=>world.title=t,'作品名を変更しました。')}});
   on('blank',()=>blankDialog(true));on('example',()=>replaceProject(valley()));
+  on('challenge',()=>replaceProject(journeyChallenge()));
   on('exportMap',()=>{download(idOf(map)+'.json',JSON.stringify(map));closeModal();message('統合地図を書き出しました。作品全体も保存してください。')});
   for(const id of ['openProject','importMap'])on(id,()=>{$('load').dataset.mode=id;$('load').click()});
 });
@@ -1041,22 +1044,21 @@ function compareDialog(r,pass){
   $('trialOptions').onchange=run;run();
 }
 function drawTrial(canvas,path,danger,mode,region=map,marker=null){
-  const map=region;
-  const {width:w,height:h}=map.size;
+  const {width:w,height:h}=region.size;
   let x=w,y=h,endX=0,endY=0;
   for(const i of path){
-    const c=map.cells[i];x=Math.min(x,c.x);y=Math.min(y,c.y);endX=Math.max(endX,c.x);endY=Math.max(endY,c.y);
+    const c=region.cells[i];x=Math.min(x,c.x);y=Math.min(y,c.y);endX=Math.max(endX,c.x);endY=Math.max(endY,c.y);
   }
   x=Math.max(0,x-2);y=Math.max(0,y-2);
   const cols=Math.min(w,endX+3)-x,rows=Math.min(h,endY+3)-y;
   const stride=Math.max(1,Math.ceil(Math.max(cols,rows)/60));
   const z=Math.min(52,Math.min(660/cols,360/rows));
   canvas.width=Math.ceil(cols*z);canvas.height=Math.ceil(rows*z);
-  const g=canvas.getContext('2d'),pen=painter(g,map);
+  const g=canvas.getContext('2d'),pen=painter(g,region);
   for(let j=0;j<rows;j+=stride)for(let i=0;i<cols;i+=stride){
     g.save();g.translate(i*z,j*z);g.scale(z*stride/24,z*stride/24);pen.ground((y+j)*w+x+i);g.restore();
   }
-  const point=i=>[(map.cells[i].x-x+.5)*z,(map.cells[i].y-y+.5)*z];
+  const point=i=>[(region.cells[i].x-x+.5)*z,(region.cells[i].y-y+.5)*z];
   g.lineJoin=g.lineCap='round';g.beginPath();
   path.forEach((i,j)=>g[j?'lineTo':'moveTo'](...point(i)));
   g.strokeStyle='#10192b';g.lineWidth=Math.max(6,z*.36);g.stroke();
@@ -1133,7 +1135,7 @@ function adventureDialog(){
   dialogAction('journeySave',()=>{
     const options=settings();adventureConfig(world,cat,options);
     change(()=>world.adventure=options,'攻略検証の条件を作品に記録しました。');
-    $('savedGoals').textContent='作品に記録しました。「保存」で作品JSONに書き出せます。';
+    $('savedGoals').textContent=world.adventure===options?'作品に記録しました。「保存」で作品JSONに書き出せます。':'記録できませんでした。作品のサイズを確認してください。';
   });
   function run(){
     if(running){changed();root.textContent='検証を中止しました。';return}

@@ -164,42 +164,43 @@ function journeyLeg(p,s,leg,ctx){
     ctx.mark?.(completed?'paid':'talk',(e.npc_id||'人物')+given+(completed?'　'+n.need+'を渡す　＋'+(n.reward||0)+' G':''),s,null,s.message);
   }else ctx.mark?.(e.type,s.message,s);
 }
-function journeyCommands(p,s,cat,o){
+function* journeyCommands(p,s,cat,o){
   const here=heroAt(s);
   if(s.dialog){
-    return [...answers(s).map((a,index)=>({...here,action:'answer',index,label:a.label})),
-      {...here,action:'answer',index:-1}];
+    for(const [index,a] of answers(s).entries())yield {...here,action:'answer',index,label:a.label};
+    yield {...here,action:'answer',index:-1};
+    return;
   }
-  const commands=[];
-  const add=(loc,action='use',id)=>commands.push({...heroAt(loc),action,id});
+  const herbQuest=o.goals.some(g=>g.need==='薬草'&&!achieved(s,g));
+  const add=(loc,action='use',id)=>({...heroAt(loc),action,id});
   for(const id of s.owned){
     const g=equipment(p,id);
-    if(g&&g.power>(equipment(p,s[g.slot])?.power||0))add(here,'equip',id);
+    if(g&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(here,'equip',id);
   }
   for(const pt of cat.points.get(s.map)){
     const {e,n,key,grants}=pt;
     switch(e.type){
       case 'npc':
         if((n.give&&!s.met.includes(key))||(n.need&&!s.paid.includes(key)&&s.items.includes(n.need))||
-           grants.some(f=>!s.flags.includes(f)))add(pt);
+           grants.some(f=>!s.flags.includes(f)))yield add(pt);
         break;
-      case 'chest':if(!s.opened.includes(key))add(pt);break;
-      case 'boss':if(!s.won.includes(key))add(pt);break;
-      case 'quest_flag':if(e.value&&!s.flags.includes(e.flag_id))add(pt);break;
+      case 'chest':if(!s.opened.includes(key))yield add(pt);break;
+      case 'boss':if(!s.won.includes(key))yield add(pt);break;
+      case 'quest_flag':if(e.value&&!s.flags.includes(e.flag_id))yield add(pt);break;
       case 'shop':
         if(o.services){
-          if(o.style==='survive'&&s.items.filter(a=>a==='薬草').length<3)add(pt);
-          for(const g of p.combat.gear)if(!s.owned.includes(g.id)&&g.power>(equipment(p,s[g.slot])?.power||0))add(pt,'buy',g.id);
+          if((o.style==='survive'||herbQuest)&&s.items.filter(a=>a==='薬草').length<3)yield add(pt);
+          for(const g of p.combat.gear)if(!s.owned.includes(g.id)&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(pt,'buy',g.id);
         }
         break;
       case 'inn':case 'healer':
-        if(o.services&&(!samePlace(s,pt)||s.hp<maxHP(s.level)||s.mp<maxMP(s.level)))add(pt);
+        if(o.services&&(!samePlace(s,pt)||s.hp<maxHP(s.level)||s.mp<maxMP(s.level)))yield add(pt);
         break;
-      default:if(portal(e))add(pt);
+      default:if(portal(e))yield add(pt);
     }
   }
-  if(o.finish&&o.finish.map===s.map&&!samePlace(s,o.finish)&&o.goals.every(g=>achieved(s,g)))add(o.finish,'walk');
-  return commands;
+  if(o.finish&&o.finish.map===s.map&&!samePlace(s,o.finish)&&o.goals.every(g=>achieved(s,g)))yield add(o.finish,'walk');
+
 }
 
 // Prioritise completing a goal, collecting a required item, then following a

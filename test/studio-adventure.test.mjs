@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {valley} from '../src/studio-demo.mjs';
+import {valley,journeyChallenge} from '../src/studio-demo.mjs';
 import {project,newMap,putEvent,pair,writeProject,readProject,spawn} from '../src/studio-world.mjs';
 import {adventureCatalog,verifyAdventure,adventureWork,replayAdventure} from '../src/studio-adventure.mjs';
 import {simulate} from '../src/studio-analysis.mjs';
@@ -138,4 +138,26 @@ test('A saved goal set survives JSON, and a warp into a boss starts a real fight
   const r=verifyAdventure(restored,restored.adventure);
   assert.equal(r.status,'success');assert.equal(r.first.state.hp,20);assert.equal(r.first.state.won.length,1);
   assert.equal(r.first.battles,1);
+});
+
+test('The challenge has a reproducible failed return trip with the bell in hand',()=>{
+  const p=journeyChallenge(),data=writeProject(p);
+  const direct=verifyAdventure(p,p.adventure);
+  assert.equal(direct.summary.arrived,38);assert.equal(direct.first.state.weapon,'sword');
+  const recovered=verifyAdventure(p,{...p.adventure,style:'survive'});
+  assert.equal(recovered.summary.arrived,86);
+  const fail=replayAdventure(p,recovered,recovered.summary.failures[0].trial);
+  assert.ok(fail.state.items.includes('潮の鐘'));
+  assert.equal(fail.timeline.at(-2).state.battle.name,'潮騒の飛獣');
+  assert.equal(fail.state.paid.length,0);
+  assert.equal(writeProject(p),data);
+});
+test('The merchant can supply a quest herb even for a non-healing combat style',()=>{
+  const [p,m]=corridor(4);
+  putEvent(p,m,1,{type:'npc',npc_id:'甲'},{need:'薬草'});
+  putEvent(p,m,2,{type:'shop',shop_id:'薬屋'});
+  putEvent(p,m,3,{type:'npc',npc_id:'乙'},{need:'薬草'});
+  const r=verifyAdventure(p,{style:'blade',runs:1});
+  assert.equal(r.status,'success');assert.equal(r.first.state.gold,5);
+  assert.equal(r.first.state.paid.length,2);
 });
