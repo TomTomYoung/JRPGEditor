@@ -7,9 +7,11 @@
 
 ## Studio の作品と試し歩き
 
-`studio.html` は複数の地図を１作品として扱う。作品の開始地図は `entry`、各地図の開始位置と向きは `gameplay.start_position` に保持する。座標の原点は左上 (0, 0) で、セル番号は `y × 幅 + x`。範囲は１辺1〜256、最大64地図、合計131,072マス、作品JSONは24 MiBまで。
+トップの `index.html` は複数の地図を１作品として扱う。作品の開始地図は `entry`、各地図の開始位置と向きは `gameplay.start_position` に保持する。座標の原点は左上 (0, 0) で、セル番号は `y × 幅 + x`。範囲は１辺1〜256、最大64地図、合計131,072マス、作品JSONは24 MiBまで。
 
-### 第7版の表示と互換性
+### 第8版の表示と互換性
+
+旧 `studio.html` はトップへ移動し、以前の保存キーを使用する。作品形式は引き続き `dq1editor-studio` の version 1。地図の任意項目 `studioTiles` は各マスの部品ID、IDごとのPNG、アニメーションのコマと時間を保持する。地図詳細からはメタデータ・ゲーム設定・マスと部品、画像編集からは visual のみを反映する。保存前の寸法・地図ID・参照・容量の検査に失敗した場合は元の作品を変更しない。単体版とWeb版は共通の編集画面を使う。
 
 PCでは左右の編集パネルを折りたためる。狭い画面では地図の下で作品・地形・マスの各パネルを切り替える。制作画面の明暗設定はブラウザーに保存する。配布用HTMLと試し歩きはゲーム専用の配色を共有する。改名後も既存の作品・地図形式と保存キーを維持する。自動保存とプレイ記録はページのパスに依存する。
 
@@ -29,7 +31,7 @@ studio-party.mjs と studio-goods.mjs がデータ検査と操作、studio-recor
 
 | 項目 | 保存する内容 |
 |---|---|
-| `format`・`version` | `dq1editor-studio`・`1`。第7版はアプリの版数で、作品の形式番号は初版と同じ。 |
+| `format`・`version` | `dq1editor-studio`・`1`。第8版はアプリの版数で、作品の形式番号は初版と同じ。 |
 | `maps` | 統合地図v2の配列。地形、通行、仕掛け、画像レイヤー、出現表を含む。 |
 | `notes` | 地図IDとセル番号に対応する会話、選択肢、依頼、強敵の参照、宝箱の装備。 |
 | `images`・`routes` | 24×24ドットで編集した絵と地図ごとの検査区間。個別の絵が地形共通の絵より優先される。 |
@@ -97,9 +99,9 @@ PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 
 | ファイル | 主目的 |
 |---|---|
-| `start.html` | 目的別の画面案内 |
-| `studio.html` | 作品編集、試し歩き、戦闘と経路検証、単体HTMLの書き出し |
-| `index.html` | gameplay / logical map編集 |
+| `start.html` | 旧版の専用画面一覧と操作ガイド |
+| `index.html` | 作品編集、試し歩き、戦闘と経路検証、単体HTMLの書き出し |
+| `map.html` | gameplay / logical map編集 |
 | `editor.html` | visual layer / pixel asset / monster asset編集 |
 | `tileset.html` | tileset / map chip / atlas専用編集 |
 | `unified-preview.html` | unified dataのread-only表示、migration/import plan確認 |
@@ -132,11 +134,11 @@ PR #38 merge 9cda49dfb94180c327fc1f98c45cdd48fc695a6c
 - `assets/monsters/roster.json`
 - `assets/monsters/reviews/review-2026-09-04.json`
 
-`index.html` と `editor.html` はまだ1つの編集UIへ全面統合していない。
+`map.html` と `editor.html` はStudioの「地図詳細」「画像・レイヤー」で動作する。旧版を単独で開いた場合はファイルを使って引き継ぐ。
 
 ---
 
-## 2. `index.html` — gameplay editor
+## 2. `map.html` — gameplay editor
 
 ### metadata
 
@@ -617,7 +619,7 @@ DOM依存を避けるためCanvas serializationはcallback注入。
 actual apply:
 
 - `src/unified-gameplay-import.mjs`: gameplay plan→candidate→validation→detached state
-- `index.html`: 明示Apply、atomic map assignment、visual/editor state保持
+- `map.html`: 明示Apply、atomic map assignment、visual/editor state保持
 - `src/unified-visual-import.mjs`: visual plan→async PNG decode→detached candidate
 - `editor.html`: 明示Apply、CELL runtime reconstruction、rollback、gameplay保持
 
@@ -629,7 +631,7 @@ actual apply:
 
 ### unified export
 
-`index.html` / `editor.html` からunified JSON download可能。
+`map.html` / `editor.html` からunified JSON download可能。
 
 ### explicit import apply
 
@@ -759,7 +761,7 @@ PR #36 — C2/C3/C4 baseline:
 - slicer UI
 - atlas preview / coordinate move / swap / row-major repack
 - chip editor / history / selection / copy-paste / 3×3 repeat
-- `index.html` legacy/manifest dual consumer
+- `map.html` legacy/manifest dual consumer
 - stable ID → rect rendering
 
 PR #37 — C5/C6/C7主要機能:
@@ -771,7 +773,7 @@ PR #37 — C5/C6/C7主要機能:
 - `src/tileset-io.mjs`: deterministic stored ZIP + tileset bundle
 - `src/tileset-animation.mjs`: animation validation / CRUD / frame resolution
 - `src/tileset-autotile.mjs`: explicit bitmask-4 rules / affected-neighbor brush
-- `index.html`: animation frame rendering / explicit autotile brush
+- `map.html`: animation frame rendering / explicit autotile brush
 - manifest validationへanimation/autotile検証統合
 
 重要不変条件:
@@ -784,7 +786,7 @@ PR #37 — C5/C6/C7主要機能:
 
 現時点の仕様gap:
 
-`index.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
+`map.html` はlegacy grid PNG consumerとmanifest tileset consumerの両方に対応する。manifest modeはlogical tile IDをrectへ解決し、missing referenceを警告する。
 
 C2 UI、C3 pixel editor、C4 index consumerまで完了。
 

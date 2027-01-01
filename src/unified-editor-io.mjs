@@ -108,5 +108,21 @@ export function bindUnifiedEditorIO({ target, fileInput, applyButton, status, ex
       showExportScope();
     };
   }
-  return { reset, prepareResize, forExport: snapshot => combineUnifiedSnapshot(snapshot, applied?.map, target) };
+  // Studio explicitly loads a whole document. File imports keep their exact-size checks.
+  async function loadDocument(input) {
+    const map = structuredClone(input);
+    const plan = createUnifiedImportPlan(map, { target, currentSize: map.size });
+    if (!plan.applicable) throw new Error(plan.rejectedReasons.join(" / "));
+    const request = version;
+    const name = map.metadata.name || map.metadata.map_id;
+    const commit = await prepareApply(plan, name);
+    if (request !== version) throw new Error("地図が変わりました。もう一度読み込んでください。");
+    if (commit() === false) throw new Error("再読込を取り消しました。編集内容は残っています。");
+    version++;
+    applied = { map, name };
+    pending = null; fileInput.value = ""; applyButton.disabled = true;
+    status.textContent = "作品から読み込みました。「" + name + "」";
+    showExportScope();
+  }
+  return { reset, prepareResize, loadDocument, forExport: snapshot => combineUnifiedSnapshot(snapshot, applied?.map, target) };
 }

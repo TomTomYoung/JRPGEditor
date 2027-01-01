@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../map.html",import.meta.url),"utf8");
 const source=html.slice(html.indexOf("const eventMarkerLetters"),html.indexOf("function drawMap("));
 function renderer(showEvents=true){
   const calls=[],state={ui:{showEvents}},ctx=vm.createContext({state,mapCtx:new Proxy({}, {

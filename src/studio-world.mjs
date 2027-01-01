@@ -1,3 +1,4 @@
+import {validateAnimationDefinitions,resolveAnimationFrame} from './tileset-animation.mjs';
 import { validateGoods } from './studio-goods.mjs';
 import { validateMembers } from './studio-party.mjs';
 import { validateScenario,postScenario } from './studio-story.mjs';
@@ -79,6 +80,13 @@ function verifyEvent(e){
   for(const k of ['price','gold'])if(e[k]!=null)must(integer(e[k],0,999999999),'金額が不正です。');
   for(const k of ['npc_id','text_id','item_id','flag_id','battle_id','shop_id','caption'])if(e[k]!=null)must(typeof e[k]==='string','仕掛けの識別名が不正です。');
 }
+// Each painted cell points to a logical tile. PNGs and animation frames are shared.
+export function studioTileImage(m,i,elapsed=0){
+  const t=m.studioTiles,id=t?.cells[i];
+  if(id==null||m.cells[i].tile_id!==id)return;
+  const animation=t.animations[id];
+  return t.images[animation?resolveAnimationFrame(animation,elapsed):id];
+}
 export function checkMap(input){
   const w=input?.size?.width??input?.width,h=input?.size?.height??input?.height;
   sizeCheck(w,h);
@@ -92,6 +100,16 @@ export function checkMap(input){
     verifyEvent(c.event);
   }
   must(integer(m.gameplay.default_encounter_rate??0,0,255),'敵の出やすさが範囲外です。');
+  if(m.studioTiles!=null){
+    const t=m.studioTiles;
+    const dict=o=>o&&typeof o==='object'&&!Array.isArray(o);
+    const key=k=>integer(Number(k),0,Number.MAX_SAFE_INTEGER)&&String(Number(k))===k;
+    must(dict(t)&&dict(t.cells)&&dict(t.images)&&dict(t.animations)&&
+      Object.entries(t.images).every(([k,png])=>key(k)&&typeof png==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(png))&&
+      Object.entries(t.cells).every(([k,id])=>key(k)&&Number(k)<w*h&&Number.isSafeInteger(id)&&Object.hasOwn(t.images,id))&&
+      !validateAnimationDefinitions(Object.values(t.animations),Object.keys(t.images).map(Number)).length&&
+      Object.entries(t.animations).every(([k,a])=>key(k)&&a.frames[0]===Number(k)),'部品の画像または配置が不正です。');
+  }
   validateTables(m);
   return m;
 }
@@ -255,6 +273,7 @@ export function building(p,m,first,last,interior=false){
   }
   for(const {i,x,y} of footprint){
     const edge=x===0||x===w-1||y===0||y===h-1;
+    if(m.studioTiles)delete m.studioTiles.cells[i];
     setGround(m.cells[i],i===door&&room?'town':i===door?'floor':room||edge?'wall':'floor');
   }
   if(room){p.maps.push(room);pair(p,m,door,room,spawn(room))}

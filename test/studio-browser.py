@@ -30,8 +30,89 @@ class Studio(unittest.TestCase):
         expect(p.locator('#notice')).to_contain_text('依頼達成')
         expect(p.locator('#game')).to_contain_text('108 G')
 
-    def test_studio(self):
+    def workspace(self, name):
+        p = self.page
+        p.locator('[data-space="'+name+'"]').click()
+        p.wait_for_function("!document.getElementById('workFrames').inert", timeout=30000)
+        return p.frame_locator('iframe[data-workspace="'+name+'"]:visible')
+
+    def test_workspace(self):
         self.open('studio.html')
+        p = self.page
+        expect(p).to_have_url(self.base)
+        expect(p.locator('#workspaceNav')).to_be_visible()
+        p.on('dialog', lambda d:d.accept())
+        f = self.workspace('map')
+        expect(f.locator('#mapWidth')).to_have_value('23')
+        expect(f.locator('#cell_x')).to_have_value('3')
+        f.locator('#map_name').fill('南の谷')
+        f.locator('#map_name').press('Tab')
+        with p.expect_download() as data:
+            f.locator('#exportYamlBtn').click()
+        self.assertIn('南の谷', Path(data.value.path()).read_text())
+        self.workspace('home')
+        expect(p.locator('#mapTitle')).to_have_text('風待ちの谷')
+        f = self.workspace('map')
+        expect(f.locator('#map_name')).to_have_value('南の谷')
+        p.locator('#workApply').click()
+        expect(p.locator('#mapTitle')).to_be_visible()
+        expect(p.locator('#mapTitle')).to_have_text('南の谷')
+        p.locator('#undo').click()
+        expect(p.locator('#mapTitle')).to_have_text('風待ちの谷')
+        p.locator('#redo').click()
+        f = self.workspace('image')
+        expect(f.locator('#groundHint')).to_be_visible()
+        f.locator('#showGround').uncheck()
+        f.locator('#showGround').check()
+        p.screenshot(path=str(base.OUT / 'studio-workspace-image.png'))
+        f.locator('#modeImageBtn').click()
+        f.locator('#imageSourceFile').set_input_files(base.ROOT/'assets/characters/hero-generated-r001/generated-32/atlas.png')
+        expect(f.locator('#imageStatus')).to_contain_text('atlas.png')
+        f.locator('#imageWidth').fill('24')
+        f.locator('#imageWidth').press('Tab')
+        f.locator('#imagePixelate').click()
+        f.locator('#imageToCell').click()
+        expect(f.locator('#imageStatus')).to_contain_text('(3,9)')
+        p.locator('#workApply').click()
+        expect(p.locator('#mapTitle')).to_be_visible(timeout=15000)
+        self.workspace('map')
+        p.locator('#workApply').click()
+        expect(p.locator('#toolMessage')).to_contain_text('更新されています')
+        p.locator('#workLoad').click()
+        p.wait_for_function("!document.getElementById('workFrames').inert")
+        f = self.workspace('preview')
+        data = json.loads(f.locator('#unifiedJson').input_value())
+        self.assertEqual(data['metadata']['name'], '南の谷')
+        self.assertEqual(len(data['visual']['cells'][210]['layers']), 1)
+        self.assertIsNone(data['visual']['cells'][0]['baked'])
+        self.assertEqual(data['cells'][210]['event']['type'], 'warp')
+
+    def test_offline_workspace(self):
+        with tempfile.TemporaryDirectory() as folder:
+            editor = Path(folder)/'studio.html'
+            subprocess.run(['node','tools/build-studio.mjs',str(editor)], cwd=base.ROOT, check=True)
+            p = self.page
+            p.on('dialog', lambda d:d.accept())
+            requests = []
+            p.on('request', lambda r:requests.append(r.url) if r.url.startswith('http') else None)
+            p.goto(editor.as_uri(),timeout=60000)
+            f = self.workspace('assets')
+            f.locator('#editTile').click()
+            frame = p.frame_locator('iframe[data-workspace=tiles]:visible')
+            expect(frame.locator('#tileLibrary .tile').first).to_be_visible(timeout=25000)
+            p.locator('#useParts').click()
+            expect(p.locator('#toolMessage')).to_contain_text('部品を読み込みました',timeout=30000)
+            p.locator('#workApply').click()
+            expect(p.locator('#mapTitle')).to_be_visible(timeout=15000)
+            with p.expect_download() as data:
+                p.locator('#save').click()
+            saved = json.loads(Path(data.value.path()).read_text())
+            self.assertTrue(saved['maps'][0]['studioTiles']['images'][str(saved['maps'][0]['cells'][0]['tile_id'])].startswith('data:image/png;base64,'))
+            self.assertEqual(requests, [])
+
+
+    def test_studio(self):
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(5000)
         expect(p.locator('#panel')).to_contain_text('26 歩')
@@ -67,7 +148,7 @@ class Studio(unittest.TestCase):
         self.quest()
 
     def test_build_and_resume(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(5000)
         p.locator('#play').click()
@@ -94,7 +175,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#maps button')).to_have_count(3)
 
     def test_dialogue_and_map_overview(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(5000)
         p.locator('#overview').click()
@@ -118,7 +199,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#go310')).to_be_visible()
 
     def test_route_simulation_and_regions(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(5000)
         p.locator('#swamp').click()
@@ -141,7 +222,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#cellZone')).to_have_value('沼')
 
     def test_combat_book_and_play(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(5000)
         p.locator('#combatBook').click()
@@ -181,7 +262,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#map')).to_be_visible()
 
     def test_adventure_verification(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(6000)
         p.locator('#adventure').click()
@@ -247,7 +328,7 @@ class Studio(unittest.TestCase):
             expect(p.locator('#dialog')).not_to_be_visible()
 
     def test_adventure_failure_replay(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.set_default_timeout(6000)
         p.locator('#project').click()
@@ -274,7 +355,7 @@ class Studio(unittest.TestCase):
             subprocess.run(['node', 'tools/build-studio.mjs', str(offline)], cwd=base.ROOT, check=True)
             p = self.page
             p.set_default_timeout(5000)
-            for url in (self.base+'studio.html', offline.as_uri()):
+            for url in (self.base+'index.html', offline.as_uri()):
                 p.goto(url)
                 with p.expect_download(timeout=30000) as data:
                     p.locator('#gameExport').click()
@@ -287,7 +368,7 @@ class Studio(unittest.TestCase):
                 self.quest()
 
     def test_postmark_assets_and_export(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.emulate_media(reduced_motion='reduce')
         p.once('dialog', lambda d: d.accept())
@@ -326,7 +407,7 @@ class Studio(unittest.TestCase):
             self.assertEqual(p.evaluate('performance.getEntriesByType("resource").filter(t=>t.name.startsWith("file:")).length'),0)
 
     def test_workspace_display_and_touch_tools(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         expect(p).to_have_title('JRPGEditor Studio')
         expect(p.locator('#maps canvas')).to_have_count(3)
@@ -363,7 +444,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#labels')).to_be_checked()
 
     def test_studio_party_goods_and_rehearsal(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.once('dialog', lambda d: d.accept())
         p.locator('#postDemo').click()
@@ -404,7 +485,7 @@ class Studio(unittest.TestCase):
         self.assertEqual(saved['goods'][-1]['amount'], 21)
 
     def test_story_on_empty_map(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.emulate_media(reduced_motion='reduce')
         p.once('dialog', lambda d: d.accept())
@@ -434,7 +515,7 @@ class Studio(unittest.TestCase):
         expect(p.locator('#journeyRate')).to_contain_text('1 / 1')
 
     def test_scenario_template_save_and_import(self):
-        self.open('studio.html')
+        self.open('index.html')
         p = self.page
         p.emulate_media(reduced_motion='reduce')
         p.on('dialog', lambda d: d.accept())
@@ -455,7 +536,7 @@ class Studio(unittest.TestCase):
             for name in ('continueStory', 'recall0', 'nextPost'):
                 p.locator('#' + name).click()
             expect(p.locator('.letterSheet h1')).to_have_text('次の舟で')
-            self.open('studio.html')
+            self.open('index.html')
             for name in ('project', 'example', 'project'):
                 p.locator('#' + name).click()
             with p.expect_file_chooser() as files:

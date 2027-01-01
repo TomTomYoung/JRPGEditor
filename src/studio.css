@@ -667,3 +667,47 @@ body.playing{
  .playing #workName .symbol,.playing #playerSlots .symbol{display:none}
  .playing #title,.playing.postal #title{font-size:15px}
 }
+
+/* The same tab strip stays in place while the individual workspaces are open. */
+#workspaceNav{display:flex;gap:4px;align-items:stretch;min-width:0;flex:none;padding:0 14px;background:#19243a;border-bottom:1px solid #263652}
+#workspaceNav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 15px;min-height:44px;
+ font-size:14px;font-weight:600;line-height:1.35;color:#dce4f5;border-radius:0;border:none;background:transparent;white-space:nowrap}
+#workspaceNav button:last-child{margin-left:auto}
+#workspaceNav button:hover{background:#293959;color:white}
+#workspaceNav button[aria-pressed=true]{background:#363966;color:#fff;box-shadow:inset 0 -3px #c6bcff}
+#workspaceNav button[aria-pressed=true] svg{color:#c6bcff}
+#workspaceNav button:focus-visible{outline:2px solid white;outline-offset:-3px}
+body.inTools{height:100dvh;min-height:0;overflow:hidden}
+.inTools>main,.inTools>header{display:none}
+#workspace{flex:1;display:flex;flex-direction:column;min-height:0}
+#workTools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+#workTools strong{font-size:16px}
+#workTools button{min-height:38px}
+#toolMessage{flex:1;min-width:140px;color:var(--hint);font-size:14px;overflow-wrap:anywhere}
+#toolMessage.problem{color:var(--warn);font-weight:650}
+#workActions{display:flex;flex-wrap:wrap;gap:7px}
+#tileDocs{width:clamp(150px,21vw,310px);max-width:100%}
+#workFrames{position:relative;min-height:0;flex:1;background:var(--bg)}
+#workFrames iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:#142131}
+@media(max-width:1150px){
+ #workspaceNav{gap:0;padding:0 5px}
+ #workspaceNav button{flex:auto;font-size:13px;padding-inline:6px;gap:4px}
+ #workspaceNav .symbol{width:16px}
+}
+@media(max-width:910px){
+ #workspaceNav{display:grid;grid-template-columns:1.22fr 1fr 1.4fr .94fr;padding:0}
+ #workspaceNav button,#workspaceNav button:last-child{margin:0;min-height:35px;padding:6px 2px}
+ #workTools{gap:6px 10px;padding:5px 8px}
+ #workTools button{font-size:13px;min-height:34px;padding:6px}
+ #workActions{gap:5px}
+ #toolMessage{font-size:13px}
+}
+@media(max-width:630px){
+ #workspaceNav .symbol{display:none}
+ #workspaceNav button{font-size:clamp(11px,3.22vw,14px)}
+ #workTools strong{display:none}
+ #workActions:not(:empty){width:100%}
+ #workActions button{flex:auto;font-size:clamp(11px,3.2vw,14px)}
+ #toolMessage{max-height:70px;overflow:auto}
+ body:not(.playing) #viewport{height:clamp(190px,31dvh,405px)}
+}

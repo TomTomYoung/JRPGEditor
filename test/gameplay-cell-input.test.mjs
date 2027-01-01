@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../map.html",import.meta.url),"utf8");
 const readers=html.slice(html.indexOf("function readCellInteger("),html.indexOf("function updateCellInputIssues("));
 const apply=html.slice(html.indexOf("function applyCellSettings(){"),html.indexOf('D("applyCellBtn").addEventListener'));
 const gather=html.slice(html.indexOf("function gatherEvent("),html.indexOf("/* =======================\n   ツール切替"));

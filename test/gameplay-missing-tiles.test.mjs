@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../map.html",import.meta.url),"utf8");
 const helpers=html.slice(html.indexOf("function isTilesetTileAvailable("),html.indexOf("function hasPaintTile("));
 const context=vm.createContext({});vm.runInContext(helpers,context);
 const available=vm.runInContext("isTilesetTileAvailable",context),missing=vm.runInContext("missingTileCells",context);

@@ -1,12 +1,11 @@
 // Pack only the shipped, local modules. Imported project data always stays JSON.
-export const bundleParts=['studio.html','src/studio.css','src/unified-map.mjs','src/studio-goods.mjs','src/studio-party.mjs','src/studio-stage.mjs','src/studio-director.mjs','src/studio-interface.mjs','src/studio-story.mjs','src/studio-logic.mjs','src/studio-combat.mjs','src/studio-library.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-analysis.mjs','src/studio-adventure.mjs','src/studio-post.mjs','src/studio-art.mjs','src/studio-battle-view.mjs','src/studio-pack.mjs','src/studio-gallery.mjs','src/studio-saves.mjs','src/studio-harbor.mjs','src/studio-records.mjs','src/studio-rehearsal.mjs','src/studio-scenario-ui.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
+export const bundleParts=['index.html','src/studio.css','src/unified-map.mjs','src/studio-goods.mjs','src/studio-party.mjs','src/studio-stage.mjs','src/studio-director.mjs','src/studio-interface.mjs','src/studio-offline.mjs','src/tileset-animation.mjs','src/studio-workspace.mjs','src/studio-story.mjs','src/studio-logic.mjs','src/studio-combat.mjs','src/studio-library.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-analysis.mjs','src/studio-adventure.mjs','src/studio-post.mjs','src/studio-art.mjs','src/studio-battle-view.mjs','src/studio-pack.mjs','src/studio-gallery.mjs','src/studio-saves.mjs','src/studio-harbor.mjs','src/studio-records.mjs','src/studio-rehearsal.mjs','src/studio-scenario-ui.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
 export function pack(files){
   const [page,style,...sources]=files;
   const sprites=sources.splice(-2);
   const script=sources.map(source=>source.replace(/^import .*;$/gm,'').replace(/^export /gm,'')).join('\n');
   return page.replace('<link rel="stylesheet" href="./src/studio.css">',()=>'<style>'+style+'</style>')
     .replace(/src="\.\/assets\/characters\/[^"]+atlas.png"/g,()=> 'src="data:image/png;base64,'+sprites.shift()+'"')
-    .replace(/<section id="legacy">[\s\S]*?<\/section>/,'')
     .replace('<script type="module" src="./src/studio.mjs"></script>',()=>'<script type="module">'+script.replace(/<\/script/gi,'<\\/script')+'<\/script>');
 }
 export function seedGame(html,projectText){

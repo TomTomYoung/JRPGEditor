@@ -54,7 +54,7 @@ class BeginnerUITests(unittest.TestCase):
     def open(self, path):
         self.page.goto(self.base + path, wait_until='networkidle')
     def default_map(self):
-        self.open('index.html')
+        self.open('map.html')
         self.page.locator('#loadDefaultMapBtn').click()
         expect(self.page.locator('#validateStatus')).to_have_text('検証OK')
     def test_01_select_settings_download_and_reopen(self):
@@ -119,7 +119,7 @@ class BeginnerUITests(unittest.TestCase):
         self.page.locator('#mapJsonImport').click()
         expect(self.page.locator('#mapJsonStatus')).to_have_text('読込完了')
     def test_04_guide_reveals_real_controls_and_preserves_work(self):
-        self.open('index.html')
+        self.open('map.html')
         self.page.locator('#map_name').fill('作業中の地図')
         with self.page.expect_popup() as popup:self.page.locator('.dq-nav a[href="./assets.html"]').click()
         popup.value.close()
@@ -131,7 +131,7 @@ class BeginnerUITests(unittest.TestCase):
     def test_05_all_pages_at_desktop_and_phone_width(self):
         for width,height in [(1440,1000),(390,844)]:
             self.page.set_viewport_size({'width':width,'height':height})
-            for name in ['start','index','assets','tileset','editor','unified-preview']:
+            for name in ['start','map','assets','tileset','editor','unified-preview']:
                 with self.subTest(width=width,page=name):
                     self.open(name+'.html')
                     expect(self.page.locator('.dq-nav')).to_be_visible()
@@ -149,7 +149,7 @@ class BeginnerUITests(unittest.TestCase):
 
 
     def test_08_fresh_page_paints_and_rectangle_fills_without_opening_sample(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         self.assertEqual(page.evaluate('[state.map.map_id,state.map.width,state.map.height]'),['new_map',16,12])
         expect(page.locator('#toolPaint')).to_be_enabled()
@@ -186,7 +186,7 @@ class BeginnerUITests(unittest.TestCase):
     def test_09_failed_initial_materials_disable_paint_and_retry_preserves_edits(self):
         page=self.page;pattern='**/assets/tilesets/overworld/atlas.png'
         page.route(pattern,lambda route:route.abort())
-        self.open('index.html')
+        self.open('map.html')
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','unavailable')
         expect(page.locator('#paintReadyStatus')).to_contain_text('絵を読み込めませんでした')
         expect(page.locator('#toolPaint')).to_be_disabled()
@@ -211,7 +211,7 @@ class BeginnerUITests(unittest.TestCase):
         from PIL import Image
         page=self.page;pending=[]
         page.route('**/assets/tilesets/overworld/atlas.png',lambda route:pending.append(route))
-        page.goto(self.base+'index.html',wait_until='domcontentloaded')
+        page.goto(self.base+'map.html',wait_until='domcontentloaded')
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','loading')
         page.wait_for_function('document.querySelector("#loadDefaultMapBtn").disabled')
         for _ in range(100):
@@ -234,7 +234,7 @@ class BeginnerUITests(unittest.TestCase):
         for width,height in [(1440,760),(1051,650),(390,844)]:
             with self.subTest(width=width):
                 page.set_viewport_size({'width':width,'height':height})
-                self.open('index.html')
+                self.open('map.html')
                 expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
                 if width>700:
                     page.locator('#mapWorkspace').scroll_into_view_if_needed()
@@ -256,7 +256,7 @@ class BeginnerUITests(unittest.TestCase):
                 page.screenshot(path=str(OUT/f'map-tools-scrolled-{width}.png'),full_page=False)
 
     def road_map(self):
-        self.open('index.html')
+        self.open('map.html')
         page = self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
         folder = ROOT / 'assets/tilesets/overworld-road-generated-r001/generated-16'
@@ -396,7 +396,7 @@ class BeginnerUITests(unittest.TestCase):
         self.page.locator('#resizeMapBtn').click()
 
     def test_15_expansion_adds_paintable_cells_and_preserves_edits(self):
-        self.open('index.html')
+        self.open('map.html')
         page = self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state', 'ready')
         page.locator('#mapCanvas').click(position={'x':48, 'y':48})
@@ -453,7 +453,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('state.map.cells.length'),252)
 
     def test_16_shrink_cancel_crop_start_position_and_save(self):
-        self.open('index.html')
+        self.open('map.html')
         page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
@@ -502,7 +502,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('state.map.cells.length'),48)
 
     def test_17_invalid_size_and_zoom_leave_map_unchanged(self):
-        self.open('index.html')
+        self.open('map.html')
         page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         before=page.evaluate('structuredClone(state.map)')
@@ -528,7 +528,7 @@ class BeginnerUITests(unittest.TestCase):
 
     def test_18_invalid_map_files_keep_map_selection_and_pending_settings(self):
         import copy
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
         page.locator('#cell_passable').select_option('false')
@@ -570,7 +570,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#cell_passable')).to_have_value('false')
 
     def test_19_valid_uppercase_file_preserves_shuffled_cells_and_checks_start_before_save(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         incoming=page.evaluate('structuredClone(state.map)')
         incoming.update(width=3,height=2,name='順序を変えた地図',start_position={'x':2,'y':1,'facing':'W'})
@@ -605,7 +605,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('structuredClone(state.map)'),saved)
 
     def test_20_map_file_read_failure_and_late_results_release_the_editor(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         original=page.evaluate('structuredClone(state.map)')
         page.evaluate("""() => {
@@ -653,7 +653,7 @@ class BeginnerUITests(unittest.TestCase):
         return json.loads(Path(downloaded.value.path()).read_text())
 
     def test_21_other_material_map_keeps_reference_and_loads_its_pictures(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         data=self.map_for_other_material()
         self.upload_map(data,'road-map.json')
@@ -680,7 +680,7 @@ class BeginnerUITests(unittest.TestCase):
         page.screenshot(path=str(OUT/'map-reference-loaded.png'),full_page=True)
 
     def test_22_material_download_failure_keeps_map_and_supports_retry(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         data=self.map_for_other_material()
         self.upload_map(data,'road-map.json')
@@ -711,7 +711,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(saved['tileset'],data['tileset'])
 
     def test_23_late_material_response_cannot_replace_newly_opened_map_pictures(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         original=page.evaluate('JSON.parse(JSON.stringify(state.map))')
         self.upload_map(self.map_for_other_material(),'road-map.json')
@@ -736,7 +736,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),original)
 
     def test_24_local_material_files_keep_the_map_path_and_switch_only_on_explicit_choice(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         data=self.map_for_other_material('portable/road/manifest.json')
         self.upload_map(data,'portable-map.json')
@@ -777,7 +777,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json()['tileset'],'atlas.png')
 
     def draft_cell(self, x=1, y=1):
-        self.open('index.html')
+        self.open('map.html')
         expect(self.page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         self.page.locator('#mapCanvas').click(position={'x':x*32+16,'y':y*32+16})
         self.page.locator('#applyCellBtn').click()
@@ -1034,7 +1034,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(saved['default_encounter_rate'],24)
 
     def test_35_saved_status_tracks_content_not_view_or_validation(self):
-        self.open('index.html'); page=self.page; status=page.locator('#mapSaveStatus')
+        self.open('map.html'); page=self.page; status=page.locator('#mapSaveStatus')
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         expect(status).to_have_attribute('data-state','new')
         page.locator('#mapCanvas').click(position={'x':48,'y':48})
@@ -1126,7 +1126,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','exported')
 
     def test_39_size_draft_and_material_reference_stay_unsaved_on_narrow_screen(self):
-        self.open('index.html'); page=self.page
+        self.open('map.html'); page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         page.set_viewport_size({'width':390,'height':844})
         page.locator('#mapWidth').fill('17')
@@ -1148,7 +1148,7 @@ class BeginnerUITests(unittest.TestCase):
     def test_40_initial_materials_do_not_turn_size_input_into_a_discarded_map_edit(self):
         page=self.page; held=[]; pattern='**/assets/tilesets/overworld/atlas.png'
         page.route(pattern,lambda route:held.append(route))
-        with page.expect_request(pattern): page.goto(self.base+'index.html',wait_until='domcontentloaded')
+        with page.expect_request(pattern): page.goto(self.base+'map.html',wait_until='domcontentloaded')
         page.locator('#mapWidth').fill('2'); page.locator('#mapHeight').fill('1')
         held[0].continue_()
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
@@ -1217,7 +1217,7 @@ class BeginnerUITests(unittest.TestCase):
         page.screenshot(path=str(OUT/'edited-parts-map-reopened.png'),full_page=True)
 
     def test_42_png_cannot_cancel_a_definition_still_being_read(self):
-        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        self.open('map.html'); page=self.page; doc,atlas=self.local_material_fixture()
         original=page.evaluate('structuredClone(state.map)')
         page.evaluate('''()=>{const native=File.prototype.text;File.prototype.text=function(){
             return this.name==='slow-parts.json'?new Promise(resolve=>window.releaseParts=()=>native.call(this).then(resolve)):native.call(this);};}''')
@@ -1239,7 +1239,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('state.map.cells'),original['cells'])
 
     def test_43_bad_local_files_keep_existing_data_and_same_names_can_be_retried(self):
-        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        self.open('map.html'); page=self.page; doc,atlas=self.local_material_fixture()
         before=page.locator('#mapCanvas').evaluate('c=>c.toDataURL()'); original=page.evaluate('structuredClone(state.map)')
         page.locator('#tilesetManifestInput').set_input_files({'name':'retry.json','mimeType':'application/json','buffer':b'{broken'})
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','error')
@@ -1259,7 +1259,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json(),loaded)
 
     def test_44_old_local_reads_do_not_replace_a_new_map_or_a_newer_set(self):
-        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        self.open('map.html'); page=self.page; doc,atlas=self.local_material_fixture()
         page.evaluate('''()=>{const native=File.prototype.text;File.prototype.text=function(){
             return this.name==='slow-parts.json'?new Promise(resolve=>window.releaseParts=()=>native.call(this).then(resolve)):native.call(this);};}''')
         self.upload_local_definition(doc,'slow-parts.json')
@@ -1290,7 +1290,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#localTilesetStatus')).to_contain_text('一覧から使う絵を選び')
 
     def test_45_local_material_guide_and_paint_link_are_reachable_at_390_pixels(self):
-        self.open('index.html'); page=self.page; doc,atlas=self.local_material_fixture()
+        self.open('map.html'); page=self.page; doc,atlas=self.local_material_fixture()
         page.set_viewport_size({'width':390,'height':844})
         page.locator('a[href="#localTilesetWorkflow"]').click()
         expect(page.locator('#localTilesetFiles')).to_have_attribute('open','')
@@ -1319,7 +1319,7 @@ class BeginnerUITests(unittest.TestCase):
         self.page.locator('#tilesetInput').set_input_files({'name':name,'mimeType':'image/png','buffer':data})
 
     def test_46_invalid_grid_sizes_preserve_the_current_picture_and_map(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         before=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,size:state.tileset.tileSize,pixels:mapCanvas.toDataURL()})')
@@ -1342,7 +1342,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('structuredClone(state.map)'),before['map'])
 
     def test_47_small_image_rejection_keeps_manifest_then_same_file_retries(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         before=page.evaluate('({map:structuredClone(state.map),url:state.tileset.url,pixels:mapCanvas.toDataURL()})')
         data=self.grid_image(8,8)
@@ -1363,7 +1363,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
 
     def test_48_partial_edges_cannot_alias_a_tile_and_saved_map_reopens(self):
-        self.open('index.html');page=self.page;data=self.grid_image(18,10)
+        self.open('map.html');page=self.page;data=self.grid_image(18,10)
         page.locator('#tileSize').fill('8');self.upload_grid_image(data)
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         def pick(x,y):
@@ -1389,7 +1389,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#tilesetPath')).to_have_value('grid.png')
 
     def test_49_referenced_image_sizes_validate_before_replacing_materials(self):
-        self.open('index.html');page=self.page;data=self.grid_image(8,8)
+        self.open('map.html');page=self.page;data=self.grid_image(8,8)
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         incoming=page.evaluate('structuredClone(state.map)');incoming['tileset']='pictures/small-grid.png'
         self.upload_map(incoming)
@@ -1438,7 +1438,7 @@ class BeginnerUITests(unittest.TestCase):
         return canvas.evaluate('''(e,p)=>{const r=e.getBoundingClientRect();return {x:r.x+e.clientLeft+(p[0]+.5)*state.tileset.tileSize*state.ui.zoom*e.clientWidth/e.width,y:r.y+e.clientTop+(p[1]+.5)*state.tileset.tileHeight*state.ui.zoom*e.clientHeight/e.height};}''',[x,y])
 
     def test_51_invalid_zoom_keeps_last_picture_and_is_not_a_saved_map_edit(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         saved=self.download_gameplay_json();picture=page.locator('#mapCanvas').evaluate('e=>e.toDataURL()')
         for value in ['', '0', '-1', '8.1', '999999999999999999999']:
@@ -1460,7 +1460,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json(),saved)
 
     def test_52_oversized_zoom_does_not_allocate_or_replace_a_valid_view(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         page.locator('#mapWidth').fill('64');page.locator('#mapHeight').fill('64');page.locator('#resizeMapBtn').click()
         expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','ready')
         before=self.download_gameplay_json()
@@ -1473,7 +1473,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json(),before)
 
     def test_53_large_material_blocks_only_the_picture_and_recovers_at_390(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         expect(page.locator('#paintReadyStatus')).to_have_attribute('data-state','ready')
         cells=page.evaluate('structuredClone(state.map.cells)')
         # Observe actual assignments: a rejected Canvas allocation must never occur.
@@ -1499,7 +1499,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json(),before)
 
     def test_54_fractional_zoom_and_css_scaling_paint_and_rectangle_hit_visible_cells(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         self.zoom_to('.5')
@@ -1545,7 +1545,7 @@ class BeginnerUITests(unittest.TestCase):
         return data
 
     def test_56_missing_image_tiles_explain_preserve_paint_save_and_reopen(self):
-        self.open('index.html');page=self.page;image=self.grid_image()
+        self.open('map.html');page=self.page;image=self.grid_image()
         self.upload_grid_image(image)
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         data=self.missing_picture_map();cell=data['cells'][6]
@@ -1569,7 +1569,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapTileProblems')).to_be_hidden();self.assertEqual(self.download_gameplay_json(),fixed)
 
     def test_57_sparse_manifest_waits_for_png_and_explains_only_missing_ids(self):
-        self.open('index.html');page=self.page;doc,atlas=self.local_material_fixture()
+        self.open('map.html');page=self.page;doc,atlas=self.local_material_fixture()
         doc['tiles']=[t for t in doc['tiles'] if t['id'] in [0,2]];doc['animations']=[];doc['autotiles']=[]
         self.upload_local_definition(doc)
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','waiting')
@@ -1593,7 +1593,7 @@ class BeginnerUITests(unittest.TestCase):
         self.upload_map(fixed,'fixed-sparse.json');expect(page.locator('#mapTileProblems')).to_be_hidden()
 
     def test_58_missing_tile_navigation_cycles_and_preserves_unapplied_settings(self):
-        self.open('index.html');page=self.page;self.upload_grid_image(self.grid_image())
+        self.open('map.html');page=self.page;self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         data=self.missing_picture_map()
         for i in [1,6,10]:data['cells'][i]['tile_id']=3
@@ -1614,7 +1614,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual([c['tile_id'] for c in saved['cells']],[c['tile_id'] for c in data['cells']])
 
     def test_59_restoring_grid_or_image_clears_missing_warning_without_changing_map(self):
-        self.open('index.html');page=self.page;self.upload_grid_image(self.grid_image())
+        self.open('map.html');page=self.page;self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         data=self.missing_picture_map();data['cells'][5]['tile_id']=3
         self.upload_map(data,'restore-pictures.json')
@@ -1633,7 +1633,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(page.evaluate('structuredClone(state.map.cells)'),data['cells'])
 
     def test_60_missing_tile_jump_reveals_actual_target_at_390px(self):
-        self.open('index.html');page=self.page;page.set_viewport_size({'width':390,'height':844})
+        self.open('map.html');page=self.page;page.set_viewport_size({'width':390,'height':844})
         self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         data=self.missing_picture_map(64,64);data['cells'][55*64+60]['tile_id']=99
@@ -1692,7 +1692,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#cell_tile_id')).to_have_value('1');expect(page.locator('#cell_encounter_rate')).to_have_value('100');expect(page.locator('#cell_damage_per_step')).to_have_value('1000')
 
     def test_63_event_coordinates_and_prices_require_input_and_accept_explicit_zero(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         for x,event_type in enumerate(['stairs','warp','inn','healer'],1):
             point=self.map_point(x,1);page.mouse.click(point['x'],point['y'])
             before=page.evaluate('JSON.parse(JSON.stringify(state.map))')
@@ -1716,7 +1716,7 @@ class BeginnerUITests(unittest.TestCase):
             for field in (['to_x','to_y'] if x<3 else ['price']):expect(page.locator('#'+field)).to_have_value('0')
 
     def test_64_optional_chest_money_distinguishes_empty_zero_and_amount(self):
-        self.open('index.html');page=self.page;point=self.map_point(1,1);page.mouse.click(point['x'],point['y'])
+        self.open('map.html');page=self.page;point=self.map_point(1,1);page.mouse.click(point['x'],point['y'])
         page.locator('#cell_event_type').select_option('chest');page.locator('#item_id').fill('herb');page.locator('#flag_id').fill('opened')
         expect(page.locator('#goldHelp')).to_contain_text('空欄でお金の指定を省略')
         page.locator('#applyCellBtn').click()
@@ -1830,7 +1830,7 @@ class BeginnerUITests(unittest.TestCase):
         page.locator('#cell_event_type').select_option('inn');expect(page.locator('#price')).to_have_value('')
 
     def test_70_event_drafts_do_not_leak_to_another_cell_or_reopened_map(self):
-        self.open('index.html');page=self.page;data=self.missing_picture_map()
+        self.open('map.html');page=self.page;data=self.missing_picture_map()
         data['cells'][5]['event']={'type':'chest','item_id':'first','gold':0};data['cells'][6]['event']={'type':'chest','item_id':'second','gold':99}
         self.upload_map(data,'two-event-cells.json')
         point=self.map_point(1,1);page.mouse.click(point['x'],point['y'])
@@ -1883,7 +1883,7 @@ class BeginnerUITests(unittest.TestCase):
         self.upload_map(saved,'cleared-event.json');self.assertEqual(page.evaluate('JSON.parse(JSON.stringify(state.map))'),saved)
 
     def event_marker_map(self):
-        self.open('index.html');page=self.page
+        self.open('map.html');page=self.page
         self.upload_grid_image(self.grid_image())
         expect(page.locator('#localTilesetStatus')).to_have_attribute('data-state','ready')
         data=self.missing_picture_map()
@@ -2030,7 +2030,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapSaveStatus')).to_have_attribute('data-state','exported');self.assertEqual(self.download_gameplay_json(),saved)
 
     def test_80_event_list_pages_sorted_coordinates_and_clamps_after_map_shrink(self):
-        self.open('index.html');page=self.page;data=self.missing_picture_map(12,5)
+        self.open('map.html');page=self.page;data=self.missing_picture_map(12,5)
         for i,cell in enumerate(data['cells']):cell['event']={'type':'chest','gold':i}
         data['cells'].reverse();self.upload_map(data,'many-events.json');page.locator('#mapEventBrowser summary').click()
         expect(page.locator('#mapEventList li')).to_have_count(25);expect(page.locator('#mapEventListStatus')).to_contain_text('1〜25件')
@@ -2080,7 +2080,7 @@ class BeginnerUITests(unittest.TestCase):
         expect(page.locator('#mapEventList li')).to_have_count(0)
 
     def test_83_event_list_far_target_and_settings_are_visible_and_clickable_at_390px(self):
-        self.open('index.html');page=self.page;data=self.missing_picture_map(64,64)
+        self.open('map.html');page=self.page;data=self.missing_picture_map(64,64)
         data['cells'][55*64+60]['event']={'type':'quest_flag','flag_id':'far_gate','value':False}
         self.upload_map(data,'far-events.json');page.set_viewport_size({'width':390,'height':844})
         page.locator('#toolPaint').click();page.locator('#mapEventBrowser summary').click()
@@ -2104,7 +2104,7 @@ class BeginnerUITests(unittest.TestCase):
         self.assertEqual(self.download_gameplay_json(),data)
 
     def test_84_event_list_settings_work_when_map_rendering_is_blocked(self):
-        self.open('index.html');page=self.page;data=self.missing_picture_map(16,12)
+        self.open('map.html');page=self.page;data=self.missing_picture_map(16,12)
         data['cells'][-1]['event']={'type':'chest','gold':0};self.upload_map(data,'blocked-events.json')
         page.locator('#tileSize').fill('256');self.upload_grid_image(self.grid_image(256,256),'large-event-tile.png')
         expect(page.locator('#mapViewStatus')).to_have_attribute('data-state','blocked');before=self.download_gameplay_json()
