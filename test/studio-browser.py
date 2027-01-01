@@ -223,6 +223,7 @@ class Studio(unittest.TestCase):
             p.set_default_timeout(6000)
             p.goto(editor.as_uri())
             p.set_viewport_size({'width': 390, 'height': 844})
+            p.locator('[data-dock="inspector"]').click()
             p.locator('#adventure').click()
             expect(p.locator('#journeyRate')).to_contain_text('100 / 100')
             self.assertTrue(p.locator('#dialog').evaluate('el => el.scrollWidth <= el.clientWidth+1'))
@@ -323,6 +324,43 @@ class Studio(unittest.TestCase):
             expect(p.locator('#battleScene')).to_have_attribute('data-backdrop','battle-background-basic-generated-r001-640:forest')
             self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
             self.assertEqual(p.evaluate('performance.getEntriesByType("resource").filter(t=>t.name.startsWith("file:")).length'),0)
+
+    def test_workspace_display_and_touch_tools(self):
+        self.open('studio.html')
+        p = self.page
+        expect(p).to_have_title('JRPGEditor Studio')
+        expect(p.locator('#maps canvas')).to_have_count(3)
+        p.locator('#tone').click()
+        self.assertTrue(p.locator('body').evaluate("b=>b.classList.contains('night')"))
+        p.reload()
+        self.assertTrue(p.locator('body').evaluate("b=>b.classList.contains('night')"))
+        p.locator('#tone').click()
+        p.locator('#expandMap').click()
+        expect(p.locator('#left')).not_to_be_visible()
+        p.keyboard.press('Escape')
+        expect(p.locator('#left')).to_be_visible()
+        for w in (320,375,390,768,861,960,1024,1280):
+            p.set_viewport_size({'width':w,'height':820})
+            self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth+1'), w)
+            # Wrapping the tools must neither crop their text nor cover a control.
+            self.assertTrue(p.locator('#tools button').evaluate_all("""buttons => buttons.every(b => {
+                const r = b.getBoundingClientRect();
+                return b.scrollWidth <= b.clientWidth + 1 &&
+                    b.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2));
+            })"""), w)
+        p.set_viewport_size({'width':390,'height':844})
+        p.locator('#mobileBrush').click()
+        p.locator('[data-brush="forest"]').click()
+        p.locator('#map').click(position={'x':5,'y':5})
+        p.locator('[data-tool="select"]').click()
+        p.locator('#map').click(position={'x':5,'y':5})
+        expect(p.locator('#panel')).to_be_visible()
+        expect(p.locator('#panel h3').first).to_contain_text('森')
+        p.locator('#play').click()
+        p.locator('#placeLabels').click()
+        expect(p.locator('#placeLabels')).to_have_attribute('aria-pressed','false')
+        p.locator('#play').click()
+        expect(p.locator('#labels')).to_be_checked()
 
     def test_studio_party_goods_and_rehearsal(self):
         self.open('studio.html')

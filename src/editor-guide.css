@@ -25,3 +25,67 @@
 /* Keep tools outside the map's scrolling area; pin them during page scrolling too. */
 .dq-index #mapTools{flex:0 0 auto;position:sticky;top:0;z-index:3;padding:10px;margin:0;box-sizing:border-box;background:var(--panel);border-bottom:1px solid #2a3350}
 .dq-index #mapViewport{flex:1 1 auto;min-height:0}
+
+/* Shared navigation for the dedicated editors. */
+.dq-page .dq-nav{background:#152137;gap:5px;padding:9px 14px}
+.dq-page .dq-nav a{font-weight:550;font-size:14px;color:#e5ecfc;background:transparent;border-color:transparent;padding:7px 10px}
+.dq-page .dq-nav a:hover{background:#293957;border-color:#6b7da0}
+.dq-page .dq-nav a[aria-current=page]{background:#393563;border-color:#968be4;color:#fff}
+.dq-page .dq-nav a[href="./studio.html"]{background:#c5bbff;color:#21194f;font-weight:700;margin-left:auto}
+.dq-page .dq-intro{background:#1a2940}
+.dq-page .dq-intro p{color:#d5dfeb}
+.dq-start{background:#f4f5fb;color:#172138}
+.dq-start a,.dq-start summary,.dq-start article>a{color:#4837b4}
+.dq-start article{background:white;border-color:#dee1ef}
+.dq-start article h2,.dq-start strong{color:#172138}
+.dq-start .dq-note{background:#e9e7fb;border-color:#5942d5;color:#302a50}
+.dq-start .dq-primary{background:#5942d5;color:white;padding:10px 20px}
+.dq-start main{max-width:1100px}
+.dq-start .introStudio{border-radius:18px;overflow:hidden;background:#172238;
+ background-image:linear-gradient(90deg,#142039 55%,#142039a8 71%,#1420390a),url('../assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/atlas.png');
+ background-position:center,right top;background-size:100% 100%,auto 300%;background-repeat:no-repeat;color:white}
+.dq-start .introStudio div{max-width:595px;padding:36px 42px}
+.dq-start .introStudio strong{color:#c8c1ff;font-size:21px;font-weight:750}
+.dq-start .introStudio h1{margin:16px 0}
+.dq-start .introStudio .dq-lead{font-size:17px;color:#f4f6ff}
+.dq-start .introStudio p:last-child{font-size:14px;margin:16px 0 0}
+.dq-start .introStudio .dq-primary{background:#ebe9ff;color:#38288e}
+.dq-page.dq-index{--bg:#101827;--panel:#19263a;--ink:#f6f8ff;--muted:#c5d0e7;--ok:#79e5be;--bad:#ffa59b}
+.dq-index main>section{border-color:#354662}
+.dq-index main h2,.dq-index header h1{color:#f7f9ff;font-size:16px}
+.dq-index label,.dq-index button,.dq-index .gridNote{font-size:14px}
+.dq-index .gridNote,.dq-index .small,.dq-index .muted{color:#c4cee3}
+.dq-index .btn{border-color:#455575;background:#233350;color:#f6f8ff}
+.dq-index .btn.primary,.dq-index #applyCellBtn{background:#5340bd;border-color:#9687e7}
+.dq-index .btn.danger{background:#492735;border-color:#a55768}
+.dq-index .btn:hover{border-color:#ded8ff}
+.dq-index .btn[aria-pressed=true]{box-shadow:inset 0 -3px #98e6d7}
+.dq-index :is(input[type=text],input[type=number],select,textarea){font-size:14px;border-color:#4d6181;background:#0f1a2d}
+.dq-index>.dq-help .dq-intro{padding-block:8px}
+.dq-index>header{background:var(--bg)}
+.dq-index #mapTools{background:var(--panel);gap:6px;padding:6px 10px 9px}
+.dq-index #mapTools .btn{padding:7px 9px}
+.dq-index #autotileBrush{width:auto;min-width:150px;flex:1}
+.dq-index #autotileStatus:empty{display:none}
+.dq-index #toolHelp{margin:0 0 8px;padding:7px 10px}
+.dq-index .mapHeading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:8px 10px}
+.dq-index .mapHeading h2{margin:0}
+.dq-index .mapHeading a{color:#c4bfff;text-decoration:underline;text-underline-offset:3px}
+.dq-index #mapOptions{margin:12px 0 8px;border-top:1px solid #405370;padding:12px 0 4px}
+@media(min-width:1151px){
+ .dq-index .dq-nav{padding:6px 12px}
+ .dq-index .dq-intro:not(:has(details[open])){display:flex;align-items:center;gap:18px;padding:4px 16px}
+ .dq-index .dq-intro>.dq-steps{margin-left:auto}
+ .dq-index .dq-intro>p{margin:0}
+ .dq-index>header{padding:7px 14px}
+ .dq-index>header .btn{margin-block:0;padding:7px 10px}
+ .dq-index #mapSaveStatus{margin:2px 14px;padding:6px 10px}
+}
+@media(max-width:760px){
+ .dq-page .dq-nav{padding:8px;gap:4px}
+ .dq-page .dq-nav a{font-size:13px;padding:6px}
+ .dq-start .introStudio{background-image:linear-gradient(#142039ed,#142039ac),url('../assets/battle/backgrounds/battle-background-basic-generated-r001/generated-640/atlas.png')}
+ .dq-start .introStudio div{padding:20px}
+ .dq-start .introStudio h1{font-size:24px}
+ .dq-start .introStudio .dq-lead{font-size:16px}
+}
