@@ -12,5 +12,5 @@ if(p)storyGate(p);
 if(p&&missingArtwork(p,lib).length)throw Error('参照できない素材 '+missingArtwork(p,lib).join(' '));
 const art=await includeMedia(p?gameArtwork(lib,p):lib,path=>read(path,'base64'));
 const html=installArt(pack(files),art);
-await writeFile(process.argv[2]||'DQ1Editor-Studio.html',p?seedGame(html,writeProject(p)):html);
+await writeFile(process.argv[2]||'JRPGEditor-Studio.html',p?seedGame(html,writeProject(p)):html);
 if(p&&process.argv[4])await writeFile(process.argv[4],writeProject(p));

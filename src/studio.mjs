@@ -1,3 +1,4 @@
+import { setupWorkbench,studioIcon,setDock } from './studio-interface.mjs';
 import { goodsKinds,goodsEffects,goodsIcon,goodsCount,goodsById,goodsName,goodsSummary,goodsRef,blockedGoods,newGoods,stockedGoods,canReceive } from './studio-goods.mjs';
 import { eventAt,eventPosition,eventOrigin,takeScenes,placeId } from './studio-stage.mjs';
 import { playSequence } from './studio-director.mjs';
@@ -25,7 +26,7 @@ const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelecto
 const field=$('map'),ctx=field.getContext('2d'),vp=$('viewport');
 const offline=!document.querySelector('script[src]'),embedded=JSON.parse($('seed').textContent);
 const gallery=makeGallery($('artData'),()=>{schedule();if(playing?.battle)showEncounter();if($('foePreview'))previewBook?.()});
-let sceneBusy=false,shot=null;
+let sceneBusy=false,shot=null,guidance=-1;
 let pose='',poseTimer,previewBook,walking=false,artBrush=null;
 const template=offline&&!embedded?'<!doctype html>\n'+document.documentElement.outerHTML:null;
 const storageKey='dq1editor-studio:1:'+location.pathname;
@@ -42,7 +43,16 @@ const num=(id,label,v,max=999999,min=0)=>input(id,label,v,'number','min="'+min+'
 const select=(id,label,items,v)=>'<label>'+label+'<select id="'+id+'">'+opts(items,v)+'</select></label>';
 const check=(id,label,v)=>'<label class="check"><input id="'+id+'" type="checkbox" '+(v?'checked':'')+'>'+label+'</label>';
 const row=(a,b)=>'<div class="pair">'+a+b+'</div>';
-const message=(s,error=false)=>{$('notice').textContent=s;$('notice').className=error?'error':''};
+function message(s,error=false){
+  const notice=$('notice');
+  notice.className=error?'error':'';
+  const spoken=playing&&!error&&typeof s==='string'&&s.match(/^([^「」。\n]{1,18})(「[\s\S]*)$/);
+  if(spoken){
+    const speaker=document.createElement('strong');
+    speaker.className='speaker';speaker.textContent=spoken[1];
+    notice.replaceChildren(speaker,spoken[2]);
+  }else notice.textContent=s;
+}
 const warn=e=>message(e.message||String(e),true);
 const value=id=>$(id).value.trim();
 function number(id){
@@ -102,12 +112,16 @@ on('undo',()=>historyMove(undo,redo));on('redo',()=>historyMove(redo,undo));
 function switchMap(m,i=spawn(m),nextTab=tab){
   if(!noDraft()||playing)return;
   if(m!==map){if(tool==='moveEvent')tool='select';zoom=0;pickRoute=null;if(tool==='route')tool='select'}
-  map=m;selected=i;tab=nextTab;refresh();centerOn(i);
+  map=m;selected=i;tab=nextTab;
+  if(tab==='cell'){setDock('inspector');$('right').scrollTop=0}
+  refresh();centerOn(i);
 }
 function setTool(t){
   if(!noDraft()||playing)return;
   artBrush=null;tool=t;if(t!=='link')linkFrom=null;if(t!=='route')pickRoute=null;
   const tips={moveEvent:'移動先の空きマスを選んでください。会話・素材・物語の参照も移動します。Esc で中止。',zone:'囲んだ範囲に出現表と遭遇率を設定します。地形や仕掛けは変わりません。',build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
+  if(['paint','rect','fill'].includes(t))setDock('brush');
+  if(t==='link')setDock('project');
   message(tips[t]);toolbar();draw();
 }
 function toolbar(){
@@ -119,13 +133,25 @@ function toolbar(){
   $('title').textContent=world.title;$('mapTitle').textContent=map.metadata.name;
   $('size').textContent=map.size.width+' × '+map.size.height;
   $('xy').textContent=coord(map.cells[selected]);
-  $('gallery').textContent=artBrush&&tool==='paint'?'素材ブラシ使用中':'素材を使う';
+  $('gallery').innerHTML=studioIcon('image')+(artBrush&&tool==='paint'?'使用中':'素材を使う');
 }
 function mapsList(){
+  $('mapCount').textContent=world.maps.length;
   $('maps').replaceChildren();
   for(const m of world.maps){
     const b=document.createElement('button');b.setAttribute('aria-pressed',m===map);
     b.innerHTML='<span>'+(idOf(m)===world.entry?'⚑ ':'')+escapeHtml(m.metadata.name)+'</span><small>'+types[m.metadata.type]+'</small>';
+    const preview=document.createElement('canvas');
+    preview.width=48;preview.height=34;
+    const g=preview.getContext('2d'),{width:w,height:h}=m.size;
+    const colors={grass:'#81ac62',forest:'#285f50',mountain:'#8c756c',water:'#4798d5',desert:'#ebc272',swamp:'#79529b',wall:'#5b5361',floor:'#d5b58b',bridge:'#a7663d'};
+    const markers={npc:'#fffadc',boss:'#961744',chest:'#ef7123',warp:'#106695',door:'#543526',healer:'#247254'};
+    for(let y=0;y<34;y++)for(let x=0;x<48;x++){
+      const cell=m.cells[Math.floor(y*h/34)*w+Math.floor(x*w/48)];
+      g.fillStyle=markers[cell.event?.type]||colors[cell.terrain]||'#ce8c42';
+      g.fillRect(x,y,1,1);
+    }
+    b.prepend(preview);
     b.onclick=()=>switchMap(m,spawn(m),tool==='link'?'list':'route');$('maps').append(b);
   }
 }
@@ -138,7 +164,7 @@ function palette(){
     b.append(a,name);b.onclick=()=>{
       if(!noDraft())return;
       brush=k;setTool(['fill','rect'].includes(tool)?tool:'paint');
-      if(innerWidth<861)$('center').scrollIntoView({block:'start'});
+      if(innerWidth<861&&vp.getBoundingClientRect().top<0)$('center').scrollIntoView({block:'start'});
     };$('palette').append(b);
   }
 }
@@ -235,6 +261,7 @@ function draw(){
     if(!e)continue;
     const a=view?.actors?.find(a=>a.map===view.map&&a.source===source);
     drawActor(i,placeId(idOf(map),source),frame=>{
+      if(view?.i===i&&e.type==='npc'&&world.scenario)ctx.translate(-5,0);
       if(!gallery.actor(ctx,world,map,source,view,performance.now(),a?.dir,frame))pen.event(source,view,$('citizen'));
     });
   }
@@ -246,7 +273,7 @@ function draw(){
       drawActor(t.i,key,(frame,moving)=>gallery.draw(ctx,memberArt(team[n].look,t.dir,moving?frame:pose==='walk'?view.steps%2:0),-3,-6,30,30));
     }
     drawActor(view.i,'hero',(frame,moving)=>{
-      if(eventAt(map,view,view.i)?.type==='npc'&&world.scenario)ctx.translate(10,6);
+      if(eventAt(map,view,view.i)?.type==='npc'&&world.scenario)ctx.translate(9,5);
       const actor=moving?{...view,steps:frame}:view;
       if(!gallery.heroSprite(ctx,world,map,actor,moving?'walk':pose))hero(ctx,actor,$('actor'));
     });
@@ -270,17 +297,44 @@ function draw(){
     if(preview)for(const i of preview)frame(i,'#98ffdc',true);
     if(linkFrom?.m===map)frame(linkFrom.i,'#98ffdc',true);
     if(pickRoute!=null)frame(pickRoute,'#98ffdc',true);
-  }else if(!sceneBusy)frame(playing.i,'#fff1a3');
-  if(!sceneBusy&&scale>=13&&($('labels').checked||playing)){
-    const used=[];ctx.font='600 12px system-ui,sans-serif';ctx.textBaseline='middle';
+  }else if(!sceneBusy){
+    if(scale<14)frame(playing.i,'#fff1a3');
+    else {
+      const [x,y]=loc(playing.i),share=eventAt(map,playing,playing.i)?.type==='npc'&&world.scenario;
+      const r=Math.min(9,Math.max(5,scale*.23)),flip=y<scale*.45+r;
+      const mid=x+(share ? .87 : .5)*scale,top=flip?y+scale+2:y-scale*.4;
+      ctx.beginPath();ctx.moveTo(mid,top);ctx.lineTo(mid-r,top+(flip?r:-r));
+      ctx.lineTo(mid+r,top+(flip?r:-r));ctx.closePath();
+      ctx.strokeStyle='#322437';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#ffdc61';ctx.fill();
+    }
+  }
+  if(!sceneBusy&&scale>=13&&(playing?$('placeLabels').getAttribute('aria-pressed')==='true':$('labels').checked)){
+    const used=[];ctx.font='650 '+(scale<22?12:scale<36?13:14)+'px system-ui,sans-serif';ctx.textBaseline='middle';
+    // Reserve the characters' silhouettes, then place each label above or below.
+    const protectedAreas=[];
+    const reserve=(i,extra=0)=>{
+      const [x,y]=loc(i);
+      protectedAreas.push({x:x-scale*extra,y:y-scale*(.3+extra),w:scale*(1+2*extra),h:scale*(1.3+2*extra)});
+    };
+    if(playing){
+      reserve(playing.i,.45);
+      for(const t of playing.trail.slice(0,Math.min(3,playing.party.length)))reserve(t.i);
+    }
     const labels=visible.filter(i=>eventAt(map,playing,i)).slice(0,100);
+    for(const i of labels)if(eventAt(map,playing,i)?.type==='npc')reserve(i);
+    if(playing&&labels.includes(guidance))labels.unshift(...labels.splice(labels.indexOf(guidance),1));
     for(const i of labels){
       const e=eventAt(map,playing,i);
       if(playing&&(i===playing.i||(e.type==='boss'&&playing.won.includes(JSON.stringify([playing.map,i])))))continue;
       const text=eventTitle(e).slice(0,11),len=ctx.measureText(text).width+12;
-      let [x,y]=loc(i);x=Math.max(0,Math.min(canvasW-len,x+scale/2-len/2));y=y<22?y+scale:y-21;
-      if(used.some(a=>Math.abs(a.y-y)<20&&x<a.x+a.len&&x+len>a.x))continue;
-      used.push({x,y,len});ctx.fillStyle='#101b27ea';ctx.fillRect(x,y,len,19);ctx.fillStyle='#f8f9eb';ctx.fillText(text,x+6,y+9.5);
+      const [left,top]=loc(i),x=Math.max(0,Math.min(canvasW-len,left+scale/2-len/2));
+      const y=[top-23-(e.type==='npc'?Math.ceil(scale*.3):0),top+scale+3].find(y=>y>=0&&y+20<=canvasH&&
+        !protectedAreas.some(a=>x<a.x+a.w&&x+len>a.x&&y<a.y+a.h&&y+20>a.y)&&
+        !used.some(a=>Math.abs(a.y-y)<22&&x<a.x+a.len+2&&x+len+2>a.x));
+      if(y===undefined)continue;
+      const destination=playing&&guidance===i;
+      used.push({x,y,len});ctx.fillStyle=destination?'#ffdf96':'#13192bf5';ctx.beginPath();ctx.roundRect(x,y,len,20,4);ctx.fill();
+      ctx.fillStyle=destination?'#212036':portal(e)?'#ffe5a6':'#fff';ctx.fillText(text,x+6,y+10);
     }
   }
 }
@@ -340,7 +394,7 @@ function activate(i){
     if(!openCell(c,false)){message('通行可能なマスを選んでください。',true);return}
     change(()=>{selected=i;Object.assign(map.gameplay.start_position,{x:c.x,y:c.y})},'開始位置を変更しました。向きは設定で変更できます。');return;
   }
-  if(tool==='select'){selected=i;tab='cell';refresh();message(materials[c.terrain][0]+' '+coord(c)+' ・ 仕掛けと通行を編集できます。');return}
+  if(tool==='select'){if(document.body.classList.contains('focusMap'))$('expandMap').click();selected=i;tab='cell';setDock('inspector');$('right').scrollTop=0;refresh();message(materials[c.terrain][0]+' '+coord(c)+' ・ 仕掛けと通行を編集できます。');return}
   if(tool==='fill')change(()=>flood(i),'同じ地形をまとめて塗りました。');
   else change(()=>paint(i),'地形を変更しました。');
 }
@@ -387,7 +441,7 @@ function finish(cancel=false){
 }
 field.onpointerup=()=>finish();field.onpointercancel=()=>finish(true);field.onlostpointercapture=()=>finish();
 for(const b of all('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
-for(const b of all('[data-tab]'))b.onclick=()=>{if(noDraft()){tab=b.dataset.tab;setTool('select');refresh()}};
+for(const b of all('[data-tab]'))b.onclick=()=>{if(noDraft()){tab=b.dataset.tab;setTool('select');$('right').scrollTop=0;refresh()}};
 on('link',()=>setTool(tool==='link'?'select':'link'));
 for(const k of ['grid','risk','wall','labels','path'])$(k).onchange=draw;
 vp.onscroll=schedule;
@@ -397,6 +451,7 @@ field.ondblclick=e=>{
 new ResizeObserver(layout).observe(vp);
 $('actor').onload=$('citizen').onload=schedule;
 function magnify(n){zoom=n?Math.min(112,Math.max(3,Math.round(scale*n))):0;layout();centerOn(playing?.i??selected)}
+on('placeLabels',()=>{const b=$('placeLabels');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
 on('fit',()=>magnify(0));on('plus',()=>magnify(1.4));on('minus',()=>magnify(.72));
 
 let routeBad=false,paths=null;
@@ -409,11 +464,13 @@ function updatePaths(){
 function refresh(){
   toolbar();
   const battle=!!playing?.battle&&!!playing.hp;
+  document.body.classList.toggle('combatMode',battle);
+  document.body.classList.toggle('talking',!!playing?.dialog);
   vp.hidden=$('bar').hidden=$('pad').hidden=battle;$('battleStage').hidden=!battle;
   gallery.frame($('notice'),playing?world.frameSize:null);
-  if(playing){showGame();if(world.scenario)showStory();layout();return}
+  if(playing){guidance=-1;showGame();if(world.scenario)showStory();layout();return}
   const issues=storyIssues(world);
-  $('storyEditor').textContent='物語・イベント'+(issues.length?'　! '+issues.length:'');
+  $('storyEditor').innerHTML=studioIcon('book')+'物語・イベント'+(issues.length?' ! '+issues.length:'');
   $('storyEditor').classList.toggle('warn',!!issues.length);
   updatePaths();mapsList();palette();toolbar();layout();
   const panel=$('panel');panel.replaceChildren();panel.oninput=()=>{formChanged=true};
@@ -470,7 +527,7 @@ function routePanel(){
   issues.slice(0,40).forEach(({m,i},j)=>on('issue'+j,()=>switchMap(m,i,'cell')));
 }
 function actions(fn){
-  $('panel').insertAdjacentHTML('beforeend','<div class="row"><button id="apply" class="main">反映</button><button id="cancel">取消</button></div>');
+  $('panel').insertAdjacentHTML('beforeend','<div class="row applyBar"><button id="apply" class="main">反映</button><button id="cancel">取消</button></div>');
   on('apply',()=>{if(!all('#panel input[type=number]').every(el=>el.reportValidity()))return;fn()});
   on('cancel',()=>{formChanged=false;refresh();message('入力を取り消しました。')});
 }
@@ -624,13 +681,17 @@ function openBag(shop=false){
     if($('resell'+j))on('resell'+j,()=>run('sellItem:'));
   });
 }
+let journalOpen=false;
 function showGame(){
   const s=playing,e=eventAt(map,s,s.i);
   const stats=power(world,s.level,s),herb=goodsById(world,'薬草');
-  let h='<h3><canvas id="badge" hidden width="24" height="24"></canvas>旅の記録</h3>'+stat('Lv. '+s.level,s.gold+' G')+stat('HP',s.hp+' / '+maxHP(s.level))+
-    '<progress value="'+s.hp+'" max="'+maxHP(s.level)+'"></progress>'+stat('MP',s.mp+' / '+maxMP(s.level))+
-    '<progress class="mana" value="'+s.mp+'" max="'+maxMP(s.level)+'"></progress>'+stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12)+
-    stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(goodsSummary(world,s.items)||'持ち物なし')+'</p><hr>';
+  const acting=!!(s.dialog||s.battle||!s.hp);
+  const meter=(name,value,max)=>'<div class="meter"><b>'+name+'</b><progress aria-label="'+name+'" max="'+max+'" value="'+value+'"></progress><span>'+value+' / '+max+'</span></div>';
+  const status='<section class="traveller"><div class="statusHead"><canvas id="badge" width="36" height="36"></canvas><strong>Lv. '+s.level+'</strong>'+
+    '<span class="coins">'+s.gold+' G</span></div>'+meter('HP',s.hp,maxHP(s.level))+meter('MP',s.mp,maxMP(s.level))+'</section>';
+  const log='<details id="journal"><summary>旅の記録</summary>'+stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12)+
+    stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(goodsSummary(world,s.items)||'持ち物なし')+'</p></details>';
+  let h=status;
   if(!s.hp)h+='<h3 class="warn">力尽きました</h3>'+btn('again','最初からやり直す');
   else if(s.dialog){
     h+='<h3>会話</h3>'+answers(s).map((a,i)=>btn('answer'+i,a.label,'main')).join('')+btn('stopTalk','話を終える');
@@ -640,16 +701,17 @@ function showGame(){
     $('foeTitle').innerHTML=stat('第 '+f.turn+' 手　'+f.name,'HP '+f.hp+' / '+f.max)+'<progress max="'+f.max+'" value="'+f.hp+'"></progress>';
     $('foeInfo').textContent='攻撃 '+f.attack+'　守備 '+f.defense+'　魔法耐性 '+f.resist+'%　反撃 '+hurt;
     showEncounter();
-    h+='<h3>どう戦う？</h3>'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s);
+    h+='<h3>どう戦う？</h3><div class="combatCommands">'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s);
   }else{
     h+='<div class="partyTools">'+btn('bagOpen','持ち物　'+s.items.length+' 個')+
       (s.party.length?btn('formation','隊列変更　'+s.party.length+' 人'):'')+'</div>';
-    h+='<small>地図で行き先を選ぶか、矢印キーで１歩移動。Enterで足元を調べます。</small>';
+    h+=log;
     if(e)h+=btn('useHere',portal(e)?eventTitle(e)+' に移動':e.type==='shop'?'道具を売買する ・ '+s.gold+' G':['inn','healer'].includes(e.type)?'回復 ・ '+e.price+' G':eventTitle(e)+'を調べる');
     if(e?.type==='shop')h+='<h4>買って装備</h4>'+world.combat.gear.map(g=>btn('buy_'+g.id,g.name+'　'+slots[g.slot]+' +'+g.power+'　'+(s.owned.includes(g.id)?'購入済み':g.price+' G'))).join('');
-    h+=gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
     const list=map.cells.map((c,i)=>[c.event,eventPosition(s,i)]).filter(([event,i])=>event&&i!==s.i);
-    h+='<h4>行き先</h4>'+list.slice(0,36).map(([event,i])=>btn('go'+i,eventTitle(event)+' '+coord(map.cells[i]))).join('');
+    if(list.length)h+='<h4 class="placesTitle">行き先</h4><div class="places">'+list.slice(0,36).map(([event,i])=>
+      '<button id="go'+i+'"><span>'+escapeHtml(eventTitle(event))+'</span><small>'+coord(map.cells[i])+'</small></button>').join('')+'</div>';
+    h+='<h4>装備・魔法</h4>'+gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
   }
   if(s.battle&&s.hp){
     for(const a of activeParty(world,s))if(a.strength){
@@ -658,8 +720,11 @@ function showGame(){
     }
     h+=btn('bagOpen','持ち物　'+s.items.length+' 個')+(s.battle.boss?'':btn('escape','逃げる'));
   }
-  h+=btn('heal',herb.name+'を使う')+btn('backStep','ひとつ前の操作に戻る');
-  if(s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
+  if(!s.dialog&&s.hp)h+=btn('heal',herb.name+'を使う');
+  if(s.battle&&s.hp)h+='</div>';
+  if(acting)h+=log;
+  h+=btn('backStep','ひとつ前の操作に戻る');
+  if(!embedded&&s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
   if(!embedded&&world.scenario){
     const counters=(s.counters||[]).map(([k,v])=>k+' = '+v).join(' ／ ');
     h+='<details id="storyWatch" open><summary>イベント確認</summary>'+
@@ -668,16 +733,19 @@ function showGame(){
       '<small>実行済み　'+escapeHtml(world.scenario.rules.filter(r=>s.completed?.includes(r.id)).map(r=>r.name).join('、')||'なし')+'</small></details>';
   }
   $('game').innerHTML=h;
+  if($('journal')){$('journal').open=journalOpen;$('journal').ontoggle=e=>{if(e.target.isConnected)journalOpen=e.target.open}}
   if($('formation'))on('formation',()=>openFormation());
   for(const a of activeParty(world,s)){
     const b=$('support_'+a.id);if(!b)continue;
     b.disabled=s.battle.support?.includes(a.id)||(a.skill==='mend'&&s.hp>=maxHP(s.level));
     b.onclick=()=>playAction(()=>act(world,s,'assist:'+a.id),motionKey(a.skill==='mend'?'heal':'physical_hit'));
   }
-  if(world.badge){const mark=$('badge');mark.hidden=false;const img=gallery.imageOf(world.badge);
-    const stamp=()=>gallery.draw(mark.getContext('2d'),world.badge);
-    if(img?.naturalWidth)stamp();else img?.addEventListener('load',stamp,{once:true});
+  for(const [id,icon] of [['bagOpen','bag'],['formation','party'],['backStep','undo']]){
+    if($(id))$(id).insertAdjacentHTML('afterbegin',studioIcon(icon));
   }
+  const mark=$('badge'),key=world.badge&&!world.badge.endsWith(':cursor_right')?world.badge:world.heroArt||memberArt('hero'),img=gallery.imageOf(key);
+  const stamp=()=>gallery.draw(mark.getContext('2d'),key,0,0,36,36);
+  if(img?.naturalWidth)stamp();else img?.addEventListener('load',stamp,{once:true});
   if(s.battle||s.dialog||!s.hp)$('right').scrollTop=0;
   for(const a of learn(world,s)){
     const b=$('cast_'+a.id);if(!b)continue;
@@ -698,8 +766,11 @@ function showGame(){
     on('stopTalk',()=>playAction(()=>choose(playing,-1,world)));
   }
   if($('bagOpen'))on('bagOpen',()=>openBag());
-  $('heal').hidden=!herb||herb.effect!=='hp';
-  $('heal').disabled=!!s.dialog||!s.hp||!!blockedGoods(s,herb,maxHP(s.level),maxMP(s.level));$('backStep').disabled=!rewind.length;
+  if($('heal')){
+    $('heal').hidden=!herb||herb.effect!=='hp';
+    $('heal').disabled=!!blockedGoods(s,herb,maxHP(s.level),maxMP(s.level));
+  }
+  $('backStep').disabled=!rewind.length;
   $('inspect').disabled=!!s.dialog||!!s.battle||!s.hp;
   for(const b of all('[data-dir]'))b.disabled=!!s.dialog||!!s.battle||!s.hp;
   for(const [id,action] of [['fight','attack'],['escape','escape'],['heal','heal'],['useHere','inspect']])if($(id))on(id,()=>playAction(()=>act(world,playing,action),action==='attack'?motionKey('physical_hit'):action==='heal'?motionKey('heal'):''));
@@ -772,8 +843,11 @@ function playAction(fn,fx=''){
 }
 function startPlay(m=byId(world,world.entry),i=spawn(m),resume=false,snapshot=null){
   if(!noDraft())return;
+  if(document.body.classList.contains('focusMap'))$('expandMap').click();
   const state=snapshot?structuredClone(snapshot):resume?resumable:begin(world,m,i);
   document.body.classList.toggle('postal',!!world.scenario);
+  if(innerWidth<=860)window.scrollTo(0,0);
+  if(!playing)journalOpen=false;
   if(!playing)editView={map,selected,tab,zoom,left:vp.scrollLeft,top:vp.scrollTop};
   playing=state;resumable=null;if(!resume)rewind.length=0;
   document.body.classList.add('playing');linkFrom=pickRoute=null;tool='select';
@@ -813,7 +887,7 @@ document.addEventListener('keydown',e=>{
   if(walking||$('dialog').open||e.target.matches('textarea,input,select'))return;
   const dir=({ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'})[e.key];
   if(e.key==='Escape'){
-    if(stroke)finish(true);else if(playing){if(!embedded)leavePlay()}else setTool('select');return;
+    if(stroke)finish(true);else if(document.body.classList.contains('focusMap'))$('expandMap').click();else if(playing){if(!embedded)leavePlay()}else setTool('select');return;
   }
   if(stroke||playing?.dialog)return;
   if(dir&&(playing||e.target===field)){e.preventDefault();direction(dir);return}
@@ -958,7 +1032,7 @@ async function exportGame(){
     download(name+'.html',seedGame(installArt(source,library),snapshot),'text/html;charset=utf-8');
     message('ゲームのダウンロードを開始しました。書き出したHTMLをブラウザーで開いてください。');
   }catch(e){warn(e)}finally{
-    loading=false;button.disabled=false;button.removeAttribute('aria-busy');button.textContent='ゲーム出力';
+    loading=false;button.disabled=false;button.removeAttribute('aria-busy');button.innerHTML=studioIcon('export')+'ゲーム出力';
   }
 }
 $('gameExport').onclick=exportGame;
@@ -998,11 +1072,11 @@ function boot(){
   map=world.maps[0];selected=spawn(map);serial=writeProject(world);
   if(offline)$('legacy')?.remove();
   if(!gallery.data)gallery.load().then(lib=>{
-    if(playing)gallery.frame($('notice'),world.frameSize);
+    if(playing){gallery.frame($('notice'),world.frameSize);schedule()}
     const misses=missingArtwork(world,lib);if(misses.length)message('未登録の素材 '+misses.slice(0,3).join('、'),true);
   }).catch(warn);
   if(embedded){
-    document.title=world.title;records=gameSlots(world,serial,location.pathname);
+    document.body.classList.add('standalone');document.title=world.title;records=gameSlots(world,serial,location.pathname);
     $('playerSlots').hidden=false;startPlay();if(world.scenario?.cover)cover();return;
   }
   $('saved').textContent='編集時に自動保存';refresh();message(feedback);
@@ -1109,7 +1183,7 @@ function gearFields(book,state,prefix,owned){
 function spellButtons(s){
   return learn(world,s).filter(a=>s.battle||a.kind==='mend').map(a=>{
     const effect=a.kind==='mend'?'回復 '+a.power:spellHit(a,s.battle)+' ダメージ';
-    return btn('cast_'+a.id,a.name+'　'+effect+' ／ MP '+a.mp);
+    return '<button class="full spell" id="cast_'+a.id+'"><b>'+escapeHtml(a.name)+'</b><small>'+effect+' ・ MP '+a.mp+'</small></button>';
   }).join('');
 }
 function zoneChoices(c){
@@ -1651,14 +1725,19 @@ function playEffect(key){
 function storyPanel(state,goal){
   const s=playing,box=document.createElement('section');
   box.className='delivery';
-  const phase=state?(state.reply?'復路':state.letter?'往路':'集荷'):'次の目的';
-  box.innerHTML='<small>'+(state?'午前 5:59　 /　':'')+phase+'</small><h3>'+escapeHtml(goal.name)+'</h3>';
+  const phase=state?(state.reply?'復路':state.letter?'往路':'集荷'):'';
+  box.innerHTML='<div class="missionHead">'+studioIcon(state?'mail':'start')+'<strong>次の目的</strong>'+(state?'<span>午前 5:59　'+phase+'</span>':'')+'</div><h3>'+escapeHtml(goal.name)+'</h3>';
   if(!s.battle&&s.hp&&!s.dialog){
     const at=key=>world.story?.points?.[key]?.[1];
     const dest=storyDirection(world,s,goal),cell=map.cells[dest];
+    guidance=dest;
     const event=eventAt(map,s,dest),next=event?eventTitle(event):cell?coord(cell):'';
     const add=(id,label,action,main=false)=>{
       const b=document.createElement('button');b.className=main?'full main':'full';b.id=id;b.textContent=label;
+      if(main){
+        b.textContent=label.replace(/^▶\s*/,'');
+        b.insertAdjacentHTML('beforeend','<span aria-hidden="true">→</span>');
+      }
       b.onclick=action;box.append(b);
     };
     const hint=text=>{const small=document.createElement('small');small.textContent=text;box.append(small)};
@@ -1674,9 +1753,11 @@ function storyPanel(state,goal){
     const recover=s.map==='vault'&&needRest&&map.cells[clinic]?.event?.type==='healer'&&
       (s.i===clinic||east&&map.cells[s.i].y>=8||east&&x<11||!east&&x>=11&&map.cells[s.i].y<=9);
     if(cross){
+      guidance=via;
       add('nextPost',state.bridge?'北の橋を渡る':'北の橋へ ・ 切符食いと戦う',()=>walkTo(via),true);
       add('marsh','南の毒沼を通る ・ 1歩 −2 HP',()=>walkTo(dest));
     }else if(recover){
+      guidance=clinic;
       add('nextPost',s.i===clinic?'無料で HP・MP を全回復':'治療所へ寄る ・ 無料',()=>s.i===clinic?playAction(()=>act(world,s),motionKey('heal')):walkTo(clinic),true);
       if(dest>=0)add('skipRest',next+'へ直行',()=>walkTo(dest));
     }else if(dest>=0){
@@ -1705,14 +1786,7 @@ function storyPanel(state,goal){
 function showStory(){
   const s=playing,state=isPost()?mailState(world,s):null,game=$('game'),ending=storyEnd(world,s);
   const line=s.message,goal=storyGoal(world,s);
-  if(s.battle||s.dialog||!s.hp){
-    const head=game.querySelector('h3');
-    const compact=document.createElement('div');compact.className='vitals';
-    compact.textContent='Lv.'+s.level+'　 HP '+s.hp+' / '+maxHP(s.level)+'　 MP '+s.mp+' / '+maxMP(s.level);
-    const tail=document.createElement('details');tail.innerHTML='<summary>旅の記録</summary>';
-    while(game.firstChild&&game.firstChild.nodeName!=='HR')tail.append(game.firstChild);
-    game.querySelector('hr')?.remove();head.remove();game.append(tail);game.prepend(compact);
-  }else{
+  if(!s.battle&&!s.dialog&&s.hp){
     const info=goal&&world.scenario.guide?storyPanel(state,goal):null;
     if(info)game.prepend(info);
     if(state&&info){
@@ -1741,7 +1815,7 @@ function cover(){
   $('dialogBody').innerHTML='<canvas id="mailSky" width="640" height="480"></canvas>'+
     '<div class="letterSheet">'+(isPost()?'<div class="postSeal">始発の町<br>05 ∙ 59</div>':'')+'<span class="folio">'+escapeHtml(sc.kicker)+'</span>'+
     '<h1>'+escapeHtml(world.title)+'</h1><p>'+storyText(sc.tagline)+'</p>'+
-    '<button id="depart">'+escapeHtml(sc.startText||'冒険を始める')+'　▶</button><small>地図をクリックして移動　／　矢印キー・Enter</small></div>';
+    '<button id="depart">'+escapeHtml(sc.startText||'冒険を始める')+'　→</button><small>地図を押して移動　／　矢印キーで移動・Enterで調べる</small></div>';
   const sky=$('mailSky');
   if(sc.sky==='harbor')harborSky(sky);
   else {
@@ -1774,6 +1848,7 @@ $('dialog').addEventListener('cancel',e=>{if($('dialog').classList.contains('end
 setInterval(()=>{
   if(!document.hidden&&!walking&&map.studioArt&&!$('dialog').open&&!playing?.battle&&scale>=10)schedule();
 },150);
+setupWorkbench();
 boot();
 
 function stationTrack(g,w){

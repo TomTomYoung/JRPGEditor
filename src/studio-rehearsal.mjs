@@ -81,14 +81,17 @@ export function rehearsal(p,r,here,parent,media,pick,back){
     for(const [i,c] of m.cells.entries())if(eventAt(m,state,i)){
       const origin=eventOrigin(state,i),key=placeId(state.map,origin);
       const a=state.actors.find(a=>a.map===state.map&&a.source===origin);
-      tile(i,()=>media.actor(g,p,m,origin,state,ms,a?.dir,moving(key)),key);
+      tile(i,()=>{
+        if(i===state.i&&eventAt(m,state,i)?.type==='npc')g.translate(-5,0);
+        media.actor(g,p,m,origin,state,ms,a?.dir,moving(key));
+      },key);
     }
     activeParty(p,state).forEach((a,j)=>{
       const k='ally/'+a.id,t=state.trail[j]||(current?.key===k?{i:state.i,dir:'S'}:null);
       if(t)tile(t.i,()=>media.draw(g,memberArt(a.look,t.dir,moving(k)),-3,-6,30,30),k);
     });
     tile(state.i,()=>{
-      if(eventAt(m,state,state.i)?.type==='npc')g.translate(10,6);
+      if(eventAt(m,state,state.i)?.type==='npc')g.translate(9,5);
       media.heroSprite(g,{...p,heroArt:p.heroArt||memberArt('hero')},m,{...state,steps:moving('hero')},'walk');
     },'hero');
     if(current?.kind==='emote')tile(current.i,()=>{g.fillStyle='#ffecbd';g.fillRect(2,-14,20,16);g.fillStyle='#432539';g.font='bold 14px sans-serif';g.fillText(current.icon,7,-1)});

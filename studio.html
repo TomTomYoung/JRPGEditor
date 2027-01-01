@@ -3,35 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DQ1Editor Studio</title>
+<title>JRPGEditor Studio</title>
 <link rel="stylesheet" href="./src/studio.css">
 </head>
 <body>
 <header>
- <div class="brand"><span class="brandIcon" aria-hidden="true"><i></i></span> DQ1Editor <em>Studio</em><small>6</small></div>
- <span id="title"></span><span id="saved" class="muted edit"></span>
- <div class="row edit" id="files">
-  <button id="gallery">素材を使う</button><button id="postDemo">短編「あしたの消印」</button>
-  <button id="project">作品・入出力</button>
-  <button id="save">保存</button>
-  <button id="gameExport">ゲーム出力</button>
+ <div class="brand edit">
+  <svg class="studioMark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+   <rect width="36" height="36" rx="9" fill="#5541cc"/>
+   <path fill="#b8adff" d="M5 12h3v3h3v-3h3v16H5zm17 0h3v3h3v-3h3v16h-9z"/>
+   <path fill="#fff" d="M11 12h3V9h3V6h2v3h3v3h3v16h-5v-6h-4v6h-5z"/><path fill="#6353cf" d="M16 13h4v5h-4z"/>
+   <path fill="#ffcf64" d="M17 4h7v3h-7z"/>
+  </svg>
+  <b>JRPG<span>Editor</span></b><small>Studio</small>
  </div>
- <button id="playerSlots" class="playOnly" hidden>記録</button>
+ <div id="workName"><span class="playOnly" data-icon="mail"></span><span id="title"></span><span id="saved" class="edit"></span></div>
+ <div id="files" class="edit row">
+  <button id="postDemo" data-icon="mail">短編「あしたの消印」</button>
+  <button id="project" data-icon="folder">作品・入出力</button>
+  <button id="save" data-icon="save">保存</button>
+  <button id="gameExport" data-icon="export">ゲーム出力</button>
+ </div>
+ <button id="tone" class="edit"></button>
+ <button id="playerSlots" class="playOnly" data-icon="save" hidden>記録</button>
  <button id="play" class="main">▶ 試し歩き</button>
 </header>
 <main>
+ <nav id="dock" class="edit" aria-label="編集パネル">
+   <button data-dock="project" data-icon="map">作品・地図</button>
+   <button data-dock="brush" id="mobileBrush" data-icon="paint">地形</button>
+   <button data-dock="inspector" data-icon="layers">マス・検証</button>
+ </nav>
  <aside id="left" class="edit">
-  <section>
+  <section id="projectShelf">
    <h2 class="sectionLabel">作品データ</h2>
-   <button id="storyEditor" class="full storyOpen">物語・イベント</button>
-   <div class="bookLinks"><button id="partyBook">仲間</button><button id="goodsBook">アイテム</button><button id="combatBook">戦闘</button></div>
-   <div class="row mapHeading"><h2>世界の地図</h2><button class="small" id="createMap">＋ 地図</button></div>
+   <div class="bookLinks">
+    <button id="storyEditor">物語・イベント</button>
+    <button id="partyBook" data-icon="party">仲間</button>
+    <button id="goodsBook" data-icon="bag">アイテム</button>
+    <button id="combatBook" data-icon="battle">戦闘</button>
+   </div>
+   <div class="row mapHeading"><h2>地図 <span id="mapCount"></span></h2><button id="createMap">＋ 地図</button></div>
    <div id="maps"></div>
-   <button id="overview" class="full">全地図の接続図</button>
-   <button id="link" class="full">⇄ ２地点をつなぐ</button>
+   <div id="mapLinks"><button id="overview" data-icon="map">接続図</button><button id="link" data-icon="route" title="２地点をつなぐ">２地点をつなぐ</button></div>
   </section>
-  <section>
-   <h2>地形ブラシ</h2>
+  <section id="terrainShelf">
+   <div class="row"><h2>地形ブラシ</h2><button id="gallery">素材を使う</button></div>
    <div id="palette"></div>
    <label class="check"><input type="checkbox" id="sync" checked>通行・ダメージも設定</label>
    <button id="pixels" class="full">選択マスの絵を描く</button>
@@ -45,11 +62,14 @@
   <div id="tools" class="row edit">
    <button data-tool="select">選択</button><button data-tool="paint">塗る</button><button data-tool="rect">矩形</button><button data-tool="fill">塗りつぶし</button>
    <button data-tool="zone">出現地域</button><button data-tool="build">建築</button><button data-tool="start">開始位置</button><button data-tool="pick">スポイト</button>
-   <div class="row history"><button id="undo" aria-label="元に戻す" title="元に戻す Ctrl+Z">↶</button><button id="redo" aria-label="やり直す" title="やり直す Ctrl+Y">↷</button></div>
+   <div class="row history"><button id="undo" aria-label="元に戻す" data-icon="undo" title="元に戻す Ctrl+Z"></button><button id="redo" aria-label="やり直す" data-icon="redo" title="やり直す Ctrl+Y"></button></div>
   </div>
   <div id="bar" class="row">
-   <strong id="mapTitle"></strong><span id="size" class="muted"></span>
-   <div class="row zoom"><button id="minus" aria-label="縮小">−</button><button id="fit">全体</button><button id="plus" aria-label="拡大">＋</button></div>
+   <span data-icon="pin" class="place"></span><strong id="mapTitle"></strong><span id="size" class="muted"></span>
+   <div class="row zoom"><button id="minus" aria-label="縮小">−</button><button id="fit">全体</button><button id="plus" aria-label="拡大">＋</button>
+    <button class="edit" id="expandMap" data-icon="expand" title="地図を広く表示" aria-label="地図を広く表示" aria-pressed="false"></button>
+    <button class="playOnly" id="placeLabels" data-icon="eye" title="地図の名前表示を切り替える" aria-label="地図の名前表示" aria-pressed="true"></button>
+   </div>
   </div>
   <div id="viewport"><div id="space"><canvas id="map" tabindex="0" aria-label="編集地図。矢印で移動、Enterで選択または操作"></canvas></div></div>
   <div id="battleStage" hidden>
@@ -65,15 +85,15 @@
     <label class="check"><input type="checkbox" id="labels" checked>仕掛け名</label>
     <span id="xy"></span>
   </div>
-  <div id="notice" role="status"></div>
+  <div id="reading"><div id="notice" role="status"></div>
   <div class="playOnly" id="pad">
    <div id="sceneTransport" hidden>
     <progress id="sceneProgress" value="0" max="1"></progress>
     <div class="row"><small id="sceneClock"></small><button id="scenePause">一時停止</button><button id="sceneSpeed">1×</button><button id="sceneSkip">演出を送る</button></div>
    </div>
-   <div id="playerPad" class="row"><button data-dir="W">←</button><button data-dir="N">↑</button><button data-dir="S">↓</button><button data-dir="E">→</button><button id="inspect" class="main">調べる</button></div>
+   <div id="playerPad" class="row"><button data-dir="W" aria-label="左に歩く">←</button><button data-dir="N" aria-label="上に歩く">↑</button><button data-dir="S" aria-label="下に歩く">↓</button><button data-dir="E" aria-label="右に歩く">→</button><button id="inspect" class="main">調べる</button></div>
   </div>
- </div>
+ </div></div>
  <aside id="right">
   <div class="edit">
    <nav class="row" id="tabs"><button data-tab="route">検証</button><button data-tab="cell">マス</button><button data-tab="list">仕掛け</button><button data-tab="settings">設定</button></nav>
