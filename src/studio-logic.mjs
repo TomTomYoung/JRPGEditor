@@ -1,3 +1,4 @@
+import { storyTick } from './studio-story.mjs';
 // Choice edges are traversed only on a player action, even in a cyclic graph.
 export function checkTree(nodes){
   if(!Array.isArray(nodes)||nodes.length>64)throw Error('会話は64場面までです。');
@@ -24,7 +25,13 @@ export function speak(s,tree){
   s.dialog=structuredClone(tree);s.node=0;
   s.message+='　'+tree[0].say;
 }
-export function choose(s,index){
+export function choose(s,index,p){
+  if(!s.dialog)return;
+  const picked=answers(s)[index];
+  answerNode(s,index);
+  if(picked)storyTick(p,s,'choice');
+}
+function answerNode(s,index){
   if(!s.dialog)return;
   const a=answers(s)[index];
   if(!a&&index!==-1)return;

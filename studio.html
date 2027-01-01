@@ -17,12 +17,14 @@
   <button id="save">保存</button>
   <button id="gameExport">ゲーム出力</button>
  </div>
+ <button id="playerSlots" class="playOnly" hidden>記録</button>
  <button id="play" class="main">▶ 試し歩き</button>
 </header>
 <main>
  <aside id="left" class="edit">
   <section>
    <div class="row"><h2>世界の地図</h2><button class="small" id="createMap">＋ 地図</button></div>
+   <button id="storyEditor" class="full storyOpen">物語・イベント</button>
    <div id="maps"></div>
    <button id="overview" class="full">全地図の接続図</button>
    <button id="link" class="full">⇄ ２地点をつなぐ</button>
@@ -76,7 +78,7 @@
  </aside>
 </main>
 <dialog id="dialog"><div id="dialogBody"></div></dialog>
-<input type="file" accept=".json,application/json" id="load" hidden>
+<input type="file" accept=".json,.html,application/json,text/html" id="load" hidden>
 <img id="actor" src="./assets/characters/hero-generated-r001/generated-32/atlas.png" hidden alt="">
 <img id="citizen" src="./assets/characters/villager-generated-r001/generated-32/atlas.png" hidden alt="">
 <div hidden id="artData"></div>

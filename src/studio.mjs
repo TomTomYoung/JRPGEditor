@@ -1,3 +1,7 @@
+import { harbor,harborSky } from './studio-harbor.mjs';
+import { storyGoal,storyEnd,storyGate,moveStoryEvent,storyPoint,storyIssues } from './studio-story.mjs';
+import { editScenario } from './studio-scenario-ui.mjs';
+import { storyDirection } from './studio-play.mjs';
 import { checkTree,answers,choose } from './studio-logic.mjs';
 import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
 import { valley, journeyChallenge } from './studio-demo.mjs';
@@ -9,7 +13,8 @@ import { painter,hero } from './studio-art.mjs';
 import { registerRoster,artKey,motionKey,skyKey,missingArtwork } from './studio-library.mjs';
 import { makeGallery,browseArt } from './studio-gallery.mjs';
 import { postmark,mailState } from './studio-post.mjs';
-import { bundleParts,pack,seedGame,installArt } from './studio-pack.mjs';
+import { gameSlots } from './studio-saves.mjs';
+import { bundleParts,pack,seedGame,installArt,readStudioFile } from './studio-pack.mjs';
 
 const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
 const field=$('map'),ctx=field.getContext('2d'),vp=$('viewport');
@@ -90,13 +95,13 @@ function historyMove(src,dest){
 on('undo',()=>historyMove(undo,redo));on('redo',()=>historyMove(redo,undo));
 function switchMap(m,i=spawn(m),nextTab=tab){
   if(!noDraft()||playing)return;
-  if(m!==map){zoom=0;pickRoute=null;if(tool==='route')tool='select'}
+  if(m!==map){if(tool==='moveEvent')tool='select';zoom=0;pickRoute=null;if(tool==='route')tool='select'}
   map=m;selected=i;tab=nextTab;refresh();centerOn(i);
 }
 function setTool(t){
   if(!noDraft()||playing)return;
   artBrush=null;tool=t;if(t!=='link')linkFrom=null;if(t!=='route')pickRoute=null;
-  const tips={zone:'囲んだ範囲に出現表と遭遇率を設定します。地形や仕掛けは変わりません。',build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
+  const tips={moveEvent:'移動先の空きマスを選んでください。会話・素材・物語の参照も移動します。Esc で中止。',zone:'囲んだ範囲に出現表と遭遇率を設定します。地形や仕掛けは変わりません。',build:'ドラッグで３×３以上の範囲を囲みます。壁と床だけの部屋か、室内地図つきの家を選べます。',select:'マスを選ぶと、通行・仕掛けの設定が開きます。右クリックで選択に戻ります。',paint:'ドラッグで塗ります。既存の仕掛けは残します。',fill:'同じ地形のつながった範囲を塗ります。',rect:'左上から右下へドラッグして一括で塗ります。',start:'開始位置にしたいマスを選んでください。',link:'入口を選び、地図を切り替えて出口を選びます。既存の仕掛けは保護します。',route:'検査する道の出発点と目的地を順に選んでください。',pick:'地図から地形を選びます。'};
   message(tips[t]);toolbar();draw();
 }
 function toolbar(){
@@ -202,7 +207,7 @@ function draw(){
   }
   for(const i of visible)if(map.cells[i].event)tile(i,()=>{if(!gallery.actor(ctx,world,map,i,playing,performance.now()))pen.event(i,playing,$('citizen'))});
   if(playing)tile(playing.i,()=>{
-    if(map.cells[playing.i].event?.type==='npc'&&isPost())ctx.translate(10,6);
+    if(map.cells[playing.i].event?.type==='npc'&&world.scenario)ctx.translate(10,6);
     if(!gallery.heroSprite(ctx,world,map,playing,pose))hero(ctx,playing,$('actor'))});
   function frame(i,color,fill=false){
     if(i==null||i<0)return;
@@ -211,6 +216,14 @@ function draw(){
     if(fill){ctx.fillStyle=color+'55';ctx.fillRect(x,y,scale,scale)}
   }
   if(!playing){
+    if(world.scenario){
+      const spots=new Set(world.scenario.rules.filter(r=>['use','touch','choice','win'].includes(r.trigger)).map(r=>r.at));
+      for(const i of visible)if(spots.has(storyPoint(map,i))){
+        const [x,y]=loc(i),size=Math.min(9,scale*.36);
+        ctx.fillStyle='#0b282b';ctx.fillRect(x+2,y+2,size+2,size+2);
+        ctx.fillStyle='#60ffcf';ctx.fillRect(x+3,y+3,size,size);
+      }
+    }
     frame(spawn(map),'#80ceff');frame(selected,'#ffe697');
     if(preview)for(const i of preview)frame(i,'#98ffdc',true);
     if(linkFrom?.m===map)frame(linkFrom.i,'#98ffdc',true);
@@ -231,7 +244,7 @@ function draw(){
 }
 function eventTitle(e){
   if(portal(e))return '↗ '+(byId(world,e.to_map)?.metadata.name||e.to_map);
-  return e.npc_id||e.battle_id||e.shop_id||eventNames[e.type];
+  return e.npc_id||e.battle_id||e.shop_id||e.caption||eventNames[e.type];
 }
 function point(e){
   const r=field.getBoundingClientRect();
@@ -264,6 +277,9 @@ function activate(i){
   const c=map.cells[i];
   if(playing?.dialog)return;
   if(playing){walkTo(i);return}
+  if(tool==='moveEvent'){
+    change(()=>{moveStoryEvent(world,map,selected,i);selected=i;tool='select';resumable=null},'仕掛けと参照先を移動しました。');return;
+  }
   if(tool==='link'){
     if(!c.passable||c.event){message('歩行可能で、仕掛けのないマスを選んでください。',true);return}
     if(!linkFrom){linkFrom={m:map,i};message('出口を選んでください。左の地図一覧で別の地図へ移れます。');draw();return}
@@ -353,7 +369,10 @@ function refresh(){
   const battle=!!playing?.battle&&!!playing.hp;
   vp.hidden=$('bar').hidden=$('pad').hidden=battle;$('battleStage').hidden=!battle;
   gallery.frame($('notice'),playing?world.frameSize:null);
-  if(playing){showGame();if(isPost())showMail();layout();return}
+  if(playing){showGame();if(world.scenario)showStory();layout();return}
+  const issues=storyIssues(world);
+  $('storyEditor').textContent='物語・イベント'+(issues.length?'　! '+issues.length:'');
+  $('storyEditor').classList.toggle('warn',!!issues.length);
   updatePaths();mapsList();palette();toolbar();layout();
   const panel=$('panel');panel.replaceChildren();panel.oninput=()=>{formChanged=true};
   if(tab==='route')routePanel();
@@ -416,11 +435,14 @@ function actions(fn){
 function cellPanel(){
   const c=map.cells[selected],e=c.event||{},n=note(world,map,selected)||{},panel=$('panel');
   panel.innerHTML='<h3>'+materials[c.terrain][0]+' '+coord(c)+'</h3>'+btn('atPlay','ここから試し歩き')+
+    row(btn('storyHere','イベント編集'),e.type?btn('moveEvent','仕掛けを移動'):'')+
     check('passable','このマスを歩ける',c.passable)+row(num('damage','１歩のダメージ',cost(c)),input('encounter','遭遇率 0〜255',c.encounter_rate??'','number','min="0" max="255" step="1"'))+
     '<small>空欄は地図の遭遇率を使います。</small>'+select('cellZone','出現地域',zoneChoices(c),c.encounter_zone||'')+
     (map.gameplay.encounter_enabled?'':'<small>この地図の通常戦は設定でオフになっています。</small>')+'<hr>'+select('event','仕掛け',{'':'なし',...eventNames},e.type||'')+
     '<div id="fields"></div><hr>';
   on('atPlay',()=>startPlay(map,selected));
+  on('storyHere',()=>openScenario(true));
+  if(e.type)on('moveEvent',()=>setTool('moveEvent'));
   const drafts={};
   let lastKind=e.type||'';
   function fields(t){
@@ -431,7 +453,7 @@ function cellPanel(){
       input('give','渡す品',a.give)+check('exchange','依頼達成時にだけ渡す',a.exchange)+input('need','依頼品（受け取る品）',a.need)+num('reward','達成時の報酬 G',a.reward||0)+text('after','達成後の会話',a.after);
     if(t==='chest')h=input('item','中身',old.item_id)+num('gold','お金 G',old.gold||0)+select('chestGear','装備品',{'':'なし',...names(world.combat.gear)},a.gear||'');
     if(t==='door')h='<p>「通行証」または magic_key を持つ人だけが通れます。</p>';
-    if(t==='sign')h=text('speech','看板の文章',a.text||old.text_id);
+    if(t==='sign')h=input('caption','地図上の表示名',old.caption||'')+text('speech','看板の文章',a.text||old.text_id);
     if(['inn','healer'].includes(t))h=num('price','回復料金 G',old.price??5);
     if(['boss','shop'].includes(t))h=input('name','名前',old.battle_id||old.shop_id||(t==='boss'?'番獣':'薬草屋'))+(t==='boss'?select('bossFoe','強さ・姿',names(bestiary(world)),a.foe||basicId):'<small>薬草１個 5 G と登録装備を販売します。</small>');
     if(t==='quest_flag')h=input('flag','フラグ名',old.flag_id||'flag')+check('flagValue','有効にする',old.value!==false);
@@ -464,7 +486,7 @@ function cellPanel(){
       ev.npc_id=value('who')||'村人';Object.assign(data,{text:value('speech'),after:value('after'),give:value('give'),need:value('need'),reward:number('reward')});
     }
     if(t==='chest'){ev.item_id=value('item');ev.gold=number('gold');data.gear=value('chestGear')}
-    if(t==='sign'){ev.text_id=ev.text_id||'sign_'+selected;data.text=value('speech')}
+    if(t==='sign'){ev.caption=value('caption');ev.text_id=ev.text_id||'sign_'+selected;data.text=value('speech')}
     if(t==='door')ev.requires_item='magic_key';
     if(t==='shop')ev.shop_id=value('name')||'薬草屋';
     if(t==='boss'){data.foe=value('bossFoe');ev.battle_id=value('name')||monster(world,data.foe).name}
@@ -557,6 +579,13 @@ function showGame(){
   }
   h+=btn('heal','薬草を使う')+btn('backStep','ひとつ前の操作に戻る');
   if(s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
+  if(!embedded&&world.scenario){
+    const counters=(s.counters||[]).map(([k,v])=>k+' = '+v).join(' ／ ');
+    h+='<details id="storyWatch" open><summary>イベント確認</summary>'+
+      '<small>直前の実行　'+escapeHtml(s.storyTrace?.join(' → ')||'なし')+'</small>'+
+      '<small>変数　'+escapeHtml(counters||'なし')+'</small>'+
+      '<small>実行済み　'+escapeHtml(world.scenario.rules.filter(r=>s.completed?.includes(r.id)).map(r=>r.name).join('、')||'なし')+'</small></details>';
+  }
   $('game').innerHTML=h;
   if(world.badge){const mark=$('badge');mark.hidden=false;const img=gallery.imageOf(world.badge);
     const stamp=()=>gallery.draw(mark.getContext('2d'),world.badge);
@@ -578,8 +607,8 @@ function showGame(){
     b.onclick=()=>playAction(()=>buy(world,s,g.id));
   }
   if(s.dialog){
-    answers(s).forEach((a,i)=>on('answer'+i,()=>playAction(()=>choose(playing,i))));
-    on('stopTalk',()=>playAction(()=>choose(playing,-1)));
+    answers(s).forEach((a,i)=>on('answer'+i,()=>playAction(()=>choose(playing,i,world))));
+    on('stopTalk',()=>playAction(()=>choose(playing,-1,world)));
   }
   $('heal').disabled=!!s.dialog||!s.hp||!s.items.includes('薬草');$('backStep').disabled=!rewind.length;
   $('inspect').disabled=!!s.dialog||!!s.battle||!s.hp;
@@ -629,15 +658,15 @@ function playAction(fn,fx=''){
 function startPlay(m=byId(world,world.entry),i=spawn(m),resume=false,snapshot=null){
   if(!noDraft())return;
   const state=snapshot?structuredClone(snapshot):resume?resumable:begin(world,m,i);
-  document.body.classList.toggle('postal',isPost());
+  document.body.classList.toggle('postal',!!world.scenario);
   if(!playing)editView={map,selected,tab,zoom,left:vp.scrollLeft,top:vp.scrollTop};
   playing=state;resumable=null;if(!resume)rewind.length=0;
   document.body.classList.add('playing');linkFrom=pickRoute=null;tool='select';
   zoom=0;renderPlay();
 }
 function leavePlay(){
-  if(embedded){if(!isPost()||confirm('この配達をやり直しますか？')){startPlay();if(isPost())cover()}return}
-  resumable=isPost()&&mailState(world,playing).ending?null:playing;playing=null;
+  if(embedded){if(!world.scenario||confirm('最初からやり直しますか？')){startPlay();if(world.scenario?.cover)cover()}return}
+  resumable=storyEnd(world,playing)?null:playing;playing=null;
   ({map,selected,tab,zoom}=editView);
   document.body.classList.remove('playing','postal');refresh();vp.scrollLeft=editView.left;vp.scrollTop=editView.top;
   message('編集に戻りました。現在位置が通れる限り、変更後も続きから再開できます。');
@@ -689,6 +718,10 @@ function blankDialog(replace){
   if(!noDraft())return;
   modal(replace?'新しい作品':'地図を追加',input('newName',replace?'作品名・最初の地図名':'地図名','無題の地図')+
     select('mapType','種類',types,'overworld')+row(num('width','幅',23,256,1),num('height','高さ',15,256,1))+btn('create','作成','main'));
+  if(replace){
+    $('create').insertAdjacentHTML('afterend','<hr>'+btn('harborKit','分岐つきのひな形で作成')+'<small>「ふたつの灯」　港の地図と会話、変数、2つの結末入り。入力した作品名を使います。地図は19×13固定です。</small>');
+    dialogAction('harborKit',()=>replaceProject(harbor(value('newName')==='無題の地図'?'':value('newName'))));
+  }
   dialogAction('create',()=>{
     const name=value('newName')||'無題の地図';let n=1;
     while(byId(world,'map'+n))n++;
@@ -718,7 +751,7 @@ on('save',()=>{
 on('project',()=>{
   if(!noDraft())return;
   modal('作品・入出力',input('projectTitle','作品名',world.title)+btn('rename','作品名を反映')+'<hr>'+
-    btn('openProject','作品を開く（JSON）','main')+btn('importMap','既存の地図を追加（通常・統合JSON）')+
+    btn('openProject','作品を開く（JSON・ゲームHTML）','main')+btn('importMap','既存の地図を追加（通常・統合JSON）')+
     btn('exportMap','現在の地図だけを統合v2で保存')+
     '<p class="muted">地図単体では会話本文・報酬・検査区間・独自の絵を引き継げません。旧版の画像レイヤーは保持し、合成済み画像があれば表示します。旧版の絵番号は残し、背景は地形から描画します。</p><hr>'+
     row(btn('blank','新しい作品'),btn('example','見本を開く'))+
@@ -735,12 +768,13 @@ $('load').onchange=async e=>{
   const f=e.target.files[0],mode=e.target.dataset.mode,token=++requestNo,old=serial;
   e.target.value='';if(!f)return;
   try{
-    if(f.size>fileCap)throw Error('24MB以下のJSONを選んでください。');
-    const data=JSON.parse(await f.text());
+    const html=mode==='openProject'&&/\.html?$/i.test(f.name);
+    if(f.size>(html?96*1024*1024:fileCap))throw Error('24MB以下のJSONか96MB以下のゲームHTMLを選んでください。');
+    const data=readStudioFile(await f.text());
     if(token!==requestNo||serial!==old||!$('dialog').open||!$('openProject'))return;
     if(mode==='openProject'){
       if(data.format!=='dq1editor-studio')throw Error('地図ファイルは「既存の地図を追加」で開いてください。');
-      replaceProject(readProject(data),true);return;
+      replaceProject(readProject(data),!html);return;
     }
     const m=checkMap(data);
     if(byId(world,idOf(m)))throw Error('同じ地図IDがすでにあります。別の作品に追加してください。');
@@ -785,7 +819,7 @@ async function exportGame(){
   if(!noDraft()||loading)return;
   const snapshot=serial,name=world.title;
   try{
-    begin(world);
+    storyGate(world);begin(world);
     loading=true;$('gameExport').disabled=true;
     const source=template||pack(await Promise.all(bundleParts.map(async path=>{
       const r=await fetch('./'+path);
@@ -800,6 +834,32 @@ async function exportGame(){
   }catch(e){warn(e)}finally{loading=false;$('gameExport').disabled=false}
 }
 $('gameExport').onclick=exportGame;
+let records;
+function recordsDialog(fromCover=false){
+  if(!records||walking)return;
+  const list=records.list();
+  const label=s=>byId(world,s.map).metadata.name+'　Lv.'+s.level+'　'+s.steps+' 歩';
+  $('dialog').className='recordBook';
+  modal('冒険の記録','<small>この端末の同じブラウザー・同じ場所のゲームで使えます。移動、会話、戦闘の間は保存できません。</small>'+
+    list.map((rec,i)=>'<hr><strong>記録 '+(i+1)+'</strong><p>'+escapeHtml(rec?label(rec.state):'空き')+'</p>'+
+      (rec?'<small>'+escapeHtml(new Date(rec.time).toLocaleString('ja-JP'))+'</small>':'')+
+      row(fromCover?'':btn('record'+i,rec?'上書き':'ここに保存'),rec?btn('recall'+i,'続きから','main'):'')).join(''));
+  list.forEach((rec,i)=>{
+    if(!fromCover){
+      $('record'+i).disabled=!!playing.dialog||!!playing.battle||!playing.hp;
+      dialogAction('record'+i,()=>{
+        if(rec&&!confirm('記録 '+(i+1)+' を上書きしますか？'))return;
+        records.save(i+1,playing);closeModal();message('記録 '+(i+1)+' に保存しました。');
+      });
+    }
+    if(rec)dialogAction('recall'+i,()=>{
+      if(!fromCover&&!confirm('記録 '+(i+1)+' に戻りますか？'))return;
+      closeModal();startPlay(undefined,undefined,false,rec.state);
+    });
+  });
+  if(fromCover)on('close',()=>{closeModal();cover()});
+}
+on('playerSlots',()=>recordsDialog());
 function boot(){
   let feedback='南に橋を架けて経路を比べるか、「試し歩き」で町の鐘守に会いに行きましょう。';
   if(embedded)world=readProject(embedded);
@@ -813,7 +873,10 @@ function boot(){
     if(playing)gallery.frame($('notice'),world.frameSize);
     const misses=missingArtwork(world,lib);if(misses.length)message('未登録の素材 '+misses.slice(0,3).join('、'),true);
   }).catch(warn);
-  if(embedded){document.title=world.title;startPlay();if(isPost())cover();return}
+  if(embedded){
+    document.title=world.title;records=gameSlots(world,serial,location.pathname);
+    $('playerSlots').hidden=false;startPlay();if(world.scenario?.cover)cover();return;
+  }
   $('saved').textContent='編集時に自動保存';refresh();message(feedback);
 }
 
@@ -1159,7 +1222,7 @@ function journeyEdit(loc){
   closeModal();setTool('select');switchMap(byId(world,loc.map),loc.i,'cell');
   if(innerWidth<861)$('center').scrollIntoView({block:'start'});
 }
-function adventureDialog(){
+function adventureDialog(ending){
   if(!noDraft())return;
   const cat=adventureCatalog(world),saved=world.adventure;
   const chosen={map:idOf(map),i:selected};
@@ -1171,6 +1234,10 @@ function adventureDialog(){
       pref={goals:saved.goals,style:o.style,runs:o.runs,services:o.services,finish:saved.home?cat.start:o.finish};
     }catch{warning='保存した目標か到着地点が見つかりません。現在の条件を選び直してください。'}
   }
+  const targetEnd=cat.goals.find(g=>g.kind==='ending'&&g.key===(ending??0));
+  if(targetEnd&&(ending!==undefined||!saved)){
+    pref.goals=[targetEnd.id];pref.finish=null;pref.runs=1;warning='';
+  }
   const finishList={home:'開始マスに帰還',any:'達成した場所で終了',picked:'選択マス ・ '+journeyPlace(chosen)};
   if(pref.finish)finishList.saved='指定地点 ・ '+journeyPlace(pref.finish);
   const end=!pref.finish?'any':saved?.home||(!saved&&cat.defaults.length)?'home':'picked';
@@ -1178,7 +1245,7 @@ function adventureDialog(){
   if(selectedEnd!=='saved')delete finishList.saved;
   const picked=new Set(pref.goals);
   const goals=cat.goals.map((g,i)=>'<label class="goalRow"><input type="checkbox" data-mission="'+i+'" '+(picked.has(g.id)?'checked':'')+'><span>'+
-    escapeHtml(g.label)+'<small>'+goalKinds[g.kind]+' ・ '+escapeHtml(journeyPlace(g))+'</small></span></label>').join('');
+    escapeHtml(g.label)+'<small>'+goalKinds[g.kind]+(g.kind==='ending'?' ・ 1つずつ検証':' ・ '+escapeHtml(journeyPlace(g)))+'</small></span></label>').join('');
   modal('冒険全体の攻略検証','<div class="journeyGrid"><div id="journeyControls">'+
     '<small>出発　'+escapeHtml(journeyPlace(cat.start))+'</small><h4>達成条件 <span id="goalCount"></span></h4>'+
     '<div class="row"><button class="small" id="requiredOnly">依頼のみ</button><button class="small" id="allGoals">全部</button><button class="small" id="clearGoals">解除</button></div>'+
@@ -1204,9 +1271,16 @@ function adventureDialog(){
     $('goalCount').textContent=boxes.filter(b=>b.checked).length+' 件';
     root.innerHTML='<p class="muted">選んだ目標をすべて達成して、指定地点まで生きて進める手順を探します。設定を確認して「検証を開始」を押してください。</p>';
   }
-  $('journeyControls').onchange=changed;
+  $('journeyControls').onchange=e=>{
+    const chosen=boxes.indexOf(e.target);
+    if(chosen>=0&&e.target.checked&&cat.goals[chosen].kind==='ending'){
+      boxes.forEach((b,i)=>{if(i!==chosen&&cat.goals[i].kind==='ending')b.checked=false});
+      $('journeyEnd').value='any';
+    }
+    changed();
+  };
   for(const id of ['requiredOnly','allGoals','clearGoals'])on(id,()=>{
-    boxes.forEach((b,i)=>b.checked=id==='allGoals'||(id==='requiredOnly'&&cat.goals[i].kind==='paid'));changed();
+    boxes.forEach((b,i)=>b.checked=id==='allGoals'&&cat.goals[i].kind!=='ending'||(id==='requiredOnly'&&cat.goals[i].kind==='paid'));changed();
   });
   dialogAction('journeySave',()=>{
     const options=settings();adventureConfig(world,cat,options);
@@ -1376,6 +1450,19 @@ function chooseArtwork(){
   });
 }
 on('gallery',chooseArtwork);
+function openScenario(here=false){
+  if(playing||!noDraft())return;
+  editScenario(world,map,selected,$('dialog'),here,(scenario,title,test)=>{
+    const draft={...world,title,scenario};
+    writeProject(draft);
+    if(test){storyGate(draft);begin(draft)}
+    closeModal();
+    change(()=>{world.scenario=scenario;world.title=title;resumable=null},'物語を反映しました。試し歩きでイベントと分岐を確認できます。');
+    if(typeof test==='object')adventureDialog(test.ending);
+    else if(test){startPlay();if(scenario.cover)cover()}
+  },gallery);
+}
+on('storyEditor',()=>openScenario());
 on('postDemo',()=>{if(noDraft())replaceProject(postmark())});
 const isPost=()=>world.story?.id==='postmark'&&!!world.story.points;
 function poseFor(name,ms){
@@ -1385,7 +1472,7 @@ function poseFor(name,ms){
 async function walkTo(i){
   if(!playing||walking||playing.battle||playing.dialog||!playing.hp)return;
   const s=playing,path=route(map,s.i,i,hasPass(s));
-  if(!isPost()||path.length<=1||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!world.scenario||path.length<=1||matchMedia('(prefers-reduced-motion: reduce)').matches){
     playAction(()=>travel(world,s,i));return;
   }
   walking=true;document.body.classList.add('walking');
@@ -1393,12 +1480,13 @@ async function walkTo(i){
   const before=rewind.at(-1);
   try{
     pose='walk';clearTimeout(poseTimer);
+    let stopped=false;
     for(const j of path.slice(1)){
-      if(!step(world,s,j))break;
+      if(!step(world,s,j)){stopped=true;break}
       draw();centerOn(j);
       await new Promise(done=>setTimeout(done,Math.min(90,1550/path.length)));
     }
-    if(!s.battle&&s.hp)travel(world,s,i);
+    if(!stopped&&!s.battle&&s.hp)travel(world,s,i);
     poseFor(s.items.length!==before.items.length?'item':'',450);
     renderPlay();
     if(before.map!==s.map&&!matchMedia('(prefers-reduced-motion: reduce)').matches)field.animate([{opacity:.25},{opacity:1}],{duration:220});
@@ -1411,22 +1499,28 @@ function playEffect(key){
   cv.style.left=b.x-a.x+(c.x-baseX+.5)*scale+'px';cv.style.top=b.y-a.y+(c.y-baseY+.35)*scale+'px';
   cv.style.width=Math.min(160,2.4*scale)+'px';
 }
-function mailPanel(state){
+function storyPanel(state,goal){
   const s=playing,box=document.createElement('section');
   box.className='delivery';
-  const phase=state.reply?'復路':state.letter?'往路':'集荷';
-  box.innerHTML='<small>午前 5:59　 /　'+phase+'</small><h3>'+escapeHtml(state.goal)+'</h3>';
+  const phase=state?(state.reply?'復路':state.letter?'往路':'集荷'):'次の目的';
+  box.innerHTML='<small>'+(state?'午前 5:59　 /　':'')+phase+'</small><h3>'+escapeHtml(goal.name)+'</h3>';
   if(!s.battle&&s.hp&&!s.dialog){
-    const at=key=>world.story.points[key]?.[1];
-    const dest=map.cells.findIndex(c=>c.event&&eventTitle(c.event).includes(state.next));
+    const at=key=>world.story?.points?.[key]?.[1];
+    const dest=storyDirection(world,s,goal),cell=map.cells[dest];
+    const next=cell?.event?eventTitle(cell.event):cell?coord(cell):'';
     const add=(id,label,action,main=false)=>{
       const b=document.createElement('button');b.className=main?'full main':'full';b.id=id;b.textContent=label;
       b.onclick=action;box.append(b);
     };
     const hint=text=>{const small=document.createElement('small');small.textContent=text;box.append(small)};
+    if(!state){
+      if(dest>=0)add('nextPost','▶　'+next+'へ',()=>walkTo(dest),true);
+      else if(goal.target)hint('今の位置と持ち物では目的地への経路がありません。');
+      return box;
+    }
     const east=state.letter&&!state.reply;
     const via=at('toll'),x=map.cells[s.i].x;
-    const cross=s.map==='pass'&&map.cells[via]&&(east?x<9:x>11);
+    const cross=dest>=0&&s.map==='pass'&&map.cells[via]?.event?.type==='boss'&&(east?x<9:x>11);
     const clinic=at('clinic'),needRest=s.hp<maxHP(s.level)||s.mp<maxMP(s.level);
     const recover=s.map==='vault'&&needRest&&map.cells[clinic]?.event?.type==='healer'&&
       (s.i===clinic||east&&map.cells[s.i].y>=8||east&&x<11||!east&&x>=11&&map.cells[s.i].y<=9);
@@ -1435,9 +1529,9 @@ function mailPanel(state){
       add('marsh','南の毒沼を通る ・ 1歩 −2 HP',()=>walkTo(dest));
     }else if(recover){
       add('nextPost',s.i===clinic?'無料で HP・MP を全回復':'治療所へ寄る ・ 無料',()=>s.i===clinic?playAction(()=>act(world,s),motionKey('heal')):walkTo(clinic),true);
-      if(dest>=0)add('skipRest',state.next+'へ直行',()=>walkTo(dest));
+      if(dest>=0)add('skipRest',next+'へ直行',()=>walkTo(dest));
     }else if(dest>=0){
-      add('nextPost','▶　'+state.next+'へ',()=>walkTo(dest),true);
+      add('nextPost','▶　'+next+'へ',()=>walkTo(dest),true);
     }
     if(s.map==='pass'&&!state.flute){
       add('lost','北の森の宝箱を探す',()=>walkTo(at('flute')));
@@ -1459,20 +1553,9 @@ function mailPanel(state){
   }
   return box;
 }
-function showMail(){
-  const s=playing,state=mailState(world,s),game=$('game');
-  const line=s.message;
-  if(line.endsWith('に到着。もう一度調べると足元の仕掛けを使えます。')){
-    const intro={
-      post:'局長が仕分けを止めた。机には、消印のない青い封筒が一通。',
-      platform:state.reply?'駅の時計はまだ五時五十九分。ニナが広場で待っている。':'峠へは町の東から。駅前の売店では旅の装備を買える。',
-      pass:state.reply?'川向こうに駅の屋根が見える。北の橋からなら、沼に入らずに戻れる。':'橋のたもとで、何かが硬いものを噛んでいる。足元には、食いちぎられた切符の山。',
-      vault:state.reply?'振り子が小さく揺れ始めた。町へ戻ろう。':'歯車の音がしない。振り子の奥で、白衣の治療師が手招きしている。',
-      clock:'「あと一分。もう一分だけだ」　父の声がする。巨人の体が、またひとまわり大きくなった。'
-    };
-    message(intro[s.map]||line);
-  }
-  if(!s.steps&&!s.met.length)message('午前五時五十九分。時計が止まって、もう三時間。駅前のニナが、郵便鞄を見つけて手を振った。');
+function showStory(){
+  const s=playing,state=isPost()?mailState(world,s):null,game=$('game'),ending=storyEnd(world,s);
+  const line=s.message,goal=storyGoal(world,s);
   if(s.battle||s.dialog||!s.hp){
     const head=game.querySelector('h3');
     const compact=document.createElement('div');compact.className='vitals';
@@ -1481,49 +1564,61 @@ function showMail(){
     while(game.firstChild&&game.firstChild.nodeName!=='HR')tail.append(game.firstChild);
     game.querySelector('hr')?.remove();head.remove();game.append(tail);game.prepend(compact);
   }else{
-    const info=mailPanel(state);game.prepend(info);
-    if(line==='話を終えました。'&&state.stamp)message('青い封筒に、'+state.stamp+'を押した。時計塔へは町の東から峠を越えていく。');
-    if(line==='すでに倒した。'&&state.bridge&&s.map==='pass')message('北の橋に、切符食いの姿はもうない。');
-    if(line==='足元を調べられます。'&&map.cells[s.i].event?.type==='healer')message('治療師「ここで休んでいって。お代はいりません」');
-    if(map.cells[s.i].event?.type==='healer')$('useHere').hidden=true;
-    if(['shop','inn'].includes(map.cells[s.i].event?.type)){
-      const purchases=[$('useHere'),...game.querySelectorAll('[id^="buy_"]')].filter(Boolean);
-      const legend=game.querySelector('h4');
-      info.after(...purchases);
-      if(legend?.textContent==='買って装備')legend.remove();
+    const info=goal&&world.scenario.guide?storyPanel(state,goal):null;
+    if(info)game.prepend(info);
+    if(state&&info){
+      if(line==='話を終えました。'&&state.stamp)message('青い封筒に、'+state.stamp+'を押した。時計塔へは町の東から峠を越えていく。');
+      if(line==='すでに倒した。'&&state.bridge&&s.map==='pass')message('北の橋に、切符食いの姿はもうない。');
+      if(line==='足元を調べられます。'&&map.cells[s.i].event?.type==='healer')message('治療師「ここで休んでいって。お代はいりません」');
+      if(map.cells[s.i].event?.type==='healer')$('useHere').hidden=true;
+      if(['shop','inn'].includes(map.cells[s.i].event?.type)){
+        const purchases=[$('useHere'),...game.querySelectorAll('[id^="buy_"]')].filter(Boolean);
+        const legend=game.querySelector('h4');
+        info.after(...purchases);
+        if(legend?.textContent==='買って装備')legend.remove();
+      }
+      if(!ending&&s.map==='vault'&&s.i===world.story.points.clinic?.[1]&&s.hp<maxHP(s.level))message('治療師「時の流れが細いわ。ここで休んでいって。お代はいりません」');
     }
-    if(!state.ending&&s.map==='vault'&&s.i===indexAt(map,12,9)&&s.hp<maxHP(s.level))message('治療師「時の流れが細いわ。ここで休んでいって。お代はいりません」');
   }
   $('right').scrollTop=0;
-  if(state.ending&&!$('dialog').open&&s.hp&&!s.battle&&!s.dialog)epilogue(state);
+  if(ending&&!$('dialog').open)epilogue(ending,state);
+
 }
+const storyText=v=>escapeHtml(v).replaceAll('\n','<br>');
 function cover(){
-  const dialog=$('dialog');
+  const dialog=$('dialog'),sc=world.scenario;
+  if(dialog.open)return;
   dialog.className='bookCover';
   $('dialogBody').innerHTML='<canvas id="mailSky" width="640" height="480"></canvas>'+
-    '<div class="letterSheet"><div class="postSeal">始発の町<br>05 ∙ 59</div><span class="folio">鉄道郵便　　第一便</span>'+
-    '<h1>'+escapeHtml(world.title)+'</h1><p>六時の汽車で、娘は町を出る。<br>五時五十九分で、父は時計を止めた。</p>'+
-    '<button id="depart">配達を始める　▶</button><small>地図をクリックして移動　／　矢印キー・Enter</small></div>';
-  const sky=$('mailSky'),key=skyKey('field'),im=gallery.imageOf(key);
-  const show=()=>gallery.draw(sky.getContext('2d'),key,0,0,640,480);
-  if(!show())im?.addEventListener('load',show,{once:true});
+    '<div class="letterSheet">'+(isPost()?'<div class="postSeal">始発の町<br>05 ∙ 59</div>':'')+'<span class="folio">'+escapeHtml(sc.kicker)+'</span>'+
+    '<h1>'+escapeHtml(world.title)+'</h1><p>'+storyText(sc.tagline)+'</p>'+
+    '<button id="depart">'+escapeHtml(sc.startText||'冒険を始める')+'　▶</button><small>地図をクリックして移動　／　矢印キー・Enter</small></div>';
+  const sky=$('mailSky');
+  if(sc.sky==='harbor')harborSky(sky);
+  else {
+    const key=skyKey(sc.sky),im=gallery.imageOf(key);
+    const show=()=>gallery.draw(sky.getContext('2d'),key,0,0,640,480);
+    if(!show())im?.addEventListener('load',show,{once:true});
+  }
   dialog.showModal();
   on('depart',closeModal);
+  if(records?.list().some(Boolean)){
+    $('depart').insertAdjacentHTML('afterend','<button id="continueStory">続きから</button>');
+    on('continueStory',()=>recordsDialog(true));
+  }
 }
-function epilogue(state){
+function epilogue(end,state){
   const dialog=$('dialog');
   dialog.className='bookCover ending';
-  const stamp=state.stamp==='つばめの消印'?'封筒のつばめが、父の字の横に写っていた。':state.stamp==='汽車の消印'?'父の返事には、消印の汽車の先まで、鉛筆で線路が描き足してあった。':'ニナは返事を一度だけ読んだ。';
-  const scene=state.ticket?
-    '入場券を改札に差し込む。背中で息を切らしていたオルが、ホームに駆け込んだ。<br>「父さん、鞄、重いよ」<br>「知ってる。あと一分だけ、持たせてくれ」':
-    '改札の向こうで、オルが帽子を振っていた。ニナも、青い封筒と同じ色のハンカチを振った。<br>ふたりの間を、長い汽笛が一度だけ渡った。';
-  $('dialogBody').innerHTML='<div class="letterSheet"><canvas id="departure" width="300" height="65"></canvas><div class="postSeal">配達済<br>06 ∙ 00</div><span class="folio">終章　 /　'+(state.ticket?'ホームにて':'改札の向こう')+'</span><h1>午前六時</h1>'+
-    '<p>'+stamp+'<br>「行ってらっしゃい。帰りの時刻は、決めなくていい」</p><p>'+scene+'</p>'+
-    '<p>汽車が動き出す。時計の長針が、ようやく一つ進んだ。</p>'+
-    '<small>'+playing.steps+' 歩　／　配達完了　／　おわり</small><button id="finishMail">'+(embedded?'表紙に戻る':'編集に戻る')+'</button></div>';
+  const stamp=!state?'':state.stamp==='つばめの消印'?'封筒のつばめが、父の字の横に写っていた。':state.stamp==='汽車の消印'?'父の返事には、消印の汽車の先まで、鉛筆で線路が描き足してあった。':'ニナは返事を一度だけ読んだ。';
+  const art=end.scene==='plain'?'':'<canvas id="departure" width="300" height="65"></canvas>';
+  $('dialogBody').innerHTML='<div class="letterSheet">'+art+(state?'<div class="postSeal">配達済<br>06 ∙ 00</div>':'')+
+    '<span class="folio">終章　 /　'+escapeHtml(end.name)+'</span><h1>'+escapeHtml(end.title)+'</h1>'+
+    '<p>'+(stamp?stamp+'<br>':'')+storyText(end.text).replaceAll('<br><br>','</p><p>')+'</p>'+
+    '<small>'+playing.steps+' 歩　／　'+(state?'配達完了　／　':'')+'おわり</small><button id="finishMail">'+(embedded?world.scenario.cover?'表紙に戻る':'もう一度遊ぶ':'編集に戻る')+'</button></div>';
   dialog.showModal();
-  departure($('departure'),state.ticket);
-  on('finishMail',()=>{closeModal();if(embedded){startPlay();cover()}else leavePlay()});
+  if(art)departure($('departure'),end.scene==='platform');
+  on('finishMail',()=>{closeModal();if(embedded){startPlay();if(world.scenario.cover)cover()}else leavePlay()});
 }
 $('dialog').addEventListener('close',()=>{if(!$('dialog').open)$('dialog').classList.remove('bookCover','ending')});
 $('dialog').addEventListener('cancel',e=>{if($('dialog').classList.contains('ending'))e.preventDefault()});

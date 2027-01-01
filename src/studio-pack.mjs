@@ -1,5 +1,5 @@
 // Pack only the shipped, local modules. Imported project data always stays JSON.
-export const bundleParts=['studio.html','src/studio.css','src/unified-map.mjs','src/studio-logic.mjs','src/studio-combat.mjs','src/studio-library.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-analysis.mjs','src/studio-adventure.mjs','src/studio-post.mjs','src/studio-art.mjs','src/studio-battle-view.mjs','src/studio-pack.mjs','src/studio-gallery.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
+export const bundleParts=['studio.html','src/studio.css','src/unified-map.mjs','src/studio-story.mjs','src/studio-logic.mjs','src/studio-combat.mjs','src/studio-library.mjs','src/studio-world.mjs','src/studio-demo.mjs','src/studio-play.mjs','src/studio-analysis.mjs','src/studio-adventure.mjs','src/studio-post.mjs','src/studio-art.mjs','src/studio-battle-view.mjs','src/studio-pack.mjs','src/studio-gallery.mjs','src/studio-saves.mjs','src/studio-harbor.mjs','src/studio-scenario-ui.mjs','src/studio.mjs','assets/characters/hero-generated-r001/generated-32/atlas.png','assets/characters/villager-generated-r001/generated-32/atlas.png'];
 export function pack(files){
   const [page,style,...sources]=files;
   const sprites=sources.splice(-2);
@@ -19,4 +19,16 @@ export function seedGame(html,projectText){
 export function installArt(html,library){
   const data=JSON.stringify(library).replaceAll('&','\\u0026').replaceAll('<','\\u003c');
   return html.replace(/(<div hidden(?:="")? id="artData">)<\/div>/,(_,open)=>open+data+'</div>');
+}
+
+// Only read the JSON block written by seedGame. Never mount or run imported markup.
+export function readStudioFile(text){
+  const body=text.trimStart();
+  if(!body.startsWith('<'))return JSON.parse(body);
+  const marker='<script type="application/json" id="seed">';
+  const start=body.indexOf(marker),end=body.indexOf('</script>',start+marker.length);
+  if(start<0||end<0)throw Error('Studio が出力したゲームHTMLを選んでください。');
+  const value=JSON.parse(body.slice(start+marker.length,end));
+  if(value?.format!=='dq1editor-studio')throw Error('作品が入っていません。ゲーム出力で作ったHTMLを選んでください。');
+  return value;
 }

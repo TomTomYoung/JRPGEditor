@@ -253,3 +253,68 @@ body.postal{--panel:#152836;--raised:#203a49;--line:#375460;--mint:#f0c978;--hin
 .lastImpact>canvas:first-child{width:100%;height:100%;object-fit:contain}
 @keyframes vanish{0%,55%{opacity:1}100%{opacity:0}}
 @media(max-width:860px){.postal #notice{padding:4px 6px}}
+
+/* Scenario editor */
+.storyOpen{background:#183d40;color:var(--mint);border-color:#357c75;grid-column:1/-1;font-weight:bold}
+.storyOpen.warn{color:var(--warn)}
+dialog.scenario{max-width:min(986px,96vw);max-height:94dvh;padding:0;overflow:hidden}
+.scenario #dialogBody{display:flex;flex-direction:column;height:min(790px,92dvh)}
+.storyLine,.storyButtons,.storyFooter,.storyTabs,.storyArgs{display:flex;align-items:center;gap:8px}
+.storyLine{justify-content:space-between;margin:0 0 6px;flex-wrap:wrap}
+.scenario #dialogBody>.storyLine{margin:0;padding:14px 22px 12px}
+.scenario h2{font-size:17px}.scenario h3{font-size:14px;margin:0;color:var(--mint)}
+.storyTabs{border-block:1px solid var(--line);padding:10px 20px;gap:6px;background:#121c27}
+.storyTabs button{flex:1;padding-inline:4px}
+.storyGrid{flex:1;display:grid;grid-template-columns:218px minmax(0,1fr);overflow:hidden}
+.storyGrid.storyFront{grid-template-columns:45% 55%;overflow:auto}
+.storyIndex{background:#151e29;padding:10px 14px;border-right:1px solid var(--line);overflow:auto}
+.storyIndex button{text-align:left;min-height:40px}.storyIndex button:first-child{text-align:center;border:1px dashed #53998b;color:var(--mint)}
+.storyEdit,.storyIntro,.storyCheck{padding:16px 24px;overflow:auto}
+.storyIntro{overflow:visible}.storyIntro .check{margin-top:13px}
+.storyPreview{position:relative;margin:26px 22px 26px 0;align-self:start;display:flex;align-items:center;overflow:hidden;isolation:isolate;border-radius:10px;aspect-ratio:4/3}
+.storyPreview canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.storyPaper{margin:6%;background:#fff2d3f5;color:#172f42;padding:6%;width:75%;max-height:94%;overflow:auto;box-shadow:0 10px 30px #0005;overflow-wrap:anywhere}
+.storyPaper small{color:#985539;letter-spacing:.16em;font-weight:700}
+.storyPaper h2{font:700 clamp(20px,3vw,31px) serif;margin:10px 0}
+.storyPaper p{white-space:pre-wrap;font:14px/1.8 serif}
+.storyPaper strong{display:inline-block;border-radius:6px;background:#15414b;color:#fff2d3;padding:6px 12px;margin-top:10px}
+.storyEdit>.storyLine{margin-top:14px}.storyEdit>.storyLine:has(h3){padding-top:14px;border-top:1px solid var(--line);margin-top:18px}
+.storyLine label:not(.check),.storyArgs label{flex:1;min-width:0;margin:0}
+.storyArgs{margin-top:8px}.storyLine:has(#storyName),.storyLine:has(#storyTrigger){align-items:end}
+.storyButtons{gap:4px}.storyButtons button{min-width:32px}
+.storyTerm{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:9px 0;background:#1e2a38}
+.storyTerm .storyLine label:first-child{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.storyTerm select{min-width:0}.storyTerm textarea{min-height:56px}
+.storyXYZ{display:grid;grid-template-columns:minmax(88px,1fr) 70px 70px auto;gap:5px;align-items:end}
+.storyCoords summary{font-size:12px;margin:4px 0;color:var(--hint);cursor:pointer}
+.storyCheck{flex:1;overflow:auto}.storyCheck button{text-align:left;color:var(--warn)}
+.storyCheck p{margin-top:20px}
+.storyFooter{border-top:1px solid var(--line);padding:12px 20px;justify-content:flex-end}
+.storyFooter span{flex:1;max-height:66px;overflow:auto;font-size:13px}
+#storyWatch{margin-top:18px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+#storyWatch small{margin-top:6px}#storyWatch summary{color:var(--mint);cursor:pointer}
+#endText{min-height:126px}.letterSheet{overflow-wrap:anywhere}
+@media(max-width:700px){
+  .storyGrid,.storyGrid.storyFront{display:block;overflow:auto}
+  .storyIndex{display:flex;gap:6px;padding:8px 10px;position:sticky;top:0;z-index:2}
+  .storyIndex button.full{margin:0;flex:none;width:auto;max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .storyEdit,.storyIntro,.storyCheck{padding:12px;overflow:visible}
+  .storyPreview{margin:14px}
+  .storyTabs{padding:8px;gap:3px}.storyTabs button{padding:6px 2px;font-size:12px}
+  .storyFooter{padding:10px}.storyLine,.storyArgs{gap:5px}
+  .storyTerm{padding:8px}.storyTerm .storyButtons{gap:2px}.storyTerm .storyButtons button{min-width:26px}
+  .storyXYZ{grid-template-columns:minmax(68px,1fr) 52px 52px auto}
+  .storyLine:has(#storyName) label{min-width:120px}
+  .storyTerm .storyLine label:first-child{min-width:122px}
+  .storyPaper p{font-size:12px}
+}
+.storyCheck button.storyRoute{color:var(--mint)}
+#continueStory{margin-left:10px}
+#playerSlots:not([hidden]){margin-left:auto}
+#playerSlots:not([hidden])+#play{margin-left:0}
+@media(max-width:520px){
+  body.postal #title{max-width:calc(100vw - 205px);letter-spacing:.03em;font-size:16px}
+  #continueStory{margin:0 0 12px}.letterSheet button{margin-right:6px}
+}
+.letterSheet button{margin-right:6px}
+.ending #dialogBody:has(.letterSheet:not(:has(canvas))){min-height:0}

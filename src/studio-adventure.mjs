@@ -1,3 +1,4 @@
+import { resolvePoint,storyEnd,matchesStory } from './studio-story.mjs';
 import { idOf,byId,openCell,portal,target,route,cost,note,spawn,audit,eventNames } from './studio-world.mjs';
 import { act,begin,step,hasPass,maxHP,tileLoss } from './studio-play.mjs';
 import { learn,buy,equip,equipment,maxMP } from './studio-combat.mjs';
@@ -7,9 +8,9 @@ import { economical,tactic } from './studio-analysis.mjs';
 // The ids in paid, won and opened are keyed by location, even for identical names.
 const placeKey=(map,i)=>JSON.stringify([map,i]);
 const samePlace=(a,b)=>a.map===b.map&&a.i===b.i;
-const achieved=(s,g)=>s[g.kind].includes(g.key);
+const achieved=(s,g)=>g.kind==='ending'?storyEnd({scenario:{ends:g.ends}},s)===g.ends[g.key]:s[g.kind].includes(g.key);
 const heroAt=s=>({map:s.map,i:s.i});
-export const goalKinds={paid:'依頼',won:'討伐',opened:'宝箱',flags:'フラグ'};
+export const goalKinds={paid:'依頼',won:'討伐',opened:'宝箱',flags:'フラグ',ending:'結末'};
 const adventureLimit=Symbol('adventure work limit');
 
 export function adventureCatalog(p){
@@ -45,12 +46,45 @@ export function adventureCatalog(p){
       if(!['sign','door'].includes(e.type))list.push({...loc,e,n,key,grants});
     }
   }
+  for(const r of p.scenario?.rules||[]){
+    const spot=resolvePoint(p,r.at);
+    const loc=spot?{map:idOf(spot.m),i:spot.i}:start;
+    if(spot&&['use','touch','choice'].includes(r.trigger)){
+      points.get(loc.map).push({...loc,e:{type:'script'},r});
+    }
+    for(const a of r.actions){
+      if(a.kind==='give'){
+        if(!givers.has(a.key))givers.set(a.key,[]);
+        givers.get(a.key).push(loc);
+      }
+      if(a.kind==='on'&&!flags.has(a.key)){
+        flags.add(a.key);goals.push({id:JSON.stringify(['flags',a.key]),kind:'flags',key:a.key,label:a.key+' を有効にする',...loc,need:''});
+      }
+    }
+  }
+  const ends=p.scenario?.ends||[];
+  for(const [key,e] of ends.entries()){
+    const spot=e.when.map(t=>resolvePoint(p,t.key)).find(Boolean);
+    const loc=spot?{map:idOf(spot.m),i:spot.i}:start;
+    goals.push({id:JSON.stringify(['ending',key,e.name]),label:e.name,kind:'ending',key,ends,...loc,need:''});
+  }
+  if(p.scenario){
+    const visited=new Set();
+    for(const r of [...ends,...p.scenario.rules])for(const t of r.when){
+      if(!['at','met'].includes(t.kind)||visited.has(t.kind+t.key))continue;
+      const spot=resolvePoint(p,t.key);if(!spot)continue;
+      visited.add(t.kind+t.key);
+      const map=idOf(spot.m);
+      points.get(map).push({map,i:spot.i,e:{type:'script'},r:{trigger:t.kind==='at'?'touch':'use'}});
+    }
+  }
   const primary=['paid','won','opened','flags'].find(k=>goals.some(g=>g.kind===k));
   return {goals,points,start,givers,defaults:goals.filter(g=>g.kind===primary).map(g=>g.id)};
 }
 export function adventureConfig(p,cat,options){
   const ids=new Set(options.goals??cat.defaults),goals=cat.goals.filter(g=>ids.has(g.id));
   const {style='survive',runs=100,services=true,maxStates=2500,finish=null}=options;
+  if(goals.filter(g=>g.kind==='ending').length>1)throw Error('結末は1つずつ検証してください。');
   if(goals.length!==ids.size)throw Error('見つからない目標があります。条件を選び直してください。');
   if(finish&&(!Number.isInteger(finish.i)||!byId(p,finish.map)?.cells[finish.i]))throw Error('到着地点を選び直してください。');
   if(!goals.length&&(!finish||samePlace(cat.start,finish)))throw Error('達成条件か、出発地点と異なる到着地点を選んでください。');
@@ -65,7 +99,7 @@ function missionSignature(s){
   // A different seed can change the very next encounter. Time and facing never
   // unlock an action, but the current dialogue and the multiset of items do.
   return JSON.stringify([s.map,s.i,s.hp,s.mp,s.level,s.xp,s.gold,s.seed,s.weapon,s.armor,
-    s.dialog?s.node:-1,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
+    s.dialog?s.node:-1,s.completed,s.counters,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
 }
 function adventureVitals(p,s){
   const word=id=>equipment(p,id)?.name;
@@ -103,13 +137,14 @@ function journeyRecover(p,s,c,ctx){
 // as manual play. No grant, portal, purchase or reward is applied speculatively.
 function journeyLeg(p,s,leg,ctx){
   ctx.tick();
+  if(storyEnd(p,s))return 'すでに別の結末に到達しました';
   const m=byId(p,s.map);
   if(leg.map!==s.map||leg.path[0]!==s.i)return '出発地点が一致しません';
   if(leg.action==='answer'){
     if(!s.dialog)return '会話が始まっていません';
     const idx=leg.index,a=answers(s)[idx];
     if(idx!==-1&&(!a||a.label!==leg.label))return '選択肢が表示されません';
-    choose(s,idx);
+    choose(s,idx,p);
     ctx.mark?.('talk',a?'「'+a.label+'」'+(a.flag?'　＋'+a.flag:''):'会話を終える',s);
     return;
   }
@@ -119,7 +154,7 @@ function journeyLeg(p,s,leg,ctx){
     if(!c)return '地図の外です';
     journeyRecover(p,s,c,ctx);
     if(s.hp<=cost(c))ctx.mark?.('warning','次の一歩でHPが尽きます',s);
-    ctx.tick();step(p,s,i);
+    ctx.tick();const moved=step(p,s,i);
     if(s.i!==i)return s.message;
     if(!s.hp)return '地形ダメージで力尽きた';
     if(c.event?.type==='door')ctx.mark?.('gate','通行証で関所を通過',s);
@@ -127,9 +162,15 @@ function journeyLeg(p,s,leg,ctx){
       const problem=journeyFight(p,s,ctx);
       if(problem)return problem;
     }
+    if(storyEnd(p,s)){
+      if(j!==leg.path.length-1)return '経路の途中で結末に到達しました';
+      ctx.mark?.('ending',storyEnd(p,s).name,s);return;
+    }
+    if(!moved&&s.storyTrace?.length)ctx.mark?.('script',s.storyTrace.join(' → '),s);
   }
   if(leg.action==='walk'){ctx.mark?.('walk','目的地に到着',s);return}
   const e=m.cells[s.i].event,from=heroAt(s),key=placeKey(s.map,s.i);
+  if(!e&&leg.action==='script'){act(p,s);ctx.mark?.('script',s.message,s);return}
   if(!e)return '仕掛けがありません';
   if(leg.action==='buy'){
     const g=equipment(p,leg.id);
@@ -180,6 +221,9 @@ function* journeyCommands(p,s,cat,o){
   for(const pt of cat.points.get(s.map)){
     const {e,n,key,grants}=pt;
     switch(e.type){
+      case 'script':
+        if(!pt.r.once||!s.completed.includes(pt.r.id))yield add(pt,pt.r.trigger==='touch'?'walk':'script');
+        break;
       case 'npc':
         if((n.give&&!s.met.includes(key))||(n.need&&!s.paid.includes(key)&&s.items.includes(n.need))||
            grants.some(f=>!s.flags.includes(f)))yield add(pt);
@@ -221,6 +265,23 @@ function journeyGuide(p,cat,o){
     let done=0,held=0,hops=100,flags=0;
     for(const g of o.goals){
       if(achieved(s,g)){done++;continue}
+      if(g.kind==='ending'){
+        for(const term of g.ends[g.key].when)if(matchesStory(s,[term]))held+=3;
+        let next;
+        for(const goal of p.scenario.goals){
+          if(!matchesStory(s,goal.when)){next=resolvePoint(p,goal.target);break}
+          held++;
+        }
+        if(next)hops=distance(s.map,idOf(next.m));
+        for(const term of g.ends[g.key].when){
+          if(term.no||term.kind!=='paid'||matchesStory(s,[term]))continue;
+          const npc=cat.goals.find(v=>v.kind==='paid'&&v.key===term.key);
+          if(!npc)continue;
+          if(s.items.includes(npc.need)){held++;hops=distance(s.map,npc.map)}
+          else if(!next)for(const source of cat.givers.get(npc.need)||[])hops=Math.min(hops,distance(s.map,source.map));
+        }
+        continue;
+      }
       if(g.need&&!s.items.includes(g.need)){
         for(const source of cat.givers.get(g.need)||[])hops=Math.min(hops,distance(s.map,source.map));
       }else{
@@ -308,6 +369,7 @@ function journeyPlan(p,cat,o){
         const parent=queue.pop(),s=parent.s;
         expanded++;
         if(adventureDone(s,o))return parent;
+        if(storyEnd(p,s))continue;
         if(parent.depth>=128){limited=true;continue}
         const m=byId(p,s.map);
         yield expanded;
