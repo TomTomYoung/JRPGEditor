@@ -1,3 +1,4 @@
+import { validUnits } from './studio-growth.mjs';
 import { validActors } from './studio-stage.mjs';
 import { validParty } from './studio-party.mjs';
 import { byId,openCell } from './studio-world.mjs';
@@ -15,7 +16,7 @@ export function gameSlots(p,serial,path){
     if(!['flags','items','met','won','opened','paid','owned'].every(a=>Array.isArray(s[a])&&s[a].every(v=>typeof v==='string')))return false;
     if(!['steps','gold','xp','seed','hp','mp'].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0))return false;
     if(p.scenario&&(!Array.isArray(s.completed)||!Array.isArray(s.counters)||!s.counters.every(v=>Array.isArray(v)&&typeof v[0]==='string'&&Number.isInteger(v[1]))))return false;
-    return s.hp>0&&s.hp<=maxHP(s.level)&&s.mp<=maxMP(s.level)&&openCell(byId(p,s.map)?.cells[s.i],hasPass(s));
+    return s.hp>0&&validUnits(p,s)&&(s.units||s.hp<=maxHP(s.level)&&s.mp<=maxMP(s.level))&&openCell(byId(p,s.map)?.cells[s.i],hasPass(s));
   }
   return {
     list(){

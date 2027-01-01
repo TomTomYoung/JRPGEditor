@@ -111,6 +111,102 @@ class Studio(unittest.TestCase):
             self.assertEqual(requests, [])
 
 
+    def test_growth_editor_and_encounters(self):
+        self.open('index.html')
+        p = self.page
+        p.set_default_timeout(9000)
+        p.on('dialog', lambda d: d.accept())
+        p.emulate_media(reduced_motion='reduce')
+        def click(key):
+            p.locator('#'+key).click()
+        click('growthBook')
+        click('enableGrowth')
+        p.locator('#grow_name').fill('ユウ')
+        p.locator('#grow_basehp').fill('44')
+        p.locator('#grow_job').select_option('guard')
+        click('growTab_foes')
+        p.locator('#grow_escort0').select_option('moss')
+        p.locator('#grow_drop').select_option('薬草')
+        click('applyGrowth')
+        expect(p.locator('#growthMode')).to_have_text('個別')
+        click('play')
+        expect(p.locator('.unitCard')).to_contain_text('HP 52 / 52')
+        click('play')
+        click('growthBook')
+        p.locator('#grow_mode').select_option('shared')
+        click('applyGrowth')
+        p.reload()
+        expect(p.locator('#growthMode')).to_have_text('共有')
+        click('growthBook')
+        click('enableGrowth')
+        expect(p.locator('#grow_name')).to_have_value('ユウ')
+        click('growTab_foes')
+        expect(p.locator('#grow_escort0')).to_have_value('moss')
+        click('close')
+        click('project')
+        click('partyDemo')
+        click('adventure')
+        expect(p.locator('#journeyRate')).to_contain_text('100 / 100', timeout=30000)
+        click('close')
+        click('play')
+        click('nextPost')
+        expect(p.locator('.enemyCard')).to_have_count(3)
+        click('skill_spark')
+        p.locator('[id="target_#1"]').click()
+        expect(p.locator('.enemyCard').nth(1)).to_contain_text('HP 1 / 15')
+        expect(p.locator('.unitCard').first).to_contain_text('MP 5 / 8')
+        click('changeUnit')
+        click('swap_sui')
+        click('reserve_nagi')
+        expect(p.locator('#unitPanel')).to_contain_text('ナギ')
+        click('backStep')
+        expect(p.locator('#unitPanel')).to_contain_text('スイ')
+        click('backStep')
+        expect(p.locator('.unitCard').first).to_contain_text('MP 8 / 8')
+        expect(p.locator('.enemyCard').nth(1)).to_contain_text('HP 15 / 15')
+
+    def test_individual_game_export_and_resume(self):
+        self.open('index.html')
+        p = self.page
+        p.set_default_timeout(10000)
+        p.on('dialog',lambda d:d.accept())
+        p.emulate_media(reduced_motion='reduce')
+        def click(key):
+            p.locator('#'+key).click()
+        click('project')
+        click('partyDemo')
+        with p.expect_download(timeout=60000) as data:
+            click('gameExport')
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder)/'party.html'
+            data.value.save_as(page)
+            self.context.set_offline(True)
+            p.goto(page.as_uri())
+            expect(p.locator('.unitCard')).to_have_count(4)
+            click('nextPost')
+            p.wait_for_selector('.enemyStrip')
+            def fight():
+                for _ in range(45):
+                    if not p.locator('#battleStage').is_visible():
+                        return
+                    p.locator('.enemyCard:enabled').last.click()
+                self.fail('Battle did not finish')
+            fight()
+            expect(p.locator('#notice')).to_contain_text('勝利')
+            expect(p.locator('.unitCard').first).to_contain_text('Lv.2')
+            before = p.locator('#unitPanel').inner_text()
+            click('playerSlots')
+            click('record0')
+            p.reload()
+            click('playerSlots')
+            click('recall0')
+            self.assertEqual(p.locator('#unitPanel').inner_text(), before)
+            click('nextPost')
+            p.wait_for_selector('.enemyStrip')
+            expect(p.locator('.enemyCard')).to_have_count(4)
+            fight()
+            expect(p.locator('.letterSheet h1')).to_have_text('一番の渡し舟')
+
     def test_studio(self):
         self.open('index.html')
         p = self.page

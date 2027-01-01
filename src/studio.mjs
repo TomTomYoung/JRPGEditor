@@ -1,3 +1,8 @@
+import { partyDemo } from './studio-party-demo.mjs';
+import { individual,growthBook,needsRecovery,skillKinds,validateGrowth,unitName,teamUnits,unitStats } from './studio-growth.mjs';
+import { groupLoss } from './studio-turns.mjs';
+import { editGrowth } from './studio-growth-editor.mjs';
+import { unitPanel } from './studio-unit-panel.mjs';
 import { setupWorkspace,applyWorkspaceMap } from './studio-workspace.mjs';
 import { setupWorkbench,studioIcon,setDock } from './studio-interface.mjs';
 import { goodsKinds,goodsEffects,goodsIcon,goodsCount,goodsById,goodsName,goodsSummary,goodsRef,blockedGoods,newGoods,stockedGoods,canReceive } from './studio-goods.mjs';
@@ -247,7 +252,7 @@ function draw(){
   Object.assign(field.style,{width:canvasW+'px',height:canvasH+'px',position:'absolute',
     left:Math.max(14,Math.floor((vp.clientWidth-fullW)/2))+baseX*scale+'px',top:Math.max(14,Math.floor((vp.clientHeight-fullH)/2))+baseY*scale+'px'});
   ctx.scale(field.width/canvasW,field.height/canvasH);ctx.imageSmoothingEnabled=false;
-  const pen=painter(ctx,map),visible=[];
+  const pen=painter(ctx,map),visible=[],lossCache=new Map();
   const loc=i=>[(i%w-baseX)*scale,(Math.floor(i/w)-baseY)*scale];
   function tile(i,fn){
     ctx.save();ctx.translate(...loc(i));ctx.scale(scale/24,scale/24);fn();ctx.restore();
@@ -261,7 +266,7 @@ function draw(){
       gallery.ornament(ctx,map,i,performance.now());
       if(!playing&&$('wall').checked&&!c.passable){ctx.fillStyle='#a72c4c99';ctx.fillRect(0,0,24,24)}
       if(!playing&&$('risk').checked){
-        const loss=tileLoss(world,map,i);
+        const loss=tileLoss(world,map,i,world.level,world.combat,lossCache);
         ctx.fillStyle='rgba(180,16,49,'+Math.min(.82,loss/4)+')';ctx.fillRect(0,0,24,24);
       }
     });
@@ -506,6 +511,7 @@ function refresh(){
   vp.hidden=$('bar').hidden=$('pad').hidden=battle;$('battleStage').hidden=!battle;
   gallery.frame($('notice'),playing?world.frameSize:null);
   if(playing){guidance=-1;showGame();if(world.scenario)showStory();layout();return}
+  $('growthMode').textContent=individual(world)?'個別':'共有';
   const issues=storyIssues(world);
   $('storyEditor').innerHTML=studioIcon('book')+'物語・イベント'+(issues.length?' ! '+issues.length:'');
   $('storyEditor').classList.toggle('warn',!!issues.length);
@@ -531,7 +537,7 @@ function routePanel(){
       stat('通行証なし',count(free))+stat('通行証あり',count(paid));
     if(cachedRoute.length){
       const f=forecast(world,map,cachedRoute);
-      html+='<small>表示経路 ／ '+(free.length?'通行証なし':'通行証あり')+'</small>'+stat('地形ダメージ',f.damage+' HP')+stat('予想遭遇数',f.battles.toFixed(1)+' 回')+stat('予想HP消費',f.expected.toFixed(1))+'<small>初期装備・通常攻撃での目安です。強敵を含み、回復と成長は計算から除きます。</small>';
+      html+='<small>表示経路 ／ '+(free.length?'通行証なし':'通行証あり')+'</small>'+stat(individual(world)?'地形ダメージ（1人）':'地形ダメージ',f.damage+' HP')+stat('予想遭遇数',f.battles.toFixed(1)+' 回')+stat(individual(world)?'前衛の予想HP消費':'予想HP消費',f.expected.toFixed(1))+'<small>初期装備・通常攻撃での目安です。強敵を含み、回復と成長は計算から除きます。</small>';
     }
   }else html+='<p class="muted">地図上で２地点を選ぶと、通行証の有無で最短経路を比較できます。</p>';
   const slot=indexAt(map,11,9),south=map.cells[slot];
@@ -671,6 +677,11 @@ function settingsPanel(){
     row(num('attack','攻撃力',e.attack,99999),num('defense','守備力',e.defense,99999))+row(num('exp','経験値',e.exp,99999),num('gold','獲得 G',e.gold,99999))+
     select('windowSize','会話枠',{'':'標準','16':'素材の枠 16 px','32':'素材の枠 32 px'},String(world.frameSize||''))+
     '<small>出現表の指定がない場合は基本の敵が出ます。敵の追加と初期装備は「戦闘データ」で設定します。</small><hr>';
+  if(individual(world)){
+    $('level').disabled=true;$('level').value=world.growth.hero.level;
+    $('level').parentElement.firstChild.textContent='主人公Lv（成長で設定）';
+    $('panel').querySelector('small:last-of-type').textContent='敵の追加は「戦闘」、人物のレベル、装備、敵編成は「成長・戦闘方式」で設定します。';
+  }
   if(world.entry===idOf(map))$('entry').disabled=true;
   on('seeStart',()=>{if(noDraft()){selected=spawn(map);centerOn(selected);draw();message('開始位置 '+coord(map.cells[selected])+' ・ '+facingNames[a.facing]+'向き')}});
   actions(()=>{
@@ -680,7 +691,8 @@ function settingsPanel(){
       if(value('windowSize'))world.frameSize=Number(value('windowSize'));else delete world.frameSize;
       map.metadata.name=value('mapName')||idOf(map);if($('entry').checked)world.entry=idOf(map);
       g.start_position={x,y,facing:value('direction')};g.encounter_enabled=$('enc').checked;g.default_encounter_rate=number('baseRate');
-      world.level=number('level');e.name=value('enemyName')||'霧の獣';e.hp=number('enemyHp');
+      if(!individual(world))world.level=number('level');
+      e.name=value('enemyName')||'霧の獣';e.hp=number('enemyHp');
       for(const k of ['attack','defense','exp','gold'])e[k]=number(k);
     },'開始位置・戦闘設定を反映しました。');
   });
@@ -721,18 +733,19 @@ function openBag(shop=false){
 let journalOpen=false;
 function showGame(){
   const s=playing,e=eventAt(map,s,s.i);
-  const stats=power(world,s.level,s),herb=goodsById(world,'薬草');
+  const stats=s.units?null:power(world,s.level,s),herb=goodsById(world,'薬草');
   const acting=!!(s.dialog||s.battle||!s.hp);
   const meter=(name,value,max)=>'<div class="meter"><b>'+name+'</b><progress aria-label="'+name+'" max="'+max+'" value="'+value+'"></progress><span>'+value+' / '+max+'</span></div>';
-  const status='<section class="traveller"><div class="statusHead"><canvas id="badge" width="36" height="36"></canvas><strong>Lv. '+s.level+'</strong>'+
+  const status=s.units?'<div id="unitPanel"></div>':'<section class="traveller"><div class="statusHead"><canvas id="badge" width="36" height="36"></canvas><strong>Lv. '+s.level+'</strong>'+
     '<span class="coins">'+s.gold+' G</span></div>'+meter('HP',s.hp,maxHP(s.level))+meter('MP',s.mp,maxMP(s.level))+'</section>';
-  const log='<details id="journal"><summary>旅の記録</summary>'+stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12)+
+  const log='<details id="journal"><summary>旅の記録</summary>'+(s.units?'':stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12))+
     stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(goodsSummary(world,s.items)||'持ち物なし')+'</p></details>';
   let h=status;
   if(!s.hp)h+='<h3 class="warn">力尽きました</h3>'+btn('again','最初からやり直す');
   else if(s.dialog){
     h+='<h3>会話</h3>'+answers(s).map((a,i)=>btn('answer'+i,a.label,'main')).join('')+btn('stopTalk','話を終える');
   }
+  else if(s.units&&s.battle)showEncounter();
   else if(s.battle){
     const f=s.battle,{hit,hurt}=blows(world,s.level,f,s);
     $('foeTitle').innerHTML=stat('第 '+f.turn+' 手　'+f.name,'HP '+f.hp+' / '+f.max)+'<progress max="'+f.max+'" value="'+f.hp+'"></progress>';
@@ -740,7 +753,7 @@ function showGame(){
     showEncounter();
     h+='<h3>どう戦う？</h3><div class="combatCommands">'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s);
   }else{
-    h+='<div class="partyTools">'+btn('bagOpen','持ち物　'+s.items.length+' 個')+
+    if(!s.units)h+='<div class="partyTools">'+btn('bagOpen','持ち物　'+s.items.length+' 個')+
       (s.party.length?btn('formation','隊列変更　'+s.party.length+' 人'):'')+'</div>';
     h+=log;
     if(e)h+=btn('useHere',portal(e)?eventTitle(e)+' に移動':e.type==='shop'?'道具を売買する ・ '+s.gold+' G':['inn','healer'].includes(e.type)?'回復 ・ '+e.price+' G':eventTitle(e)+'を調べる');
@@ -748,17 +761,17 @@ function showGame(){
     const list=map.cells.map((c,i)=>[c.event,eventPosition(s,i)]).filter(([event,i])=>event&&i!==s.i);
     if(list.length)h+='<h4 class="placesTitle">行き先</h4><div class="places">'+list.slice(0,36).map(([event,i])=>
       '<button id="go'+i+'"><span>'+escapeHtml(eventTitle(event))+'</span><small>'+coord(map.cells[i])+'</small></button>').join('')+'</div>';
-    h+='<h4>装備・魔法</h4>'+gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
+    if(!s.units)h+='<h4>装備・魔法</h4>'+gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
   }
-  if(s.battle&&s.hp){
+  if(!s.units&&s.battle&&s.hp){
     for(const a of activeParty(world,s))if(a.strength){
       const spent=s.battle.support?.includes(a.id);
       h+=btn('support_'+a.id,a.name+' ・ '+a.command+'　'+(spent?'使用済み':(a.skill==='mend'?'HP +':'与ダメージ ')+a.strength));
     }
     h+=btn('bagOpen','持ち物　'+s.items.length+' 個')+(s.battle.boss?'':btn('escape','逃げる'));
   }
-  if(!s.dialog&&s.hp)h+=btn('heal',herb.name+'を使う');
-  if(s.battle&&s.hp)h+='</div>';
+  if(!s.units&&!s.dialog&&s.hp)h+=btn('heal',herb.name+'を使う');
+  if(!s.units&&s.battle&&s.hp)h+='</div>';
   if(acting)h+=log;
   h+=btn('backStep','ひとつ前の操作に戻る');
   if(!embedded&&s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
@@ -770,6 +783,8 @@ function showGame(){
       '<small>実行済み　'+escapeHtml(world.scenario.rules.filter(r=>s.completed?.includes(r.id)).map(r=>r.name).join('、')||'なし')+'</small></details>';
   }
   $('game').innerHTML=h;
+  $('battleScene').onclick=null;$('battleScene').style.cursor='';
+  if(s.units)unitPanel(world,s,{gallery,modal,close:closeModal,execute:(cmd,fx)=>playAction(()=>act(world,s,cmd),fx,cmd.target),change:playAction});
   if($('journal')){$('journal').open=journalOpen;$('journal').ontoggle=e=>{if(e.target.isConnected)journalOpen=e.target.open}}
   if($('formation'))on('formation',()=>openFormation());
   for(const a of activeParty(world,s)){
@@ -782,7 +797,7 @@ function showGame(){
   }
   const mark=$('badge'),key=world.badge&&!world.badge.endsWith(':cursor_right')?world.badge:world.heroArt||memberArt('hero'),img=gallery.imageOf(key);
   const stamp=()=>gallery.draw(mark.getContext('2d'),key,0,0,36,36);
-  if(img?.naturalWidth)stamp();else img?.addEventListener('load',stamp,{once:true});
+  if(mark){if(img?.naturalWidth)stamp();else img?.addEventListener('load',stamp,{once:true})}
   if(s.battle||s.dialog||!s.hp)$('right').scrollTop=0;
   for(const a of learn(world,s)){
     const b=$('cast_'+a.id);if(!b)continue;
@@ -847,19 +862,27 @@ function renderPlay(){
   }
   refresh();centerOn(selected);
 }
-function playAction(fn,fx=''){
+function playAction(fn,fx='',targetId){
   if(!playing||walking||sceneBusy)return;
   const old=playing;
   rewind.push(structuredClone(playing));if(rewind.length>80)rewind.shift();
   fn();
   const prev=rewind.at(-1);
-  if(!fx&&prev?.battle&&prev.battle.turn!==old.battle?.turn)fx=motionKey('physical_hit');
+  if(!fx&&!old.units&&prev?.battle&&prev.battle.turn!==old.battle?.turn)fx=motionKey('physical_hit');
   if(old.flags.length!==prev.flags.length&&isPost()&&old.map==='post'){
     const mark=old.flags.at(-1);
     old.flags=old.flags.filter(v=>v===mark||!['汽車の消印','つばめの消印'].includes(v));
   }
   if(!old.battle&&prev.map!==old.map)fx='';
-  const finishing=fx&&prev.battle&&!old.battle&&old.xp!==prev.xp&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const impactOnTarget=canvas=>{
+    const index=prev.battle?.foes?.findIndex(t=>t.id===targetId);
+    if(!canvas||index==null||index<0)return;
+    const box=$('battleScene').getBoundingClientRect(),host=canvas.parentElement.getBoundingClientRect();
+    const width=Math.min(host.width,box.width||host.width,2*(box.height||host.height));
+    canvas.style.left=host.width/2+width*((index+.5)/prev.battle.foes.length-.5)+'px';
+    canvas.style.width=Math.min(260,width/prev.battle.foes.length)+'px';
+  };
+  const finishing=fx&&prev.battle&&!old.battle&&(old.units?targetId?.startsWith('#'):old.xp!==prev.xp)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(finishing){
     const still=$('battleScene'),host=$('center');
     const rect=still.getBoundingClientRect(),bounds=host.getBoundingClientRect();
@@ -867,7 +890,7 @@ function playAction(fn,fx=''){
     copy.width=still.width;copy.height=still.height;copy.getContext('2d').drawImage(still,0,0);
     impact.append(copy);impact.className='lastImpact';
     Object.assign(impact.style,{top:rect.top-bounds.top+'px',left:rect.left-bounds.left+'px',width:rect.width+'px',height:rect.height+'px'});
-    host.append(impact);gallery.effect(fx,impact);setTimeout(()=>impact.remove(),420);
+    host.append(impact);impactOnTarget(gallery.effect(fx,impact));setTimeout(()=>impact.remove(),420);
   }
   if(!old.battle&&old.level>prev.level)fx=motionKey('level_up');
   if(old.items.length!==prev.items.length)poseFor('item',500);
@@ -875,7 +898,11 @@ function playAction(fn,fx=''){
   renderPlay();
   if(fx&&(old.battle||fx===motionKey('heal')||old.level>prev.level)){
     if(finishing)setTimeout(()=>{if(playing===old&&!old.battle)playEffect(fx)},430);
-    else playEffect(fx);
+    else{
+      const ally=old.units&&targetId&&all('#unitPanel .unitCard').find(el=>el.dataset.unit===targetId);
+      if(ally)gallery.effect(fx,ally);
+      else impactOnTarget(playEffect(fx));
+    }
   }
 }
 function startPlay(m=byId(world,world.entry),i=spawn(m),resume=false,snapshot=null){
@@ -907,6 +934,7 @@ on('play',()=>{
   }else startPlay();
 });
 function inspectFoot(){
+  if(playing.units&&playing.battle){$('attackUnit')?.click();return}
   if(eventAt(map,playing,playing.i)?.type==='shop'&&!playing.battle)openBag(true);
   else playAction(()=>act(world,playing,playing.battle?'attack':'inspect'));
 }
@@ -959,7 +987,7 @@ function blankDialog(replace){
     while(byId(world,'map'+n))n++;
     const m=newMap('map'+n,name,value('mapType'),number('width'),number('height'));
     m.studioArt={theme:true};
-    if(replace){replaceProject(project(m));return}
+    if(replace){const fresh=project(m);fresh.growth=growthBook(fresh);replaceProject(fresh);return}
     if(world.maps.length>=64||world.maps.reduce((s,t)=>s+t.cells.length,m.cells.length)>maxCells)throw Error('64地図・合計131072マスまでです。');
     closeModal();change(()=>{world.maps.push(m);map=m;zoom=0;selected=spawn(m);tab='settings';tool='select';linkFrom=pickRoute=null},'地図を追加しました。２地点をつないで往復できます。');
   });
@@ -987,11 +1015,13 @@ on('project',()=>{
     btn('exportMap','現在の地図だけを統合v2で保存')+
     '<p class="muted">地図単体では会話本文・報酬・検査区間・独自の絵を引き継げません。旧版の画像レイヤーは保持し、合成済み画像があれば表示します。旧版の絵番号は残し、背景は地形から描画します。</p><hr>'+
     row(btn('blank','新しい作品'),btn('example','見本を開く'))+
+    btn('partyDemo','個別戦闘の見本「蛍川の夜明け」')+
     btn('challenge','攻略検証の見本「潮の鐘と帰り道」')+
     '<small>「攻略手順を探す」で戦い方を変え、帰還率と失敗地点を比べられます。</small>'+
     '<p class="muted">作品は編集ごとにこの端末へ自動保存します。別の場所で続ける場合は「保存」で作品全体を書き出してください。「ゲーム出力」はオフラインで遊べるHTMLを作ります。</p>');
   on('rename',()=>{const t=value('projectTitle');if(t){closeModal();change(()=>world.title=t,'作品名を変更しました。')}});
   on('blank',()=>blankDialog(true));on('example',()=>replaceProject(valley()));
+  on('partyDemo',()=>replaceProject(partyDemo()));
   on('challenge',()=>replaceProject(journeyChallenge()));
   on('exportMap',()=>{download(idOf(map)+'.json',JSON.stringify(map));closeModal();message('統合地図を書き出しました。作品全体も保存してください。')});
   for(const id of ['openProject','importMap'])on(id,()=>{$('load').dataset.mode=id;$('load').click()});
@@ -1255,7 +1285,7 @@ function openBook(){
   const book=structuredClone(world.combat),enemy={shape:'beast',resist:0,...world.enemy};
   const tables=structuredClone(map.gameplay.encounter_tables||{});
   const draft={...world,combat:book,enemy,maps:world.maps.map(m=>m!==map?m:{...m,gameplay:{...m.gameplay,encounter_tables:tables}})};
-  const sections={foes:'敵',gear:'装備',spells:'魔法',zones:'出現表'};
+  const sections={foes:'敵',gear:'装備',spells:world.growth?'スキル':'魔法',zones:'出現表'};
   const index={foes:0,gear:0,spells:0,zones:0};
   let key='foes';
   modal('戦闘データ','<div id="bookTabs" class="row"></div><div id="book"></div>'+
@@ -1277,11 +1307,15 @@ function openBook(){
       b.setAttribute('aria-pressed',i===active);b.onclick=()=>{index[key]=i;render()};$('records').append(b);
     }
     function initial(){
+      if(individual(world)){$('initialGear').textContent='初期装備と敵編成は「成長・戦闘方式」で設定します。';return}
       $('initialGear').innerHTML=gearFields(book,book,'initial');
       for(const slot of Object.keys(slots))$('initial'+slot).onchange=e=>{book[slot]=e.target.value;previewStats()};
     }
     function previewStats(){
       if(!$('previewStats'))return;
+      if(individual(draft)){
+        $('previewStats').textContent='随伴 '+(record.tactics?.escorts.length||0)+'体 ／ 開始時の前衛で通常攻撃した場合の予想被害 '+groupLoss(draft,record,book)+' HP';return;
+      }
       const {hit,hurt,loss}=blows(draft,draft.level,record);
       $('previewStats').textContent='初期装備の Lv.'+draft.level+' で攻撃 '+hit+' ／ 反撃 '+hurt+' ／ 勝つまでの被害 '+loss+' HP';
     }
@@ -1295,7 +1329,7 @@ function openBook(){
       }else{
         if(book[key].length>=128)throw Error('登録は各種類128件までです。');
         let j=1;while(book[key].some(a=>a.id===key+j))j++;
-        const model=foe?enemy:key==='gear'?{slot:'weapon',power:1,price:10}:{kind:'strike',level:1,mp:2,power:10};
+        const model=foe?structuredClone(enemy):key==='gear'?{slot:'weapon',power:1,price:10}:{kind:'strike',level:1,mp:2,power:10};
         book[key].push({...model,id:key+j,name:'新しい'+sections[key]+j});index[key]=list.length-(foe?0:1);
       }
       render();
@@ -1342,7 +1376,7 @@ function openBook(){
         ['shape','姿',species],['hp','HP',99999,1],['attack','攻撃力'],['defense','守備力'],['exp','経験値'],['gold','獲得 G'],['resist','魔法耐性 %',100]
       ]:key==='gear'?[
         ['slot','種類',slots],['power','上昇値'],['price','販売価格 G']
-      ]:[['kind','効果',arts],['power','威力',99999,1],['mp','消費 MP',66,1],['level','習得レベル',30,1]];
+      ]:[['kind','効果',world.growth?skillKinds:arts],['power','威力',99999,1],['mp','消費 MP',66,1],['level','習得レベル',30,1]];
       const area=document.createElement('div');area.className='pair';root.append(area);
       for(const [k,label,limit=99999,min=0] of fields){
         const id='rec_'+k;
@@ -1364,7 +1398,7 @@ function openBook(){
         root.insertAdjacentHTML('beforeend','<div class="foePreview"><canvas id="foePreview"></canvas><small id="previewStats"></small></div>');
         previewBook=()=>gallery.battle($('foePreview'),map,record,map.cells[selected]);
         previewBook();previewStats();
-      }else root.insertAdjacentHTML('beforeend','<p class="muted">'+(key==='gear'?'全店舗で販売します。宝箱にも入れられます。':'攻撃魔法は魔法耐性に応じて威力が下がります。回復魔法は移動中にも使えます。')+'</p>');
+      }else root.insertAdjacentHTML('beforeend','<p class="muted">'+(key==='gear'?'全店舗で販売します。宝箱にも入れられます。':world.growth?'習得者は「成長・戦闘方式」で指定します。毒・眠りの威力は持続手数（最大9）、蘇生は回復HPです。状態回復は威力によらず治します。':'攻撃魔法は魔法耐性に応じて威力が下がります。回復魔法は移動中にも使えます。')+'</p>');
     }
     if(record&&(!foe||active)){
       root.insertAdjacentHTML('beforeend',btn('dropRecord','この'+sections[key]+'を削除','small'));
@@ -1379,7 +1413,7 @@ function openBook(){
     }
   }
   dialogAction('saveBook',()=>{
-    validateBattle(draft);closeModal();
+    validateBattle(draft);validateGrowth(draft);closeModal();
     change(()=>{
       world.enemy=enemy;world.combat=book;map.gameplay.encounter_tables=tables;
       // A suspended battle and inventory refer to the previous rules.
@@ -1397,8 +1431,12 @@ function compareDialog(r,pass){
     select('tryStyle','戦い方',{blade:'通常攻撃のみ',magic:'攻撃魔法も使用',survive:'魔法と薬草で回復も行う'},'blade'))+
     gearFields(world.combat,world.combat,'try')+row(select('tryRuns','試行回数',{10:'10回',100:'100回',300:'300回'},'100'),
     check('tryPass','通行証あり',pass))+'</div><div id="trials"></div>'+
-    '<small>どちらもHP・MP満タン、作品の初期所持品で出発。赤い点は力尽きたマス。低消耗の道は通常攻撃での予想HP消費を基準に選び、両方の道を指定の戦い方で試します。到着時のHP・MPは生存者平均、戦闘数・報酬は全試行平均です。道中の買い物・宿・宝箱・地図移動は行いません。</small>');
+    '<small>どちらも作品の初期所持品で出発。赤い点は力尽きたマス。低消耗の道は通常攻撃での予想HP消費を基準に選び、両方の道を指定の戦い方で試します。到着時のHP・MPは生存者平均、戦闘数・報酬は全試行平均です。道中の買い物・宿・宝箱・地図移動は行いません。</small>');
   $('dialog').classList.add('wide');
+  if(individual(world)){
+    for(const key of ['tryLevel','tryweapon','tryarmor'])$(key).parentElement.hidden=true;
+    $('trialOptions').insertAdjacentHTML('afterbegin','<small>個別方式 ・ 各自の開始レベル、HP・MP、装備を使います。到着時の値は前衛合計の平均です。</small>');
+  }
   const root=$('trials');
   function run(){
     root.replaceChildren();$('dialogError').textContent='';
@@ -1568,7 +1606,7 @@ function journeyResult(root,r,settings){
     const pct=Math.round(1000*a.arrived/a.attempted)/10;
     root.insertAdjacentHTML('beforeend','<div class="journeyHeading"><b id="journeyRate">'+a.arrived+' / '+a.attempted+' 回達成</b><strong>'+pct+'%</strong></div>'+
       '<progress value="'+a.arrived+'" max="'+a.attempted+'"></progress>'+
-      '<small>達成時の平均　HP '+a.hp.toFixed(1)+'　MP '+a.mp.toFixed(1)+'　'+a.gold.toFixed(1)+' G　戦闘 '+a.battles.toFixed(1)+' 回</small>'+
+      '<small>達成時の平均　'+(individual(world)?'前衛合計 ':'')+'HP '+a.hp.toFixed(1)+'　MP '+a.mp.toFixed(1)+'　'+a.gold.toFixed(1)+' G　戦闘 '+a.battles.toFixed(1)+' 回</small>'+
       (r.truncated?'<p class="warn">処理上限に達したため、完了した試行のみ集計しました。</p>':''));
   }
   if(!ok)root.insertAdjacentHTML('beforeend','<p>今回の探索条件で確認できた範囲です。別の経路や戦術で達成できる可能性があります。</p>');
@@ -1622,7 +1660,7 @@ function journeyTimeline(trial,r){
     const currentMap=byId(world,e.map);
     const here=leg?.map===e.map&&leg.path.includes(e.i)&&e.type!=='warp';
     const path=here?leg.path.slice(0,leg.path.indexOf(e.i)+1):[e.i];
-    const stateText='Lv.'+s.level+'　HP '+s.hp+' / '+maxHP(s.level)+'　MP '+s.mp+' / '+maxMP(s.level)+'　'+s.gold+' G';
+    const stateText=s.units?teamUnits(s).map(t=>unitName(world,t.id)+' Lv.'+t.level+' HP '+t.hp+'/'+unitStats(world,t).hp+' MP '+t.mp+'/'+unitStats(world,t).mp).join(' ／ ')+'　'+s.gold+' G':'Lv.'+s.level+'　HP '+s.hp+' / '+maxHP(s.level)+'　MP '+s.mp+' / '+maxMP(s.level)+'　'+s.gold+' G';
     view.innerHTML='<div class="journeyHeading"><button class="small" id="prevStop" aria-label="前の場面">←</button><b>'+escapeHtml(journeyPlace(e))+'</b><button class="small" id="nextStop" aria-label="次の場面">→</button></div>'+
       '<canvas id="journeyMap" aria-label="この場面までの移動"></canvas><strong>'+escapeHtml(e.label)+'</strong>'+
       (e.detail?'<small>'+escapeHtml(e.detail)+'</small>':'')+'<p>'+escapeHtml(stateText)+'</p>'+
@@ -1698,6 +1736,17 @@ function recordsEditor(kind){
     change(()=>{world[kind]=entries;resumable=null},'作品データに反映しました。');
   });
 }
+on('growthBook',()=>{
+  if(playing||!noDraft())return;
+  editGrowth(world,$('dialog'),draft=>{
+    writeProject(draft);closeModal();
+    change(()=>{
+      world.growth=draft.growth;world.combat=draft.combat;world.enemy=draft.enemy;
+      if(draft.members)world.members=draft.members;
+      resumable=null;
+    },individual(draft)?'個別方式を反映しました。試し歩きで各人物の能力を確認できます。':'共有方式に戻しました。個別設定は保存されています。');
+  });
+});
 on('partyBook',()=>recordsEditor('members'));
 on('goodsBook',()=>recordsEditor('goods'));
 function openFormation(){
@@ -1755,7 +1804,7 @@ async function walkTo(i){
   }finally{walking=false;document.body.classList.remove('walking')}
 }
 function playEffect(key){
-  if(playing.battle){gallery.effect(key,$('battleStage'));return}
+  if(playing.battle)return gallery.effect(key,$('battleStage'));
   const cv=gallery.effect(key,$('center'));if(!cv)return;
   const a=$('center').getBoundingClientRect(),b=field.getBoundingClientRect(),c=map.cells[playing.i];
   cv.style.left=b.x-a.x+(c.x-baseX+.5)*scale+'px';cv.style.top=b.y-a.y+(c.y-baseY+.35)*scale+'px';
@@ -1788,7 +1837,7 @@ function storyPanel(state,goal){
     const east=state.letter&&!state.reply;
     const via=at('toll'),x=map.cells[s.i].x;
     const cross=dest>=0&&s.map==='pass'&&map.cells[via]?.event?.type==='boss'&&(east?x<9:x>11);
-    const clinic=at('clinic'),needRest=s.hp<maxHP(s.level)||s.mp<maxMP(s.level);
+    const clinic=at('clinic'),needRest=s.units?needsRecovery(world,s):s.hp<maxHP(s.level)||s.mp<maxMP(s.level);
     const recover=s.map==='vault'&&needRest&&map.cells[clinic]?.event?.type==='healer'&&
       (s.i===clinic||east&&map.cells[s.i].y>=8||east&&x<11||!east&&x>=11&&map.cells[s.i].y<=9);
     if(cross){
@@ -1808,7 +1857,7 @@ function storyPanel(state,goal){
     if(s.map==='platform'&&state.flute&&!state.ticket){
       add('giveFlute','ルイに銀の笛を返す',()=>walkTo(at('boy')));
     }
-    if(s.owned.includes('coat')&&s.armor!=='coat'){
+    if(s.owned.includes('coat')&&s.armor!=='coat'&&!s.units?.some(t=>t.armor==='coat')){
       add('putCoat','夜行の外套を着る ・ 守備 +4',()=>playAction(()=>equip(world,s,'coat','armor')));
     }
     if(s.map==='vault'&&east&&!s.owned.includes('coat')){
@@ -1818,7 +1867,7 @@ function storyPanel(state,goal){
     if(state.ticket)hint('ホーム入場券を預かっています。');
     else if(state.flute)hint('銀の笛を町のルイに返せます。');
     else if(s.map==='platform')hint('南西にいるルイが探し物をしています。');
-    if(s.map==='clock'&&!state.reply)hint('巨人には魔法が有効です。薬草を使う間は反撃されません。');
+    if(s.map==='clock'&&!state.reply)hint(s.units?'巨人には魔法が有効です。回復役のMPを残しておきましょう。':'巨人には魔法が有効です。薬草を使う間は反撃されません。');
   }
   return box;
 }
@@ -1839,7 +1888,7 @@ function showStory(){
         info.after(...purchases);
         if(legend?.textContent==='買って装備')legend.remove();
       }
-      if(!ending&&s.map==='vault'&&s.i===world.story.points.clinic?.[1]&&s.hp<maxHP(s.level))message('治療師「時の流れが細いわ。ここで休んでいって。お代はいりません」');
+      if(!ending&&s.map==='vault'&&s.i===world.story.points.clinic?.[1]&&(s.units?needsRecovery(world,s):s.hp<maxHP(s.level)))message('治療師「時の流れが細いわ。ここで休んでいって。お代はいりません」');
     }
   }
   $('right').scrollTop=0;

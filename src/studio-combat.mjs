@@ -1,3 +1,4 @@
+import { leaderId,wearUnit,skillKinds } from './studio-growth.mjs';
 import { activeParty } from './studio-party.mjs';
 // Stable keys keep encounter tables and treasure valid after renaming a record.
 export const species = {beast:'獣',wing:'飛獣',shell:'甲殻獣',wisp:'精霊'};
@@ -43,7 +44,7 @@ export function blows(p,level,e=p.enemy,loadout=p.combat){
   return {hit,hurt,loss:Math.max(0,Math.ceil(e.hp/hit)-1)*hurt};
 }
 export const spellHit=(spell,foe)=>Math.floor(spell.power*(100-(foe.resist??0))/100);
-export function learn(p,s){return p.combat.spells.filter(a=>a.level<=s.level)}
+export function learn(p,s){return p.combat.spells.filter(a=>a.level<=s.level&&Object.hasOwn(arts,a.kind))}
 export function roll(s){
   s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;
   return s.seed/4294967296;
@@ -62,6 +63,7 @@ export function drawFoe(p,m,c,s){
   return monster(p,basicId);
 }
 export function equip(p,s,id,slot){
+  if(s.units)return wearUnit(p,s,leaderId,id,slot);
   if(s.battle||s.dialog||s.hp<=0||!Object.hasOwn(slots,slot))return;
   const g=equipment(p,id);
   if(id&&(!s.owned.includes(id)||g?.slot!==slot))return;
@@ -101,7 +103,7 @@ export function validateBattle(p){
     requireBattle(has(species,e.shape)&&valid(e.hp,1)&&valid(e.resist,0,100)&&['attack','defense','exp','gold'].every(k=>valid(e[k])),'敵の能力値を確認してください。');
   }
   for(const g of b.gear)requireBattle(has(slots,g.slot)&&valid(g.power)&&valid(g.price),'装備の設定が不正です。');
-  for(const a of b.spells)requireBattle(has(arts,a.kind)&&valid(a.power,1)&&valid(a.level,1,30)&&valid(a.mp,1,66),'魔法の設定が不正です。');
+  for(const a of b.spells)requireBattle(has(p.growth?skillKinds:arts,a.kind)&&valid(a.power,1)&&valid(a.level,1,30)&&valid(a.mp,1,66),'魔法の設定が不正です。');
   for(const slot of Object.keys(slots))requireBattle(b[slot]===''||equipment(p,b[slot])?.slot===slot,'初期装備を選び直してください。');
   for(const m of p.maps)validateTables(m);
   for(const n of p.notes){

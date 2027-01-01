@@ -1,4 +1,5 @@
 import {validateAnimationDefinitions,resolveAnimationFrame} from './tileset-animation.mjs';
+import { validateGrowth } from './studio-growth.mjs';
 import { validateGoods } from './studio-goods.mjs';
 import { validateMembers } from './studio-party.mjs';
 import { validateScenario,postScenario } from './studio-story.mjs';
@@ -133,7 +134,7 @@ export function readProject(input){
   if(p.combat===undefined)p.combat=battleBook();
   validateBattle(p);checkLooks(p);
   if(p.scenario===undefined&&p.story?.id==='postmark'&&p.story.points)p.scenario=postScenario(p);
-  validateGoods(p);validateMembers(p);validateScenario(p.scenario);
+  validateGoods(p);validateMembers(p);validateGrowth(p);validateScenario(p.scenario);
   return p;
 }
 export function writeProject(p){

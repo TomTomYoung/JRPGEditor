@@ -100,6 +100,23 @@ export function makeGallery(data,redraw){
     const chosen=m.studioArt?.backdrop;
     const bg=chosen||skyKey(({dungeon:'cave_dungeon',castle:'castle_interior'})[m.metadata.type]||
       (['forest','desert','swamp','mountain'].includes(cell.terrain)?cell.terrain:'field'));
+    if(f.foes&&lib){
+      canvas.width=800;canvas.height=400;
+      const g=canvas.getContext('2d'),n=f.foes.length,size=Math.min(286,740/n);
+      draw(g,bg,0,-110,800,600);
+      f.foes.forEach((a,j)=>{
+        if(!a.hp)return;
+        const key=a.art||'pixel:'+({wing:'glass_bat',beast:'root_jackal',shell:'quarry_beetle',wisp:'brass_wisp'})[a.shape];
+        const x=(j+.5)*800/n,y=315+(j%2)*24;
+        g.fillStyle='#07101f88';g.beginPath();g.ellipse(x,y-4,size*.38,13,0,0,Math.PI*2);g.fill();
+        draw(g,key,x-size/2,y-size,size,size);
+        if(n>1){
+          g.fillStyle='#0c2436';g.beginPath();g.arc(x,y+22,16,0,Math.PI*2);g.fill();
+          g.textAlign='center';g.font='bold 20px sans-serif';g.fillStyle='#ffdf99';g.fillText(String.fromCharCode(65+j),x,y+29);
+        }
+      });
+      canvas.dataset.backdrop=bg;return;
+    }
     if(!lib||(!chosen&&!f.art&&!m.studioArt?.theme))return paintEncounter(canvas,f.shape,cell.terrain,m.metadata.type==='dungeon');
     const g=canvas.getContext('2d');
     canvas.width=640;canvas.height=420;

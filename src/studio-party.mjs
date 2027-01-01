@@ -1,3 +1,4 @@
+import { joinUnit,syncUnits,unitOf,replaceFallen } from './studio-growth.mjs';
 import { artKey } from './studio-library.mjs';
 
 export const memberRoles={soldier:'衛兵',mage:'魔術師',priest:'神官',merchant:'商人','villager-female':'町娘',villager:'村人',elder:'長老',child:'子ども',hero:'旅人'};
@@ -29,11 +30,25 @@ export function partyChange(p,s,id,join){
   if(!a||s.party.includes(id)===join)return '';
   if(join)s.party.push(id);
   else {s.trail.splice(s.party.indexOf(id),1);s.party=s.party.filter(k=>k!==id)}
+  if(s.units){
+    if(join)joinUnit(p,s,id);
+    else{
+      const u=unitOf(s,id);u.weapon=u.armor='';
+    }
+    replaceFallen(s);
+  }
   return a.name+(join?s.party.length>3?'が控えに加わった。':'が仲間になった。':'が離脱した。');
 }
 export function swapParty(p,s,i,j){
   if(s.dialog||s.battle||!s.hp||!Number.isInteger(i)||!Number.isInteger(j)||!s.party[i]||!s.party[j]||i===j)return false;
   [s.party[i],s.party[j]]=[s.party[j],s.party[i]];
+  if(s.units){
+    syncUnits(s);
+    if(!s.hp){
+      [s.party[i],s.party[j]]=[s.party[j],s.party[i]];syncUnits(s);
+      s.message='行動できる人物を1人以上残してください。';return false;
+    }
+  }
   s.message='隊列を変更しました。同行　'+activeParty(p,s).map(m=>m.name).join('、');
   return true;
 }
