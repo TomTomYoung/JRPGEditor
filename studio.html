@@ -11,6 +11,7 @@
  <div class="brand"><span class="brandIcon" aria-hidden="true">◆</span> DQ1Editor <em>Studio</em></div>
  <span id="title"></span><span id="saved" class="muted edit"></span>
  <div class="row edit" id="files">
+  <button id="gallery">素材を使う</button><button id="postDemo">短編「あしたの消印」</button>
   <button id="combatBook">戦闘データ</button>
   <button id="project">作品・入出力</button>
   <button id="save">保存</button>
@@ -78,6 +79,7 @@
 <input type="file" accept=".json,application/json" id="load" hidden>
 <img id="actor" src="./assets/characters/hero-generated-r001/generated-32/atlas.png" hidden alt="">
 <img id="citizen" src="./assets/characters/villager-generated-r001/generated-32/atlas.png" hidden alt="">
+<div hidden id="artData"></div>
 <script type="application/json" id="seed">null</script>
 <script type="module" src="./src/studio.mjs"></script>
 </body>

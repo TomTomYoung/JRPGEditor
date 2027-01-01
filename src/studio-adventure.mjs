@@ -159,7 +159,7 @@ function journeyLeg(p,s,leg,ctx){
   act(p,s);
   if(s.battle)return journeyFight(p,s,ctx);
   if(e.type==='npc'){
-    const given=first&&n.give?'　受取 '+n.give:'';
+    const given=(n.exchange?!paid&&s.paid.includes(key):first)&&n.give?'　受取 '+n.give:'';
     const completed=!paid&&s.paid.includes(key);
     ctx.mark?.(completed?'paid':'talk',(e.npc_id||'人物')+given+(completed?'　'+n.need+'を渡す　＋'+(n.reward||0)+' G':''),s,null,s.message);
   }else ctx.mark?.(e.type,s.message,s);

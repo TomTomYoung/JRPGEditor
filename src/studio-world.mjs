@@ -1,3 +1,4 @@
+import {checkLooks} from './studio-library.mjs';
 import { battleBook, validateBattle, validateTables, bestiary } from './studio-combat.mjs';
 import { checkTree, unseenNodes } from './studio-logic.mjs';
 import { assertUnifiedMap, migrateGameplayMap } from './unified-map.mjs';
@@ -109,7 +110,7 @@ export function readProject(input){
   for(const r of p.routes)must(validPoint(r)&&validPoint({map:r.map,i:r.goal})&&typeof r.gate==='boolean','検査区間が不正です。');
   must(integer(p.level,1,30)&&typeof p.enemy?.name==='string'&&['attack','defense','hp','gold','exp'].every(k=>integer(p.enemy[k],k==='hp'?1:0,99999)),'戦闘設定が不正です。');
   if(p.combat===undefined)p.combat=battleBook();
-  validateBattle(p);
+  validateBattle(p);checkLooks(p);
   return p;
 }
 export function writeProject(p){

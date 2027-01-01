@@ -1,4 +1,14 @@
 import {readFile,writeFile} from 'node:fs/promises';
-import {bundleParts,pack} from '../src/studio-pack.mjs';
-const files=await Promise.all(bundleParts.map(p=>readFile(new URL('../'+p,import.meta.url),p.endsWith('.png')?'base64':'utf8')));
-await writeFile(process.argv[2]||'DQ1Editor-Studio.html',pack(files));
+import {bundleParts,pack,seedGame,installArt} from '../src/studio-pack.mjs';
+import {readArtwork,gameArtwork,includeMedia,missingArtwork} from '../src/studio-library.mjs';
+import {postmark} from '../src/studio-post.mjs';
+import {writeProject,readProject} from '../src/studio-world.mjs';
+const read=(path,encoding='utf8')=>readFile(new URL('../'+path,import.meta.url),encoding);
+const files=await Promise.all(bundleParts.map(p=>read(p,p.endsWith('.png')?'base64':'utf8')));
+const lib=await readArtwork(async path=>JSON.parse(await read(path)));
+const p=process.argv[3]==='--postmark'?postmark():process.argv[3]?readProject(JSON.parse(await readFile(process.argv[3],'utf8'))):null;
+if(p&&missingArtwork(p,lib).length)throw Error('参照できない素材 '+missingArtwork(p,lib).join(' '));
+const art=await includeMedia(p?gameArtwork(lib,p):lib,path=>read(path,'base64'));
+const html=installArt(pack(files),art);
+await writeFile(process.argv[2]||'DQ1Editor-Studio.html',p?seedGame(html,writeProject(p)):html);
+if(p&&process.argv[4])await writeFile(process.argv[4],writeProject(p));

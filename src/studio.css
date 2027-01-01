@@ -182,3 +182,74 @@ dialog.wide.journey{max-width:min(1120px,96vw);max-height:94dvh}
 .journeyNote,#savedGoals:not(:empty){margin-top:10px}
 @media(max-width:880px){.journeyGrid{grid-template-columns:minmax(0,1fr)}#journeyControls{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#journeyControls>small,#journeyControls>.row,.journeyGoals,#journeyControls>h4{grid-column:1/-1}#journeyControls>label{min-width:0}.journeyGoals{max-height:125px}}
 @media(max-width:620px){dialog.journey{padding:12px}.travelLog{grid-template-columns:minmax(0,1fr)}#journeyList{max-height:160px}#journeyPoint{grid-row:1}#journeyControls{padding:8px}#journeyControls button{padding-inline:3px}#journeyMap{height:120px}.journeyGrid{gap:12px}}
+
+/* Collection picker */
+.artRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.artRow>*{flex:1;min-width:0;overflow-wrap:anywhere}
+.artPages{margin-bottom:8px}.artPages #autoTheme{margin-left:auto}
+#artGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:43dvh;overflow:auto;padding:3px;scrollbar-width:thin}
+#artGrid button{padding:6px 4px;display:grid;place-items:center;gap:4px;min-width:0}
+#artGrid span{width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px}
+#artGrid canvas{width:100%;height:58px;object-fit:contain}
+#artLabel,#artDetail{font-size:12px;overflow-wrap:anywhere}
+#artDetail{min-height:22px;padding:3px}
+#artFind{min-height:35px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:5px}
+#badge{display:inline-block;vertical-align:middle;margin-right:7px}
+#center{position:relative}
+.studioEffect{position:absolute;top:45%;left:50%;width:min(300px,43%);pointer-events:none;transform:translate(-50%,-50%);z-index:2}
+#postDemo{color:#ffd399}
+@media(max-width:650px){
+ #artGrid{grid-template-columns:repeat(3,1fr);max-height:36dvh}
+ .artRow>*{flex:1 1 35%}#artFind{flex-basis:100%}
+ #files button{flex:1 1 auto;font-size:12px;min-height:33px}
+ .artPages .muted{display:none}
+ #studioGallery .row{gap:4px;margin-top:6px}
+}
+/* A letter and a dawn landscape for the standalone story */
+dialog.bookCover{width:min(920px,95vw);max-width:none;padding:0;isolation:isolate;overflow:auto;color:#243744;
+ background:#f6e7c6;border:5px double #776443;border-radius:3px;box-shadow:0 25px 65px #0009}
+.bookCover::backdrop{background:#0b1423fa}
+.bookCover #dialogBody{position:relative;display:flex;align-items:center;min-height:min(570px,83dvh);padding:5%}
+#mailSky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.bookCover #dialogBody:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#1529388c,transparent 87%),linear-gradient(0deg,#16293350,#e99b5120)}
+.letterSheet{position:relative;width:min(100%,540px);padding:clamp(20px,4vw,46px);background:#fff2d3f5;
+ box-shadow:0 12px 30px #071b3560;outline:1px solid #b19b73;outline-offset:-10px;font:600 17px/1.95 'Yu Mincho','Noto Serif CJK JP',serif}
+.letterSheet h1{font-size:clamp(28px,4.3vw,53px);letter-spacing:.03em;line-height:1.4;margin:28px 0 18px;color:#172f42}
+.letterSheet p{margin:14px 0}.folio{color:#985539;font:700 13px system-ui;letter-spacing:.22em}
+.postSeal{position:absolute;right:6%;top:6%;width:73px;height:73px;border:4px double currentColor;border-radius:50%;display:grid;place-items:center;text-align:center;color:#a44732;transform:rotate(12deg);font:bold 13px/1.45 serif}
+.letterSheet button{margin:15px 0;background:#15414b!important;border:0;padding:11px 30px;font-size:16px;color:#ffefd0;letter-spacing:.12em}
+.letterSheet button:hover{background:#206372!important}.letterSheet small{color:#505945}
+dialog.ending{max-width:630px}dialog.ending #dialogBody{background:#183946;display:block;padding:3%}
+.ending .letterSheet{width:100%;font-size:16px;padding:6%}.ending h1{font-size:32px;margin:14px 0}
+body.postal{--panel:#152836;--raised:#203a49;--line:#375460;--mint:#f0c978;--hint:#b9c8ca;background:#0c1924}
+.postal .brand,.postal #size{display:none}
+.postal #title{display:block;max-width:52vw;border:0;padding:0;color:#ffdf9e;font-family:'Yu Mincho',serif;font-size:19px;letter-spacing:.14em}
+.postal #notice{font-size:16px;line-height:1.8;padding:15px 22px;min-height:88px;border:3px double #88774f;background:#132536;color:#fff2d4}
+.postal #viewport{background:radial-gradient(ellipse,#223749,#0d1926 80%)}
+.postal #right{background:#152836}.postal #map{box-shadow:0 0 0 2px #ac976b,0 5px 15px #0005}
+.postal .delivery{padding:14px;margin-bottom:12px;background:#0e202d;border-left:3px solid #dcb671}
+.delivery h3{margin:4px 0}.delivery small:first-child,.vitals{color:#f0c978;letter-spacing:.09em}.delivery small:last-child{margin-top:10px}
+.vitals{padding:14px 2px}#game details{margin-top:14px}#game summary{cursor:pointer;color:#d8c69e}
+.walking main,.walking header{pointer-events:none}
+@media(max-width:860px){
+ .postal #notice{padding:9px 12px;min-height:64px;font-size:14px}
+ .postal #pad{padding:5px}.postal .delivery{padding:10px}.postal #game{padding:9px 12px}
+ .postal #viewport{height:clamp(246px,39dvh,460px)}
+ .letterSheet{font-size:14px}.letterSheet small{font-size:11px}.postSeal{width:54px;height:54px;font-size:10px}
+ .letterSheet h1{margin-top:34px}.letterSheet .folio{font-size:11px}
+ .bookCover #dialogBody{min-height:65dvh}.ending .letterSheet{font-size:14px}.ending h1{margin-top:24px}
+}
+
+#battleStage{position:relative}
+#departure{width:100%;margin:0 0 12px;box-shadow:0 0 0 1px #b59972}
+.ending .letterSheet{position:relative}.ending .postSeal{top:auto;bottom:6%}
+.ending .letterSheet h1{margin:2px 0;font-size:27px}
+.ending .letterSheet p{line-height:1.68;margin:10px 0}
+@media(max-height:710px){.ending .letterSheet{padding:4%}.ending .letterSheet p{font-size:14px}#departure{max-height:90px;object-fit:cover}}
+@media(max-width:500px){.ending .letterSheet{padding:20px}.ending .letterSheet button{font-size:14px;padding-inline:14px}}
+#notice{border-style:solid;border-width:1px 0 0;border-color:var(--line)}
+.postal #notice{padding:8px 15px}
+.lastImpact{position:absolute;z-index:2;pointer-events:none;animation:vanish .42s forwards}
+.lastImpact>canvas:first-child{width:100%;height:100%;object-fit:contain}
+@keyframes vanish{0%,55%{opacity:1}100%{opacity:0}}
+@media(max-width:860px){.postal #notice{padding:4px 6px}}
