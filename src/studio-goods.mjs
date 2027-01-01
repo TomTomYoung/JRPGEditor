@@ -1,6 +1,6 @@
 import { motionKey,artKey } from './studio-library.mjs';
 export const goodsKinds={consumable:'消耗品',tool:'道具',key:'大切な品',material:'素材'};
-export const goodsEffects={none:'所持・受け渡し',hp:'HPを回復',mp:'MPを回復',damage:'敵にダメージ',flag:'スイッチをオン'};
+export const goodsEffects={skill:'スキルを発動（個別方式）',none:'所持・受け渡し',hp:'HPを回復',mp:'MPを回復',damage:'敵にダメージ',flag:'スイッチをオン'};
 export const goodsTimes={both:'いつでも',field:'移動中',battle:'戦闘中'};
 export const goodsIcons={leaf:'薬草',star:'光',ice:'冷気',fire:'炎',box:'宝箱',quest:'依頼品',seal:'印'};
 export function goodsIcon(key){
@@ -77,6 +77,7 @@ export function tradeGoods(p,s,id,buy){
 export function blockedGoods(s,a,hp,mp){
   if(!a||!s.items.includes(a.id))return '所持していません';
   if(a.effect==='none')return '使用効果なし';
+  if(a.effect==='skill'&&!s.units)return '個別方式のみ';
   if(a.timing==='field'&&s.battle)return '移動中のみ';
   if(a.timing==='battle'&&!s.battle)return '戦闘中のみ';
   if(a.effect==='hp'&&s.hp>=hp)return 'HPは満タンです';

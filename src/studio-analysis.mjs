@@ -1,3 +1,5 @@
+import { individual } from './studio-growth.mjs';
+import { chooseTurn,recoveryCommand } from './studio-turns.mjs';
 import { healingHerb } from './studio-goods.mjs';
 import {openCell, indexAt, route} from './studio-world.mjs';
 import {begin, maxHP, step, act, tileLoss, forecast} from './studio-play.mjs';
@@ -7,7 +9,7 @@ import {maxMP, learn, blows, spellHit} from './studio-combat.mjs';
 // that a proposed route will actually survive a fight or gain a level.
 export function economical(p,m,from,to,pass,level,gear,lossAt=null){
   if(!openCell(m.cells[from],pass)||!openCell(m.cells[to],pass))return [];
-  const queue=[],count=m.cells.length;
+  const queue=[],count=m.cells.length,cache=new Map();
   const loss=new Float64Array(count).fill(Infinity),length=new Uint32Array(count);
   const prev=new Int32Array(count).fill(-1),visited=new Uint8Array(count);
   const compare=(a,b)=>a.cost-b.cost||a.steps-b.steps||a.i-b.i;
@@ -46,7 +48,7 @@ export function economical(p,m,from,to,pass,level,gear,lossAt=null){
     for(const [x,y] of [[0,-1],[1,0],[0,1],[-1,0]]){
       const j=indexAt(m,c.x+x,c.y+y);
       if(j===-1||visited[j]||!openCell(m.cells[j],pass))continue;
-      const next=cost+(lossAt?lossAt(j):tileLoss(p,m,j,level,gear));
+      const next=cost+(lossAt?lossAt(j):tileLoss(p,m,j,level,gear,cache));
       if(next>loss[j]||(next===loss[j]&&steps+1>=length[j]))continue;
       prev[j]=i;loss[j]=next;length[j]=steps+1;push({i:j,cost:next,steps:steps+1});
     }
@@ -54,6 +56,7 @@ export function economical(p,m,from,to,pass,level,gear,lossAt=null){
   return [];
 }
 export function tactic(p,s,style){
+  if(s.units)return chooseTurn(p,s,style);
   const {hit,hurt}=blows(p,s.level,s.battle,s);
   if(style==='blade'||s.battle.hp<=hit)return 'attack';
   const spells=learn(p,s).filter(a=>s.mp>=a.mp);
@@ -71,7 +74,7 @@ export function simulate(p,m,path,{pass=false,level=p.level,weapon=p.combat.weap
   if(!path.length)return null;
   if(!Number.isInteger(level)||level<1||level>30||!Number.isInteger(runs)||runs<1||runs>500)throw Error('試行条件を確認してください。');
   const start=begin(p,m,path[0],pass);
-  Object.assign(start,{level,weapon,armor,hp:maxHP(level),mp:maxMP(level)});
+  if(!start.units)Object.assign(start,{level,weapon,armor,hp:maxHP(level),mp:maxMP(level)});
   const failures=new Map();
   let arrived=0,hpLeft=0,mpLeft=0,totalGold=0,totalXP=0,battles=0,budget=1200000;
   const tick=()=>{if(--budget<0)throw Error('試行が長すぎます。区間を短くするか、試行回数を減らしてください。')};
@@ -81,7 +84,9 @@ export function simulate(p,m,path,{pass=false,level=p.level,weapon=p.combat.weap
     s.seed=(719+Math.imul(r,2654435761))>>>0;
     for(let k=1;k<path.length;k++){
       tick();
-      if(style==='survive'&&s.hp<=maxHP(s.level)/3){
+      if(start.units&&style==='survive'){
+        const cmd=recoveryCommand(p,s,m.cells[path[k]].damage_per_step??0);if(cmd)act(p,s,cmd);
+      }else if(style==='survive'&&s.hp<=maxHP(s.level)/3){
         if(healingHerb(p,s))act(p,s,'heal');
         else{
           const heal=learn(p,s).find(a=>a.kind==='mend'&&a.mp<=s.mp);
@@ -111,6 +116,7 @@ export function compareRoutes(p,m,r,options={}){
   options={level:p.level,weapon:p.combat.weapon,armor:p.combat.armor,...options};
   const fast=route(m,r.i,r.goal,options.pass);
   if(!fast.length)return [];
-  const easy=economical(p,m,r.i,r.goal,options.pass,options.level,options);
-  return [fast,easy].map(path=>({path,estimate:forecast(p,m,path,options.level,options),result:simulate(p,m,path,options)}));
+  const loadout=individual(p)?begin(p,m,r.i,options.pass):options;
+  const easy=economical(p,m,r.i,r.goal,options.pass,options.level,loadout);
+  return [fast,easy].map(path=>({path,estimate:forecast(p,m,path,options.level,loadout),result:simulate(p,m,path,options)}));
 }

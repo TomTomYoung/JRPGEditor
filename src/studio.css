@@ -711,3 +711,62 @@ body.inTools{height:100dvh;min-height:0;overflow:hidden}
  #toolMessage{max-height:70px;overflow:auto}
  body:not(.playing) #viewport{height:clamp(190px,31dvh,405px)}
 }
+
+/* Individual party editor and turn controls */
+#growthBook{grid-column:1/-1}
+#growthMode{margin-left:auto;background:var(--selected);color:var(--mint);padding:2px 8px;border-radius:6px}
+.growthEditor .recordTop label{display:flex;align-items:center;gap:8px;margin:0}
+.growthEditor .recordTop select{width:auto}
+.growthTabs{display:flex;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.growthTabs button{flex:1}
+.growthGrid{display:grid;grid-template-columns:.8fr 1.3fr 1.3fr 1fr 1fr;align-items:center;gap:4px 10px;font-variant-numeric:tabular-nums}
+.growthGrid label,.growthGrid input{margin:0;min-width:0}
+.growthGrid output{text-align:center;color:var(--mint)}
+.growthGrid small{text-align:center}
+.growthEditor .recordIndex{overflow:auto}
+.growthEditor .recordForm h3{margin:14px 0 5px}
+.growthEditor .recordForm label{margin:6px 0}
+.growthEditor .recordForm .check{display:flex;flex-wrap:nowrap}
+#unitPanel .turnTitle,.squadTitle{font-size:16px;color:var(--gold);margin:0 0 10px}
+#unitPanel .combatCommands #attackUnit{grid-column:1/-1}
+#unitPanel .combatCommands button{font-size:14px;line-height:1.3}
+#unitPanel .turnHint{display:block;margin:8px 0;color:var(--hint)}
+#game #unitPanel details{margin:6px 0 12px}
+#unitPanel details[open]{max-height:160px;overflow:auto}
+#game .unitCard,.playing .unitCard{display:flex;align-items:center;text-align:left;width:100%;padding:6px 8px;gap:9px;background:#193346;border:1px solid #365267;margin:5px 0}
+#game .unitCard:hover,.playing .unitCard:hover{background:#244758}
+#game .unitCard.actingUnit{border-color:#efc36f;background:#264153;box-shadow:inset 3px 0 #efc36f}
+#game .unitCard.fallenUnit,.playing .unitCard.fallenUnit{color:#ffb09e;background:#412e39}
+.unitCard canvas{image-rendering:pixelated;border-radius:6px;background:#102535}
+.unitCard>span{flex:1;min-width:0}
+.unitCard strong{display:block;font-size:14px}
+.unitBars{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.unitBars span{min-width:0}
+#game .unitBars progress,.unitBars progress{display:block;width:100%;height:7px;accent-color:#62e2ae}
+.unitBars span+span progress{accent-color:#85c5ff}
+.enemyStrip{display:flex;align-items:stretch;gap:8px}
+.enemyCard{flex:1;min-width:0;background:#203849;color:#fff1cf;border-color:#52697c;padding:7px;font-size:16px}
+.enemyCard:not(:disabled):hover{border-color:#ffcd7e;background:#35495f}
+.enemyCard small{display:block;margin:2px 0;font-size:13px;color:#e3edff}
+#unitPicker p{margin:8px 0}
+#unitPicker h4{color:var(--gold);margin:12px 0 4px}
+#unitPicker label{display:block}
+#unitPicker button small{display:block}
+@media(max-width:620px){
+ .growthEditor .recordTop{display:grid;grid-template-columns:1fr auto;gap:4px}
+ .growthEditor .recordTop label{grid-area:2/1/3/3}
+ .growthTabs{padding:6px;gap:5px}.growthTabs button{font-size:13px}
+ .growthGrid{gap:3px}.growthGrid input{padding-inline:3px}
+ .growthEditor .recordIndex button{white-space:nowrap}
+ .enemyStrip{gap:4px;flex-wrap:wrap}.enemyCard{font-size:13px;padding:4px;flex-basis:30%}
+ .enemyStrip:has(:nth-child(4)) .enemyCard{flex-basis:45%}
+ .enemyCard small{font-size:11px;line-height:1.25}
+}
+@media(min-width:861px){
+ .growthEditor .profileFields{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 12px}
+ .growthEditor .profileFields label{font-size:13px;margin:3px 0}
+ .growthEditor .profileFields label:nth-child(5){grid-column:span 2}
+ .growthEditor .profileFields label:nth-child(6){grid-column:1}
+}
+.unitCard{position:relative}
+.unitCard .studioEffect{width:72px;left:29px;top:50%}

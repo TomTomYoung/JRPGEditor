@@ -1,4 +1,5 @@
 import { goodsKinds,goodsEffects,goodsTimes,goodsIcons,goodsIcon,newGoods,goodsRefs,collectGoods,validateGoods } from './studio-goods.mjs';
+import { individual,validateGrowth,growthProfile } from './studio-growth.mjs';
 import { validateMembers,memberRoles,memberArt } from './studio-party.mjs';
 export function editRecords(p,kind,dialog,media,apply){
   const people=kind==='members',title=people?'仲間':'アイテム',records=structuredClone(people?p.members||[]:collectGoods(p));
@@ -26,6 +27,7 @@ export function editRecords(p,kind,dialog,media,apply){
       if(key==='name'||key==='look'||key==='start'||key==='icon'||key==='kind')listView();
       if(!people&&key==='kind'&&['key','material'].includes(rec.kind)){rec.effect='none';rec.sold=false;rec.sell=0;render()}
       if(!people&&key==='effect'){
+        if(rec.effect==='skill')rec.skillId??=p.combat.spells[0]?.id??'';
         if(rec.effect==='damage')rec.timing='battle';
         if(rec.effect!=='none'&&['key','material'].includes(rec.kind))rec.kind='consumable';
         if(rec.effect!=='none'&&!rec.amount)rec.amount=10;
@@ -38,7 +40,11 @@ export function editRecords(p,kind,dialog,media,apply){
     let n=1,id;
     do{id=(people?'actor':'goods')+n++}while(records.some(r=>r.id===id));
     const rec=clone?structuredClone(records[index]):!people?newGoods(id,'新しい品 '+(n-1)):{name:'新しい仲間',start:true,look:'soldier',attack:1,defense:1,skill:'strike',command:'連携',strength:8};
-    if(clone)rec.name+=' のコピー';
+    if(clone){
+      rec.name+=' のコピー';
+      if(rec.growth)rec.growth.weapon=rec.growth.armor='';
+    }
+    if(people&&p.growth)rec.growth??=growthProfile(p,rec);
     records.push({...rec,id});index=records.length-1;render();root.querySelector('#entry_name').select();
   }
   function shift(delta){
@@ -72,6 +78,11 @@ export function editRecords(p,kind,dialog,media,apply){
     }
     el(text,'small','',memberRoles[r.look]+'　／　'+r.id);
     el(text,'h3','',r.name||'未入力');
+    if(individual(p)){
+      const d=r.growth??growthProfile(p,r);
+      el(text,'p','',p.growth.jobs.find(j=>j.id===d.job).name+'　Lv.'+d.level);
+      el(text,'small','','能力・装備・スキルは「成長・戦闘方式」で編集します。');return;
+    }
     el(text,'p','', '攻撃 +'+r.attack+'　守備 +'+r.defense);
     el(text,'small','',r.strength?r.command+'　'+(r.skill==='mend'?'HP 回復 ':'ダメージ ')+r.strength+' ・ 戦闘ごとに1回':'特技なし');
   }
@@ -99,9 +110,10 @@ export function editRecords(p,kind,dialog,media,apply){
     const grid=box(form,'recordFields');
     if(!people){
       input(grid,'名前','name');input(grid,'分類','kind',goodsKinds);
-      input(grid,'アイコン','icon',goodsIcons);input(grid,'使用効果','effect',goodsEffects);
+      input(grid,'アイコン','icon',goodsIcons);input(grid,'使用効果','effect',p.growth?goodsEffects:Object.fromEntries(Object.entries(goodsEffects).filter(([k])=>k!=='skill')));
       if(r.effect!=='none'){
-        if(r.effect==='flag')input(grid,'スイッチ名','flag');
+        if(r.effect==='skill')input(grid,'発動スキル（MP不要）','skillId',Object.fromEntries(p.combat.spells.map(a=>[a.id,a.name])));
+        else if(r.effect==='flag')input(grid,'スイッチ名','flag');
         else input(grid,'効果量','amount','number');
         input(grid,'使用場面','timing',goodsTimes).disabled=r.effect==='damage';
       }
@@ -113,6 +125,11 @@ export function editRecords(p,kind,dialog,media,apply){
       return;
     }
     input(grid,'名前','name');input(grid,'歩行グラフィック','look',memberRoles);
+    if(individual(p)){
+      input(grid,'開始時から加入','start','checkbox');
+      el(form,'p','muted','上から3人が同行し、残りは控えになります。途中加入は「物語・イベント」で指定します。');
+      return;
+    }
     input(grid,'攻撃への加算','attack','number');input(grid,'守備への加算','defense','number');
     input(grid,'特技名','command');input(grid,'特技の種類','skill',{strike:'固定ダメージ',mend:'HP 回復'});
     input(grid,'効果量（0で特技なし）','strength','number');input(grid,'開始時から加入','start','checkbox');
@@ -129,7 +146,7 @@ export function editRecords(p,kind,dialog,media,apply){
   const error=el(bottom,'span','warn');error.id='dialogError';error.setAttribute('role','alert');
   button(bottom,'applyRecords',title+'を反映',()=>{
     const next={...p,[kind]:records};
-    validateMembers(next);validateGoods(next);
+    validateMembers(next);validateGoods(next);validateGrowth(next);
     apply(records);
   },'main');
   const cancel=e=>{if(!mayClose())e.preventDefault()};

@@ -1,5 +1,6 @@
 import { canReceive,goodsName } from './studio-goods.mjs';
 import { sceneActorKinds,sceneDirections,sceneMarks,planStage,commitStage } from './studio-stage.mjs';
+import { recoverUnits } from './studio-growth.mjs';
 import { partyChange } from './studio-party.mjs';
 // Story data contains identifiers and plain text only. Editing, play and replay use the same interpreter.
 export const storyTests={member:'加入済み',active:'同行中',met:'話した',paid:'依頼を達成',opened:'宝箱を開いた',won:'強敵を倒した',flags:'スイッチがオン',item:'所持品がある',var:'変数が指定以上',level:'レベル以上',gold:'所持金以上',here:'この地図にいる',at:'このマスにいる',done:'イベント実行済み'};
@@ -92,7 +93,8 @@ export function storyTick(p,s,trigger,at=JSON.stringify([s.map,s.i])){
         s.counters=s.counters.filter(c=>c[0]!==a.key);
         s.counters.push([a.key,Math.min(999999999,Math.max(-999999999,v))]);
       }
-      if(a.kind==='rest'){s.hp=24+s.level*6;s.mp=6+s.level*2}
+      if(a.kind==='rest'&&s.units)recoverUnits(p,s);
+      else if(a.kind==='rest'){s.hp=24+s.level*6;s.mp=6+s.level*2}
     }
     commitStage(s,plan);
     if(!s.completed.includes(r.id))s.completed.push(r.id);

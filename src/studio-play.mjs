@@ -1,3 +1,5 @@
+import { initUnits,individual,recoverUnits,teamUnits } from './studio-growth.mjs';
+import { startSkirmish,terrainHit,performTurn,groupLoss } from './studio-turns.mjs';
 import { initialGoods,goodsById,goodsName,canReceive,useGoods,tradeGoods } from './studio-goods.mjs';
 import { eventAt,eventOrigin,eventPosition,placeId } from './studio-stage.mjs';
 import { setupParty,partyStep,activeParty } from './studio-party.mjs';
@@ -9,26 +11,34 @@ import { byId,idOf,spawn,openCell,portal,target,note,passItem,cost,route } from 
 export const hasPass=s=>s.items.includes(passItem)||s.items.includes('magic_key');
 export const maxHP=level=>24+6*level;
 export const rate=(m,c)=>m.gameplay.encounter_enabled?(c.encounter_rate??m.gameplay.default_encounter_rate??0)/255:0;
-export function tileLoss(p,m,i,level=p.level,gear=p.combat){
+export function tileLoss(p,m,i,level=p.level,gear=p.combat,cache){
   const c=m.cells[i];
+  const loss=e=>{
+    if(!individual(p))return blows(p,level,e,gear).loss;
+    if(cache?.has(e.id))return cache.get(e.id);
+    const n=groupLoss(p,e,gear);cache?.set(e.id,n);return n;
+  };
+  const ground=cost(c)*(individual(p)&&cost(c)?(gear.units?teamUnits(gear).filter(u=>u.hp).length:1+Math.min(3,p.members?.filter(a=>a.start).length||0)):1);
   if(c.event?.type==='boss'){
     const e=monster(p,note(p,m,i)?.foe);
-    return cost(c)+blows(p,level,e,gear).loss;
+    return ground+loss(e);
   }
-  if(c.event||!rate(m,c))return cost(c);
+  if(c.event||!rate(m,c))return ground;
   let sum=0,weights=0;
   for(const {monster_id,weight} of encounterEntries(m,c)){
-    sum+=weight*blows(p,level,monster(p,monster_id),gear).loss;
+    const e=monster(p,monster_id);
+    sum+=weight*loss(e);
     weights+=weight;
   }
-  return cost(c)+rate(m,c)*sum/weights;
+  return ground+rate(m,c)*sum/weights;
 }
 export function forecast(p,m,path,level=p.level,gear=p.combat){
   let damage=0,battles=0,expected=0;
+  const cache=new Map();
   for(const i of path.slice(1)){
     const c=m.cells[i];damage+=cost(c);
     battles+=c.event?Number(c.event.type==='boss'):rate(m,c);
-    expected+=tileLoss(p,m,i,level,gear);
+    expected+=tileLoss(p,m,i,level,gear,cache);
   }
   return {damage,battles,expected};
 }
@@ -40,7 +50,7 @@ export function begin(p,m=byId(p,p.entry),i=spawn(m),pass=false){
     opened:[],paid:[],met:[],won:[],flags:[],seed:719,battle:null,
     message:request?'最初の依頼人は'+byId(p,request.map).metadata.name+'の'+(byId(p,request.map).cells[request.i].event?.npc_id||'人物')+'。地図上の目的地を選んでください。':'行き先を押して移動。足元の仕掛けを調べられます。'};
   if(pass&&!s.items.includes(passItem))s.items.push(passItem);
-  setupParty(p,s);
+  setupParty(p,s);if(individual(p))initUnits(p,s);
   if(p.scenario?.intro)s.message=p.scenario.intro;
   storyTick(p,s,'start');
   return s;
@@ -52,7 +62,8 @@ function grant(p,s,item){
   if(!s.items.includes(item)||goodsById(p,item))s.items.push(item);
   return true;
 }
-function fight(s,e,boss=false){
+function fight(p,s,e,boss=false){
+  if(s.units)return startSkirmish(p,s,e,boss);
   s.battle={...e,max:e.hp,boss,turn:1};
   s.message=e.name+'が現れた！';
 }
@@ -65,7 +76,17 @@ export function act(p,s,action='inspect'){
   if(s.hp<=0||s.dialog)return;
   const source=eventOrigin(s,s.i),interaction=placeId(s.map,source<0?s.i:source);
   const battle=s.battle,from=key(s),gate=portal(byId(p,s.map).cells[s.i].event);
-  performAction(p,s,action);
+  if(s.units&&(s.battle||typeof action==='object'||action==='heal'||/^(item|spell|assist):/.test(action))){
+    let cmd=action;
+    if(typeof action==='string'){
+      if(action.startsWith('spell:'))cmd={type:'skill',id:action.slice(6)};
+      else if(action.startsWith('item:')||action==='heal')cmd={type:'item',id:action==='heal'?'薬草':action.slice(5)};
+      else cmd={type:action};
+    }
+    if(!performTurn(p,s,cmd)){s.message='対象・行動順・残りMPを確認してください。';return}
+    action=cmd.type;
+  }else if(typeof action==='string')performAction(p,s,action);
+  else return;
   if(!p.scenario)return;
   if(battle&&!s.battle&&action!=='escape')storyTick(p,s,'win');
   else if(from!==key(s)&&gate)storyTick(p,s,'enter');
@@ -164,10 +185,12 @@ function performAction(p,s,action){
       tradeGoods(p,s,'薬草',true);break;
     case 'inn':case 'healer':
       if(s.gold<e.price){s.message='回復には '+e.price+' G必要です。';break}
-      s.gold-=e.price;s.hp=maxHP(s.level);s.mp=maxMP(s.level);s.message='HP・MP全回復。'+e.price+' G 支払った。';break;
+      s.gold-=e.price;
+      if(s.units)recoverUnits(p,s);else{s.hp=maxHP(s.level);s.mp=maxMP(s.level)}
+      s.message='HP・MP全回復。'+e.price+' G 支払った。';break;
     case 'boss':
       if(s.won.includes(k)){s.message='すでに倒した。';break}
-      fight(s,{...monster(p,n.foe),name:e.battle_id||monster(p,n.foe).name},true);break;
+      fight(p,s,{...monster(p,n.foe),name:e.battle_id||monster(p,n.foe).name},true);break;
     case 'quest_flag':
       s.flags=s.flags.filter(f=>f!==e.flag_id);if(e.value)s.flags.push(e.flag_id);
       s.message=e.flag_id+' → '+(e.value?'有効':'無効');break;
@@ -180,14 +203,14 @@ export function step(p,s,j){
     s.message=c?.event?.type==='door'?'通行証が必要です。':'ここは歩けません。';return false;
   }
   s.dir=c.x>a.x?'E':c.x<a.x?'W':c.y>a.y?'S':'N';partyStep(s,s.dir);s.i=j;s.steps++;
-  s.hp=Math.max(0,s.hp-cost(c));
+  if(s.units)terrainHit(s,cost(c));else s.hp=Math.max(0,s.hp-cost(c));
   if(!s.hp)return false;
   if(c.event?.type==='boss'&&!s.won.includes(key(s))){act(p,s);return false}
   const event=eventAt(m,s,j);
   s.message=cost(c)?'地形ダメージ −'+cost(c):event?'足元を調べられます。':'移動しました。';
   if(storyTick(p,s,'touch')||storyEnd(p,s))return false;
   if(!event&&rate(m,c)){
-    if(roll(s)<rate(m,c)){fight(s,drawFoe(p,m,c,s));return false}
+    if(roll(s)<rate(m,c)){fight(p,s,drawFoe(p,m,c,s));return false}
   }
   return true;
 }

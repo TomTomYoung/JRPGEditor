@@ -1,10 +1,12 @@
 import { healingHerb,goodsById,goodsName,canReceive } from './studio-goods.mjs';
+import { needsRecovery,teamUnits,individual,wearUnit } from './studio-growth.mjs';
+import { recoveryCommand,actorName,battleActor } from './studio-turns.mjs';
 import { swapParty } from './studio-party.mjs';
 import { eventAt,eventOrigin,eventPosition } from './studio-stage.mjs';
 import { resolvePoint,storyEnd,matchesStory } from './studio-story.mjs';
 import { idOf,byId,openCell,portal,target,route,cost,note,spawn,audit,eventNames } from './studio-world.mjs';
 import { act,begin,step,hasPass,maxHP,tileLoss } from './studio-play.mjs';
-import { learn,buy,equip,equipment,maxMP } from './studio-combat.mjs';
+import { learn,buy,equip,equipment,maxMP,monster,encounterEntries } from './studio-combat.mjs';
 import { answers,choose } from './studio-logic.mjs';
 import { economical,tactic } from './studio-analysis.mjs';
 
@@ -23,17 +25,33 @@ export function adventureCatalog(p){
     const k=placeKey(n.map,n.i);
     if(!notes.has(k))notes.set(k,n);
   }
+  function drops(loc,id){
+    const e=monster(p,id);
+    for(const t of [e,...(e.tactics?.escorts||[]).map(k=>monster(p,k))]){
+      const key=t.tactics?.drop;if(!key)continue;
+      if(!givers.has(key))givers.set(key,[]);
+      givers.get(key).push(loc);
+    }
+  }
   const start={map:p.entry,i:spawn(byId(p,p.entry))};
   for(const m of p.maps){
-    const map=idOf(m),list=[];points.set(map,list);
+    const map=idOf(m),list=[],regions=new Set();points.set(map,list);
     for(const [i,c] of m.cells.entries()){
-      const e=c.event;if(!e)continue;
+      const e=c.event;
+      if(!e){
+        if(individual(p)&&m.gameplay.encounter_enabled&&(c.encounter_rate??m.gameplay.default_encounter_rate)&&!regions.has(c.encounter_zone)){
+          regions.add(c.encounter_zone);
+          for(const a of encounterEntries(m,c))drops({map,i},a.monster_id);
+        }
+        continue;
+      }
       const key=placeKey(map,i),n=notes.get(key)||{};
       const loc={map,i},add=(kind,label,k=key)=>{
         const id=JSON.stringify([kind,k]);
         goals.push({id,kind,key:k,label,...loc,need:kind==='paid'?n.need:''});
       };
       if(e.type==='npc'&&n.need)add('paid',(e.npc_id||'依頼人')+' に「'+goodsName(p,n.need)+'」を渡す');
+      if(e.type==='boss'&&individual(p))drops(loc,n.foe);
       if(e.type==='boss')add('won',(e.battle_id||'強敵')+'を倒す');
       if(e.type==='chest')add('opened',(goodsName(p,e.item_id)||equipment(p,n.gear)?.name||'宝箱')+'を入手');
       const gift=e.type==='npc'?n.give:e.type==='chest'?e.item_id:null;
@@ -109,7 +127,7 @@ function missionSignature(s){
   // A different seed can change the very next encounter. Time and facing never
   // unlock an action, but the current dialogue and the multiset of items do.
   return JSON.stringify([s.map,s.i,s.hp,s.mp,s.level,s.xp,s.gold,s.seed,s.weapon,s.armor,
-    s.dialog?s.node:-1,s.actors,s.party,s.completed,s.counters,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
+    s.dialog?s.node:-1,s.actors,s.party,s.units,s.completed,s.counters,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
 }
 function adventureVitals(p,s){
   const word=id=>equipment(p,id)?.name;
@@ -125,7 +143,11 @@ function journeyFight(p,s,ctx,source){
   const moves=[];
   while(s.hp&&s.battle){
     ctx.tick();const cmd=tactic(p,s,ctx.style);
-    if(ctx.mark&&moves.length<12)moves.push(cmd==='attack'?'攻撃':cmd==='heal'?'薬草':learn(p,s).find(a=>a.id===cmd.slice(6))?.name);
+    if(ctx.mark&&s.units&&moves.length<12){
+      const target=[...teamUnits(s),...s.battle.foes].find(a=>a.id===cmd.target);
+      const label=cmd.type==='skill'?p.combat.spells.find(a=>a.id===cmd.id).name:cmd.type==='item'?goodsName(p,cmd.id):cmd.type==='swap'?'交代':'攻撃';
+      moves.push(actorName(p,battleActor(s))+'・'+label+(target?' → '+actorName(p,target):''));
+    }else if(ctx.mark&&moves.length<12)moves.push(cmd==='attack'?'攻撃':cmd==='heal'?'薬草':learn(p,s).find(a=>a.id===cmd.slice(6))?.name);
     act(p,s,cmd);
   }
   if(!s.hp)return enemy.name+'との戦闘で敗北';
@@ -133,6 +155,11 @@ function journeyFight(p,s,ctx,source){
 }
 function journeyRecover(p,s,c,ctx){
   if(ctx.style!=='survive')return;
+  if(s.units){
+    const cmd=recoveryCommand(p,s,cost(c));
+    if(cmd){ctx.tick();act(p,s,cmd);ctx.mark?.('heal',s.message,s)}
+    return;
+  }
   // Avoid walking into a lethal terrain cost with usable healing in hand.
   while(s.hp<maxHP(s.level)&&(s.hp<=maxHP(s.level)/3||s.hp<=cost(c))){
     const a=learn(p,s).find(a=>a.kind==='mend'&&a.mp<=s.mp);
@@ -163,13 +190,13 @@ function journeyLeg(p,s,leg,ctx){
     const i=leg.path[j],c=m.cells[i];
     if(!c)return '地図の外です';
     journeyRecover(p,s,c,ctx);
-    if(s.hp<=cost(c))ctx.mark?.('warning','次の一歩でHPが尽きます',s);
+    if(s.units?teamUnits(s,true).every((u,i)=>u.hp<=(i<4?cost(c):0)):s.hp<=cost(c))ctx.mark?.('warning','次の一歩でHPが尽きます',s);
     ctx.tick();const moved=step(p,s,i);
     if(s.i!==i){
       if(!moved&&s.storyTrace?.length&&j===leg.path.length-1){ctx.mark?.('script',s.storyTrace.join(' → '),s);return}
       return s.message;
     }
-    if(!s.hp)return '地形ダメージで力尽きた';
+    if(!s.hp&&!s.battle)return '地形ダメージで力尽きた';
     if(c.event?.type==='door')ctx.mark?.('gate','通行証で関所を通過',s);
     if(s.battle){
       const problem=journeyFight(p,s,ctx);
@@ -206,7 +233,10 @@ function journeyLeg(p,s,leg,ctx){
   if(leg.action==='equip'){
     const g=equipment(p,leg.id);
     if(!g||!s.owned.includes(g.id))return '装備を持っていません';
-    equip(p,s,g.id,g.slot);ctx.mark?.('equip',s.message,s);return;
+    if(s.units){
+      if(!wearUnit(p,s,leg.actor,g.id,g.slot))return '装備できません';
+    }else equip(p,s,g.id,g.slot);
+    ctx.mark?.('equip',s.message,s);return;
   }
   if(e.type==='boss'&&s.won.includes(key))return;
   const price=e.type==='shop'?goodsById(p,'薬草').buy:['inn','healer'].includes(e.type)?e.price:0;
@@ -241,7 +271,10 @@ function* journeyCommands(p,s,cat,o){
   const add=(loc,action='use',id)=>({...heroAt(loc),i:loc.e&&action!=='walk'?eventPosition(s,loc.i):loc.i,action,id});
   for(const id of s.owned){
     const g=equipment(p,id);
-    if(g&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(here,'equip',id);
+    if(s.units){
+      if(g&&!s.units.some(u=>u[g.slot]===id))for(const u of teamUnits(s))if(g.power>(equipment(p,u[g.slot])?.power||0))
+        yield {...add(here,'equip',id),actor:u.id};
+    }else if(g&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(here,'equip',id);
   }
   for(const a of p.goods||[])if(a.effect==='flag'&&a.timing!=='battle'&&!s.flags.includes(a.flag)&&s.items.includes(a.id))yield add(here,'useGoods',a.id);
   for(const id of s.party.slice(3))yield add(here,'formation',id);
@@ -268,7 +301,7 @@ function* journeyCommands(p,s,cat,o){
         }
         break;
       case 'inn':case 'healer':
-        if(o.services&&(!samePlace(s,pt)||s.hp<maxHP(s.level)||s.mp<maxMP(s.level)))yield add(pt);
+        if(o.services&&(!samePlace(s,pt)||(s.units?needsRecovery(p,s):s.hp<maxHP(s.level)||s.mp<maxMP(s.level))))yield add(pt);
         break;
       default:if(portal(e))yield add(pt);
     }
@@ -331,13 +364,14 @@ function adventureRoutes(p,o){
   return (s,dest)=>{
     if(s.i===dest)return [[s.i]];
     const m=byId(p,s.map),pass=hasPass(s);
-    const key=JSON.stringify([s.map,s.i,dest,pass,s.party,s.level,s.weapon,s.armor,s.won]);
+    const key=JSON.stringify([s.map,s.i,dest,pass,s.party,s.units,s.level,s.weapon,s.armor,s.won]);
     if(cache.has(key))return cache.get(key);
     terrainBudget-=m.cells.length;
     if(terrainBudget<0)throw adventureLimit;
     const fast=route(m,s.i,dest,pass);
+    const lossCache=new Map();
     const loss=i=>m.cells[i].event?.type==='boss'&&s.won.includes(placeKey(s.map,i))?
-      cost(m.cells[i]):tileLoss(p,m,i,s.level,s);
+      cost(m.cells[i]):tileLoss(p,m,i,s.level,s,lossCache);
     const choices=[];
     if(fast.length){
       choices.push(fast);
