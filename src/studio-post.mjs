@@ -1,3 +1,5 @@
+import { storyPoint } from './studio-story.mjs';
+import { newGoods,collectGoods } from './studio-goods.mjs';
 import { postScenario,storyGoal,storyEnd } from './studio-story.mjs';
 import {newMap,project,setGround,putEvent,indexAt,pair,spawn,idOf,byId} from './studio-world.mjs';
 import {artKey,townKey,landscapeKey,skyKey,motionKey} from './studio-library.mjs';
@@ -148,6 +150,20 @@ export function postmark(){
   const goals=adventureCatalog(p).goals.filter(g=>g.kind==='paid'&&g.key!==JSON.stringify(p.story.points.boy)).map(g=>g.id);
   p.adventure={goals,style:'survive',runs:10,services:true,finish:null};
   p.scenario=postScenario(p);
+  p.members=[{id:'riku',name:'見習いのリク',look:'child',start:false,attack:1,defense:1,skill:'mend',command:'応急手当',strength:10}];
+  const sorter=storyPoint(office,indexAt(office,3,6)),clerk=JSON.stringify(p.story.points.clerk);
+  const action=(kind,key,num=0,extra={})=>({kind,key,num,...extra});
+  p.scenario.rules.unshift({id:'firstDelivery',name:'見習いの初配達',trigger:'choice',at:clerk,once:true,when:[],actions:[
+    action('face',clerk,0,{dir:'W'}),action('emote',sorter,520,{icon:'!'}),
+    action('move',sorter,240,{target:storyPoint(office,indexAt(office,4,5))}),
+    action('face',sorter,0,{dir:'N'}),action('wait','',280),
+    action('caption','仕分け係「峠まで行くの？　リク、あんたも配達に出てみるかい」',2200),
+    action('join','riku'),action('move','ally/riku',240,{target:storyPoint(office,indexAt(office,6,5))}),
+    action('face','ally/riku',0,{dir:'W'}),action('caption','リク「はいっ！　……あの、手紙のほうを持ってもいいですか」',2100)
+  ]});
+  p.goods=collectGoods(p);
+  p.goods.push({...newGoods('dewDrop','朝露のしずく'),description:'魔力を少し取り戻す。',icon:'ice',kind:'consumable',effect:'mp',amount:4,limit:9,start:1,sold:true,buy:8,sell:3},
+    {...newGoods('star','星のかけら'),description:'敵1体に光を放つ。',icon:'star',kind:'consumable',effect:'damage',amount:18,timing:'battle',limit:5,sold:true,buy:12,sell:4});
   return p;
 }
 export function mailState(p,s){

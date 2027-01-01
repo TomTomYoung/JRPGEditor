@@ -29,7 +29,7 @@ export function choose(s,index,p){
   if(!s.dialog)return;
   const picked=answers(s)[index];
   answerNode(s,index);
-  if(picked)storyTick(p,s,'choice');
+  if(picked)storyTick(p,s,'choice',s.speaker);
 }
 function answerNode(s,index){
   if(!s.dialog)return;

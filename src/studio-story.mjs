@@ -1,6 +1,9 @@
+import { canReceive,goodsName } from './studio-goods.mjs';
+import { sceneActorKinds,sceneDirections,sceneMarks,planStage,commitStage } from './studio-stage.mjs';
+import { partyChange } from './studio-party.mjs';
 // Story data contains identifiers and plain text only. Editing, play and replay use the same interpreter.
-export const storyTests={met:'話した',paid:'依頼を達成',opened:'宝箱を開いた',won:'強敵を倒した',flags:'スイッチがオン',item:'所持品がある',var:'変数が指定以上',level:'レベル以上',gold:'所持金以上',here:'この地図にいる',at:'このマスにいる',done:'イベント実行済み'};
-export const storyActions={say:'文章を表示',on:'スイッチをオン',off:'スイッチをオフ',give:'品物を渡す',take:'品物を回収',add:'変数を増減',set:'変数を代入',gold:'所持金を増減',rest:'全回復'};
+export const storyTests={member:'加入済み',active:'同行中',met:'話した',paid:'依頼を達成',opened:'宝箱を開いた',won:'強敵を倒した',flags:'スイッチがオン',item:'所持品がある',var:'変数が指定以上',level:'レベル以上',gold:'所持金以上',here:'この地図にいる',at:'このマスにいる',done:'イベント実行済み'};
+export const storyActions={move:'人物を移動',face:'向きを変更',wait:'待機',caption:'時間指定の台詞',emote:'感情を表示',join:'仲間に加える',leave:'離脱させる',say:'文章を表示',on:'スイッチをオン',off:'スイッチをオフ',give:'品物を渡す',take:'品物を回収',add:'変数を増減',set:'変数を代入',gold:'所持金を増減',rest:'全回復'};
 export const storyTriggers={use:'調べた・話した',touch:'マスに乗った',enter:'地図に入った',win:'戦闘に勝った',choice:'選択肢を決定',start:'ゲーム開始',auto:'条件がそろった'};
 export const storyPoint=(m,i)=>JSON.stringify([m.metadata.map_id,i]);
 export const pointKinds={paid:'npc',met:'npc',opened:'chest',won:'boss'};
@@ -11,7 +14,7 @@ export function emptyScenario(){
 export function storyEvents(p){
   return p.maps.flatMap(m=>m.cells.flatMap((c,i)=>{
     const e=c.event;if(!e)return [];
-    const name=e.caption||e.npc_id||e.battle_id||e.shop_id||e.item_id||e.flag_id||p.maps.find(a=>a.metadata.map_id===e.to_map)?.metadata.name||
+    const name=e.caption||e.npc_id||e.battle_id||e.shop_id||goodsName(p,e.item_id)||e.flag_id||p.maps.find(a=>a.metadata.map_id===e.to_map)?.metadata.name||
       ({sign:'看板',inn:'宿',shop:'店',healer:'治療',chest:'宝箱',door:'関所',npc:'人物',boss:'強敵',warp:'出入口',stairs:'階段'})[e.type]||e.type;
     return [{kind:e.type,key:storyPoint(m,i),name,label:m.metadata.name+' ('+c.x+', '+c.y+')　'+name,m,i}];
   }));
@@ -31,6 +34,8 @@ export function matchesStory(s,conditions){
     if(kind==='level'||kind==='gold')ok=s[kind]>=num;
     if(kind==='here')ok=s.map===key;
     if(kind==='at')ok=JSON.stringify([s.map,s.i])===key;
+    if(kind==='member')ok=s.party?.includes(key);
+    if(kind==='active')ok=s.party?.slice(0,3).includes(key);
     if(kind==='item')ok=s.items.includes(key);
     if(kind==='done')ok=!!s.completed?.includes(key);
     return no?!ok:ok;
@@ -59,7 +64,10 @@ export function storyTick(p,s,trigger,at=JSON.stringify([s.map,s.i])){
     const items=[...s.items];
     let possible=true;
     for(const a of r.actions){
-      if(a.kind==='give')items.push(a.key);
+      if(a.kind==='give'){
+        if(!canReceive(p,items,a.key)){possible=false;break}
+        items.push(a.key);
+      }
       if(a.kind==='take'){
         const i=items.indexOf(a.key);if(i<0){possible=false;break}
         items.splice(i,1);
@@ -68,9 +76,14 @@ export function storyTick(p,s,trigger,at=JSON.stringify([s.map,s.i])){
         money+=a.num;if(money<0||money>999999999){possible=false;break}
       }
     }
-    if(!possible){if(trigger==='use'&&r.trigger==='use')text.push('必要な品物または所持金を確認してください。');continue}
+    if(!possible){if(trigger==='use'&&r.trigger==='use')text.push('必要な品物・所持上限・所持金を確認してください。');continue}
+    const plan=planStage(p,s,r.actions);
+    if(plan?.error){text.push(r.name+'　'+plan.error);continue}
     s.items=items;s.gold=money;
     for(const a of r.actions){
+      if(a.kind==='join'||a.kind==='leave'){
+        const line=partyChange(p,s,a.key,a.kind==='join');if(line)text.push(line);
+      }
       if(a.kind==='say')text.push(a.key);
       if(a.kind==='on'&&!s.flags.includes(a.key))s.flags.push(a.key);
       if(a.kind==='off')s.flags=s.flags.filter(k=>k!==a.key);
@@ -81,6 +94,7 @@ export function storyTick(p,s,trigger,at=JSON.stringify([s.map,s.i])){
       }
       if(a.kind==='rest'){s.hp=24+s.level*6;s.mp=6+s.level*2}
     }
+    commitStage(s,plan);
     if(!s.completed.includes(r.id))s.completed.push(r.id);
     trace.push(r.name);
   }
@@ -89,7 +103,7 @@ export function storyTick(p,s,trigger,at=JSON.stringify([s.map,s.i])){
     const replace=['enter','start','choice','touch'].includes(trigger)||s.message==='足元に仕掛けはありません。';
     s.message=(!replace&&s.message?s.message+'　':'')+text.join('　');
   }
-  return trace.length>0;
+  return trace.length>0||text.length>0;
 }
 export function validateScenario(sc){
   if(sc===undefined)return;
@@ -98,6 +112,11 @@ export function validateScenario(sc){
   const list=(a,max)=>Array.isArray(a)&&a.length<=max;
   const term=(t,types)=>{
     ok(t&&typeof t.kind==='string'&&Object.hasOwn(types,t.kind)&&str(t.key)&&Number.isSafeInteger(t.num)&&Math.abs(t.num)<=999999999);
+    if(t.kind==='move')ok(str(t.target));
+    if(t.kind==='face')ok(str(t.dir)&&Object.hasOwn(sceneDirections,t.dir));
+    if(t.kind==='emote')ok(str(t.icon)&&Object.hasOwn(sceneMarks,t.icon));
+    if(['caption','wait','emote'].includes(t.kind))ok(t.num>=1&&t.num<=60000,'表示・待機時間は1〜60000ミリ秒で指定してください。');
+    if(t.kind==='move')ok(t.num>=40&&t.num<=5000,'1歩の時間は40〜5000ミリ秒で指定してください。');
     ok(t.no===undefined||typeof t.no==='boolean');
   };
   ok(sc?.version===1&&list(sc.rules,512)&&list(sc.goals,256)&&list(sc.ends,128));
@@ -121,6 +140,10 @@ export function storyIssues(p){
   const issues=[];
   try{validateScenario(sc)}catch(e){return [{tab:'intro',index:0,text:e.message}]}
   const inputs=new Set(),items=new Set(['薬草']),counters=new Set();
+  for(const a of p.goods||[]){
+    if(a.start||a.sold)items.add(a.id);
+    if(a.effect==='flag')inputs.add(a.flag);
+  }
   for(const m of p.maps)for(const {event:e} of m.cells){
     if(e?.flag_id&&e.value)inputs.add(e.flag_id);
     if(e?.item_id)items.add(e.item_id);
@@ -153,12 +176,23 @@ export function storyIssues(p){
     if(tab==='goals'&&a.target&&!resolvePoint(p,a.target))issue('目的地のマスがありません。');
     if(tab==='ends'&&(!a.title.trim()||!a.text.trim()))issue('見出しと本文を入力してください。');
     for(const t of [...a.when,...a.actions||[]]){
-      if(!['level','gold','rest'].includes(t.kind)&&!t.key.trim())issue('対象が未入力です。');
+      if(!['level','gold','rest','wait'].includes(t.kind)&&!t.key.trim())issue('対象が未入力です。');
       if(Object.hasOwn(pointKinds,t.kind)||t.kind==='at'){
         const v=resolvePoint(p,t.key);
         if(!v||t.kind!=='at'&&v.cell.event?.type!==pointKinds[t.kind])issue('条件の仕掛けが消えたか、種類が変わっています。');
         else if(t.kind==='paid'&&!p.notes.some(n=>n.need&&JSON.stringify([n.map,n.i])===t.key))issue('依頼品が設定されていません。');
       }
+      if(sceneActorKinds.includes(t.kind)){
+        const actor=resolvePoint(p,t.key),target=resolvePoint(p,t.target);
+        const expected=a.trigger==='enter'?a.at:a.trigger==='start'?p.entry:resolvePoint(p,a.at)?.m.metadata.map_id;
+        if(t.key!=='hero'&&!p.members?.some(m=>'ally/'+m.id===t.key)&&actor?.cell.event?.type!=='npc')issue('移動や演出の人物が見つかりません。');
+        if(actor&&expected&&actor.m.metadata.map_id!==expected)issue('人物が別の地図にいます。');
+        if(t.kind==='move'){
+          if(!target?.cell.passable)issue('通行可能な目的地を選んでください。');
+          else if((actor&&target.m!==actor.m)||(expected&&target.m.metadata.map_id!==expected))issue('移動先は同じ地図に置いてください。');
+        }
+      }
+      if(['member','active','join','leave'].includes(t.kind)&&!p.members?.some(m=>m.id===t.key))issue('対象の仲間を選んでください。');
       if(t.kind==='done'&&!sc.rules.some(r=>r.id===t.key))issue('参照するイベントがありません。');
       if(t.kind==='here'&&!p.maps.some(m=>m.metadata.map_id===t.key))issue('参照する地図がありません。');
       if(t.kind==='flags'&&!t.no&&!inputs.has(t.key))issue('「'+t.key+'」をオンにする操作がありません。',true);
@@ -190,6 +224,7 @@ export function moveStoryEvent(p,m,i,to){
   for(const a of Object.values(p.story?.points||{}))if(JSON.stringify(a)===old)a[1]=to;
   if(p.scenario){
     for(const row of [...p.scenario.goals,...p.scenario.rules,...p.scenario.ends]){
+      for(const a of row.actions||[])if(sceneActorKinds.includes(a.kind)&&a.key===old)a.key=next;
       if(row.target===old)row.target=next;
       if(row.trigger!=='enter'&&row.at===old)row.at=next;
       for(const t of row.when)if((Object.hasOwn(pointKinds,t.kind)||t.kind==='at')&&t.key===old)t.key=next;

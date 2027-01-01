@@ -60,7 +60,7 @@ export function makeGallery(data,redraw){
     const key=m.studioArt?.props?.[i];
     if(key)draw(g,key,0,0,24,24,clock);
   }
-  function actor(g,p,m,i,s,clock){
+  function actor(g,p,m,i,s,clock,dir,frame=0){
     const e=m.cells[i].event,art=m.studioArt,k=JSON.stringify([idOf(m),i]);
     if(!e)return true;
     if(e.type==='boss'&&s?.won.includes(k))return true;
@@ -74,7 +74,12 @@ export function makeGallery(data,redraw){
         key=artKey('warp','warp_light_f0');
       }else if(['inn','shop','sign','healer'].includes(e.type))key=townKey(e.type==='sign'?'sign':e.type+'_sign');
     }
+    if(!key&&e.type==='npc'&&p.scenario)key=artKey('villager','villager_down_0');
     if(!key)return false;
+    if(dir&&e.type==='npc'){
+      const oriented=key.replace(/_(up|down|left|right)_[01]$/,'_'+({N:'up',S:'down',E:'right',W:'left'})[dir]+'_'+frame);
+      if(lib?.entries[oriented])key=oriented;
+    }
     const figure=lib?.sets[key.split(':')[0]]?.kind==='characters';
     if(figure)return draw(g,key,-3,-6,30,30);
     const boss=e.type==='boss';

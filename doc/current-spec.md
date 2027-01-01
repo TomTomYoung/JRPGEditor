@@ -9,6 +9,12 @@
 
 `studio.html` は複数の地図を１作品として扱う。作品の開始地図は `entry`、各地図の開始位置と向きは `gameplay.start_position` に保持する。座標の原点は左上 (0, 0) で、セル番号は `y × 幅 + x`。範囲は１辺1〜256、最大64地図、合計131,072マス、作品JSONは24 MiBまで。
 
+### 第6版の仲間・演出・アイテム
+
+作品形式の version は1のまま。作品に任意の members（64人まで）と goods（512品まで）を持つ。ゲーム進行は party（加入順、隊列変更可）、trail（同行者の立ち位置と向き）、actors（移動した地図上の人物の元のマス・現在地・向き）を含む。キャラクターやアイテムのIDは表示名の変更で変えない。装備と魔法は従来の combat で扱う。
+
+studio-party.mjs と studio-goods.mjs がデータ検査と操作、studio-records.mjs が編集を担当。studio-stage.mjs はイベントの移動と演出を記載順に事前計算し、通路や支払い条件が成立したときだけ結果を確定する。studio-director.mjs と studio-rehearsal.mjs は同じ時刻から位置を復元する。再生中は通常操作を止め、スキップしても加入・入手・移動は一度だけ成立する。途中の映像はセーブに含めない。
+
 ### 第4版の素材と配布
 
 `studio-library.mjs` が台帳、矩形、アニメーション、モンスターの各版を索引化し、`studio-gallery.mjs` が素材選択と描画を担当する。識別子はコレクションIDとタイル名、または版名とモンスターID。プロジェクトの入力文字列を画像URLとして読み込まない。地図の `studioArt` に theme、ground、props、terrain、events、backdrop を持ち、heroArt、badge、frameSize は作品、敵と魔法の art は戦闘データに保持する。通行や能力と表示は分離する。未登録の参照は配布時にエラーにする。

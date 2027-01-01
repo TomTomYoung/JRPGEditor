@@ -318,3 +318,129 @@ dialog.scenario{max-width:min(986px,96vw);max-height:94dvh;padding:0;overflow:hi
 }
 .letterSheet button{margin-right:6px}
 .ending #dialogBody:has(.letterSheet:not(:has(canvas))){min-height:0}
+
+/* Studio 6 · workbench */
+:root{--bg:#0c121d;--panel:#151f2e;--raised:#202e40;--line:#304157;--hint:#a5b8cf;--mint:#72e3c9;--selected:#123c3e;--gold:#ffd293}
+body:not(.playing) header{background:#121c29;box-shadow:0 2px 10px #0002;z-index:4;gap:12px}
+.brand{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.brand small{font:700 11px system-ui;line-height:20px;width:20px;text-align:center;color:var(--mint);background:#133d3f;border-radius:5px}
+.brandIcon{width:28px;height:28px;position:relative;display:inline-block;isolation:isolate}
+.brandIcon i,.brandIcon:before,.brandIcon:after{position:absolute;content:"";left:4px;top:0;width:19px;height:19px;border-radius:3px;transform:rotate(45deg) skew(-11deg,-11deg);background:#76e1c6;border:2px solid #121c29}
+.brandIcon:before{top:9px;background:#457598}.brandIcon:after{top:4px;background:#309d94;z-index:1}.brandIcon i{z-index:2}
+body:not(.playing) #saved{font-size:11px;color:#aac4c7}
+#files button{background:transparent;border-color:transparent;font-weight:550}
+#files button:hover{background:#26364a}
+#files #postDemo{color:var(--gold);background:#332b23;border-color:#514230}
+#files #save,#files #gameExport{background:var(--raised);border-color:var(--line)}
+#files #gameExport{color:var(--mint)}
+#files #save:hover,#files #gameExport:hover{border-color:var(--mint)}
+#left section{padding:15px}
+#left h2,#panel h3{letter-spacing:.04em}
+.sectionLabel{font-size:12px;color:var(--hint)}
+#storyEditor{font-weight:650;min-height:40px;background:linear-gradient(115deg,#193e42,#153537);border-color:#317062}
+#storyEditor:hover{border-color:var(--mint)}
+.bookLinks{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:5px;margin:7px 0 17px;grid-column:1/-1}
+.bookLinks button{font-weight:550;padding:7px 2px}
+#left .mapHeading{padding-top:14px;border-top:1px solid var(--line);grid-column:1/-1}
+#maps button{background:transparent;border-color:transparent}
+#maps button:hover{background:var(--raised)}
+#maps button[aria-pressed=true]{background:var(--selected);border-color:#30605e;box-shadow:inset 3px 0 0 var(--mint)}
+#maps button small{font-size:11px}
+#tools button[data-tool]:not([aria-pressed=true]),#tabs button:not([aria-pressed=true]){background:transparent;border-color:transparent;color:#c4d4e5}
+#tools button[data-tool]:hover,#tabs button:hover{background:#243347}
+#tools{gap:2px}#tools button[data-tool]{padding-inline:8px}#tools .history{gap:5px}
+#bar{background:#101927}
+#tabs{background:#111b29}#tabs button{font-size:13px}
+#bar strong{letter-spacing:.05em}
+#viewport{background-size:18px 18px;background-image:radial-gradient(#27364a 1px,transparent 1px)}
+body:not(.playing) #map{outline:1px solid #3d506c;box-shadow:0 12px 24px #0004}
+#palette button{background:#111b29;padding:6px 0;gap:4px}
+#palette button[aria-pressed=true]{background:var(--selected)}
+#palette canvas{width:28px;height:28px;border-radius:3px}
+@media(min-width:1121px){
+ body:not(.playing) main{grid-template-columns:226px minmax(0,1fr) 308px}
+ body:not(.playing) #title{max-width:clamp(90px,calc(100vw - 1040px),300px)}
+}
+@media(min-width:861px) and (max-width:1210px){
+ #tools button[data-tool]{padding-inline:5px;font-size:12px}
+ #left section{padding:11px}.bookLinks button{font-size:12px}
+ body:not(.playing) #saved{display:none}
+}
+/* Project data, inventory and party */
+dialog.records{max-width:min(894px,96vw);padding:0;overflow:hidden;max-height:94dvh}
+.records #dialogBody{display:flex;height:min(764px,92dvh);flex-direction:column}
+.recordTop,.recordTools,.formation,.bagRow{display:flex;align-items:center;gap:9px}
+.recordTop{justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 22px}
+.recordTop h2{font-size:17px}
+.recordBody{flex:1;min-height:0;display:grid;grid-template-columns:226px minmax(0,1fr)}
+.recordIndex{border-right:1px solid var(--line);background:#111a28;padding:10px 14px;overflow:auto}
+.recordIndex #recordAdd{border:1px dashed #519b90;color:var(--mint);margin:4px 0 14px}
+.recordRow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 9px;text-align:left;margin-bottom:6px}
+.recordRow div,.recordCard div,.bagRow div{min-width:0;overflow-wrap:anywhere}
+.recordRow canvas,.formation canvas,.bagRow canvas{flex:none;background:#0e1927;border-radius:6px}
+.recordForm{overflow:auto;padding:20px 24px}
+.recordCard{display:flex;gap:18px;align-items:center;padding:15px;border-radius:12px;background:linear-gradient(120deg,#172c39,#173d40);border:1px solid #2e555a}
+.recordCard canvas{border-radius:8px;background:#122731;box-shadow:inset 0 0 0 1px #34606d;flex:none}
+.recordCard h3{margin:1px 0;font-size:21px}
+.recordCard p{color:var(--mint);margin:1px 0;font-weight:600}
+.recordTools{margin:12px 0 8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.recordTools button{padding:4px 9px;min-height:31px}
+.removeEntry,.recordTools .removeEntry{margin-left:auto;color:#ffaea0}
+.recordFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:end}
+.recordFields label.check{align-self:center;margin-top:12px}
+.recordForm p.muted,.recordForm>small{margin-top:16px}
+.recordForm input,.recordForm select,.recordForm textarea{margin-top:4px}
+.recordForm textarea{min-height:60px}
+.formation,.bagRow{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.formation button,.bagRow>div:last-child{margin-left:auto;flex:none}
+.bagRow button.full{margin:3px 0;display:block;max-width:135px}
+/* Director and transport */
+.cueTools,.stageTools,.stageList{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cueTools{margin:10px 0}.cueTools button{color:var(--mint)}
+.stageMap{position:relative;display:grid;place-items:center;margin:12px 0;border-radius:8px;background:#09121b;min-height:170px;overflow:hidden}
+.stageMap canvas{max-width:100%;max-height:40dvh;object-fit:contain}
+.stageTools{margin:10px 0;flex-wrap:nowrap}
+.stageTools input[type=range]{flex:1;accent-color:var(--mint);padding:0}
+.stageTools output{font-variant-numeric:tabular-nums;color:var(--mint)}
+.stageList button{font-size:12px}.stageList{margin-bottom:12px}
+.stageList button.now{box-shadow:inset 0 -3px 0 var(--gold);color:var(--gold)}
+.stageLine{font-size:15px;color:#f9e7ca}
+#sceneTransport progress{width:100%;display:block;margin-bottom:8px;height:5px;accent-color:var(--gold)}
+#sceneTransport #sceneClock{font-variant-numeric:tabular-nums}
+.directing #map{pointer-events:none}.directing #bar button{pointer-events:none}
+.directing #notice{color:#ffedc8}.directing #game h3{margin-top:8px;color:#ffdb94}
+#game #bagOpen,#game #formation{border-color:#415a64;background:#1f3847}
+#game [id^="support_"]{color:var(--gold);border-color:#8f794d}
+@media(max-width:860px){
+ #files button{font-size:12px;padding:6px 5px}
+ .bookLinks{margin-bottom:10px}
+ #left .mapHeading{padding-top:8px}
+ #left section{padding:10px 13px}
+ body:not(.playing) header{gap:6px}
+ #tools button[data-tool]{padding-inline:6px}
+ #tools{gap:3px}
+ .brandIcon{width:24px;height:26px}
+}
+@media(max-width:640px){
+ .recordTop{padding:9px 12px}
+ .recordBody{display:flex;flex-direction:column}
+ .recordIndex{display:flex;align-items:center;gap:8px;padding:8px;overflow:auto;flex:none}
+ .recordIndex #recordAdd{width:auto;max-width:none;flex:none;margin:0;padding:7px}
+ .recordRows{display:flex;gap:6px}
+ .recordRow{width:auto;flex:none;max-width:190px;margin:0;gap:5px;padding-inline:5px}
+ .recordRow canvas{width:32px;height:32px}
+ .recordForm{flex:1;padding:12px}
+ .recordFields{gap:4px 8px}
+ .recordCard{padding:9px;gap:10px}.recordCard canvas{width:64px;height:64px}
+ .recordCard h3{font-size:17px}
+ .recordTools{gap:4px}.recordTools button{font-size:12px}
+ .storyIndex #previewScene{order:-1}.storyCheck .stageList button{padding:4px}
+ .stageTools output{font-size:12px}
+ #sceneTransport button{padding-inline:7px;font-size:12px}
+ #files #postDemo{order:5}
+ #files{gap:4px}
+}
+
+#game .partyTools{display:flex;gap:7px;margin:5px 0 12px}
+#game .partyTools button{flex:1;margin:0;min-width:0;padding-inline:5px}
+#game #formation{color:#c2f6e4}
