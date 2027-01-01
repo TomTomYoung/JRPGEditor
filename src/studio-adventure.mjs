@@ -1,3 +1,6 @@
+import { healingHerb,goodsById,goodsName,canReceive } from './studio-goods.mjs';
+import { swapParty } from './studio-party.mjs';
+import { eventAt,eventOrigin,eventPosition } from './studio-stage.mjs';
 import { resolvePoint,storyEnd,matchesStory } from './studio-story.mjs';
 import { idOf,byId,openCell,portal,target,route,cost,note,spawn,audit,eventNames } from './studio-world.mjs';
 import { act,begin,step,hasPass,maxHP,tileLoss } from './studio-play.mjs';
@@ -30,9 +33,9 @@ export function adventureCatalog(p){
         const id=JSON.stringify([kind,k]);
         goals.push({id,kind,key:k,label,...loc,need:kind==='paid'?n.need:''});
       };
-      if(e.type==='npc'&&n.need)add('paid',(e.npc_id||'依頼人')+' に「'+n.need+'」を渡す');
+      if(e.type==='npc'&&n.need)add('paid',(e.npc_id||'依頼人')+' に「'+goodsName(p,n.need)+'」を渡す');
       if(e.type==='boss')add('won',(e.battle_id||'強敵')+'を倒す');
-      if(e.type==='chest')add('opened',(e.item_id||equipment(p,n.gear)?.name||'宝箱')+'を入手');
+      if(e.type==='chest')add('opened',(goodsName(p,e.item_id)||equipment(p,n.gear)?.name||'宝箱')+'を入手');
       const gift=e.type==='npc'?n.give:e.type==='chest'?e.item_id:null;
       if(gift){
         if(!givers.has(gift))givers.set(gift,[]);
@@ -60,6 +63,13 @@ export function adventureCatalog(p){
       if(a.kind==='on'&&!flags.has(a.key)){
         flags.add(a.key);goals.push({id:JSON.stringify(['flags',a.key]),kind:'flags',key:a.key,label:a.key+' を有効にする',...loc,need:''});
       }
+    }
+  }
+  const shops=[...points.values()].flat().filter(pt=>pt.e.type==='shop');
+  for(const a of p.goods||[]){
+    if(!givers.has(a.id)&&(a.start||a.sold&&shops.length))givers.set(a.id,a.start?[start]:shops);
+    if(a.effect==='flag'&&!flags.has(a.flag)){
+      flags.add(a.flag);goals.push({id:JSON.stringify(['flags',a.flag]),kind:'flags',key:a.flag,label:a.name+'で '+a.flag+' を有効にする',...start,need:a.id});
     }
   }
   const ends=p.scenario?.ends||[];
@@ -99,7 +109,7 @@ function missionSignature(s){
   // A different seed can change the very next encounter. Time and facing never
   // unlock an action, but the current dialogue and the multiset of items do.
   return JSON.stringify([s.map,s.i,s.hp,s.mp,s.level,s.xp,s.gold,s.seed,s.weapon,s.armor,
-    s.dialog?s.node:-1,s.completed,s.counters,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
+    s.dialog?s.node:-1,s.actors,s.party,s.completed,s.counters,...[s.items,s.paid,s.met,s.opened,s.won,s.flags,s.owned].map(a=>[...a].sort())]);
 }
 function adventureVitals(p,s){
   const word=id=>equipment(p,id)?.name;
@@ -126,7 +136,7 @@ function journeyRecover(p,s,c,ctx){
   // Avoid walking into a lethal terrain cost with usable healing in hand.
   while(s.hp<maxHP(s.level)&&(s.hp<=maxHP(s.level)/3||s.hp<=cost(c))){
     const a=learn(p,s).find(a=>a.kind==='mend'&&a.mp<=s.mp);
-    const cmd=s.items.includes('薬草')?'heal':a?'spell:'+a.id:null;
+    const cmd=healingHerb(p,s)?'heal':a?'spell:'+a.id:null;
     if(!cmd)break;
     const before=s.hp;ctx.tick();act(p,s,cmd);
     if(s.hp<=before)break;
@@ -155,7 +165,10 @@ function journeyLeg(p,s,leg,ctx){
     journeyRecover(p,s,c,ctx);
     if(s.hp<=cost(c))ctx.mark?.('warning','次の一歩でHPが尽きます',s);
     ctx.tick();const moved=step(p,s,i);
-    if(s.i!==i)return s.message;
+    if(s.i!==i){
+      if(!moved&&s.storyTrace?.length&&j===leg.path.length-1){ctx.mark?.('script',s.storyTrace.join(' → '),s);return}
+      return s.message;
+    }
     if(!s.hp)return '地形ダメージで力尽きた';
     if(c.event?.type==='door')ctx.mark?.('gate','通行証で関所を通過',s);
     if(s.battle){
@@ -169,7 +182,19 @@ function journeyLeg(p,s,leg,ctx){
     if(!moved&&s.storyTrace?.length)ctx.mark?.('script',s.storyTrace.join(' → '),s);
   }
   if(leg.action==='walk'){ctx.mark?.('walk','目的地に到着',s);return}
-  const e=m.cells[s.i].event,from=heroAt(s),key=placeKey(s.map,s.i);
+  const source=eventOrigin(s,s.i),e=eventAt(m,s,s.i),from=heroAt(s),key=placeKey(s.map,source);
+  if(leg.action==='useGoods'||leg.action==='buyGoods'){
+    const a=goodsById(p,leg.id),shop=leg.action==='buyGoods';
+    if(!a||shop&&(e?.type!=='shop'||!a.sold||!canReceive(p,s.items,a.id)))return '購入条件が変化しました';
+    if(shop&&s.gold<a.buy)return a.name+'にあと '+(a.buy-s.gold)+' G 必要';
+    if(!shop&&!s.items.includes(a.id))return a.name+'がありません';
+    act(p,s,(shop?'buyItem:':'item:')+a.id);
+    ctx.mark?.('script',s.message,s);return;
+  }
+  if(leg.action==='formation'){
+    if(!swapParty(p,s,s.party.indexOf(leg.id),0))return '隊列を変更できません';
+    ctx.mark?.('script',s.message,s);return;
+  }
   if(!e&&leg.action==='script'){act(p,s);ctx.mark?.('script',s.message,s);return}
   if(!e)return '仕掛けがありません';
   if(leg.action==='buy'){
@@ -184,7 +209,7 @@ function journeyLeg(p,s,leg,ctx){
     equip(p,s,g.id,g.slot);ctx.mark?.('equip',s.message,s);return;
   }
   if(e.type==='boss'&&s.won.includes(key))return;
-  const price=e.type==='shop'?5:['inn','healer'].includes(e.type)?e.price:0;
+  const price=e.type==='shop'?goodsById(p,'薬草').buy:['inn','healer'].includes(e.type)?e.price:0;
   if(price>s.gold)return (eventNames[e.type]||'支払い')+'にあと '+(price-s.gold)+' G 必要';
   if(portal(e)){
     const dest=target(p,e);
@@ -196,13 +221,13 @@ function journeyLeg(p,s,leg,ctx){
     ctx.mark?.('warp',m.metadata.name+' → '+dest.m.metadata.name,s,from);
     return journeyFight(p,s,ctx);
   }
-  const n=note(p,m,s.i)||{},first=!s.met.includes(key),paid=s.paid.includes(key);
+  const n=note(p,m,source)||{},first=!s.met.includes(key),paid=s.paid.includes(key);
   act(p,s);
   if(s.battle)return journeyFight(p,s,ctx);
   if(e.type==='npc'){
-    const given=(n.exchange?!paid&&s.paid.includes(key):first)&&n.give?'　受取 '+n.give:'';
+    const given=(n.exchange?!paid&&s.paid.includes(key):first)&&n.give?'　受取 '+goodsName(p,n.give):'';
     const completed=!paid&&s.paid.includes(key);
-    ctx.mark?.(completed?'paid':'talk',(e.npc_id||'人物')+given+(completed?'　'+n.need+'を渡す　＋'+(n.reward||0)+' G':''),s,null,s.message);
+    ctx.mark?.(completed?'paid':'talk',(e.npc_id||'人物')+given+(completed?'　'+goodsName(p,n.need)+'を渡す　＋'+(n.reward||0)+' G':''),s,null,s.message);
   }else ctx.mark?.(e.type,s.message,s);
 }
 function* journeyCommands(p,s,cat,o){
@@ -213,11 +238,13 @@ function* journeyCommands(p,s,cat,o){
     return;
   }
   const herbQuest=o.goals.some(g=>g.need==='薬草'&&!achieved(s,g));
-  const add=(loc,action='use',id)=>({...heroAt(loc),action,id});
+  const add=(loc,action='use',id)=>({...heroAt(loc),i:loc.e&&action!=='walk'?eventPosition(s,loc.i):loc.i,action,id});
   for(const id of s.owned){
     const g=equipment(p,id);
     if(g&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(here,'equip',id);
   }
+  for(const a of p.goods||[])if(a.effect==='flag'&&a.timing!=='battle'&&!s.flags.includes(a.flag)&&s.items.includes(a.id))yield add(here,'useGoods',a.id);
+  for(const id of s.party.slice(3))yield add(here,'formation',id);
   for(const pt of cat.points.get(s.map)){
     const {e,n,key,grants}=pt;
     switch(e.type){
@@ -233,7 +260,10 @@ function* journeyCommands(p,s,cat,o){
       case 'quest_flag':if(e.value&&!s.flags.includes(e.flag_id))yield add(pt);break;
       case 'shop':
         if(o.services){
-          if((o.style==='survive'||herbQuest)&&s.items.filter(a=>a==='薬草').length<3)yield add(pt);
+          const herb=goodsById(p,'薬草');
+          if(herb.sold&&(o.style==='survive'||herbQuest)&&s.items.filter(a=>a==='薬草').length<Math.min(3,herb.limit))yield add(pt);
+          for(const a of p.goods||[])if(a.sold&&a.id!=='薬草'&&!s.items.includes(a.id)&&
+            (a.effect==='flag'||p.notes.some(n=>n.need===a.id)||[...p.scenario?.rules||[],...p.scenario?.ends||[]].some(r=>r.when.some(t=>t.kind==='item'&&t.key===a.id))))yield add(pt,'buyGoods',a.id);
           for(const g of p.combat.gear)if(!s.owned.includes(g.id)&&g.power>(equipment(p,s[g.slot])?.power||0))yield add(pt,'buy',g.id);
         }
         break;
@@ -301,7 +331,7 @@ function adventureRoutes(p,o){
   return (s,dest)=>{
     if(s.i===dest)return [[s.i]];
     const m=byId(p,s.map),pass=hasPass(s);
-    const key=JSON.stringify([s.map,s.i,dest,pass,s.level,s.weapon,s.armor,s.won]);
+    const key=JSON.stringify([s.map,s.i,dest,pass,s.party,s.level,s.weapon,s.armor,s.won]);
     if(cache.has(key))return cache.get(key);
     terrainBudget-=m.cells.length;
     if(terrainBudget<0)throw adventureLimit;

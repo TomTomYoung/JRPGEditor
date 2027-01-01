@@ -1,3 +1,5 @@
+import { validateGoods } from './studio-goods.mjs';
+import { validateMembers } from './studio-party.mjs';
 import { validateScenario,postScenario } from './studio-story.mjs';
 import {checkLooks} from './studio-library.mjs';
 import { battleBook, validateBattle, validateTables, bestiary } from './studio-combat.mjs';
@@ -113,7 +115,7 @@ export function readProject(input){
   if(p.combat===undefined)p.combat=battleBook();
   validateBattle(p);checkLooks(p);
   if(p.scenario===undefined&&p.story?.id==='postmark'&&p.story.points)p.scenario=postScenario(p);
-  validateScenario(p.scenario);
+  validateGoods(p);validateMembers(p);validateScenario(p.scenario);
   return p;
 }
 export function writeProject(p){
@@ -182,7 +184,7 @@ export function audit(p){
     for(const [a,k] of inbound.get(c)||[])reverse(a,k);
     for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])reverse(m,indexAt(m,c.x+x,c.y+y));
   }
-  const items=new Set(['薬草']);
+  const items=new Set(['薬草',...(p.goods||[]).filter(a=>a.start||a.sold).map(a=>a.id)]);
   for(const r of p.scenario?.rules||[])for(const a of r.actions)if(a.kind==='give')items.add(a.key);
   for(const [m,i] of q){
     const e=m.cells[i].event;

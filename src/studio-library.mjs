@@ -90,13 +90,15 @@ export function gameArtwork(lib,project){
   }
   return {...lib,entries,media:undefined};
 }
-export async function includeMedia(lib,read){
+export async function includeMedia(lib,read,progress){
   const media={},pending=Array.from(new Set(Object.values(lib.entries).map(t=>t.path)));
+  const total=pending.length;let done=0;
   await Promise.all(Array.from({length:6},async()=>{
     while(pending.length){
       const path=pending.shift();
       media[path]=await read(path);
       if(!media[path])throw Error('画像が見つかりません '+path);
+      progress?.(++done,total);
     }
   }));
   return {...lib,media};

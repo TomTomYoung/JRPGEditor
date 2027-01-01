@@ -1,3 +1,6 @@
+import { collectGoods } from './studio-goods.mjs';
+import { rehearsal,sceneStart } from './studio-rehearsal.mjs';
+import { sceneActorKinds,sceneKinds,sceneDirections,sceneMarks } from './studio-stage.mjs';
 import { storyEvents,storyPoint,resolvePoint,storyTests,storyActions,storyTriggers,pointKinds,emptyScenario,storyIssues,validateScenario } from './studio-story.mjs';
 import { idOf,indexAt } from './studio-world.mjs';
 import { harborSky } from './studio-harbor.mjs';
@@ -10,6 +13,7 @@ export function editScenario(p,m,i,dialog,here,apply,media){
   const at=storyPoint(m,i),events=storyEvents(p),maps=p.maps.map(v=>[idOf(v),v.metadata.name+' ・ '+idOf(v)]);
   const data={title:p.title},snapshot=()=>JSON.stringify([data,sc]),initial=snapshot();
   const issues=()=>storyIssues({...p,scenario:sc});
+  let stagePick=false;
   let tab=here?'rules':'intro',index=0;
   function el(parent,tag,cls='',text=''){
     const v=document.createElement(tag);v.className=cls;v.textContent=text;parent.append(v);return v;
@@ -41,7 +45,7 @@ export function editScenario(p,m,i,dialog,here,apply,media){
     if(sel||type==='checkbox')v.onchange=update;else v.oninput=update;
     return v;
   }
-  function go(k,j=0){tab=k;index=j;render()}
+  function go(k,j=0){stagePick=false;tab=k;index=j;render()}
   const make=(kind,key='',num=0)=>({kind,key,num});
   function newRow(){
     if(tab==='rules'){
@@ -97,6 +101,15 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       list.splice(j,1);if(top)index=Math.max(0,Math.min(index,list.length-1));render();
     },'','small').setAttribute('aria-label',top?'項目を削除':'この行を削除');
   }
+  function setSceneTerm(t){
+    const {m:place,s}=sceneStart(p,sc.rules[index],m);
+    if(sceneActorKinds.includes(t.kind))t.key='hero';
+    if(t.kind==='move'){t.target=storyPoint(place,s.i);t.num=220}
+    if(t.kind==='face')t.dir='S';
+    if(t.kind==='wait')t.num=500;
+    if(t.kind==='caption'){t.key='……';t.num=1800}
+    if(t.kind==='emote'){t.icon='!';t.num=700}
+  }
   function terms(parent,list,action=false){
     const header=div(parent,'storyLine');
     el(header,'h3','',action?'実行内容':'条件をすべて満たす');
@@ -104,11 +117,23 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       list.push(make(action?'say':'flags'));render();
       root.querySelectorAll(action?'.storyAction':'.storyTest')[list.length-1]?.scrollIntoView({block:'nearest'});
     },action?'addStoryAction':'addStoryTest','small');
+    if(action){
+      const toolbar=div(parent,'cueTools');
+      for(const [kind,label] of [['move','移動'],['caption','台詞'],['wait','待機'],['emote','感情'],['face','向き']]){
+        button(toolbar,'＋ '+label,()=>{
+          const term=make(kind);setSceneTerm(term);list.push(term);render();
+          root.querySelectorAll('.storyAction')[list.length-1]?.scrollIntoView({block:'nearest'});
+        },'cue_'+kind,'small');
+      }
+    }
     if(!list.length)el(parent,'small','',action?'処理を追加してください。':tab==='rules'?'条件なしで発生します。':'条件を追加してください。');
     list.forEach((t,j)=>{
       const block=div(parent,'storyTerm '+(action?'storyAction':'storyTest')),row=div(block,'storyLine');
       field(row,(j+1)+'　',t,'kind',action?storyActions:storyTests,'',()=>{
         t.key='';t.num=0;
+        for(const name of ['target','icon','dir'])delete t[name];
+        if(sceneKinds.includes(t.kind))setSceneTerm(t);
+        if(['member','active','join','leave'].includes(t.kind))t.key=p.members?.[0]?.id||'';
         if(t.kind==='here')t.key=idOf(m);
         if(t.kind==='at')t.key=at;
         if(pointKinds[t.kind])t.key=events.find(e=>e.key===at&&e.kind===pointKinds[t.kind])?.key||events.find(e=>e.kind===pointKinds[t.kind])?.key||'';
@@ -117,9 +142,35 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       });
       if(!action)field(row,'反転',t,'no','checkbox').title='この条件が成立しないときに有効にします';
       controls(row,list,j);
-      if(t.kind==='at'||pointKinds[t.kind])point(block,'対象',t,'key',pointKinds[t.kind]);
+      if(sceneKinds.includes(t.kind)){
+        const {m:place}=sceneStart(p,sc.rules[index],m);
+        if(sceneActorKinds.includes(t.kind)){
+          const actors=[['hero','主人公'],...(p.members||[]).map(a=>['ally/'+a.id,'同行者 ・ '+a.name]),
+            ...events.filter(e=>e.kind==='npc'&&e.m===place).map(e=>[e.key,e.label])];
+          field(block,'人物',t,'key',actors);
+        }
+        if(t.kind==='move'){
+          const dest=resolvePoint(p,t.target);
+          const pos=dest?'('+dest.cell.x+', '+dest.cell.y+')':'未設定';
+          button(block,'地図で移動先を選ぶ　'+pos,()=>{stagePick=t;render()},'pickMove'+j,'full');
+        }
+        if(t.kind==='face')field(block,'向き',t,'dir',sceneDirections);
+        if(t.kind==='emote')field(block,'記号',t,'icon',sceneMarks);
+        if(t.kind==='caption')field(block,'表示する台詞',t,'key','area');
+        if(t.kind!=='face')field(block,t.kind==='move'?'1歩の時間（ミリ秒）':'時間（ミリ秒）',t,'num','number');
+      }
+      else if(t.kind==='at'||pointKinds[t.kind])point(block,'対象',t,'key',pointKinds[t.kind]);
       else if(t.kind==='here')field(block,'地図',t,'key',maps);
       else if(t.kind==='done')field(block,'イベント',t,'key',sc.rules.map(r=>[r.id,r.name]));
+      else if(['member','active','join','leave'].includes(t.kind)){
+        field(block,'仲間',t,'key',(p.members||[]).map(m=>[m.id,m.name]));
+        if(!p.members?.length)el(block,'small','warn','「仲間」でメンバーを登録してください。');
+      }
+      else if(['give','item','take'].includes(t.kind)&&p.goods?.length){
+        const choices=collectGoods(p).map(a=>[a.id,a.name]);
+        if(t.key&&!choices.some(([id])=>id===t.key))choices.push([t.key,t.key]);
+        field(block,'アイテム',t,'key',choices);
+      }
       else if(t.kind==='say')field(block,'文章',t,'key','area');
       else if(t.kind!=='rest'){
         const line=div(block,'storyArgs');
@@ -176,6 +227,9 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       field(right,'本文',r,'text','area','endText');
     }
     if(tab==='rules'){
+      if(r.actions.some(a=>sceneKinds.includes(a.kind))){
+        button(right,'▶ 演出を確認',()=>{stagePick=true;render()},'runScene','full storyOpen');
+      }
       const line=div(right,'storyLine');
       field(line,'発生タイミング',r,'trigger',storyTriggers,'storyTrigger',()=>{
         r.at=r.trigger==='enter'?idOf(m):['start','auto'].includes(r.trigger)?'':resolvePoint(p,r.at)?r.at:at;
@@ -206,6 +260,7 @@ export function editScenario(p,m,i,dialog,here,apply,media){
     }
   }
   function render(){
+    const keep=space.querySelector('.storyEdit')?.scrollTop||0,prev=space.dataset.row;
     const list=issues();
     space.replaceChildren();nav.replaceChildren();error.textContent='';
     for(const [k,label] of Object.entries(tabs)){
@@ -214,7 +269,15 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       b.setAttribute('aria-pressed',tab===k);
     }
     space.className=tab==='audit'?'storyCheck':tab==='intro'?'storyGrid storyFront':'storyGrid';
-    if(tab==='intro')intro(space);
+    if(tab==='rules'&&stagePick){
+      space.className='storyCheck';
+      rehearsal(p,sc.rules[index],m,space,media,stagePick===true?null:stagePick,()=>{
+        const pick=stagePick;stagePick=false;render();
+        const j=sc.rules[index].actions.indexOf(pick);
+        if(j>=0)root.querySelectorAll('.storyAction')[j]?.scrollIntoView({block:'nearest'});
+      });
+    }
+    else if(tab==='intro')intro(space);
     else if(tab==='audit'){
       el(space,'h3','',list.length?'気になる項目を押すと編集に戻ります。':'参照先・条件・結末の優先順に問題は見つかりません。');
       for(const item of list)button(space,(item.warning?'注意　':'要修正　')+item.text,()=>go(item.tab,item.index),'','full');
@@ -226,6 +289,8 @@ export function editScenario(p,m,i,dialog,here,apply,media){
       el(space,'p','muted','要修正の項目があるとゲームを出力できません。作品データへの保存はできます。経路や戦闘の確認には「攻略検証」と試し歩きを使ってください。');
     }else editor(space);
     suggestions(space);space.scrollTop=0;
+    space.dataset.row=tab+index;
+    if(space.querySelector('.storyEdit')&&prev===tab+index)space.querySelector('.storyEdit').scrollTop=keep;
   }
   function save(test){
     if(!data.title.trim())throw Error('作品名を入力してください。');

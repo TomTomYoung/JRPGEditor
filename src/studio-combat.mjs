@@ -1,3 +1,4 @@
+import { activeParty } from './studio-party.mjs';
 // Stable keys keep encounter tables and treasure valid after renaming a record.
 export const species = {beast:'獣',wing:'飛獣',shell:'甲殻獣',wisp:'精霊'};
 export const slots = {weapon:'武器',armor:'防具'};
@@ -33,7 +34,8 @@ export function monster(p,id){
 }
 export const equipment=(p,id)=>p.combat.gear.find(g=>g.id===id);
 export function power(p,level,loadout=p.combat){
-  return {attack:7+level*2+(equipment(p,loadout.weapon)?.power??0),defense:level+(equipment(p,loadout.armor)?.power??0)};
+  const team=activeParty(p,loadout.party?loadout:{party:p.members?.filter(m=>m.start).map(m=>m.id)});
+  return {attack:7+level*2+team.reduce((n,m)=>n+m.attack,0)+(equipment(p,loadout.weapon)?.power??0),defense:level+team.reduce((n,m)=>n+m.defense,0)+(equipment(p,loadout.armor)?.power??0)};
 }
 export function blows(p,level,e=p.enemy,loadout=p.combat){
   const stats=power(p,level,loadout);

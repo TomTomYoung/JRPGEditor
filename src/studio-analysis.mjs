@@ -1,3 +1,4 @@
+import { healingHerb } from './studio-goods.mjs';
 import {openCell, indexAt, route} from './studio-world.mjs';
 import {begin, maxHP, step, act, tileLoss, forecast} from './studio-play.mjs';
 import {maxMP, learn, blows, spellHit} from './studio-combat.mjs';
@@ -60,7 +61,7 @@ export function tactic(p,s,style){
     .sort((a,b)=>Math.min(s.battle.hp,spellHit(b,s.battle))-Math.min(s.battle.hp,spellHit(a,s.battle))||a.mp-b.mp)[0];
   if(best&&spellHit(best,s.battle)>=s.battle.hp)return 'spell:'+best.id;
   if(style==='survive'&&s.hp<=hurt&&s.hp<maxHP(s.level)){
-    if(s.items.includes('薬草'))return 'heal';
+    if(healingHerb(p,s))return 'heal';
     const heal=spells.filter(a=>a.kind==='mend').sort((a,b)=>b.power-a.power)[0];
     if(heal)return 'spell:'+heal.id;
   }
@@ -81,7 +82,7 @@ export function simulate(p,m,path,{pass=false,level=p.level,weapon=p.combat.weap
     for(let k=1;k<path.length;k++){
       tick();
       if(style==='survive'&&s.hp<=maxHP(s.level)/3){
-        if(s.items.includes('薬草'))act(p,s,'heal');
+        if(healingHerb(p,s))act(p,s,'heal');
         else{
           const heal=learn(p,s).find(a=>a.kind==='mend'&&a.mp<=s.mp);
           if(heal)act(p,s,'spell:'+heal.id);

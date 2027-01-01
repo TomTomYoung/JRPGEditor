@@ -8,11 +8,10 @@
 </head>
 <body>
 <header>
- <div class="brand"><span class="brandIcon" aria-hidden="true">◆</span> DQ1Editor <em>Studio</em></div>
+ <div class="brand"><span class="brandIcon" aria-hidden="true"><i></i></span> DQ1Editor <em>Studio</em><small>6</small></div>
  <span id="title"></span><span id="saved" class="muted edit"></span>
  <div class="row edit" id="files">
   <button id="gallery">素材を使う</button><button id="postDemo">短編「あしたの消印」</button>
-  <button id="combatBook">戦闘データ</button>
   <button id="project">作品・入出力</button>
   <button id="save">保存</button>
   <button id="gameExport">ゲーム出力</button>
@@ -23,8 +22,10 @@
 <main>
  <aside id="left" class="edit">
   <section>
-   <div class="row"><h2>世界の地図</h2><button class="small" id="createMap">＋ 地図</button></div>
+   <h2 class="sectionLabel">作品データ</h2>
    <button id="storyEditor" class="full storyOpen">物語・イベント</button>
+   <div class="bookLinks"><button id="partyBook">仲間</button><button id="goodsBook">アイテム</button><button id="combatBook">戦闘</button></div>
+   <div class="row mapHeading"><h2>世界の地図</h2><button class="small" id="createMap">＋ 地図</button></div>
    <div id="maps"></div>
    <button id="overview" class="full">全地図の接続図</button>
    <button id="link" class="full">⇄ ２地点をつなぐ</button>
@@ -66,7 +67,11 @@
   </div>
   <div id="notice" role="status"></div>
   <div class="playOnly" id="pad">
-   <div class="row"><button data-dir="W">←</button><button data-dir="N">↑</button><button data-dir="S">↓</button><button data-dir="E">→</button><button id="inspect" class="main">調べる</button></div>
+   <div id="sceneTransport" hidden>
+    <progress id="sceneProgress" value="0" max="1"></progress>
+    <div class="row"><small id="sceneClock"></small><button id="scenePause">一時停止</button><button id="sceneSpeed">1×</button><button id="sceneSkip">演出を送る</button></div>
+   </div>
+   <div id="playerPad" class="row"><button data-dir="W">←</button><button data-dir="N">↑</button><button data-dir="S">↓</button><button data-dir="E">→</button><button id="inspect" class="main">調べる</button></div>
   </div>
  </div>
  <aside id="right">

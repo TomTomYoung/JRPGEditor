@@ -1,3 +1,8 @@
+import { goodsKinds,goodsEffects,goodsIcon,goodsCount,goodsById,goodsName,goodsSummary,goodsRef,blockedGoods,newGoods,stockedGoods,canReceive } from './studio-goods.mjs';
+import { eventAt,eventPosition,eventOrigin,takeScenes,placeId } from './studio-stage.mjs';
+import { playSequence } from './studio-director.mjs';
+import { editRecords } from './studio-records.mjs';
+import { memberArt,partyMembers,activeParty,swapParty } from './studio-party.mjs';
 import { harbor,harborSky } from './studio-harbor.mjs';
 import { storyGoal,storyEnd,storyGate,moveStoryEvent,storyPoint,storyIssues } from './studio-story.mjs';
 import { editScenario } from './studio-scenario-ui.mjs';
@@ -20,6 +25,7 @@ const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelecto
 const field=$('map'),ctx=field.getContext('2d'),vp=$('viewport');
 const offline=!document.querySelector('script[src]'),embedded=JSON.parse($('seed').textContent);
 const gallery=makeGallery($('artData'),()=>{schedule();if(playing?.battle)showEncounter();if($('foePreview'))previewBook?.()});
+let sceneBusy=false,shot=null;
 let pose='',poseTimer,previewBook,walking=false,artBrush=null;
 const template=offline&&!embedded?'<!doctype html>\n'+document.documentElement.outerHTML:null;
 const storageKey='dq1editor-studio:1:'+location.pathname;
@@ -205,10 +211,46 @@ function draw(){
     ctx.lineWidth=Math.max(3,scale*.21);ctx.strokeStyle=routeBad?'#883421':'#125953';ctx.stroke();
     ctx.lineWidth=Math.max(1.5,scale*.1);ctx.strokeStyle=routeBad?'#ffb776':'#fff4b3';ctx.setLineDash([scale/5,scale/6]);ctx.stroke();ctx.restore();
   }
-  for(const i of visible)if(map.cells[i].event)tile(i,()=>{if(!gallery.actor(ctx,world,map,i,playing,performance.now()))pen.event(i,playing,$('citizen'))});
-  if(playing)tile(playing.i,()=>{
-    if(map.cells[playing.i].event?.type==='npc'&&world.scenario)ctx.translate(10,6);
-    if(!gallery.heroSprite(ctx,world,map,playing,pose))hero(ctx,playing,$('actor'))});
+  const view=shot?{...playing,...shot.view}:playing;
+  const cue=shot?.current;
+  function drawActor(i,key,fn){
+    const moving=cue?.kind==='move'&&cue.key===key;
+    const fraction=moving&&!matchMedia('(prefers-reduced-motion: reduce)').matches?shot.progress:0;
+    tile(i,()=>{
+      if(moving){
+        const a=map.cells[cue.from],b=map.cells[cue.i];
+        ctx.translate((b.x-a.x)*24*fraction,(b.y-a.y)*24*fraction);
+      }
+      fn(moving?Number(shot.progress>.3&&shot.progress<.82):0,moving);
+    });
+    if(cue?.kind==='emote'&&cue.key===key){
+      const [x,y]=loc(i),r=Math.max(12,Math.min(22,scale*.42));
+      ctx.save();ctx.translate(x+scale/2,Math.max(r+1,y-r));ctx.fillStyle='#fff4cd';
+      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#241b2f';ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle='#862c36';ctx.font='bold '+Math.round(1.45*r)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(cue.icon,0,0);ctx.restore();
+    }
+  }
+  for(const i of visible){
+    const source=eventOrigin(view,i),e=map.cells[source]?.event;
+    if(!e)continue;
+    const a=view?.actors?.find(a=>a.map===view.map&&a.source===source);
+    drawActor(i,placeId(idOf(map),source),frame=>{
+      if(!gallery.actor(ctx,world,map,source,view,performance.now(),a?.dir,frame))pen.event(source,view,$('citizen'));
+    });
+  }
+  if(view){
+    const team=activeParty(world,view);
+    for(let n=team.length-1;n>=0;n--){
+      const key='ally/'+team[n].id,t=view.trail?.[n]||(cue?.key===key?{i:view.i,dir:'S'}:null);
+      if(!t||cue?.key!==key&&(t.i===view.i||view.trail.slice(0,n).some(a=>a.i===t.i)))continue;
+      drawActor(t.i,key,(frame,moving)=>gallery.draw(ctx,memberArt(team[n].look,t.dir,moving?frame:pose==='walk'?view.steps%2:0),-3,-6,30,30));
+    }
+    drawActor(view.i,'hero',(frame,moving)=>{
+      if(eventAt(map,view,view.i)?.type==='npc'&&world.scenario)ctx.translate(10,6);
+      const actor=moving?{...view,steps:frame}:view;
+      if(!gallery.heroSprite(ctx,world,map,actor,moving?'walk':pose))hero(ctx,actor,$('actor'));
+    });
+  }
   function frame(i,color,fill=false){
     if(i==null||i<0)return;
     const [x,y]=loc(i);ctx.strokeStyle='#162636';ctx.lineWidth=4;ctx.strokeRect(x+2,y+2,scale-4,scale-4);
@@ -228,12 +270,12 @@ function draw(){
     if(preview)for(const i of preview)frame(i,'#98ffdc',true);
     if(linkFrom?.m===map)frame(linkFrom.i,'#98ffdc',true);
     if(pickRoute!=null)frame(pickRoute,'#98ffdc',true);
-  }else frame(playing.i,'#fff1a3');
-  if(scale>=13&&($('labels').checked||playing)){
+  }else if(!sceneBusy)frame(playing.i,'#fff1a3');
+  if(!sceneBusy&&scale>=13&&($('labels').checked||playing)){
     const used=[];ctx.font='600 12px system-ui,sans-serif';ctx.textBaseline='middle';
-    const labels=visible.filter(i=>map.cells[i].event).slice(0,100);
+    const labels=visible.filter(i=>eventAt(map,playing,i)).slice(0,100);
     for(const i of labels){
-      const e=map.cells[i].event;
+      const e=eventAt(map,playing,i);
       if(playing&&(i===playing.i||(e.type==='boss'&&playing.won.includes(JSON.stringify([playing.map,i])))))continue;
       const text=eventTitle(e).slice(0,11),len=ctx.measureText(text).width+12;
       let [x,y]=loc(i);x=Math.max(0,Math.min(canvasW-len,x+scale/2-len/2));y=y<22?y+scale:y-21;
@@ -443,6 +485,8 @@ function cellPanel(){
   on('atPlay',()=>startPlay(map,selected));
   on('storyHere',()=>openScenario(true));
   if(e.type)on('moveEvent',()=>setTool('moveEvent'));
+  const itemField=(id,label,v)=>input(id,label,goodsName(world,v),'text','list="goodsList"');
+  panel.insertAdjacentHTML('beforeend','<datalist id="goodsList">'+(world.goods||[]).map(r=>'<option value="'+escapeHtml(r.name)+'"></option>').join('')+'</datalist>');
   const drafts={};
   let lastKind=e.type||'';
   function fields(t){
@@ -450,12 +494,12 @@ function cellPanel(){
     const text=(k,label,v)=>'<label>'+label+'<textarea id="'+k+'">'+escapeHtml(v||'')+'</textarea></label>';
     let h='';
     if(t==='npc')h=input('who','名前',old.npc_id||'村人')+text('speech','会話',a.text||old.dialog_id)+
-      input('give','渡す品',a.give)+check('exchange','依頼達成時にだけ渡す',a.exchange)+input('need','依頼品（受け取る品）',a.need)+num('reward','達成時の報酬 G',a.reward||0)+text('after','達成後の会話',a.after);
-    if(t==='chest')h=input('item','中身',old.item_id)+num('gold','お金 G',old.gold||0)+select('chestGear','装備品',{'':'なし',...names(world.combat.gear)},a.gear||'');
+      itemField('give','渡す品',a.give)+check('exchange','依頼達成時にだけ渡す',a.exchange)+itemField('need','依頼品（受け取る品）',a.need)+num('reward','達成時の報酬 G',a.reward||0)+text('after','達成後の会話',a.after);
+    if(t==='chest')h=itemField('item','中身',old.item_id)+num('gold','お金 G',old.gold||0)+select('chestGear','装備品',{'':'なし',...names(world.combat.gear)},a.gear||'');
     if(t==='door')h='<p>「通行証」または magic_key を持つ人だけが通れます。</p>';
     if(t==='sign')h=input('caption','地図上の表示名',old.caption||'')+text('speech','看板の文章',a.text||old.text_id);
     if(['inn','healer'].includes(t))h=num('price','回復料金 G',old.price??5);
-    if(['boss','shop'].includes(t))h=input('name','名前',old.battle_id||old.shop_id||(t==='boss'?'番獣':'薬草屋'))+(t==='boss'?select('bossFoe','強さ・姿',names(bestiary(world)),a.foe||basicId):'<small>薬草１個 5 G と登録装備を販売します。</small>');
+    if(['boss','shop'].includes(t))h=input('name','名前',old.battle_id||old.shop_id||(t==='boss'?'番獣':'薬草屋'))+(t==='boss'?select('bossFoe','強さ・姿',names(bestiary(world)),a.foe||basicId):'<small>アイテムで「全ての道具屋で販売」を選んだ品と、登録装備を扱います。</small>');
     if(t==='quest_flag')h=input('flag','フラグ名',old.flag_id||'flag')+check('flagValue','有効にする',old.value!==false);
     if(['warp','stairs'].includes(t)){
       const list=Object.fromEntries(world.maps.map(m=>[idOf(m),m.metadata.name]));
@@ -483,9 +527,9 @@ function cellPanel(){
     if(t==='npc'){
       if($('exchange').checked&&(!value('give')||!value('need')))throw Error('交換には渡す品と依頼品が必要です。');
       if($('exchange').checked)data.exchange=true;else delete data.exchange;
-      ev.npc_id=value('who')||'村人';Object.assign(data,{text:value('speech'),after:value('after'),give:value('give'),need:value('need'),reward:number('reward')});
+      ev.npc_id=value('who')||'村人';Object.assign(data,{text:value('speech'),after:value('after'),give:goodsRef(world,value('give')),need:goodsRef(world,value('need')),reward:number('reward')});
     }
-    if(t==='chest'){ev.item_id=value('item');ev.gold=number('gold');data.gear=value('chestGear')}
+    if(t==='chest'){ev.item_id=goodsRef(world,value('item'));ev.gold=number('gold');data.gear=value('chestGear')}
     if(t==='sign'){ev.caption=value('caption');ev.text_id=ev.text_id||'sign_'+selected;data.text=value('speech')}
     if(t==='door')ev.requires_item='magic_key';
     if(t==='shop')ev.shop_id=value('name')||'薬草屋';
@@ -552,13 +596,41 @@ let editView=null;
 function showEncounter(){
   gallery.battle($('battleScene'),map,playing.battle,map.cells[playing.i]);
 }
+function openBag(shop=false){
+  const s=playing;if(!s||s.dialog||walking||sceneBusy)return;
+  const ids=new Set(s.items);
+  if(shop)for(const a of stockedGoods(world))if(a.sold)ids.add(a.id);
+  const list=[...ids].map(id=>goodsById(world,id)||newGoods(id,id));
+  modal(shop?'道具屋　'+s.gold+' G':'持ち物',list.map((a,j)=>{
+    const n=goodsCount(s.items,a.id),action=shop?
+      (a.sold?btn('purchase'+j,'買う　'+a.buy+' G'):'')+(a.kind!=='key'&&a.sell&&n?btn('resell'+j,'売る　'+a.sell+' G'):''):
+      a.effect==='none'?'':btn('consume'+j,blockedGoods(s,a,maxHP(s.level),maxMP(s.level))||'使う','main');
+    return '<div class="bagRow"><canvas width="42" height="42" id="goodsIcon'+j+'"></canvas><div><strong>'+escapeHtml(a.name)+' ×'+n+'</strong><small>'+goodsKinds[a.kind]+
+      (a.effect==='none'?'':' ・ '+goodsEffects[a.effect]+(a.effect==='flag'?'':' '+a.amount))+'</small><small>'+escapeHtml(a.description)+'</small></div><div>'+action+'</div></div>';
+  }).join('')||'<p>持ち物はありません。</p>');
+  list.forEach((a,j)=>{
+    const img=$('goodsIcon'+j),key=goodsIcon(a.icon);
+    const show=()=>gallery.draw(img.getContext('2d'),key,0,0,42,42);
+    if(!show())gallery.imageOf(key)?.addEventListener('load',show,{once:true});
+    const run=action=>{closeModal();playAction(()=>act(world,s,action+a.id))};
+    if($('consume'+j)){
+      $('consume'+j).disabled=!!blockedGoods(s,a,maxHP(s.level),maxMP(s.level));
+      on('consume'+j,()=>run('item:'));
+    }
+    if($('purchase'+j)){
+      $('purchase'+j).disabled=s.gold<a.buy||!canReceive(world,s.items,a.id);
+      on('purchase'+j,()=>run('buyItem:'));
+    }
+    if($('resell'+j))on('resell'+j,()=>run('sellItem:'));
+  });
+}
 function showGame(){
-  const s=playing,e=map.cells[s.i].event;
-  const stats=power(world,s.level,s);
+  const s=playing,e=eventAt(map,s,s.i);
+  const stats=power(world,s.level,s),herb=goodsById(world,'薬草');
   let h='<h3><canvas id="badge" hidden width="24" height="24"></canvas>旅の記録</h3>'+stat('Lv. '+s.level,s.gold+' G')+stat('HP',s.hp+' / '+maxHP(s.level))+
     '<progress value="'+s.hp+'" max="'+maxHP(s.level)+'"></progress>'+stat('MP',s.mp+' / '+maxMP(s.level))+
     '<progress class="mana" value="'+s.mp+'" max="'+maxMP(s.level)+'"></progress>'+stat('攻撃 '+stats.attack,'守備 '+stats.defense)+stat('経験値',s.xp+' / '+s.level*12)+
-    stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(s.items.join(' ・ ')||'持ち物なし')+'</p><hr>';
+    stat('歩数',s.steps)+stat('達成した依頼',s.paid.length)+'<p>'+escapeHtml(goodsSummary(world,s.items)||'持ち物なし')+'</p><hr>';
   if(!s.hp)h+='<h3 class="warn">力尽きました</h3>'+btn('again','最初からやり直す');
   else if(s.dialog){
     h+='<h3>会話</h3>'+answers(s).map((a,i)=>btn('answer'+i,a.label,'main')).join('')+btn('stopTalk','話を終える');
@@ -568,16 +640,25 @@ function showGame(){
     $('foeTitle').innerHTML=stat('第 '+f.turn+' 手　'+f.name,'HP '+f.hp+' / '+f.max)+'<progress max="'+f.max+'" value="'+f.hp+'"></progress>';
     $('foeInfo').textContent='攻撃 '+f.attack+'　守備 '+f.defense+'　魔法耐性 '+f.resist+'%　反撃 '+hurt;
     showEncounter();
-    h+='<h3>どう戦う？</h3>'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s)+(f.boss?'':btn('escape','逃げる'));
+    h+='<h3>どう戦う？</h3>'+btn('fight','攻撃　'+hit+' ダメージ','main')+spellButtons(s);
   }else{
+    h+='<div class="partyTools">'+btn('bagOpen','持ち物　'+s.items.length+' 個')+
+      (s.party.length?btn('formation','隊列変更　'+s.party.length+' 人'):'')+'</div>';
     h+='<small>地図で行き先を選ぶか、矢印キーで１歩移動。Enterで足元を調べます。</small>';
-    if(e)h+=btn('useHere',portal(e)?eventTitle(e)+' に移動':e.type==='shop'?'薬草を買う ・ 5 G':['inn','healer'].includes(e.type)?'回復 ・ '+e.price+' G':eventTitle(e)+'を調べる');
+    if(e)h+=btn('useHere',portal(e)?eventTitle(e)+' に移動':e.type==='shop'?'道具を売買する ・ '+s.gold+' G':['inn','healer'].includes(e.type)?'回復 ・ '+e.price+' G':eventTitle(e)+'を調べる');
     if(e?.type==='shop')h+='<h4>買って装備</h4>'+world.combat.gear.map(g=>btn('buy_'+g.id,g.name+'　'+slots[g.slot]+' +'+g.power+'　'+(s.owned.includes(g.id)?'購入済み':g.price+' G'))).join('');
     h+=gearFields(world.combat,s,'wear',s.owned)+spellButtons(s);
-    const list=map.cells.map((c,i)=>[c.event,i]).filter(([event,i])=>event&&i!==s.i);
+    const list=map.cells.map((c,i)=>[c.event,eventPosition(s,i)]).filter(([event,i])=>event&&i!==s.i);
     h+='<h4>行き先</h4>'+list.slice(0,36).map(([event,i])=>btn('go'+i,eventTitle(event)+' '+coord(map.cells[i]))).join('');
   }
-  h+=btn('heal','薬草を使う')+btn('backStep','ひとつ前の操作に戻る');
+  if(s.battle&&s.hp){
+    for(const a of activeParty(world,s))if(a.strength){
+      const spent=s.battle.support?.includes(a.id);
+      h+=btn('support_'+a.id,a.name+' ・ '+a.command+'　'+(spent?'使用済み':(a.skill==='mend'?'HP +':'与ダメージ ')+a.strength));
+    }
+    h+=btn('bagOpen','持ち物　'+s.items.length+' 個')+(s.battle.boss?'':btn('escape','逃げる'));
+  }
+  h+=btn('heal',herb.name+'を使う')+btn('backStep','ひとつ前の操作に戻る');
   if(s.flags.length)h+='<small>フラグ　'+escapeHtml(s.flags.join(' / '))+'</small>';
   if(!embedded&&world.scenario){
     const counters=(s.counters||[]).map(([k,v])=>k+' = '+v).join(' ／ ');
@@ -587,6 +668,12 @@ function showGame(){
       '<small>実行済み　'+escapeHtml(world.scenario.rules.filter(r=>s.completed?.includes(r.id)).map(r=>r.name).join('、')||'なし')+'</small></details>';
   }
   $('game').innerHTML=h;
+  if($('formation'))on('formation',()=>openFormation());
+  for(const a of activeParty(world,s)){
+    const b=$('support_'+a.id);if(!b)continue;
+    b.disabled=s.battle.support?.includes(a.id)||(a.skill==='mend'&&s.hp>=maxHP(s.level));
+    b.onclick=()=>playAction(()=>act(world,s,'assist:'+a.id),motionKey(a.skill==='mend'?'heal':'physical_hit'));
+  }
   if(world.badge){const mark=$('badge');mark.hidden=false;const img=gallery.imageOf(world.badge);
     const stamp=()=>gallery.draw(mark.getContext('2d'),world.badge);
     if(img?.naturalWidth)stamp();else img?.addEventListener('load',stamp,{once:true});
@@ -610,10 +697,13 @@ function showGame(){
     answers(s).forEach((a,i)=>on('answer'+i,()=>playAction(()=>choose(playing,i,world))));
     on('stopTalk',()=>playAction(()=>choose(playing,-1,world)));
   }
-  $('heal').disabled=!!s.dialog||!s.hp||!s.items.includes('薬草');$('backStep').disabled=!rewind.length;
+  if($('bagOpen'))on('bagOpen',()=>openBag());
+  $('heal').hidden=!herb||herb.effect!=='hp';
+  $('heal').disabled=!!s.dialog||!s.hp||!!blockedGoods(s,herb,maxHP(s.level),maxMP(s.level));$('backStep').disabled=!rewind.length;
   $('inspect').disabled=!!s.dialog||!!s.battle||!s.hp;
   for(const b of all('[data-dir]'))b.disabled=!!s.dialog||!!s.battle||!s.hp;
   for(const [id,action] of [['fight','attack'],['escape','escape'],['heal','heal'],['useHere','inspect']])if($(id))on(id,()=>playAction(()=>act(world,playing,action),action==='attack'?motionKey('physical_hit'):action==='heal'?motionKey('heal'):''));
+  if(e?.type==='shop'&&$('useHere'))on('useHere',()=>openBag(true));
   for(const b of all('#game [id^="go"]'))b.onclick=()=>walkTo(Number(b.id.slice(2)));
   if($('again'))on('again',()=>startPlay());
   on('backStep',()=>{if(rewind.length){playing=rewind.pop();renderPlay()}});
@@ -622,10 +712,35 @@ function showGame(){
 function renderPlay(){
   const next=byId(world,playing.map);
   if(map!==next)zoom=0;
-  map=next;selected=playing.i;refresh();centerOn(selected);
+  map=next;selected=playing.i;
+  const plans=takeScenes(playing);
+  if(plans.some(v=>v.time>0)){
+    sceneBusy=true;document.body.classList.add('directing');
+    $('playerPad').hidden=true;$('sceneTransport').hidden=false;
+    $('pad').hidden=$('bar').hidden=vp.hidden=false;$('battleStage').hidden=true;
+    $('right').inert=true;document.querySelector('header').inert=true;
+    $('game').innerHTML='<small>イベント進行中</small><h3></h3>';
+    $('game').querySelector('h3').textContent=playing.storyTrace?.join(' ・ ')||world.title;
+    toolbar();layout();let focus=-1,line=null;
+    playSequence(world,plans,{root:$('sceneTransport'),frame:v=>{
+      shot=v;
+      const action=v.current,at=action?.kind==='move'?action.from:action?.kind==='emote'?action.i:focus<0?v.view.i:focus;
+      if(at!==focus){centerOn(at);focus=at}
+      const caption=action?.kind==='caption'?action.key:'　';
+      if(line!==caption){line=caption;message(line)}
+      draw();
+    },finish:()=>{
+      shot=null;sceneBusy=false;document.body.classList.remove('directing');
+      $('right').inert=false;document.querySelector('header').inert=false;
+      $('sceneTransport').hidden=true;$('playerPad').hidden=false;
+      renderPlay();
+    }});
+    return;
+  }
+  refresh();centerOn(selected);
 }
 function playAction(fn,fx=''){
-  if(!playing||walking)return;
+  if(!playing||walking||sceneBusy)return;
   const old=playing;
   rewind.push(structuredClone(playing));if(rewind.length>80)rewind.shift();
   fn();
@@ -672,7 +787,7 @@ function leavePlay(){
   message('編集に戻りました。現在位置が通れる限り、変更後も続きから再開できます。');
 }
 on('play',()=>{
-  if(walking)return;
+  if(walking||sceneBusy)return;
   if(playing)return leavePlay();
   if(resumable){
     modal('試し歩き',btn('resume','続きから','main')+btn('restart','最初から'));
@@ -680,16 +795,21 @@ on('play',()=>{
     on('restart',()=>{closeModal();startPlay()});
   }else startPlay();
 });
-on('inspect',()=>playAction(()=>act(world,playing)));
+function inspectFoot(){
+  if(eventAt(map,playing,playing.i)?.type==='shop'&&!playing.battle)openBag(true);
+  else playAction(()=>act(world,playing,playing.battle?'attack':'inspect'));
+}
+on('inspect',inspectFoot);
 function direction(dir){
   const c=map.cells[playing?.i??selected],offset={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[dir];
   const i=indexAt(map,c.x+offset[0],c.y+offset[1]);
-  if(playing?.dialog||playing?.battle||walking)return;
+  if(playing?.dialog||playing?.battle||walking||sceneBusy)return;
   if(playing)playAction(()=>step(world,playing,i));
   else if(i!==-1&&noDraft()){selected=i;refresh();centerOn(i)}
 }
 for(const b of all('[data-dir]'))b.onclick=()=>direction(b.dataset.dir);
 document.addEventListener('keydown',e=>{
+  if(sceneBusy){if(e.key==='Escape')$('sceneSkip').click();return}
   if(walking||$('dialog').open||e.target.matches('textarea,input,select'))return;
   const dir=({ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'})[e.key];
   if(e.key==='Escape'){
@@ -698,7 +818,7 @@ document.addEventListener('keydown',e=>{
   if(stroke||playing?.dialog)return;
   if(dir&&(playing||e.target===field)){e.preventDefault();direction(dir);return}
   if(e.key==='Enter'&&(!e.target.matches('button,a')||e.target===field)){
-    e.preventDefault();if(playing)playAction(()=>act(world,playing,playing.battle?'attack':'inspect'));else activate(selected);return;
+    e.preventDefault();if(playing)inspectFoot();else activate(selected);return;
   }
   if(!playing&&(e.ctrlKey||e.metaKey)){
     const id=({s:'save',z:e.shiftKey?'redo':'undo',y:'redo'})[e.key.toLowerCase()];
@@ -817,26 +937,34 @@ on('pixels',()=>{
 });
 async function exportGame(){
   if(!noDraft()||loading)return;
-  const snapshot=serial,name=world.title;
+  const snapshot=serial,name=world.title,button=$('gameExport');
   try{
     storyGate(world);begin(world);
-    loading=true;$('gameExport').disabled=true;
-    const source=template||pack(await Promise.all(bundleParts.map(async path=>{
-      const r=await fetch('./'+path);
-      if(!r.ok)throw Error(path+' を読み込めません。');
-      if(!path.endsWith('.png'))return r.text();
-      const bytes=new Uint8Array(await r.arrayBuffer());
-      return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
-    })));
-    const library=await gallery.forGame(JSON.parse(snapshot));
+    loading=true;button.disabled=true;button.setAttribute('aria-busy','true');
+    button.textContent='準備中…';
+    message('「'+name+'」のゲーム出力に使う素材を確認しています。');
+    const [source,library]=await Promise.all([
+      template||Promise.all(bundleParts.map(async path=>{
+        const r=await fetch('./'+path);
+        if(!r.ok)throw Error(path+' を読み込めません。');
+        if(!path.endsWith('.png'))return r.text();
+        const bytes=new Uint8Array(await r.arrayBuffer());
+        return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+      })).then(pack),
+      gallery.forGame(JSON.parse(snapshot),(done,total)=>{
+        if(button.getAttribute('aria-busy')==='true')button.textContent=done===total?'作成中…':'出力 '+Math.floor(100*done/total)+'%';
+      })
+    ]);
     download(name+'.html',seedGame(installArt(source,library),snapshot),'text/html;charset=utf-8');
     message('ゲームのダウンロードを開始しました。書き出したHTMLをブラウザーで開いてください。');
-  }catch(e){warn(e)}finally{loading=false;$('gameExport').disabled=false}
+  }catch(e){warn(e)}finally{
+    loading=false;button.disabled=false;button.removeAttribute('aria-busy');button.textContent='ゲーム出力';
+  }
 }
 $('gameExport').onclick=exportGame;
 let records;
 function recordsDialog(fromCover=false){
-  if(!records||walking)return;
+  if(!records||walking||sceneBusy)return;
   const list=records.list();
   const label=s=>byId(world,s.map).metadata.name+'　Lv.'+s.level+'　'+s.steps+' 歩';
   $('dialog').className='recordBook';
@@ -1156,7 +1284,7 @@ function compareDialog(r,pass){
     select('tryStyle','戦い方',{blade:'通常攻撃のみ',magic:'攻撃魔法も使用',survive:'魔法と薬草で回復も行う'},'blade'))+
     gearFields(world.combat,world.combat,'try')+row(select('tryRuns','試行回数',{10:'10回',100:'100回',300:'300回'},'100'),
     check('tryPass','通行証あり',pass))+'</div><div id="trials"></div>'+
-    '<small>どちらもHP・MP満タン、薬草１個から出発。赤い点は力尽きたマス。低消耗の道は通常攻撃での予想HP消費を基準に選び、両方の道を指定の戦い方で試します。到着時のHP・MPは生存者平均、戦闘数・報酬は全試行平均です。道中の買い物・宿・宝箱・地図移動は行いません。</small>');
+    '<small>どちらもHP・MP満タン、作品の初期所持品で出発。赤い点は力尽きたマス。低消耗の道は通常攻撃での予想HP消費を基準に選び、両方の道を指定の戦い方で試します。到着時のHP・MPは生存者平均、戦闘数・報酬は全試行平均です。道中の買い物・宿・宝箱・地図移動は行いません。</small>');
   $('dialog').classList.add('wide');
   const root=$('trials');
   function run(){
@@ -1386,7 +1514,7 @@ function journeyTimeline(trial,r){
       '<canvas id="journeyMap" aria-label="この場面までの移動"></canvas><strong>'+escapeHtml(e.label)+'</strong>'+
       (e.detail?'<small>'+escapeHtml(e.detail)+'</small>':'')+'<p>'+escapeHtml(stateText)+'</p>'+
       '<small>装備　'+escapeHtml([e.weapon,e.armor].filter(Boolean).join(' ・ ')||'なし')+'</small>'+
-      '<small>所持　'+escapeHtml(s.items.join(' ・ ')||'なし')+'</small>'+
+      '<small>所持　'+escapeHtml(goodsSummary(world,s.items)||'なし')+'</small>'+
       '<small>記録　依頼 '+s.paid.length+'　強敵 '+s.won.length+'　宝箱 '+s.opened.length+'</small>'+
       (s.flags.length?'<small>フラグ　'+escapeHtml(s.flags.join(' ・ '))+'</small>':'')+
       btn('journeyPlay',s.hp?'この場面から試し歩き':'直前の場面から試し歩き','main')+btn('journeyEdit','このマスを編集');
@@ -1450,6 +1578,27 @@ function chooseArtwork(){
   });
 }
 on('gallery',chooseArtwork);
+function recordsEditor(kind){
+  if(playing||!noDraft())return;
+  editRecords(world,kind,$('dialog'),gallery,entries=>{
+    writeProject({...world,[kind]:entries});closeModal();
+    change(()=>{world[kind]=entries;resumable=null},'作品データに反映しました。');
+  });
+}
+on('partyBook',()=>recordsEditor('members'));
+on('goodsBook',()=>recordsEditor('goods'));
+function openFormation(){
+  if(walking)return;
+  const list=partyMembers(world,playing);
+  modal('隊列変更','<p>主人公と先頭の3人が同行します。戦闘中は各自の特技を1回ずつ使えます。</p>'+list.map((a,i)=>
+    '<div class="formation"><canvas id="portrait'+i+'" width="48" height="48"></canvas><div><strong>'+
+    escapeHtml(a.name)+'</strong><small>'+(i<3?'同行 '+(i+1):'控え')+'　攻撃 +'+a.attack+'　守備 +'+a.defense+
+    '</small></div><button id="advance'+i+'" '+(i?'':'disabled')+'>先頭へ</button></div>').join(''));
+  list.forEach((a,i)=>{
+    gallery.draw($('portrait'+i).getContext('2d'),memberArt(a.look),0,0,48,48);
+    on('advance'+i,()=>{closeModal();playAction(()=>swapParty(world,playing,i,0))});
+  });
+}
 function openScenario(here=false){
   if(playing||!noDraft())return;
   editScenario(world,map,selected,$('dialog'),here,(scenario,title,test)=>{
@@ -1470,7 +1619,7 @@ function poseFor(name,ms){
   poseTimer=setTimeout(()=>{pose='';schedule()},ms);
 }
 async function walkTo(i){
-  if(!playing||walking||playing.battle||playing.dialog||!playing.hp)return;
+  if(!playing||walking||sceneBusy||playing.battle||playing.dialog||!playing.hp)return;
   const s=playing,path=route(map,s.i,i,hasPass(s));
   if(!world.scenario||path.length<=1||matchMedia('(prefers-reduced-motion: reduce)').matches){
     playAction(()=>travel(world,s,i));return;
@@ -1507,7 +1656,7 @@ function storyPanel(state,goal){
   if(!s.battle&&s.hp&&!s.dialog){
     const at=key=>world.story?.points?.[key]?.[1];
     const dest=storyDirection(world,s,goal),cell=map.cells[dest];
-    const next=cell?.event?eventTitle(cell.event):cell?coord(cell):'';
+    const event=eventAt(map,s,dest),next=event?eventTitle(event):cell?coord(cell):'';
     const add=(id,label,action,main=false)=>{
       const b=document.createElement('button');b.className=main?'full main':'full';b.id=id;b.textContent=label;
       b.onclick=action;box.append(b);
