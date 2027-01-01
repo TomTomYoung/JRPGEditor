@@ -283,6 +283,35 @@ class Studio(unittest.TestCase):
                 expect(p.locator('#tools')).not_to_be_visible()
                 self.quest()
 
+    def test_postmark_assets_and_export(self):
+        self.open('studio.html')
+        p = self.page
+        p.emulate_media(reduced_motion='reduce')
+        p.once('dialog', lambda d: d.accept())
+        p.locator('#postDemo').click()
+        expect(p.locator('#maps button')).to_have_count(5)
+        p.locator('#gallery').click()
+        p.locator('#artKind').select_option('monsters')
+        expect(p.locator('#artPage')).to_contain_text('122 点')
+        p.locator('#artSets').select_option('render')
+        p.locator('[data-asset="render:rust_squire"]').click()
+        p.locator('#artBind').select_option('toll')
+        p.locator('#artApply').click()
+        p.reload(wait_until='networkidle')
+        with p.expect_download(timeout=30000) as data:
+            p.locator('#gameExport').click()
+        with tempfile.TemporaryDirectory() as folder:
+            game = Path(folder) / 'post.html'
+            data.value.save_as(str(game))
+            p.goto(game.as_uri())
+            p.set_viewport_size({'width': 390, 'height': 844})
+            for action in ['depart','nextPost','nextPost','nextPost','answer1','nextPost','nextPost','nextPost']:
+                p.locator('#'+action).click()
+            expect(p.locator('#battleScene')).to_have_attribute('data-art','render:rust_squire')
+            expect(p.locator('#battleScene')).to_have_attribute('data-backdrop','battle-background-basic-generated-r001-640:forest')
+            self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
+            self.assertEqual(p.evaluate('performance.getEntriesByType("resource").filter(t=>t.name.startsWith("file:")).length'),0)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

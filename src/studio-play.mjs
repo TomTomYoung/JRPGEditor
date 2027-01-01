@@ -94,11 +94,12 @@ export function act(p,s,action='inspect'){
   switch(e.type){
     case 'npc':{
       let text=n.text||e.dialog_id||'こんにちは。';
-      if(!s.met.includes(k)){s.met.push(k);if(n.give){grant(s,n.give);text+=' 【'+n.give+'を受け取った】'}}
+      if(!s.met.includes(k)){s.met.push(k);if(n.give&&!n.exchange){grant(s,n.give);text+=' 【'+n.give+'を受け取った】'}}
       if(s.paid.includes(k))text=n.after||'ありがとう。';
       else if(n.need&&s.items.includes(n.need)){
         s.items.splice(s.items.indexOf(n.need),1);s.paid.push(k);s.gold+=n.reward||0;
         text=(n.after||'ありがとう。')+'　依頼達成！ 報酬 '+(n.reward||0)+' G';
+        if(n.exchange&&n.give){grant(s,n.give);text+=' 【'+n.give+'を受け取った】'}
       }
       s.message=e.npc_id+'「'+text+'」';speak(s,n.tree);break;
     }
