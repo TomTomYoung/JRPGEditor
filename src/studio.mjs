@@ -232,8 +232,8 @@ function draw(){
   const now=performance.now();
   if(map!==animatingMap){animatingMap=map;animationEpoch=now}
   const elapsed=now-animationEpoch;
-  const frame=map.studioTiles?{elapsed,images:new Map()}:null;
-  if(frame&&!$('dialog').open&&!playing?.battle){
+  const tileFrame=map.studioTiles?{elapsed,images:new Map()}:null;
+  if(tileFrame&&!$('dialog').open&&!playing?.battle){
     if(Object.values(map.studioTiles.animations).some(a=>a.loop||elapsed<a.durations_ms.reduce((s,n)=>s+n,0)))schedule();
   }
   const w=map.size.width,h=map.size.height;
@@ -255,7 +255,7 @@ function draw(){
   for(let y=baseY;y<baseY+ny;y++)for(let x=baseX;x<baseX+nx;x++){
     const i=y*w+x,c=map.cells[i];visible.push(i);
     tile(i,()=>{
-      drawGround(ctx,map,i,pen,frame);
+      drawGround(ctx,map,i,pen,tileFrame);
       const img=getPicture(imageAt(i));
       if(img?.naturalWidth)ctx.drawImage(img,0,0,24,24);
       gallery.ornament(ctx,map,i,performance.now());

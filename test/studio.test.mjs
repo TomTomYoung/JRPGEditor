@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import vm from 'node:vm';
+import {spawnSync} from "node:child_process";
 import {valley} from '../src/studio-demo.mjs';
 import {readProject,writeProject,checkMap,spawn,route,audit,pair,newMap,project,setGround,putEvent,indexAt,building} from '../src/studio-world.mjs';
 import {begin,travel,step,act,forecast} from '../src/studio-play.mjs';
@@ -73,7 +73,9 @@ test('Packaged editor and game are self-contained. Script-like dialogue remains 
   for(const page of [html,game]){
     assert.doesNotMatch(page.split('<script type="module">')[0],/(?:src|href)="\.\//);
     const parts=[...page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
-    assert.equal(parts.length,2);new vm.Script(parts[1][1]);
+    assert.equal(parts.length,2);
+    const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{input:parts[1][1],encoding:"utf8"});
+    assert.equal(syntax.status,0,syntax.stderr);
     if(page===game)assert.deepEqual(JSON.parse(parts[0][1]),p);
   }
 });
