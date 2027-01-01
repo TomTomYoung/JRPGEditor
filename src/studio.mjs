@@ -1,3 +1,4 @@
+import { setupWorkspace,applyWorkspaceMap } from './studio-workspace.mjs';
 import { setupWorkbench,studioIcon,setDock } from './studio-interface.mjs';
 import { goodsKinds,goodsEffects,goodsIcon,goodsCount,goodsById,goodsName,goodsSummary,goodsRef,blockedGoods,newGoods,stockedGoods,canReceive } from './studio-goods.mjs';
 import { eventAt,eventPosition,eventOrigin,takeScenes,placeId } from './studio-stage.mjs';
@@ -9,7 +10,7 @@ import { storyGoal,storyEnd,storyGate,moveStoryEvent,storyPoint,storyIssues } fr
 import { editScenario } from './studio-scenario-ui.mjs';
 import { storyDirection } from './studio-play.mjs';
 import { checkTree,answers,choose } from './studio-logic.mjs';
-import { materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
+import { studioTileImage,materials,eventNames,facingNames,types,portal,idOf,byId,indexAt,spawn,cost,openCell,maxCells,fileCap,passItem,setGround,newMap,project,note,putEvent,pair,target,checkMap,readProject,writeProject,route,audit,building } from './studio-world.mjs';
 import { valley, journeyChallenge } from './studio-demo.mjs';
 import { hasPass,maxHP,tileLoss,forecast,begin,act,step,travel } from './studio-play.mjs';
 import { species,slots,arts,maxMP,basicId,bestiary,monster,power,blows,spellHit,learn,equip,buy,validateBattle } from './studio-combat.mjs';
@@ -28,8 +29,12 @@ const offline=!document.querySelector('script[src]'),embedded=JSON.parse($('seed
 const gallery=makeGallery($('artData'),()=>{schedule();if(playing?.battle)showEncounter();if($('foePreview'))previewBook?.()});
 let sceneBusy=false,shot=null,guidance=-1;
 let pose='',poseTimer,previewBook,walking=false,artBrush=null;
+// A game export contains no auxiliary tools or their catalogues.
+const workData=$('workData').textContent;
+$('workData').textContent='';
 const template=offline&&!embedded?'<!doctype html>\n'+document.documentElement.outerHTML:null;
-const storageKey='dq1editor-studio:1:'+location.pathname;
+// Keep the Studio 7 autosave across /, index.html and old studio.html bookmarks.
+const storageKey='dq1editor-studio:1:'+(offline?location.pathname:new URL('studio.html',location.href).pathname);
 let world=valley(),map=world.maps[0],selected=spawn(map),tool='select',brush='bridge',tab='route';
 let playing=null,resumable=null,linkFrom=null,pickRoute=null,zoom=0,stroke=null,preview=null;
 let cachedRoute=[],saved='',serial='',loading=false,requestNo=0,formChanged=false;
@@ -174,7 +179,7 @@ function centerOn(i){
 }
 let scale=24,baseX=0,baseY=0,renderId=0;
 function layout(){
-  if(vp.hidden)return;
+  if(vp.hidden||!$('workspace').hidden)return;
   const {width:w,height:h}=map.size;
   scale=zoom||Math.max(3,Math.min(88,Math.floor(Math.min((vp.clientWidth-30)/w,(vp.clientHeight-30)/h))));
   $('fit').textContent=zoom?Math.round(100*scale/24)+'%':'全体';
@@ -197,8 +202,40 @@ function imageAt(i){
 function schedule(){
   if(!renderId)renderId=requestAnimationFrame(()=>{renderId=0;draw()});
 }
+let animatingMap,animationEpoch=0;
+function drawGround(g,m,i,pen,frame){
+  const id=m.studioTiles?.cells[i];
+  let detail;
+  if(id!=null&&id===m.cells[i].tile_id){
+    if(frame&&!frame.images.has(id))frame.images.set(id,getPicture(studioTileImage(m,i,frame.elapsed)));
+    detail=frame?frame.images.get(id):getPicture(studioTileImage(m,i));
+  }
+  if(detail?.naturalWidth)g.drawImage(detail,0,0,24,24);
+  else if(isPost()&&idOf(m)==='platform'&&m.cells[i].y===12&&m.cells[i].terrain==='wall'&&!m.studioArt?.ground?.[i]&&!m.studioArt?.terrain?.wall)stationTrack(g,24);
+  else gallery.base(g,m,i,()=>pen.ground(i),performance.now());
+}
+function studioBackdrop(m){
+  const canvas=document.createElement('canvas'),{width,height}=m.size;
+  const step=Math.min(24,Math.floor(4096/Math.max(width,height)));
+  if(!step)return null;
+  canvas.width=width*step;canvas.height=height*step;
+  const g=canvas.getContext('2d'),pen=painter(g,m);
+  g.imageSmoothingEnabled=false;
+  m.cells.forEach((c,i)=>{
+    g.save();g.translate(c.x*step,c.y*step);g.scale(step/24,step/24);
+    drawGround(g,m,i,pen);g.restore();
+  });
+  return canvas;
+}
 function draw(){
-  if(vp.hidden)return;
+  if(vp.hidden||!$('workspace').hidden)return;
+  const now=performance.now();
+  if(map!==animatingMap){animatingMap=map;animationEpoch=now}
+  const elapsed=now-animationEpoch;
+  const tileFrame=map.studioTiles?{elapsed,images:new Map()}:null;
+  if(tileFrame&&!$('dialog').open&&!playing?.battle){
+    if(Object.values(map.studioTiles.animations).some(a=>a.loop||elapsed<a.durations_ms.reduce((s,n)=>s+n,0)))schedule();
+  }
   const w=map.size.width,h=map.size.height;
   // The canvas covers only the viewport. A large, empty spacer owns the scroll range.
   const fullW=w*scale,fullH=h*scale;
@@ -218,8 +255,7 @@ function draw(){
   for(let y=baseY;y<baseY+ny;y++)for(let x=baseX;x<baseX+nx;x++){
     const i=y*w+x,c=map.cells[i];visible.push(i);
     tile(i,()=>{
-      if(isPost()&&idOf(map)==='platform'&&c.y===12&&c.terrain==='wall'&&!map.studioArt?.ground?.[i]&&!map.studioArt?.terrain?.wall)stationTrack(ctx,24);
-      else gallery.base(ctx,map,i,()=>pen.ground(i),performance.now());
+      drawGround(ctx,map,i,pen,tileFrame);
       const img=getPicture(imageAt(i));
       if(img?.naturalWidth)ctx.drawImage(img,0,0,24,24);
       gallery.ornament(ctx,map,i,performance.now());
@@ -353,6 +389,7 @@ function rectangle(a,b){
 }
 function paint(i){
   const c=map.cells[i];if(!c)return;
+  if(map.studioTiles&&(!artBrush||artBrush.layer==='ground'))delete map.studioTiles.cells[i];
   if(artBrush&&tool==='paint'){
     map.studioArt??={};(map.studioArt[artBrush.layer]??={})[i]=artBrush.key;return;
   }
@@ -883,6 +920,7 @@ function direction(dir){
 }
 for(const b of all('[data-dir]'))b.onclick=()=>direction(b.dataset.dir);
 document.addEventListener('keydown',e=>{
+  if(!$('workspace').hidden)return;
   if(sceneBusy){if(e.key==='Escape')$('sceneSkip').click();return}
   if(walking||$('dialog').open||e.target.matches('textarea,input,select'))return;
   const dir=({ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'})[e.key];
@@ -986,6 +1024,8 @@ on('pixels',()=>{
     btn('updateArt','絵を反映','main')+btn('removeArt','この範囲の独自の絵を解除'));
   const a=$('pixel'),g=a.getContext('2d'),stack=[];
   g.imageSmoothingEnabled=false;painter(g,map).ground(selected);
+  const detail=getPicture(studioTileImage(map,selected));
+  if(detail?.naturalWidth)g.drawImage(detail,0,0,24,24);
   const im=getPicture(imageAt(selected));if(im?.naturalWidth)g.drawImage(im,0,0,24,24);
   let picking=false;
   on('dropper',()=>{picking=!picking;$('dropper').classList.toggle('active',picking)});
@@ -1070,7 +1110,6 @@ function boot(){
     if(local){world=readProject(JSON.parse(local));feedback='この端末の前回の作品を復元しました。'}
   }catch{feedback='自動保存を読み込めません。見本を開きました。作品はJSONで保存できます。'}
   map=world.maps[0];selected=spawn(map);serial=writeProject(world);
-  if(offline)$('legacy')?.remove();
   if(!gallery.data)gallery.load().then(lib=>{
     if(playing){gallery.frame($('notice'),world.frameSize);schedule()}
     const misses=missingArtwork(world,lib);if(misses.length)message('未登録の素材 '+misses.slice(0,3).join('、'),true);
@@ -1097,7 +1136,7 @@ function overview(){
     for(let j=0;j<h;j+=stride)for(let i=0;i<w;i+=stride){
       g.save();g.translate(i/stride*z,j/stride*z);g.scale(z/24,z/24);
       const idx=j*w+i;
-      gallery.base(g,m,idx,()=>pen.ground(idx));gallery.ornament(g,m,idx);
+      drawGround(g,m,idx,pen);gallery.ornament(g,m,idx);
       if(!gallery.actor(g,world,m,idx,null))pen.event(idx,null,$('citizen'));g.restore();
     }
     open.className='mini';open.setAttribute('aria-pressed',m===map);
@@ -1397,7 +1436,7 @@ function drawTrial(canvas,path,danger,mode,region=map,marker=null){
   const g=canvas.getContext('2d'),pen=painter(g,region);
   for(let j=0;j<rows;j+=stride)for(let i=0;i<cols;i+=stride){
     g.save();g.translate(i*z,j*z);g.scale(z*stride/24,z*stride/24);const idx=(y+j)*w+x+i;
-    gallery.base(g,region,idx,()=>pen.ground(idx));gallery.ornament(g,region,idx);g.restore();
+    drawGround(g,region,idx,pen);gallery.ornament(g,region,idx);g.restore();
   }
   const point=i=>[(region.cells[i].x-x+.5)*z,(region.cells[i].y-y+.5)*z];
   g.lineJoin=g.lineCap='round';g.beginPath();
@@ -1846,9 +1885,23 @@ function epilogue(end,state){
 $('dialog').addEventListener('close',()=>{if(!$('dialog').open)$('dialog').classList.remove('bookCover','ending')});
 $('dialog').addEventListener('cancel',e=>{if($('dialog').classList.contains('ending'))e.preventDefault()});
 setInterval(()=>{
-  if(!document.hidden&&!walking&&map.studioArt&&!$('dialog').open&&!playing?.battle&&scale>=10)schedule();
+  if(!document.hidden&&!walking&&map.studioArt&&!$('dialog').open&&!playing?.battle&&scale>=10&&$('workspace').hidden)schedule();
 },150);
 setupWorkbench();
+if(!embedded)setupWorkspace({
+  payload:workData, media:gallery.data?.media,
+  canSwitch:()=>!playing&&!stroke&&!loading&&!$('dialog').open&&noDraft(),
+  current:()=>map,selection:()=>selected,backdrop:studioBackdrop,
+  refresh:()=>{layout();schedule()},
+  apply:(domain,source,add)=>{
+    const result=applyWorkspaceMap(world,map,domain,source,add);
+    const old=checkpoint();
+    world=result.project;map=result.map;
+    if(add)selected=spawn(map);
+    linkFrom=pickRoute=resumable=null;zoom=0;tab='route';setTool('select');setDock('project');
+    commit(old,add?'地図を追加しました。':'地図を作品に反映しました。元に戻す操作で変更を取り消せます。');
+  }
+});
 boot();
 
 function stationTrack(g,w){

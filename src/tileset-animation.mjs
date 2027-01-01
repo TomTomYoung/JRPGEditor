@@ -1,4 +1,4 @@
-function clone(value) { return structuredClone(value); }
+function cloneAnimationData(value) { return structuredClone(value); }
 
 export function validateAnimationDefinitions(animations, tileIds) {
   const errors = [];
@@ -19,8 +19,8 @@ export function validateAnimationDefinitions(animations, tileIds) {
 }
 
 export function upsertAnimation(animations, animation, tileIds) {
-  const output = clone(animations ?? []), index = output.findIndex(item => item.id === animation?.id);
-  if (index < 0) output.push(clone(animation)); else output[index] = clone(animation);
+  const output = cloneAnimationData(animations ?? []), index = output.findIndex(item => item.id === animation?.id);
+  if (index < 0) output.push(cloneAnimationData(animation)); else output[index] = cloneAnimationData(animation);
   const errors = validateAnimationDefinitions(output, tileIds);
   if (errors.length) throw new Error(`Invalid animations:\n- ${errors.join("\n- ")}`);
   return output;
@@ -29,7 +29,7 @@ export function upsertAnimation(animations, animation, tileIds) {
 export function removeAnimation(animations, animationId) {
   if (!Array.isArray(animations)) throw new TypeError("animations must be an array");
   if (!animations.some(animation => animation.id === animationId)) throw new Error(`Unknown animation ID ${animationId}`);
-  return clone(animations.filter(animation => animation.id !== animationId));
+  return cloneAnimationData(animations.filter(animation => animation.id !== animationId));
 }
 
 export function resolveAnimationFrame(animation, elapsedMs) {

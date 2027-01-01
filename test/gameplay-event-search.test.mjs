@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../map.html",import.meta.url),"utf8");
 const context=vm.createContext({});
 vm.runInContext(html.slice(html.indexOf("function searchMapEvents("),html.indexOf("function resetMapEventSearch(")),context);
 const search=vm.runInContext("searchMapEvents",context);

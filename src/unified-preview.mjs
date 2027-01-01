@@ -142,7 +142,16 @@ for (const [inputSelector, boxSelector] of [["#gameplayFile", "#gameplayJson"], 
   });
 }
 
-const handedOffJson = consumeUnifiedPreviewHandoff();
+if (window !== window.parent) window.studioTool = {
+  load(map) {
+    const text = serializeUnifiedMap(map);
+    $("#unifiedJson").value = text;
+    renderImportAnalysis(text);
+    renderMap(map);
+  },
+  read() { return parseUnifiedMap($("#unifiedJson").value); }
+};
+const handedOffJson = window === window.parent && consumeUnifiedPreviewHandoff();
 if (handedOffJson) {
   $("#unifiedJson").value = handedOffJson;
   renderImportAnalysis(handedOffJson);

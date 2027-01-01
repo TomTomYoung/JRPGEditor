@@ -219,7 +219,7 @@ class VisualDocumentTests(unittest.TestCase):
         gp.on('pageerror', lambda e: self.errors.append(str(e)))
         # This is a JSON-only scenario. Keep the real locally served Ajv schema validator.
         gp.route('**/js-yaml@*/**', lambda route: route.abort())
-        gp.goto(self.base + 'index.html')
+        gp.goto(self.base + 'map.html')
         expect(gp.locator('#gameplayExportScope')).to_contain_text('画像は空')
         gp.locator('#mapWidth').fill('2'); gp.locator('#mapHeight').fill('1'); gp.locator('#newMapBtn').click()
         self.upload_unified(gp, '#gameplayUnifiedImportFile', source)
@@ -289,7 +289,7 @@ class VisualDocumentTests(unittest.TestCase):
         page = self.context.new_page()
         page.on('pageerror', lambda e: self.errors.append(str(e)))
         page.route('**/js-yaml@*/**', lambda route: route.abort())
-        page.goto(self.base + 'index.html')
+        page.goto(self.base + 'map.html')
         expect(page.locator('#gameplayExportScope')).to_contain_text('画像は空')
         page.locator('#mapWidth').fill('2')
         page.locator('#mapHeight').fill('1')

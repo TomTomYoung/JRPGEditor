@@ -22,6 +22,7 @@ export function openUnifiedPreview(text, {
   previewUrl = "./unified-preview.html",
 } = {}) {
   if (typeof text !== "string" || !text) throw new Error("Unified JSON text is required");
+  if (globalThis.studioPreview) return globalThis.studioPreview(text);
   storage.setItem(UNIFIED_PREVIEW_HANDOFF_KEY, text);
   try {
     if (!openWindow(previewUrl)) throw new Error("Preview window was blocked");

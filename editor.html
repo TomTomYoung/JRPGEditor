@@ -320,7 +320,7 @@
 </head>
 
   <body class="dq-page dq-editor">
-<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./index.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" aria-current="page">画像を描く・加工する</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a><a href="./studio.html" target="_blank" rel="noopener">JRPGEditor Studio ↗</a></nav><div class="dq-intro"><strong>画像を描く・加工する</strong><p>1枚の画像をドット絵にしたり、マスごとに絵や文字を重ねて地図の見た目を描いたりできます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#modeImageBtn">作業を選ぶ</a><p>画像の加工は「1枚の画像」、地図の見た目を描くときは「地図全体」か「選んだ1マス」を選びます。</p></li><li><a href="#imageSourceFile">読み込んで編集する</a><p>1枚の画像なら画像ファイルを選び、幅・高さ・色数を決めて「ドット化」を押します。そのあとペンで修正できます。</p></li><li><a href="#imagePngExport">目的に合う形式で保存</a><p>絵として使うならPNG。続きを編集するなら、画像・地図・1マスそれぞれの編集用JSONを保存し、対応する「保存した〜JSONを開く」で戻します。</p></li></ol><p class="dq-note">この画面が変えるのは見た目です。通行・宝箱・会話の設定は「地図と仕掛け」で行います。レイヤーとは、絵を重ねるための透明なシートです。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./map.html" target="_blank" rel="noopener">地図と仕掛け ↗</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" aria-current="page">画像を描く・加工する</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a><a href="./" target="_blank" rel="noopener">JRPGEditor Studio ↗</a></nav><div class="dq-intro"><strong>画像を描く・加工する</strong><p>1枚の画像をドット絵にしたり、マスごとに絵や文字を重ねて地図の見た目を描いたりできます。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#modeImageBtn">作業を選ぶ</a><p>画像の加工は「1枚の画像」、地図の見た目を描くときは「地図全体」か「選んだ1マス」を選びます。</p></li><li><a href="#imageSourceFile">読み込んで編集する</a><p>1枚の画像なら画像ファイルを選び、幅・高さ・色数を決めて「ドット化」を押します。そのあとペンで修正できます。</p></li><li><a href="#imagePngExport">目的に合う形式で保存</a><p>絵として使うならPNG。続きを編集するなら、画像・地図・1マスそれぞれの編集用JSONを保存し、対応する「保存した〜JSONを開く」で戻します。</p></li></ol><p class="dq-note">この画面が変えるのは見た目です。通行・宝箱・会話の設定は「地図と仕掛け」で行います。レイヤーとは、絵を重ねるための透明なシートです。</p><p>画面を閉じる前にファイルへ保存してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
     <header>
       <h1>画像を描く・加工する</h1>
       <span class="pill" id="selInfo">選んだマス:(-,-)</span>
@@ -707,6 +707,7 @@
       </div>
       <p id="visualSaveStatus" class="editor-save-status" role="status">地図の絵は、地図全体の編集用JSONで残します。</p>
       <p id="imageSaveStatus" class="editor-save-status" role="status">1枚の画像は、画像の編集用JSONで残します。</p>
+      <label id="groundHint" hidden><input type="checkbox" id="showGround" checked> 作品の地形を下絵に表示（画像には含めません）</label>
       </div>
       <div id="canvasWrap">
         <canvas id="view" width="800" height="600"></canvas>
@@ -986,7 +987,8 @@
         // マップ：セルごとの「焼き付け済み」キャンバス＋セル固有レイヤー
         let mapCells = []; // [{canvas,ctx,layers,cellCurrentId,dirty}]
         // マップ全体の基礎キャンバス（常時統合結果をここに描く）
-        let baseCan, baseCtx;
+        let baseCan, baseCtx, groundHint;
+        $("#showGround").onchange=()=>render();
 
         // 仮置きした絵を地図へ写す用レイヤー（編集保持用：非破壊）
         // 各レイヤーは「対象セル座標 (cx,cy)」と「内部キャンバス n×n」を持つ
@@ -2408,7 +2410,7 @@
         }
 
         // ===== 常時統合レンダリング =====
-        function composeBase() {
+        function composeBase(display = false) {
           // 基礎キャンバスを「焼き付け済みセル」でタイル
           baseCtx.save();
           baseCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2416,6 +2418,9 @@
           baseCtx.imageSmoothingEnabled = false;
           baseCtx.fillStyle = backgroundColor || "#ffffff";
           baseCtx.fillRect(0, 0, baseCan.width, baseCan.height);
+          if (display && groundHint?.base === baseCan && $("#showGround").checked) {
+            baseCtx.drawImage(groundHint.canvas, 0, 0, baseCan.width, baseCan.height);
+          }
 
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
@@ -2457,7 +2462,8 @@
 
         function render() {
           refreshVisualSaveStatus();
-          composeBase();
+          $("#groundHint").hidden = groundHint?.base !== baseCan || editMode === "image";
+          composeBase(true);
           // 表示キャンバスへ拡大転送
           const viewWindow = getViewWindow();
           const viewEndX = viewWindow.sx + viewWindow.sw;
@@ -4039,8 +4045,23 @@
           })
         );
 
-        async function prepareVisualUnifiedApply(plan) {
-          const sourceName = visualUnifiedImportFile.files[0]?.name || "統合JSON";
+        if (window !== window.parent) window.studioTool = {
+          async load(map,index,ground) {
+            await (await visualIOReady).loadDocument(map);
+            const pos = map.cells[index];
+            groundHint = ground ? {base:baseCan,canvas:ground} : null;
+            if (pos) { setSelecting(pos.x,pos.y); setCurrentCell(pos.x,pos.y,false); }
+            if (editMode === "map") {
+              const wrapper = $("#canvasWrap");
+              applyZoom(Math.floor(Math.min(wrapper.clientWidth/baseCan.width, wrapper.clientHeight/baseCan.height)));
+              if (pos) wrapper.scrollTo((pos.x+.5)*n*scale-wrapper.clientWidth/2,(pos.y+.5)*n*scale-wrapper.clientHeight/2);
+            }
+            render();
+          },
+          async read() { return JSON.parse(await buildVisualUnifiedJson()); }
+        };
+        async function prepareVisualUnifiedApply(plan, studioName) {
+          const sourceName = studioName || visualUnifiedImportFile.files[0]?.name || "統合JSON";
           const [{ buildVisualImportCandidate }, { remapVisualLayerIds }] = await Promise.all([
             import("./src/unified-visual-import.mjs"), import("./src/visual-document.mjs"),
           ]);

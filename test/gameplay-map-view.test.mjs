@@ -3,7 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
-const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const html=fs.readFileSync(new URL("../map.html",import.meta.url),"utf8");
 const helpers=html.slice(html.indexOf("const MAP_VIEW_MAX_EDGE"),html.indexOf("function refreshMapViewStatus("));
 const context=vm.createContext({});vm.runInContext(helpers,context);
 const read=vm.runInContext("readMapZoom",context),size=vm.runInContext("mapViewSize",context),fit=vm.runInContext("fitMapZoom",context);

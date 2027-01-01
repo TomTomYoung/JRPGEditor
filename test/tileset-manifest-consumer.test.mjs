@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../map.html", import.meta.url), "utf8");
 
 test("gameplay editor exposes manifest and atlas loading without removing legacy input", () => {
   for (const id of ["tilesetInput", "tilesetManifestInput", "tilesetAtlasInput", "tilesetModeStatus", "manifestTileSearch", "manifestTileGroup", "manifestTileList"]) {

@@ -2,7 +2,7 @@ import { resolveAnimationFrame } from '../../../src/tileset-animation.mjs';
 const root=new URL('../../../',import.meta.url);
 const supplement=new URL(location.href).searchParams.get('set')==='terrain-state';
 const batch=new URL(supplement?'../terrain-state-r001/':'./',import.meta.url);
-if(supplement){document.querySelector('h1').textContent='地形・状態の補足配置';document.title='地形・状態の補足配置 — DQ1Editor';document.querySelector('a[href="doc/minimum-region-maps-r001.md"]').href='doc/terrain-state-maps-r001.md';}
+if(supplement){document.querySelector('h1').textContent='地形・状態の補足配置';document.title='地形・状態の補足配置 — JRPGEditor';document.querySelector('a[href="doc/minimum-region-maps-r001.md"]').href='doc/terrain-state-maps-r001.md';}
 const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d');
 const names={field:'フィールド',town:'町',interior:'室内',castle:'城内',dungeon:'ダンジョン'};
 let active=null, sequence=0, timer=null, loopMs=720, stepMs=180;
@@ -15,7 +15,8 @@ function render(time){
  function draw(cid,id,x,y,animated=true){
   const animation=manifests[cid].animations.find(a=>a.frames[0]===id);
   const frame=animated&&animation?resolveAnimationFrame(animation,time):id;
-  ctx.drawImage(images.get(`${cid}/${frame}`),x*n,y*n);
+  const {atlas,r}=images.get(`${cid}/${frame}`);
+  ctx.drawImage(atlas,r.x,r.y,r.w,r.h,x*n,y*n,n,n);
  }
  for(const c of scene.base_cells)draw(scene.base_collection,c.tile_id,c.x,c.y);
  for(const c of scene.state_variants?.[$('state').value]||[])draw(scene.base_collection,c.tile_id,c.x,c.y,false);
@@ -30,7 +31,14 @@ async function select(entry){
    const url=new URL(ref.manifest,root),m=await json(url);manifests[cid]=m;
    const ids=new Set([...scene.base_cells.filter(()=>cid===scene.base_collection).map(c=>c.tile_id),...scene.placements.filter(p=>p.collection===cid).map(p=>p.tile_id),...Object.values(scene.state_variants||{}).flat().filter(()=>cid===scene.base_collection).map(c=>c.tile_id)]);
    for(const a of m.animations)if(ids.has(a.frames[0]))for(const id of a.frames)ids.add(id);
-   await Promise.all([...ids].map(async id=>{const tile=m.tiles.find(t=>t.id===id);if(!tile)throw new Error(`Missing tile: ${cid}/${id}`);const im=new Image();im.src=new URL(tile.source.path,url);await im.decode();if(im.width!==scene.tile_size||im.height!==scene.tile_size)throw new Error('Tile size mismatch');images.set(`${cid}/${id}`,im);}));
+   const atlas=new Image();atlas.src=new URL(m.atlas.image,url);await atlas.decode();
+   for(const id of ids){
+    const tile=m.tiles.find(t=>t.id===id);
+    if(!tile)throw new Error(`Missing tile: ${cid}/${id}`);
+    const r=tile.rect;
+    if(r.w!==scene.tile_size||r.h!==scene.tile_size)throw new Error('Tile size mismatch');
+    images.set(`${cid}/${id}`,{atlas,r});
+   }
   }));
   if(ticket!==sequence)return;
   active={scene,manifests,images,entry};

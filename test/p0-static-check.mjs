@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 
-const files = ["index.html", "editor.html", "unified-preview.html", "tileset.html"];
+const files = ["index.html", "map.html", "editor.html", "unified-preview.html", "tileset.html"];
 const requiredIds = {
-  "index.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn", "gameplayUnifiedImportFile", "applyGameplayUnifiedImport", "gameplayUnifiedImportSummary", "tilesetManifestInput", "tilesetAtlasInput", "manifestTileList", "toolAutotile", "autotileBrush"],
+  "index.html": ["map", "play", "save", "project", "workspaceNav"],
+  "map.html": ["exportUnifiedJsonBtn", "previewUnifiedBtn", "gameplayUnifiedImportFile", "applyGameplayUnifiedImport", "gameplayUnifiedImportSummary", "tilesetManifestInput", "tilesetAtlasInput", "manifestTileList", "toolAutotile", "autotileBrush"],
   "editor.html": [
     "imageToCell", "imageToTool", "imageCopy", "imagePaste",
     "imageSelectionCancel", "imageFlipH", "imageFlipV",
@@ -55,7 +56,7 @@ for (const file of files) {
   }
 
   const inlineScripts = scripts
-    .filter((match) => !/\bsrc\s*=/.test(match[1]))
+    .filter((match) => !match[1].includes("application/json") && !/\bsrc\s*=/.test(match[1]))
     .map((match) => match[2]);
 
   if (!inlineScripts.length) continue;

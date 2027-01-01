@@ -595,6 +595,13 @@ $("exportAtlas").onclick = async () => {
     message("部品画像PNGのダウンロードを開始しました。番号や位置は定義JSONにも保存してください。");
   } catch (error) { exportFailed(error); }
 };
+if (window !== window.parent) window.studioTool = {
+  async tiles() {
+    if (!requireAppliedDrafts()) throw new Error("部品の編集中の設定を反映してください。");
+    const shot = captureTilesetExport();
+    return { definition: shot.definition, png: await canvasPngBytes(shot.atlas) };
+  }
+};
 $("exportBundle").onclick = async () => {
   try {
     // Capture metadata and every pixel before the first asynchronous PNG conversion.

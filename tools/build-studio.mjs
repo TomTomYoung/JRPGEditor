@@ -1,3 +1,4 @@
+import { workspaceArchive } from './workspace-archive.mjs';
 import {storyGate} from '../src/studio-story.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {bundleParts,pack,seedGame,installArt,readStudioFile} from '../src/studio-pack.mjs';
@@ -11,6 +12,10 @@ const p=process.argv[3]==='--postmark'?postmark():process.argv[3]?readProject(re
 if(p)storyGate(p);
 if(p&&missingArtwork(p,lib).length)throw Error('参照できない素材 '+missingArtwork(p,lib).join(' '));
 const art=await includeMedia(p?gameArtwork(lib,p):lib,path=>read(path,'base64'));
-const html=installArt(pack(files),art);
+let html=installArt(pack(files),art);
+if(!p){
+  const tools=await workspaceArchive();
+  html=html.replace('<div hidden id="workData"></div>',()=>'<div hidden id="workData">'+tools+'</div>');
+}
 await writeFile(process.argv[2]||'JRPGEditor-Studio.html',p?seedGame(html,writeProject(p)):html);
 if(p&&process.argv[4])await writeFile(process.argv[4],writeProject(p));

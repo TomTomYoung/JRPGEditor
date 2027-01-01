@@ -1,14 +1,26 @@
-# JRPGEditor Studio 第7版
+# JRPGEditor Studio 第8版
 
 2027年1月1日更新（JST）　[文書一覧](./README.md) ・ [仕様](./current-spec.md#studio-の作品と試し歩き)
 
-ソースファイル　[Studio](../studio.html) ・ [従来の地図編集](../index.html) ・ [従来の画像編集](../editor.html)
+ソースファイル　[Studio トップ](../index.html) ・ [旧版の専用画面一覧](../start.html)
 
 ## 起動方法
 
-単体版のエディターはダウンロードしたHTMLをEdgeやChromeで直接開けます。リポジトリから動かす場合は、ルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行し、[ローカルのStudio](http://127.0.0.1:8000/studio.html)を開きます。WindowsでPythonランチャーを使う場合は先頭の `python3` を `py` に置き換えてください。
+単体版のエディターはダウンロードしたHTMLをEdgeやChromeで直接開けます。リポジトリから動かす場合は、ルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行し、[ローカルのStudio](http://127.0.0.1:8000/)を開きます。WindowsでPythonランチャーを使う場合は先頭の `python3` を `py` に置き換えてください。
 
 前回の編集内容が表示された場合は、先に「保存」で作品を退避します。「作品・入出力」から「見本を開く」を選ぶと、次の手順を最初から試せます。
+
+## Studioで専用ツールを使う
+
+トップページは「作品編集」です。以前の `studio.html` を開いてもここに戻ります。同一サイトの同じパスで使っていたStudioの自動保存は引き続き読み込めます。旧トップで単独の地図を編集する場合は [map.html](../map.html) を開きます。
+
+1. 「作品編集」で地図とマスを選びます。「地図詳細」では通行・仕掛けと地形を設定し、従来のJSONやYAMLも読み書きできます。「画像・レイヤー」では地形を下絵に使って描きます。下絵は画像に含まれません。「1枚の画像」で加工した絵は「選んだマスに画像を追加」で地図に載せます。
+2. 「作品に反映」で地図の設定または画像を取り込みます。「元に戻す」で取り消せます。「← 作品へ」は下書きを残して戻ります。別のIDや寸法の地図は、新しい地図IDを付けて「別の地図として追加」を使います。
+3. 「素材管理」から選んだ絵を「部品・アトラス」で編集できます。「地図詳細で使う」で部品定義と画像を直接送ります。複数の部品を開いた場合は上部の選択欄で戻れます。配置した絵とアニメーションの各コマ・表示時間は作品にも記録されます。再編集用の部品セットはZIPで保存します。
+4. 「統合確認」で旧形式の結合、取込前の確認、プレビューを行います。「地域見本」で地形や状態の配置を確認できます。
+5. 「作品編集」に戻り「保存」で作品JSONを残します。プレイヤー向けの「ゲーム出力」には素材管理や編集ツールのデータを同梱しません。
+
+各タブは最初に開いた時点の地図を保持します。作品で別の地図に移った場合や、ほかのタブから反映した場合は、必要な下書きをファイル保存してから「作品から再読込」を押してください。更新前の下書きで作品を上書きする操作は停止します。ブラウザーを閉じると未反映の下書きは消えます。部品セット、元画像、仮置き中のレイヤー、素材管理の評価は各ツールでも保存してください。
 
 ## 画面の使い方
 
@@ -71,7 +83,7 @@
 リポジトリでの作成例
 
 ```sh
-node tools/build-studio.mjs JRPGEditor-Studio-7.html
+node tools/build-studio.mjs JRPGEditor-Studio-8.html
 node tools/build-studio.mjs Ashita-no-Keshiin-7.html --postmark Ashita-no-Keshiin-7.studio.json
 node tools/build-studio.mjs MyGame.html MyGame.studio.json
 ```
@@ -184,11 +196,11 @@ node tools/build-studio.mjs MyGame.html MyGame.studio.json
 
 ## 開発
 
-リポジトリのルートで以下を実行する。HTTP配信時は studio.html を開く。単体版は直接開ける。
+リポジトリのルートで以下を実行する。HTTP配信時はトップページを開く。単体版は直接開ける。
 
 ```sh
 node --test test/studio*.test.mjs
-node tools/build-studio.mjs JRPGEditor-Studio-7.html
+node tools/build-studio.mjs JRPGEditor-Studio-8.html
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 

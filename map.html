@@ -1,0 +1,2528 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>地図と仕掛け | JRPGEditor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#0f1115; --panel:#161a22; --ink:#e8eaf1; --muted:#a6accd; --acc:#6aa9ff; --grid:#2a2f3a; --ok:#20bf6b; --bad:#eb4d4b; }
+  body { margin:0; color:var(--ink); background:var(--bg); font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans JP", sans-serif; }
+  header { padding:10px 14px; border-bottom:1px solid #202534; display:flex; gap:12px; align-items:center; }
+  header h1 { font-size:16px; margin:0; color:#c1c8ee; }
+  header .status { margin-left:auto; font-weight:600; }
+  header .status.ok { color:var(--ok); }
+  header .status.bad { color:var(--bad); }
+  main { display:grid; grid-template-columns: 320px 1fr 360px; gap:12px; padding:12px; height: calc(100vh - 56px); box-sizing:border-box; }
+  section { background:var(--panel); border:1px solid #1d2230; border-radius:10px; min-height:0; display:flex; flex-direction:column; }
+  h2 { margin:10px; font-size:13px; color:#b4bbdf; letter-spacing: .3px; }
+  .panel { padding:10px; overflow:auto; }
+  label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
+  input[type="text"], input[type="number"], select, textarea { width:100%; padding:6px 8px; background:#0d1016; color:var(--ink); border:1px solid #2a3350; border-radius:8px; box-sizing:border-box; }
+  input[type="checkbox"]{ transform: scale(1.2); }
+  textarea { min-height:100px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", monospace; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:8px 10px; background:#0d1016; border:1px solid #2a3350; color:var(--ink); border-radius:8px; cursor:pointer; text-decoration:none; }
+  .btn:hover { border-color:#3b4b7a; }
+  .btn.primary { background:#12223e; border-color:#2b5dd7; }
+  .btn.danger { background:#2a0f12; border-color:#7a2d33; }
+  .toolrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  #mapCanvas, #tilesetCanvas { background:#0b0e13; border:1px dashed #2a2f3a; border-radius:8px; image-rendering: pixelated; }
+  .gridNote{ color:#8590bf; font-size:12px; }
+  .flex { display:flex; gap:8px; align-items:center; }
+  .spacer { flex:1; }
+  .muted { color:#8da0c9; }
+  .small { font-size:12px; }
+  .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .dangerText { color:#ff6b6b; }
+  [aria-invalid="true"] { outline:2px solid #ff9e80; outline-offset:2px; }
+  #cellInputErrors { list-style:none; padding:0; max-height:160px; overflow:auto; }
+  #cellInputErrors .btn { max-width:100%; text-align:left; overflow-wrap:anywhere; margin-bottom:5px; }
+  #mapFormErrors { margin:8px 0; padding-left:20px; max-height:160px; overflow:auto; }
+  #mapFormErrors .btn { text-align:left; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+  #mapSaveStatus { margin:8px 14px; padding:10px 12px; border-left:4px solid #6aa9ff; background:#152535; color:#dbeafe; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+  #mapSaveStatus[data-state="dirty"], #mapSaveStatus[data-state="pending"] { border-color:#f0b44c; background:#30271a; color:#ffe6ba; }
+  #mapSaveStatus[data-state="exported"] { border-color:#40d28b; background:#142c23; color:#c6f6dc; }
+  #mapSaveStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
+  #localTilesetStatus { padding:10px; border-left:3px solid #6aa9ff; background:#152535; overflow-wrap:anywhere; }
+  #localTilesetStatus[data-state="error"] { border-color:#ff8e8e; background:#351e24; }
+  #localTilesetStatus[data-state="ready"] { border-color:#40d28b; background:#142c23; }
+  #localTilesetFiles label[aria-disabled="true"] { opacity:.5; cursor:wait; }
+  #legacyGridStatus { overflow-wrap:anywhere; }
+  #legacyGridStatus[data-state="error"] { color:#ffb5a2; }
+  #mapViewStatus[data-state="error"], #mapViewStatus[data-state="blocked"] { border-color:#ff8e8e; background:#351e24; color:#ffd6d6; }
+  #mapEventGuide { margin:10px 0; padding:8px 10px; border:1px solid #345863; border-radius:8px; }
+  #mapEventGuide label { display:flex; gap:8px; align-items:center; color:var(--ink); font-size:14px; }
+  #mapEventGuide p { margin:6px 0; }
+  #mapEventLegend { display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0; }
+  #mapEventLegend span { display:inline-flex; align-items:center; gap:4px; }
+  #mapEventLegend b { background:#143c45; border:1px solid #70e3ed; color:#fff; text-align:center; min-width:20px; line-height:20px; }
+  #mapEventBrowser { margin-top:8px; }
+  #mapEventBrowser label { display:block; font-size:12px; }
+  #mapEventList { list-style:none; margin:8px 0; padding:0; max-height:280px; overflow:auto; }
+  #mapEventList li { padding:8px; margin:4px 0; border:1px solid #345863; border-radius:6px; }
+  #mapEventList li[aria-current="true"] { border-color:#ffe081; }
+  #mapEventList .toolrow { margin:6px 0 0; }
+  #mapEventListStatus[data-state="error"] { color:#ffb5a2; }
+</style>
+<link rel="stylesheet" href="./src/editor-guide.css">
+</head>
+<body class="dq-page dq-index">
+<div class="dq-help" id="dq-help"><nav class="dq-nav" aria-label="目的から画面を選ぶ"><a href="./start.html" target="_blank" rel="noopener">はじめに・できること ↗</a><a href="./map.html" aria-current="page">地図と仕掛け</a><a href="./assets.html" target="_blank" rel="noopener">素材を探す ↗</a><a href="./tileset.html" target="_blank" rel="noopener">地図の部品を作る ↗</a><a href="./editor.html" target="_blank" rel="noopener">画像を描く・加工する ↗</a><a href="./unified-preview.html" target="_blank" rel="noopener">データを確認する ↗</a><a href="./" target="_blank" rel="noopener">JRPGEditor Studio ↗</a></nav><div class="dq-intro"><strong>地図と仕掛けを作る</strong><p>地図に絵を並べ、歩ける場所・宝箱・階段などを設定します。壁の絵と、通行できるかの設定は別です。</p><details class="dq-steps"><summary>この画面の使い方・保存方法</summary><ol><li><a href="#tilesetCanvas">使う絵を選ぶ</a><p>標準の絵は自動で読み込まれます。絵を選び、「絵を塗る」で地図をクリックします。「見本の地図を開く」は完成例を見るための操作です。</p></li><li><a href="#toolSelect">マスを選んで設定する</a><p>「マスを選ぶ」で地図をクリックし、右の項目を変更して「このマスに設定を反映」を押します。未反映の入力がある間は保存やマスの切替を止め、入力を残します。取り消す場合は「入力を元に戻す」を押します。</p></li><li><a href="#exportJsonBtn">ファイルに保存する</a><p>「地図JSONを保存」でPCに保存します。別画面の画像も引き継ぐ場合は「画像も含めた統合JSON」を使います。</p></li></ol><p class="dq-note">絵を置くときは「絵を塗る」を選びます。宝箱の中身・会話・移動先はIDで指定する設定データです。この画面でゲームをプレイすることはできません。</p><p>画面上部に未保存の変更と最後に書き出したファイルを表示します。検証OKは形式の確認です。画面を閉じる前にファイルへ保存し、ダウンロード先を確認してください。画面間で編集中のデータは自動共有されません。上の画面切替は、作業を残して別タブに開きます。</p></details></div></div>
+<header>
+  <h1>地図の読み込み・保存</h1>
+  <div class="toolrow">
+    <label class="btn">
+      保存した地図を開く (JSON / YAML) <input type="file" id="mapInput" accept=".yaml,.yml,.json" hidden>
+    </label>
+    <button class="btn primary" id="loadDefaultMapBtn">見本の地図を開く</button>
+    <button class="btn primary" id="exportYamlBtn">地図YAMLを保存</button>
+    <button class="btn" id="exportJsonBtn">地図JSONを保存</button>
+    <button class="btn danger" id="newMapBtn">地図を新しく作る</button>
+  </div>
+  <div id="validateStatus" class="status">未検証</div>
+</header>
+<p id="mapSaveStatus" role="status" data-state="new">新しい地図です。変更を残すにはファイルへ書き出してください。</p>
+<p id="mapImportStatus" class="dq-note" role="status" hidden style="margin:10px 14px;white-space:pre-wrap"></p>
+<div id="mapFormNotice" class="dq-note" hidden style="margin:10px 14px">
+  <p role="status">地図全体の設定に誤りがあります。入力は残しています。下の項目を押して直してください。直るまで保存・プレビューはできません。</p>
+  <ul id="mapFormErrors"></ul>
+</div>
+<div id="cellDraftNotice" class="dq-note" hidden style="margin:10px 14px">
+  <p id="cellDraftMessage" role="status"></p>
+  <ul id="cellInputErrors" aria-label="直す必要があるマス設定" hidden></ul>
+  <div id="cellEventDraftNotice" hidden>
+    <p id="cellEventDraftMessage" class="small"></p>
+    <div id="cellEventDraftChoices" class="toolrow"></div>
+  </div>
+  <div class="toolrow">
+    <button class="btn primary" id="applyCellDraftBtn">入力した設定をこのマスに反映</button>
+    <button class="btn" id="discardCellDraftBtn">入力を元に戻す</button>
+  </div>
+  <span class="small">反映後に保存や地図の操作をやり直してください。「入力を元に戻す」は、このマスの未反映の入力だけを取り消します。</span>
+</div>
+
+<main>
+  <!-- 左：タイル/ツール -->
+  <section>
+    <h2>1. 使う絵を選ぶ</h2>
+    <div class="panel">
+      <p id="paintReadyStatus" class="dq-note" role="status">標準の絵を読み込んでいます…</p>
+      <div id="mapTileProblems" class="dq-note" hidden>
+        <p id="mapTileProblemSummary" role="status"></p>
+        <p>紫色の ? は、そのマスの絵が今の素材にない印です。</p>
+        <button class="btn" id="nextMissingTile">絵が見つからないマスへ移動</button>
+        <details><summary>絵を表示するには</summary>
+          <p>素材や部品の大きさを変えると、使える絵番号も変わります。<a href="#localTilesetFiles">元の素材を読み込む</a>か、画像だけを使う場合は<a href="#tileSize">部品の大きさを確認</a>してください。</p>
+          <p>別の絵に直す場合は、一覧から使う絵を選び、<a href="#toolPaint">絵を塗る</a>で該当マスをクリックします。</p>
+          <p>絵番号・通行・仕掛けは自動では変更しません。今のまま地図を保存することもできます。</p>
+        </details>
+      </div>
+      <button class="btn primary" id="loadDefaultTilesBtn" hidden>標準の絵を読み込む</button>
+      <a class="btn" id="reviewLegacyGrid" href="#tileSize" hidden>部品の大きさを確認する</a>
+      <p><a class="btn" href="#localTilesetWorkflow">保存した部品を地図に使う</a></p>
+      <div id="mapTilesetHelp" hidden>
+        <p id="mapTilesetStatus" class="dq-note" role="status"></p>
+        <button class="btn primary" id="loadMapTilesetBtn">この地図の絵を読み込む</button>
+        <button class="btn" id="openMapTilesetFilesBtn">PCの部品ファイルを選ぶ</button>
+        <button class="btn" id="useLoadedTilesetBtn">一覧の絵をこの地図に使う</button>
+        <p class="gridNote">地図に記録された参照先から読み込みます。PCのファイルを指定する場合は、対応する部品定義JSONと画像PNGを選びます。「一覧の絵をこの地図に使う」は参照先を変更し、各マスの絵番号はそのまま使います。</p>
+      </div>
+      <label>使う絵をクリックして選ぶ</label>
+      <canvas id="tilesetCanvas" width="288" height="288"></canvas>
+      <div class="gridNote small">選んだ絵の番号: <span id="currentTileId">-</span></div>
+      <div id="tilesetModeStatus" class="gridNote small">等間隔の画像を使用中</div>
+      <details><summary>絵を名前や番号から探す</summary><div class="row"><input id="manifestTileSearch" placeholder="部品の番号・名前・タグで検索" disabled><select id="manifestTileGroup" disabled><option value="">すべてのグループ</option></select></div>
+      <div id="manifestTileList" class="small"></div></details>
+
+
+      <details class="dq-advanced" id="localTilesetFiles"><summary>自分の部品セットを読み込む</summary>
+    <div id="localTilesetWorkflow" tabindex="-1">
+      <p class="dq-note">部品セットのZIPをPCで展開してください。① manifest.json → 読込完了 → ② セット全体のPNGの順に選びます。chipsフォルダーの1枚ずつのPNGは、ここでは使いません。</p>
+      <p id="localTilesetHint" class="small">通常は選んだ定義JSONのファイル名を地図の参照先にします。「PCの部品ファイルを選ぶ」から開いた場合は、地図に記録された参照先を保持します。</p>
+      <p id="localTilesetStatus" role="status" data-state="idle">① 部品定義JSONを開いてください。次に必要なPNGの名前と大きさを表示します。</p>
+    <label class="btn">
+      ① 部品定義JSONを開く <input type="file" id="tilesetManifestInput" accept="application/json,.json" aria-describedby="localTilesetStatus" hidden>
+    </label>
+    <label class="btn" id="localAtlasPicker">
+      ② 部品画像PNGを開く <input type="file" id="tilesetAtlasInput" accept="image/png" aria-describedby="localTilesetStatus" hidden>
+    </label>
+      <p class="small">③ 上の一覧から絵を選び、<a href="#toolPaint">絵を塗る</a>で地図をクリックします。地図も「地図JSONを保存」で残してください。部品セットのZIPには地図の配置や仕掛けは入りません。</p>
+      <p class="small">再開は「保存した地図を開く」→「PCの部品ファイルを選ぶ」→同じ定義JSON・PNGの順です。地図JSONと部品セットを一緒に保管してください。</p>
+    </div>
+    <p class="small">正方形の絵が等間隔に並ぶ画像は、先に<a href="#tileSize">部品1枚の大きさ</a>を入力してから「画像だけを読み込む」を押します。例：16×16pxの絵なら16です。</p>
+    <label class="btn">画像だけを読み込む <input type="file" id="tilesetInput" accept="image/*" hidden></label>
+</details>
+      <div id="legacyGridSettings">
+      <div class="row">
+        <div>
+          <label for="tileSize">部品1枚の大きさ（px）</label>
+          <input type="number" id="tileSize" min="1" max="256" step="1" value="16" aria-describedby="legacyGridHelp legacyGridStatus">
+        </div>
+        <div>
+          <label>画像の横の部品数（自動）</label>
+          <input type="number" id="tilesPerRow" min="1" step="1" value="1" disabled>
+        </div>
+      </div>
+      <p id="legacyGridHelp" class="gridNote">画像だけを使う場合の設定です。1〜256の整数で、画像内に1枚以上入る大きさにします。読込後に変更する場合は「この大きさで区切る」を押します。マスの絵番号と仕掛けは残り、番号に対応する絵が変わります。</p>
+      <div class="toolrow"><button class="btn" id="applyLegacyGrid">この大きさで区切る</button><button class="btn" id="resetLegacyGrid">現在の大きさに戻す</button></div>
+      <p id="legacyGridStatus" class="small" role="status"></p>
+      <p class="gridNote">画像と区切る大きさは地図JSONに含まれません。再開時は地図JSONを開き、同じ大きさを入力して同じ画像を読み込んでください。部品定義JSONを使う場合は、定義に記録された大きさを自動で使います。</p>
+      </div>
+
+      <hr />
+
+      <details>
+        <summary><strong>画像も含めた統合JSON（別画面と受け渡す）</strong></summary>
+        <label>統合JSONまたは旧マップJSON<input id="gameplayUnifiedImportFile" type="file" accept="application/json,.json"></label>
+        <div id="gameplayUnifiedImportSummary" class="small muted" role="status">未選択。ファイル選択だけでは適用されません。</div>
+        <button class="btn primary" id="applyGameplayUnifiedImport" disabled>地形・イベントに適用</button>
+        <div class="toolrow" style="margin-top:8px">
+          <button class="btn" id="exportUnifiedJsonBtn">画像と設定をまとめて保存</button>
+          <button class="btn" id="previewUnifiedBtn">保存する中身を別画面で確認</button>
+        </div>
+        <div id="gameplayExportScope" class="small muted" role="status"></div>
+      </details>
+
+      <hr />
+
+    </div>
+  </section>
+
+  <!-- 中央：マップキャンバス -->
+  <section id="mapWorkspace">
+    <div class="mapHeading"><h2>2. 道具を選んで地図をクリックする</h2>
+      <a href="#mapOptions">大きさ・倍率・仕掛け ↓</a>
+    </div>
+      <div class="toolrow" id="mapTools" role="group" aria-label="地図を編集する道具">
+        <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
+        <button class="btn" id="toolPaint">絵を塗る</button>
+        <button class="btn" id="toolRect">四角くまとめて塗る</button>
+        <button class="btn" id="toolStartPos">開始位置を置く</button>
+        <button class="btn" id="toolPicker">地図から絵を拾う</button>
+        <button class="btn" id="toolAutotile">つながる形で塗る</button>
+        <button class="btn" id="openSelectedCellSettings" type="button" disabled>選んだマスの設定を開く</button>
+        <select id="autotileBrush" aria-label="つながる形で塗る接続ルール" aria-describedby="autotileStatus" disabled><option value="">接続ルールを選ぶ</option></select>
+        <p id="autotileStatus" class="gridNote small" role="status" style="margin:0"></p>
+      </div>
+    <div class="panel" id="mapViewport">
+      <p id="toolHelp" class="dq-note" role="status"></p>
+      <canvas id="mapCanvas" width="512" height="384" tabindex="-1" aria-label="編集中の地図"></canvas>
+      <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
+      <div class="mapHeading" id="mapOptions"><h2>地図の設定</h2><a href="#toolHelp">地図に戻る ↑</a></div>
+      <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
+
+
+      <div class="row">
+        <div>
+          <label>横のマス数</label>
+          <input type="number" id="mapWidth" min="1" max="256" step="1" value="16">
+        </div>
+        <div>
+          <label>縦のマス数</label>
+          <input type="number" id="mapHeight" min="1" max="256" step="1" value="12">
+        </div>
+      </div>
+      <button class="btn" id="resizeMapBtn" type="button" disabled>この大きさに変更</button>
+      <p class="gridNote small">横・縦を入力して「この大きさに変更」を押します（各1〜256マス）。左上を基準に右・下へ増減します。増えたマスは選んでいる絵・歩ける草地になります。縮小すると範囲外の絵・仕掛けが消えるため、実行前に確認します。</p>
+      <p id="mapSizeStatus" class="gridNote small" role="status"></p>
+      <div class="row">
+        <div>
+          <label for="zoom">表示の倍率（ズーム）</label>
+          <input type="number" id="zoom" min="0" max="8" step="any" value="2" aria-describedby="mapViewHelp mapViewStatus">
+        </div>
+        <div class="flex">
+          <span class="muted small">グリッド描画</span>
+          <input type="checkbox" id="showGrid" checked />
+          <span class="spacer"></span>
+          <span class="gridNote">道具を選んでから地図を操作</span>
+        </div>
+      </div>
+      <details><summary>倍率の使い方・大きすぎるとき</summary><p id="mapViewHelp" class="gridNote">見た目だけを拡大・縮小します。1は元の大きさ、2は2倍、0.5は半分です。0より大きく8以下を入力し、入力欄から離れると反映します。Escキーで入力を元に戻せます。マス数・絵・仕掛けと保存内容は変わりません。表示が大きすぎるときは、案内の「表示できる倍率にする」で復帰できます。</p></details>
+      <div class="toolrow" id="mapViewRecovery" hidden><button class="btn" id="restoreMapZoom">現在の倍率に戻す</button><button class="btn" id="fitMapView">表示できる倍率にする</button></div>
+      <p id="mapViewStatus" class="dq-note" role="status" hidden></p>
+      <div id="mapEventGuide">
+        <label for="showEvents"><input type="checkbox" id="showEvents" checked aria-describedby="mapEventStatus">仕掛けの印を地図に表示</label>
+        <p id="mapEventStatus" class="small" role="status"></p>
+        <details id="mapEventLegendDetails"><summary>印の意味・仕掛けの置き方</summary>
+          <div id="mapEventLegend" class="small" aria-label="仕掛けの印の意味"></div>
+          <p class="small">「マスを選ぶ」で地図をクリックし、「このマスの仕掛け」で種類と内容を入力して「このマスに設定を反映」を押すと印が付きます。入力途中の変更は印に反映されません。</p>
+          <p class="small">印は編集用の目印です。宝箱や階段の絵は「絵を塗る」で別に置きます。チェックを外すと印だけを隠せます。仕掛けの設定と保存内容は変わりません。</p>
+          <p class="small">小さく表示したマスには水色の点が付きます。文字が読めないときは倍率を上げるか、マスを選んで設定を確認してください。</p>
+        </details>
+        <details id="mapEventBrowser"><summary>仕掛けを一覧から探す</summary>
+          <p class="small">反映済みの仕掛けを上から・左から順に並べます。「地図で見る」で場所を確認し、「設定を開く」で内容を編集できます。地図を見た後は、道具欄の「選んだマスの設定を開く」でも設定へ進めます。絵は変わりません。入力中の設定は反映・取消を済ませてから移動してください。</p>
+          <label for="mapEventTypeFilter">仕掛けの種類</label>
+          <select id="mapEventTypeFilter"><option value="">すべての種類</option></select>
+          <p class="small muted">座標は左上が0です。空欄にすると、その方向の位置を絞り込みません。</p>
+          <div class="row">
+            <div><label for="mapEventXFilter">左から何マス目</label><input id="mapEventXFilter" type="text" inputmode="numeric" placeholder="すべて" aria-describedby="mapEventListStatus"></div>
+            <div><label for="mapEventYFilter">上から何マス目</label><input id="mapEventYFilter" type="text" inputmode="numeric" placeholder="すべて" aria-describedby="mapEventListStatus"></div>
+          </div>
+          <button id="clearMapEventSearch" class="btn" type="button">絞り込みを解除</button>
+          <p id="mapEventListStatus" class="small" role="status"></p>
+          <ul id="mapEventList" aria-label="反映済みの仕掛け一覧"></ul>
+          <div class="toolrow"><button id="mapEventPrevious" class="btn" type="button">前の25件</button><button id="mapEventNext" class="btn" type="button">次の25件</button></div>
+          <p id="mapEventJumpStatus" class="small" role="status"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：プロパティ -->
+  <section>
+    <h2>3. 選んだマスの設定</h2>
+    <div class="panel">
+      <details open>
+        <summary><strong>選んだ1マスの設定</strong></summary><p class="dq-note">地図をクリックして選びます。入力後は下の「このマスに設定を反映」を押してください。未反映の入力は保存されません。取り消すときは「入力を元に戻す」を押します。「このマスの仕掛けを消す」も、反映してから保存します。</p><p id="cellSelectionHint" class="small muted" role="status">地図のマスを選ぶと、下の設定を編集できます。</p><fieldset id="cellSettings" disabled style="border:0;padding:0;margin:0;min-width:0">
+        <div class="row">
+          <div>
+            <label>左から何マス目（0始まり）</label>
+            <input type="number" id="cell_x" disabled>
+          </div>
+          <div>
+            <label>上から何マス目（0始まり）</label>
+            <input type="number" id="cell_y" disabled>
+          </div>
+        </div>
+
+        <label>置く絵の番号</label>
+        <input type="number" id="cell_tile_id" min="0" step="1" required aria-describedby="cellTileHelp">
+        <p id="cellTileHelp" class="small muted">入力必須：0以上の整数です。0も絵の番号で、絵を消す指定ではありません。通常は一覧から絵を選び、地図に塗って変更できます。</p>
+        <p id="selectedTileProblem" class="dq-note" role="status" hidden></p>
+
+        <label>地形の種類</label>
+        <select id="cell_terrain">
+          <option value="grass">草地</option><option value="forest">森</option><option value="desert">砂漠</option>
+          <option value="mountain">山</option><option value="water">水</option><option value="swamp">沼</option>
+          <option value="bridge">橋</option><option value="town">町</option><option value="castle">城</option>
+          <option value="cave">洞窟入口</option><option value="barrier">結界</option><option value="stairs">階段</option>
+          <option value="floor">床</option><option value="wall">壁</option>
+        </select>
+
+        <label>このマスを歩けるか</label>
+        <select id="cell_passable"><option value="true">歩ける</option><option value="false">歩けない</option></select>
+
+        <label>このマスで使う敵の表の名前</label>
+        <input type="text" id="cell_encounter_zone" placeholder="plains / forest ...">
+        <p class="small muted">空欄で省略できます。指定する場合は、地図全体の「出現する敵の表」に用意した名前を入力します。</p>
+        <div class="row">
+          <div>
+            <label>このマスの敵の出やすさ</label>
+            <input type="number" id="cell_encounter_rate" min="0" max="255" step="1" value="0" required aria-describedby="cellRateHelp">
+            <p id="cellRateHelp" class="small muted">入力必須：0〜255の整数です。0を設定するときも、空欄にせず0と入力します。</p>
+          </div>
+          <div>
+            <label>1歩ごとに受けるダメージ</label>
+            <input type="number" id="cell_damage_per_step" min="0" step="1" value="0" required aria-describedby="cellDamageHelp">
+            <p id="cellDamageHelp" class="small muted">入力必須：0以上の整数です。ダメージなしは0と入力します。</p>
+          </div>
+        </div>
+
+        <label>このマスの仕掛け</label>
+        <select id="cell_event_type">
+          <option value="">(なし)</option>
+          <option value="npc">人物・会話</option>
+          <option value="chest">宝箱</option>
+          <option value="sign">看板</option>
+          <option value="door">扉</option>
+          <option value="stairs">階段</option>
+          <option value="warp">別の場所へ移動</option>
+          <option value="boss">ボス戦</option>
+          <option value="inn">宿屋</option>
+          <option value="shop">店</option>
+          <option value="healer">回復施設</option>
+          <option value="quest_flag">進行状態を記録</option>
+        </select>
+
+        <p id="cellEventStatus" class="small muted" role="status" hidden></p>
+        <details class="small"><summary>仕掛けの切り替え・反映・取消</summary>
+          <p>1マスに置ける仕掛けは1種類です。同じマスの編集中は、別の種類へ切り替えても入力を一時的に残します。種類を戻すと、入力した続きから編集できます。</p>
+          <p>「このマスに設定を反映」は今選択中の1種類を地図へ反映し、他の種類の途中入力は消えます。「なし」を反映すると仕掛けを消します。種類を選ぶだけでは地図は変わりません。</p>
+          <p>「入力を元に戻す」は、このマスの途中入力をすべて取り消し、最後に反映した設定へ戻します。反映後は地図をファイル保存してください。他の種類の途中入力はファイルに入りません。</p>
+        </details>
+        <div id="eventFields" class="event-grid"></div>
+
+        <div class="toolrow" style="margin-top:8px;">
+          <button class="btn" id="applyCellBtn">このマスに設定を反映</button>
+          <button class="btn" id="discardCellBtn" disabled>入力を元に戻す</button>
+          <button class="btn" id="clearCellEventBtn">このマスの仕掛けを消す</button>
+        </div></fieldset>
+      </details>
+      <hr />
+      <details open>
+        <summary><strong>地図全体の設定（名前・開始位置など）</strong></summary>
+        <p id="mapFormStatus" class="dq-note" role="status">入力を終えると地図全体の設定に反映します。ファイルへ残すには保存ボタンを押してください。</p>
+        <label>地図の識別名（map_id）</label>
+        <input type="text" id="map_id" value="new_map">
+        <label>地図の表示名</label>
+        <input type="text" id="map_name" value="新しいマップ">
+        <label>場所の種類</label>
+        <select id="map_type">
+          <option value="overworld">屋外・フィールド</option>
+          <option value="town">町</option>
+          <option value="castle">城</option>
+          <option value="dungeon">洞窟・迷宮</option>
+          <option value="interior">建物の中</option>
+        </select>
+        <label>部品画像の参照先</label>
+        <input type="text" id="tilesetPath" placeholder="tiles/overworld.png">
+        <label>BGMの識別名（音声は別途用意）</label>
+        <input type="text" id="bgm_id" placeholder="bgm/field.ogg">
+
+        <div class="row">
+          <div>
+            <label>歩くと敵が出るか</label>
+            <select id="encounter_enabled"><option value="true">出る</option><option value="false">出ない</option></select>
+          </div>
+          <div>
+            <label>敵の出やすさ（0〜255）</label>
+            <input type="number" id="default_encounter_rate" min="0" max="255" value="24">
+          </div>
+        </div>
+
+        <label>出現する敵の表（JSON）</label>
+        <textarea id="encounter_tables" placeholder='{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}'></textarea>
+        <p class="gridNote">空欄または {} は敵の表なしです。JSONが正しくない間は地図に反映せず、保存も止めます。</p>
+        <details><summary>敵の表の書き方を見る</summary>
+          <p class="gridNote">plains は表の名前です。マスの「このマスで使う敵の表の名前」に同じ名前を指定します。entries に候補を並べ、monster_id に敵の識別名、weight に選ばれやすさを1以上の整数で書きます。敵そのもののデータは別途用意します。</p>
+          <pre style="white-space:pre-wrap;overflow-wrap:anywhere">{"plains":{"entries":[{"monster_id":"スライム","weight":5}]}}</pre>
+          <p class="gridNote">項目名と文字列は半角の二重引用符で囲み、最後の項目の後ろにカンマを付けません。entries には候補を1件以上入れます。</p>
+        </details>
+
+        <label>開始位置（左から・上から／0始まり）</label>
+        <div class="row">
+          <input type="number" id="start_x" placeholder="x" min="0" aria-label="開始位置・左から（0始まり）">
+          <input type="number" id="start_y" placeholder="y" min="0" aria-label="開始位置・上から（0始まり）">
+        </div>
+        <select id="start_facing">
+          <option value="N">北（上）</option><option value="S">南（下）</option><option value="E">東（右）</option><option value="W">西（左）</option>
+        </select>
+      </details>
+
+      <hr />
+
+      <hr />
+
+      <div class="toolrow">
+        <button class="btn primary" id="validateBtn">保存データの形式を確認</button>
+        <span class="muted small">形式と必須項目を確認します（試遊ではありません）</span>
+      </div>
+      <div id="errors" class="small dangerText"></div>
+    </div>
+  </section>
+</main>
+
+<!-- libs -->
+<script src="./vendor/ajv-8.17.1/ajv2020.min.js"></script>
+<script src="./vendor/js-yaml-4.1.1/js-yaml.min.js"></script>
+
+<script>
+/* =======================
+   内蔵スキーマ (セル/マップ)
+   ======================= */
+const CELL_SCHEMA = {
+  $id: "schema_map_cell_dq1.json",
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  title: "DQ1 Map Cell",
+  type: "object",
+  required: ["x", "y", "tile_id", "terrain", "passable"],
+  properties: {
+    x: { type:"integer", minimum:0 },
+    y: { type:"integer", minimum:0 },
+    tile_id: { type:"integer", minimum:0 },
+    terrain: {
+      type:"string",
+      enum:["grass","forest","desert","mountain","water","swamp","bridge","town","castle","cave","barrier","stairs","floor","wall"]
+    },
+    passable: { type:"boolean" },
+    encounter_zone: { type:"string" },
+    encounter_rate: { type:"integer", minimum:0, maximum:255, default:0 },
+    damage_per_step: { type:"integer", minimum:0, default:0 },
+    event: { $ref:"#/$defs/Event" }
+  },
+  additionalProperties:false,
+  $defs:{
+    Event:{
+      oneOf:[
+        { title:"npc", type:"object", required:["type","npc_id"], properties:{
+            type:{ const:"npc" }, npc_id:{ type:"string" }, dialog_id:{ type:"string" },
+            facing:{ type:"string", enum:["N","S","E","W"], default:"S" },
+            move_type:{ type:"string", enum:["static","random","patrol"], default:"static" }
+          }, additionalProperties:false },
+        { title:"chest", type:"object", required:["type"], properties:{
+            type:{ const:"chest" }, item_id:{ type:"string" }, gold:{ type:"integer", minimum:0, default:0 }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"sign", type:"object", required:["type","text_id"], properties:{
+            type:{ const:"sign" }, text_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"door", type:"object", required:["type","requires_item"], properties:{
+            type:{ const:"door" }, requires_item:{ type:"string", enum:["magic_key"] }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"stairs", type:"object", required:["type","to_map","to_x","to_y"], properties:{
+            type:{ const:"stairs" }, to_map:{ type:"string" }, to_x:{ type:"integer", minimum:0 }, to_y:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"warp", type:"object", required:["type","to_map","to_x","to_y"], properties:{
+            type:{ const:"warp" }, to_map:{ type:"string" }, to_x:{ type:"integer", minimum:0 }, to_y:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"boss", type:"object", required:["type","battle_id"], properties:{
+            type:{ const:"boss" }, battle_id:{ type:"string" }, flag_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"inn", type:"object", required:["type","price"], properties:{
+            type:{ const:"inn" }, price:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"shop", type:"object", required:["type","shop_id"], properties:{
+            type:{ const:"shop" }, shop_id:{ type:"string" }
+          }, additionalProperties:false },
+        { title:"healer", type:"object", required:["type","price"], properties:{
+            type:{ const:"healer" }, price:{ type:"integer", minimum:0 }
+          }, additionalProperties:false },
+        { title:"quest_flag", type:"object", required:["type","flag_id","value"], properties:{
+            type:{ const:"quest_flag" }, flag_id:{ type:"string" }, value:{ type:"boolean" }
+          }, additionalProperties:false }
+      ]
+    }
+  }
+};
+
+const MAP_SCHEMA = {
+  $id: "schema_map_dq1.json",
+  $schema: "https://json-schema.org/draft/2020-12/schema",
+  title: "DQ1 Map",
+  type: "object",
+  required: ["map_id","name","width","height","tileset","type","cells"],
+  properties: {
+    map_id:{ type:"string" },
+    name:{ type:"string" },
+    type:{ type:"string", enum:["overworld","town","castle","dungeon","interior"] },
+    width:{ type:"integer", minimum:1, maximum:256 },
+    height:{ type:"integer", minimum:1, maximum:256 },
+    tileset:{ type:"string" },
+    bgm_id:{ type:"string" },
+    encounter_enabled:{ type:"boolean", default:true },
+    default_encounter_rate:{ type:"integer", minimum:0, maximum:255, default:24 },
+    encounter_tables:{
+      type:"object",
+      additionalProperties:{
+        type:"object",
+        required:["entries"],
+        properties:{ entries:{
+          type:"array", minItems:1,
+          items:{ type:"object", required:["monster_id","weight"],
+            properties:{
+              monster_id:{ type:"string" },
+              weight:{ type:"integer", minimum:1 }
+            }, additionalProperties:false
+          }
+        }},
+        additionalProperties:false
+      }
+    },
+    start_position:{
+      type:"object",
+      required:["x","y","facing"],
+      properties:{
+        x:{ type:"integer", minimum:0 },
+        y:{ type:"integer", minimum:0 },
+        facing:{ type:"string", enum:["N","S","E","W"] }
+      },
+      additionalProperties:false
+    },
+    cells:{ type:"array", items:{ $ref:"#/$defs/Cell" } }
+  },
+  additionalProperties:false,
+  $defs:{ Cell:{ $ref:"schema_map_cell_dq1.json#" } }
+};
+
+/* =======================
+   エディタ状態
+   ======================= */
+const state = {
+  map:{
+    map_id:"new_map",
+    name:"新しいマップ",
+    type:"overworld",
+    width:16, height:12,
+    tileset:"",
+    bgm_id:"",
+    encounter_enabled:true,
+    default_encounter_rate:24,
+    encounter_tables:{},
+    start_position: { x:0, y:0, facing:"S" },
+    cells:[]
+  },
+  tileset:{
+    image:null, url:"", reference:"", tileSize:16, tileHeight:16, tilesPerRow:1,
+    mode:"legacy", manifest:null, manifestUrl:"", tilesById:new Map(), resolveAnimatedId:null, applyAutotile:null
+  },
+  ui:{
+    tool:"paint",
+    zoom:2,
+    showGrid:true,
+    showEvents:true,
+    currentTileId:-1,
+    rectStart:null,
+    selectedCell:null
+  },
+  validators:{
+    ajv:null, mapValidate:null, cellValidate:null
+  }
+};
+
+/* =======================
+   初期設定・UI取得
+   ======================= */
+const D = id => document.getElementById(id);
+const mapCanvas = D("mapCanvas");
+const mapCtx = mapCanvas.getContext("2d");
+const tilesetCanvas = D("tilesetCanvas");
+const tilesetCtx = tilesetCanvas.getContext("2d");
+let mouseDown = false;
+let cellSelectionChannel = null;
+let mapAnimationRequest = 0;
+let gameplayIO;
+let mapSaveRecord = null;
+let mapHasRetainedImages = false;
+let defaultAssetRequest = 0;
+let defaultAssetsLoading = false;
+let defaultMapLoadPending = false;
+let mapFileReadVersion = 0;
+let mapFilePreviousInert = null;
+let paintLoadError = "";
+let referencedTilesetLoading = false;
+let referencedTilesetError = "";
+let localTilesetBinding = null;
+let localTilesetLoad = null;
+let legacyGridLoadError = "";
+let mapViewBlocked = false;
+let mapViewError = "";
+
+function localTilesetNotice(state, text) {
+  const status = D("localTilesetStatus"); status.dataset.state = state; status.textContent = text;
+}
+function resetLocalTilesetLoad() {
+  localTilesetLoad = null;
+  localTilesetNotice("idle", "① 部品定義JSONを開いてください。次に必要なPNGの名前と大きさを表示します。");
+}
+function beginLocalTilesetLoad(kind, file) {
+  cancelDefaultAssetLoad();
+  const load = { kind, request:defaultAssetRequest, map:state.map };
+  localTilesetLoad = load;
+  localTilesetNotice("loading", `${file.name} を読み込んでいます。完了までお待ちください。`);
+  updatePaintControls();
+  refreshManifestReferenceStatus();
+  return load;
+}
+function isCurrentLocalLoad(load) { return load === localTilesetLoad && load.request === defaultAssetRequest && load.map === state.map; }
+function finishLocalTilesetLoad(load, status, text) {
+  if (!isCurrentLocalLoad(load)) return false;
+  localTilesetLoad = null; localTilesetNotice(status, text); updatePaintControls(); refreshManifestReferenceStatus(); return true;
+}
+
+function stopMapAnimation(){ if(mapAnimationRequest) cancelAnimationFrame(mapAnimationRequest); mapAnimationRequest=0; }
+function startMapAnimation(){
+  stopMapAnimation();
+  if(state.tileset.mode!=="manifest" || !state.tileset.manifest?.animations.length) return;
+  const tick=now=>{drawMap(now);mapAnimationRequest=requestAnimationFrame(tick)};
+  mapAnimationRequest=requestAnimationFrame(tick);
+}
+
+function mapLayoutErrors(map) {
+  const errors = [];
+  const add = (instancePath, message) => errors.push({ instancePath, message });
+  if (!map || typeof map !== "object") return errors;
+  if (![map.width, map.height].every(n => Number.isSafeInteger(n) && n >= 1 && n <= 256)) {
+    add("/width・height", "横・縦のマス数は1〜256の整数にしてください。");
+    return errors;
+  }
+  if (!Array.isArray(map.cells)) return errors;
+  const seen = new Set();
+  let duplicate = 0, outside = 0, invalid = 0, firstDuplicate, firstOutside;
+  for (const cell of map.cells) {
+    if (!cell || !Number.isSafeInteger(cell.x) || !Number.isSafeInteger(cell.y)) { invalid++; continue; }
+    if (cell.x < 0 || cell.y < 0 || cell.x >= map.width || cell.y >= map.height) {
+      outside++; firstOutside ??= cell; continue;
+    }
+    const key = `${cell.x},${cell.y}`;
+    if (seen.has(key)) { duplicate++; firstDuplicate ??= cell; }
+    seen.add(key);
+  }
+  if (invalid) add("/cells", `整数の座標を持たないマスが${invalid}件あります。`);
+  if (duplicate) add("/cells", `同じ座標のマスが${duplicate}件重複しています（例: 左から${firstDuplicate.x}、上から${firstDuplicate.y}／0始まり）。`);
+  if (outside) add("/cells", `地図の範囲外のマスが${outside}件あります（例: 左から${firstOutside.x}、上から${firstOutside.y}／0始まり）。`);
+  const missing = map.width * map.height - seen.size;
+  if (missing) add("/cells", `横${map.width}×縦${map.height}に必要なマスが${missing}個不足しています。空の場所にもマスのデータが必要です。`);
+  const start = map.start_position;
+  if (start && (!Number.isSafeInteger(start.x) || !Number.isSafeInteger(start.y) ||
+      start.x < 0 || start.y < 0 || start.x >= map.width || start.y >= map.height)) {
+    add("/start_position", `開始位置は左から0〜${map.width - 1}、上から0〜${map.height - 1}の範囲で指定してください。`);
+  }
+  return errors;
+}
+
+function initAjv(){
+  const ajv = new window.ajv2020({allErrors:true, strict:false});
+  ajv.addSchema(CELL_SCHEMA);
+  const schemaValidate = ajv.compile(MAP_SCHEMA);
+  function mapValidate(map) {
+    const schemaValid = schemaValidate(map);
+    const layoutErrors = mapLayoutErrors(map);
+    mapValidate.errors = [...layoutErrors, ...(schemaValid ? [] : schemaValidate.errors)];
+    return mapValidate.errors.length === 0;
+  }
+  const cellValidate = ajv.getSchema("schema_map_cell_dq1.json");
+  const encounterTablesValidate = ajv.compile(MAP_SCHEMA.properties.encounter_tables);
+  state.validators = { ajv, mapValidate, cellValidate, encounterTablesValidate };
+}
+initAjv();
+
+/* =======================
+   タイルセットハンドリング
+   ======================= */
+function normalizedTilesetReference(reference) {
+  if (!reference) return "";
+  try { return new URL(reference, document.baseURI).href; } catch { return reference; }
+}
+function mapTilesetMatches() {
+  return !!state.tileset.image && !!state.map.tileset &&
+    normalizedTilesetReference(state.map.tileset) === normalizedTilesetReference(currentTilesetReference());
+}
+function shortTilesetReference(reference) {
+  return /^data:/i.test(reference) ? "埋め込み画像" : reference || "未指定";
+}
+function referenceForLocalFile(file) {
+  if (localTilesetBinding?.map === state.map && localTilesetBinding.reference === state.map.tileset) return localTilesetBinding.reference;
+  return file.name;
+}
+function readLegacyGrid(value, image = null) {
+  const text = String(value).trim(), size = Number(text);
+  if (!text || !Number.isSafeInteger(size) || size < 1 || size > 256) {
+    throw new Error("部品1枚の大きさは1〜256の整数にしてください。空欄・小数・負数は使えません。");
+  }
+  if (!image) return {size};
+  const columns = Math.floor(image.width / size), rows = Math.floor(image.height / size);
+  if (columns < 1 || rows < 1) throw new Error(`画像は${image.width}×${image.height}pxです。部品が1枚以上入るよう、${Math.min(256,image.width,image.height)}px以下にしてください。`);
+  return {size, columns, rows, count:columns * rows};
+}
+function legacyGridPending() {
+  return state.tileset.mode === "legacy" && !!state.tileset.image &&
+    (!D("tileSize").value.trim() || Number(D("tileSize").value) !== state.tileset.tileSize);
+}
+function updateLegacyGridControls(error = legacyGridLoadError) {
+  const active = state.tileset.mode === "legacy" && !!state.tileset.image;
+  const busy = !!localTilesetLoad || defaultAssetsLoading || referencedTilesetLoading;
+  const pending = legacyGridPending(), status = D("legacyGridStatus");
+  let grid;
+  try { grid = readLegacyGrid(D("tileSize").value, active ? state.tileset.image : null); }
+  catch (issue) { error ||= issue.message; }
+  D("tileSize").setAttribute("aria-invalid", String(!!error));
+  D("applyLegacyGrid").disabled = !active || busy;
+  D("resetLegacyGrid").disabled = !active || busy || !pending;
+  D("reviewLegacyGrid").hidden = !error && !pending;
+  status.dataset.state = error ? "error" : pending ? "pending" : "ready";
+  status.textContent = error ? `${error} 地図と読み込んだ絵は変更していません。大きさを直してから再試行してください。`
+    : pending ? `入力はまだ反映していません。現在は${state.tileset.tileSize}pxです。「この大きさで区切る」で反映するか、現在の大きさに戻してください。`
+    : active ? `${state.tileset.tileSize}×${state.tileset.tileSize}pxで、横${grid.columns}枚・縦${grid.rows}枚を使えます。右端・下端に1枚に満たない余りがある場合、その部分は使いません。`
+    : "現在の部品定義JSONの絵には、この入力は使いません。画像だけを使う場合は、大きさを入力してから画像を選んでください。";
+}
+function syncLegacyGridInput() {
+  legacyGridLoadError = "";
+  D("tileSize").value = state.tileset.tileSize;
+  updateLegacyGridControls();
+}
+function waitingForLocalAtlas() {
+  return !state.tileset.image && D("localTilesetStatus").dataset.state === "waiting";
+}
+function updateMapTilesetHelp() {
+  const mismatch = !!state.tileset.image && !mapTilesetMatches();
+  const needed = !!state.map.tileset;
+  const visible = !localTilesetLoad && !waitingForLocalAtlas() && (referencedTilesetLoading || !!referencedTilesetError || mismatch || (needed && !state.tileset.image && !defaultAssetsLoading));
+  D("mapTilesetHelp").hidden = !visible;
+  D("loadMapTilesetBtn").disabled = !needed || referencedTilesetLoading;
+  D("openMapTilesetFilesBtn").disabled = !needed || referencedTilesetLoading;
+  D("useLoadedTilesetBtn").hidden = !mismatch || referencedTilesetLoading;
+  D("mapTilesetStatus").textContent = referencedTilesetLoading ? "この地図の絵を読み込んでいます…"
+    : referencedTilesetError ? `${referencedTilesetError} 必要な参照先: ${shortTilesetReference(state.map.tileset)}` : `この地図の絵がまだ読み込まれていません。必要な参照先: ${shortTilesetReference(state.map.tileset)}。一覧の絵: ${shortTilesetReference(currentTilesetReference())}。マスの設定と保存はできます。絵を塗るには素材を合わせてください。`;
+}
+function isTilesetTileAvailable(id, tileset){
+  if(!Number.isSafeInteger(id) || id < 0) return false;
+  if(tileset.mode === "manifest") return tileset.tilesById.has(id);
+  if(tileset.mode !== "legacy" || !tileset.image || !Number.isInteger(tileset.tileSize) || tileset.tileSize < 1) return false;
+  const columns = Math.floor(tileset.image.width / tileset.tileSize);
+  return columns > 0 && columns === tileset.tilesPerRow && id < columns * Math.floor(tileset.image.height / tileset.tileSize);
+}
+function missingTileCells(cells, tileset){
+  return cells.filter(cell => !isTilesetTileAvailable(cell.tile_id, tileset)).sort((a,b) => a.y-b.y || a.x-b.x);
+}
+function hasPaintTile(id = state.ui.currentTileId){
+  if(mapViewBlocked || defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches()) return false;
+  return isTilesetTileAvailable(id, state.tileset);
+}
+function updatePaintControls(){
+  updateMapTilesetHelp();
+  updateLegacyGridControls();
+  if(!canCheckMapTiles()){
+    D("mapTileProblems").hidden=true;
+    D("selectedTileProblem").hidden=true;
+  }
+  D("tilesetAtlasInput").disabled = !!localTilesetLoad || state.tileset.mode !== "manifest" || !state.tileset.manifest;
+  D("localAtlasPicker").setAttribute("aria-disabled", String(D("tilesetAtlasInput").disabled));
+  const ready = hasPaintTile();
+  D("toolPaint").disabled = D("toolRect").disabled = !ready;
+  D("toolStartPos").disabled = mapViewBlocked;
+  D("toolPicker").disabled = mapViewBlocked || defaultAssetsLoading || referencedTilesetLoading || !!localTilesetLoad || legacyGridPending() || !mapTilesetMatches();
+  const rulesReady = ready && !!state.tileset.manifest?.autotiles.length;
+  D("toolAutotile").disabled = D("autotileBrush").disabled = !rulesReady;
+  D("autotileStatus").textContent = defaultAssetsLoading
+    ? "つながる形で塗る：部品セットを読み込んでいます…"
+    : state.tileset.image && !mapTilesetMatches()
+      ? "つながる形で塗る：この地図の絵を読み込んでください。"
+    : !state.tileset.image
+      ? "つながる形で塗る：部品定義JSONと対応する画像PNGを読み込んでください。"
+      : !state.tileset.manifest?.autotiles.length
+        ? "つながる形で塗る：この部品セットには接続ルールがありません。"
+        : !ready
+          ? "つながる形で塗る：左の一覧から使える絵を選んでください。"
+          : "接続ルールを選ぶと「つながる形で塗る」に切り替わります。";
+  if((["paint","rect","picker"].includes(state.ui.tool) && !ready) || (state.ui.tool === "autotile" && !rulesReady)){
+    mouseDown = false; state.ui.rectStart = null;
+    setTool("select");
+  }
+  const status = D("paintReadyStatus");
+  status.dataset.state = defaultAssetsLoading || localTilesetLoad ? "loading" : ready ? "ready" : "unavailable";
+  status.textContent = mapViewBlocked ? "地図の表示を止めています。地図の倍率欄の「表示できる倍率にする」で復帰できます。地図のデータは残っています。" : localTilesetLoad ? "PCの部品ファイルを読み込んでいます。完了後に絵を塗れます。" : waitingForLocalAtlas() ? "部品定義JSONを読み込みました。次に②「部品画像PNGを開く」で、対応するPNGを選んでください。" : defaultAssetsLoading ? "標準の絵を読み込んでいます…" : legacyGridPending() ? "部品1枚の大きさが未反映です。「部品の大きさを確認する」から修正・反映するか、現在の大きさに戻してください。" : ready
+    ? "塗れます。使う絵を選び、「絵を塗る」か「四角くまとめて塗る」で地図に置きます。すでに同じ絵のマスは変わりません。"
+    : referencedTilesetLoading ? "この地図の絵を読み込んでいます…" : state.tileset.image && !mapTilesetMatches() ? "地図と一覧の絵が一致していません。下の「この地図の絵を読み込む」で合わせてください。" : paintLoadError || "使う絵がまだありません。標準の絵を読み込むか、自分の部品定義JSONと対応する画像PNGを開いてください。";
+  D("loadDefaultTilesBtn").hidden = defaultAssetsLoading || !!state.tileset.image || referencedTilesetLoading || !!localTilesetLoad || waitingForLocalAtlas();
+  for(const id of ["toolPaint","toolRect"]) D(id).setAttribute("aria-describedby", "paintReadyStatus");
+  D("toolAutotile").setAttribute("aria-describedby", "autotileStatus");
+}
+function cancelDefaultAssetLoad(){
+  defaultAssetRequest++;
+  resetLocalTilesetLoad();
+  referencedTilesetLoading = false;
+  referencedTilesetError = "";
+  defaultAssetsLoading = false;
+  defaultMapLoadPending = false;
+  paintLoadError = "";
+  D("loadDefaultMapBtn").disabled=false; D("loadDefaultMapBtn").textContent="見本の地図を開く";
+  mouseDown = false; state.ui.rectStart = null;
+  updatePaintControls();
+}
+
+D("tilesetInput").addEventListener("change", e=>{
+  const file = e.target.files[0]; if(!file) return;
+  e.target.value = "";
+  const reference = referenceForLocalFile(file), load = beginLocalTilesetLoad("image", file);
+  legacyGridLoadError = "";
+  try { readLegacyGrid(D("tileSize").value); }
+  catch(error) {
+    legacyGridLoadError = error.message;
+    finishLocalTilesetLoad(load,"error",`${error.message} 修正後、同じ画像を選び直してください。地図と絵は保持しています。`);
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = ()=>{
+    if (!isCurrentLocalLoad(load)) { URL.revokeObjectURL(url); return; }
+    let grid;
+    try { grid = readLegacyGrid(D("tileSize").value, img); }
+    catch(error) {
+      URL.revokeObjectURL(url); legacyGridLoadError = error.message;
+      finishLocalTilesetLoad(load,"error",`${error.message} 大きさを直して同じ画像を選び直してください。地図と絵は保持しています。`);
+      return;
+    }
+    if (state.tileset.url?.startsWith("blob:")) URL.revokeObjectURL(state.tileset.url);
+    state.tileset.reference = reference;
+    state.map.tileset = reference; D("tilesetPath").value = reference;
+    localTilesetBinding = null;
+    state.ui.currentTileId = 0; D("currentTileId").textContent = "0";
+    state.tileset.image = img;
+    state.tileset.url = url;
+    state.tileset.mode = "legacy";
+    state.tileset.manifest = null;
+    state.tileset.tilesById = new Map();
+    state.tileset.resolveAnimatedId = null;
+    state.tileset.applyAutotile = null;
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", "")); D("autotileBrush").disabled=true;
+    stopMapAnimation();
+    state.tileset.tileSize = grid.size;
+    state.tileset.tileHeight = grid.size;
+    state.tileset.tilesPerRow = grid.columns;
+    syncLegacyGridInput();
+    D("tilesPerRow").value = state.tileset.tilesPerRow;
+    D("tilesetModeStatus").textContent = "等間隔の画像を使用中";
+    finishLocalTilesetLoad(load, "ready", `${file.name} を${grid.size}pxで区切って読み込みました。一覧から絵を選び「絵を塗る」を押してください。再開時も同じ画像と大きさを使います。`);
+    renderManifestTileList();
+    drawTileset();
+    drawMap();
+  };
+  img.onerror = ()=>{URL.revokeObjectURL(url);if(isCurrentLocalLoad(load)){referencedTilesetError="画像を開けませんでした。対応する画像ファイルを選び直してください。";finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込前の地図と絵は残しています。同じファイルも選び直せます。");}};
+  img.src = url;
+});
+
+D("tileSize").addEventListener("input", ()=>{
+  legacyGridLoadError = "";
+  updatePaintControls();
+});
+D("applyLegacyGrid").addEventListener("click", ()=>{
+  if (state.tileset.mode !== "legacy" || !state.tileset.image || localTilesetLoad || referencedTilesetLoading || defaultAssetsLoading) return;
+  try {
+    const grid = readLegacyGrid(D("tileSize").value, state.tileset.image);
+    state.tileset.tileSize = state.tileset.tileHeight = grid.size;
+    state.tileset.tilesPerRow = grid.columns;
+    D("tilesPerRow").value = grid.columns;
+    if (state.ui.currentTileId < 0 || state.ui.currentTileId >= grid.count) state.ui.currentTileId = 0;
+    D("currentTileId").textContent = state.ui.currentTileId;
+    syncLegacyGridInput();
+    drawTileset(); drawMap();
+  } catch(error) {
+    legacyGridLoadError = error.message;
+    updatePaintControls();
+    D("tileSize").focus();
+  }
+});
+D("resetLegacyGrid").addEventListener("click", ()=>{
+  if (state.tileset.mode !== "legacy" || !state.tileset.image || localTilesetLoad || referencedTilesetLoading || defaultAssetsLoading) return;
+  syncLegacyGridInput(); updatePaintControls();
+});
+
+function canCheckMapTiles(){
+  return !!state.tileset.image && !defaultAssetsLoading && !referencedTilesetLoading && !localTilesetLoad && mapTilesetMatches();
+}
+function refreshSelectedTileProblem(){
+  const cell = state.ui.selectedCell, status = D("selectedTileProblem");
+  status.hidden = !cell || !canCheckMapTiles() || isTilesetTileAvailable(cell.tile_id, state.tileset);
+  status.textContent = status.hidden ? "" : `このマスに反映済みの絵番号 ${cell.tile_id} は、今の素材にありません。元の素材に戻すか、使える絵で塗り直してください。番号を入力して直す場合は「このマスに設定を反映」を押します。`;
+}
+function refreshManifestReferenceStatus(){
+  const ready = canCheckMapTiles();
+  const missing = ready ? missingTileCells(state.map.cells, state.tileset) : [];
+  D("mapTileProblems").hidden = missing.length === 0;
+  D("nextMissingTile").disabled = missing.length === 0;
+  const ids = [...new Set(missing.map(cell=>cell.tile_id))].sort((a,b)=>a-b);
+  D("mapTileProblemSummary").textContent = missing.length ? `絵が見つからないマス：${missing.length}マス。今の素材にない絵番号：${ids.slice(0,8).join("、")}${ids.length>8?` ほか${ids.length-8}種類`:""}。` : "";
+  const status = D("tilesetModeStatus");
+  if(state.tileset.mode === "manifest" && state.tileset.manifest){
+    const name = state.tileset.manifest.name || state.tileset.manifest.tileset_id;
+    status.textContent = `部品セット：${name}。${!ready ? "地図の絵番号は、対応する画像の読込後に確認します。" : missing.length ? "見つからない絵があります。下の案内を確認してください。" : "地図で使っている絵はすべて揃っています。"}`;
+  }
+  status.classList.toggle("dangerText", missing.length>0);
+  refreshSelectedTileProblem();
+}
+D("nextMissingTile").addEventListener("click", ()=>{
+  if(!canCheckMapTiles() || !requireAppliedCellDraft("絵が見つからないマスへの移動")) return;
+  const missing = missingTileCells(state.map.cells, state.tileset), selected = state.ui.selectedCell;
+  const cell = missing.find(c=>!selected || c.y>selected.y || (c.y===selected.y && c.x>selected.x)) || missing[0];
+  if(!cell){refreshManifestReferenceStatus();return;}
+  setTool("select"); selectCell(cell);
+  if(mapViewBlocked){
+    D("cell_tile_id").closest("details").open=true;
+    D("cell_tile_id").focus(); return;
+  }
+  revealMapCell(cell);
+});
+function revealMapCell(cell){
+  // Center the affected cell, including maps scrolled inside the viewport and
+  // narrow layouts whose vertical scrolling belongs to the whole document.
+  const point=()=>{const r=mapCanvas.getBoundingClientRect();return {
+    x:r.left+mapCanvas.clientLeft+(cell.x+.5)*state.tileset.tileSize*state.ui.zoom*mapCanvas.clientWidth/mapCanvas.width,
+    y:r.top+mapCanvas.clientTop+(cell.y+.5)*state.tileset.tileHeight*state.ui.zoom*mapCanvas.clientHeight/mapCanvas.height
+  };};
+  const viewport=D("mapViewport"), rect=viewport.getBoundingClientRect(), p=point();
+  viewport.scrollLeft += p.x-(rect.left+viewport.clientWidth/2);
+  viewport.scrollTop += p.y-(rect.top+viewport.clientHeight/2);
+  const top=Math.min(D("mapTools").offsetHeight,innerHeight/2);
+  window.scrollBy({top:point().y-(innerHeight+top)/2,behavior:"instant"});
+  mapCanvas.focus({preventScroll:true});
+}
+
+function renderManifestTileList(){
+  const enabled = state.tileset.mode === "manifest" && !!state.tileset.manifest;
+  D("manifestTileSearch").disabled = !enabled;
+  D("manifestTileGroup").disabled = !enabled;
+  const root = D("manifestTileList"); root.replaceChildren();
+  if(!enabled) return;
+  const query = D("manifestTileSearch").value.trim().toLowerCase();
+  const group = D("manifestTileGroup").value;
+  const groups = [...new Set(state.tileset.manifest.tiles.map(tile=>tile.group).filter(Boolean))].sort();
+  D("manifestTileGroup").replaceChildren(new Option("すべてのグループ", ""), ...groups.map(value=>new Option(value,value)));
+  if(groups.includes(group)) D("manifestTileGroup").value = group;
+  for(const tile of state.tileset.manifest.tiles){
+    const searchable = [tile.id,tile.name,tile.group,...(tile.tags||[])].join(" ").toLowerCase();
+    if((query && !searchable.includes(query)) || (group && tile.group !== group)) continue;
+    const button = document.createElement("button"); button.className="btn"; button.style.margin="3px";
+    button.textContent = `#${tile.id} ${tile.name || "(unnamed)"}`;
+    button.addEventListener("click",()=>{state.ui.currentTileId=tile.id;D("currentTileId").textContent=tile.id;drawTileset()});
+    root.append(button);
+  }
+}
+
+D("manifestTileSearch").addEventListener("input",renderManifestTileList);
+D("manifestTileGroup").addEventListener("change",renderManifestTileList);
+D("tilesetManifestInput").addEventListener("change",loadTileDefinition);
+async function loadTileDefinition(event){
+  const file=event.target.files[0]; if(!file)return;
+  event.target.value = "";
+  const reference = referenceForLocalFile(file), load = beginLocalTilesetLoad("definition", file);
+  try{
+    const [{ parseTileset }, { resolveAnimationFrame }, { applyAutotileBrush }] = await Promise.all([import("./src/tileset-validation.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")]);
+    const manifest=parseTileset(await file.text());
+    if(!isCurrentLocalLoad(load)) return;
+    if(state.tileset.url?.startsWith("blob:")) URL.revokeObjectURL(state.tileset.url);
+    state.tileset.image=null; state.tileset.url="";
+    state.ui.currentTileId=manifest.tiles[0]?.id??-1; D("currentTileId").textContent=state.ui.currentTileId;
+    state.tileset.mode="manifest"; state.tileset.manifest=manifest; state.tileset.manifestUrl=reference;
+    state.tileset.tilesById=new Map(manifest.tiles.map(tile=>[tile.id,tile]));
+    state.tileset.resolveAnimatedId=(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id};
+    state.tileset.applyAutotile=(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y);
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));D("autotileBrush").disabled=!manifest.autotiles.length;
+    state.tileset.tileSize=manifest.tile_size.width; state.tileset.tileHeight=manifest.tile_size.height;
+    syncLegacyGridInput(); D("tilesPerRow").value="-";
+    state.map.tileset=reference; D("tilesetPath").value=reference;
+    localTilesetBinding = null;
+    stopMapAnimation();
+    finishLocalTilesetLoad(load, "waiting", `① ${file.name} を読み込みました。② ${manifest.atlas.image.split("/").pop() || "atlas.png"}（${manifest.atlas.width}×${manifest.atlas.height}px）を「部品画像PNGを開く」で選んでください。PNGが揃うと塗れます。`);
+    renderManifestTileList(); refreshManifestReferenceStatus(); drawTileset(); drawMap();
+  }catch(error){if(isCurrentLocalLoad(load)){referencedTilesetError=`部品定義JSONを開けませんでした。${error.message}`;finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込前の地図と絵は残しています。修正後、同じファイルを選び直してください。");}}
+}
+D("tilesetAtlasInput").addEventListener("change",loadTilePixels);
+function loadTilePixels(event,complete=()=>{}){
+  const file=event.target.files[0]; if(!file)return;
+  event.target.value = "";
+  if(localTilesetLoad?.kind === "definition") return;
+  const manifest=state.tileset.manifest;
+  if(!manifest || state.tileset.mode !== "manifest"){localTilesetNotice("error","① 部品定義JSONを先に選び、読込完了後に② PNGを選んでください。");return;}
+  const load = beginLocalTilesetLoad("atlas", file);
+  const url=URL.createObjectURL(file),image=new Image();
+  image.onload=()=>{
+    if(!isCurrentLocalLoad(load) || manifest!==state.tileset.manifest){URL.revokeObjectURL(url);return;}
+    if(image.width!==manifest.atlas.width||image.height!==manifest.atlas.height){
+      URL.revokeObjectURL(url);referencedTilesetError=`部品画像の大きさが違います。必要な大きさは${manifest.atlas.width}×${manifest.atlas.height}pxです。`;finishLocalTilesetLoad(load,"error",referencedTilesetError+` ${manifest.atlas.image} を選び直してください。読込済みの定義と絵は残しています。`);return;
+    }
+    if(state.tileset.url?.startsWith("blob:"))URL.revokeObjectURL(state.tileset.url);
+    state.tileset.image=image;state.tileset.url=url;
+    finishLocalTilesetLoad(load,"ready",`② ${file.name} を読み込みました。③ 一覧から使う絵を選び、「絵を塗る」で地図をクリックしてください。地図JSONと部品セットの両方を保管すると再開できます。`);
+    drawTileset();drawMap();refreshManifestReferenceStatus();startMapAnimation();complete();
+  };
+  image.onerror=()=>{URL.revokeObjectURL(url);if(isCurrentLocalLoad(load)){referencedTilesetError="部品画像を開けませんでした。PNGを選び直してください。";finishLocalTilesetLoad(load,"error",referencedTilesetError+" 読込済みの定義と絵は残しています。同じファイルも選び直せます。");}};
+  image.src=url;
+}
+
+function drawTileset(){
+  updatePaintControls();
+  tilesetCtx.clearRect(0,0,tilesetCanvas.width, tilesetCanvas.height);
+  const { image, tileSize } = state.tileset;
+  if(!image || !Number.isSafeInteger(tileSize) || tileSize <= 0) return;
+  // scale-to-fit vertically
+  const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
+  const w = image.width * scale, h = image.height * scale;
+  tilesetCtx.drawImage(image, 0,0, w,h);
+  if(state.tileset.mode === "manifest"){
+    for(const tile of state.tileset.manifest.tiles){
+      tilesetCtx.strokeStyle=tile.id===state.ui.currentTileId?"#58a6ff":"#2a2f3a";
+      tilesetCtx.lineWidth=tile.id===state.ui.currentTileId?3:1;
+      tilesetCtx.strokeRect(tile.rect.x*scale+.5,tile.rect.y*scale+.5,tile.rect.w*scale-1,tile.rect.h*scale-1);
+    }
+    return;
+  }
+  // grid
+  tilesetCtx.strokeStyle = "#2a2f3a";
+  tilesetCtx.lineWidth = 1;
+  for(let x=0; x<=w; x+= tileSize*scale){
+    tilesetCtx.beginPath(); tilesetCtx.moveTo(0.5+x,0); tilesetCtx.lineTo(0.5+x,h); tilesetCtx.stroke();
+  }
+  for(let y=0; y<=h; y+= tileSize*scale){
+    tilesetCtx.beginPath(); tilesetCtx.moveTo(0,0.5+y); tilesetCtx.lineTo(w,0.5+y); tilesetCtx.stroke();
+  }
+}
+
+tilesetCanvas.addEventListener("click", e=>{
+  const { image, tileSize, tilesPerRow } = state.tileset;
+  if(!image) return;
+  const rect = tilesetCanvas.getBoundingClientRect();
+  const scale = Math.min(tilesetCanvas.width / image.width, tilesetCanvas.height / image.height);
+  const px=(e.clientX-rect.left-tilesetCanvas.clientLeft)*tilesetCanvas.width/tilesetCanvas.clientWidth/scale;
+  const py=(e.clientY-rect.top-tilesetCanvas.clientTop)*tilesetCanvas.height/tilesetCanvas.clientHeight/scale;
+  if(px<0 || py<0 || px>=image.width || py>=image.height)return;
+  const manifestTile=state.tileset.mode==="manifest"?[...state.tileset.manifest.tiles].reverse().find(tile=>px>=tile.rect.x&&px<tile.rect.x+tile.rect.w&&py>=tile.rect.y&&py<tile.rect.y+tile.rect.h):null;
+  const x = Math.floor(px / tileSize), y = Math.floor(py / tileSize);
+  if (state.tileset.mode === "legacy" && (legacyGridPending() || x >= tilesPerRow || y >= Math.floor(image.height / tileSize))) return;
+  const id = manifestTile?.id ?? (state.tileset.mode==="legacy" ? y * tilesPerRow + x : -1);
+  if(id<0)return;
+  state.ui.currentTileId = id;
+  D("currentTileId").textContent = id;
+  drawTileset();
+});
+
+/* =======================
+   マップ初期化
+   ======================= */
+function resetCells(){
+  const { width, height } = state.map;
+  state.map.cells = [];
+  for(let y=0;y<height;y++){
+    for(let x=0;x<width;x++){
+      state.map.cells.push({
+        x,y, tile_id:0, terrain:"grass", passable:true,
+        encounter_rate:0, damage_per_step:0
+      });
+    }
+  }
+}
+resetCells();
+
+/* =======================
+   マップ描画
+   ======================= */
+const MAP_VIEW_MAX_EDGE = 4096, MAP_VIEW_MAX_PIXELS = 4194304;
+function readMapZoom(value) {
+  const text = String(value).trim(), zoom = Number(text);
+  if (!text || !Number.isFinite(zoom) || zoom <= 0 || zoom > 8) {
+    throw new Error("倍率は0より大きく8以下にしてください。空欄・0・負数は使えません。例：0.5は半分、2は2倍です。");
+  }
+  return zoom;
+}
+function mapViewSize(width, height, tileWidth, tileHeight, zoom) {
+  if (![width,height,tileWidth,tileHeight].every(n=>Number.isSafeInteger(n) && n > 0)) throw new Error("地図または部品の大きさを確認してください。");
+  readMapZoom(zoom);
+  const pixelsWide = Math.ceil(width * tileWidth * zoom), pixelsHigh = Math.ceil(height * tileHeight * zoom);
+  if (pixelsWide > MAP_VIEW_MAX_EDGE || pixelsHigh > MAP_VIEW_MAX_EDGE || pixelsWide * pixelsHigh > MAP_VIEW_MAX_PIXELS) {
+    throw new Error("この倍率では地図の表示が大きすぎます。倍率を下げるか「表示できる倍率にする」を押してください。");
+  }
+  return {width:pixelsWide,height:pixelsHigh};
+}
+function fitMapZoom(width, height, tileWidth, tileHeight) {
+  try { mapViewSize(width,height,tileWidth,tileHeight,2); return 2; } catch {}
+  const w=width*tileWidth, h=height*tileHeight;
+  const zoom=Math.min(2,MAP_VIEW_MAX_EDGE/w,MAP_VIEW_MAX_EDGE/h,Math.sqrt(MAP_VIEW_MAX_PIXELS/(w*h))) * .99;
+  mapViewSize(width,height,tileWidth,tileHeight,zoom);
+  return zoom;
+}
+function currentMapViewSize(zoom=state.ui.zoom) {
+  return mapViewSize(state.map.width,state.map.height,state.tileset.tileSize,state.tileset.tileHeight,zoom);
+}
+function refreshMapViewStatus() {
+  let issue="";
+  try { currentMapViewSize(readMapZoom(D("zoom").value)); } catch(error) { issue=error.message; }
+  const pending=!!issue || Number(D("zoom").value)!==state.ui.zoom;
+  D("zoom").setAttribute("aria-invalid",String(!!issue));
+  D("restoreMapZoom").disabled=mapViewBlocked || !pending;
+  D("fitMapView").hidden=!mapViewBlocked && !issue;
+  const status=D("mapViewStatus"), current=Number(state.ui.zoom.toPrecision(6));
+  status.hidden=D("mapViewRecovery").hidden=!mapViewBlocked && !pending;
+  status.dataset.state=mapViewBlocked ? "blocked" : issue ? "error" : pending ? "pending" : "ready";
+  status.textContent=mapViewBlocked ? `${mapViewError} 表示だけを止めています。地図・絵・入力中の設定は残っています。保存前に未反映の設定があれば反映してください。`
+    : issue ? `${issue} 現在は${current}倍の表示を保っています。修正するか「現在の倍率に戻す」を押してください。`
+    : pending ? `入力中です。現在は${current}倍の表示です。入力欄から離れると反映します。`
+    : `現在は${current}倍の表示です。倍率とグリッドの表示は保存データを変更しません。`;
+}
+const eventMarkerLetters = {npc:"人",chest:"宝",sign:"看",door:"扉",stairs:"階",warp:"移",boss:"敵",inn:"宿",shop:"店",healer:"回",quest_flag:"旗"};
+let mapEventPage=0, mapEventListKey="";
+function searchMapEvents(cells,type,xText="",yText=""){
+  const coordinates=[xText,yText].map(value=>String(value).trim().normalize("NFKC"));
+  if(coordinates.some(value=>value!=="" && (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))))){
+    return {cells:[],error:"座標は0以上の整数で入力してください。空欄なら位置を絞り込みません。"};
+  }
+  const [x,y]=coordinates.map(value=>value===""?null:Number(value));
+  return {cells:cells.filter(cell=>cell.event?.type && (!type || cell.event.type===type) && (x===null || cell.x===x) && (y===null || cell.y===y)).sort((a,b)=>a.y-b.y || a.x-b.x),error:""};
+}
+function resetMapEventSearch(){
+  mapEventPage=0;mapEventListKey="";
+  for(const id of ["mapEventTypeFilter","mapEventXFilter","mapEventYFilter"]) D(id).value="";
+  D("mapEventJumpStatus").textContent="";
+}
+function refreshMapEventList(){
+  if(!D("mapEventBrowser").open) return;
+  const result=searchMapEvents(state.map.cells,D("mapEventTypeFilter").value,D("mapEventXFilter").value,D("mapEventYFilter").value);
+  const total=state.map.cells.filter(cell=>cell.event?.type).length, count=result.cells.length;
+  mapEventPage=Math.max(0,Math.min(mapEventPage,Math.ceil(count/25)-1));
+  const first=mapEventPage*25,rows=result.cells.slice(first,first+25),status=D("mapEventListStatus");
+  status.dataset.state=result.error?"error":"ready";
+  status.textContent=result.error || (!total ? "まだ仕掛けがありません。マスを選び、種類と内容を入力して設定を反映すると一覧に出ます。"
+    : !count ? "条件に合う仕掛けがありません。種類や座標を変えるか、絞り込みを解除してください。"
+    : `全${total}件のうち${count}件が該当。${first+1}〜${first+rows.length}件を表示しています。`)+(mapViewBlocked?" 地図を表示できないため「設定を開く」を使ってください。倍率を下げると地図も表示できます。":"");
+  D("mapEventPrevious").disabled=mapEventPage===0;
+  D("mapEventNext").disabled=first+25>=count;
+  const root=D("mapEventList"), key=JSON.stringify([mapEventPage,mapViewBlocked,rows.map(cell=>[cell.x,cell.y,cell.event.type])]);
+  // Keep live buttons when a blur or unrelated redraw occurs before their click.
+  if(key!==mapEventListKey){
+    mapEventListKey=key;root.replaceChildren();root.scrollTop=0;
+    for(const cell of rows){
+      const item=document.createElement("li"),title=document.createElement("strong"),actions=document.createElement("div");
+      item.dataset.x=cell.x;item.dataset.y=cell.y;
+      const name=`${cellEventName(cell.event.type)}：左から ${cell.x}、上から ${cell.y}`;
+      title.textContent=name;actions.className="toolrow";
+      for(const [action,label] of [["map","地図で見る"],["settings","設定を開く"]]){
+        const button=document.createElement("button");button.type="button";button.className="btn";
+        button.textContent=label;button.setAttribute("aria-label",name+"の"+label);
+        button.dataset.eventAction=action;button.dataset.x=cell.x;button.dataset.y=cell.y;
+        button.disabled=action==="map" && mapViewBlocked;actions.append(button);
+      }
+      item.append(title,actions);root.append(item);
+    }
+  }
+  for(const item of root.children) item.setAttribute("aria-current",String(Number(item.dataset.x)===state.ui.selectedCell?.x && Number(item.dataset.y)===state.ui.selectedCell?.y));
+}
+function jumpToMapEvent(x,y,action){
+  if(!requireAppliedCellDraft("仕掛けの一覧からの移動")) return;
+  const cell=state.map.cells.find(cell=>cell.x===x && cell.y===y && cell.event?.type);
+  if(!cell){refreshMapEventList();D("mapEventJumpStatus").textContent="この場所の仕掛けは変更されています。一覧から選び直してください。";return;}
+  mouseDown=false;state.ui.rectStart=null;setTool("select");selectCell(cell);
+  D("mapEventJumpStatus").textContent=`${cellEventName(cell.event.type)}：左から ${x}、上から ${y} を選びました。設定の変更後は反映し、ファイルに保存してください。`;
+  if(action==="settings" || mapViewBlocked) focusMapFormField("cell_event_type");
+  else revealMapCell(cell);
+}
+function initMapEventLegend(){
+  for(const option of D("cell_event_type").options){
+    if(!option.value) continue;
+    const item=document.createElement("span"), badge=document.createElement("b");
+    badge.textContent=eventMarkerLetters[option.value];badge.setAttribute("aria-hidden","true");
+    item.append(badge,document.createTextNode(option.textContent));D("mapEventLegend").append(item);
+    D("mapEventTypeFilter").append(new Option(option.textContent,option.value));
+  }
+}
+function refreshMapEventGuide(){
+  const count=state.map.cells.filter(cell=>cell.event?.type).length;
+  D("mapEventStatus").textContent=`仕掛けを反映済みのマス：${count}か所。`+(state.ui.showEvents
+    ? "水色の印があるマスを「マスを選ぶ」でクリックすると設定を確認できます。"
+    : "印を隠しています。仕掛けの設定は残っています。");
+  refreshMapEventList();
+}
+function drawMapEventMarker(cell,dx,dy,width,height){
+  if(!state.ui.showEvents || !cell.event?.type) return;
+  // Keep the entire badge inside this cell, including fractional/small zooms.
+  const side=Math.min(width,height), inset=Math.min(4,side/16), edge=Math.min(20,side*7/16);
+  const x=dx+width-inset-edge,y=dy+inset;
+  mapCtx.save();
+  mapCtx.fillStyle="#70e3ed";mapCtx.fillRect(x,y,edge,edge);
+  if(edge>=14){
+    mapCtx.fillStyle="#143c45";mapCtx.fillRect(x+1,y+1,edge-2,edge-2);
+    mapCtx.fillStyle="#ffffff";mapCtx.font=`bold ${Math.floor(edge*.75)}px sans-serif`;
+    mapCtx.textAlign="center";mapCtx.textBaseline="middle";
+    mapCtx.fillText(eventMarkerLetters[cell.event.type] || "印",x+edge/2,y+edge/2,edge-2);
+  }
+  mapCtx.restore();
+}
+function drawMap(animationElapsed=0){
+  if(animationElapsed === 0){refreshMapSaveStatus();refreshManifestReferenceStatus();}
+  const { width, height, cells, start_position } = state.map;
+  let size;
+  try { size=currentMapViewSize(); mapViewBlocked=false; mapViewError=""; }
+  catch(error) { mapViewBlocked=true; mapViewError=error.message; mouseDown=false; state.ui.rectStart=null; }
+  updatePaintControls();
+  refreshMapViewStatus();
+  mapCanvas.hidden=mapViewBlocked;
+  if(animationElapsed === 0) refreshMapEventGuide();
+  if(mapViewBlocked){
+    // Release the old picture and never allocate the rejected dimensions.
+    if(mapCanvas.width!==1) mapCanvas.width=1;
+    if(mapCanvas.height!==1) mapCanvas.height=1;
+    return;
+  }
+  const { tileSize, tileHeight, tilesPerRow } = state.tileset;
+  const image = mapTilesetMatches() ? state.tileset.image : null;
+  const { zoom, showGrid } = state.ui;
+
+  // A wide new width with the old tall height can exceed the area limit too.
+  if(mapCanvas.width!==size.width || mapCanvas.height!==size.height) mapCanvas.height=1;
+  mapCanvas.width = size.width;
+  mapCanvas.height = size.height;
+  mapCtx.imageSmoothingEnabled = false;
+  mapCtx.clearRect(0,0,mapCanvas.width, mapCanvas.height);
+
+  // tiles
+  for(const cell of cells){
+    const dx = cell.x * tileSize * zoom;
+    const dy = cell.y * tileHeight * zoom;
+    if(image && !isTilesetTileAvailable(cell.tile_id, state.tileset)){
+      mapCtx.fillStyle="#613b80";
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom);
+      const fontSize=Math.floor(Math.min(tileSize,tileHeight)*zoom*.7);
+      if(fontSize>=8){
+        mapCtx.fillStyle="#ffffff";mapCtx.font=`bold ${fontSize}px sans-serif`;
+        mapCtx.textAlign="center";mapCtx.textBaseline="middle";
+        mapCtx.fillText("?",dx+tileSize*zoom/2,dy+tileHeight*zoom/2);
+      }
+    } else if(image){
+      const logicalId = cell.tile_id;
+      const id = state.tileset.resolveAnimatedId ? state.tileset.resolveAnimatedId(logicalId,animationElapsed) : logicalId;
+      const tile = state.tileset.mode==="manifest" ? state.tileset.tilesById.get(id) : null;
+      if(tile) mapCtx.drawImage(image,tile.rect.x,tile.rect.y,tile.rect.w,tile.rect.h,dx,dy,tileSize*zoom,tileHeight*zoom);
+      else if(state.tileset.mode==="legacy"){
+        const sx = (id % tilesPerRow) * tileSize, sy = Math.floor(id / tilesPerRow) * tileSize;
+        mapCtx.drawImage(image, sx, sy, tileSize, tileSize, dx, dy, tileSize*zoom, tileHeight*zoom);
+      }else{mapCtx.fillStyle="#3f1620";mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom)}
+    } else {
+      // placeholder color
+      mapCtx.fillStyle = "#11151f";
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom);
+    }
+    // barrier/swamp hint overlay
+    if(cell.terrain === "barrier" || cell.damage_per_step>0){
+      mapCtx.fillStyle = "rgba(255,64,64,0.2)";
+      mapCtx.fillRect(dx,dy,tileSize*zoom,tileHeight*zoom);
+    }
+    if(!cell.passable){
+      mapCtx.strokeStyle = "rgba(255,80,80,0.8)";
+      mapCtx.beginPath();
+      mapCtx.moveTo(dx,dy); mapCtx.lineTo(dx+tileSize*zoom, dy+tileHeight*zoom);
+      mapCtx.moveTo(dx+tileSize*zoom,dy); mapCtx.lineTo(dx,dy+tileHeight*zoom);
+      mapCtx.stroke();
+    }
+    drawMapEventMarker(cell,dx,dy,tileSize*zoom,tileHeight*zoom);
+  }
+
+  const selected = state.ui.selectedCell;
+  if(selected){
+    mapCtx.strokeStyle="#ffe081"; mapCtx.lineWidth=3;
+    mapCtx.strokeRect(selected.x*tileSize*zoom+1.5,selected.y*tileHeight*zoom+1.5,tileSize*zoom-3,tileHeight*zoom-3);
+    mapCtx.lineWidth=1;
+  }
+
+  // start position
+  if(start_position){
+    const { x,y } = start_position;
+    mapCtx.strokeStyle = "#6aa9ff";
+    mapCtx.lineWidth = 2;
+    mapCtx.strokeRect(x*tileSize*zoom+2,y*tileHeight*zoom+2,tileSize*zoom-4,tileHeight*zoom-4);
+    D("startPosLabel").textContent = `x=${x}, y=${y}, facing=${start_position.facing}`;
+  }
+
+  // grid
+  if(showGrid){
+    mapCtx.strokeStyle = "#202636";
+    mapCtx.lineWidth = 1;
+    for(let gx=0; gx<=width; gx++){
+      const x = gx*tileSize*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(x,0); mapCtx.lineTo(x,mapCanvas.height); mapCtx.stroke();
+    }
+    for(let gy=0; gy<=height; gy++){
+      const y = gy*tileHeight*zoom+0.5; mapCtx.beginPath(); mapCtx.moveTo(0,y); mapCtx.lineTo(mapCanvas.width,y); mapCtx.stroke();
+    }
+  }
+}
+
+function requestedMapSize() {
+  const width = D("mapWidth").valueAsNumber, height = D("mapHeight").valueAsNumber;
+  if (![width, height].every(value => Number.isInteger(value) && value >= 1 && value <= 256)) return null;
+  return { width, height };
+}
+function updateMapSizeDraft() {
+  const size = requestedMapSize();
+  const changed = size && (size.width !== state.map.width || size.height !== state.map.height);
+  D("resizeMapBtn").disabled = !changed;
+  D("mapSizeStatus").textContent = !size ? "横・縦は1〜256の整数で入力してください。地図は変更していません。"
+    : changed ? `まだ変更していません。現在 ${state.map.width}×${state.map.height} → 指定 ${size.width}×${size.height} マス。`
+    : `現在の地図は横${state.map.width}×縦${state.map.height}マスです。`;
+  refreshMapSaveStatus();
+}
+function syncMapSizeForm() {
+  D("mapWidth").value = state.map.width; D("mapHeight").value = state.map.height;
+  updateMapSizeDraft();
+}
+["mapWidth","mapHeight"].forEach(id => D(id).addEventListener("input", updateMapSizeDraft));
+D("resizeMapBtn").addEventListener("click", async () => {
+  const size = requestedMapSize();
+  if (!size || (size.width === state.map.width && size.height === state.map.height)) return;
+  if(!syncMapFormToState(true)) return;
+  const selectedBeforeResize = state.ui.selectedCell;
+  if (selectedBeforeResize && (selectedBeforeResize.x >= size.width || selectedBeforeResize.y >= size.height) &&
+      !requireAppliedCellDraft("このマスを含む範囲の削除")) return;
+  const wasInert = document.body.inert;
+  document.body.inert = true;
+  try {
+    const [{ resizeGameplayMap }, io] = await Promise.all([
+      import("./src/gameplay-map-resize.mjs"), gameplayIOReady
+    ]);
+    const tileId = hasPaintTile() ? state.ui.currentTileId : 0;
+    const next = resizeGameplayMap(state.map, size.width, size.height, tileId);
+    const removed = state.map.cells.filter(cell => cell.x >= size.width || cell.y >= size.height).length;
+    const startMoved = state.map.start_position && (next.start_position.x !== state.map.start_position.x || next.start_position.y !== state.map.start_position.y);
+    const commitSourceResize = io.prepareResize(size.width, size.height, tileId);
+    if ((size.width < state.map.width || size.height < state.map.height) && !confirm(`地図を${state.map.width}×${state.map.height}から${size.width}×${size.height}マスに変更します。\n右・下の範囲外にある${removed}マスの絵・仕掛けを削除します。統合JSONから引き継いだ範囲外の画像・レイヤーも削除します。${startMoved ? `\n開始位置は左から${next.start_position.x}、上から${next.start_position.y}のマスへ移ります。` : ""}\n変更しますか？`)) {
+      syncMapSizeForm(); D("mapSizeStatus").textContent = "変更を取り消しました。地図は変更していません。"; return;
+    }
+    if (!state.validators.mapValidate(next)) throw new Error("地図の設定にエラーがあります。保存データの形式を確認してください。");
+    const selected = state.ui.selectedCell;
+    commitSourceResize();
+    state.map = next;
+    mouseDown = false; state.ui.rectStart = null;
+    state.ui.selectedCell = selected && next.cells.find(cell => cell.x === selected.x && cell.y === selected.y);
+    if (!state.ui.selectedCell) clearCellSelection();
+    if (startMoved) {
+      D("start_x").value = next.start_position.x; D("start_y").value = next.start_position.y;
+    }
+    syncMapSizeForm(); drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
+    D("mapSizeStatus").textContent = `横${size.width}×縦${size.height}マスに変更しました。${startMoved ? "開始位置も地図の内側へ移しました。" : ""}ファイル保存で変更を残せます。`;
+  } catch (error) {
+    D("mapSizeStatus").textContent = `大きさを変更できません: ${error.message}`;
+  } finally { document.body.inert = wasInert; }
+});
+D("zoom").addEventListener("input",refreshMapViewStatus);
+D("zoom").addEventListener("change", ()=>{
+  try {
+    const zoom=readMapZoom(D("zoom").value);
+    currentMapViewSize(zoom);
+    mouseDown=false; state.ui.rectStart=null; state.ui.zoom=zoom;
+    drawMap();
+  } catch { refreshMapViewStatus(); }
+});
+D("restoreMapZoom").addEventListener("click", ()=>{
+  D("zoom").value=state.ui.zoom; refreshMapViewStatus();
+});
+D("restoreMapZoom").addEventListener("mousedown",event=>event.preventDefault());
+D("zoom").addEventListener("keydown",event=>{
+  if(event.key==="Escape"){event.preventDefault();D("zoom").value=state.ui.zoom;refreshMapViewStatus();}
+});
+D("fitMapView").addEventListener("click", ()=>{
+  try {
+    state.ui.zoom=fitMapZoom(state.map.width,state.map.height,state.tileset.tileSize,state.tileset.tileHeight);
+    D("zoom").value=state.ui.zoom; mouseDown=false; state.ui.rectStart=null;
+    drawMap();
+  } catch(error) { mapViewError=error.message; refreshMapViewStatus(); }
+});
+D("showGrid").addEventListener("change", ()=>{
+  state.ui.showGrid=D("showGrid").checked; drawMap();
+});
+D("showEvents").addEventListener("change", ()=>{
+  state.ui.showEvents=D("showEvents").checked; drawMap();
+});
+D("mapEventBrowser").addEventListener("toggle",refreshMapEventList);
+for(const id of ["mapEventTypeFilter","mapEventXFilter","mapEventYFilter"]){
+  D(id).addEventListener(id==="mapEventTypeFilter"?"change":"input",()=>{mapEventPage=0;refreshMapEventList();});
+}
+D("clearMapEventSearch").addEventListener("click",()=>{resetMapEventSearch();refreshMapEventList();});
+D("mapEventPrevious").addEventListener("click",()=>{mapEventPage--;refreshMapEventList();});
+D("mapEventNext").addEventListener("click",()=>{mapEventPage++;refreshMapEventList();});
+D("mapEventList").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-event-action]");
+  if(button && !button.disabled) jumpToMapEvent(Number(button.dataset.x),Number(button.dataset.y),button.dataset.eventAction);
+});
+D("openSelectedCellSettings").addEventListener("click",()=>{
+  if(state.ui.selectedCell) focusMapFormField("cell_event_type");
+});
+
+/* =======================
+   マップ編集（塗り・選択）
+   ======================= */
+function cellAtCanvasPoint(clientX, clientY){
+  if(mapViewBlocked || !mapCanvas.clientWidth || !mapCanvas.clientHeight) return null;
+  const { tileSize, tileHeight } = state.tileset;
+  const { zoom } = state.ui;
+  const rect = mapCanvas.getBoundingClientRect();
+  const px=(clientX-rect.left-mapCanvas.clientLeft)*mapCanvas.width/mapCanvas.clientWidth;
+  const py=(clientY-rect.top-mapCanvas.clientTop)*mapCanvas.height/mapCanvas.clientHeight;
+  const mx = Math.floor(px / (tileSize * zoom));
+  const my = Math.floor(py / (tileHeight * zoom));
+  if(mx<0||my<0||mx>=state.map.width||my>=state.map.height) return null;
+  return state.map.cells.find(c=>c.x===mx && c.y===my);
+}
+
+function paintCell(cell, tileId){
+  if(!hasPaintTile(tileId)) return;
+  cell.tile_id = tileId;
+}
+
+function paintConnectedCell(cell){
+  const ruleId = D("autotileBrush").value;
+  if(!ruleId || !state.tileset.applyAutotile) return cell;
+  state.map.cells = state.tileset.applyAutotile(
+    state.map.cells, state.map.width, state.map.height, ruleId, cell.x, cell.y);
+  // The brush returns new cell objects, including neighbors. Select from that map.
+  return state.map.cells.find(item => item.x === cell.x && item.y === cell.y);
+}
+
+mapCanvas.addEventListener("mousedown", e=>{
+  if(["paint","rect","autotile"].includes(state.ui.tool) && !hasPaintTile()) return;
+  let cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(!cell) return;
+  if(!requireAppliedCellDraft("地図の操作")) return;
+  mouseDown = true;
+  if(state.ui.tool==="paint"){
+    paintCell(cell, state.ui.currentTileId);
+  } else if(state.ui.tool==="autotile"){
+    cell = paintConnectedCell(cell);
+  } else if(state.ui.tool==="rect"){
+    state.ui.rectStart = { x:cell.x, y:cell.y };
+  } else if(state.ui.tool==="start"){
+    state.map.start_position = { x:cell.x, y:cell.y, facing: D("start_facing").value };
+    D("start_x").value = cell.x; D("start_y").value = cell.y;
+    updateMapFormIssues(readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate).issues);
+  } else if(state.ui.tool==="picker"){
+    state.ui.currentTileId = cell.tile_id;
+    D("currentTileId").textContent = state.ui.currentTileId;
+    drawTileset();
+  }
+  selectCell(cell);
+  drawMap();
+});
+mapCanvas.addEventListener("mousemove", e=>{
+  if(!mouseDown) return;
+  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(!cell) return;
+  if(state.ui.tool==="paint"){
+    paintCell(cell, state.ui.currentTileId);
+    selectCell(cell, false);
+    drawMap();
+  } else if(state.ui.tool==="autotile"){
+    selectCell(paintConnectedCell(cell), false);
+    drawMap();
+  }
+});
+window.addEventListener("mouseup", ()=>{
+  if(mouseDown && state.ui.tool==="rect" && state.ui.rectStart){
+    // fill rectangle
+    const endCell = state.ui.selectedCell;
+    const { x:sx, y:sy } = state.ui.rectStart;
+    const ex = endCell ? endCell.x : sx, ey = endCell ? endCell.y : sy;
+    const minx = Math.min(sx,ex), maxx = Math.max(sx,ex);
+    const miny = Math.min(sy,ey), maxy = Math.max(sy,ey);
+    for(let y=miny;y<=maxy;y++){
+      for(let x=minx;x<=maxx;x++){
+        const c = state.map.cells.find(cc=>cc.x===x && cc.y===y);
+        paintCell(c, state.ui.currentTileId);
+      }
+    }
+    state.ui.rectStart = null;
+    if(endCell) selectCell(endCell, false, false);
+    drawMap();
+  }
+  mouseDown = false;
+  refreshManifestReferenceStatus();
+});
+mapCanvas.addEventListener("mousemove", e=>{
+  const cell = cellAtCanvasPoint(e.clientX, e.clientY);
+  if(cell && mouseDown && state.ui.tool === "rect"){ selectCell(cell, false); }
+});
+
+/* =======================
+   選択セル → プロパティパネル
+   ======================= */
+let cellFormBaseline = "";
+let cellValidationAttempted = false;
+let cellInputIssues = [];
+const cellEventDrafts = new Map();
+let renderedCellEventType = "";
+function eventInputSnapshot(root){
+  return JSON.stringify(Array.from(root.querySelectorAll("input,select,textarea"),
+    input=>[input.id,input.value,!!input.validity?.badInput]));
+}
+function resetCellEventDrafts(){
+  cellEventDrafts.clear();
+  renderedCellEventType=D("cell_event_type").value;
+  cellEventDrafts.set(renderedCellEventType,{nodes:document.createDocumentFragment(),baseline:eventInputSnapshot(D("eventFields"))});
+}
+function hiddenCellEventDrafts(){
+  return [...cellEventDrafts].filter(([type,draft])=>type!==renderedCellEventType && eventInputSnapshot(draft.nodes)!==draft.baseline).map(([type])=>type);
+}
+function cellEventName(type){
+  return Array.from(D("cell_event_type").options).find(option=>option.value===type)?.textContent || "なし";
+}
+function updateCellEventStatus(){
+  const cell=state.ui.selectedCell, type=D("cell_event_type").value, status=D("cellEventStatus");
+  status.hidden=!cell;
+  const applied=cell?.event?.type || "";
+  status.textContent=!cell ? "" : applied!==type
+    ? `地図に反映済み：${cellEventName(applied)}。今の選択：${cellEventName(type)}。${type ? "反映すると今の選択に置き換わります。" : "反映すると、このマスの仕掛けを消します。"}`
+    : `地図の仕掛け：${cellEventName(applied)}。入力した変更は、反映するまで地図に入りません。`;
+  const hidden=cell ? hiddenCellEventDrafts() : [], choices=D("cellEventDraftChoices");
+  D("cellEventDraftNotice").hidden=!hidden.length;
+  D("cellEventDraftMessage").textContent=hidden.length ? `別の種類に途中入力が残っています：${hidden.map(cellEventName).join("、")}。反映するのは今選択中の${cellEventName(type)}だけで、他の途中入力は消えます。続ける場合は下のボタンで戻ってください。` : "";
+  // Preserve buttons across a repeated input/change pair so a blur cannot eat a click.
+  const key=JSON.stringify(hidden);
+  if(choices.dataset.types!==key){
+    choices.dataset.types=key;choices.replaceChildren();
+    for(const savedType of hidden){
+      const button=document.createElement("button");button.type="button";button.className="btn";button.dataset.eventType=savedType;
+      button.textContent=cellEventName(savedType)+"の入力に戻る";
+      button.addEventListener("click",()=>{switchCellEventType(savedType);focusMapFormField("cell_event_type");});
+      choices.append(button);
+    }
+  }
+}
+function switchCellEventType(type){
+  if(!state.ui.selectedCell || !Array.from(D("cell_event_type").options).some(option=>option.value===type)) return;
+  if(type!==renderedCellEventType){
+    updateCellInputIssues([]);
+    const wrap=D("eventFields"), previous=cellEventDrafts.get(renderedCellEventType);
+    // Move the real controls, preserving incomplete numeric input and false/zero.
+    while(wrap.firstChild) previous.nodes.append(wrap.firstChild);
+    const restored=cellEventDrafts.get(type);
+    if(restored) wrap.append(restored.nodes);
+    else {
+      renderEventFields(type,{});
+      cellEventDrafts.set(type,{nodes:document.createDocumentFragment(),baseline:eventInputSnapshot(wrap)});
+    }
+    renderedCellEventType=type;
+  }
+  D("cell_event_type").value=type;
+  updateCellDraftStatus();
+}
+function readCellInteger(value, label, required=true, max=Number.MAX_SAFE_INTEGER){
+  const text=String(value).trim();
+  if(!text){
+    if(!required) return undefined;
+    throw new Error(`${label}は入力必須です。0を設定する場合も0と入力してください。`);
+  }
+  const number=Number(text);
+  const [coefficient,exponent="0"]=text.replace(/^[+-]/,"").toLowerCase().split("e");
+  const fractionPlaces=(coefficient.split(".")[1] || "").length-Number(exponent);
+  const digits=coefficient.replace(".","");
+  // Number() can round a tiny fraction to an integer (or underflow to zero).
+  // Check the decimal digits as entered too, without constructing huge powers.
+  const hasFraction=fractionPlaces>0 && /[1-9]/.test(digits.slice(-Math.min(fractionPlaces,digits.length)));
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text) || hasFraction || !Number.isSafeInteger(number) || number<0 || number>max){
+    const range=max===Number.MAX_SAFE_INTEGER ? "0以上" : `0〜${max}`;
+    throw new Error(number>max ? `${label}の数が大きすぎます。${max}以下の整数にしてください。` : `${label}は${range}の整数で入力してください。小数は使えません。`);
+  }
+  return number;
+}
+function readCellInputIssues(){
+  const issues=[];
+  for(const input of D("cellSettings").querySelectorAll("input:not(:disabled),select:not(:disabled)")){
+    const label=input.labels?.[0]?.textContent || "入力欄";
+    if(input.type==="number"){
+      try {
+        if(input.validity.badInput) throw new Error(`${label}は整数で入力してください。`);
+        readCellInteger(input.value,label,input.required,input.max ? Number(input.max) : Number.MAX_SAFE_INTEGER);
+      } catch(error) {issues.push({field:input.id,message:error.message});}
+    } else if(!input.checkValidity() || (input.required && !input.value.trim())){
+      issues.push({field:input.id,message:`${label}を入力してください。空白だけでは反映できません。`});
+    }
+  }
+  return issues;
+}
+function updateCellInputIssues(issues){
+  // Keep correction buttons alive when blur/change repeats the same issues.
+  if(JSON.stringify(issues)===JSON.stringify(cellInputIssues)) return;
+  cellInputIssues=issues;
+  const list=D("cellInputErrors");list.replaceChildren();list.hidden=!issues.length;
+  for(const input of D("cellSettings").querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
+  for(const issue of issues){
+    D(issue.field).setAttribute("aria-invalid","true");
+    const item=document.createElement("li"),button=document.createElement("button");
+    button.type="button";button.className="btn";button.dataset.field=issue.field;
+    button.textContent=`この欄を直す：${issue.message}`;
+    button.addEventListener("click",()=>focusMapFormField(issue.field));
+    item.append(button);list.append(item);
+  }
+}
+function resetCellInputValidation(){
+  cellValidationAttempted=false;
+  updateCellInputIssues([]);
+}
+function cellFormSnapshot(){
+  return JSON.stringify(Array.from(D("cellSettings").querySelectorAll("input:not(:disabled),select,textarea"),
+    input => [input.id, input.value, !!input.validity?.badInput]));
+}
+function hasCellDraft(){
+  return !!state.ui.selectedCell && (cellFormSnapshot() !== cellFormBaseline || hiddenCellEventDrafts().length>0);
+}
+function updateCellDraftStatus(message = ""){
+  updateCellEventStatus();
+  if(cellValidationAttempted) updateCellInputIssues(readCellInputIssues());
+  const dirty = hasCellDraft(), cell = state.ui.selectedCell;
+  D("cellDraftNotice").hidden = !dirty && !cellInputIssues.length;
+  D("discardCellBtn").disabled = !dirty;
+  if(cellInputIssues.length){
+    D("cellSelectionHint").textContent = "反映できません。入力と地図は保持しています。上の案内から直す欄へ移動できます。";
+    D("cellDraftMessage").textContent = message || "反映できません。下の項目を押して直してください。地図と入力は保持しています。";
+  } else if(dirty){
+    const text = `未反映：左から ${cell.x}、上から ${cell.y} のマスの入力は、まだ地図に反映されていません。`;
+    D("cellSelectionHint").textContent = text;
+    D("cellDraftMessage").textContent = message || text + " 反映するか、入力を元に戻してください。";
+  } else if(cell){
+    D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）。未反映の入力はありません。ファイル保存は別の操作です。`;
+  }
+  refreshMapSaveStatus();
+}
+function requireAppliedCellDraft(action){
+  if(!hasCellDraft()) return true;
+  mouseDown = false; state.ui.rectStart = null;
+  updateCellDraftStatus(`${action}を止めました。このマスの入力を反映するか、元に戻してから、もう一度操作してください。地図と入力は保持しています。`);
+  D("cellDraftNotice").scrollIntoView({block:"nearest"});
+  return false;
+}
+["input","change"].forEach(event => D("cellSettings").addEventListener(event, e => {
+  if(e.type==="input" && e.target.id==="cell_event_type") return;
+  updateCellDraftStatus();
+}));
+window.addEventListener("beforeunload", event => {
+  if(hasUnsavedMapWork()){ event.preventDefault(); event.returnValue = ""; }
+});
+function clearCellSelection(){
+  resetCellInputValidation();
+  cellEventDrafts.clear();renderedCellEventType="";
+  state.ui.selectedCell = null;
+  D("openSelectedCellSettings").disabled=true;
+  refreshSelectedTileProblem();
+  cellFormBaseline = "";
+  updateCellDraftStatus();
+  D("cellSettings").disabled = true;
+  D("cellSelectionHint").textContent = "地図のマスを選ぶと、下の設定を編集できます。";
+}
+function selectCell(cell, focus=true, broadcast=true){
+  if(!requireAppliedCellDraft("マスの選択")) return;
+  resetCellInputValidation();
+  D("cellSettings").disabled = false;
+  D("cellSelectionHint").textContent = `編集中：左から ${cell.x}、上から ${cell.y} のマス（0始まり）`;
+  state.ui.selectedCell = cell;
+  D("openSelectedCellSettings").disabled=false;
+  refreshSelectedTileProblem();
+  if(focus && broadcast) cellSelectionChannel?.publish(cell.x, cell.y);
+  D("cell_x").value = cell.x;
+  D("cell_y").value = cell.y;
+  D("cell_tile_id").value = cell.tile_id;
+  D("cell_terrain").value = cell.terrain || "grass";
+  D("cell_passable").value = String(!!cell.passable);
+  D("cell_encounter_zone").value = cell.encounter_zone || "";
+  D("cell_encounter_rate").value = cell.encounter_rate || 0;
+  D("cell_damage_per_step").value = cell.damage_per_step || 0;
+  // event
+  D("cell_event_type").value = (cell.event && cell.event.type) ? cell.event.type : "";
+  renderEventFields(D("cell_event_type").value, cell.event || {});
+  resetCellEventDrafts();
+  cellFormBaseline = cellFormSnapshot();
+  updateCellDraftStatus();
+  if(focus) drawMap();
+}
+
+function applyCellSettings(){
+  const original = state.ui.selectedCell; if(!original) return;
+  cellValidationAttempted=true;
+  updateCellInputIssues(readCellInputIssues());
+  if(cellInputIssues.length){
+    updateCellDraftStatus("反映できません。"+cellInputIssues[0].message+" 下の項目を押して直してください。地図と入力は保持しています。");
+    D("cellDraftNotice").scrollIntoView({block:"nearest"});
+    return;
+  }
+  // Validate a separate candidate before changing the map or its selected cell.
+  const c = {...original};
+  c.tile_id = readCellInteger(D("cell_tile_id").value,"置く絵の番号");
+  c.terrain = D("cell_terrain").value;
+  c.passable = (D("cell_passable").value === "true");
+  c.encounter_zone = D("cell_encounter_zone").value || undefined;
+  c.encounter_rate = readCellInteger(D("cell_encounter_rate").value,"このマスの敵の出やすさ",true,255);
+  c.damage_per_step = readCellInteger(D("cell_damage_per_step").value,"1歩ごとに受けるダメージ");
+
+  const et = D("cell_event_type").value;
+  if(et){
+    c.event = gatherEvent(et);
+  } else {
+    delete c.event;
+  }
+  const valid = state.validators.cellValidate(c);
+  showValidation(valid, state.validators.cellValidate.errors);
+  if(!valid){
+    updateCellDraftStatus("反映できません。仕掛けに必要な項目を入力してください。地図と入力は保持しています。\n" + formatMapErrors(state.validators.cellValidate.errors));
+    return;
+  }
+  Object.assign(original,c);
+  if(!c.event) delete original.event;
+  resetCellInputValidation();
+  resetCellEventDrafts();
+  cellFormBaseline = cellFormSnapshot();
+  updateCellDraftStatus();
+  D("cellSelectionHint").textContent = `設定を反映しました：左から ${c.x}、上から ${c.y} のマス。ファイル保存で変更を残せます。`;
+  drawMap(); refreshManifestReferenceStatus();
+}
+D("applyCellBtn").addEventListener("click", applyCellSettings);
+D("applyCellDraftBtn").addEventListener("click", applyCellSettings);
+function discardCellDraft(){
+  const cell = state.ui.selectedCell;
+  if(!cell) return;
+  // Explicitly discard only the form. The map still holds the last applied settings.
+  cellEventDrafts.clear();
+  cellFormBaseline = cellFormSnapshot();
+  selectCell(cell, false, false);
+  D("cellSelectionHint").textContent = "未反映の入力を元に戻しました。地図の設定は変更していません。";
+}
+D("discardCellBtn").addEventListener("click", discardCellDraft);
+D("discardCellDraftBtn").addEventListener("click", discardCellDraft);
+
+D("clearCellEventBtn").addEventListener("click", ()=>{
+  if(!state.ui.selectedCell) return;
+  switchCellEventType("");
+});
+
+D("cell_event_type").addEventListener("change", e=>{
+  switchCellEventType(e.target.value);
+});
+
+function renderEventFields(type, current){
+  const wrap = D("eventFields"); wrap.innerHTML = "";
+  const fieldLabels = {npc_id:"人物の識別名",dialog_id:"会話の識別名",facing:"向き",move_type:"動き方",item_id:"中に入れる道具の識別名",gold:"中に入れるお金",flag_id:"状態を記録する識別名",text_id:"表示文の識別名",requires_item:"開くための道具",to_map:"移動先の地図の識別名",to_x:"移動先・左から（0始まり）",to_y:"移動先・上から（0始まり）",battle_id:"戦闘の識別名",price:"料金",shop_id:"商品の表の識別名",value:"記録する状態"};
+  const eventHelp = {
+    npc:"人物と会話の識別名、向き、動き方を指定します。表示する会話文は、別途その識別名に対応するデータを用意します。",
+    chest:"宝箱に入れる道具の識別名・お金と、開けたことを記録する識別名を設定します。宝箱の絵は別に選びます。",
+    sign:"看板に表示する文章の識別名を指定します。ここは文章そのものを書く欄ではありません。",
+    door:"扉を開ける道具と、開けたことを記録する識別名を指定します。開閉する扉の処理はゲーム本体が行います。",
+    stairs:"移動先の地図の識別名と、到着するマスの座標を指定します。座標は左上が横0・縦0です。移動先の地図も別途作成します。",
+    warp:"別の場所へ移動する設定です。移動先の地図の識別名と、到着するマスの座標を指定します。座標は左上が横0・縦0です。",
+    boss:"呼び出す戦闘の識別名と、倒したことを記録する識別名を指定します。敵や戦闘内容は別のデータで用意します。",
+    inn:"このマスを宿屋として扱う設定と宿泊料金を保存します。回復や料金の支払いはゲーム本体が行います。",
+    shop:"この店で使う商品表の識別名を指定します。商品そのものや価格の一覧は、別途対応するデータを用意します。",
+    healer:"このマスを回復施設として扱う設定と利用料金を保存します。回復や料金の支払いはゲーム本体が行います。",
+    quest_flag:"進行状態の識別名を指定し、有効または無効を選びます。例として、門を開けた状態を記録できます。状態を読む処理はゲーム本体で用意します。"
+  };
+  if(type){const hint=document.createElement("p");hint.className="dq-note";hint.style.gridColumn="1 / -1";hint.textContent=eventHelp[type] || "仕掛けの設定を入力してください。";wrap.append(hint);}
+  const add = (label, id, type="text", attrs={})=>{
+    const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
+    const i = document.createElement("input"); i.type = type; i.id = id; i.value = current[id]??"";
+    if(type==="number") i.min = attrs.min ?? 0;
+    wrap.appendChild(l); wrap.appendChild(i);
+  };
+  const addSel = (label, id, opts)=>{
+    const l = document.createElement("label"); l.textContent = fieldLabels[label] || label; l.htmlFor=id;
+    const s = document.createElement("select"); s.id = id;
+    for(const o of opts){ const op = document.createElement("option"); op.value=o; op.textContent=({N:"北（上）",S:"南（下）",E:"東（右）",W:"西（左）",static:"その場にいる",random:"ランダムに歩く",patrol:"巡回する",true:"有効にする",false:"無効にする",magic_key:"魔法の鍵"})[o] || o; s.appendChild(op); }
+    if(current[id] !== undefined && current[id] !== null) s.value = String(current[id]);
+    wrap.appendChild(l); wrap.appendChild(s);
+  };
+
+  const mapFields = {
+    "npc": ()=>{ add("npc_id","npc_id"); add("dialog_id","dialog_id"); addSel("facing","facing",["N","S","E","W"]); addSel("move_type","move_type",["static","random","patrol"]); },
+    "chest": ()=>{ add("item_id","item_id"); add("gold","gold","number"); add("flag_id","flag_id"); },
+    "sign": ()=>{ add("text_id","text_id"); },
+    "door": ()=>{ addSel("requires_item","requires_item",["magic_key"]); add("flag_id","flag_id"); },
+    "stairs": ()=>{ add("to_map","to_map"); add("to_x","to_x","number"); add("to_y","to_y","number"); },
+    "warp": ()=>{ add("to_map","to_map"); add("to_x","to_x","number"); add("to_y","to_y","number"); },
+    "boss": ()=>{ add("battle_id","battle_id"); add("flag_id","flag_id"); },
+    "inn": ()=>{ add("price","price","number"); },
+    "shop": ()=>{ add("shop_id","shop_id"); },
+    "healer": ()=>{ add("price","price","number"); },
+    "quest_flag": ()=>{ add("flag_id","flag_id"); addSel("value","value",["true","false"]); }
+  };
+  if(type && mapFields[type]) mapFields[type]();
+  const required = {npc:["npc_id","dialog_id"],sign:["text_id"],stairs:["to_map","to_x","to_y"],
+    warp:["to_map","to_x","to_y"],boss:["battle_id"],inn:["price"],shop:["shop_id"],
+    healer:["price"],quest_flag:["flag_id"]};
+  for(const id of required[type] || []){
+    D(id).required = true;
+    D(id).title = "この項目は入力が必要です。";
+  }
+  for(const input of wrap.querySelectorAll('input[type="number"]')){
+    input.step="1";
+    const hint=document.createElement("p");hint.className="small muted";hint.style.gridColumn="1 / -1";
+    hint.id=input.id+"Help";input.setAttribute("aria-describedby",hint.id);
+    hint.textContent=input.id==="gold" ? "任意：空欄でお金の指定を省略できます。指定する場合は0以上の整数です。0はお金なしです。"
+      : input.id==="price" ? "入力必須：0以上の整数です。無料にする場合は0と入力してください。"
+      : "入力必須：0以上の整数です。移動先の地図の左上が横0・縦0です。移動先の地図に存在するマスを指定してください。";
+    input.after(hint);
+  }
+}
+
+function gatherEvent(type){
+  const get = id => {
+    const el = D(id); if(!el) return undefined;
+    if(el.tagName==="SELECT"){
+      const v = el.value;
+      if(v==="true") return true;
+      if(v==="false") return false;
+      return v;
+    }
+    if(el.type==="number") return readCellInteger(el.value,el.labels?.[0]?.textContent || "数値",el.required);
+    return el.value||undefined;
+  };
+  const base = { type };
+  const shape = {
+    npc:["npc_id","dialog_id","facing","move_type"],
+    chest:["item_id","gold","flag_id"],
+    sign:["text_id"],
+    door:["requires_item","flag_id"],
+    stairs:["to_map","to_x","to_y"],
+    warp:["to_map","to_x","to_y"],
+    boss:["battle_id","flag_id"],
+    inn:["price"],
+    shop:["shop_id"],
+    healer:["price"],
+    quest_flag:["flag_id","value"]
+  }[type] || [];
+  for(const k of shape){ const v=get(k); if(v!==undefined && v!=="") base[k]=v; }
+  return base;
+}
+
+/* =======================
+   ツール切替
+   ======================= */
+function setTool(t){
+  if(mapViewBlocked && ["paint","rect","picker","autotile","start"].includes(t)) return;
+  if(t === "picker" && (defaultAssetsLoading || referencedTilesetLoading || localTilesetLoad || legacyGridPending() || !mapTilesetMatches())) return;
+  if(["paint","rect","autotile"].includes(t) && !hasPaintTile()) return;
+  if(t === "autotile"){
+    if(!state.tileset.manifest?.autotiles.length) return;
+    if(!D("autotileBrush").value) D("autotileBrush").value=state.tileset.manifest.autotiles[0].id;
+  }
+  state.ui.tool = t;
+  D("toolSelect").classList.toggle("primary", t==="select");
+  for (const [id,tool] of [["toolSelect","select"],["toolPaint","paint"],["toolRect","rect"],["toolStartPos","start"],["toolPicker","picker"],["toolAutotile","autotile"]]) D(id).setAttribute("aria-pressed", String(t===tool));
+  D("toolHelp").textContent = {
+    select:"地図をクリックすると、そのマスの設定が右に出ます。絵は変わりません。黄色い枠が編集中のマスです。",
+    paint:"使う絵を選び、地図をクリック・ドラッグすると絵を置けます。通行や仕掛けは右で別に設定します。",
+    rect:"地図の始点から終点までドラッグすると、選んだ絵で四角い範囲を塗ります。",
+    start:"地図をクリックすると、主人公が最初にいる場所をそこへ移します。",
+    picker:"地図をクリックすると、そのマスの絵を選べます。続いて「絵を塗る」で別の場所へ置きます。",
+    autotile:"地図をクリック・ドラッグすると、接続ルールに合わせて道や水辺の絵がつながります。周囲のマスの絵も変わります。右の設定欄は最後に塗ったマスです。通行や仕掛けは別に設定します。"
+  }[t];
+  D("toolPaint").classList.toggle("primary", t==="paint");
+  D("toolRect").classList.toggle("primary", t==="rect");
+  D("toolStartPos").classList.toggle("primary", t==="start");
+  D("toolPicker").classList.toggle("primary", t==="picker");
+  D("toolAutotile").classList.toggle("primary", t==="autotile");
+}
+D("toolSelect").onclick=()=>setTool("select");
+D("toolPaint").onclick=()=>setTool("paint");
+D("toolRect").onclick=()=>setTool("rect");
+D("toolStartPos").onclick=()=>setTool("start");
+D("toolPicker").onclick=()=>setTool("picker");
+D("toolAutotile").onclick=()=>setTool("autotile");
+D("autotileBrush").addEventListener("change", ()=>{
+  if(D("autotileBrush").value) setTool("autotile");
+  else if(state.ui.tool === "autotile") setTool("select");
+});
+setTool("select");
+
+window.addEventListener("keydown", e=>{
+  if(e.target.closest("input,textarea,select,[contenteditable=true]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key==="0") setTool("select");
+  if(e.key==="1") setTool("paint");
+  if(e.key==="2") setTool("rect");
+  if(e.key==="3") setTool("start");
+  if(e.key==="4") setTool("picker");
+});
+
+/* =======================
+   マップ情報フォームと同期
+   ======================= */
+const MAP_FORM_FIELDS = {
+  map_id:"地図の識別名",map_name:"地図の表示名",map_type:"場所の種類",tilesetPath:"部品画像の参照先",
+  bgm_id:"BGMの識別名",encounter_enabled:"歩くと敵が出るか",default_encounter_rate:"敵の出やすさ",
+  start_x:"開始位置・左から",start_y:"開始位置・上から",start_facing:"開始位置の向き",encounter_tables:"出現する敵の表"
+};
+let mapFormIssues = [];
+Object.keys(MAP_FORM_FIELDS).forEach(id=>{
+  D(id).addEventListener("input", () => {
+    updateMapFormIssues(readMapFormCandidate(state.map, mapFormValues(), state.validators.encounterTablesValidate).issues);
+    if(!mapFormIssues.length) { D("validateStatus").textContent="未検証"; D("validateStatus").className="status"; }
+  });
+  D(id).addEventListener("change", () => syncMapFormToState());
+});
+
+function currentTilesetReference(){
+  return state.tileset.mode === "manifest" ? state.tileset.manifestUrl : state.tileset.reference || "";
+}
+
+/** Parse all map-wide inputs together; never mutate the map on partial or invalid input. */
+function readMapFormCandidate(map, values, validateTables){
+  const issues=[];
+  const add=(field,message)=>issues.push({field,message});
+  const integer=(field,min,max,label)=>{
+    const text=values[field].trim(), number=Number(text);
+    if(!text || !Number.isSafeInteger(number) || number<min || number>max){
+      add(field, label+"は"+min+"〜"+max+"の整数で入力してください。空欄や小数は使えません。");
+      return null;
+    }
+    return number;
+  };
+  const rate=integer("default_encounter_rate",0,255,"敵の出やすさ");
+  const x=integer("start_x",0,map.width-1,"開始位置・左から");
+  const y=integer("start_y",0,map.height-1,"開始位置・上から");
+  let tables;
+  try { tables=values.encounter_tables.trim() ? JSON.parse(values.encounter_tables) : {}; }
+  catch { add("encounter_tables","JSONの書き方に誤りがあります。下の「敵の表の書き方を見る」の例を確認してください。"); }
+  if(tables !== undefined && !validateTables(tables)){
+    const labels={entries:"出現する敵",monster_id:"敵の識別名",weight:"選ばれやすさ"};
+    for(const error of (validateTables.errors || []).slice(0,8)){
+      const path=(error.instancePath || "").split("/").slice(1).map(part=>part.replace(/~1/g,"/").replace(/~0/g,"~"));
+      const location=path.map((part,index)=>index>0 && /^\d+$/.test(part) ? Number(part)+1+"番目" : (index>0 && Object.hasOwn(labels,part) ? labels[part] : part)).join(" → ");
+      const name=labels[error.params?.missingProperty] || error.params?.missingProperty;
+      const messages={
+        required: name+"が必要です。",
+        type: {object:"項目名と値を { } で囲んでください。",array:"候補を [ ] の中に並べてください。",integer:"整数で入力してください。",string:"文字列を半角の二重引用符で囲んでください。"}[error.params?.type],
+        minimum:"選ばれやすさは1以上の整数で入力してください。",
+        minItems:"候補を1件以上入れてください。",
+        additionalProperties:"使えない項目があります: "+error.params?.additionalProperty
+      };
+      add("encounter_tables",(location ? location+"： " : "")+(messages[error.keyword] || "敵の表の書き方を確認してください。"));
+    }
+  }
+  if(issues.length) return {candidate:null,issues};
+  return {candidate:{...map,
+    map_id:values.map_id, name:values.map_name, type:values.map_type, tileset:values.tilesetPath,
+    bgm_id:values.bgm_id, encounter_enabled:values.encounter_enabled==="true",
+    default_encounter_rate:rate, start_position:{x,y,facing:values.start_facing},
+    encounter_tables:tables
+  },issues};
+}
+function mapFormValues(){
+  return Object.fromEntries(Object.keys(MAP_FORM_FIELDS).map(id=>[id,D(id).value]));
+}
+function focusMapFormField(id){
+  const field=D(id);
+  for(let parent=field.parentElement;parent;parent=parent.parentElement) if(parent.tagName==="DETAILS") parent.open=true;
+  field.scrollIntoView({block:"center"}); field.focus({preventScroll:true});
+}
+function updateMapFormIssues(issues){
+  const hadIssues=mapFormIssues.length;
+  const changed=JSON.stringify(issues)!==JSON.stringify(mapFormIssues);
+  mapFormIssues=issues;
+  D("mapFormNotice").hidden=!issues.length;
+  // Blurring an input fires change before a correction button receives click.
+  // Keep that button alive when the same issues were already shown by input.
+  if(changed){
+    D("mapFormErrors").replaceChildren();
+    for(const id of Object.keys(MAP_FORM_FIELDS)) D(id).removeAttribute("aria-invalid");
+    for(const issue of issues){
+      D(issue.field).setAttribute("aria-invalid","true");
+      const item=document.createElement("li"), button=document.createElement("button");
+      button.type="button";button.className="btn";button.dataset.field=issue.field;
+      button.textContent=MAP_FORM_FIELDS[issue.field]+"を直す： "+issue.message;
+      button.addEventListener("click",()=>focusMapFormField(issue.field));
+      item.append(button);D("mapFormErrors").append(item);
+    }
+  }
+  D("mapFormStatus").textContent=issues.length
+    ? "誤りがあるため、この欄の入力はまだ地図に反映していません。入力は残しています。上の案内から直してください。"
+    : "入力を終えると地図全体の設定に反映します。ファイルへ残すには保存ボタンを押してください。";
+  if(issues.length) showValidation(false,issues.map(issue=>({instancePath:MAP_FORM_FIELDS[issue.field],message:issue.message})));
+  else if(hadIssues){D("validateStatus").textContent="未検証";D("validateStatus").className="status";D("errors").textContent="";}
+  refreshMapSaveStatus();
+}
+function syncMapFormToState(revealErrors = false){
+  const {candidate,issues}=readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate);
+  updateMapFormIssues(issues);
+  if(issues.length){
+    if(revealErrors === true) D("mapFormNotice").scrollIntoView({block:"nearest"});
+    return false;
+  }
+  if(candidate.tileset !== state.map.tileset){cancelDefaultAssetLoad();localTilesetBinding=null;}
+  Object.assign(state.map,candidate);
+  drawMap();
+  return true;
+}
+
+/* =======================
+   地図を新しく作る
+   ======================= */
+D("newMapBtn").addEventListener("click", ()=>{
+  if(!requireAppliedCellDraft("新しい地図の作成")) return;
+  const size = requestedMapSize();
+  if (!size) { updateMapSizeDraft(); return; }
+  // The requested size is used by the new map, so that input is not discarded.
+  if(!confirmMapReplacement("新しい地図に置き換える",false)) return;
+  cancelMapFileRead();
+  cancelDefaultAssetLoad();
+  gameplayIO?.reset();
+  state.map = {
+    map_id:"new_map", name:"新しいマップ", type:"overworld",
+    width: size.width,
+    height: size.height,
+    tileset: currentTilesetReference() || "",
+    bgm_id:"",
+    encounter_enabled:true,
+    default_encounter_rate:24,
+    encounter_tables:{},
+    start_position: { x:0, y:0, facing:"S" },
+    cells:[]
+  };
+  resetCells();
+  clearCellSelection(); setTool("select");
+  syncStateToForm();
+  resetMapSaveState("new");
+  drawMap();
+});
+
+function syncStateToForm(){
+  resetMapEventSearch();
+  D("map_id").value = state.map.map_id;
+  D("map_name").value = state.map.name;
+  D("map_type").value = state.map.type;
+  D("tilesetPath").value = state.map.tileset;
+  D("bgm_id").value = state.map.bgm_id ?? "";
+  D("encounter_enabled").value = String(state.map.encounter_enabled ?? true);
+  D("default_encounter_rate").value = state.map.default_encounter_rate ?? 24;
+  D("start_x").value = state.map.start_position?.x ?? 0;
+  D("start_y").value = state.map.start_position?.y ?? 0;
+  D("start_facing").value = state.map.start_position?.facing ?? "S";
+  syncMapSizeForm();
+  D("encounter_tables").value = JSON.stringify(state.map.encounter_tables ?? {}, null, 2);
+  updateMapFormIssues([]);
+}
+
+/* =======================
+   リポジトリ内デフォルト素材のatomic読込
+   ======================= */
+function decodeAtlasBlob(blob){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(blob),image=new Image();
+    image.onload=()=>resolve({image,url,width:image.naturalWidth||image.width,height:image.naturalHeight||image.height,dispose:()=>URL.revokeObjectURL(url)});
+    image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Atlas画像のdecodeに失敗しました"))};
+    image.src=url;
+  });
+}
+
+D("openMapTilesetFilesBtn").addEventListener("click", () => {
+  localTilesetBinding = { map: state.map, reference: state.map.tileset };
+  D("localTilesetFiles").open = true;
+  D("localTilesetHint").textContent = `参照先 ${shortTilesetReference(state.map.tileset)} を保持して読み込みます。対応する部品定義JSONを先に、画像PNGを次に選んでください。画像だけの地図は「画像だけを読み込む」を使います。`;
+  D("localTilesetFiles").scrollIntoView({block:"nearest"});
+});
+D("useLoadedTilesetBtn").addEventListener("click", () => {
+  const reference = currentTilesetReference();
+  if (!state.tileset.image || !reference) return;
+  if (!confirm(`この地図で使う絵を ${shortTilesetReference(reference)} に変更します。各マスの絵番号と仕掛けはそのまま残り、絵の見た目が変わります。変更しますか？`)) return;
+  cancelDefaultAssetLoad(); localTilesetBinding=null;
+  state.map.tileset=reference; D("tilesetPath").value=reference;
+  drawTileset(); drawMap(); refreshManifestReferenceStatus(); startMapAnimation();
+});
+D("loadMapTilesetBtn").addEventListener("click", async () => {
+  const reference = state.map.tileset;
+  if (!reference) return;
+  cancelDefaultAssetLoad(); localTilesetBinding=null;
+  const request = defaultAssetRequest;
+  referencedTilesetLoading=true; referencedTilesetError="";
+  updatePaintControls();
+  let bundle;
+  try {
+    const [{loadReferencedGameplayTileset},{resolveAnimationFrame},{applyAutotileBrush}] = await Promise.all([
+      import("./src/gameplay-tileset-loader.mjs"), import("./src/tileset-animation.mjs"), import("./src/tileset-autotile.mjs")
+    ]);
+    bundle=await loadReferencedGameplayTileset({reference,baseUrl:document.baseURI,decodeAtlas:decodeAtlasBlob});
+    if(request!==defaultAssetRequest || reference!==state.map.tileset){bundle.atlas.dispose();return;}
+    const {manifest,atlas}=bundle,oldUrl=state.tileset.url;
+    let grid;
+    if (!manifest) {
+      try { grid = readLegacyGrid(D("tileSize").value, atlas); }
+      catch(error) { legacyGridLoadError = error.message; throw error; }
+    }
+    const size=manifest ? manifest.tile_size.width : grid.size;
+    state.tileset={image:atlas.image,url:atlas.url,reference,mode:manifest?"manifest":"legacy",
+      manifest,manifestUrl:manifest?reference:"",tileSize:size,tileHeight:manifest?.tile_size.height||size,
+      tilesPerRow:manifest?1:grid.columns,tilesById:new Map((manifest?.tiles||[]).map(tile=>[tile.id,tile])),
+      resolveAnimatedId:manifest?(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id}:null,
+      applyAutotile:manifest?(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y):null};
+    if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
+    state.ui.currentTileId=manifest?manifest.tiles[0]?.id??-1:0;
+    D("currentTileId").textContent=state.ui.currentTileId;
+    syncLegacyGridInput();
+    D("tilesPerRow").value=manifest?"-":state.tileset.tilesPerRow;
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ",""),...(manifest?.autotiles||[]).map(rule=>new Option(rule.id,rule.id)));
+    D("tilesetModeStatus").textContent=manifest?"部品定義と画像を読み込みました。":"等間隔の画像を使用中";
+    referencedTilesetLoading=false;
+    renderManifestTileList();drawTileset();drawMap();refreshManifestReferenceStatus();startMapAnimation();
+  } catch(error) {
+    bundle?.atlas.dispose();
+    if(request===defaultAssetRequest) referencedTilesetError=`この地図の絵を読み込めませんでした。地図の設定と参照先は保持しています。 ${error.message}`;
+  } finally {
+    if(request===defaultAssetRequest){referencedTilesetLoading=false;updatePaintControls();refreshManifestReferenceStatus();}
+  }
+});
+
+async function loadBuiltinAssets(replaceMap = false){
+  if(replaceMap && !requireAppliedCellDraft("見本の地図への置き換え")) return;
+  if(replaceMap && !confirmMapReplacement("見本の地図に置き換える")) return;
+  const replacementCheckpoint=replaceMap ? mapReplacementCheckpoint() : null;
+  referencedTilesetLoading=false; referencedTilesetError=""; localTilesetBinding=null;
+  resetLocalTilesetLoad();
+  if (replaceMap) cancelMapFileRead();
+  defaultMapLoadPending = replaceMap;
+  const request = ++defaultAssetRequest;
+  defaultAssetsLoading = true; paintLoadError = "";
+  mouseDown = false; state.ui.rectStart = null;
+  updatePaintControls();
+  const button=D("loadDefaultMapBtn");button.disabled=true;button.textContent="標準素材を読み込んでいます…";
+  let bundle=null;
+  try{
+    const [{loadDefaultGameplayBundle},{resolveAnimationFrame},{applyAutotileBrush}]=await Promise.all([
+      import("./src/default-gameplay-assets.mjs"),import("./src/tileset-animation.mjs"),import("./src/tileset-autotile.mjs")
+    ]);
+    bundle=await loadDefaultGameplayBundle({decodeAtlas:decodeAtlasBlob,validateMap:state.validators.mapValidate});
+    if(request !== defaultAssetRequest){URL.revokeObjectURL(bundle.atlas.url);return;}
+    if(replaceMap && !requireAppliedCellDraft("見本の地図への置き換え")){URL.revokeObjectURL(bundle.atlas.url);return;}
+    if(replaceMap && mapChangedSince(replacementCheckpoint) && !confirmMapReplacement("見本の地図に置き換える")){URL.revokeObjectURL(bundle.atlas.url);return;}
+    // Pending form/size inputs do not change the saved map yet. Supplying the
+    // initial material reference must not turn those inputs into a map edit.
+    const pristineNewMap=!replaceMap && mapSaveRecord?.origin==="new" && !mapSaveRecord.lastExport && !mapSaveRecord.isDirty(state.map);
+    const {manifest,map,atlas,urls}=bundle,oldUrl=state.tileset.url;
+    if(replaceMap){gameplayIO?.reset();state.map=map;clearCellSelection();setTool("select");}
+    state.tileset={image:atlas.image,url:atlas.url,tileSize:manifest.tile_size.width,tileHeight:manifest.tile_size.height,tilesPerRow:1,
+      mode:"manifest",manifest,manifestUrl:map.tileset,tilesById:new Map(manifest.tiles.map(tile=>[tile.id,tile])),
+      resolveAnimatedId:(id,elapsed)=>{const animation=manifest.animations.find(item=>item.frames[0]===id);return animation?resolveAnimationFrame(animation,elapsed):id},
+      applyAutotile:(cells,width,height,ruleId,x,y)=>applyAutotileBrush(cells,width,height,manifest.autotiles.find(rule=>rule.id===ruleId),x,y)};
+    if(oldUrl?.startsWith("blob:"))URL.revokeObjectURL(oldUrl);
+    // The automatic load and retry supply pictures, never replace the user's map.
+    if(!state.map.tileset) state.map.tileset=map.tileset;
+    D("tilesetPath").value=state.map.tileset;
+    state.ui.currentTileId=manifest.tiles[0]?.id??-1;
+    D("currentTileId").textContent=state.ui.currentTileId;syncLegacyGridInput();D("tilesPerRow").value="-";
+    D("autotileBrush").replaceChildren(new Option("接続ルールを選ぶ", ""),...manifest.autotiles.map(rule=>new Option(rule.id,rule.id)));
+    if(replaceMap){syncStateToForm();resetMapSaveState("sample");}
+    else if(pristineNewMap){mapSaveRecord.baseline=gameplaySaveSignature(state.map);}
+    renderManifestTileList();await refreshManifestReferenceStatus();drawTileset();drawMap();startMapAnimation();
+    if(replaceMap)showValidation(true,null);
+  }catch(error){
+    if(bundle?.atlas?.url)URL.revokeObjectURL(bundle.atlas.url);
+    if(request === defaultAssetRequest){
+      paintLoadError="絵を読み込めませんでした。「標準の絵を読み込む」で再試行できます。"+error.message;
+      if(replaceMap)showValidation(false,[{instancePath:"/default-assets",message:error.message}]);
+    }
+  }finally{
+    if(request === defaultAssetRequest){
+      defaultAssetsLoading=false;defaultMapLoadPending=false;updatePaintControls();refreshManifestReferenceStatus();
+      button.disabled=false;button.textContent="見本の地図を開く";
+    }
+  }
+}
+D("loadDefaultMapBtn").addEventListener("click",()=>loadBuiltinAssets(true));
+D("loadDefaultTilesBtn").addEventListener("click",()=>loadBuiltinAssets(false));
+
+/* =======================
+   読み込み（YAML/JSON）
+   ======================= */
+function finishMapFileRead() {
+  if (mapFilePreviousInert !== null) document.body.inert = mapFilePreviousInert;
+  mapFilePreviousInert = null;
+  D("mapInput").value = "";
+}
+function cancelMapFileRead() {
+  mapFileReadVersion++;
+  if (mapFilePreviousInert !== null) {
+    D("mapImportStatus").textContent = "読込を取り消しました。新しい地図の操作を優先しました。";
+    finishMapFileRead();
+  } else {
+    D("mapImportStatus").hidden = true;
+    D("mapImportStatus").textContent = "";
+  }
+}
+function formatMapErrors(errors) {
+  return (errors || []).slice(0, 8).map(error => `${error.instancePath || "/"}: ${error.message}`).join("\n") +
+    ((errors || []).length > 8 ? "\nほかにも形式のエラーがあります。" : "");
+}
+D("mapInput").addEventListener("change", async (e)=>{
+  const file = e.target.files[0]; if (!file) return;
+  const request = ++mapFileReadVersion;
+  if (mapFilePreviousInert === null) mapFilePreviousInert = document.body.inert;
+  document.body.inert = true;
+  const status = D("mapImportStatus");
+  status.hidden = false;
+  status.textContent = `地図を確認しています: ${file.name}`;
+  // A later file choice takes precedence over an earlier request to open the sample.
+  // Automatic picture loading may continue; it does not replace the map.
+  if (defaultMapLoadPending) cancelDefaultAssetLoad();
+  try {
+    const text = await file.text();
+    if (request !== mapFileReadVersion) return;
+    let obj;
+    if (/\.json$/i.test(file.name)) {
+      try { obj = JSON.parse(text); }
+      catch { throw new Error("JSONの書き方に誤りがあります。地図JSONとして保存したファイルを選んでください。"); }
+    } else if (/\.ya?ml$/i.test(file.name)) {
+      if (!window.jsyaml) throw new Error("YAMLを読む機能を読み込めませんでした。再読込するか、地図JSONを選んでください。");
+      try { obj = jsyaml.load(text); }
+      catch { throw new Error("YAMLの書き方に誤りがあります。地図YAMLとして保存したファイルを選んでください。"); }
+    } else {
+      throw new Error("地図JSON（.json）または地図YAML（.yaml / .yml）を選んでください。");
+    }
+    if (obj?.format === "dq1editor-map") throw new Error("これは画像も含めた統合JSONです。左欄の「画像も含めた統合JSON」から開いてください。");
+    if (!state.validators.mapValidate(obj)) throw new Error(formatMapErrors(state.validators.mapValidate.errors));
+    const io = await gameplayIOReady;
+    if (request !== mapFileReadVersion) return;
+    if(!requireAppliedCellDraft("地図ファイルへの置き換え")) {
+      status.textContent = `地図を開く操作を止めました: ${file.name}。未反映の入力を反映するか元に戻してから、同じファイルを選び直してください。`;
+      return;
+    }
+    if(!confirmMapReplacement("選んだ地図ファイルに置き換える")){
+      status.textContent=`地図を開く操作を取り消しました: ${file.name}。編集中の地図と入力は残しています。`;
+      return;
+    }
+    cancelDefaultAssetLoad();
+    io.reset();
+    state.map = obj;
+    clearCellSelection(); setTool("select");
+    syncStateToForm(); resetMapSaveState("opened",file.name); drawMap(); refreshManifestReferenceStatus();
+    showValidation(true, null);
+    status.textContent = `地図を開きました: ${file.name}（横${obj.width}×縦${obj.height}マス）。「マスを選ぶ」で設定、「絵を塗る」で絵を変えられます。`;
+  } catch (error) {
+    if (request === mapFileReadVersion) status.textContent = `地図を開けませんでした: ${file.name}\n編集中の地図は変更していません。\n${error.message || "ファイルを読み取れませんでした。もう一度選んでください。"}`;
+  } finally {
+    if (request === mapFileReadVersion) finishMapFileRead();
+  }
+});
+
+const gameplayIOReady = import("./src/unified-editor-io.mjs").then(({ bindUnifiedEditorIO }) =>
+  gameplayIO = bindUnifiedEditorIO({
+    target: "gameplay", fileInput: D("gameplayUnifiedImportFile"), applyButton: D("applyGameplayUnifiedImport"),
+    status: D("gameplayUnifiedImportSummary"), exportScope: D("gameplayExportScope"),
+    getSize: () => ({ width: state.map.width, height: state.map.height }),
+    prepareApply: async (plan, studioName) => {
+      const sourceName=studioName || D("gameplayUnifiedImportFile").files[0]?.name || "統合JSON";
+      if(!requireAppliedCellDraft("統合JSONの適用")) throw new Error("未反映のマス設定を反映するか、入力を元に戻してから適用してください。");
+      const { applyGameplayImportPlan } = await import("./src/unified-gameplay-import.mjs");
+      const next = applyGameplayImportPlan(state, plan, { validateMap(candidate) {
+        const valid = state.validators.mapValidate(candidate);
+        return { valid, errors: (state.validators.mapValidate.errors || []).map(error => `${error.instancePath || "/"} ${error.message}`) };
+      } });
+      return () => {
+        if(!requireAppliedCellDraft("統合JSONの適用")) throw new Error("未反映のマス設定を反映するか、入力を元に戻してから適用してください。");
+        if(!confirmMapReplacement("選んだ統合JSONに置き換える")) return false;
+        cancelMapFileRead();
+        cancelDefaultAssetLoad();
+        const selected = state.ui.selectedCell;
+        state.map = next.map;
+        syncStateToForm();
+        clearCellSelection();
+        const cell = selected && state.map.cells.find(c => c.x === selected.x && c.y === selected.y);
+        if (cell) selectCell(cell, false, false);
+        resetMapSaveState("opened",sourceName,plan.sourceKind==="unified-v2");
+        drawMap(); refreshManifestReferenceStatus(); showValidation(true, null);
+      };
+    },
+  })
+);
+
+/* =======================
+   検証 / エラー表示
+   ======================= */
+D("validateBtn").addEventListener("click", ()=>{
+  if(!requireAppliedCellDraft("設定の確認") || !syncMapFormToState(true)) return;
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+});
+
+function showValidation(ok, errors){
+  if(ok && mapFormIssues.length){ok=false;errors=mapFormIssues.map(issue=>({instancePath:MAP_FORM_FIELDS[issue.field],message:issue.message}));}
+  const s = D("validateStatus");
+  const box = D("errors");
+  if(ok){
+    s.textContent = "検証OK";
+    s.className = "status ok";
+    box.textContent = "";
+  }else{
+    s.textContent = "検証エラー";
+    s.className = "status bad";
+    box.style.whiteSpace = "pre-wrap";
+    box.textContent = formatMapErrors(errors);
+  }
+}
+
+/* =======================
+   エクスポート（YAML/JSON）
+   ======================= */
+function mapSettingsForSave(map){
+  return {map_id:map.map_id,name:map.name,type:map.type,tileset:map.tileset,
+    bgm_id:map.bgm_id ?? "",encounter_enabled:map.encounter_enabled ?? true,
+    default_encounter_rate:map.default_encounter_rate ?? 24,
+    encounter_tables:map.encounter_tables ?? {},start_position:map.start_position ?? {x:0,y:0,facing:"S"}};
+}
+function stableMapJson(value){
+  return JSON.stringify(value,(_key,item)=>item && typeof item === "object" && !Array.isArray(item)
+    ? Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])) : item);
+}
+function gameplaySaveSignature(map){
+  return stableMapJson({...map,...mapSettingsForSave(map)});
+}
+class GameplaySaveState {
+  constructor(map,origin="new",name=""){
+    this.baseline=gameplaySaveSignature(map);this.origin=origin;this.name=name;this.lastExport=null;
+  }
+  isDirty(map){return gameplaySaveSignature(map)!==this.baseline;}
+  capture(map){return {map,signature:gameplaySaveSignature(map)};}
+  exported(checkpoint,currentMap,filename,includesImages,hasImages){
+    if(checkpoint.map!==currentMap) return false;
+    const partial=hasImages && !includesImages;
+    if(!partial) this.baseline=checkpoint.signature;
+    this.lastExport={filename,partial};
+    return true;
+  }
+}
+function hasPendingMapInputs(includeSize=true){
+  if(hasCellDraft()) return true;
+  const form=readMapFormCandidate(state.map,mapFormValues(),state.validators.encounterTablesValidate);
+  if(form.issues.length || stableMapJson(mapSettingsForSave(form.candidate))!==stableMapJson(mapSettingsForSave(state.map))) return true;
+  const size=requestedMapSize();
+  return includeSize && (!size || size.width!==state.map.width || size.height!==state.map.height);
+}
+function hasUnsavedMapWork(includeSize=true){
+  return !!mapSaveRecord && (mapSaveRecord.isDirty(state.map) || hasPendingMapInputs(includeSize));
+}
+function refreshMapSaveStatus(){
+  if(!mapSaveRecord) return;
+  const status=D("mapSaveStatus"), dirty=mapSaveRecord.isDirty(state.map), pending=hasPendingMapInputs();
+  if(pending){status.dataset.state="pending";status.textContent="入力中・未反映の設定があります。マスの設定は反映し、大きさは「この大きさに変更」で適用してから、ファイルへ書き出してください。";}
+  else if(dirty){status.dataset.state="dirty";status.textContent="未保存の変更があります。検証OK・設定の反映だけではファイルに残りません。";}
+  else if(mapSaveRecord.lastExport){status.dataset.state="exported";status.textContent="最後の書き出し以降、地図設定の変更はありません。";}
+  else if(mapSaveRecord.origin==="opened"){status.dataset.state="opened";status.textContent=`開いたファイルから変更していません: ${mapSaveRecord.name}`;}
+  else{status.dataset.state="new";status.textContent=mapSaveRecord.origin==="sample" ? "見本の地図です。変更を残すにはファイルへ書き出してください。" : "新しい地図です。変更を残すにはファイルへ書き出してください。";}
+  if(mapSaveRecord.lastExport){
+    status.textContent+=` 最後にダウンロードを開始したファイル: ${mapSaveRecord.lastExport.filename}。保存先でファイルを確認してください。`;
+    if(mapSaveRecord.lastExport.partial) status.textContent+=" このファイルは地図設定だけです。引き継いだ画像も残すには「画像と設定をまとめて保存」を使ってください。";
+  }
+}
+function resetMapSaveState(origin,name="",hasImages=false){
+  mapHasRetainedImages=hasImages;
+  mapSaveRecord=new GameplaySaveState(state.map,origin,name);
+  refreshMapSaveStatus();
+}
+function mapReplacementCheckpoint(){
+  return {map:state.map,signature:gameplaySaveSignature(state.map),form:JSON.stringify(mapFormValues()),size:[D("mapWidth").value,D("mapHeight").value].join(",")};
+}
+function mapChangedSince(checkpoint){
+  const now=mapReplacementCheckpoint();
+  return now.map!==checkpoint.map || now.signature!==checkpoint.signature || now.form!==checkpoint.form || now.size!==checkpoint.size;
+}
+function confirmMapReplacement(action,includeSize=true){
+  if(!hasUnsavedMapWork(includeSize)) return true;
+  const accepted=confirm(`未保存の変更があります。${action}と、今の地図の変更と入力を失います。\n保存する場合は「キャンセル」で戻り、ファイルへ書き出してください。\n保存せず置き換える場合は「OK」を押してください。`);
+  if(!accepted){refreshMapSaveStatus();D("mapSaveStatus").textContent+=" 地図の置き換えを取り消し、編集を残しました。";}
+  return accepted;
+}
+function recordMapExport(checkpoint,filename,includesImages=false){
+  if(mapSaveRecord.exported(checkpoint,state.map,filename,includesImages,mapHasRetainedImages)) refreshMapSaveStatus();
+}
+function showMapDownloadError(){
+  D("mapSaveStatus").dataset.state="error";
+  D("mapSaveStatus").textContent="ダウンロードを開始できませんでした。編集内容は残っています。もう一度保存してください。";
+}
+function download(filename, text, mime="text/plain"){
+  let url, a;
+  try{
+    url=URL.createObjectURL(new Blob([text], {type:mime}));
+    a=document.createElement("a");a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();return true;
+  }catch{showMapDownloadError();return false;}
+  finally{a?.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+
+D("exportYamlBtn").addEventListener("click", ()=>{
+  if(!requireAppliedCellDraft("ファイル保存") || !syncMapFormToState(true)) return;
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+  if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
+  if(!window.jsyaml){
+    showValidation(false,[{instancePath:"YAML保存",message:"YAMLを保存する機能を読み込めませんでした。「地図JSONを保存」を使ってください。"}]);
+    alert("YAMLを保存する機能を読み込めませんでした。「地図JSONを保存」を使ってください。");
+    return;
+  }
+  const yaml = jsyaml.dump(state.map, { noRefs:true, lineWidth:-1 });
+  const checkpoint=mapSaveRecord.capture(state.map), filename=`${state.map.map_id||"map"}.yaml`;
+  if(download(filename,yaml,"text/yaml")) recordMapExport(checkpoint,filename);
+});
+
+D("exportJsonBtn").addEventListener("click", ()=>{
+  if(!requireAppliedCellDraft("ファイル保存") || !syncMapFormToState(true)) return;
+  const valid = state.validators.mapValidate(state.map);
+  showValidation(valid, state.validators.mapValidate.errors);
+  if(!valid){ alert("保存できません。入力内容を確認し、表示されたエラーを修正してください。"); return; }
+  const json = JSON.stringify(state.map, null, 2);
+  const checkpoint=mapSaveRecord.capture(state.map), filename=`${state.map.map_id||"map"}.json`;
+  if(download(filename,json,"application/json")) recordMapExport(checkpoint,filename);
+});
+
+async function prepareGameplayUnifiedExport(){
+  if(!requireAppliedCellDraft("統合JSONの保存・確認")) return null;
+  if(!syncMapFormToState(true)) return null;
+  if (!state.validators.mapValidate(state.map)) {
+    showValidation(false, state.validators.mapValidate.errors);
+    throw new Error("マップの検証に失敗しました。検証欄を確認してください。");
+  }
+  const [{ adaptGameplayEditorState }, { serializeUnifiedMap }] = await Promise.all([
+    import("./src/unified-map-adapters.mjs"),
+    import("./src/unified-map.mjs")
+  ]);
+  const io = await gameplayIOReady;
+  if(!requireAppliedCellDraft("統合JSONの保存・確認") || !syncMapFormToState(true)) return null;
+  return {text:serializeUnifiedMap(io.forExport(adaptGameplayEditorState(state))),
+    checkpoint:mapSaveRecord.capture(state.map),filename:`${state.map.map_id||"map"}_unified_v2.json`};
+}
+async function buildGameplayUnifiedJson(){
+  return (await prepareGameplayUnifiedExport())?.text ?? null;
+}
+
+D("exportUnifiedJsonBtn").addEventListener("click", async ()=>{
+  try {
+    const [result, { downloadUnifiedJson }] = await Promise.all([prepareGameplayUnifiedExport(), import("./src/unified-export-browser.mjs")]);
+    if(result === null) return;
+    downloadUnifiedJson(result.text,result.filename);
+    recordMapExport(result.checkpoint,result.filename,true);
+  } catch(error) { showMapDownloadError(); console.error(error); alert(error.message); }
+});
+
+D("previewUnifiedBtn").addEventListener("click", async ()=>{
+  try {
+    const [text, { openUnifiedPreview }] = await Promise.all([buildGameplayUnifiedJson(), import("./src/unified-export-browser.mjs")]);
+    if(text === null) return;
+    openUnifiedPreview(text);
+  } catch(error) { console.error(error); alert(error.message); }
+});
+
+/* =======================
+   初期描画
+   ======================= */
+syncStateToForm();
+resetMapSaveState("new");
+initMapEventLegend();
+drawTileset();
+drawMap();
+const initialTiles = loadBuiltinAssets();
+if (window !== window.parent) window.studioTool = {
+  async load(map,index) {
+    await initialTiles;
+    await (await gameplayIOReady).loadDocument(map);
+    if(state.map.cells[index])selectCell(state.map.cells[index],false,false);
+    D("mapViewport").scrollTo(0,0);
+    if (!mapTilesetMatches()) D("loadMapTilesetBtn").click();
+  },
+  async read() {
+    const text = await buildGameplayUnifiedJson();
+    if (!text) throw new Error("未反映の入力や地図の設定を確認してください。");
+    return JSON.parse(text);
+  },
+  async installTiles(definition,png) {
+    const file = new File([JSON.stringify(definition)],definition.tileset_id+".json",{type:"application/json"});
+    await loadTileDefinition({ target:{ files:[file] } });
+    if(D("localTilesetStatus").dataset.state!=="waiting") throw Error(D("localTilesetStatus").textContent);
+    const pixels = new File([png],"atlas.png",{type:"image/png"});
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error(D("localTilesetStatus").textContent)),15000);
+      loadTilePixels({ target:{ files:[pixels] } },()=>{clearTimeout(timer);resolve()});
+    });
+    D("mapViewport").scrollTo(0,0);
+  },
+  tileImages(ids) {
+    const out = {images:{},animations:{}};
+    const { image, tileSize, tileHeight, tilesById, mode, manifest } = state.tileset;
+    if (!image || !mapTilesetMatches()) return out;
+    const used = new Set(ids);
+    if (mode==="manifest") for(const id of new Set(ids)){
+      const animation = manifest.animations.find(a=>a.frames[0]===id);
+      if(animation){
+        out.animations[id]=structuredClone(animation);
+        for(const frame of animation.frames)used.add(frame);
+      }
+    }
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    for (const id of used) {
+      const cols = Math.floor(image.width/tileSize);
+      const r = mode==="manifest" ? tilesById.get(id)?.rect :
+        { x:id%cols*tileSize, y:Math.floor(id/cols)*tileSize, w:tileSize, h:tileHeight || tileSize };
+      if (!r || r.x+r.w>image.width || r.y+r.h>image.height) continue;
+      canvas.width=r.w; canvas.height=r.h;
+      ctx.drawImage(image,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+      out.images[id]=canvas.toDataURL();
+    }
+    return out;
+  }
+};
+import("./src/cell-selection-channel.mjs").then(({ createCellSelectionChannel }) => {
+  cellSelectionChannel = createCellSelectionChannel({
+    source: "gameplay-editor",
+    onSelection: ({ x, y }) => {
+      const cell = state.map.cells.find(item => item.x === x && item.y === y);
+      if(cell) selectCell(cell, true, false);
+    }
+  });
+}).catch(error => console.warn("Current cell sync is unavailable.", error));
+</script>
+<script type="module" src="./src/editor-guide.mjs"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ import vm from "node:vm";
 import test from "node:test";
 
 // Execute the actual browser schemas and validator, with the vendored Ajv.
-const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const html = fs.readFileSync(new URL("../map.html", import.meta.url), "utf8");
 const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).find(s => s.includes("const CELL_SCHEMA"));
 const context = vm.createContext({ document: { getElementById: () => ({ getContext: () => ({}) }) } });
 context.window = context;
