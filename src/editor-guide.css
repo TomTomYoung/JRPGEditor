@@ -63,7 +63,24 @@
 .dq-index :is(input[type=text],input[type=number],select,textarea){font-size:14px;border-color:#4d6181;background:#0f1a2d}
 .dq-index>.dq-help .dq-intro{padding-block:8px}
 .dq-index>header{background:var(--bg)}
-.dq-index #mapTools{background:var(--panel)}
+.dq-index #mapTools{background:var(--panel);gap:6px;padding:6px 10px 9px}
+.dq-index #mapTools .btn{padding:7px 9px}
+.dq-index #autotileBrush{width:auto;min-width:150px;flex:1}
+.dq-index #autotileStatus:empty{display:none}
+.dq-index #toolHelp{margin:0 0 8px;padding:7px 10px}
+.dq-index .mapHeading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:8px 10px}
+.dq-index .mapHeading h2{margin:0}
+.dq-index .mapHeading a{color:#c4bfff;text-decoration:underline;text-underline-offset:3px}
+.dq-index #mapOptions{margin:12px 0 8px;border-top:1px solid #405370;padding:12px 0 4px}
+@media(min-width:1151px){
+ .dq-index .dq-nav{padding:6px 12px}
+ .dq-index .dq-intro:not(:has(details[open])){display:flex;align-items:center;gap:18px;padding:4px 16px}
+ .dq-index .dq-intro>.dq-steps{margin-left:auto}
+ .dq-index .dq-intro>p{margin:0}
+ .dq-index>header{padding:7px 14px}
+ .dq-index>header .btn{margin-block:0;padding:7px 10px}
+ .dq-index #mapSaveStatus{margin:2px 14px;padding:6px 10px}
+}
 @media(max-width:760px){
  .dq-page .dq-nav{padding:8px;gap:4px}
  .dq-page .dq-nav a{font-size:13px;padding:6px}

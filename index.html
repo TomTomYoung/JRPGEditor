@@ -190,7 +190,9 @@
 
   <!-- 中央：マップキャンバス -->
   <section id="mapWorkspace">
-    <h2>2. 道具を選んで地図をクリックする</h2>
+    <div class="mapHeading"><h2>2. 道具を選んで地図をクリックする</h2>
+      <a href="#mapOptions">大きさ・倍率・仕掛け ↓</a>
+    </div>
       <div class="toolrow" id="mapTools" role="group" aria-label="地図を編集する道具">
         <button class="btn" id="toolSelect">マスを選ぶ（絵を変えない）</button>
         <button class="btn" id="toolPaint">絵を塗る</button>
@@ -204,6 +206,9 @@
       </div>
     <div class="panel" id="mapViewport">
       <p id="toolHelp" class="dq-note" role="status"></p>
+      <canvas id="mapCanvas" width="512" height="384" tabindex="-1" aria-label="編集中の地図"></canvas>
+      <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
+      <div class="mapHeading" id="mapOptions"><h2>地図の設定</h2><a href="#toolHelp">地図に戻る ↑</a></div>
       <div class="muted small">キー操作: 0=マス選択、1=絵を塗る、2=四角く塗る、3=開始位置、4=絵を拾う</div>
 
 
@@ -260,8 +265,6 @@
           <p id="mapEventJumpStatus" class="small" role="status"></p>
         </details>
       </div>
-      <canvas id="mapCanvas" width="512" height="384" tabindex="-1" aria-label="編集中の地図"></canvas>
-      <div class="small muted">開始位置: <span id="startPosLabel">未設定</span></div>
     </div>
   </section>
 
