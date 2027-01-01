@@ -339,9 +339,15 @@ class Studio(unittest.TestCase):
         expect(p.locator('#left')).not_to_be_visible()
         p.keyboard.press('Escape')
         expect(p.locator('#left')).to_be_visible()
-        for w in (320,390,768,960,1024,1280):
+        for w in (320,375,390,768,861,960,1024,1280):
             p.set_viewport_size({'width':w,'height':820})
             self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth+1'), w)
+            # Wrapping the tools must neither crop their text nor cover a control.
+            self.assertTrue(p.locator('#tools button').evaluate_all("""buttons => buttons.every(b => {
+                const r = b.getBoundingClientRect();
+                return b.scrollWidth <= b.clientWidth + 1 &&
+                    b.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2));
+            })"""), w)
         p.set_viewport_size({'width':390,'height':844})
         p.locator('#mobileBrush').click()
         p.locator('[data-brush="forest"]').click()

@@ -441,8 +441,8 @@ button.main:hover:not(:disabled),#play:hover{background:color-mix(in srgb,var(--
  #panel .pair{gap:4px}#maps button small{font-size:11px}
 }
 @media(max-width:990px) and (min-width:861px){
- #tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
- #tools button[data-tool]{flex-direction:row;gap:4px;max-width:100%;font-size:13px}
+ #tools{display:grid;grid-template-columns:1fr 1fr 1fr 1.22fr auto}
+ #tools button[data-tool]{flex-direction:row;gap:2px;max-width:100%;font-size:clamp(12px,1.36vw,13px)}
  #tools button[data-tool] svg{width:16px}
  #tools .history{grid-column:5;grid-row:1/3;flex-direction:column}
  #workName{display:none}.playing #workName{display:flex}
@@ -459,15 +459,16 @@ button.main:hover:not(:disabled),#play:hover{background:color-mix(in srgb,var(--
  #files .symbol{display:none}
  #tone,#play{padding:6px 9px;font-size:14px;min-height:36px}
  #center{order:-2}
- #tools{padding:5px 4px;gap:2px;justify-content:space-between}
+ #tools{position:relative;padding:5px 4px;gap:2px;justify-content:space-between}
  #tools button[data-tool]{flex:auto;max-width:none;gap:2px;font-size:12px;padding:4px 1px}
  #tools button[data-tool] svg{width:18px;height:18px}
- .history{position:absolute;top:57px;right:135px;z-index:1;gap:3px;border:none;padding:0}
+ .history{position:absolute;top:calc(100% + 6px);right:135px;z-index:1;gap:3px;border:none;padding:0}
  .history button,.zoom button{min-width:30px;min-height:32px;padding:3px 5px}
  #expandMap{display:none}
  .zoom{gap:3px}
  #bar{padding:5px 9px;gap:4px}
  #bar strong{font-size:15px;max-width:calc(100vw - 245px)}
+ body:not(.playing) #size{display:none}
  #viewport{height:clamp(235px,36dvh,450px);flex:none}
  #layers{padding:8px;gap:8px}
  #layers label{font-size:13px;gap:3px}
@@ -501,7 +502,7 @@ button.main:hover:not(:disabled),#play:hover{background:color-mix(in srgb,var(--
 }
 @media(max-width:370px){
  #files{flex-wrap:wrap}#files button{min-width:42%}
- #tools{flex-wrap:wrap}#tools button[data-tool]{font-size:11px}
+ #tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
  #layers{flex-wrap:wrap}#dock .symbol{display:none}
  #workName{border:none;padding:0}
  #bar>.place{display:none}
