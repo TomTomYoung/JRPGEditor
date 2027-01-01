@@ -275,8 +275,10 @@ class Studio(unittest.TestCase):
             p.set_default_timeout(5000)
             for url in (self.base+'studio.html', offline.as_uri()):
                 p.goto(url)
-                with p.expect_download() as data:
+                with p.expect_download(timeout=30000) as data:
                     p.locator('#gameExport').click()
+                expect(p.locator('#gameExport')).to_be_enabled()
+                expect(p.locator('#gameExport')).to_have_text('ゲーム出力')
                 game = Path(folder) / 'game.html'
                 data.value.save_as(str(game))
                 p.goto(game.as_uri())

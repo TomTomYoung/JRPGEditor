@@ -937,21 +937,29 @@ on('pixels',()=>{
 });
 async function exportGame(){
   if(!noDraft()||loading)return;
-  const snapshot=serial,name=world.title;
+  const snapshot=serial,name=world.title,button=$('gameExport');
   try{
     storyGate(world);begin(world);
-    loading=true;$('gameExport').disabled=true;
-    const source=template||pack(await Promise.all(bundleParts.map(async path=>{
-      const r=await fetch('./'+path);
-      if(!r.ok)throw Error(path+' を読み込めません。');
-      if(!path.endsWith('.png'))return r.text();
-      const bytes=new Uint8Array(await r.arrayBuffer());
-      return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
-    })));
-    const library=await gallery.forGame(JSON.parse(snapshot));
+    loading=true;button.disabled=true;button.setAttribute('aria-busy','true');
+    button.textContent='準備中…';
+    message('「'+name+'」のゲーム出力に使う素材を確認しています。');
+    const [source,library]=await Promise.all([
+      template||Promise.all(bundleParts.map(async path=>{
+        const r=await fetch('./'+path);
+        if(!r.ok)throw Error(path+' を読み込めません。');
+        if(!path.endsWith('.png'))return r.text();
+        const bytes=new Uint8Array(await r.arrayBuffer());
+        return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+      })).then(pack),
+      gallery.forGame(JSON.parse(snapshot),(done,total)=>{
+        if(button.getAttribute('aria-busy')==='true')button.textContent=done===total?'作成中…':'出力 '+Math.floor(100*done/total)+'%';
+      })
+    ]);
     download(name+'.html',seedGame(installArt(source,library),snapshot),'text/html;charset=utf-8');
     message('ゲームのダウンロードを開始しました。書き出したHTMLをブラウザーで開いてください。');
-  }catch(e){warn(e)}finally{loading=false;$('gameExport').disabled=false}
+  }catch(e){warn(e)}finally{
+    loading=false;button.disabled=false;button.removeAttribute('aria-busy');button.textContent='ゲーム出力';
+  }
 }
 $('gameExport').onclick=exportGame;
 let records;

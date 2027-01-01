@@ -16,7 +16,7 @@ export function makeGallery(data,redraw){
       return r.json();
     }).then(value=>{lib=value;redraw();return lib}).catch(err=>{ready=null;throw err});
   }
-  async function forGame(project){
+  async function forGame(project,progress){
     await load();
     const missing=missingArtwork(project,lib);
     if(missing.length)throw Error('参照できない素材 '+missing.slice(0,3).join('、'));
@@ -28,7 +28,7 @@ export function makeGallery(data,redraw){
       let str='';
       for(let i=0;i<bytes.length;i+=32768)str+=String.fromCharCode(...bytes.subarray(i,i+32768));
       return btoa(str);
-    });
+    },progress);
   }
   function imageOf(key){
     const path=lib?.entries[key]?.path;
