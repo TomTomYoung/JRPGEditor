@@ -18,7 +18,10 @@ export function applyWorkspaceMap(project,current,domain,source,add=false){
       // The layer editor serializes even empty transparent cells into PNGs.
       for(let i=0;i<draft.visual.cells.length;i++){
         const cell=draft.visual.cells[i],old=before.visual.cells[i];
-        if(!cell.layers.length&&!old.layers.length&&!old.baked)cell.baked=null;
+        if(!cell.layers.length&&!old.layers.length&&!old.baked){
+          // Keep optional fields absent for untouched cells in earlier Studio projects.
+          draft.visual.cells[i]=old;
+        }
       }
       dest.visual=draft.visual;
     }else if(domain==='map'){
@@ -31,7 +34,10 @@ export function applyWorkspaceMap(project,current,domain,source,add=false){
         }
       }
       dest.metadata=draft.metadata;dest.gameplay=draft.gameplay;dest.cells=draft.cells;
-      if(draft.studioTiles)dest.studioTiles=draft.studioTiles;
+      if(draft.studioTiles){
+        if(Object.keys(draft.studioTiles.cells).length)dest.studioTiles=draft.studioTiles;
+        else delete dest.studioTiles;
+      }
     }else throw Error('編集する種類が不正です。');
   }
   readProject(p);writeProject(p);

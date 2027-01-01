@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { valley } from '../src/studio-demo.mjs';
+import { postmark } from '../src/studio-post.mjs';
 import { studioTileImage,newMap,writeProject,readProject } from '../src/studio-world.mjs';
 import { applyWorkspaceMap } from '../src/studio-workspace.mjs';
 
@@ -42,4 +43,17 @@ test('Import is atomic, checks dimensions, IDs and tile data, and supports addin
   assert.equal(result.map.metadata.map_id,'east');
   assert.equal(result.project.entry,p.entry);
   assert.equal(writeProject(p),saved);
+});
+
+test('Visiting both editors preserves the exact data of maps without overlays',()=>{
+  const p=postmark(),original=writeProject(p),m=p.maps[0];
+  const draft=structuredClone(m);
+  draft.studioTiles={cells:{},images:{},animations:{}};
+  const a=applyWorkspaceMap(p,m,'map',draft);
+  for(const cell of draft.visual.cells){
+    cell.current_layer_id=null;
+    cell.baked={encoding:'png-data-url',data:'data:image/png;base64,iVBORw0KGgo='};
+  }
+  const b=applyWorkspaceMap(a.project,a.map,'image',draft);
+  assert.deepEqual(b.project,JSON.parse(original));
 });
