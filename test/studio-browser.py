@@ -312,6 +312,69 @@ class Studio(unittest.TestCase):
             self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth+1'))
             self.assertEqual(p.evaluate('performance.getEntriesByType("resource").filter(t=>t.name.startsWith("file:")).length'),0)
 
+    def test_story_on_empty_map(self):
+        self.open('studio.html')
+        p = self.page
+        p.emulate_media(reduced_motion='reduce')
+        p.once('dialog', lambda d: d.accept())
+        for name in ('project', 'blank', 'create', 'storyEditor'):
+            p.locator('#' + name).click()
+        p.locator('#storyTitle').fill('灯台の夜')
+        p.locator('#storyTab_rules').click()
+        p.locator('#addStoryRow').click()
+        p.locator('#storyName').fill('便りを読む')
+        p.locator('.storyAction textarea').fill('東の港から届いた。')
+        p.locator('#addStoryAction').click()
+        p.locator('.storyAction select').nth(1).select_option('add')
+        p.locator('.storyAction input[type="text"]').fill('手紙')
+        p.locator('.storyAction input[type="number"]').fill('1')
+        for name in ('storyTab_goals', 'addStoryRow', 'storyTab_ends', 'addStoryRow'):
+            p.locator('#' + name).click()
+        p.locator('#endTitle').fill('便りが届いた日')
+        p.locator('#storyTry').click()
+        p.locator('#depart').click()
+        p.locator('#nextPost').click()
+        expect(p.locator('.letterSheet h1')).to_have_text('便りが届いた日')
+        p.locator('#finishMail').click()
+        p.reload()
+        expect(p.locator('#title')).to_have_text('灯台の夜')
+        for name in ('storyEditor', 'storyTab_audit', 'testEnd0'):
+            p.locator('#' + name).click()
+        expect(p.locator('#journeyRate')).to_contain_text('1 / 1')
+
+    def test_scenario_template_save_and_import(self):
+        self.open('studio.html')
+        p = self.page
+        p.emulate_media(reduced_motion='reduce')
+        p.on('dialog', lambda d: d.accept())
+        for name in ('project', 'blank', 'harborKit', 'storyEditor', 'storyTab_ends'):
+            p.locator('#' + name).click()
+        p.locator('#endTitle').fill('次の舟で')
+        p.locator('#storyApply').click()
+        with p.expect_download(timeout=30000) as data:
+            p.locator('#gameExport').click()
+        with tempfile.TemporaryDirectory() as folder:
+            game = Path(folder) / 'harbor.html'
+            data.value.save_as(str(game))
+            p.goto(game.as_uri())
+            for name in ('depart', 'nextPost', 'answer1', 'playerSlots', 'record0'):
+                p.locator('#' + name).click()
+            expect(p.locator('#notice')).to_contain_text('保存しました')
+            p.reload()
+            for name in ('continueStory', 'recall0', 'nextPost'):
+                p.locator('#' + name).click()
+            expect(p.locator('.letterSheet h1')).to_have_text('次の舟で')
+            self.open('studio.html')
+            for name in ('project', 'example', 'project'):
+                p.locator('#' + name).click()
+            with p.expect_file_chooser() as files:
+                p.locator('#openProject').click()
+            files.value.set_files(str(game))
+            expect(p.locator('#title')).to_have_text('ふたつの灯')
+            for name in ('storyEditor', 'storyTab_ends'):
+                p.locator('#' + name).click()
+            expect(p.locator('#endTitle')).to_have_value('次の舟で')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

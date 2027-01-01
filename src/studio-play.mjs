@@ -1,3 +1,4 @@
+import { storyTick,storyEnd,resolvePoint } from './studio-story.mjs';
 import { maxMP, monster, blows, spellHit, learn, roll, drawFoe, encounterEntries, equipment } from './studio-combat.mjs';
 import { speak } from './studio-logic.mjs';
 import { byId,idOf,spawn,openCell,portal,target,note,passItem,cost,route } from './studio-world.mjs';
@@ -31,10 +32,13 @@ export function forecast(p,m,path,level=p.level,gear=p.combat){
 export function begin(p,m=byId(p,p.entry),i=spawn(m),pass=false){
   if(!openCell(m.cells[i],pass))throw Error('開始位置が通れません。開始マスを変更してください。');
   const request=p.notes.find(n=>n.need);
-  return {map:idOf(m),i,dir:m.gameplay.start_position.facing,steps:0,level:p.level,hp:maxHP(p.level),xp:0,gold:10,items:pass?['薬草',passItem]:['薬草'],
+  const s={map:idOf(m),i,dir:m.gameplay.start_position.facing,steps:0,level:p.level,hp:maxHP(p.level),xp:0,gold:10,items:pass?['薬草',passItem]:['薬草'],
     mp:maxMP(p.level),weapon:p.combat.weapon,armor:p.combat.armor,owned:[p.combat.weapon,p.combat.armor].filter(Boolean),
     opened:[],paid:[],met:[],won:[],flags:[],seed:719,battle:null,
     message:request?'最初の依頼人は'+byId(p,request.map).metadata.name+'の'+(byId(p,request.map).cells[request.i].event?.npc_id||'人物')+'。地図上の目的地を選んでください。':'行き先を押して移動。足元の仕掛けを調べられます。'};
+  if(p.scenario?.intro)s.message=p.scenario.intro;
+  storyTick(p,s,'start');
+  return s;
 }
 function key(s){return JSON.stringify([s.map,s.i])}
 function grant(s,item){if(item&&(!s.items.includes(item)||item==='薬草'))s.items.push(item)}
@@ -48,6 +52,16 @@ function levelUp(s){
   }
 }
 export function act(p,s,action='inspect'){
+  if(s.hp<=0||s.dialog)return;
+  const battle=s.battle,from=key(s),gate=portal(byId(p,s.map).cells[s.i].event);
+  performAction(p,s,action);
+  if(!p.scenario)return;
+  if(battle&&!s.battle&&action!=='escape')storyTick(p,s,'win');
+  else if(from!==key(s)&&gate)storyTick(p,s,'enter');
+  else if(action==='inspect'&&!battle&&!gate)storyTick(p,s,'use');
+  else if(!s.battle)storyTick(p,s,'auto');
+}
+function performAction(p,s,action){
   const m=byId(p,s.map),e=m.cells[s.i].event,n=note(p,m,s.i)||{},k=key(s);
   if(s.hp<=0||s.dialog)return;
   let spell;
@@ -137,10 +151,11 @@ export function step(p,s,j){
   s.hp=Math.max(0,s.hp-cost(c));
   if(!s.hp)return false;
   if(c.event?.type==='boss'&&!s.won.includes(key(s))){act(p,s);return false}
+  s.message=cost(c)?'地形ダメージ −'+cost(c):c.event?'足元を調べられます。':'移動しました。';
+  if(storyTick(p,s,'touch')||storyEnd(p,s))return false;
   if(!c.event&&rate(m,c)){
     if(roll(s)<rate(m,c)){fight(s,drawFoe(p,m,c,s));return false}
   }
-  s.message=cost(c)?'地形ダメージ −'+cost(c):c.event?'足元を調べられます。':'移動しました。';
   return true;
 }
 export function travel(p,s,j){
@@ -150,5 +165,33 @@ export function travel(p,s,j){
   for(const i of path.slice(1))if(!step(p,s,i))return;
   const e=m.cells[s.i].event;
   // Purchases and healing always require a separate confirmation.
-  if(e&&!['shop','inn','healer'].includes(e.type))act(p,s);
+  if(e?!['shop','inn','healer'].includes(e.type):p.scenario?.rules.some(r=>r.trigger==='use'&&r.at===key(s)))act(p,s);
+}
+
+// Resolve by map id and cell, including reachable exits only. Keep the first
+// interaction on the route so walking never silently traverses a portal.
+export function storyDirection(p,s,goal){
+  if(!goal?.target)return -1;
+  const dest=resolvePoint(p,goal.target);
+  if(!dest)return -1;
+  const pass=hasPass(s),seen=new Map(),queue=[];
+  const push=(m,i,first)=>{
+    if(!openCell(m.cells[i],pass))return;
+    if(!seen.has(m))seen.set(m,new Uint8Array(m.cells.length));
+    if(seen.get(m)[i])return;
+    seen.get(m)[i]=1;queue.push({m,i,first});
+  };
+  push(byId(p,s.map),s.i,null);
+  for(const {m,i,first} of queue){
+    if(m===dest.m&&i===dest.i)return first??i;
+    const c=m.cells[i],w=m.size.width;
+    if(portal(c.event)){
+      const to=target(p,c.event);
+      if(to)push(to.m,to.i,first??i);
+    }
+    if(c.x)push(m,i-1,first);
+    if(c.x<w-1)push(m,i+1,first);
+    push(m,i-w,first);push(m,i+w,first);
+  }
+  return -1;
 }

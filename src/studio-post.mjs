@@ -1,3 +1,4 @@
+import { postScenario,storyGoal,storyEnd } from './studio-story.mjs';
 import {newMap,project,setGround,putEvent,indexAt,pair,spawn,idOf,byId} from './studio-world.mjs';
 import {artKey,townKey,landscapeKey,skyKey,motionKey} from './studio-library.mjs';
 import {adventureCatalog} from './studio-adventure.mjs';
@@ -146,21 +147,13 @@ export function postmark(){
   spot('toll',gorge,9,5);spot('clinic',vault,12,9);spot('titan',tower,6,5);spot('flute',gorge,7,2);
   const goals=adventureCatalog(p).goals.filter(g=>g.kind==='paid'&&g.key!==JSON.stringify(p.story.points.boy)).map(g=>g.id);
   p.adventure={goals,style:'survive',runs:10,services:true,finish:null};
+  p.scenario=postScenario(p);
   return p;
 }
 export function mailState(p,s){
   if(p.story?.id!=='postmark'||!p.story.points)return null;
   const has=(type,k)=>s[type].includes(JSON.stringify(p.story.points[k]));
-  const ending=has('paid','nina');
-  const goal=!has('met','nina')?'広場のニナに会う':!has('met','clerk')?'郵便局長から手紙を預かる':
-    !has('won','titan')?'時計塔の巨人を倒す':!has('paid','father')?'父オルに手紙を渡す':'ニナに返事を届ける';
-  const next={
-    platform:!has('met','nina')?'ニナ':!has('met','clerk')?'丘の郵便局':has('paid','father')?'ニナ':'風切り峠',
-    post:!has('met','clerk')?'郵便局長':'始発の町',
-    pass:has('paid','father')||!has('met','clerk')?'始発の町':'振り子の地下道',
-    vault:has('paid','father')||!has('met','clerk')?'風切り峠':'時計塔の最上階',
-    clock:!has('met','clerk')||has('paid','father')?'振り子の地下道':!has('won','titan')?'あと一分の巨人':'時計守のオル'
-  }[s.map];
+  const ending=!!storyEnd(p,s),goal=storyGoal(p,s)?.name;
   const stamp=s.flags.find(v=>['汽車の消印','つばめの消印'].includes(v));
-  return {goal,next,ending,stamp,bridge:has('won','toll'),ticket:has('paid','boy'),flute:has('opened','flute'),letter:has('met','clerk'),reply:has('paid','father')};
+  return {goal,ending,stamp,bridge:has('won','toll'),ticket:has('paid','boy'),flute:has('opened','flute'),letter:has('met','clerk'),reply:has('paid','father')};
 }

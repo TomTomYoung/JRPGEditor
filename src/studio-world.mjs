@@ -1,3 +1,4 @@
+import { validateScenario,postScenario } from './studio-story.mjs';
 import {checkLooks} from './studio-library.mjs';
 import { battleBook, validateBattle, validateTables, bestiary } from './studio-combat.mjs';
 import { checkTree, unseenNodes } from './studio-logic.mjs';
@@ -74,7 +75,7 @@ function verifyEvent(e){
   must(Object.hasOwn(eventNames,e.type),'未対応の仕掛けです。');
   if(portal(e))must(typeof e.to_map==='string'&&integer(e.to_x,0,255)&&integer(e.to_y,0,255),'移動先の設定が不正です。');
   for(const k of ['price','gold'])if(e[k]!=null)must(integer(e[k],0,999999999),'金額が不正です。');
-  for(const k of ['npc_id','text_id','item_id','flag_id','battle_id','shop_id'])if(e[k]!=null)must(typeof e[k]==='string','仕掛けの識別名が不正です。');
+  for(const k of ['npc_id','text_id','item_id','flag_id','battle_id','shop_id','caption'])if(e[k]!=null)must(typeof e[k]==='string','仕掛けの識別名が不正です。');
 }
 export function checkMap(input){
   const w=input?.size?.width??input?.width,h=input?.size?.height??input?.height;
@@ -111,6 +112,8 @@ export function readProject(input){
   must(integer(p.level,1,30)&&typeof p.enemy?.name==='string'&&['attack','defense','hp','gold','exp'].every(k=>integer(p.enemy[k],k==='hp'?1:0,99999)),'戦闘設定が不正です。');
   if(p.combat===undefined)p.combat=battleBook();
   validateBattle(p);checkLooks(p);
+  if(p.scenario===undefined&&p.story?.id==='postmark'&&p.story.points)p.scenario=postScenario(p);
+  validateScenario(p.scenario);
   return p;
 }
 export function writeProject(p){
@@ -180,6 +183,7 @@ export function audit(p){
     for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])reverse(m,indexAt(m,c.x+x,c.y+y));
   }
   const items=new Set(['薬草']);
+  for(const r of p.scenario?.rules||[])for(const a of r.actions)if(a.kind==='give')items.add(a.key);
   for(const [m,i] of q){
     const e=m.cells[i].event;
     if(e?.type==='chest')items.add(e.item_id);
